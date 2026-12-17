@@ -316,3 +316,15 @@ definitions, the complete checks above, examples not formalized, timings, and th
   direction B turns the recovery assembly into named model-structure data, class lemmas and exact
   Smith existence corollary with fibration formula, using corrected recognition and no coproduct
   assumption. Neither result is accepted yet. Stage 2 ordering continues only after this target.
+
+## Coproduct prerequisite accepted — 2026-12-17T14:24:09+00:00
+
+Member m2 finalized `CoproductSaturation.lean`: public theorem/proof/hypotheses unchanged, two
+public results retained, proof-only chain declarations made private, five helper names clarified,
+lines/proof documentation polished and both `change` steps commented. Independently checked
+warning-clean pinned elaboration, full signatures, allowed axioms, forbidden tokens, and local/
+upstream/open-PR duplication (zero relevant matches). REVIEW.md records its Q1-Q5 review and honest
+declines; a non-vacuous `Type` isomorphisms example is included. Acceptance is for the polished
+prerequisite, not a completed Smith theorem. It goes into a separate target commit after the run.
+Remaining Q3 limitations: global HasCoproducts removal was not certified, and one SSC/accessibility
+alias was not generalized; these do not affect local presentability in Smith.
