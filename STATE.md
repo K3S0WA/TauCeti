@@ -1,29 +1,26 @@
-# Stage 2 transition to next targets — 2026-12-17T14:42:20+00:00
+# Stage 2 Smith complete; AL/WFS batch active — 2026-12-17T14:50:58+00:00
 
-## Completed Smith targets
+## Final Smith result and verification
 
-- Coproduct saturation commit: `ce35e5ec7b88b51258573dab866c9a7aed4ad2d5`.
-- Smith commit: `48aef34ecbf719c63be1cd56ed29d46a7c2f1cba`.
-- `stage2/MC-4.2.2/` contains the current integrated source (including `_` binder fix) and both
-  independent statement interpretations, accepted in `smxrnn0eo`.
-- Final isolated verifier `jmxro31b9` is running at `24ba3e577499` over 8 changed TauCeti modules.
-  Cache steps passed; its final build/test/lint result is not yet available.
+Coproduct `ce35e5ec7b` and Smith `48aef34ecb` are pushed. Both are independently statement checked
+and final isolated verification now passed: precheck, caches, build 135s, test 40s, lint 298s,
+module-system, local-source and 142 axiom checks, all with zero violations.
+Receipt `24ba3e577499-20261217T144106-abs3f3mt/receipt.json` in the Tau Ceti verify cache. Its detached tree matched programme TauCeti at
+`0d544c44da`; that verification worktree can be removed. Smith is no longer blocked.
 
-## Next roadmap order (ownership checked, no open Intention found)
+## Current run `smxrof9ox`
 
-1. AL §1.1.1: directed colimits of a set of presentable objects. Start only after current verifier.
-2. WFS §2.1.3: accessible middle-object functor for SOA-generated WFS.
-3. AL Layers 1,2,3,6 and §7.1.4 as their dependencies become available; WFS §2.1.4, §3.1/3.2;
-   MC §4.1.1–§4.1.3; then MC Layers 1–3 to fill batches. MC §2.1.2 is already unblocked too.
-4. Continue with the rest of AL/WFS, then MC §4.2.3–§6.2, using CohomologyOfGroups when fewer
-   roadmap A targets are ready. No later work is committed yet.
+- AL §1.1.1: directed colimits of a set of presentable objects, exact four clauses with canonical
+  factorization criterion and presentables/retracts.
+- WFS §2.1.3: existence of small-object FunctorialFactorizationData whose middle-object functor Z
+  is accessible.
+- Both have 400 steps/member and 12-hour limits, no competing open Intentions found.
+- No new target draft is accepted yet; no main build/checkout should happen during the run.
 
-At this milestone remote recognition head is still `ec0f25b7`, already merged at `0dcfbf8767`;
-no changes to merge. No `steering` branch exists.
+## Next queues after this batch
 
-## Recovery actions
+AL Layers 1,2,3,6 and §7.1.4 in dependency order, WFS §2.1.4/§3.1/§3.2, MC §4.1.1–§4.1.3.
+MC Layers 1–3, including already unblocked §2.1.2, can fill a batch. Continue rest AL/WFS then
+MC §4.2.3–§6.2. Use CohomologyOfGroups layers 1–8 when fewer A targets are ready.
 
-1. Wait for `jmxro31b9`; record its complete receipt before starting the next target build.
-2. Read progress/MISTAKES.md before each new target and include the rules in every member task.
-3. Save all new draft files hourly and keep each target's independent interpretation/verification in
-   progress/ checks. Do not merge upstream or switch branches during the next active Ultramath run.
+At this milestone recognition head `ec0f25b7` is already merged; no steering branch appeared.
