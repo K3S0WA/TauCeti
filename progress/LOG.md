@@ -180,9 +180,18 @@ Not started as a proof batch. Beke Theorem 1.7, Lemmas 1.8–1.9 and HTT Proposi
 opened and read locally. The suggested final statement remains unchanged. Start this target only
 after the current statement-check batch has been reviewed.
 
-## Verification checkpoint — 2026-12-17T10:26:46+00:00
+## Verification checkpoint — 2026-12-17T10:36:00Z
 
-All five completed target modules are now **statement checked**. Scoped `tauceti.py verify` is
-running as background job `jmxrezb9y`; its result must be added before the target commits. The two
-independent interpretation reports were accepted in run `smxresaiq`. No finished target is claimed
-to have passed the full scoped verification yet. The Smith target has not started.
+All five completed target modules are **statement checked** and were committed and pushed separately:
+
+- WFS §1.1.1: `108a7886ba13fc55d53a8bba6c303f893641c754`;
+- MC §2.1.1: `1c26d71c37275e716f09fcd6425b116cd24d3b0c`;
+- WFS §2.1.1: `697f222a662da22c5e3a808fab1fd779723e201b`;
+- WFS §2.1.2: `b0310efd738216d3250e61dfe802db0b785f956b`;
+- MC §4.2.1: `fef1ec7b03d8ace7df0dc4e651f1b5bfa5226a5a`.
+
+The first scoped verifier `jmxrezb9y` stopped at precheck because it requires committed PR-shaped
+changes and excludes `progress/`; no build/test/lint ran in that job. Detached worktree
+`.scratch/verify-tree` has exactly the same `TauCeti/` tree and no programme-only records. Isolated
+verify `jmxrfb31x` is running there at `b60889d7cdeb9e164cd2f9e9f75d186b70e0dcaa`; its cache steps
+passed and build/test/lint are pending. This is not yet a full verification pass. Smith has not begun.
