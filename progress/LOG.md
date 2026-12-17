@@ -180,18 +180,39 @@ Not started as a proof batch. Beke Theorem 1.7, Lemmas 1.8–1.9 and HTT Proposi
 opened and read locally. The suggested final statement remains unchanged. Start this target only
 after the current statement-check batch has been reviewed.
 
-## Verification checkpoint — 2026-12-17T10:36:00Z
+## Verification checkpoint — 2026-12-17T10:53:07+00:00
 
-All five completed target modules are **statement checked** and were committed and pushed separately:
+**ALL LOCAL CHECKS PASS** for the complete first batch. The final scoped verifier `jmxrfkj0e` ran in
+`../verify-stage1` at detached `7d2d391bb5d69c8cb54827217ebb12d157ba4580` and compared against
+upstream `065d36b321dbe968ff5cf845f6f55a8cce0ac8b9`. Its `TauCeti/` tree was checked byte-for-byte
+against `programme` at `801e46bcaec6ccbd09ae97864bbb7ca107f8f09a`.
 
-- WFS §1.1.1: `108a7886ba13fc55d53a8bba6c303f893641c754`;
-- MC §2.1.1: `1c26d71c37275e716f09fcd6425b116cd24d3b0c`;
-- WFS §2.1.1: `697f222a662da22c5e3a808fab1fd779723e201b`;
-- WFS §2.1.2: `b0310efd738216d3250e61dfe802db0b785f956b`;
-- MC §4.2.1: `fef1ec7b03d8ace7df0dc4e651f1b5bfa5226a5a`.
+- `precheck`, `cache-mathlib`, `cache-tauceti`, `build`, `test`, and `lint` all passed.
+- Local axiom checks covered 53 declarations in the six changed modules and reported zero violations.
+- Module-system and local-source checks passed. The receipt says `ok: true`, `complete: true`, and
+  finished `2026-12-17T10:51:45Z`.
+- Receipt: `7d2d391bb5d6-20261217T104246-ogci9svw/receipt.json` in the project's Tau Ceti verify
+  cache. This was a scoped local match of PR CI, not a claim of external CI or reviewer approval.
+- Earlier verifier failures were diagnosed setup problems: a mixed-diff precheck and one shared-Lake
+  worktree mismatch. The successful run replaced that setup with independent Lake outputs. No code
+  defect was hidden by this distinction.
+- Follow-ups included in the passing tree: `d4040d3f16` removed roadmap-process text from the WFS
+  §1.1.1 module docstring and `801e46bcae` added the explicit two-identity MC §4.2.1 witness.
 
-The first scoped verifier `jmxrezb9y` stopped at precheck because it requires committed PR-shaped
-changes and excludes `progress/`; no build/test/lint ran in that job. Detached worktree
-`.scratch/verify-tree` has exactly the same `TauCeti/` tree and no programme-only records. Isolated
-verify `jmxrfb31x` is running there at `b60889d7cdeb9e164cd2f9e9f75d186b70e0dcaa`; its cache steps
-passed and build/test/lint are pending. This is not yet a full verification pass. Smith has not begun.
+All rubrics in `.scratch/TauCetiReview/rubrics` were reviewed. Source fidelity and nonvacuity were
+independently checked; no duplicate declaration was found; WFS §2.1.2 and the accessible MC §4.2.1
+form are intentionally more general; Quillen projections remain explicit lemmas by necessity; files
+use their natural topic homes and documentation no longer contains roadmap-process text. Q1–Q5 are
+recorded per target above. The Q3 smallness point for the elementary MC §4.2.1 convenience theorem
+remains `declined`, as documented; no counterexample or stronger justification is invented.
+
+## MC §4.2.2 — Smith recognition theorem
+
+- State: in progress in run `smxrfwxxq` (two members, 400 steps each, 16 hours).
+- Exact target: the `exists_modelCategory_of_smith` statement in Suggested.lean, plus a direct lemma
+  for the roadmap fibration formula `(I.rlp.llp ⊓ W).rlp`.
+- Directions: direct Beke Lemmas 1.8–1.9 and an independent reuse-first/alternate proof decomposition.
+- Sources actually opened and read: Beke Theorem 1.7, Lemmas 1.8–1.9; HTT Proposition A.2.6.10.
+  Mathlib's presentable, orthogonal-reflection and small-object APIs were searched for an existing
+  dense-generating-set theorem; none was found.
+- No proof, build, axiom result, or blocked status is claimed yet.
