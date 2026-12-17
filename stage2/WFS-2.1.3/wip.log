@@ -1,36 +1,58 @@
-.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:47:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
-  HasColimit G
+.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:282:49: error: unsolved goals
+C : Type u
+inst✝³ : Category.{v, u} C
+ι : Type w
+inst✝² : Small.{w, w} ι
+A B : ι → C
+f : (i : ι) → A i ⟶ B i
+inst✝¹ : LocallySmall.{w, v, u} C
+inst✝ : HasColimitsOfSize.{w, w, v, u} C
+X : ι → C
+π π' : Arrow C
+τ : π ⟶ π'
+x : FunctorObjIndex f π.hom
+⊢ Sigma.ι (fun x => X x.i) x ≫
+      ({ hom := Sigma.desc fun i => Sigma.desc fun x => Sigma.ι (fun p => X p.fst) ⟨i, x⟩,
+              inv := Sigma.desc fun x => Sigma.ι (fun x_1 => X x.fst) x.snd ≫ Sigma.ι (fun i => ∐ fun x => X i) x.fst,
+              hom_inv_id := ⋯, inv_hom_id := ⋯ } ≪≫
+            {
+              hom :=
+                Sigma.map'
+                  (fun z =>
+                    { i := z.fst, t := Arrow.Hom.left ((equivShrink (Arrow.mk (f z.fst) ⟶ π)).symm z.snd),
+                      b := Arrow.Hom.right ((equivShrink (Arrow.mk (f z.fst) ⟶ π)).symm z.snd), w := ⋯ })
+                  fun j => 𝟙 (X j.fst),
+              inv :=
+                Sigma.map' (fun x => ⟨x.i, (equivShrink (Arrow.mk (f x.i) ⟶ π)) (Arrow.homMk x.t x.b ⋯)⟩) fun k =>
+                  eqToHom ⋯,
+              hom_inv_id := ⋯, inv_hom_id := ⋯ }).inv ≫
+        (sigmaObjIso (fun i => shrinkCoyoneda.{w, v, max u v}.obj (Opposite.op (Arrow.mk (f i))) ⋙ sigmaConst.obj (X i))
+              π).inv ≫
+          (∐ fun i => shrinkCoyoneda.{w, v, max u v}.obj (Opposite.op (Arrow.mk (f i))) ⋙ sigmaConst.obj (X i)).map τ ≫
+            (sigmaObjIso
+                  (fun i => shrinkCoyoneda.{w, v, max u v}.obj (Opposite.op (Arrow.mk (f i))) ⋙ sigmaConst.obj (X i))
+                  π').hom ≫
+              ({ hom := Sigma.desc fun i => Sigma.desc fun x => Sigma.ι (fun p => X p.fst) ⟨i, x⟩,
+                    inv :=
+                      Sigma.desc fun x => Sigma.ι (fun x_1 => X x.fst) x.snd ≫ Sigma.ι (fun i => ∐ fun x => X i) x.fst,
+                    hom_inv_id := ⋯, inv_hom_id := ⋯ } ≪≫
+                  {
+                    hom :=
+                      Sigma.map'
+                        (fun z =>
+                          { i := z.fst, t := Arrow.Hom.left ((equivShrink (Arrow.mk (f z.fst) ⟶ π')).symm z.snd),
+                            b := Arrow.Hom.right ((equivShrink (Arrow.mk (f z.fst) ⟶ π')).symm z.snd), w := ⋯ })
+                        fun j => 𝟙 (X j.fst),
+                    inv :=
+                      Sigma.map' (fun x => ⟨x.i, (equivShrink (Arrow.mk (f x.i) ⟶ π')) (Arrow.homMk x.t x.b ⋯)⟩)
+                        fun k => eqToHom ⋯,
+                    hom_inv_id := ⋯, inv_hom_id := ⋯ }).hom =
+    Sigma.ι (fun x => X x.i) { i := x.i, t := x.t ≫ Arrow.Hom.left τ, b := x.b ≫ Arrow.Hom.right τ, w := ⋯ }
+.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:289:6: warning: This simp argument is unused:
+  Sigma.reindex
 
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:59:39: error(lean.synthInstanceFailed): failed to synthesize instance of type class
-  HasColimit G
+Hint: Omit it from the simp argument list.
+  [apply] simp [cellCoproductObjIso, cellCoproduct, squareRepresentable, squaresEquiv, squareCoproduct,
+    FunctorObjIndex.map, sigmaSigmaIso, Sigma.whiskerEquiv, Iso.trans_inv, Iso.trans_hom, Category.assoc]
 
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:61:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class
-  HasColimit G
-
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:63:33: error(lean.synthInstanceFailed): failed to synthesize instance of type class
-  HasColimit G
-
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:74:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
-  HasColimit G
-
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:75:40: error(lean.synthInstanceFailed): failed to synthesize instance of type class
-  HasColimit G
-
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:86:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
-  HasColimit G
-
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:101:2: error: failed to synthesize
-  IsIso (colimit.post G (colimit F))
-
-Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
-.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:110:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
-  (colimit.cocone F).pt.IsCardinalAccessible κ
-
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

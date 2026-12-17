@@ -8,6 +8,7 @@ module
 public import Mathlib.CategoryTheory.SmallObject.Basic
 public import Mathlib.CategoryTheory.Presentable.SharplyLT.Lemmas
 public import Mathlib.CategoryTheory.Presentable.Comma
+public import Mathlib.CategoryTheory.Comma.LocallySmall
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Products
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks
 public import Mathlib.CategoryTheory.Limits.Fubini
@@ -43,76 +44,253 @@ universe v₁ v₂ v₃ u₁ u₂ u₃
 variable {D : Type u₁} [Category.{v₁} D] {E : Type u₂} [Category.{v₂} E]
   {K : Type u₃} [Category.{v₃} K] (F : K ⥤ D ⥤ E)
 
-#check @HasColimitsOfShape
-#check @HasColimitsOfShape.has_colimit
-example {J : Type w} [SmallCategory J] [HasColimitsOfShape J E] (G : J ⥤ D) :
-    HasColimit G := inferInstance
-
-/-- The two-variable diagram obtained by evaluating a diagram of functors after a fixed
-functor. This is used to express interchange of the two colimits explicitly. -/
-def Functor.precompDiagram {J : Type w} [SmallCategory J] (G : J ⥤ D) : K ⥤ J ⥤ E :=
-  F ⋙ (Functor.whiskeringLeft J D E).obj G
-
 /-- The isomorphism induced by preservation of a colimit at each vertex of a diagram of
 functors. -/
-noncomputable def Functor.colimitPreservePointIso {J : Type w} [SmallCategory J]
-    [HasColimitsOfShape J E] [HasColimitsOfShape K E] (G : J ⥤ D)
+noncomputable def Functor.colimitPreservePointIso {J : Type w} [Category.{w} J]
+    (G : J ⥤ D) [HasColimit G] [HasColimitsOfShape.{w, w} J E] [HasColimitsOfShape K E]
     [∀ k, PreservesColimit G (F.obj k)] :
     colimit (F ⋙ (evaluation D E).obj (colimit G)) ≅
-      colimit (Functor.precompDiagram F G ⋙ colim) := by
+      colimit ((F ⋙ (Functor.whiskeringLeft J D E).obj G) ⋙ colim) := by
   let e : F ⋙ (evaluation D E).obj (colimit G) ≅
-      Functor.precompDiagram F G ⋙ colim :=
+      (F ⋙ (Functor.whiskeringLeft J D E).obj G) ⋙ colim :=
     NatIso.ofComponents (fun k ↦ preservesColimitIso (F.obj k) G) (by
       intro k k' φ
+      rw [← cancel_epi (preservesColimitIso (F.obj k) G).inv]
       apply colimit.hom_ext
       intro j
-      simp [Functor.precompDiagram, preservesColimitIso_hom_ι])
+      simp [ι_preservesColimitIso_hom])
   exact HasColimit.isoOfNatIso e
 
+/-- The last interchange step, from the pointwise colimit of the precomposed diagram to
+the colimit of the composite diagram. -/
+noncomputable def Functor.colimitPointwiseIso {J : Type w} [Category.{w} J]
+    [HasColimitsOfShape.{w, w} J E] [HasColimitsOfShape K E] (G : J ⥤ D) :
+    colimit ((F ⋙ (Functor.whiskeringLeft J D E).obj G).flip ⋙ colim) ≅
+      colimit (G ⋙ colimit F) :=
+  HasColimit.isoOfNatIso
+    ((colimitFlipIsoCompColim (F ⋙ (Functor.whiskeringLeft J D E).obj G).flip).symm ≪≫
+      colimitCompWhiskeringLeftIsoCompColimit F G)
+
 /-- Interchange of a pointwise colimit of functors with a colimit in their common source. -/
-noncomputable def Functor.colimitPostIso {J : Type w} [SmallCategory J]
-    [HasColimitsOfShape J E] [HasColimitsOfShape K E] (G : J ⥤ D)
+noncomputable def Functor.colimitPostIso {J : Type w} [Category.{w} J]
+    (G : J ⥤ D) [HasColimit G] [HasColimitsOfShape.{w, w} J E] [HasColimitsOfShape K E]
     [∀ k, PreservesColimit G (F.obj k)] :
     (colimit F).obj (colimit G) ≅ colimit (G ⋙ colimit F) :=
   colimitObjIsoColimitCompEvaluation F (colimit G) ≪≫
     Functor.colimitPreservePointIso F G ≪≫
-    (colimitFlipCompColimIsoColimitCompColim (Functor.precompDiagram F G)).symm ≪≫
-    HasColimit.isoOfNatIso
-      ((colimitFlipIsoCompColim (Functor.precompDiagram F G).flip).symm ≪≫
-        colimitCompWhiskeringLeftIsoCompColimit F G)
+    (colimitFlipCompColimIsoColimitCompColim ((F ⋙ (Functor.whiskeringLeft J D E).obj G))).symm ≪≫
+    Functor.colimitPointwiseIso F G
 
 /-- The interchange isomorphism is the canonical comparison morphism. -/
-lemma Functor.colimitPostIso_hom {J : Type w} [SmallCategory J]
-    [HasColimitsOfShape J E] [HasColimitsOfShape K E] (G : J ⥤ D)
+lemma Functor.colimitPostIso_hom {J : Type w} [Category.{w} J]
+    (G : J ⥤ D) [HasColimit G] [HasColimitsOfShape.{w, w} J E] [HasColimitsOfShape K E]
     [∀ k, PreservesColimit G (F.obj k)] :
-    colimit.post G (colimit F) = (Functor.colimitPostIso F G).hom := by
+    colimit.post G (colimit F) = (Functor.colimitPostIso F G).inv := by
+  rw [← cancel_mono (Functor.colimitPostIso F G).hom]
+  simp only [Iso.inv_hom_id]
   apply colimit.hom_ext
   intro j
-  simp [Functor.colimitPostIso, Functor.colimitPreservePointIso, Functor.precompDiagram,
-    colimitCompWhiskeringLeftIsoCompColimit]
+  simp [Functor.colimitPostIso, Functor.colimitPreservePointIso]
+  rw [← colimit_map_colimitObjIsoColimitCompEvaluation_hom_assoc]
+  rw [← cancel_mono (Functor.colimitPointwiseIso F G).inv]
+  simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id]
+  simp [Functor.colimitPointwiseIso, colimitCompWhiskeringLeftIsoCompColimit]
+  rw [← cancel_mono (colimitFlipCompColimIsoColimitCompColim
+    (F ⋙ (Functor.whiskeringLeft J D E).obj G)).hom]
+  simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
+  rw [← cancel_mono (Functor.colimitPreservePointIso F G).inv]
+  apply colimit.hom_ext
+  intro k
+  simp [Functor.flip_flip]
+  rw [colimitFlipCompColimIsoColimitCompColim_ι_ι_hom_assoc]
+  simp
 
 /-- A pointwise colimit of `κ`-accessible functors is `κ`-accessible. This is a candidate for
 `Mathlib.CategoryTheory.Presentable.Basic`. -/
 lemma Functor.isCardinalAccessible_colimit (κ : Cardinal.{w}) [Fact κ.IsRegular]
-    [HasColimitsOfShape K E] [∀ k, (F.obj k).IsCardinalAccessible κ] :
+    [HasColimitsOfShape K E] [HasColimitsOfSize.{w, w} E]
+    [∀ k, (F.obj k).IsCardinalAccessible κ] :
     (colimit F).IsCardinalAccessible κ := by
   refine ⟨fun J _ _ ↦ ⟨fun {G} ↦ ?_⟩⟩
   have (k : K) := Functor.preservesColimitsOfShape_of_isCardinalAccessible (F.obj k) κ J
   apply PreservesColimit.mk'
   intro hG
-  apply preservesColimit_of_isIso_post
-  rw [Functor.colimitPostIso_hom]
-  infer_instance
+  have : IsIso (colimit.post G (colimit F)) := by
+    rw [Functor.colimitPostIso_hom]
+    infer_instance
+  exact preservesColimit_of_isIso_post (G := colimit F) (F := G)
 
 /-- Any colimit cocone of `κ`-accessible functors has a `κ`-accessible point. -/
 lemma Functor.isCardinalAccessible_of_isColimit {c : Cocone F} (hc : IsColimit c)
-    (κ : Cardinal.{w}) [Fact κ.IsRegular] [HasColimitsOfShape K E]
+    (κ : Cardinal.{w}) [Fact κ.IsRegular] [HasColimitsOfShape K E] [HasColimitsOfSize.{w, w} E]
     [∀ k, (F.obj k).IsCardinalAccessible κ] : c.pt.IsCardinalAccessible κ := by
-  let _ := Functor.isCardinalAccessible_colimit F κ
-  exact Functor.isCardinalAccessible_of_natIso
+  have : (colimit F).IsCardinalAccessible κ := Functor.isCardinalAccessible_colimit F κ
+  exact Functor.isCardinalAccessible_of_natIso (F := colimit F) (G := c.pt)
     (hc.coconePointUniqueUpToIso (colimit.isColimit F)).symm κ
 
 end AccessibleColimits
 
+section SquareRepresentables
+
+variable (κ : Cardinal.{w}) [Fact κ.IsRegular] [IsCardinalAccessibleCategory.{w} C κ]
+
+/-- Shrinking a covariant representable to universe `w` preserves its accessibility class. -/
+lemma isCardinalAccessible_shrinkCoyoneda_obj (X : C) [IsCardinalPresentable X κ] :
+    (shrinkCoyoneda.{w}.obj (op X)).IsCardinalAccessible κ := by
+  have h₁ : (coyoneda.obj (op X) ⋙ uliftFunctor.{w, v}).IsCardinalAccessible κ :=
+    inferInstance
+  have h₂ := Functor.isCardinalAccessible_of_natIso
+    (shrinkCoyonedaObjCompUliftFunctorIso.{w, v} (op X)).symm κ
+  refine ⟨fun J _ _ ↦ ?_⟩
+  have := Functor.preservesColimitsOfShape_of_isCardinalAccessible
+    (shrinkCoyoneda.{w}.obj (op X) ⋙ uliftFunctor.{v, w}) κ J
+  exact preservesColimitsOfShape_of_reflects_of_preserves _ uliftFunctor.{v, w}
+
+/-- An arrow is presentable when its source and target are presentable. -/
+lemma isCardinalPresentable_arrowMk {X Y : C} (f : X ⟶ Y)
+    [IsCardinalPresentable X κ] [IsCardinalPresentable Y κ] :
+    IsCardinalPresentable (Arrow.mk f) κ :=
+  (Comma.isCardinalPresentable_iff κ (Arrow.mk f)).2
+    ⟨inferInstanceAs (IsCardinalPresentable X κ),
+      inferInstanceAs (IsCardinalPresentable Y κ)⟩
+
+end SquareRepresentables
+
+section OneStep
+
+universe uι
+
+variable {ι : Type w} [Small.{w} ι] {A B : ι → C} (f : ∀ i, A i ⟶ B i)
+  [LocallySmall.{w} C] [HasColimitsOfSize.{w, w} C]
+
+/-- Arrow categories inherit local smallness from the base category. The specialized instance is
+needed because `Arrow C` is not unfolded by instance synthesis to `Comma (𝟭 C) (𝟭 C)`. -/
+instance arrow_locallySmall : LocallySmall.{w} (Arrow C) :=
+  inferInstanceAs (LocallySmall.{w} (Comma (𝟭 C) (𝟭 C)))
+
+/-- A small-model representable for arrows from one generator to a variable arrow. -/
+noncomputable def squareRepresentable (i : ι) : Arrow C ⥤ Type w :=
+  shrinkCoyoneda.{w}.obj (op (Arrow.mk (f i)))
+
+/-- The coproduct of copies of a family of objects indexed by shrunken square types. -/
+noncomputable def cellCoproduct (X : ι → C) : Arrow C ⥤ C :=
+  ∐ fun i : ι ↦ squareRepresentable f i ⋙
+    sigmaConst.{w}.obj (X i)
+
+/-- Square types are `w`-small, so `w`-cocomplete categories have coproducts indexed by them. -/
+noncomputable instance hasColimitsOfShape_functorObjIndex (π : Arrow C) :
+    HasColimitsOfShape (Discrete (FunctorObjIndex f π.hom)) C := by
+  let _ : Small.{w} (FunctorObjIndex f π.hom) := inferInstance
+  exact hasColimitsOfShape_of_equivalence (Discrete.equivalence (equivShrink.{w} _)).symm
+
+namespace FunctorObjIndex
+
+omit [Small.{w} ι] [LocallySmall.{w} C] [HasColimitsOfSize.{w, w} C] in
+/-- Equality of square indices is determined by their generator and boundary maps. -/
+lemma ext {π : Arrow C} {i : ι} {t₁ t₂ : A i ⟶ π.left} {b₁ b₂ : B i ⟶ π.right}
+    {w₁ : t₁ ≫ π.hom = f i ≫ b₁} {w₂ : t₂ ≫ π.hom = f i ≫ b₂}
+    (ht : t₁ = t₂) (hb : b₁ = b₂) :
+    (FunctorObjIndex.mk i t₁ b₁ w₁ : FunctorObjIndex f π.hom) =
+      FunctorObjIndex.mk i t₂ b₂ w₂ := by
+  subst ht
+  subst hb
+  rfl
+
+/-- Postcomposition of an arrow morphism with a commutative square. -/
+abbrev map {π π' : Arrow C} (τ : π ⟶ π') (x : FunctorObjIndex f π.hom) :
+    FunctorObjIndex f π'.hom :=
+  FunctorObjIndex.mk x.i (x.t ≫ τ.left) (x.b ≫ τ.right) (by simp)
+
+omit [Small.{w} ι] [LocallySmall.{w} C] [HasColimitsOfSize.{w, w} C] in
+@[simp]
+lemma map_id {π : Arrow C} (x : FunctorObjIndex f π.hom) : map f (𝟙 π) x = x := by
+  apply FunctorObjIndex.ext <;> simp
+
+omit [Small.{w} ι] [LocallySmall.{w} C] [HasColimitsOfSize.{w, w} C] in
+lemma map_comp {π π' π'' : Arrow C} (τ : π ⟶ π') (τ' : π' ⟶ π'')
+    (x : FunctorObjIndex f π.hom) :
+    map f τ' (map f τ x) = map f (τ ≫ τ') x := by
+  apply FunctorObjIndex.ext <;> simp [map, Category.assoc]
+
+end FunctorObjIndex
+
+/-- The coproduct underlying either vertex of `SmallObject.functorObj`, bundled as a functor. -/
+noncomputable abbrev squareCoproduct (X : ι → C) : Arrow C ⥤ C where
+  obj π := ∐ fun x : FunctorObjIndex f π.hom ↦ X x.i
+  map {π π'} (τ : π ⟶ π') := Sigma.map' (FunctorObjIndex.map f τ)
+    (fun x : FunctorObjIndex f π.hom ↦ 𝟙 (X x.i))
+  map_id π := by
+    have h : FunctorObjIndex.map f (𝟙 π) = id := funext (FunctorObjIndex.map_id f)
+    convert Sigma.map'_id_id (f := fun x : FunctorObjIndex f π.hom ↦ X x.i) using 1
+    congr 1
+  map_comp {π π' π''} τ τ' := by
+    have h : FunctorObjIndex.map f (τ ≫ τ') = FunctorObjIndex.map f τ' ∘ FunctorObjIndex.map f τ := by
+      funext x
+      exact (FunctorObjIndex.map_comp f τ τ' x).symm
+    convert (Sigma.map'_comp_map' (f := fun x : FunctorObjIndex f π''.hom ↦ X x.i)
+      (g := fun x : FunctorObjIndex f π'.hom ↦ X x.i)
+      (h := fun x : FunctorObjIndex f π.hom ↦ X x.i)
+      (FunctorObjIndex.map f τ') (FunctorObjIndex.map f τ) (fun _ ↦ 𝟙 _) (fun _ ↦ 𝟙 _)).symm
+    simp
+
+/-- The source coproduct is definitionally the one in Mathlib's one-step construction. -/
+lemma squareCoproduct_map_eq_functorMapSrc {π π' : Arrow C} (τ : π ⟶ π') :
+    (squareCoproduct f A).map τ = functorMapSrc f τ := rfl
+
+/-- The target coproduct is definitionally the one in Mathlib's one-step construction. -/
+lemma squareCoproduct_map_eq_functorMapTgt {π π' : Arrow C} (τ : π ⟶ π') :
+    (squareCoproduct f B).map τ = functorMapTgt f τ := rfl
+
+/-- The type of shrunken arrows from the generators to `π` is equivalent to the square-index
+ type used by the small-object construction. -/
+noncomputable def squaresEquiv (π : Arrow C) :
+    (Σ i : ι,
+      Shrink.{w} (Arrow.mk (f i) ⟶ π)) ≃
+      FunctorObjIndex f π.hom where
+  toFun z :=
+    let g := (equivShrink _).symm z.2
+    { i := z.1, t := g.left, b := g.right, w := g.w }
+  invFun x := ⟨x.i, equivShrink _ (Arrow.homMk x.t x.b x.w)⟩
+  left_inv z := by
+    rcases z with ⟨i, h⟩
+    obtain ⟨h, rfl⟩ := (equivShrink _).surjective h
+    cases h
+    dsimp
+    congr 1
+    apply_fun (equivShrink.{w, v} (Arrow.mk (f i) ⟶ π)).symm
+    simp only [Equiv.symm_apply_apply]
+    apply Arrow.hom_ext <;> simp
+  right_inv x := by
+    cases x
+    apply FunctorObjIndex.ext <;> simp only [Equiv.symm_apply_apply,
+      Arrow.homMk_left, Arrow.homMk_right]
+
+/-- Evaluation of the accessibility-friendly coproduct is isomorphic to the coproduct used
+by Mathlib's one-step construction. -/
+noncomputable def cellCoproductObjIso (X : ι → C) (π : Arrow C) :
+    (cellCoproduct f X).obj π ≅ ∐ fun x : FunctorObjIndex f π.hom ↦ X x.i :=
+  sigmaObjIso (fun i : ι ↦ squareRepresentable f i ⋙
+      sigmaConst.{w}.obj (X i)) π ≪≫
+    sigmaSigmaIso (fun i : ι ↦
+        Shrink.{w} (Arrow.mk (f i) ⟶ π))
+      (fun i _ ↦ X i) ≪≫
+    Sigma.whiskerEquiv (squaresEquiv f π) (fun z ↦ Iso.refl (X z.1))
+
+/-- The accessibility-friendly and original coproducts are naturally isomorphic. -/
+noncomputable def cellCoproductIso (X : ι → C) :
+    cellCoproduct f X ≅ squareCoproduct f X :=
+  NatIso.ofComponents (cellCoproductObjIso f X) (by
+    intro π π' τ
+    rw [← cancel_epi (cellCoproductObjIso f X π).inv]
+    apply Sigma.hom_ext
+    intro x
+    simp [cellCoproductObjIso, cellCoproduct, squareRepresentable, squaresEquiv,
+      squareCoproduct, FunctorObjIndex.map, sigmaSigmaIso, Sigma.whiskerEquiv,
+      Sigma.reindex, Iso.trans_inv, Iso.trans_hom, Category.assoc])
+
+end OneStep
+
 end SmallObject
 end CategoryTheory
+
+
