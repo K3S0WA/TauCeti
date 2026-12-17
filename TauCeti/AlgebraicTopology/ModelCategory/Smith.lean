@@ -264,7 +264,7 @@ lemma llp_rlp_eq_inf_of_isDenseBetween [HasCoproducts.{w} C]
   have hd' : W ⊓ J.rlp ≤ I.rlp := inf_rlp_le_rlp_of_isDenseBetween hd
   have hJsat' : J.rlp.llp ≤ W ⊓ I.rlp.llp := by simpa only [inf_comm] using hJsat
   have hrev : W ⊓ I.rlp.llp ≤ J.rlp.llp :=
-    inf_llp_le_llp_of_inf_rlp_le_rlp W I J (hJsat'.trans inf_le_left) hd'
+    inf_llp_rlp_le_llp_rlp_of_inf_rlp_le_rlp W I J (hJsat'.trans inf_le_left) hd'
   exact le_antisymm hJsat ((inf_comm I.rlp.llp W).le.trans hrev)
 
 end CategoryTheory.MorphismProperty
