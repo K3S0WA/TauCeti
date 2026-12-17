@@ -1,22 +1,23 @@
-# Stage 2target ownership and current AL/WFS work — 2026-12-17T15:05:20+00:00
+# Stage 2 hourly AL/WFS state — 2026-12-17T15:08:18+00:00
 
-## AL §1.1.1: taken by others
+## Active targets and unverified drafts
 
-`TauCeti/CategoryTheory/ObjectProperty/CardinalInd.lean` already implements all four target clauses
-and is in `programme` history as `c8ce5e1dee` (upstream PR #59460). We reused and verified this
-existing API on a concrete natural-number membership witness instead of creating a duplicate.
-The aggregate member audit and source STATEMENT/REPORT are stored in `stage2/AL-1.1.1/` only;
-do not integrate that theorem into TauCeti or claim a new target commit.
+- AL §1.1.2 (`smxrox4pk`) is still active with no Lean file yet: λ≤κ regular cardinal chain and
+  filtered-colimit preservation. Do not assume a theorem from search notes.
+- WFS §2.1.3 (`smxrof9ox`) has an exact named llp_rlpFactorizationData plan in
+  `stage2/WFS-2.1.3/STATEMENT.md`. The current draft `AccessibleMiddleObject.lean` has auxiliary
+  colimit lemmas but fails HasColimit synthesis, colimit interchange isomorphism, colimit.post and
+  κ-accessibility instance steps. Its full current `wip.log` is included for diagnosis. It is not
+  an accepted proof.
+- Existing completed coproduct `ce35e5ec7b` and Smith `48aef34ecb` remain verified by complete
+  receipt `24ba3e577499-20261217T144106-abs3f3mt`.
+- Temporary verification worktrees were removed. Current target sources stay only on programme;
+  failed drafts belong on `wip`.
 
-## Active targets
+## Next actions
 
-- AL §1.1.2 (`smxrox4pk`): λ-chain existence and filtered-colimit preservation, regular λ≤κ.
-- WFS §2.1.3 (`smxrof9ox`): accessible middle-object functor for SOA-generated WFS.
-- Both are unaccepted. Smith is `48aef34ecb`; its final receipt is
-  `24ba3e577499-20261217T144106-abs3f3mt` in the Tau Ceti verify cache.
-
-## Process checkpoint
-
-MISTAKES.md includes the duplicate-discovery lesson. Before every target, check current Mathlib,
-upstream TauCeti implementation and history, open PRs, and open Intentions. Then respect roadmap
-dependency order. No new target commit should be made for AL §1.1.1.
+1. Read statements before proof; do not accept any partial auxiliary accessibility lemma as WFS
+   §2.1.3. If two formulations fail, write HELP.md with a compiling sorry-outline instead of
+   lengthening tactic repairs.
+2. Copy AL and WFS changes and logs every hour. Rebuild main only when no run is active.
+3. Then independent statement interpretation, target commits, and fresh isolated verification.

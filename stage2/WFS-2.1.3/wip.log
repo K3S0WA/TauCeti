@@ -1,0 +1,36 @@
+.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:47:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HasColimit G
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:59:39: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HasColimit G
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:61:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HasColimit G
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:63:33: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HasColimit G
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:74:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HasColimit G
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:75:40: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HasColimit G
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:86:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HasColimit G
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:101:2: error: failed to synthesize
+  IsIso (colimit.post G (colimit F))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+.ultramath/smxrof9ox/m2/AccessibleMiddleObject.lean:110:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (colimit.cocone F).pt.IsCardinalAccessible κ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
