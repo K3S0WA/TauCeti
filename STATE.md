@@ -1,29 +1,29 @@
-# Stage 1 final recovery state — 2026-12-17T12:35:23+00:00
+# Stage 2 recovery state — 2026-12-17T14:12:07+00:00
 
-Stage 1 is closed. Stage 2 has not begun and all reminders are to be cancelled after this push.
+## Rules and history
 
-## Outcome
+- `progress/RULES.md` and `progress/MISTAKES.md` on `programme` are authoritative for Stage 2.
+  Five reminder series are active. Stage 2 ordering starts with Smith, then follows the roadmap.
+- Corrected remote model-category-recognition at `ec0f25b7` was merged to `programme` at
+  `0dcfbf8767`; do not edit that separate branch. Its hypotheses are weaker than the old local version.
 
-- WFS §1.1.1, MC §2.1.1, WFS §2.1.1 (local NOT FOR SUBMISSION), WFS §2.1.2, and MC §4.2.1 are
-  proved, built and independently statement checked on `programme`.
-- MC §4.2.1's public constructor/eliminator API is repaired and itself independently statement
-  checked; downstream no-import-all regression passed.
-- MC §4.2.2 is blocked after the HTT route, conditional density/retract route and transfinite
-  coproduct-chain route. There is no Smith theorem or library file on `programme`.
-- Final report: `stage1/REPORT_STAGE_1.md`. Exact proof targets, new definitions, checks, target
-  times and blocker details are there. Smith failure evidence is in `stage1/MC-4.2.2/`.
+## Active first batch `smxrn12e9`
 
-## Final verification
+- `stage2/prerequisites/CoproductSaturation.lean` builds with pinned Lean and repository style checks.
+  It supplies monotone-step and eventually-constant-functor coproduct saturation without the old
+  eqToHom chain. Direction A is independently polishing it as a standalone replacement.
+- Direction B is using `../repo-wip/stage1/MC-4.2.2/m2/Smith.lean` and corrected recognition to
+  produce a named Smith model structure, all class lemmas including trivial (co)fibrations and
+  fibrations, then the exact existence corollary. No old CoproductSaturation section or extra
+  coproduct hypothesis is permitted.
+- Both are unaccepted. No Smith declaration is on `programme` yet. Do not build or switch branches
+  in the main checkout while the run is active.
 
-Full isolated verifier `jmxrj7jeh` printed ALL LOCAL CHECKS PASS. Complete receipt:
-`7fa7f5625be3-20261217T122438-q922tue3/receipt.json`. Precheck, caches, build 120s, test 39s,
-lint 284s, module-system and local-source checks passed; 55 declarations had zero axiom violations.
-The tested TauCeti tree exactly matches programme at `ee5507a78c`. This covers the later API repair.
-The branch's final report commit is `3fd80de773`, normalized evidence follow-up `655673cfe9`.
+## Next recovery actions
 
-## Future recovery only
-
-Do not start Stage 2 automatically. Replace WFS §2.1.1's local proof with upstream PR #59133 after it
-lands. A future Smith retry needs the missing arbitrary-small-coproduct closure and complete
-successor/transfinite-chain proofs. No counterexample to the roadmap statement was found, and no
-conditional assembly was promoted to the target. The isolated verification worktree can be removed.
+1. Judge A and B independently by exact declarations, kernel output, allowed axioms, API docs and
+   Section 3 named-data rule. Accept no existence-only substitute or new coproduct assumption.
+2. Put coproduct lemma in its own commit; Smith in another. Copy any revised member file into wip
+   before committing to programme. Stage 1's local WFS §2.1.1 remains not for submission.
+3. If two formulations fail, write progress/HELP.md with the words proof, compiling sorry-outline
+   and failures; do not repeat tactic repairs endlessly or restart identical runs.
