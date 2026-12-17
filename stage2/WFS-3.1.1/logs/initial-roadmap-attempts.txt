@@ -1,0 +1,5 @@
+roadmaps: 1214 total, 2 matching 'weak factorization' — browse all at https://taucetiproject.org/structure.html and https://taucetiproject.org/atlas/
+- ToricWeakFactorization: weak factorization of regular fans and regular cone complexes (6 open target(s))
+- WeakFactorizationOfBirationalMaps: weak factorization of birational maps (1 open target(s))
+roadmaps: 1214 total, 0 matching 'WeakFactorizationSystems' — browse all at https://taucetiproject.org/structure.html and https://taucetiproject.org/atlas/
+No roadmap matched 'WeakFactorizationSystems'; rerun `areas` without a query to browse all.

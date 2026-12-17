@@ -1,0 +1,22 @@
+{
+  "intention-WFS": {
+    "query": "repo:TauCetiProject/TauCetiRoadmap is:issue is:open label:intention \"WeakFactorizationSystems\"",
+    "response": {
+      "incomplete_results": false,
+      "items": [],
+      "search_type": "lexical",
+      "total_count": 0
+    },
+    "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCetiRoadmap+is%3Aissue+is%3Aopen+label%3Aintention+%22WeakFactorizationSystems%22&per_page=50"
+  },
+  "intention-lFun": {
+    "query": "repo:TauCetiProject/TauCetiRoadmap is:issue is:open label:intention \"lFun\"",
+    "response": {
+      "incomplete_results": false,
+      "items": [],
+      "search_type": "lexical",
+      "total_count": 0
+    },
+    "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCetiRoadmap+is%3Aissue+is%3Aopen+label%3Aintention+%22lFun%22&per_page=50"
+  }
+}

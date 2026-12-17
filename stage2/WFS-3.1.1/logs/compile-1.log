@@ -1,0 +1,220 @@
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:62:0: error: Not a definitional equality: the left-hand side
+  F.lFun.obj f
+is not definitionally equal to the right-hand side
+  Arrow.mk (F.i.app f)
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:65:0: error: Not a definitional equality: the left-hand side
+  (F.lFun.obj f).left
+is not definitionally equal to the right-hand side
+  f.left
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:68:0: error: Not a definitional equality: the left-hand side
+  (F.lFun.obj f).right
+is not definitionally equal to the right-hand side
+  F.Z.obj f
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:72:58: error: Type mismatch
+  F.i.app f
+has type
+  Arrow.leftFunc.obj f ⟶ F.Z.obj f
+but is expected to have type
+  (F.lFun.obj f).left ⟶ (F.lFun.obj f).right
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  lFun ↦ 14
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:71:2: error: Cannot add `simp` attribute to `lFun_obj_hom`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:75:74: error: Type mismatch
+  Arrow.Hom.left φ
+has type
+  f.left ⟶ g.left
+but is expected to have type
+  (F.lFun.obj f).left ⟶ (F.lFun.obj g).left
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  lFun ↦ 8
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:74:2: error: Cannot add `simp` attribute to `lFun_map_left`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:79:29: error: Type mismatch
+  F.Z.map φ
+has type
+  F.Z.obj f ⟶ F.Z.obj g
+but is expected to have type
+  (F.lFun.obj f).right ⟶ (F.lFun.obj g).right
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  lFun ↦ 4
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:77:2: error: Cannot add `simp` attribute to `lFun_map_right`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:81:0: error: Not a definitional equality: the left-hand side
+  F.rFun.obj f
+is not definitionally equal to the right-hand side
+  Arrow.mk (F.p.app f)
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:84:0: error: Not a definitional equality: the left-hand side
+  (F.rFun.obj f).left
+is not definitionally equal to the right-hand side
+  F.Z.obj f
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:87:0: error: Not a definitional equality: the left-hand side
+  (F.rFun.obj f).right
+is not definitionally equal to the right-hand side
+  f.right
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:91:58: error: Type mismatch
+  F.p.app f
+has type
+  F.Z.obj f ⟶ Arrow.rightFunc.obj f
+but is expected to have type
+  (F.rFun.obj f).left ⟶ (F.rFun.obj f).right
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  rFun ↦ 4
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:90:2: error: Cannot add `simp` attribute to `rFun_obj_hom`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:95:28: error: Type mismatch
+  F.Z.map φ
+has type
+  F.Z.obj f ⟶ F.Z.obj g
+but is expected to have type
+  (F.rFun.obj f).left ⟶ (F.rFun.obj g).left
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  rFun ↦ 4
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:93:2: error: Cannot add `simp` attribute to `rFun_map_left`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:98:76: error: Type mismatch
+  Arrow.Hom.right φ
+has type
+  f.right ⟶ g.right
+but is expected to have type
+  (F.rFun.obj f).right ⟶ (F.rFun.obj g).right
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  rFun ↦ 8
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:97:2: error: Cannot add `simp` attribute to `rFun_map_right`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:101:66: error: Type mismatch
+  𝟙 f.left
+has type
+  f.left ⟶ f.left
+but is expected to have type
+  (F.lFun.obj f).left ⟶ ((𝟭 (Arrow C)).obj f).left
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  lFun ↦ 8
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:100:2: error: Cannot add `simp` attribute to `copoint_app_left`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:104:68: error: Type mismatch
+  F.p.app f
+has type
+  F.Z.obj f ⟶ Arrow.rightFunc.obj f
+but is expected to have type
+  (F.lFun.obj f).right ⟶ ((𝟭 (Arrow C)).obj f).right
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  lFun ↦ 4
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:103:2: error: Cannot add `simp` attribute to `copoint_app_right`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:107:62: error: Type mismatch
+  F.i.app f
+has type
+  Arrow.leftFunc.obj f ⟶ F.Z.obj f
+but is expected to have type
+  ((𝟭 (Arrow C)).obj f).left ⟶ (F.rFun.obj f).left
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  rFun ↦ 4
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:106:2: error: Cannot add `simp` attribute to `point_app_left`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:110:64: error: Type mismatch
+  𝟙 f.right
+has type
+  f.right ⟶ f.right
+but is expected to have type
+  ((𝟭 (Arrow C)).obj f).right ⟶ (F.rFun.obj f).right
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  rFun ↦ 8
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:109:2: error: Cannot add `simp` attribute to `point_app_right`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:117:74: error: Invalid argument name `u` for function `functorialSurjectiveInjectiveFactorizationData`
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:118:16: error: Invalid argument name `C` for function `Arrow.mk`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `T`: C̵T̲
+  • `X`: C̵X̲
+  • `Y`: C̵Y̲
+  • `f`: C̵f̲
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:117:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Category.{?u.29, ?u.31} (Set PUnit.{?u.31 + 1})
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:117:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Category.{?u.29, ?u.31} (Set PUnit.{?u.31 + 1})
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:118:30: error: Application type mismatch: The argument
+  fun x => PUnit.unit
+has type
+  Bool → PUnit.{?u.24 + 1}
+but is expected to have type
+  ?m.16 ⟶ ?m.17
+in the application
+  Arrow.mk fun x => PUnit.unit
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:123:74: error: Invalid argument name `u` for function `functorialSurjectiveInjectiveFactorizationData`
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:124:16: error: Invalid argument name `C` for function `Arrow.mk`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `T`: C̵T̲
+  • `X`: C̵X̲
+  • `Y`: C̵Y̲
+  • `f`: C̵f̲
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:123:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Category.{?u.29, ?u.31} (Set PUnit.{?u.31 + 1})
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:123:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Category.{?u.29, ?u.31} (Set PUnit.{?u.31 + 1})
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:124:30: error: Application type mismatch: The argument
+  fun x => PUnit.unit
+has type
+  Bool → PUnit.{?u.24 + 1}
+but is expected to have type
+  ?m.16 ⟶ ?m.17
+in the application
+  Arrow.mk fun x => PUnit.unit
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:129:77: error: Invalid argument name `u` for function `functorialSurjectiveInjectiveFactorizationData`
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:130:16: error: Invalid argument name `C` for function `Arrow.mk`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `T`: C̵T̲
+  • `X`: C̵X̲
+  • `Y`: C̵Y̲
+  • `f`: C̵f̲
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:135:75: error: Invalid argument name `u` for function `functorialSurjectiveInjectiveFactorizationData`
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:136:16: error: Invalid argument name `C` for function `Arrow.mk`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `T`: C̵T̲
+  • `X`: C̵X̲
+  • `Y`: C̵Y̲
+  • `f`: C̵f̲

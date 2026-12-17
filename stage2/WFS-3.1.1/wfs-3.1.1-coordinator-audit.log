@@ -1,0 +1,76 @@
+@FunctorialFactorizationData.lFun : {C : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    {L R : CategoryTheory.MorphismProperty C} →
+      L.FunctorialFactorizationData R → CategoryTheory.Functor (CategoryTheory.Arrow C) (CategoryTheory.Arrow C)
+@FunctorialFactorizationData.rFun : {C : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    {L R : CategoryTheory.MorphismProperty C} →
+      L.FunctorialFactorizationData R → CategoryTheory.Functor (CategoryTheory.Arrow C) (CategoryTheory.Arrow C)
+@FunctorialFactorizationData.copoint : {C : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    {L R : CategoryTheory.MorphismProperty C} →
+      (F : L.FunctorialFactorizationData R) → F.lFun ⟶ CategoryTheory.Functor.id (CategoryTheory.Arrow C)
+@FunctorialFactorizationData.point : {C : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    {L R : CategoryTheory.MorphismProperty C} →
+      (F : L.FunctorialFactorizationData R) → CategoryTheory.Functor.id (CategoryTheory.Arrow C) ⟶ F.rFun
+@FunctorialFactorizationData.lFun_obj : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  {L R : CategoryTheory.MorphismProperty C} (F : L.FunctorialFactorizationData R) (f : CategoryTheory.Arrow C),
+  F.lFun.obj f = CategoryTheory.Arrow.mk (F.i.app f)
+@FunctorialFactorizationData.lFun_obj_left : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  {L R : CategoryTheory.MorphismProperty C} (F : L.FunctorialFactorizationData R) (f : CategoryTheory.Arrow C),
+  (F.lFun.obj f).left = f.left
+@FunctorialFactorizationData.lFun_obj_right : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  {L R : CategoryTheory.MorphismProperty C} (F : L.FunctorialFactorizationData R) (f : CategoryTheory.Arrow C),
+  (F.lFun.obj f).right = F.Z.obj f
+@FunctorialFactorizationData.lFun_obj_hom : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  {L R : CategoryTheory.MorphismProperty C} (F : L.FunctorialFactorizationData R) (f : CategoryTheory.Arrow C),
+  (F.lFun.obj f).hom = F.i.app f
+@FunctorialFactorizationData.lFun_map_left : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  {L R : CategoryTheory.MorphismProperty C} (F : L.FunctorialFactorizationData R) {f g : CategoryTheory.Arrow C}
+  (φ : f ⟶ g), CategoryTheory.Arrow.Hom.left (F.lFun.map φ) = CategoryTheory.Arrow.Hom.left φ
+@FunctorialFactorizationData.lFun_map_right : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  {L R : CategoryTheory.MorphismProperty C} (F : L.FunctorialFactorizationData R) {f g : CategoryTheory.Arrow C}
+  (φ : f ⟶ g), CategoryTheory.Arrow.Hom.right (F.lFun.map φ) = F.Z.map φ
+@FunctorialFactorizationData.rFun_obj : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  {L R : CategoryTheory.MorphismProperty C} (F : L.FunctorialFactorizationData R) (f : CategoryTheory.Arrow C),
+  F.rFun.obj f = CategoryTheory.Arrow.mk (F.p.app f)
+@FunctorialFactorizationData.rFun_obj_left : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  {L R : CategoryTheory.MorphismProperty C} (F : L.FunctorialFactorizationData R) (f : CategoryTheory.Arrow C),
+  (F.rFun.obj f).left = F.Z.obj f
+@FunctorialFactorizationData.rFun_obj_right : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  {L R : CategoryTheory.MorphismProperty C} (F : L.FunctorialFactorizationData R) (f : CategoryTheory.Arrow C),
+  (F.rFun.obj f).right = f.right
+@FunctorialFactorizationData.rFun_obj_hom : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  {L R : CategoryTheory.MorphismProperty C} (F : L.FunctorialFactorizationData R) (f : CategoryTheory.Arrow C),
+  (F.rFun.obj f).hom = F.p.app f
+@FunctorialFactorizationData.rFun_map_left : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  {L R : CategoryTheory.MorphismProperty C} (F : L.FunctorialFactorizationData R) {f g : CategoryTheory.Arrow C}
+  (φ : f ⟶ g), CategoryTheory.Arrow.Hom.left (F.rFun.map φ) = F.Z.map φ
+@FunctorialFactorizationData.rFun_map_right : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  {L R : CategoryTheory.MorphismProperty C} (F : L.FunctorialFactorizationData R) {f g : CategoryTheory.Arrow C}
+  (φ : f ⟶ g), CategoryTheory.Arrow.Hom.right (F.rFun.map φ) = CategoryTheory.Arrow.Hom.right φ
+@FunctorialFactorizationData.copoint_app_left : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  {L R : CategoryTheory.MorphismProperty C} (F : L.FunctorialFactorizationData R) (f : CategoryTheory.Arrow C),
+  CategoryTheory.Arrow.Hom.left (F.copoint.app f) = CategoryTheory.CategoryStruct.id f.left
+@FunctorialFactorizationData.copoint_app_right : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  {L R : CategoryTheory.MorphismProperty C} (F : L.FunctorialFactorizationData R) (f : CategoryTheory.Arrow C),
+  CategoryTheory.Arrow.Hom.right (F.copoint.app f) = F.p.app f
+@FunctorialFactorizationData.point_app_left : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  {L R : CategoryTheory.MorphismProperty C} (F : L.FunctorialFactorizationData R) (f : CategoryTheory.Arrow C),
+  CategoryTheory.Arrow.Hom.left (F.point.app f) = F.i.app f
+@FunctorialFactorizationData.point_app_right : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  {L R : CategoryTheory.MorphismProperty C} (F : L.FunctorialFactorizationData R) (f : CategoryTheory.Arrow C),
+  CategoryTheory.Arrow.Hom.right (F.point.app f) = CategoryTheory.CategoryStruct.id f.right
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.lFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.rFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.copoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

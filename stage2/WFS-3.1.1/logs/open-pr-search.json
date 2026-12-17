@@ -1,0 +1,138 @@
+{
+  "open-pr-data": {
+    "query": "repo:TauCetiProject/TauCeti is:pr is:open \"FunctorialFactorizationData\"",
+    "response": {
+      "incomplete_results": false,
+      "items": [
+        {
+          "active_lock_reason": null,
+          "assignee": null,
+          "assignees": [],
+          "author_association": "CONTRIBUTOR",
+          "body": "Roadmap: GeneralizedCohomology\n\nFor [G5.7](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/GeneralizedCohomology/README.md#L4320-L4328), define homotopy orbits by applying orbits to a functorial projective cofibrant replacement built from the free boundary cells. For a principal simplicial action, the comparison to its base is a trivial fibration, hence a Kan\u2013Quillen weak equivalence.\n\nThe construction follows P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Chapter V, Section 2. The argument uses the orbits\u2013trivial action adjunction for internal monoids, pullback orbit squares and descent of Kan and trivial fibrations. It does not assume a transferred model structure or \u221e-categorical rectification.\n\nQuality pass:\n- Q1 Mathlib duplicates: changed \u2014 Reused whiskerRight for the comparison, coequalizers for orbits and the small object argument for replacement. No principal orbit comparison or descent along degreewise surjections found.\n- Q2 Tau Ceti duplicates, on main and in open PRs: changed \u2014 Reused the strictMap lifting lemmas and Functor.Monoidal.snd_app_apply. Checked open PRs on simplicial actions, projective lifting and orbits, including #59114 on explicit cells for principal bundles, for the orbit cofork, degreewise action laws and functorial resolution of all actions.\n- Q3 Hypotheses: checked \u2014 The principal target and the epimorphism in descent are essential. Let C\u2082 act freely on the contractible nerve EC\u2082 of its chaotic groupoid and trivially on a point. The underlying map to a point is a trivial fibration. Its orbit map BC\u2082 \u2192 * cannot fill the triangle with two adjacent identities and nonidentity long edge. Pulling \u2205 \u2192 * back along itself gives an identity and conceals the failed vertex lift.\n- Q4 Section variables: changed \u2014 Separated general simplicial descent and degreewise actions from principal bundles. Colimit preservation needs no monoid structure.\n- Q5 Proofs of at most 50 lines: changed \u2014 Reused the general orbit descent theorem for the comparison, removed the shrinking wrapper and kept all proofs within 50 lines.\n\nThe revised modules passed pinned Lean with warnings as errors and local source, module-system and axiom checks.",
+          "closed_at": null,
+          "comments": 5,
+          "comments_url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/59134/comments",
+          "created_at": "2026-12-12T22:21:05Z",
+          "draft": false,
+          "events_url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/59134/events",
+          "html_url": "https://github.com/TauCetiProject/TauCeti/pull/59134",
+          "id": 6971958300,
+          "issue_field_values": [],
+          "labels": [
+            {
+              "archived_at": null,
+              "archived_by": null,
+              "color": "fbca04",
+              "default": false,
+              "description": "CI has not yet reported on the latest commit",
+              "id": 11599564567,
+              "name": "awaiting-CI",
+              "node_id": "LA_kwDOSup8rs8AAAACs2NPFw",
+              "url": "https://api.github.com/repos/TauCetiProject/TauCeti/labels/awaiting-CI"
+            },
+            {
+              "archived_at": null,
+              "archived_by": null,
+              "color": "1d76db",
+              "default": false,
+              "description": "PR declares the GeneralizedCohomology roadmap as its primary association",
+              "id": 12723167599,
+              "name": "roadmap/GeneralizedCohomology",
+              "node_id": "LA_kwDOSup8rs8AAAAC9lwhbw",
+              "url": "https://api.github.com/repos/TauCetiProject/TauCeti/labels/roadmap/GeneralizedCohomology"
+            }
+          ],
+          "labels_url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/59134/labels{/name}",
+          "locked": false,
+          "milestone": null,
+          "node_id": "PR_kwDOSup8rs8AAAABWZKEOQ",
+          "number": 59134,
+          "performed_via_github_app": null,
+          "pull_request": {
+            "diff_url": "https://github.com/TauCetiProject/TauCeti/pull/59134.diff",
+            "html_url": "https://github.com/TauCetiProject/TauCeti/pull/59134",
+            "merged_at": null,
+            "patch_url": "https://github.com/TauCetiProject/TauCeti/pull/59134.patch",
+            "url": "https://api.github.com/repos/TauCetiProject/TauCeti/pulls/59134"
+          },
+          "reactions": {
+            "+1": 0,
+            "-1": 0,
+            "confused": 0,
+            "eyes": 0,
+            "heart": 0,
+            "hooray": 0,
+            "laugh": 0,
+            "rocket": 0,
+            "total_count": 0,
+            "url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/59134/reactions"
+          },
+          "repository_url": "https://api.github.com/repos/TauCetiProject/TauCeti",
+          "score": 1.0,
+          "state": "open",
+          "state_reason": null,
+          "timeline_url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/59134/timeline",
+          "title": "feat: compute homotopy orbits of simplicial principal actions",
+          "type": null,
+          "updated_at": "2026-12-17T19:12:30Z",
+          "url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/59134",
+          "user": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/49565074?v=4",
+            "events_url": "https://api.github.com/users/fNeugebauer/events{/privacy}",
+            "followers_url": "https://api.github.com/users/fNeugebauer/followers",
+            "following_url": "https://api.github.com/users/fNeugebauer/following{/other_user}",
+            "gists_url": "https://api.github.com/users/fNeugebauer/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/fNeugebauer",
+            "id": 49565074,
+            "login": "fNeugebauer",
+            "node_id": "MDQ6VXNlcjQ5NTY1MDc0",
+            "organizations_url": "https://api.github.com/users/fNeugebauer/orgs",
+            "received_events_url": "https://api.github.com/users/fNeugebauer/received_events",
+            "repos_url": "https://api.github.com/users/fNeugebauer/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/fNeugebauer/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/fNeugebauer/subscriptions",
+            "type": "User",
+            "url": "https://api.github.com/users/fNeugebauer",
+            "user_view_type": "public"
+          }
+        }
+      ],
+      "search_type": "lexical",
+      "total_count": 1
+    },
+    "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+%22FunctorialFactorizationData%22&per_page=50"
+  },
+  "open-pr-lFun": {
+    "query": "repo:TauCetiProject/TauCeti is:pr is:open \"lFun\"",
+    "response": {
+      "incomplete_results": false,
+      "items": [],
+      "search_type": "lexical",
+      "total_count": 0
+    },
+    "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+%22lFun%22&per_page=50"
+  },
+  "open-pr-pointed": {
+    "query": "repo:TauCetiProject/TauCeti is:pr is:open \"pointed endofunctors\"",
+    "response": {
+      "incomplete_results": false,
+      "items": [],
+      "search_type": "lexical",
+      "total_count": 0
+    },
+    "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+%22pointed+endofunctors%22&per_page=50"
+  },
+  "open-pr-rFun": {
+    "query": "repo:TauCetiProject/TauCeti is:pr is:open \"rFun\"",
+    "response": {
+      "incomplete_results": false,
+      "items": [],
+      "search_type": "lexical",
+      "total_count": 0
+    },
+    "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+%22rFun%22&per_page=50"
+  }
+}

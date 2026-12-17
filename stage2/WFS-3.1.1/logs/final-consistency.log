@@ -1,0 +1,12 @@
+Final source/audit prefix, report SHA, and three zero-diagnostic logs: verified
+SHA256: e01a26b814fd07fa2e2e3c920c98709bfeddffb80eae84e38fc243f2154dcd09
+
+Principal axiom lines:
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.lFun' depends on axioms: [propext,
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.rFun' depends on axioms: [propext,
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.copoint' depends on axioms: [propext,
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.point' depends on axioms: [propext,
+
+Repository status (main checkout untouched by this target):
+## programme...tauceti/main [ahead 61, behind 351]
+?? .scratch/

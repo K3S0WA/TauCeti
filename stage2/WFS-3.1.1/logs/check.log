@@ -1,0 +1,15 @@
+CategoryTheory.functorialSurjectiveInjectiveFactorizationData : CategoryTheory.ConcreteCategory.FunctorialSurjectiveInjectiveFactorizationData
+  (Type u_1)
+@CategoryTheory.Arrow.mk : {T : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} T] → {X Y : T} → (X ⟶ Y) → CategoryTheory.Arrow T
+@CategoryTheory.MorphismProperty.FunctorialFactorizationData.fac_app : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {W₁ W₂ : CategoryTheory.MorphismProperty C}
+  (data : W₁.FunctorialFactorizationData W₂) {f : CategoryTheory.Arrow C},
+  CategoryTheory.CategoryStruct.comp (data.i.app f) (data.p.app f) = f.hom
+@CategoryTheory.Functor.map_id : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_1, u_3} C] {D : Type u_4}
+  [inst_1 : CategoryTheory.Category.{u_2, u_4} D] (self : CategoryTheory.Functor C D) (X : C),
+  self.map (CategoryTheory.CategoryStruct.id X) = CategoryTheory.CategoryStruct.id (self.obj X)
+@CategoryTheory.Functor.map_comp : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_1, u_3} C] {D : Type u_4}
+  [inst_1 : CategoryTheory.Category.{u_2, u_4} D] (self : CategoryTheory.Functor C D) {X Y Z : C} (f : X ⟶ Y)
+  (g : Y ⟶ Z),
+  self.map (CategoryTheory.CategoryStruct.comp f g) = CategoryTheory.CategoryStruct.comp (self.map f) (self.map g)

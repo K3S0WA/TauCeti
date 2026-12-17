@@ -1,0 +1,32 @@
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:122:30: error: Application type mismatch: The argument
+  fun x => PUnit.unit
+has type
+  Bool → PUnit.{1}
+but is expected to have type
+  ?m.14 ⟶ ?m.15
+in the application
+  Arrow.mk fun x => PUnit.unit
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:128:30: error: Application type mismatch: The argument
+  fun x => PUnit.unit
+has type
+  Bool → PUnit.{1}
+but is expected to have type
+  ?m.14 ⟶ ?m.15
+in the application
+  Arrow.mk fun x => PUnit.unit
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:134:30: error: Application type mismatch: The argument
+  fun x => PUnit.unit
+has type
+  Bool → PUnit.{1}
+but is expected to have type
+  ?m.16 ⟶ ?m.17
+in the application
+  Arrow.mk fun x => PUnit.unit
+.ultramath/smxrz1esf/m1/WFS-3.1.1-pointed-endofunctors/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:140:30: error: Application type mismatch: The argument
+  fun x => PUnit.unit
+has type
+  Bool → PUnit.{1}
+but is expected to have type
+  ?m.16 ⟶ ?m.17
+in the application
+  Arrow.mk fun x => PUnit.unit

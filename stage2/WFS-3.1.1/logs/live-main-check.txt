@@ -1,0 +1,7 @@
+2026-12-17 19:57 UTC, public raw GitHub reads:
+https://raw.githubusercontent.com/TauCetiProject/TauCeti/main/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean
+HTTP 404, body: 404: Not Found
+https://raw.githubusercontent.com/TauCetiProject/TauCeti/main/TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean
+HTTP 404, body: 404: Not Found
+Current Mathlib master Factorization.lean was fetched successfully and is saved as
+mathlib-upstream-Factorization.lean; it contains neither lFun/rFun nor the defining formulas.
