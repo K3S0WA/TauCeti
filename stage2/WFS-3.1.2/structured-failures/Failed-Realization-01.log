@@ -1,0 +1,234 @@
+.ultramath/smxs3n1qo/m2/Realization.lean:33:17: error: Type mismatch
+  RetractArrow f (F.i.app g)
+has type
+  Type v
+of sort `Type (v + 1)` but is expected to have type
+  Prop
+of sort `Type`
+.ultramath/smxs3n1qo/m2/Realization.lean:37:17: error: Type mismatch
+  RetractArrow f (F.p.app g)
+has type
+  Type v
+of sort `Type (v + 1)` but is expected to have type
+  Prop
+of sort `Type`
+.ultramath/smxs3n1qo/m2/Realization.lean:41:4: error: Function expected at
+  leftRetracts ?m.11
+but this term has type
+  Prop
+
+Note: Expected a function because this term is being applied to the argument
+  f
+.ultramath/smxs3n1qo/m2/Realization.lean:41:38: error: Type mismatch
+  RetractArrow f (F.i.app g)
+has type
+  Type v
+of sort `Type (v + 1)` but is expected to have type
+  Prop
+of sort `Type`
+.ultramath/smxs3n1qo/m2/Realization.lean:41:17: error: Application type mismatch: The argument
+  F
+has type
+  L.FunctorialFactorizationData R
+but is expected to have type
+  ?m.9 ⟶ ?m.10
+in the application
+  leftRetracts F
+.ultramath/smxs3n1qo/m2/Realization.lean:45:4: error: Function expected at
+  rightRetracts ?m.11
+but this term has type
+  Prop
+
+Note: Expected a function because this term is being applied to the argument
+  f
+.ultramath/smxs3n1qo/m2/Realization.lean:45:39: error: Type mismatch
+  RetractArrow f (F.p.app g)
+has type
+  Type v
+of sort `Type (v + 1)` but is expected to have type
+  Prop
+of sort `Type`
+.ultramath/smxs3n1qo/m2/Realization.lean:45:18: error: Application type mismatch: The argument
+  F
+has type
+  L.FunctorialFactorizationData R
+but is expected to have type
+  ?m.9 ⟶ ?m.10
+in the application
+  rightRetracts F
+.ultramath/smxs3n1qo/m2/Realization.lean:49:39: error: Function expected at
+  leftRetracts ?m.28
+but this term has type
+  Prop
+
+Note: Expected a function because this term is being applied to the argument
+  f
+.ultramath/smxs3n1qo/m2/Realization.lean:49:52: error: Application type mismatch: The argument
+  F
+has type
+  L.FunctorialFactorizationData R
+but is expected to have type
+  ?m.26 ⟶ ?m.27
+in the application
+  leftRetracts F
+.ultramath/smxs3n1qo/m2/Realization.lean:53:39: error: Function expected at
+  rightRetracts ?m.28
+but this term has type
+  Prop
+
+Note: Expected a function because this term is being applied to the argument
+  f
+.ultramath/smxs3n1qo/m2/Realization.lean:53:53: error: Application type mismatch: The argument
+  F
+has type
+  L.FunctorialFactorizationData R
+but is expected to have type
+  ?m.26 ⟶ ?m.27
+in the application
+  rightRetracts F
+.ultramath/smxs3n1qo/m2/Realization.lean:55:11: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  leftRetracts ?m.9
+has type `Prop` which does not have the necessary form.
+.ultramath/smxs3n1qo/m2/Realization.lean:55:25: error: Application type mismatch: The argument
+  F
+has type
+  L.FunctorialFactorizationData R
+but is expected to have type
+  ?m.7 ⟶ ?m.8
+in the application
+  leftRetracts F
+.ultramath/smxs3n1qo/m2/Realization.lean:60:11: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  rightRetracts ?m.9
+has type `Prop` which does not have the necessary form.
+.ultramath/smxs3n1qo/m2/Realization.lean:60:26: error: Application type mismatch: The argument
+  F
+has type
+  L.FunctorialFactorizationData R
+but is expected to have type
+  ?m.7 ⟶ ?m.8
+in the application
+  rightRetracts F
+.ultramath/smxs3n1qo/m2/Realization.lean:66:37: error: Function expected at
+  leftRetracts ?m.10
+but this term has type
+  Prop
+
+Note: Expected a function because this term is being applied to the argument
+  (F.i.app f)
+.ultramath/smxs3n1qo/m2/Realization.lean:66:50: error: Application type mismatch: The argument
+  F
+has type
+  L.FunctorialFactorizationData R
+but is expected to have type
+  ?m.8 ⟶ ?m.9
+in the application
+  leftRetracts F
+.ultramath/smxs3n1qo/m2/Realization.lean:70:38: error: Function expected at
+  rightRetracts ?m.10
+but this term has type
+  Prop
+
+Note: Expected a function because this term is being applied to the argument
+  (F.p.app f)
+.ultramath/smxs3n1qo/m2/Realization.lean:70:52: error: Application type mismatch: The argument
+  F
+has type
+  L.FunctorialFactorizationData R
+but is expected to have type
+  ?m.8 ⟶ ?m.9
+in the application
+  rightRetracts F
+.ultramath/smxs3n1qo/m2/Realization.lean:74:47: error: Application type mismatch: The argument
+  leftRetracts ?m.11
+has type
+  Prop
+but is expected to have type
+  MorphismProperty ?m.5
+in the application
+  FunctorialFactorizationData (leftRetracts ?m.11)
+.ultramath/smxs3n1qo/m2/Realization.lean:74:79: error: Application type mismatch: The argument
+  F
+has type
+  L.FunctorialFactorizationData R
+but is expected to have type
+  ?m.14 ⟶ ?m.15
+in the application
+  rightRetracts F
+.ultramath/smxs3n1qo/m2/Realization.lean:83:49: error: Application type mismatch: The argument
+  leftRetracts ?m.11
+has type
+  Prop
+but is expected to have type
+  MorphismProperty ?m.5
+in the application
+  HasFactorization (leftRetracts ?m.11)
+.ultramath/smxs3n1qo/m2/Realization.lean:83:81: error: Application type mismatch: The argument
+  F
+has type
+  L.FunctorialFactorizationData R
+but is expected to have type
+  ?m.14 ⟶ ?m.15
+in the application
+  rightRetracts F
+.ultramath/smxs3n1qo/m2/Realization.lean:94:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  Arrow.Hom.left A.str ≫ 𝟙 A.obj.left = 𝟙 A.obj.left
+but is expected to have type
+  Arrow.Hom.left A.str = 𝟙 A.obj.left
+.ultramath/smxs3n1qo/m2/Realization.lean:104:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  𝟙 ?m.68 ≫ ?f
+in the target expression
+  𝟙 A.obj.left ≫ (F.lFun.obj A.obj).hom = F.i.app A.obj
+
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+A : CopointedEndofunctor.Coalgebra F.lFun F.copoint
+⊢ 𝟙 A.obj.left ≫ (F.lFun.obj A.obj).hom = F.i.app A.obj
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    𝟙 A.obj.left
+  has type
+    A.obj.left ⟶ A.obj.left
+  but is expected to have type
+    A.obj.left ⟶ (F.lFun.obj A.obj).left
+  in the application
+    CategoryStruct.comp (𝟙 A.obj.left)
+.ultramath/smxs3n1qo/m2/Realization.lean:116:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  𝟙 B.obj.right ≫ Arrow.Hom.right B.str = 𝟙 B.obj.right
+but is expected to have type
+  Arrow.Hom.right B.str = 𝟙 B.obj.right
+.ultramath/smxs3n1qo/m2/Realization.lean:121:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq (((𝟭 (Arrow C)).obj B.obj).left ⟶ B.obj.left) (F.i.app B.obj ≫ Arrow.Hom.left B.str) (𝟙 B.obj.left)
+but is expected to have type
+  @Eq (Arrow.leftFunc.obj B.obj ⟶ B.obj.left) (F.i.app B.obj ≫ Arrow.Hom.left B.str) (𝟙 B.obj.left)
+.ultramath/smxs3n1qo/m2/Realization.lean:126:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f ≫ 𝟙 ?m.69
+in the target expression
+  (F.rFun.obj B.obj).hom ≫ 𝟙 B.obj.right = F.p.app B.obj
+
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+B : PointedEndofunctor.Algebra F.rFun F.point
+⊢ (F.rFun.obj B.obj).hom ≫ 𝟙 B.obj.right = F.p.app B.obj
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    𝟙 B.obj.right
+  has type
+    B.obj.right ⟶ B.obj.right
+  but is expected to have type
+    (F.rFun.obj B.obj).right ⟶ B.obj.right
+  in the application
+    (F.rFun.obj B.obj).hom ≫ 𝟙 B.obj.right

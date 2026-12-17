@@ -1,0 +1,12 @@
+.ultramath/smxs3n1qo/m1/Realized.lean:127:6: error: Type mismatch: After simplification, term
+  hasFirstFactorCoalgebra_of_wfs F.realizedData h
+ has type
+  { Z := F.Z, i := F.i, p := F.p, fac := ⋯, hi := ⋯, hp := ⋯ }.HasFirstFactorCoalgebra
+but is expected to have type
+  F.HasFirstFactorCoalgebra
+.ultramath/smxs3n1qo/m1/Realized.lean:128:6: error: Type mismatch: After simplification, term
+  hasSecondFactorAlgebra_of_wfs F.realizedData h
+ has type
+  { Z := F.Z, i := F.i, p := F.p, fac := ⋯, hi := ⋯, hp := ⋯ }.HasSecondFactorAlgebra
+but is expected to have type
+  F.HasSecondFactorAlgebra

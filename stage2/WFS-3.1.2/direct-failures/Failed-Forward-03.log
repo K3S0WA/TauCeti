@@ -1,0 +1,36 @@
+.ultramath/smxs3n1qo/m1/Forward.lean:36:39: error: Type mismatch: After simplification, term
+  Eq.symm l.fac_left
+ has type
+  F.i.app (F.lFun.obj f) = F.i.app f ≫ l.l
+but is expected to have type
+  𝟙 f.left ≫ F.i.app (F.lFun.obj f) = F.i.app f ≫ l.l
+.ultramath/smxs3n1qo/m1/Forward.lean:37:16: error: tactic execution is stuck, goal contains metavariables
+  Arrow.homMk (𝟙 (F.lFun.obj f).left) l.l ?m.230 ≫ F.copoint.app (F.lFun.obj f) = 𝟙 (F.lFun.obj f)
+.ultramath/smxs3n1qo/m1/Forward.lean:42:0: error: Not a definitional equality: the left-hand side
+  (F.firstFactorCoalgebraOfWFS h f).obj
+is not definitionally equal to the right-hand side
+  F.lFun.obj f
+.ultramath/smxs3n1qo/m1/Forward.lean:45:60: error: Type mismatch
+  rfl
+has type
+  ?m.26 = ?m.26
+but is expected to have type
+  (F.firstFactorCoalgebraOfWFS h f).obj = F.lFun.obj f
+.ultramath/smxs3n1qo/m1/Forward.lean:50:49: error: Type mismatch
+  𝟙 f.left
+has type
+  f.left ⟶ f.left
+but is expected to have type
+  (F.firstFactorCoalgebraOfWFS h f).obj.left ⟶ (F.lFun.obj (F.firstFactorCoalgebraOfWFS h f).obj).left
+.ultramath/smxs3n1qo/m1/Forward.lean:47:2: error: Cannot add `simp` attribute to `firstFactorCoalgebraOfWFS_str_left`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs3n1qo/m1/Forward.lean:66:35: error: Application type mismatch: The argument
+  l.fac_right
+has type
+  l.l ≫ F.p.app f = F.p.app (F.rFun.obj f)
+but is expected to have type
+  autoParam (l.l ≫ (F.rFun.obj f).hom = (F.rFun.obj (F.rFun.obj f)).hom ≫ 𝟙 (F.rFun.obj (F.rFun.obj f)).right)
+    Arrow.homMk._auto_1
+in the application
+  Arrow.homMk l.l (𝟙 (F.rFun.obj (F.rFun.obj f)).right) ⋯

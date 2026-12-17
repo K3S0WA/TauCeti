@@ -1,0 +1,25 @@
+import Realization
+import Downstream
+
+open CategoryTheory
+open CategoryTheory.MorphismProperty
+open CategoryTheory.MorphismProperty.FunctorialFactorizationData
+
+#check @isWeakFactorizationSystem_iff_realization
+#check @isWeakFactorizationSystem_realized_iff
+#check @isWeakFactorizationSystem_realized
+#check @hasFirstFactorCoalgebra_of_wfs
+#check @hasSecondFactorAlgebra_of_wfs
+#check @structuredLiftMap
+#check @hasLiftingProperty_i_p
+#check @leftRetracts_eq_of_wfs
+#check @rightRetracts_eq_of_wfs
+#check WfsRealizationDownstream.literal_equivalence_is_false
+
+#print axioms isWeakFactorizationSystem_iff_realization
+#print axioms isWeakFactorizationSystem_realized_iff
+#print axioms isWeakFactorizationSystem_realized
+#print axioms firstFactorCoalgebra
+#print axioms secondFactorAlgebra
+#print axioms structuredLift
+#print axioms WfsRealizationDownstream.literal_equivalence_is_false

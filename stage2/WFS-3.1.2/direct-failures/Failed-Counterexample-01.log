@@ -1,0 +1,74 @@
+.ultramath/smxs3n1qo/m1/Counterexample.lean:49:58: error: unsolved goals
+case h₁
+C : Type u
+inst✝ : Category.{v, u} C
+f : Arrow C
+⊢ Arrow.Hom.left
+      (𝟙
+          ({ Z := Arrow.leftFunc, i := 𝟙 Arrow.leftFunc, p := Arrow.leftToRight, fac := ⋯, hi := ⋯, hp := ⋯ }.lFun.obj
+            f) ≫
+        Arrow.homMk (𝟙 f.left) (𝟙 f.left) ⋯) =
+    𝟙 f.left
+
+case h₂
+C : Type u
+inst✝ : Category.{v, u} C
+f : Arrow C
+⊢ Arrow.Hom.right
+      (𝟙
+          ({ Z := Arrow.leftFunc, i := 𝟙 Arrow.leftFunc, p := Arrow.leftToRight, fac := ⋯, hi := ⋯, hp := ⋯ }.lFun.obj
+            f) ≫
+        Arrow.homMk (𝟙 f.left) (𝟙 f.left) ⋯) =
+    𝟙 f.left
+.ultramath/smxs3n1qo/m1/Counterexample.lean:58:57: error: unsolved goals
+case h₁
+C : Type u
+inst✝ : Category.{v, u} C
+f : Arrow C
+⊢ Arrow.Hom.left
+      (Arrow.homMk (𝟙 f.left) (𝟙 f.right) ⋯ ≫
+        𝟙
+          ({ Z := Arrow.leftFunc, i := 𝟙 Arrow.leftFunc, p := Arrow.leftToRight, fac := ⋯, hi := ⋯, hp := ⋯ }.rFun.obj
+            ({ Z := Arrow.leftFunc, i := 𝟙 Arrow.leftFunc, p := Arrow.leftToRight, fac := ⋯, hi := ⋯, hp := ⋯ }.rFun.obj
+              f))) =
+    𝟙 f.left
+
+case h₂
+C : Type u
+inst✝ : Category.{v, u} C
+f : Arrow C
+⊢ Arrow.Hom.right
+      (Arrow.homMk (𝟙 f.left) (𝟙 f.right) ⋯ ≫
+        𝟙
+          ({ Z := Arrow.leftFunc, i := 𝟙 Arrow.leftFunc, p := Arrow.leftToRight, fac := ⋯, hi := ⋯, hp := ⋯ }.rFun.obj
+            ({ Z := Arrow.leftFunc, i := 𝟙 Arrow.leftFunc, p := Arrow.leftToRight, fac := ⋯, hi := ⋯, hp := ⋯ }.rFun.obj
+              f))) =
+    𝟙 f.right
+.ultramath/smxs3n1qo/m1/Counterexample.lean:68:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smxs3n1qo/m1/Counterexample.lean:70:10: error: Application type mismatch: The argument
+  sq.lift
+has type
+  X ⟶ Y
+but is expected to have type
+  Y ⟶ X
+in the application
+  Exists.intro sq.lift
+.ultramath/smxs3n1qo/m1/Counterexample.lean:77:48: error: Application type mismatch: The argument
+  f
+has type
+  Empty → PUnit.{1}
+but is expected to have type
+  ?m.21 ⟶ ?m.22
+in the application
+  ⊤.rlp f
+.ultramath/smxs3n1qo/m1/Counterexample.lean:74:69: error: unsolved goals
+h : ⊤.IsWeakFactorizationSystem ⊤
+f : Empty → PUnit.{?u.21} := Empty.elim
+⊢ False

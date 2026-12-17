@@ -1,0 +1,50 @@
+.ultramath/smxs3n1qo/m2/Realization.lean:82:0: warning: Definition `CategoryTheory.MorphismProperty.FunctorialFactorizationData.hasFactorization_realized` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+.ultramath/smxs3n1qo/m2/Realization.lean:82:0: warning: Definition `hasFactorization_realized` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+.ultramath/smxs3n1qo/m2/Realization.lean:95:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  Arrow.Hom.left A.str ≫ 𝟙 A.obj.left = 𝟙 A.obj.left
+but is expected to have type
+  Arrow.Hom.left A.str = 𝟙 A.obj.left
+.ultramath/smxs3n1qo/m2/Realization.lean:108:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  𝟙 ?m.111 ≫ ?f
+in the target expression
+  𝟙 A.obj.left ≫ F.i.app A.obj = F.i.app A.obj
+
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+A : CopointedEndofunctor.Coalgebra F.lFun F.copoint
+⊢ 𝟙 A.obj.left ≫ F.i.app A.obj = F.i.app A.obj
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    𝟙 A.obj.left
+  has type
+    A.obj.left ⟶ A.obj.left
+  but is expected to have type
+    A.obj.left ⟶ (F.lFun.obj A.obj).left
+  in the application
+    CategoryStruct.comp (𝟙 A.obj.left)
+.ultramath/smxs3n1qo/m2/Realization.lean:121:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  𝟙 B.obj.right ≫ Arrow.Hom.right B.str = 𝟙 B.obj.right
+but is expected to have type
+  Arrow.Hom.right B.str = 𝟙 B.obj.right
+.ultramath/smxs3n1qo/m2/Realization.lean:134:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f ≫ 𝟙 ?m.112
+in the target expression
+  F.p.app B.obj ≫ 𝟙 B.obj.right = F.p.app B.obj
+
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+B : PointedEndofunctor.Algebra F.rFun F.point
+⊢ F.p.app B.obj ≫ 𝟙 B.obj.right = F.p.app B.obj

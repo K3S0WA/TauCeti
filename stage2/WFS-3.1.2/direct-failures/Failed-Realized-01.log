@@ -1,0 +1,22 @@
+.ultramath/smxs3n1qo/m1/Realized.lean:65:0: warning: Definition `CategoryTheory.MorphismProperty.FunctorialFactorizationData.leftRetractsIsStableUnderRetracts` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+.ultramath/smxs3n1qo/m1/Realized.lean:65:0: warning: Definition `leftRetractsIsStableUnderRetracts` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+.ultramath/smxs3n1qo/m1/Realized.lean:72:0: warning: Definition `CategoryTheory.MorphismProperty.FunctorialFactorizationData.rightRetractsIsStableUnderRetracts` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+.ultramath/smxs3n1qo/m1/Realized.lean:72:0: warning: Definition `rightRetractsIsStableUnderRetracts` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+.ultramath/smxs3n1qo/m1/Realized.lean:103:6: error: Type mismatch: After simplification, term
+  hasFirstFactorCoalgebra_of_wfs F.realizedData h
+ has type
+  { Z := F.Z, i := F.i, p := F.p, fac := ⋯, hi := ⋯, hp := ⋯ }.HasFirstFactorCoalgebra
+but is expected to have type
+  F.HasFirstFactorCoalgebra
+.ultramath/smxs3n1qo/m1/Realized.lean:104:6: error: Type mismatch: After simplification, term
+  hasSecondFactorAlgebra_of_wfs F.realizedData h
+ has type
+  { Z := F.Z, i := F.i, p := F.p, fac := ⋯, hi := ⋯, hp := ⋯ }.HasSecondFactorAlgebra
+but is expected to have type
+  F.HasSecondFactorAlgebra

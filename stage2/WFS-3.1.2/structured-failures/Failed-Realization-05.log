@@ -1,0 +1,10 @@
+.ultramath/smxs3n1qo/m2/Realization.lean:169:60: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+A : CopointedEndofunctor.Coalgebra F.lFun F.copoint
+B : PointedEndofunctor.Algebra F.rFun F.point
+φ : A.obj ⟶ B.obj
+⊢ Arrow.Hom.right A.str ≫ (F.Z.map φ ≫ Arrow.Hom.left B.str) ≫ B.obj.hom =
+    Arrow.Hom.right A.str ≫ F.Z.map φ ≫ Arrow.Hom.left B.str ≫ B.obj.hom

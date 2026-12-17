@@ -1,0 +1,124 @@
+.ultramath/smxs3n1qo/m2/Realization.lean:157:52: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+A : CopointedEndofunctor.Coalgebra F.lFun F.copoint
+B : PointedEndofunctor.Algebra F.rFun F.point
+φ : A.obj ⟶ B.obj
+⊢ F.i.app A.obj ≫ F.Z.map φ ≫ Arrow.Hom.left B.str = (F.i.app A.obj ≫ F.Z.map φ) ≫ Arrow.Hom.left B.str
+.ultramath/smxs3n1qo/m2/Realization.lean:159:49: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+A : CopointedEndofunctor.Coalgebra F.lFun F.copoint
+B : PointedEndofunctor.Algebra F.rFun F.point
+φ : A.obj ⟶ B.obj
+⊢ (Arrow.leftFunc.map φ ≫ F.i.app B.obj) ≫ Arrow.Hom.left B.str =
+    (Arrow.Hom.left φ ≫ F.i.app B.obj) ≫ Arrow.Hom.left B.str
+.ultramath/smxs3n1qo/m2/Realization.lean:162:6: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Arrow.Hom.left B.str
+  has type
+    (F.rFun.obj B.obj).left ⟶ B.obj.left
+  but is expected to have type
+    F.Z.obj B.obj ⟶ B.obj.left
+  in the application
+    (Arrow.Hom.left φ ≫ F.i.app B.obj) ≫ Arrow.Hom.left B.str
+.ultramath/smxs3n1qo/m2/Realization.lean:174:62: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+A : CopointedEndofunctor.Coalgebra F.lFun F.copoint
+B : PointedEndofunctor.Algebra F.rFun F.point
+φ : A.obj ⟶ B.obj
+⊢ Arrow.Hom.right A.str ≫ (F.Z.map φ ≫ Arrow.Hom.left B.str) ≫ B.obj.hom =
+    Arrow.Hom.right A.str ≫ F.Z.map φ ≫ Arrow.Hom.left B.str ≫ B.obj.hom
+.ultramath/smxs3n1qo/m2/Realization.lean:177:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Arrow.Hom.left (PointedEndofunctor.Algebra.str ?B) ≫ (PointedEndofunctor.Algebra.obj ?B).hom
+in the target expression
+  Arrow.Hom.right A.str ≫ F.Z.map φ ≫ Arrow.Hom.left B.str ≫ B.obj.hom =
+    Arrow.Hom.right A.str ≫ F.Z.map φ ≫ F.p.app B.obj
+
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+A : CopointedEndofunctor.Coalgebra F.lFun F.copoint
+B : PointedEndofunctor.Algebra F.rFun F.point
+φ : A.obj ⟶ B.obj
+⊢ Arrow.Hom.right A.str ≫ F.Z.map φ ≫ Arrow.Hom.left B.str ≫ B.obj.hom =
+    Arrow.Hom.right A.str ≫ F.Z.map φ ≫ F.p.app B.obj
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    F.Z.map φ
+  has type
+    F.Z.obj A.obj ⟶ F.Z.obj B.obj
+  but is expected to have type
+    (F.lFun.obj A.obj).right ⟶ F.Z.obj B.obj
+  in the application
+    CategoryStruct.comp (F.Z.map φ)
+.ultramath/smxs3n1qo/m2/Realization.lean:179:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F.Z.map ?f ≫ F.p.app ?Y ≫ ?h
+in the target expression
+  Arrow.Hom.right A.str ≫ F.Z.map φ ≫ F.p.app B.obj = Arrow.Hom.right A.str ≫ F.p.app A.obj ≫ Arrow.Hom.right φ
+
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+A : CopointedEndofunctor.Coalgebra F.lFun F.copoint
+B : PointedEndofunctor.Algebra F.rFun F.point
+φ : A.obj ⟶ B.obj
+⊢ Arrow.Hom.right A.str ≫ F.Z.map φ ≫ F.p.app B.obj = Arrow.Hom.right A.str ≫ F.p.app A.obj ≫ Arrow.Hom.right φ
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    F.Z.map φ
+  has type
+    F.Z.obj A.obj ⟶ F.Z.obj B.obj
+  but is expected to have type
+    (F.lFun.obj A.obj).right ⟶ F.Z.obj B.obj
+  in the application
+    CategoryStruct.comp (F.Z.map φ)
+.ultramath/smxs3n1qo/m2/Realization.lean:181:6: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    F.p.app A.obj
+  has type
+    F.Z.obj A.obj ⟶ Arrow.rightFunc.obj A.obj
+  but is expected to have type
+    (F.lFun.obj A.obj).right ⟶ Arrow.rightFunc.obj A.obj
+  in the application
+    CategoryStruct.comp (F.p.app A.obj)
+.ultramath/smxs3n1qo/m2/Realization.lean:257:52: error: Application type mismatch: The argument
+  A
+has type
+  CopointedEndofunctor.Coalgebra F.lFun F.copoint
+but is expected to have type
+  FunctorialFactorizationData ?m.65 ?m.66
+in the application
+  hasLiftingProperty_of_coalgebra_algebra A
+.ultramath/smxs3n1qo/m2/Realization.lean:254:50: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+hL : F.HasFirstFactorCoalgebra
+hR : F.HasSecondFactorAlgebra
+f g : Arrow C
+A : CopointedEndofunctor.Coalgebra F.lFun F.copoint
+hA : A.obj = F.lFun.obj f
+B : PointedEndofunctor.Algebra F.rFun F.point
+hB : B.obj = F.rFun.obj g
+⊢ HasLiftingProperty (F.i.app f) (F.p.app g)

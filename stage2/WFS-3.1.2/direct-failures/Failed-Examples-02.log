@@ -1,0 +1,34 @@
+.ultramath/smxs3n1qo/m1/Examples.lean:52:34: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+X Y : C
+l : X ⟶ Y
+hl : IsIso l
+x✝ : IsIso l := hl
+⊢ l ≫ topIdentityLeft.i.app (Arrow.mk (𝟙 Y)) = l ≫ 𝟙 Y
+.ultramath/smxs3n1qo/m1/Examples.lean:53:40: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+X Y : C
+l : X ⟶ Y
+hl : IsIso l
+x✝ : IsIso l := hl
+⊢ 𝟙 Y = topIdentityLeft.i.app (Arrow.mk (𝟙 Y)) ≫ 𝟙 Y
+.ultramath/smxs3n1qo/m1/Examples.lean:54:19: error: unsolved goals
+case h₁
+C : Type u
+inst✝ : Category.{v, u} C
+X Y : C
+l : X ⟶ Y
+hl : IsIso l
+x✝ : IsIso l := hl
+⊢ Arrow.Hom.left (Arrow.homMk l (𝟙 Y) ⋯) ≫ Arrow.Hom.left (Arrow.homMk (inv l) (𝟙 Y) ⋯) = 𝟙 X
+
+case h₂
+C : Type u
+inst✝ : Category.{v, u} C
+X Y : C
+l : X ⟶ Y
+hl : IsIso l
+x✝ : IsIso l := hl
+⊢ Arrow.Hom.right (Arrow.homMk l (𝟙 Y) ⋯) ≫ Arrow.Hom.right (Arrow.homMk (inv l) (𝟙 Y) ⋯) = 𝟙 Y

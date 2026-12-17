@@ -1,0 +1,62 @@
+.ultramath/smxs3n1qo/m2/Realization.lean:276:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smxs3n1qo/m2/Realization.lean:277:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smxs3n1qo/m2/Realization.lean:285:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smxs3n1qo/m2/Realization.lean:306:3: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+f : Arrow C
+⊢ F.i.app (F.lFun.obj f) ≫ F.p.app (F.lFun.obj f) = F.i.app f
+.ultramath/smxs3n1qo/m2/Realization.lean:312:3: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+f : Arrow C
+⊢ F.p.app f = F.i.app (F.rFun.obj f) ≫ F.p.app (F.rFun.obj f)
+.ultramath/smxs3n1qo/m2/Realization.lean:329:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ⋯.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxs3n1qo/m2/Realization.lean:336:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ⋯.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxs3n1qo/m2/Realization.lean:343:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ⋯.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxs3n1qo/m2/Realization.lean:350:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ⋯.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxs3n1qo/m2/Realization.lean:357:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ⋯.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxs3n1qo/m2/Realization.lean:364:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ⋯.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

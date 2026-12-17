@@ -1,0 +1,68 @@
+.ultramath/smxs3n1qo/m2/Realization.lean:149:4: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Arrow.Hom.right A.str
+  has type
+    A.obj.right ⟶ (F.lFun.obj A.obj).right
+  but is expected to have type
+    A.obj.right ⟶ F.Z.obj A.obj
+  in the application
+    CategoryStruct.comp (Arrow.Hom.right A.str)
+.ultramath/smxs3n1qo/m2/Realization.lean:153:4: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Arrow.Hom.right A.str
+  has type
+    A.obj.right ⟶ (F.lFun.obj A.obj).right
+  but is expected to have type
+    A.obj.right ⟶ F.Z.obj A.obj
+  in the application
+    CategoryStruct.comp (Arrow.Hom.right A.str)
+.ultramath/smxs3n1qo/m2/Realization.lean:156:0: error: Not a definitional equality: the left-hand side
+  (F.structuredLift A B φ).l
+is not definitionally equal to the right-hand side
+  Arrow.Hom.right A.str ≫ F.Z.map φ ≫ Arrow.Hom.left B.str
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs3n1qo/m2/Realization.lean:217:46: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => HasLiftingProperty _a.hom (F.rFun.obj g).hom
+Error: Application type mismatch: The argument
+  _a.hom
+has type
+  _a.left ⟶ _a.right
+but is expected to have type
+  Arrow.leftFunc.obj f ⟶ F.Z.obj f
+in the application
+  HasLiftingProperty _a.hom
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+hL : F.HasFirstFactorCoalgebra
+hR : F.HasSecondFactorAlgebra
+f g : Arrow C
+A : CopointedEndofunctor.Coalgebra F.lFun F.copoint
+hA : A.obj = F.lFun.obj f
+B : PointedEndofunctor.Algebra F.rFun F.point
+hB : B.obj = F.rFun.obj g
+⊢ HasLiftingProperty (F.lFun.obj f).hom (F.rFun.obj g).hom
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (F.lFun.obj f).hom
+  has type
+    (F.lFun.obj f).left ⟶ (F.lFun.obj f).right
+  but is expected to have type
+    Arrow.leftFunc.obj f ⟶ F.Z.obj f
+  in the application
+    HasLiftingProperty (F.lFun.obj f).hom

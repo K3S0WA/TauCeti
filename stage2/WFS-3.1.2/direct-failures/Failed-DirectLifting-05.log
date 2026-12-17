@@ -1,0 +1,6 @@
+.ultramath/smxs3n1qo/m1/DirectLifting.lean:53:4: error: Type mismatch
+  Eq.trans (congrArg (fun q => q ≫ Arrow.Hom.left μ) (F.i.naturality φ)) ?m.681
+has type
+  (Arrow.leftFunc.map φ ≫ F.i.app (F.rFun.obj g)) ≫ Arrow.Hom.left μ = ?m.680
+but is expected to have type
+  (F.i.app (F.lFun.obj f) ≫ F.Z.map φ) ≫ Arrow.Hom.left μ = a

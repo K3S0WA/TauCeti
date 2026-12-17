@@ -1,0 +1,16 @@
+.ultramath/smxs3n1qo/m1/Forward.lean:51:61: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+h : L.IsWeakFactorizationSystem R
+f : Arrow C
+⊢ Arrow.Hom.left (Arrow.homMk (𝟙 f.left) ⋯.some.l ⋯) = 𝟙 f.left
+.ultramath/smxs3n1qo/m1/Forward.lean:83:62: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+h : L.IsWeakFactorizationSystem R
+f : Arrow C
+⊢ Arrow.Hom.right (Arrow.homMk ⋯.some.l (𝟙 f.right) ⋯) = 𝟙 f.right

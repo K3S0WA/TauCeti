@@ -1,0 +1,58 @@
+.ultramath/smxs3n1qo/m1/Forward.lean:37:8: error: Type mismatch: After simplification, term
+  Eq.symm l.fac_left
+ has type
+  F.i.app (F.lFun.obj f) = F.i.app f ≫ l.l
+but is expected to have type
+  𝟙 (F.lFun.obj f).left ≫ F.i.app (F.lFun.obj f) = F.i.app f ≫ l.l
+.ultramath/smxs3n1qo/m1/Forward.lean:38:16: error: tactic execution is stuck, goal contains metavariables
+  Arrow.homMk (𝟙 (F.lFun.obj f).left) l.l ?m.230 ≫ F.copoint.app (F.lFun.obj f) = 𝟙 (F.lFun.obj f)
+.ultramath/smxs3n1qo/m1/Forward.lean:47:2: error: Tactic `rfl` failed: The left-hand side
+  (F.firstFactorCoalgebraOfWFS h f).obj
+is not definitionally equal to the right-hand side
+  F.lFun.obj f
+
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+h : L.IsWeakFactorizationSystem R
+f : Arrow C
+⊢ (F.firstFactorCoalgebraOfWFS h f).obj = F.lFun.obj f
+.ultramath/smxs3n1qo/m1/Forward.lean:52:49: error: Type mismatch
+  𝟙 f.left
+has type
+  f.left ⟶ f.left
+but is expected to have type
+  (F.firstFactorCoalgebraOfWFS h f).obj.left ⟶ (F.lFun.obj (F.firstFactorCoalgebraOfWFS h f).obj).left
+.ultramath/smxs3n1qo/m1/Forward.lean:49:2: error: Cannot add `simp` attribute to `firstFactorCoalgebraOfWFS_str_left`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs3n1qo/m1/Forward.lean:69:8: error: Type mismatch: After simplification, term
+  l.fac_right
+ has type
+  l.l ≫ F.p.app f = F.p.app (F.rFun.obj f)
+but is expected to have type
+  l.l ≫ F.p.app f = F.p.app (F.rFun.obj f) ≫ 𝟙 (F.rFun.obj (F.rFun.obj f)).right
+.ultramath/smxs3n1qo/m1/Forward.lean:70:14: error: tactic execution is stuck, goal contains metavariables
+  F.point.app (F.rFun.obj f) ≫ Arrow.homMk l.l (𝟙 (F.rFun.obj (F.rFun.obj f)).right) ?m.233 = 𝟙 (F.rFun.obj f)
+.ultramath/smxs3n1qo/m1/Forward.lean:79:2: error: Tactic `rfl` failed: The left-hand side
+  (F.secondFactorAlgebraOfWFS h f).obj
+is not definitionally equal to the right-hand side
+  F.rFun.obj f
+
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+h : L.IsWeakFactorizationSystem R
+f : Arrow C
+⊢ (F.secondFactorAlgebraOfWFS h f).obj = F.rFun.obj f
+.ultramath/smxs3n1qo/m1/Forward.lean:84:49: error: Type mismatch
+  𝟙 f.right
+has type
+  f.right ⟶ f.right
+but is expected to have type
+  (F.rFun.obj (F.secondFactorAlgebraOfWFS h f).obj).right ⟶ (F.secondFactorAlgebraOfWFS h f).obj.right
+.ultramath/smxs3n1qo/m1/Forward.lean:81:2: error: Cannot add `simp` attribute to `secondFactorAlgebraOfWFS_str_right`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold

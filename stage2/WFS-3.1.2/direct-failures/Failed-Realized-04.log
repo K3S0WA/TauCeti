@@ -1,0 +1,11 @@
+.ultramath/smxs3n1qo/m1/Realized.lean:160:7: error: invalid `▸` notation, failed to compute motive for the substitution
+.ultramath/smxs3n1qo/m1/Realized.lean:162:60: error: Application type mismatch: The argument
+  fac_app F
+has type
+  @CategoryStruct.comp C inst✝.toCategoryStruct (Arrow.leftFunc.obj ?m.86) (F.Z.obj ?m.86) (Arrow.rightFunc.obj ?m.86)
+      (F.i.app ?m.86) (F.p.app ?m.86) =
+    Arrow.hom ?m.86
+but is expected to have type
+  @CategoryStruct.comp C inst✝.toCategoryStruct X (F.Z.obj (Arrow.mk r)) Y ?m.80 (F.p.app (Arrow.mk r)) = r
+in the application
+  @RetractArrow.ofRightLiftingProperty C inst✝ X (F.Z.obj (Arrow.mk r)) Y r ?m.80 (F.p.app (Arrow.mk r)) ⋯

@@ -1,0 +1,65 @@
+@HasFirstFactorCoalgebra : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] → {L R : MorphismProperty C} → L.FunctorialFactorizationData R → Prop
+@hasFirstFactorCoalgebra_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {L R : MorphismProperty C}
+  (F : L.FunctorialFactorizationData R), F.HasFirstFactorCoalgebra ↔ ∀ (f : Arrow C), ∃ A, A.obj = F.lFun.obj f
+@HasSecondFactorAlgebra : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] → {L R : MorphismProperty C} → L.FunctorialFactorizationData R → Prop
+@hasSecondFactorAlgebra_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {L R : MorphismProperty C}
+  (F : L.FunctorialFactorizationData R), F.HasSecondFactorAlgebra ↔ ∀ (f : Arrow C), ∃ A, A.obj = F.rFun.obj f
+@firstFactorCoalgebraOfLift : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] →
+    {L R : MorphismProperty C} →
+      (F : L.FunctorialFactorizationData R) →
+        (f : Arrow C) →
+          HasLiftingProperty (F.i.app f) (F.p.app (F.lFun.obj f)) → CopointedEndofunctor.Coalgebra F.lFun F.copoint
+@firstFactorCoalgebraOfLift_obj : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {L R : MorphismProperty C}
+  (F : L.FunctorialFactorizationData R) (f : Arrow C) (hlift : HasLiftingProperty (F.i.app f) (F.p.app (F.lFun.obj f))),
+  (F.firstFactorCoalgebraOfLift f hlift).obj = F.lFun.obj f
+@secondFactorAlgebraOfLift : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] →
+    {L R : MorphismProperty C} →
+      (F : L.FunctorialFactorizationData R) →
+        (f : Arrow C) →
+          HasLiftingProperty (F.i.app (F.rFun.obj f)) (F.p.app f) → PointedEndofunctor.Algebra F.rFun F.point
+@secondFactorAlgebraOfLift_obj : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {L R : MorphismProperty C}
+  (F : L.FunctorialFactorizationData R) (f : Arrow C) (hlift : HasLiftingProperty (F.i.app (F.rFun.obj f)) (F.p.app f)),
+  (F.secondFactorAlgebraOfLift f hlift).obj = F.rFun.obj f
+@hasLiftingProperty_first_second : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {L R : MorphismProperty C}
+  (F : L.FunctorialFactorizationData R),
+  F.HasFirstFactorCoalgebra → F.HasSecondFactorAlgebra → ∀ (f g : Arrow C), HasLiftingProperty (F.i.app f) (F.p.app g)
+@isWeakFactorizationSystem_realized_of_cloven : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C]
+  {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R),
+  F.HasFirstFactorCoalgebra → F.HasSecondFactorAlgebra → F.leftRetracts.IsWeakFactorizationSystem F.rightRetracts
+@isWeakFactorizationSystem_realized_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {L R : MorphismProperty C}
+  (F : L.FunctorialFactorizationData R),
+  F.leftRetracts.IsWeakFactorizationSystem F.rightRetracts ↔ F.HasFirstFactorCoalgebra ∧ F.HasSecondFactorAlgebra
+@eq_realizedClasses_of_wfs : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {L R : MorphismProperty C}
+  (F : L.FunctorialFactorizationData R), L.IsWeakFactorizationSystem R → L = F.leftRetracts ∧ R = F.rightRetracts
+not_literal_equivalence_topIdentityLeft_type : ¬(⊤.IsWeakFactorizationSystem ⊤ ↔
+    topIdentityLeft.HasFirstFactorCoalgebra ∧ topIdentityLeft.HasSecondFactorAlgebra)
+WFS312DirectArrows.Examples.isWeakFactorizationSystem_isomorphisms_top_type :
+  (isomorphisms Type).IsWeakFactorizationSystem ⊤
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.firstFactorCoalgebraOfLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.secondFactorAlgebraOfLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.hasLiftingProperty_first_second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.isWeakFactorizationSystem_realized_of_cloven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.isWeakFactorizationSystem_realized_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.eq_realizedClasses_of_wfs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.not_literal_equivalence_topIdentityLeft_type' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WFS312DirectArrows.Examples.isWeakFactorizationSystem_isomorphisms_top_type' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,50 @@
+@isWeakFactorizationSystem_iff_realization : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {L R : MorphismProperty C}
+  (F : L.FunctorialFactorizationData R),
+  L.IsWeakFactorizationSystem R ↔
+    F.leftRetracts = L ∧ F.rightRetracts = R ∧ F.HasFirstFactorCoalgebra ∧ F.HasSecondFactorAlgebra
+@isWeakFactorizationSystem_realized_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {L R : MorphismProperty C}
+  (F : L.FunctorialFactorizationData R),
+  F.leftRetracts.IsWeakFactorizationSystem F.rightRetracts ↔ F.HasFirstFactorCoalgebra ∧ F.HasSecondFactorAlgebra
+@isWeakFactorizationSystem_realized : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {L R : MorphismProperty C}
+  (F : L.FunctorialFactorizationData R),
+  F.HasFirstFactorCoalgebra → F.HasSecondFactorAlgebra → F.leftRetracts.IsWeakFactorizationSystem F.rightRetracts
+@hasFirstFactorCoalgebra_of_wfs : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {L R : MorphismProperty C}
+  (F : L.FunctorialFactorizationData R) [L.IsWeakFactorizationSystem R], F.HasFirstFactorCoalgebra
+@hasSecondFactorAlgebra_of_wfs : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {L R : MorphismProperty C}
+  (F : L.FunctorialFactorizationData R) [L.IsWeakFactorizationSystem R], F.HasSecondFactorAlgebra
+@structuredLiftMap : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] →
+    {L R : MorphismProperty C} →
+      (F : L.FunctorialFactorizationData R) →
+        (A : CopointedEndofunctor.Coalgebra F.lFun F.copoint) →
+          (B : PointedEndofunctor.Algebra F.rFun F.point) → (A.obj ⟶ B.obj) → (A.obj.right ⟶ B.obj.left)
+@hasLiftingProperty_i_p : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {L R : MorphismProperty C}
+  (F : L.FunctorialFactorizationData R),
+  F.HasFirstFactorCoalgebra → F.HasSecondFactorAlgebra → ∀ (f g : Arrow C), HasLiftingProperty (F.i.app f) (F.p.app g)
+@leftRetracts_eq_of_wfs : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {L R : MorphismProperty C}
+  (F : L.FunctorialFactorizationData R) [L.IsWeakFactorizationSystem R], F.leftRetracts = L
+@rightRetracts_eq_of_wfs : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {L R : MorphismProperty C}
+  (F : L.FunctorialFactorizationData R) [L.IsWeakFactorizationSystem R], F.rightRetracts = R
+WfsRealizationDownstream.literal_equivalence_is_false :
+  ¬(⊤.IsWeakFactorizationSystem ⊤ ↔
+      WfsRealizationDownstream.topIdentityLeft.HasFirstFactorCoalgebra ∧
+        WfsRealizationDownstream.topIdentityLeft.HasSecondFactorAlgebra)
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.isWeakFactorizationSystem_iff_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.isWeakFactorizationSystem_realized_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.isWeakFactorizationSystem_realized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.firstFactorCoalgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.secondFactorAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.structuredLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WfsRealizationDownstream.literal_equivalence_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]

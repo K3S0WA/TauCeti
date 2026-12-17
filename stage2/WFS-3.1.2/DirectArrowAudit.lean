@@ -1,0 +1,28 @@
+import Examples
+
+open CategoryTheory CategoryTheory.MorphismProperty
+open CategoryTheory.MorphismProperty.FunctorialFactorizationData
+
+#check @HasFirstFactorCoalgebra
+#check @hasFirstFactorCoalgebra_iff
+#check @HasSecondFactorAlgebra
+#check @hasSecondFactorAlgebra_iff
+#check @firstFactorCoalgebraOfLift
+#check @firstFactorCoalgebraOfLift_obj
+#check @secondFactorAlgebraOfLift
+#check @secondFactorAlgebraOfLift_obj
+#check @hasLiftingProperty_first_second
+#check @isWeakFactorizationSystem_realized_of_cloven
+#check @isWeakFactorizationSystem_realized_iff
+#check @eq_realizedClasses_of_wfs
+#check @not_literal_equivalence_topIdentityLeft_type
+#check WFS312DirectArrows.Examples.isWeakFactorizationSystem_isomorphisms_top_type
+
+#print axioms firstFactorCoalgebraOfLift
+#print axioms secondFactorAlgebraOfLift
+#print axioms hasLiftingProperty_first_second
+#print axioms isWeakFactorizationSystem_realized_of_cloven
+#print axioms isWeakFactorizationSystem_realized_iff
+#print axioms eq_realizedClasses_of_wfs
+#print axioms not_literal_equivalence_topIdentityLeft_type
+#print axioms WFS312DirectArrows.Examples.isWeakFactorizationSystem_isomorphisms_top_type

@@ -1,0 +1,24 @@
+.ultramath/smxs3n1qo/m1/Forward.lean:35:31: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  sq.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxs3n1qo/m1/Forward.lean:35:55: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  sq.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxs3n1qo/m1/Forward.lean:39:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  sq.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxs3n1qo/m1/Forward.lean:64:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  sq.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxs3n1qo/m1/Forward.lean:64:39: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  sq.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxs3n1qo/m1/Forward.lean:67:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  sq.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

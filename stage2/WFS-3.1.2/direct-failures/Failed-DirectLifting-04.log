@@ -1,0 +1,8 @@
+.ultramath/smxs3n1qo/m1/DirectLifting.lean:54:6: error: invalid 'calc' step, failed to synthesize `Trans` instance
+  Trans Eq Eq ?m.751
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+.ultramath/smxs3n1qo/m1/DirectLifting.lean:71:6: error: invalid 'calc' step, failed to synthesize `Trans` instance
+  Trans Eq Eq ?m.959
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.

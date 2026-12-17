@@ -1,0 +1,96 @@
+.ultramath/smxs3n1qo/m1/Forward.lean:30:41: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+h : L.IsWeakFactorizationSystem R
+f : Arrow C
+x✝ : L.IsWeakFactorizationSystem R := h
+hlift : HasLiftingProperty (F.i.app f) (F.p.app (F.lFun.obj f))
+⊢ F.i.app (F.lFun.obj f) ≫ F.p.app (F.lFun.obj f) = F.i.app f
+.ultramath/smxs3n1qo/m1/Forward.lean:33:31: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  sq.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxs3n1qo/m1/Forward.lean:33:55: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  sq.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxs3n1qo/m1/Forward.lean:37:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  sq.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxs3n1qo/m1/Forward.lean:39:0: error: Not a definitional equality: the left-hand side
+  (F.firstFactorCoalgebraOfWFS h f).obj
+is not definitionally equal to the right-hand side
+  F.lFun.obj f
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs3n1qo/m1/Forward.lean:47:49: error: Type mismatch
+  𝟙 f.left
+has type
+  f.left ⟶ f.left
+but is expected to have type
+  (F.firstFactorCoalgebraOfWFS h f).obj.left ⟶ (F.lFun.obj (F.firstFactorCoalgebraOfWFS h f).obj).left
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  firstFactorCoalgebraOfWFS ↦ 8
+.ultramath/smxs3n1qo/m1/Forward.lean:44:2: error: Cannot add `simp` attribute to `firstFactorCoalgebraOfWFS_str_left`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs3n1qo/m1/Forward.lean:57:47: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+h : L.IsWeakFactorizationSystem R
+f : Arrow C
+x✝ : L.IsWeakFactorizationSystem R := h
+hlift : HasLiftingProperty (F.i.app (F.rFun.obj f)) (F.p.app f)
+⊢ F.p.app f = F.i.app (F.rFun.obj f) ≫ F.p.app (F.rFun.obj f)
+.ultramath/smxs3n1qo/m1/Forward.lean:60:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  sq.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxs3n1qo/m1/Forward.lean:60:39: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  sq.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxs3n1qo/m1/Forward.lean:63:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  sq.HasLift
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxs3n1qo/m1/Forward.lean:66:0: error: Not a definitional equality: the left-hand side
+  (F.secondFactorAlgebraOfWFS h f).obj
+is not definitionally equal to the right-hand side
+  F.rFun.obj f
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs3n1qo/m1/Forward.lean:74:49: error: Type mismatch
+  𝟙 f.right
+has type
+  f.right ⟶ f.right
+but is expected to have type
+  (F.rFun.obj (F.secondFactorAlgebraOfWFS h f).obj).right ⟶ (F.secondFactorAlgebraOfWFS h f).obj.right
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  secondFactorAlgebraOfWFS ↦ 8
+.ultramath/smxs3n1qo/m1/Forward.lean:71:2: error: Cannot add `simp` attribute to `secondFactorAlgebraOfWFS_str_right`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs3n1qo/m1/Forward.lean:79:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+h : L.IsWeakFactorizationSystem R
+⊢ F.HasFirstFactorCoalgebra
+.ultramath/smxs3n1qo/m1/Forward.lean:85:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+F : L.FunctorialFactorizationData R
+h : L.IsWeakFactorizationSystem R
+⊢ F.HasSecondFactorAlgebra

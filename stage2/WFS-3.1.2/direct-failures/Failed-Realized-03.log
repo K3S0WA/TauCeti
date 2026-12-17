@@ -1,0 +1,12 @@
+.ultramath/smxs3n1qo/m1/Realized.lean:127:6: error: Type mismatch: After simplification, term
+  hasFirstFactorCoalgebra_of_wfs F.realizedData h
+ has type
+  ∀ (f : Arrow C), ∃ A, A.obj = F.lFun.obj f
+but is expected to have type
+  ∀ (f : Arrow C), ∃ A, A.obj = F.lFun.obj f
+.ultramath/smxs3n1qo/m1/Realized.lean:129:6: error: Type mismatch: After simplification, term
+  hasSecondFactorAlgebra_of_wfs F.realizedData h
+ has type
+  ∀ (f : Arrow C), ∃ A, A.obj = F.rFun.obj f
+but is expected to have type
+  ∀ (f : Arrow C), ∃ A, A.obj = F.rFun.obj f
