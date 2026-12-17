@@ -1,0 +1,23 @@
+theorem CategoryTheory.hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, v₃, u₁, u₂, u₃} : ∀
+  (lam kap : Cardinal.{w}) [inst : Fact lam.IsRegular] [inst_1 : Fact kap.IsRegular],
+  lam ≤ kap →
+    (∀ (C : Type u₁) [inst_2 : CategoryTheory.Category.{v₁, u₁} C] [CategoryTheory.IsCardinalAccessibleCategory C lam],
+        CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType C) ∧
+      ∀ {C : Type u₁} [inst_2 : CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂}
+        [inst_3 : CategoryTheory.Category.{v₂, u₂} D] (F : CategoryTheory.Functor C D) [F.IsCardinalAccessible lam],
+        (∀ (J : Type u₃) [inst : CategoryTheory.Category.{v₃, u₃} J] [CategoryTheory.EssentiallySmall.{w, v₃, u₃} J]
+            [CategoryTheory.IsCardinalFiltered J kap], CategoryTheory.Limits.PreservesColimitsOfShape J F) ∧
+          CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType F :=
+fun lam kap [Fact lam.IsRegular] [Fact kap.IsRegular] hlk =>
+  ⟨fun C [CategoryTheory.Category.{v₁, u₁} C] [CategoryTheory.IsCardinalAccessibleCategory C lam] =>
+    CategoryTheory.HasCardinalFilteredColimits.hasColimitsOfShape C lam lam.ord.ToType,
+    fun {C} [CategoryTheory.Category.{v₁, u₁} C] {D} [CategoryTheory.Category.{v₂, u₂} D] F
+      [F.IsCardinalAccessible lam] =>
+    have this := CategoryTheory.Functor.isCardinalAccessible_of_le F hlk;
+    ⟨fun J [CategoryTheory.Category.{v₃, u₃} J] [CategoryTheory.EssentiallySmall.{w, v₃, u₃} J]
+        [CategoryTheory.IsCardinalFiltered J kap] =>
+      CategoryTheory.Functor.preservesColimitsOfShape_of_isCardinalAccessible_of_essentiallySmall F kap J,
+      CategoryTheory.Functor.preservesColimitsOfShape_of_isCardinalAccessible F lam lam.ord.ToType⟩⟩
+'CategoryTheory.hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

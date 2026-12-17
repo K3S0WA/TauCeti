@@ -1,23 +1,33 @@
-# Stage 2 hourly AL/WFS state — 2026-12-17T15:08:18+00:00
+# Stage 2 latest transitions — 2026-12-17T15:17:47+00:00
 
-## Active targets and unverified drafts
+## Accepted AL §1.1.2 awaiting safe integration
 
-- AL §1.1.2 (`smxrox4pk`) is still active with no Lean file yet: λ≤κ regular cardinal chain and
-  filtered-colimit preservation. Do not assume a theorem from search notes.
-- WFS §2.1.3 (`smxrof9ox`) has an exact named llp_rlpFactorizationData plan in
-  `stage2/WFS-2.1.3/STATEMENT.md`. The current draft `AccessibleMiddleObject.lean` has auxiliary
-  colimit lemmas but fails HasColimit synthesis, colimit interchange isomorphism, colimit.post and
-  κ-accessibility instance steps. Its full current `wip.log` is included for diagnosis. It is not
-  an accepted proof.
-- Existing completed coproduct `ce35e5ec7b` and Smith `48aef34ecb` remain verified by complete
-  receipt `24ba3e577499-20261217T144106-abs3f3mt`.
-- Temporary verification worktrees were removed. Current target sources stay only on programme;
-  failed drafts belong on `wip`.
+`stage2/AL-1.1.2/` holds the full accepted proof and Audit/VERIFICATION: regular λ≤κ, independent
+`HasColimitsOfShape lam.ord.ToType`, arbitrary essentially small κ-filtered preservation plus chain
+preservation, no source/target accessibility assumption leakage. Warning-clean elaboration, full
+axiom evidence and Q3 examples checked. It remains uncommitted until all other currently active
+runs end, then build in main and commit before independent interpretation and final verification.
+
+## Active current runs
+
+- WFS §2.1.3 (`smxrof9ox`): colimit-accessibility auxiliary proof, currently with errors in wip.log.
+- MC §2.1.2 (`smxrpdmaf`): two members, steps 400, 12 hours for identities/composites/opposite and
+  slice/Under X Quillen adjunctions.
+- No other accepted-but-uncommitted work should be lost; coproduct and Smith are already committed
+  and fully verified by `24ba3e577499-20261217T144106-abs3f3mt`.
+
+## Configuration lesson
+
+Two run starts accidentally omitted members/steps/minutes, generating default 8-member/100-step
+runs. Both were stopped immediately, before review of their work. MISTAKES.md documents this. The
+correct MC §2.1.2 run `smxrpdmaf` explicitly returns members=[m1,m2], member_steps=400,
+deadline/limit 12 hours. Check similar limits on all future starts.
 
 ## Next actions
 
-1. Read statements before proof; do not accept any partial auxiliary accessibility lemma as WFS
-   §2.1.3. If two formulations fail, write HELP.md with a compiling sorry-outline instead of
-   lengthening tactic repairs.
-2. Copy AL and WFS changes and logs every hour. Rebuild main only when no run is active.
-3. Then independent statement interpretation, target commits, and fresh isolated verification.
+1. Judge submitted statements and files independently; do not integrate AL before other active
+   runs stop, to respect no-main-build-during-run policy.
+2. Preserve AL/WFS/MC drafts hourly, and if any formulation fails twice, require a compiling
+   sorry-outline in HELP.md instead of endless tactic repairs.
+3. After accepted targets, run two independent interpretations and fresh scoped verification,
+   then proceed to AL §1.1.3 and WFS §2.1.4/Layer 3 as readiness permits.
