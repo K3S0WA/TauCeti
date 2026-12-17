@@ -143,3 +143,9 @@ Updated: 2026-12-17T14:04:26+00:00
     projection. Kind: false proof idea. Rules 9/18/15: induction hypotheses must retain exactly what
     each later construction consumes; a projected accessible functor need not make its source
     accessible.
+31. **Docstrings understated hypotheses and overstated generator smallness.** Independent direction
+    B found that `isCardinalPresentable_pi_of_forall` omitted the index bound and component
+    filtered-colimit premises, `isCardinalFilteredGenerator_piGenerator` claimed smallness without
+    its premise, and `llp_rlpFactorizationData` omitted I.IsSmall in prose. Direct comparison
+    confirmed all three; corrected without changing declarations. Kind: documentation/review.
+    Rules 8/12/5: hypothesis precision is required in prose too, not only signatures.

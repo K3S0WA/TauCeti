@@ -595,3 +595,30 @@ Independent two-member statement interpretation `smxru5we2` was started with 80 
 and adversarial-model directions registered. No target commit yet: obtain both reports and repair
 any true statement difference first, then commit AL and WFS separately and run fresh combined scoped
 verification. Recognition remains unchanged at already merged `ec0f25b7af30...`; no steering branch.
+
+## First interpretation accepted; documentation repaired — 2026-12-17T17:39:07+00:00
+
+`smxru5we2` direction B completed and is accepted after comparing its full independent reconstruction
+against the current source. AL parses as full product accessibility plus the correct componentwise
+presentability iff in arbitrary dependent universes. Its product filtered colimits, small product
+generator and componentwise filtered generator are all derived, not hidden premises. The reverse
+presentability proof really evaluates a retract, and the finite-support counterexample correctly
+uses an outside-support empty coordinate; it does not assert an index bound for general accessibility.
+
+WFS parses as actual factorization by `I.rlp.llp ≫ I.rlp` with the named data, accessible middle
+functor, and the direct existential corollary. The interpretation independently checks the exact
+small-object middle functor, uniform cardinals, one-step pushout, and all full-stage iteration
+cases. Its two ordinary-math Q3 models are sound and explicitly uncompiled: all maps on Type
+factored as f≫id (accessible right projection), and the empty category with I=⊥ (vacuous data,
+not locally presentable). Nothing in these two models implies the named small-object definition
+can be constructed without its defining typeclass premises.
+
+Its report is archived as `progress/checks/products-factorization-interpretation-B.md`; hash/source
+pins are those at the time of interpretation. No compilation was claimed by the checker.
+The review found three actual documentation omissions/overclaims (not statement defects):
+`isCardinalPresentable_pi_of_forall` needs hI and component filtered-colimit hypotheses;
+`isCardinalFilteredGenerator_piGenerator` does not itself prove smallness; and
+`llp_rlpFactorizationData` must explicitly say I is small. All three docstrings are now corrected.
+Those repairs make no declaration or proof changes; a fresh build/backups will follow after the
+second interpreter finishes. Direction A is still running, so this batch is not yet statement
+checked and neither target has been committed.
