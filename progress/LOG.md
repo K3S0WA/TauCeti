@@ -767,3 +767,41 @@ non-vacuity, with closure/accessibility deferred to their proper targets. Instru
 20 rules, no hidden premises, named/public characterizations, examples and exact Q1–Q5 review,
 plus the previously learned rejection of unaccounted linter exceptions. No new proof result is
 accepted yet. Current upstream/intentions and steering were rechecked before selection.
+
+## WFS §2.1.4 accepted at proof level — 2026-12-17T19:06:00+00:00
+
+Accepted m1's drop-in revision of `AccessibleFactorization.lean` and preserved it at wip commit
+`938e6b47b3cd162d73b8f0d10c7b095d75438778`, with full raw reports, outline, failure-resolution
+record, coordinator build and audited signatures. Exact source SHA-256 is
+`7232cae779888e29a468309789d7512d46a0fa106939957856d8cc1180f48e4c`. My independent pinned elaboration
+of both candidate and audit covered 16 principal declarations with no diagnostics and only permitted
+axioms; this is not a claim of repository build or scoped verification. Current upstream b31dc62b2
+has no exact target duplicate. The other AL member is still working, so canonical integration waits.
+
+The target is now `llp_rlpFactorizationData_Z_isCardinalAccessible`, with every source and target
+of every `I.toSet` generator `κ`-presentable at one regular κ, and no hidden base-accessibility or
+new uniform-cardinal premise. Its actual middle functor is `iteration I I.smallObjectκ` followed by
+`Arrow.leftFunc`, with μ independent of κ. The exact existential corollary is
+`exists_llp_rlpFactorizationData_isCardinalAccessibleZ`. Ordinary filtered-colimit preservation at
+`aleph0` is proved as `llp_rlpFactorizationData_Z_preservesFilteredColimitsOfSize` using the verified
+`Functor.IsFinitelyAccessible_iff_preservesFilteredColimitsOfSize` equivalence, not a renamed custom
+notion of filtered. No added order-bottom, coproduct-stability, class-accessibility, or uniform-sized
+assumption remains in the final APIs.
+
+Mathematically material helper improvement: direct `Comma.isCardinalPresentable_mk` gives arrow
+presentability under filtered-colimit existence, so the earlier base `IsCardinalAccessibleCategory`
+requirement was unnecessary. Weak existing `Comma.fst`/`Comma.snd` instances are installed locally
+for the one-step and iteration projections, with comments distinguishing them from stronger global
+Arrow instances. Naively deleting the base class while leaving old proof paths did fail; the member
+kept that failure and resolved it via actual weaker standard lemmas rather than adding a typeclass
+workaround. This is item 35 of MISTAKES.md and will need a separate target-correction commit label
+when integrated alongside WFS §2.1.4. Public original Z/accessibility/existential results still
+elaborate even with the more general helper premises.
+
+The explicit Type witness is the true ofHoms empty→singleton family, with separately checked
+finitely presentable PEmpty and PUnit source/target. The optional one-step X⊔Y computation remains
+explicitly deferred. Left and right presentability necessity are independently Q3-declined; the
+smallness and local-presentability ordinary countermodels are marked uncompiled, and no necessity
+is asserted from construction-dependency. No conditional helper was accepted as WFS §2.1.4.
+The accepted level is proof/pinned elaboration; statements interpretation, canonical module build,
+separate target commit and a fresh complete verifier still have to happen after AL completes.

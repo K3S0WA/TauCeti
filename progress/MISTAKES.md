@@ -176,3 +176,13 @@ Updated: 2026-12-17T14:04:26+00:00
     making `I.rlp.llp` meaning explicit and no compatibility alias; the existing `_llp_rlp` theorem
     naming is retained. Kind: process/API/naming. Rules 16/3: read the actual linter's exception
     model; prefer ordinary public API choices to cosmetic exceptions or fragile proof changes.
+35. **Over-strong base accessibility was an API artifact.** WFS §2.1.4 revealed that the §2.1.3
+    helper signal unnecessarily required `IsCardinalAccessibleCategory C κ'` although local smallness
+    and the relevant filtered colimits suffice. `Comma.isCardinalPresentable_mk` proves
+    arrow-presentability with both identity base functors, and existing weaker `Comma.fst`/`Comma.snd`
+    instances establish projection accessibility. Simultaneously dropping that class without changing
+    these proof steps failed; the corrected implementation installs those actual existing local
+    instances rather than hiding a new global instance. Old public Z/iteration results remain valid,
+    and the stronger preservation theorem is proven for the actual factorization. Kind:
+    hypothesis/API/reuse. Rules 1/13/14: before assuming a class needed by an old proof, check for
+    existing weaker constructions rather than duplicate a strengthening or bypass instance search.

@@ -1,6 +1,6 @@
 # Tau Ceti programme queue
 
-Updated: 2026-12-17T18:46:00+00:00
+Updated: 2026-12-17T19:06:00+00:00
 
 Stage 2 continues; Smith final verification passed at 2026-12-17T14:50:58+00:00. Rules are in progress/RULES.md and the mistake
 ledger is in progress/MISTAKES.md. States use the programme vocabulary. `in progress` includes
@@ -18,7 +18,7 @@ code-complete items awaiting independent statement interpretation or final repos
 | AL §1.1.2 | statement checked | Commit `5b25b34ad1f053c78dcdfdf72f380cb47b55fe04`; two accepted interpretations; ALL LOCAL CHECKS PASS in fresh isolated combined receipt `a42dbf816c85-20261217T161819-hd1kom05`. |
 | AL §1.1.3 | statement checked | Target commit `c125075343f8f69e834b7f8a7f491fd732b91251`; latest correction `ac2736f4c0f27ceeeece2698414a226f5bd57f49`. Two independent interpretations accepted. **ALL LOCAL CHECKS PASS** on 12 modules and 301 declarations, receipt `2a0840b22387-20261217T183503-sfbbbyyn`. |
 | WFS §2.1.3 | statement checked | Target commit `786e00e1b9688a5cda11afd11758cfe5be1288d7`; latest correction `bff559ca13a6976ca8c1b2c8496534d568aa3d4a`. Canonical `llpRlpFactorizationData`, actual accessible Z and helper module. Two independent interpretations unchanged semantically. **ALL LOCAL CHECKS PASS**, receipt `2a0840b22387-20261217T183503-sfbbbyyn`; optional X⊔Y computation explicitly deferred. |
-| WFS §2.1.4 | in progress | Run `smxrwra8q`, direction `WFS-2.1.4-preservation`: derive exact κ-accessible middle functor from WFS §2.1.3's full-stage API, not just `IsAccessible`, plus aleph0 filtered colimit specialization and supplied counterexamples/Q3. No duplicate construction. |
+| WFS §2.1.4 | proved | Accepted the drop-in WFS §2.1.4 implementation: `llp_rlpFactorizationData_Z_isCardinalAccessible`, exact ∃F corollary and ordinary filtered-colimit preservation at aleph0, with both endpoint families at one explicit κ and independent iteration cardinal. Generalized older helpers by removing unnecessary base accessibility via actual comma APIs. Coordinator pinned build/signatures/axioms passed; exact reports on `wip` at `938e6b47b3`. Integration, interpretation and scoped verification await AL §1.2.1. |
 | AL §1.2.1 | in progress | Same run, direction `AL-1.2.1-equifiers`: define equifier and indexed joint equifier with public membership/introduction/elimination, full-subcategory API and concrete identity/non-vacuity witnesses; do not promote §1.2.2 closure work to this target. |
 | MC §2.1.2 | statement checked | Commit `26ed3195676698c40588968314c51709b69d9d61`; two accepted interpretations; ALL LOCAL CHECKS PASS in receipt `a42dbf816c85-20261217T161819-hd1kom05`; 52 Quillen declarations axiom checked. |
 | MC §4.2.2 | statement checked | Both independent interpretations accepted; named structure, all class lemmas and exact corollary build and pass downstream checks. Final scoped verification passed (`24ba3e577499-20261217T144106-abs3f3mt`). |
