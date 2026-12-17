@@ -1,23 +1,29 @@
-# Stage 2 latest partial MC completion — 2026-12-17T15:26:24+00:00
+# Stage 2 accepted components pending integration — 2026-12-17T15:29:19+00:00
 
-## MC §2.1.2 status
+## MC §2.1.2 mathematically covered
 
-`stage2/MC-2.1.2/QuillenClosure.lean` has accepted direction A: identity/composite/opposite
-adjunction terms, with correct directions and public use of the existing Quillen class.
-Independent warning-clean elaboration, #check signatures, allowed axioms and discrete ConcreteChecks
-all passed. REVIEW.md includes scope/hypothesis discussions.
+Both Direction A identity/composite/opposite and Direction B slice/special Under X are accepted.
+`stage2/MC-2.1.2/` has all files and verification reports:
+- exact `Over.postAdjunctionRight` and `Under.postAdjunctionLeft` forms;
+- arbitrary `Under.mapPushoutAdj x`, with `Under.map x` right Quillen without cofibration or
+  fibrancy assumptions;
+- current allowed axiom output and discrete concrete downstream checks in `QuillenSlicesChecks.lean`.
 
-Direction B Over/Under and special Under X pushout/composition is still active in `smxrpdmaf`.
-Do not schedule the target-level statement checker or commit MC §2.1.2 until these results arrive.
+The slice file needs normal copyright/module/public-section headers before integration; this is a
+known process issue, not mathematical doubt. Do not commit until a final integrated build/interp.
+No source rebuild is allowed while WFS §2.1.3 is still active.
 
-## Other queued integration
+## Other acceptance/integration queue
 
-AL §1.1.2 is still accepted but unbuilt/uncommitted pending all current runs; WFS §2.1.3 remains
-active in `smxrof9ox` with its current wip.log and accessible-colimit errors. Coproduct and Smith
-remain final and verified by `24ba3e577499-20261217T144106-abs3f3mt`.
+- AL §1.1.2 is accepted but unbuilt/uncommitted; integration is safe after WFS completes.
+- WFS §2.1.3 remains ongoing in `smxrof9ox`, with HasColimit/interchange errors in its wip.log.
+- Coproduct and Smith are committed and final receipt `24ba3e577499-20261217T144106-abs3f3mt`
+  already passed.
 
-## Process reminder
+## Next actions
 
-MISTAKES.md now also records the two accidental default-sized starts, immediately stopped; all
-subsequent starts explicitly set members=2, steps=400, minutes=720. Preserve current member drafts
-hourly and after each accepted partial target.
+1. Treat QC header issue as required integration work; don't accept its exceptional import-only
+   standalone style without the repository header.
+2. After WFS completes, combine AL and all MC components, build with main linter, run independent
+   statement interpretation across all new APIs and target statements, and verify scoped PR checks.
+3. Only then continue AL §1.1.3 and WFS §2.1.4+; never treat successful MC parts as committed code.
