@@ -6,6 +6,10 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.Basic
+public import Mathlib.AlgebraicTopology.ModelCategory.Opposite
+public import Mathlib.AlgebraicTopology.ModelCategory.Over
+public import Mathlib.CategoryTheory.Adjunction.Opposites
+public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.LiftingProperties.Adjunction
 
 /-!
@@ -15,7 +19,9 @@ A left Quillen functor preserves cofibrations and trivial cofibrations, while a 
 functor preserves fibrations and trivial fibrations. An adjunction is Quillen when its left
 adjoint is left Quillen. The two weak factorization systems of a model category, together with
 the lifting-property formulation of adjunction, give the equivalent characterizations by the
-right adjoint and by preservation of only cofibrations and fibrations.
+right adjoint and by preservation of only cofibrations and fibrations. Identity and composite
+Quillen adjunctions are Quillen, they remain Quillen after taking opposites, slices, and pushout or
+composition between undercategories.
 
 ## References
 
@@ -238,3 +244,144 @@ example : IsLeftQuillen (𝟭 C) ∧ IsRightQuillen (𝟭 C) ∧
   exact ⟨h, (isLeftQuillen_iff_isRightQuillen CategoryTheory.Adjunction.id).1 h, hQ⟩
 
 end HomotopicalAlgebra
+
+/-! ## Identity, composite and opposite -/
+
+namespace CategoryTheory.Adjunction
+
+open HomotopicalAlgebra
+
+variable {C : Type u} [Category.{v} C] [ModelCategory C]
+  {D : Type u'} [Category.{v'} D] [ModelCategory D]
+  {E : Type u''} [Category.{v''} E] [ModelCategory E]
+
+/-- The identity adjunction on a model category is a Quillen adjunction. -/
+lemma isQuillen_id (C : Type u) [Category.{v} C] [ModelCategory C] :
+    (CategoryTheory.Adjunction.id : (𝟭 C) ⊣ (𝟭 C)).IsQuillen := by
+  apply (CategoryTheory.Adjunction.isQuillen_iff_isLeftQuillen _).2
+  exact
+    { cofibrations_le := by simp
+      trivialCofibrations_le := by simp }
+
+/-- The composite of two Quillen adjunctions is a Quillen adjunction. -/
+lemma IsQuillen.comp {F : C ⥤ D} {G : D ⥤ C} {H : D ⥤ E} {I : E ⥤ D}
+    {adj₁ : F ⊣ G} {adj₂ : H ⊣ I} (h₁ : adj₁.IsQuillen) (h₂ : adj₂.IsQuillen) :
+    (adj₁.comp adj₂ : F ⋙ H ⊣ I ⋙ G).IsQuillen := by
+  have hF : IsLeftQuillen F := (adj₁.isQuillen_iff_isLeftQuillen).1 h₁
+  have hH : IsLeftQuillen H := (adj₂.isQuillen_iff_isLeftQuillen).1 h₂
+  apply ((adj₁.comp adj₂).isQuillen_iff_isLeftQuillen).2
+  exact
+    { cofibrations_le := fun _ _ _ hf ↦ hH.cofibrations_le _ (hF.cofibrations_le _ hf)
+      trivialCofibrations_le := fun _ _ _ hf ↦
+        hH.trivialCofibrations_le _ (hF.trivialCofibrations_le _ hf) }
+
+/-- The opposite of a Quillen adjunction is a Quillen adjunction. -/
+lemma IsQuillen.op {F : C ⥤ D} {G : D ⥤ C} {adj : F ⊣ G}
+    (h : adj.IsQuillen) : (adj.op : G.op ⊣ F.op).IsQuillen := by
+  have hG : IsRightQuillen G := (adj.isQuillen_iff_isRightQuillen).1 h
+  apply (adj.op.isQuillen_iff_isLeftQuillen).2
+  -- The canonical opposite model structures make these goals definitionally the preservation
+  -- of fibrations and trivial fibrations by `G`, after unfolding `Functor.op` on morphisms.
+  exact
+    { cofibrations_le := fun _ _ _ hf ↦ hG.fibrations_le _ hf
+      trivialCofibrations_le := fun _ _ _ hf ↦ hG.trivialFibrations_le _ hf }
+
+end CategoryTheory.Adjunction
+
+/-! ## Quillen adjunctions on slice categories -/
+
+namespace HomotopicalAlgebra
+
+variable {C : Type u} [Category.{v} C] [ModelCategory C]
+  {D : Type u'} [Category.{v'} D] [ModelCategory D]
+
+/-- Postcomposition by a left Quillen functor is left Quillen on over categories. -/
+lemma IsLeftQuillen.overPost {F : C ⥤ D} (hF : IsLeftQuillen F) (X : C) :
+    IsLeftQuillen (Over.post (X := X) F) := by
+  apply IsLeftQuillen.of
+  · intro A B f hf
+    exact hF.cofibrations_le f.left hf
+  · intro A B f hf
+    exact hF.trivialCofibrations_le f.left hf
+
+/-- Postcomposition by a left Quillen functor is left Quillen on under categories. -/
+lemma IsLeftQuillen.underPost {F : C ⥤ D} (hF : IsLeftQuillen F) (X : C) :
+    IsLeftQuillen (Under.post (X := X) F) := by
+  apply IsLeftQuillen.of
+  · intro A B f hf
+    exact hF.cofibrations_le f.right hf
+  · intro A B f hf
+    exact hF.trivialCofibrations_le f.right hf
+
+/-- Postcomposition by a right Quillen functor is right Quillen on over categories. -/
+lemma IsRightQuillen.overPost {G : D ⥤ C} (hG : IsRightQuillen G) (Y : D) :
+    IsRightQuillen (Over.post (X := Y) G) := by
+  apply IsRightQuillen.of
+  · intro A B f hf
+    exact hG.fibrations_le f.left hf
+  · intro A B f hf
+    exact hG.trivialFibrations_le f.left hf
+
+/-- Postcomposition by a right Quillen functor is right Quillen on under categories. -/
+lemma IsRightQuillen.underPost {G : D ⥤ C} (hG : IsRightQuillen G) (Y : D) :
+    IsRightQuillen (Under.post (X := Y) G) := by
+  apply IsRightQuillen.of
+  · intro A B f hf
+    exact hG.fibrations_le f.right hf
+  · intro A B f hf
+    exact hG.trivialFibrations_le f.right hf
+
+end HomotopicalAlgebra
+
+namespace CategoryTheory.Adjunction
+
+open HomotopicalAlgebra
+
+variable {C : Type u} [Category.{v} C] [ModelCategory C]
+  {D : Type u'} [Category.{v'} D] [ModelCategory D]
+  {F : C ⥤ D} {G : D ⥤ C}
+
+/-- The over-category adjunction induced at `Y : D` by a Quillen adjunction.
+Its left adjoint sends `f : A ⟶ G.obj Y` to
+`F.map f ≫ adj.counit.app Y`; its right adjoint is `Over.post G`. -/
+lemma isQuillen_overPostAdjunctionRight (adj : F ⊣ G) [adj.IsQuillen] (Y : D) :
+    (Over.postAdjunctionRight (Y := Y) adj).IsQuillen := by
+  rw [isQuillen_iff_isRightQuillen]
+  exact adj.isRightQuillen.overPost Y
+
+/-- The under-category adjunction induced at `X : C` by a Quillen adjunction.
+Its left adjoint is `Under.post F`; its right adjoint sends `g : F.obj X ⟶ B` to
+`adj.unit.app X ≫ G.map g`. -/
+lemma isQuillen_underPostAdjunctionLeft (adj : F ⊣ G) [adj.IsQuillen] (X : C) :
+    (Under.postAdjunctionLeft (Y := X) adj).IsQuillen := by
+  rw [isQuillen_iff_isLeftQuillen]
+  exact adj.isLeftQuillen.underPost X
+
+end CategoryTheory.Adjunction
+
+namespace CategoryTheory.Under
+
+open HomotopicalAlgebra
+
+variable {C : Type u} [Category.{v} C] [ModelCategory C]
+
+/-- Changing the base of an under category by precomposition preserves fibrations and
+trivial fibrations. -/
+lemma isRightQuillen_map {X X' : C} (x : X ⟶ X') :
+    IsRightQuillen (Under.map x) := by
+  apply IsRightQuillen.of
+  -- Both fields hold definitionally: `Under.map` is the identity on underlying right
+  -- morphisms, and both properties on an under category are defined on those morphisms.
+  · intro A B f hf
+    exact hf
+  · intro A B f hf
+    exact hf
+
+/-- For every morphism `x : X ⟶ X'` in a model category, pushout along `x` and
+precomposition with `x` form a Quillen adjunction between `Under X` and `Under X'`. -/
+lemma isQuillen_mapPushoutAdj {X X' : C} (x : X ⟶ X') :
+    (Under.mapPushoutAdj x).IsQuillen := by
+  rw [Adjunction.isQuillen_iff_isRightQuillen]
+  exact isRightQuillen_map x
+
+end CategoryTheory.Under
