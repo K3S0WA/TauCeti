@@ -118,3 +118,13 @@ Updated: 2026-12-17T14:04:26+00:00
     for necessity instead of a counterexample or `declined`. Found by direct comparison. Latest exact
     files backed up on wip. Kind: process/Q3. Rules 5/12/18/19: save exact errors and do not confuse
     proof dependency with necessity of a retained hypothesis.
+27. **Recorded prompt lost a required theorem section.** `smxrrqcqv` had correct 2-member limits,
+    but its stored task omitted AL §1.1.3's full statement and the end of rule 20. Found by inspecting
+    `ultramath_records`; stopped after eight minutes, before submissions. Replacement `smxrrypw2` was
+    checked from its exact complete recorded task. Kind: process/configuration. Rule 16/17/15:
+    inspect task content as well as swarm limits; a summary or correct numeric parameters is not proof
+    the agents received all requirements.
+28. **Duplicated checkpoint paragraph.** Two full copies of the same LOG heading/timestamp occurred
+    during repeated edits. Found by structured heading inspection, merged into one preserving content.
+    Kind: process. Rule 19: verify the complete modified record rather than only a successful edit
+    response.

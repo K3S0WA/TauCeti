@@ -1,6 +1,6 @@
 # Tau Ceti programme queue
 
-Updated: 2026-12-17T16:24:00+00:00
+Updated: 2026-12-17T16:30:00+00:00
 
 Stage 2 continues; Smith final verification passed at 2026-12-17T14:50:58+00:00. Rules are in progress/RULES.md and the mistake
 ledger is in progress/MISTAKES.md. States use the programme vocabulary. `in progress` includes
@@ -15,10 +15,10 @@ code-complete items awaiting independent statement interpretation or final repos
 | MC §4.2.1 | statement checked | Definition/basic lemmas/accessibility theorem and public constructor/eliminator are all statement checked; API commit `9532306a81`; downstream regression and allowed axioms passed. |
 | Prerequisite: coproduct saturation | statement checked | Both independent interpretations accepted; separate target commit `ce35e5ec7b88`; scoped verification included in `24ba3e577499-20261217T144106-abs3f3mt`. |
 | AL §1.1.1 | taken by others | Exact implementation already in `TauCeti/CategoryTheory/ObjectProperty/CardinalInd.lean`, upstream historical c8ce5e1dee (PR #59460). Existing APIs and witness checked; no new target commit. |
-| AL §1.1.2 | statement checked | Both independent interpretations accepted and archived; target commit `5b25b34ad1f053c78dcdfdf72f380cb47b55fe04`. Fresh combined isolated scoped verification is running. |
-| AL §1.1.3 | in progress | Run `smxrrqcqv` (2 members, 400 steps/12h), direction `AL-1.1.3-products`: κ-small products of accessible categories, componentwise presentability and required counterexample. Current upstream/history/open-Intention checks found no duplicate. |
+| AL §1.1.2 | statement checked | Commit `5b25b34ad1f053c78dcdfdf72f380cb47b55fe04`; two accepted interpretations; ALL LOCAL CHECKS PASS in fresh isolated combined receipt `a42dbf816c85-20261217T161819-hd1kom05`. |
+| AL §1.1.3 | in progress | Run `smxrrypw2` (2 members, 400 steps/12h), direction `AL-1.1.3-products`: κ-small products of accessible categories, componentwise presentability and required counterexample. Current upstream/history/open-Intention checks found no duplicate. |
 | WFS §2.1.3 | in progress | Same run, direction `WFS-2.1.3-new-construction`: representation-invariant square coproduct and full named factorization/accessibility API. Exact previous source/log saved on `wip` at `ce1e71c88a`; no blind retry of the large naturality equality. |
-| MC §2.1.2 | statement checked | Both interpretations accepted and archived; target commit `26ed3195676698c40588968314c51709b69d9d61`. Fresh combined isolated scoped verification is running. |
+| MC §2.1.2 | statement checked | Commit `26ed3195676698c40588968314c51709b69d9d61`; two accepted interpretations; ALL LOCAL CHECKS PASS in receipt `a42dbf816c85-20261217T161819-hd1kom05`; 52 Quillen declarations axiom checked. |
 | MC §4.2.2 | statement checked | Both independent interpretations accepted; named structure, all class lemmas and exact corollary build and pass downstream checks. Final scoped verification passed (`24ba3e577499-20261217T144106-abs3f3mt`). |
 
 ## Stage 2 start — 2026-12-17T14:04:26+00:00

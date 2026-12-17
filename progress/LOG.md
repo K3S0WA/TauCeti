@@ -437,32 +437,6 @@ another definitional/accessibility approach is still permitted after AL and MC i
 ## Ordinal chains and Quillen closure statement checked — 2026-12-17T16:22:00+00:00
 
 - Correct independent interpretation swarm `smxrqu9va` (2 members, 80 steps each) ended solved.
-  Both full reports were checked against the declarations before acceptance, focused on the actual
-  implementations rather than the roadmap, and accepted without statement changes. They are archived
-  as `progress/checks/ordinal-quillen-interpretation-A.md` and `...-B.md`. They preserve AL's all-three
-  conjuncts, the exact universes and `hlk` public packaging, Quillen composition/opposites/slices, and
-  arbitrary under-category base change. Accepting these reports is not a fresh compiler check.
-- Older oversized duplicate checker `smxrqqu8f` was surprisingly still active. Stopped now without
-  using any of its four reported partial results; this concrete process failure is added to MISTAKES.MD.
-- AL target committed separately as `5b25b34ad1f053c78dcdfdf72f380cb47b55fe04`; MC target as
-  `26ed3195676698c40588968314c51709b69d9d61`, both pushed on `programme`. Corrected recognition HEAD
-  `ec0f25b7af30...` remains exactly the already-merged commit. No `steering` branch exists.
-- First isolated verifier `jmxrrgyth` was rejected immediately by its precheck for historical and new
-  `progress/` records (no build/check ran). Verification-only tree `a42dbf816c85` adds one bookkeeping
-  commit removing only `progress/`, leaving TauCeti exactly at `26ed319567`. Fresh `jmxrrk1hv` has both
-  cache passes and is currently building, at Lean 4.37/Mathlib b19a33db3379. It is not complete yet.
-- Latest WFS §2.1.3 draft and exact `cellCoproductIso` failure are now saved in `wip` commit
-  `ce1e71c88ac3ca27715de93cdf78266c7151762a`. The prior 118-line saved file was stale; current file is
-  296 lines. This is still only one mathematical formulation failed, so the target is not blocked and
-  no helper/conditional statement is promoted to the roadmap target.
-- Before next target, searched current upstream `1489af9118deb` and history for definitions and APIs.
-  No matching open `[Intention]` issue was found for AccessibleLimits, WeakFactorizationSystems, or
-  ModelCategoryTheory; only unrelated Quillen-action PR #59134 on GeneralizedCohomology was found by
-  an open draft-PR search. Exact old names/declarations still absent from current upstream main.
-
-## Ordinal chains and Quillen closure statement checked — 2026-12-17T16:22:00+00:00
-
-- Correct independent interpretation swarm `smxrqu9va` (2 members, 80 steps each) ended solved.
   Both full reports were checked against the source before acceptance, and are archived as
   `progress/checks/ordinal-quillen-interpretation-A.md` and `...-B.md`. Neither found a statement
   correction. They preserve AL's three conclusions and quantifier/universe scope, keep `hlk` only in
@@ -504,3 +478,32 @@ accepted in this batch yet. Sources/main .lake must remain unchanged while it is
 The ongoing combined verifier `jmxrrk1hv` now has cache, full build (138s) and test (41s) passing;
 154 declarations in nine changed modules have no local axiom violations and module-system checks
 passed. Lint and complete receipt are pending; it is not yet a final verifier receipt.
+
+## Combined verification complete; corrected next run — 2026-12-17T16:30:00+00:00
+
+Fresh isolated `jmxrrk1hv` printed **ALL LOCAL CHECKS PASS**. Complete receipt
+`a42dbf816c85-20261217T161819-hd1kom05/receipt.json` has `ok:true`, `complete:true`,
+`dirty:false`, finished at 16:28:27Z. Precheck, cache-mathlib (49s), cache-tauceti (47s),
+build (138s), test (41s) and lint (332s) all passed, as did local-source and module-system checks.
+Axiom checks covered 154 declarations in nine modules with zero violations. Verified head
+`a42dbf816c85d8103252c2fefc32c70c611f6910` is only a bookkeeping commit whose TauCeti tree
+byte-matches `26ed3195676698c40588968314c51709b69d9d61` (explicit `git diff --exit-code ... --
+TauCeti`). Archive `progress/checks/al-ordinal-mc-quillen-receipt.json` is the exact complete
+receipt. Scope is `065d36b321dbe968ff5cf845f6f55a8cce0ac8b9`, Lean 4.37.0/Mathlib b19a33db3379.
+This is scoped local verification, not external CI or reviewer approval.
+
+Corrected recognition HEAD again fetched as `ec0f25b7af30c5faf29428e087749b12597e8874`, unchanged
+and already merged; no steering branch. The new proof batch has no submissions yet.
+
+The just-started `smxrrqcqv` was stopped after eight minutes because its recorded task omitted the
+AL §1.1.3 detailed full statement (and truncated mandatory rule 20); model/count/time settings were
+correct and no submission was made. This is an explicit setup defect, not a proof failure or a
+restart due to slow work. Replacement `smxrrypw2` retains the exact 2-member × 400-step ×
+12-hour `moonshotai/kimi-k3.1-pro` configuration. Its complete recorded task was inspected with
+`ultramath_records`, confirming both product accessibility and componentwise presentability plus
+the opposite implication, its concrete countable-product Set counterexample and all twenty rules.
+Both target directions are explicitly assigned again on the corrected run. Useful legacy draft
+files and previous-source audits remain available. No results from the malformed run are accepted.
+
+During checkpoint inspection LOG.md had two complete sections with identical title/timestamp;
+coalesced them into one before committing this update, not changing mathematical content.
