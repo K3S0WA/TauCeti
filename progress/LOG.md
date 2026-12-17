@@ -328,3 +328,18 @@ declines; a non-vacuous `Type` isomorphisms example is included. Acceptance is f
 prerequisite, not a completed Smith theorem. It goes into a separate target commit after the run.
 Remaining Q3 limitations: global HasCoproducts removal was not certified, and one SSC/accessibility
 alias was not generalized; these do not affect local presentability in Smith.
+
+## Smith candidate integrated — 2026-12-17T14:29:05+00:00
+
+Member m1's full Smith proof was accepted and run `smxrn12e9` ended solved. Exact central
+`exists_modelCategory_of_smith`, named `@[instance_reducible] smithModelCategory`, all five class
+lemmas, fibration formula, density construction and a compiling Type example are present. Member
+verification used an isolated updated-recognition overlay because main's stale Recognition.olean
+still had the old API. After the run I rebuilt Recognition itself, integrating the polished coproduct
+and Smith modules. The repository build first failed on an unused binder `hj` in the example;
+renaming it `_` gave a successful build of all three modules. Ordinary downstream import now passes
+with `warningAsError` and allowed axioms. No mathematical statement changed in that linter fix.
+
+Independent statement interpretation run `smxrnn0eo` is active on both modules. Target commits
+remain pending that check and final verification. There is no longer a Smith mathematical blocker;
+remaining work is acceptance hygiene, not proof search.

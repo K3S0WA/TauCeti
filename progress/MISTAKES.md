@@ -91,3 +91,8 @@ Updated: 2026-12-17T14:04:26+00:00
     needed lawful import placement, <=100-character lines, and `.val`/`.property` instead of numeric
     projections. Caught by `lake build`; fixed before delegation. Kind: Lean formulation/process.
     Rule 11/16: check library modules, not only isolated elaboration.
+21. **Integration artifacts and linter inputs were not aligned.** After merging corrected recognition,
+    the stale Recognition.olean still supplied the old API; Smith's member needed an isolated overlay.
+    The integrated build also found one unused binder `hj` in the Type example, renamed `_`.
+    Kind: process/Lean formulation. Rule 16/11: rebuild merged sources and use the repository-wide
+    warning/section-variable lints before accepting the final artifact.
