@@ -408,3 +408,14 @@ canonical opposite instances, with no typeclass workaround. Independently elabor
 axiom checks pass with only allowed axioms; concrete discrete downstream checks also reported by
 the member. Direction B's slice/undercategory results are still required before MC §2.1.2 is
 considered complete. File and review are saved on wip, not committed as a finished target.
+
+## MC §2.1.2 slices accepted — 2026-12-17T15:29:19+00:00
+
+`QuillenSlices.lean` supplies the two slice Quillen adjunctions by their exact canonical Mathlib
+terms, plus Under.mapPushoutAdj for arbitrary x, with left/right directions and forgetful component
+selection verified. `isRightQuillen_map` is definitional by base-change; no cofibration/fibrancy
+assumption is hidden. All eight axiom reports contain only allowed axioms and discrete concrete
+witnesses compile. The submission lacks the copyright/module/public-section header, which the
+coordinator must add before integration rather than attracting a header-style failure. With
+Direction A already accepted, MC §2.1.2 is mathematically covered; integration waits until all
+active runs end, including WFS §2.1.3.
