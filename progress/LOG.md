@@ -243,3 +243,13 @@ and per-square density. `exists_smithModelData` then packages M with fibrations 
 sole verified gap in the submitted assembly. The report was rejected, with m1's newer partial-
 coproduct chain identified as the next concrete route. No full `exists_modelCategory_of_smith` or
 final fibration formula is claimed. d1's coproduct tower remains unfinished and unvalidated.
+
+## Hourly coproduct-chain checkpoint — 2026-12-17T12:07:59+00:00
+
+m2's continuation ended without a solution. Its newer draft compiles the d1 CoproductSaturation
+chain's continuity and bottom/top isomorphisms, after replacing fragile `chainIncl`/eqToIso
+representations with terminal inclusions and `Sigma.mapIso`. The precise remaining work is the
+successor `IsPushout` and identification of the transfinite composite with `Sigma.map`. d3 is
+abandoned after that run; m1 continues independently on the successor pushout square. No theorem
+is accepted or marked blocked as a whole: the target remains in progress with an exact recorded
+obstacle. Current drafts are for recovery, not final code.

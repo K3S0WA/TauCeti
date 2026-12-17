@@ -1,6 +1,6 @@
 # Tau Ceti programme queue
 
-Updated: 2026-12-17T11:07:31+00:00
+Updated: 2026-12-17T12:07:59+00:00
 
 Only Stage 1 is active. Later roadmap targets are deliberately not queued until Stage 2 is
 explicitly authorized. States use the programme vocabulary. `in progress` includes code-complete
@@ -13,7 +13,7 @@ items awaiting independent statement interpretation or final repository checks.
 | WFS §2.1.1 | statement checked | Local proof only, **not for submission**: upstream PR #59133 covers this as `hasSmallObjectArgument_of_isSmall`. Build passed; replace by upstream after it lands. |
 | WFS §2.1.2 | statement checked | General theorem from `HasSmallObjectArgument`; roadmap form follows from WFS §2.1.1. Build passed; ALL LOCAL CHECKS PASS (isolated verify 7d2d391bb5). |
 | MC §4.2.1 | statement checked | Definition, small-class/source-antitone API and accessible proposition. Build passed; ALL LOCAL CHECKS PASS (isolated verify 7d2d391bb5). |
-| MC §4.2.2 | in progress | Smith recognition. All Stage 1 dependencies now have compiled local proofs; this is the next proof batch. MC §4.1.4 is merged on this branch. |
+| MC §4.2.2 | in progress | Active Smith batch; exact remaining coproduct-chain steps are successor pushout and transfinite-composite identification. m2 route abandoned after useful chain progress; m1 continues. |
 
 ## Current checks
 
