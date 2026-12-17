@@ -28,3 +28,10 @@ the two unaccepted Smith drafts. They expose the remaining `isPushoutChainMapSuc
 `chain_step_comm` failures. They are evidence for the blocked status, not proofs or checks that
 passed. The compiler-generated warnings in these recovery logs were not reviewed as deliverable
 code because neither Smith file was admitted to `TauCeti/`.
+
+## Smith and coproduct statement checks
+
+`smith-interpretation-B.md` is the first accepted independent interpretation for Stage 2's Smith
+batch. It preserves the exact hypotheses/inclusions/existentials, confirms that coproduct
+stability is constructed rather than added, and distinguishes the five class formulas
+of the named model structure from the exact shorter corollary. `smith-interpretation-A.md` is the second. Both match the exact source scope and all class formulas; run `smxrnn0eo` ended solved.

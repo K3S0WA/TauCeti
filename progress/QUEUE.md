@@ -2,7 +2,7 @@
 
 Updated: 2026-12-17T12:33:37+00:00
 
-Stage 2 is active; Smith candidate integrated at 2026-12-17T14:29:05+00:00. Rules are in progress/RULES.md and the mistake
+Stage 2 is active; Smith statements independently checked at 2026-12-17T14:36:00+00:00. Rules are in progress/RULES.md and the mistake
 ledger is in progress/MISTAKES.md. States use the programme vocabulary. `in progress` includes
 code-complete items awaiting independent statement interpretation or final repository checks.
 
@@ -13,8 +13,8 @@ code-complete items awaiting independent statement interpretation or final repos
 | WFS §2.1.1 | statement checked | Local proof only, **not for submission**: upstream PR #59133 covers this as `hasSmallObjectArgument_of_isSmall`. Build passed; replace by upstream after it lands. |
 | WFS §2.1.2 | statement checked | General theorem from `HasSmallObjectArgument`; roadmap form follows from WFS §2.1.1. Build passed; ALL LOCAL CHECKS PASS (isolated verify 7d2d391bb5). |
 | MC §4.2.1 | statement checked | Definition/basic lemmas/accessibility theorem and public constructor/eliminator are all statement checked; API commit `9532306a81`; downstream regression and allowed axioms passed. |
-| Prerequisite: coproduct saturation | in progress | Accepted polished module builds after replacing baseline; independent statement interpretation active; separate target commit pending. |
-| MC §4.2.2 | in progress | Named `smithModelCategory`, all five class lemmas including exact fibrations/trivial classes, and exact existence corollary accepted after overlay/downstream checks; integrated build now passes. Statement interpretation and final verification pending. |
+| Prerequisite: coproduct saturation | statement checked | Both independent interpretations accepted; final separate target commit next, then scoped verification. |
+| MC §4.2.2 | statement checked | Both independent interpretations accepted; named structure, all class lemmas and exact corollary build and pass downstream checks. Separate target commit next, then scoped verification. |
 
 ## Stage 2 start — 2026-12-17T14:04:26+00:00
 

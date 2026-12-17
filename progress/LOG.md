@@ -343,3 +343,13 @@ with `warningAsError` and allowed axioms. No mathematical statement changed in t
 Independent statement interpretation run `smxrnn0eo` is active on both modules. Target commits
 remain pending that check and final verification. There is no longer a Smith mathematical blocker;
 remaining work is acceptance hygiene, not proof search.
+
+## Smith statement checked — 2026-12-17T14:36:00+00:00
+
+Independent run `smxrnn0eo` ended solved with both interpretations accepted (archived as
+`progress/checks/smith-interpretation-A.md` and `smith-interpretation-B.md`). They preserve every
+universe and hypothesis binder, density's per-square existential scope, the distinction between the
+conditional dense-J helper and named chosen model structure, all five class formulas, and the exact
+nested existence corollary. No corrections or missing definitions were found. Coproduct saturation
+and MC §4.2.2 are now marked statement checked; their target commits are next, followed by full
+scoped verification.
