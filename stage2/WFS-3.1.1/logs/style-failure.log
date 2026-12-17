@@ -1,0 +1,13 @@
+✖ [2723/2726] Building TauCeti.CategoryTheory.MorphismProperty.Factorization (539ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.37.0/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/TauCeti/CategoryTheory/MorphismProperty/Factorization.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/build/lib/lean/TauCeti/CategoryTheory/MorphismProperty/Factorization.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/build/lib/lean/TauCeti/CategoryTheory/MorphismProperty/Factorization.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/build/ir/TauCeti/CategoryTheory/MorphismProperty/Factorization.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/build/ir/TauCeti/CategoryTheory/MorphismProperty/Factorization.setup.json --json
+error: TauCeti/CategoryTheory/MorphismProperty/Factorization.lean:134:59: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+✔ [2725/2726] Built TauCeti.CategoryTheory.Presentable.Equifier (498ms)
+Some required targets logged failures:
+- TauCeti.CategoryTheory.MorphismProperty.Factorization
+error: build failed

@@ -1,0 +1,43 @@
+@MorphismProperty.FunctorialFactorizationData.lFun : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] → {L R : MorphismProperty C} → L.FunctorialFactorizationData R → Arrow C ⥤ Arrow C
+@MorphismProperty.FunctorialFactorizationData.rFun : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] → {L R : MorphismProperty C} → L.FunctorialFactorizationData R → Arrow C ⥤ Arrow C
+@MorphismProperty.FunctorialFactorizationData.copoint : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] →
+    {L R : MorphismProperty C} → (F : L.FunctorialFactorizationData R) → F.lFun ⟶ 𝟭 (Arrow C)
+@MorphismProperty.FunctorialFactorizationData.point : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] →
+    {L R : MorphismProperty C} → (F : L.FunctorialFactorizationData R) → 𝟭 (Arrow C) ⟶ F.rFun
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.lFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.rFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.copoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@equifier_isClosedUnderIsomorphisms : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4}
+  [inst_1 : Category.{u_2, u_4} L] {F G : K ⥤ L} (φ ψ : F ⟶ G), (equifier φ ψ).IsClosedUnderIsomorphisms
+@mem_equifier_of_isColimit : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4}
+  [inst_1 : Category.{u_2, u_4} L] {F G : K ⥤ L} (φ ψ : F ⟶ G) {J : Type u_5} [inst_2 : Category.{u_6, u_5} J]
+  {D : J ⥤ K} {c : Limits.Cocone D} [Limits.PreservesColimit D F] (hc : Limits.IsColimit c),
+  (∀ (j : J), equifier φ ψ (D.obj j)) → equifier φ ψ c.pt
+@mem_equifier_of_isLimit : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4}
+  [inst_1 : Category.{u_2, u_4} L] {F G : K ⥤ L} (φ ψ : F ⟶ G) {J : Type u_5} [inst_2 : Category.{u_6, u_5} J]
+  {D : J ⥤ K} {c : Limits.Cone D} [Limits.PreservesLimit D G] (hc : Limits.IsLimit c),
+  (∀ (j : J), equifier φ ψ (D.obj j)) → equifier φ ψ c.pt
+@equifier_isClosedUnderColimitsOfShape : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4}
+  [inst_1 : Category.{u_2, u_4} L] {F G : K ⥤ L} (φ ψ : F ⟶ G) (J : Type u_5) [inst_2 : Category.{u_6, u_5} J]
+  [Limits.PreservesColimitsOfShape J F], (equifier φ ψ).IsClosedUnderColimitsOfShape J
+@equifier_isClosedUnderLimitsOfShape : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4}
+  [inst_1 : Category.{u_2, u_4} L] {F G : K ⥤ L} (φ ψ : F ⟶ G) (J : Type u_5) [inst_2 : Category.{u_6, u_5} J]
+  [Limits.PreservesLimitsOfShape J G], (equifier φ ψ).IsClosedUnderLimitsOfShape J
+'CategoryTheory.equifier_isClosedUnderIsomorphisms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.mem_equifier_of_isColimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.mem_equifier_of_isLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.equifier_isClosedUnderColimitsOfShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.equifier_isClosedUnderLimitsOfShape' depends on axioms: [propext, Classical.choice, Quot.sound]
