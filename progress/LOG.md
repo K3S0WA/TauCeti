@@ -957,7 +957,7 @@ outside the clean canonical candidate. No unaccounted nolint or new proof workar
 ## AL §1.2.2 accepted; both targets integrated — 2026-12-17T20:25:39+00:00
 
 Accepted the AL closure submission and ended the proof run with both targets accepted. The canonical
-Equi fier module now proves repleteness by cancelling F.map e.hom and using both naturalities, colimit
+Equifier module now proves repleteness by cancelling F.map e.hom and using both naturalities, colimit
 membership using only F preserving the specified cocone, and limit membership using only G preserving
 the specified cone. The proof actually invokes the appropriate saved (co)limit hom_ext, rather than
 claiming an arbitrary global DataType/accessibility assumption. There are explicit per-leg computations
@@ -1047,3 +1047,40 @@ was removed before the build/commit, not any declaration. Combined scoped verifi
 pending. AL §5.1.2 is integrated but not committed; independent interpretation `smxs2f6tv` is active.
 No claim of external CI or reviewer approval is made. Accepted candidate/source bundles and exact
 failure/check logs were saved and pushed on `wip` at `e03a6fbe9f`.
+
+## AL §5.1 entirely checked; PR-sized verification — 2026-12-17T21:44:31+00:00
+
+AL §5.1.2 is committed as `e0f632789d0d880ba4a1551c3b8cbca2278201ea`, following the AL §5.1.1
+commit `457d9a78c75780938bbf0854deb9d58b532e7e60`. Independent run `smxs2f6tv` ended solved with
+both interpretations accepted. The literal report confirms all raw structures, natural transformations,
+Bool-indexed pairs, coalgebra reversals, named equivalence/unit/counit data and computation APIs.
+The adversarial report checks the same arguments in ordinary mathematics and supplies valid Q3
+separations: constant true for the identity monad is associative but nonunital/nonidentity, while the
+conjunction-writer structure `a(x,m)=if m then x else ¬x` is unital but yields `¬x` versus `x` at
+`(x,false,false)`. Both examples dualize in `Typeᵒᵖ`. The alternative disjunction/false convention
+is rejected explicitly. Generic/structural preservation items are declined, and source-level Q3 test
+declarations remain explicitly deferred rather than being claimed as compiled examples.
+
+The first combined scoped verification of every accumulated programme target produced
+`af7f89ef918a-20261217T213208-rpy5xfzn`. Precheck, build (50s), test (40s) and all 758 axiom checks
+passed, but lint rejected its 17-file, 4,251-added-line diff under the 3,000-line PR cap. This is a
+scope failure, not a proof or linter defect. The exact receipt and five-line log are preserved on
+`wip`; no passing claim was made for that run.
+
+The corrected isolated verifier contains exactly four dependency-closed AL files: the three new
+`Inserter/Algebra.lean`, `Endofunctor/Pointed.lean`, and `Presentable/AlgebraEquifiers.lean`
+sources, plus the pre-existing new `Presentable/Equifier.lean` dependency. Each was copied from
+`e0f632789d` onto
+current main `b31dc62b2a489c8c1f7904e3002eea3556927c88`; the total is 1,584 lines. A repeated exact
+four-path `git diff --exit-code` confirms no differences against the programme targets.
+
+That scoped verifier printed **ALL LOCAL CHECKS PASS**, receipt
+`4d56ce861ffd-20261217T213745-2wn2pe0s/receipt.json`, archived as
+`progress/checks/al-5.1-verification-receipt.json`. Precheck, cache-mathlib (5s), cache-tauceti
+(34s), build (95s), test (39s), lint (175s), module-system and local-sources passed. Its 418 checked
+declarations in four modules have zero axiom violations. The receipt is complete with
+`ok:true`, `complete:true`, `dirty:false`, finished 2026-12-17T21:43:35Z, at pinned Lean 4.37.0 and
+Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. This is current-main, PR-sized scoped
+verification of the exact AL sources, not a whole-programme pass, external CI or reviewer approval.
+The prior group-level source-identity habit was deliberately narrowed to the four verified paths
+rather than pretending the isolated and programme trees are identical.

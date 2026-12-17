@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-17T21:25:04+00:00
+Updated: 2026-12-17T21:44:31+00:00
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -240,3 +240,17 @@ Updated: 2026-12-17T21:25:04+00:00
     HELP and on `wip`; the accepted formulation instead uses definitional round trips and `Iso.refl`.
     Kind: Lean formulation. Rules 3/11/18/19: solve representation mismatch by construction, not
     by iterating transports, and retain the recovery record after the target is no longer blocked.
+45. **Cumulative programme verification crossed the PR review size cap.** The first combined AL
+    verifier passed build/test and 758 axiom checks, then failed lint because 17 files plus 4,251
+    lines exceeded the 3,000-added-line PR cap. One-topic target commits do not make a 69-commit
+    branch PR-sized. Preserved receipt `af7f89ef918a-20261217T213208-rpy5xfzn`; verified the exact
+    AL target files plus their real Equifier dependency separately on current main (four files,
+    1,584 lines) rather than deleting code or counting the oversized run as a pass. Kind:
+    process/verification scope. Rules 16/17: verify PR-sized dependency-closed trees and prove
+    source-path identity, not programme-tree identity when the cap makes those trees differ.
+46. **Hand-typed AL filenames acquired stray spaces in records.** Two new verification paragraphs and
+    one older prose occurrence contained malformed basenames. A whitespace/path guard caught them
+    before the records commit; exact names were then derived from `Path.glob`, substituted, and
+    printed for confirmation. No Lean file changed. Kind: process/path/record integrity.
+    Rules 16/39/42: derive source paths from the checkout and inspect the complete final prose,
+    including older sections when a global normalization is needed.

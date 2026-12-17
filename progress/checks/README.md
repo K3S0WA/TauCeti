@@ -70,5 +70,32 @@ analysis from compilation and execution.
 
 Coordinator checks separately reproduced fresh pinned compilation, canonical module build, ordinary
 downstream imports, Boolean-negation round trips, signatures and restricted axioms. The target commit
-is `457d9a78c75780938bbf0854deb9d58b532e7e60`; combined scoped verification is pending for the
-second AL §5.1 target.
+is `457d9a78c75780938bbf0854deb9d58b532e7e60`.
+
+## AL §5.1.2 algebra-equifier statement checks
+
+Independent run `smxs2f6tv` ended solved after acceptance of the
+[literal interpretation](algebra-equifier-interpretation-A.md) and the
+[adversarial interpretation](algebra-equifier-interpretation-B.md). The literal report checks raw
+laws, genuine equifying transformations, full categorical equivalence data and all public APIs.
+The adversarial report independently reconstructs the naturality and coalgebra orientations and
+validates ordinary Q3 models: constant-true associative/nonunital identity-monad data, a unital but
+nonassociative conjunction-writer algebra, and both dualizations through `Typeᵒᵖ`. Structural and
+optional preservation necessity items are explicitly declined. Source-level Q3 declarations remain
+explicitly deferred; no such compiled tests are claimed. The target commit is
+`e0f632789d0d880ba4a1551c3b8cbca2278201ea`.
+
+## AL §5.1 combined PR-sized verification
+
+The first whole-programme attempt retained all 17 accumulated target modules. Build, tests and 758
+axiom checks passed, but its 4,251 added lines exceeded the 3,000-line PR cap, so it was rejected and
+never counted as passing. The failed receipt is preserved on `wip`.
+
+The corrected isolated candidate contains only the three AL §5.1 source files and their actual
+`Presentable/Equifier.lean` dependency, exactly as committed on
+`programme`, on current main `b31dc62b2a489c8c1f7904e3002eea3556927c88`. The four source files are
+1,584 lines. The complete [receipt](al-5.1-verification-receipt.json) reports **ALL LOCAL CHECKS
+PASS**: precheck, caches, 95-second build, 39-second test, 175-second lint, module-system and
+local-sources; 418 declarations across four modules have zero axiom violations. A repeated
+`git diff --exit-code` over the four paths established exact source identity. This is PR-sized
+scoped verification, not a whole-programme-cap bypass, external CI or reviewer approval.
