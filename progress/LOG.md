@@ -850,3 +850,78 @@ Comma/filter-colimit machinery, with no loss of the previous final targets). No 
 been made. Both accepted reports must be reviewed and any genuine doc/statement issue fixed before
 AL and WFS separate target commits and fresh combined scoped verification. Recognition is still
 unchanged at already merged `ec0f25b7af30...`, with no steering branch.
+
+## Both targets statement checked; scoped verifier pending — 2026-12-17T19:38:00+00:00
+
+Accepted both complete independent interpretations in `smxrxx5hj`. Direction A verifies exact
+literal carrier, endpoint/cardinal scopes, introduction/elimination and the actual named Z.
+Direction B reconstructs the fixed-point example, both-coordinate one-step preservation, the full
+(identity, successor composition, pointwise-limit) induction, and Q3 ordinary models. Both find
+all three WFS §2.1.4 claims and exact AL §1.2.1 semantics faithful, with no hidden premise or
+reversed equation. They also explicitly retain all three earlier §2.1.3 final statements, now using
+the actually required weaker comma/filter-colimit assumptions; base-global accessibility is not
+introduced as an extra final binder. They distinguish generic-helper namespace and colimit-size
+conditions from actual hypotheses on the statements, ordinary local examples from exported APIs,
+and creation from preservation.
+
+Their one definite common finding was the omitted word `presentability` in AL's deferral docstring.
+It has been added. A subsequent one-character overlong-line rejection was fixed by wrapping that
+same docstring. There are no statement changes from either fix; this is item 37 of MISTAKES.md.
+Generic-helper `SmallObject.Functor` naming is retained for API continuity as an organizational
+qualification, not silently fixed by another breaking namespace move. Q3 for both endpoint families
+is explicitly declined, rather than inventing necessity; Type-top and empty-category models only
+concern the existential conclusions, not evaluability of the named small-object constructor with
+missing instances. The one-step X⊔Y formula and later AL properties remain accurately deferred.
+Both reports are archived as `progress/checks/preservation-equifiers-A.md` and `...-B.md`.
+
+Both modules rebuilt with the assistance of current Mathlib finite/filtered accessibility APIs;
+normal downstream imports and declaration/axiom checks pass with zero diagnostics. AL target commit
+`49d708d3d2efe40901ee965ab68862c0e32b1e82` and WFS target commit
+`34717bf9936696cdc95558b57506b4ada9bb72b6` were committed separately and pushed, with WFS's helper
+hypothesis generalization explicitly kept as a target-level correction. Exact source backups are at
+`1f94dcf9543a8f5ec5600e3e3bb778c1cfb7ab3f` and `625d5fb5a7...`.
+The final AL source SHA-256 is `a82461d0f961e1f3f5e88d7e5a1537a1ad4ba8a00603ff66d10181649cdb7027`;
+WFS remains `7232cae779888e29a468309789d7512d46a0fa106939957856d8cc1180f48e4c`.
+The isolated verifier is at `cb1ba7548fd884eb7e4f21340f94dc1e708ff53b`, with its TauCeti tree
+explicitly equal to target commit `34717bf993`. `jmxrykwdx` started on that tree. Both caches,
+build and test passed; 13 changed modules have 321 checked declarations with zero axiom violations,
+and module-system checks passed. Lint is still running, so no final passing receipt is claimed yet.
+No next target has started. Neither the earlier statement reports nor the still-pending full receipt
+is a claim of external CI or reviewer approval.
+
+## Completed filtered-colimit and equifier verification — 2026-12-17T19:54:21+00:00
+
+The final scoped verifier `jmxrykwdx` exited 0 with **ALL LOCAL CHECKS PASS**. The archived
+receipt `cb1ba7548fd8-20261217T193456-ui9ua1l7/receipt.json` is copied as
+`progress/checks/al-equifier-wfs-receipt.json`: `ok:true`, `complete:true`, `dirty:false`,
+finished 2026-12-17T19:40:24Z. All five steps passed: precheck, cache-mathlib (6s), cache-tauceti
+(51s), build (43s), test (40s), lint (187s). Module-system/local-source checks passed; 321 local
+axiom checks covered 13 modules with zero violations. The verifier's TauCeti tree equals programme
+commit `34717bf9936696cdc95558b57506b4ada9bb72b6` by an explicit diff. AL's separate target commit
+is `49d708d3d2efe40901ee965ab68862c0e32b1e82`. This is local scoped verification, not external CI
+or a public review approval. Earlier failed/NOLINT attempts remain documented, not hidden.
+
+Both accepted independent interpretations are archived as `preservation-equifiers-A.md` and `...B.md`.
+They cover the AL carrier and real fixed-point example, the exact WFS cardinal bounds/middle functor,
+the independent choice of iteration and preservation cardinal, full iteration cases, retention of
+old conclusions, and ordinary Q3 models. Their shared presentability-docstring omission was fixed
+without changing declarations. `wip` contains exact target sources: `1f94dcf9543a` plus WFS
+`625d5fb5a7...`; raw candidate proofs are retained. ""
+
+Next swarm `smxrz1esf` is active with 2 members, 400 steps, 720 minutes each,
+`moonshotai/kimi-k3.1-pro`. It targets `WFS-3.1.1-pointed-endofunctors` and
+`AL-1.2.2-equifier-closure`; their directions are registered but no submissions have been judged.
+WFS's definitions must work for arbitrary `FunctorialFactorizationData`, not add a WFS or extra
+cardinal/accessibility assumption. AL must prove F-preserving-colimits and G-preserving-limits
+closure, with repleteness, rather than swapping those roles or secretly adding global category
+assumptions. Verify the standard naturality/fixed-point meaning against the concrete examples and
+ordinary Q3/deferred items before committing separate targets and rerunning verification.
+Recognition is again up to date at the same already-merged commit `ec0f25b7af30...`; no steering
+branch exists.
+
+Process correction: a queue-update loop appended each line twice inside its per-target loop. This
+was identified from the literal serialized header and complete diff, not guessed from output. The
+corrupted table region was rebuilt from the last clean commit while preserving the historical
+section and current mathematical facts, then inserting each verified/current target exactly once.
+MISTAKES.md item 38 records the duplication. No TauCeti source, target commit or verification result
+was changed by that bookkeeping corrective action.

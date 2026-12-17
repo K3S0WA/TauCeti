@@ -188,10 +188,21 @@ Updated: 2026-12-17T14:04:26+00:00
     existing weaker constructions rather than duplicate a strengthening or bypass instance search.
 36. **Bundled Type-hom and structure-map equalities required their actual APIs.** The first
     endofunctor-fixed-point example incorrectly tried `congrFun`, generic wrappers and an omitted
-    implicit-object patterns for the naturality law. The correct equality proof uses
+    implicit-object pattern for the naturality law. The correct equality proof uses
     `ConcreteCategory.congr_hom`/`ConcreteCategory.hom_ext`, `ConcreteCategory.id_apply` with the
     Type parameter, the transformation's existing naturality law `fun _ _ f ↦ f.h`, and a commented
     `change` for its components. No additional hypothesis or global instance was supplied. Kind:
     Lean formulation/non-vacuity. Rules 11/13/15/4: interpret the natural transformation at the
     genuine object/arrow level and use the bundled concrete-category API, not guessed function
     extensionality.
+37. **AL's deferral sentence omitted presentability.** Both independent auditors identified that the
+    docstring named repleteness, closure and accessibility but not this separate later obligation.
+    Added the word to match the actual deferred scope, then wrapped the docstring after the
+    one-character overlong-line lint warning. No statements or proofs changed. Kind: documentation.
+    Rules 8/12: explicitly delimit what is not proved rather than relying on implicit scope lists.
+38. **Queue update script duplicated every line.** A loop appended each original line once per
+    target instead of once total, and an older row variant also remained. Found by inspecting the
+    serialized header/diff, not by assuming the file was correct. The damaged table region was
+    rebuilt from its last clean commit while the historical section was left intact and the actual
+    current targets reinstated once. Kind: process. Rule 19: assert target-row uniqueness and inspect
+    the final complete table rather than checking that a loop ran without errors.
