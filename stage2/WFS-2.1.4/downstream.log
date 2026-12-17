@@ -1,0 +1,42 @@
+@equifier : {K : Type u_3} →
+  [inst : Category.{u_1, u_3} K] →
+    {L : Type u_4} → [inst_1 : Category.{u_2, u_4} L] → {F G : K ⥤ L} → (F ⟶ G) → (F ⟶ G) → ObjectProperty K
+@jointEquifier : {K : Type u_3} →
+  [inst : Category.{u_1, u_3} K] →
+    {L : Type u_4} →
+      [inst_1 : Category.{u_2, u_4} L] →
+        {ι : Type u_5} → {F G : ι → K ⥤ L} → ((i : ι) → F i ⟶ G i) → ((i : ι) → F i ⟶ G i) → ObjectProperty K
+@mem_equifier_iff : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4} [inst_1 : Category.{u_2, u_4} L]
+  {F G : K ⥤ L} (φ ψ : F ⟶ G) (X : K), equifier φ ψ X ↔ φ.app X = ψ.app X
+@mem_jointEquifier_iff : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4} [inst_1 : Category.{u_2, u_4} L]
+  {ι : Type u_5} {F G : ι → K ⥤ L} (φ ψ : (i : ι) → F i ⟶ G i) (X : K),
+  jointEquifier φ ψ X ↔ ∀ (i : ι), (φ i).app X = (ψ i).app X
+@jointEquifier_unit : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4} [inst_1 : Category.{u_2, u_4} L]
+  {F G : K ⥤ L} (φ ψ : F ⟶ G), (jointEquifier (fun x => φ) fun x => ψ) = equifier φ ψ
+@MorphismProperty.llp_rlpFactorizationData_Z_isCardinalAccessible : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  (I : MorphismProperty C) [inst_1 : IsLocallyPresentable.{u_1, u_2, u_3} C]
+  [inst_2 : MorphismProperty.IsSmall.{u_1, u_2, u_3} I] (κ : Cardinal.{u_1}) [inst_3 : Fact κ.IsRegular]
+  [∀ (f : ↑I.toSet), IsCardinalPresentable (↑f).left κ] [∀ (f : ↑I.toSet), IsCardinalPresentable (↑f).right κ],
+  I.llpRlpFactorizationData.Z.IsCardinalAccessible κ
+@MorphismProperty.exists_llp_rlpFactorizationData_isCardinalAccessibleZ : ∀ {C : Type u_3}
+  [inst : Category.{u_2, u_3} C] (I : MorphismProperty C) [IsLocallyPresentable.{u_1, u_2, u_3} C]
+  [MorphismProperty.IsSmall.{u_1, u_2, u_3} I] (κ : Cardinal.{u_1}) [inst_3 : Fact κ.IsRegular]
+  [∀ (f : ↑I.toSet), IsCardinalPresentable (↑f).left κ] [∀ (f : ↑I.toSet), IsCardinalPresentable (↑f).right κ],
+  ∃ F, F.Z.IsCardinalAccessible κ
+@MorphismProperty.llp_rlpFactorizationData_Z_preservesFilteredColimitsOfSize : ∀ {C : Type u_3}
+  [inst : Category.{u_2, u_3} C] (I : MorphismProperty C) [inst_1 : IsLocallyPresentable.{u_1, u_2, u_3} C]
+  [inst_2 : MorphismProperty.IsSmall.{u_1, u_2, u_3} I]
+  [∀ (f : ↑I.toSet), IsCardinalPresentable (↑f).left Cardinal.aleph0]
+  [∀ (f : ↑I.toSet), IsCardinalPresentable (↑f).right Cardinal.aleph0],
+  Limits.PreservesFilteredColimitsOfSize.{u_1, u_1, u_2, u_2, max u_3 u_2, u_3} I.llpRlpFactorizationData.Z
+'CategoryTheory.MorphismProperty.llp_rlpFactorizationData_Z_isCardinalAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.exists_llp_rlpFactorizationData_isCardinalAccessibleZ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.llp_rlpFactorizationData_Z_preservesFilteredColimitsOfSize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.equifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.jointEquifier' depends on axioms: [propext, Classical.choice, Quot.sound]
