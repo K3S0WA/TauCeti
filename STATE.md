@@ -1,33 +1,23 @@
-# Stage 2 latest transitions — 2026-12-17T15:17:47+00:00
+# Stage 2 latest partial MC completion — 2026-12-17T15:26:24+00:00
 
-## Accepted AL §1.1.2 awaiting safe integration
+## MC §2.1.2 status
 
-`stage2/AL-1.1.2/` holds the full accepted proof and Audit/VERIFICATION: regular λ≤κ, independent
-`HasColimitsOfShape lam.ord.ToType`, arbitrary essentially small κ-filtered preservation plus chain
-preservation, no source/target accessibility assumption leakage. Warning-clean elaboration, full
-axiom evidence and Q3 examples checked. It remains uncommitted until all other currently active
-runs end, then build in main and commit before independent interpretation and final verification.
+`stage2/MC-2.1.2/QuillenClosure.lean` has accepted direction A: identity/composite/opposite
+adjunction terms, with correct directions and public use of the existing Quillen class.
+Independent warning-clean elaboration, #check signatures, allowed axioms and discrete ConcreteChecks
+all passed. REVIEW.md includes scope/hypothesis discussions.
 
-## Active current runs
+Direction B Over/Under and special Under X pushout/composition is still active in `smxrpdmaf`.
+Do not schedule the target-level statement checker or commit MC §2.1.2 until these results arrive.
 
-- WFS §2.1.3 (`smxrof9ox`): colimit-accessibility auxiliary proof, currently with errors in wip.log.
-- MC §2.1.2 (`smxrpdmaf`): two members, steps 400, 12 hours for identities/composites/opposite and
-  slice/Under X Quillen adjunctions.
-- No other accepted-but-uncommitted work should be lost; coproduct and Smith are already committed
-  and fully verified by `24ba3e577499-20261217T144106-abs3f3mt`.
+## Other queued integration
 
-## Configuration lesson
+AL §1.1.2 is still accepted but unbuilt/uncommitted pending all current runs; WFS §2.1.3 remains
+active in `smxrof9ox` with its current wip.log and accessible-colimit errors. Coproduct and Smith
+remain final and verified by `24ba3e577499-20261217T144106-abs3f3mt`.
 
-Two run starts accidentally omitted members/steps/minutes, generating default 8-member/100-step
-runs. Both were stopped immediately, before review of their work. MISTAKES.md documents this. The
-correct MC §2.1.2 run `smxrpdmaf` explicitly returns members=[m1,m2], member_steps=400,
-deadline/limit 12 hours. Check similar limits on all future starts.
+## Process reminder
 
-## Next actions
-
-1. Judge submitted statements and files independently; do not integrate AL before other active
-   runs stop, to respect no-main-build-during-run policy.
-2. Preserve AL/WFS/MC drafts hourly, and if any formulation fails twice, require a compiling
-   sorry-outline in HELP.md instead of endless tactic repairs.
-3. After accepted targets, run two independent interpretations and fresh scoped verification,
-   then proceed to AL §1.1.3 and WFS §2.1.4/Layer 3 as readiness permits.
+MISTAKES.md now also records the two accidental default-sized starts, immediately stopped; all
+subsequent starts explicitly set members=2, steps=400, minutes=720. Preserve current member drafts
+hourly and after each accepted partial target.
