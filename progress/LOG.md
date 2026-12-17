@@ -232,3 +232,14 @@ remains `declined`, as documented; no counterexample or stronger justification i
   unfolding nor `import all`. It must be repaired in a new target-named commit after the run before
   the final Stage 1 report. The earlier passing verifier does not cover this downstream-use issue.
 - Current member files are recovery copies only; no submission or verified helper result is implied.
+
+## Smith conditional-assembly review — 2026-12-17T11:35:01+00:00
+
+Member m2 submitted a BLOCKED report, not a full Smith proof. The coordinator independently ran its
+pinned Lean check and axiom reports for four public helper results; all showed only the standard
+axioms. `exists_isSmall_isDenseBetween` faithfully constructs a small J with `J ≤ I.rlp.llp ⊓ W`
+and per-square density. `exists_smithModelData` then packages M with fibrations J.rlp **but adds**
+`IsStableUnderCoproducts (I.rlp.llp ⊓ W)`. This extra hypothesis is not in the roadmap and was the
+sole verified gap in the submitted assembly. The report was rejected, with m1's newer partial-
+coproduct chain identified as the next concrete route. No full `exists_modelCategory_of_smith` or
+final fibration formula is claimed. d1's coproduct tower remains unfinished and unvalidated.
