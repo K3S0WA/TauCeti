@@ -1,41 +1,176 @@
 # Tau Ceti programme log
 
-Started: 2026-12-17T10:02:10+00:00
+Started: 2026-12-17T10:02:10+00:00. Checkpoint: 2026-12-17T10:22:32+00:00.
 
 ## New definitions
 
-No new definition has been accepted yet. Before acceptance, each entry here will record the exact
-roadmap text, exact Lean text, design rationale, and the Mathlib alternatives searched.
+All definitions added so far are listed here. Their proofs compile, but they are not marked
+`statement checked` until the independent interpretation reports have been reviewed.
+
+### `HomotopicalAlgebra.IsLeftQuillen` and `HomotopicalAlgebra.IsRightQuillen` (MC §2.1.1)
+
+Roadmap: left Quillen means preservation of cofibrations and trivial cofibrations; right Quillen
+means preservation of fibrations and trivial fibrations.
+
+Lean, with model structures on both categories:
+
+```lean
+class IsLeftQuillen (F : C ⥤ D) : Prop where
+  cofibrations_le : cofibrations C ≤ (cofibrations D).inverseImage F
+  trivialCofibrations_le : trivialCofibrations C ≤ (trivialCofibrations D).inverseImage F
+
+class IsRightQuillen (G : D ⥤ C) : Prop where
+  fibrations_le : fibrations D ≤ (fibrations C).inverseImage G
+  trivialFibrations_le : trivialFibrations D ≤ (trivialFibrations C).inverseImage G
+```
+
+Reason: verbatim `Suggested.lean`; inverse images express exactly pointwise preservation. Searches
+for these classes and preservation formulations in pinned Mathlib and Tau Ceti found no alternative.
+
+### `CategoryTheory.Adjunction.IsQuillen` (MC §2.1.1)
+
+Roadmap: a class on a term `adj : F ⊣ G`, true when its left adjoint is left Quillen.
+
+```lean
+class CategoryTheory.Adjunction.IsQuillen (adj : F ⊣ G) : Prop where
+  isLeftQuillen : HomotopicalAlgebra.IsLeftQuillen F
+```
+
+Reason: the README requires a class on the adjunction term, whereas Suggested.lean omits it. The
+namespace gives `adj.IsQuillen` dot notation and carries no free mathematical data. Its left/right
+projections remain lemmas, not instances: the build demonstrated that Lean cannot infer the other
+functor and adjunction term from the output class alone. Consumers explicitly install the returned
+instance. Both stated equivalent formulations are provided, including the mixed
+cofibration/fibration one.
+
+### `CategoryTheory.MorphismProperty.SolutionSetConditionAt` (MC §4.2.1)
+
+Roadmap and Suggested.lean: for each `i` in `I`, a small `W₀ ≤ W` through which every commutative
+square from `i` to a map of `W` factors.
+
+```lean
+def SolutionSetConditionAt (W I : MorphismProperty C) : Prop :=
+  ∀ ⦃A B : C⦄ (i : A ⟶ B), I i → ∃ W₀ : MorphismProperty C, W₀.IsSmall.{w} ∧ W₀ ≤ W ∧
+    ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f →
+      ∀ sq : Arrow.mk i ⟶ Arrow.mk f,
+        ∃ (X' Y' : C) (f' : X' ⟶ Y') (_ : W₀ f')
+          (a : Arrow.mk i ⟶ Arrow.mk f')
+          (b : Arrow.mk f' ⟶ Arrow.mk f), a ≫ b = sq
+```
+
+Reason: verbatim `Suggested.lean`. Beke Definition 1.5 and Remark 1.6 were read directly and confirm
+that this is Freyd's condition for the inclusion of the full arrow subcategory, not a condition on
+the underlying objects. A proposed generic `toObjectProperty` abbreviation was deliberately removed
+after placement review; the accessible theorem uses Mathlib's `ObjectProperty` directly instead of
+hiding a parallel general API in this special file. Beke Proposition 1.15 is supplied by Mathlib's
+accessible-functor theorem. No smallness assumption on `I` is needed.
 
 ## Environment and provenance
 
 - Base: upstream `main` at `065d36b321dbe968ff5cf845f6f55a8cce0ac8b9`.
-- Merged prior target MC §4.1.4 from `model-category-recognition` at
-  `a4d52a4c158ae056db97e26da92439594d2847b6`.
-- Pins are inherited unchanged from upstream (`lean-toolchain`, `lake-manifest.json`).
-- Stage 1 roadmap snapshot cloned from TauCetiRoadmap; its README files are authoritative.
-- The connected-fork GitHub reader cannot read upstream-only PR #59133; its current public metadata
-  and file patch were checked read-only through GitHub. No PR, issue, or comment was created.
+- Prior target MC §4.1.4 merged from `model-category-recognition` at
+  `a4d52a4c158ae056db97e26da92439594d2847b6`; not reproved as new Stage 1 work.
+- Pins inherited unchanged. All reported checks use the pinned Lean 4.37.0, never system Lean 4.33.
+- Roadmaps and review rubrics were cloned read-only under `.scratch/`.
+- The connected-fork GitHub reader cannot read upstream-only PR #59133; public read-only metadata
+  and patch metadata were checked instead. No PR, issue, or comment was created.
 
-## Target entries
+## Target entries and checks
 
-### MC §4.1.4 — pre-existing Stage 1 dependency
+### WFS §1.1.1
 
-- Lean name: `HomotopicalAlgebra.exists_modelCategory_of_generators`.
-- File: `TauCeti/AlgebraicTopology/ModelCategory/Recognition.lean`.
-- Statement: Hovey recognition of a cofibrantly generated model structure.
-- Result: merged from `model-category-recognition`; not reproved or re-audited as new Stage 1 work.
-- Follow-up: the second commit on the source branch weakened the two retract-argument lemmas to
-  only the hypotheses used by their proofs.
+- Declaration: `CategoryTheory.MorphismProperty.llp_rlp_le_llp_rlp`.
+- File: `TauCeti/CategoryTheory/MorphismProperty/Generated.lean`.
+- Statement: if `I ≤ J.rlp.llp`, then `I.rlp.llp ≤ J.rlp.llp` (the roadmap statement verbatim).
+- Proof: antitone `rlp`, antitone `llp`, and `llp_rlp_llp`.
+- Checks: direct elaboration and `lake build TauCeti.CategoryTheory.MorphismProperty.Generated`
+  passed. Axioms: `propext`, `Classical.choice`, `Quot.sound`. No forbidden token.
+- Q1/Q2: no same-content declaration found in pinned sources or open-PR exact-name search. Q3:
+  `Category C` is needed to state the lemma; dropping `h` fails in sets with `J = ∅` and
+  `I = {∅ ⟶ *}`, where the generated left class is injections, not isomorphisms. Q4: no extra
+  section binders. Q5: one-line proof. Nonvacuity: `I = J` always satisfies `le_llp_rlp`, including
+  the roadmap's injection/surjection generators on sets.
+- Independent statement interpretation: pending.
 
-### WFS §2.1.1 — overlap record
+### MC §2.1.1
 
-- Roadmap: every small morphism property in a locally presentable category admits the small object
-  argument; suggested name `hasSmallObjectArgument_of_isLocallyPresentable`.
-- Upstream overlap: open PR #59133 adds `hasSmallObjectArgument_of_isSmall` in
-  `TauCeti/CategoryTheory/Presentable/SmallObjectArgument.lean`.
-- Conservative choice: prove the roadmap statement independently in a separate module, mark it
-  **not for submission**, and remove it in favour of upstream once that theorem reaches upstream
-  `main`.
-- Checks: pending.
+- File: `TauCeti/AlgebraicTopology/ModelCategory/Quillen.lean`.
+- Declarations: the three definitions above; pointwise constructors and map lemmas; two lifting
+  transfer equivalences; `isLeftQuillen_iff_isRightQuillen`;
+  `isLeftQuillen_iff_cofibrations_le_and_fibrations_le`; and the three adjunction equivalences.
+- Statement in words: the left adjoint is left Quillen iff the right adjoint is right Quillen, and
+  iff F preserves cofibrations while G preserves fibrations.
+- Sources: roadmap and Suggested.lean; Cisinski Definition 2.3.7 and Remark 2.3.8 were read directly.
+- Checks: accepted from Ultramath run `smxre905c/m1` only after independent re-elaboration with
+  `warningAsError`, `#check` of central signatures and `#print axioms`. All named declarations
+  reported only the three allowed axioms. The integrated module built successfully.
+- Q1/Q2: no Quillen definition found in pinned sources; public searches for `IsLeftQuillen`,
+  `IsQuillen`, and the mixed-equivalence name returned no open PR. Q3: model structures are needed to
+  supply the four classes and WFSs; no extra hypotheses are present. Q4: central `#check` outputs
+  have only the intended categories/model structures, functors and adjunction. Q5: every proof below
+  50 lines (longest 13). Nonvacuity: identity functor/adjunction example is included.
+- Independent statement interpretation: pending.
 
+### WFS §2.1.1 — local, not for submission
+
+- Declaration: `CategoryTheory.MorphismProperty.hasSmallObjectArgument_of_isLocallyPresentable`.
+- File: `TauCeti/CategoryTheory/Presentable/SmallObjectArgument.lean`.
+- Statement: the exact Suggested.lean signature recorded in the definition-independent part of the
+  roadmap. Proof: a common regular cardinal bounds source-presentability cardinals and supplies the
+  preservation field of `IsCardinalForSmallObjectArgument`.
+- Checks: accepted from `smxre905c/m2` after independent pinned elaboration, full signature and
+  axiom checks; integrated module built successfully. Axioms contain only the allowed three.
+- Overlap: open upstream PR #59133 adds `hasSmallObjectArgument_of_isSmall` at this canonical path.
+  This local proof is **not for submission** and must be replaced once upstream lands. It was not
+  copied from that PR. No other general locally-presentable version was found in pinned sources.
+- Q3: `Category C` is needed to state it; `HasSmallObjectArgument` itself contains `IsSmall`, so
+  dropping smallness would make the claim fail for a non-small class in sets. Without local
+  presentability, the empty category with `I = ∅` lacks the initial object/coproducts required by
+  the cardinal-small-object structure. Q4: only the intended binders. Q5: under 25 lines.
+  Nonvacuity: `Type u` with the singleton family `∅ ⟶ *`.
+- Sources: roadmap; Beke Proposition 1.3 and HTT Proposition A.1.2.5 were opened locally. Full
+  source verification is recorded, but the independent statement interpretation is pending.
+
+### WFS §2.1.2
+
+- Declaration: `CategoryTheory.MorphismProperty.isWeakFactorizationSystem_of_hasSmallObjectArgument`.
+- File: `TauCeti/CategoryTheory/SmallObject/WeakFactorizationSystem.lean`.
+- Statement: `HasSmallObjectArgument I` implies `IsWeakFactorizationSystem I.rlp.llp I.rlp`.
+- Reason for generalization: no local presentability is needed after packaging the small object
+  argument; the exact roadmap statement follows immediately using WFS §2.1.1. Mathlib already
+  supplies `llp_rlp_of_hasSmallObjectArgument` and functorial factorizations.
+- Checks: direct elaboration, module build and axiom print passed. No forbidden tokens.
+- Q1/Q2: no general WFS constructor from `HasSmallObjectArgument` found. Q3: `Category C` is needed
+  to state the classes; dropping `HasSmallObjectArgument` is not possible in general—in sets, for
+  the non-small class of all maps the roadmap's own Check still gives `(all maps, bijections)` as a
+  WFS although the small-object hypothesis is unavailable. Q4: no extra binders. Q5: one-line proof.
+  Nonvacuity: any small generating family in `Type u`.
+- Independent statement interpretation: pending.
+
+### MC §4.2.1
+
+- File: `TauCeti/AlgebraicTopology/ModelCategory/SolutionSetCondition.lean`.
+- Declarations: the definition above; `SolutionSetConditionAt.anti`;
+  `solutionSetConditionAt_of_isSmall`; `solutionSetConditionAt_of_isAccessible`.
+- Statement in words: the source class can be restricted; a small W is its own solution set; an
+  accessible, accessibly embedded full arrow subcategory satisfies Freyd's condition for every I.
+- Sources: Beke Definition 1.5, Remark 1.6 and Proposition 1.15 read directly. The last theorem is
+  obtained from `SolutionSetCondition.of_isCardinalAccessible` applied to the arrow-subcategory
+  inclusion, with explicit transport through `Arrow.mk_eq` and `eqToHom`.
+- Checks: direct elaboration, integrated module build and axiom prints for the propositions passed
+  with only the allowed axioms. No forbidden tokens and no generic auxiliary definition remains.
+- Q1/Q2: no `SolutionSetConditionAt` found in pinned sources or the public open-PR query; Mathlib's
+  functor condition is reused rather than duplicated. Q3: no smallness assumption on I was kept.
+  The small-class theorem deliberately states a simple sufficient case; a general counterexample to
+  dropping smallness has not yet been constructed, so this point remains `declined` pending the
+  final Q3 review. The three accessibility assumptions correspond exactly to those of the Mathlib
+  theorem being applied. Q4: signatures contain only used binders. Q5: all proofs below 50 lines.
+  Nonvacuity: `solutionSetConditionAt_of_isSmall` gives any small class in a finite category as a
+  concrete witness, and is also a consumer of the new predicate.
+- Independent statement interpretation: pending.
+
+### MC §4.2.2
+
+Not started as a proof batch. Beke Theorem 1.7, Lemmas 1.8–1.9 and HTT Proposition A.2.6.10 were
+opened and read locally. The suggested final statement remains unchanged. Start this target only
+after the current statement-check batch has been reviewed.
