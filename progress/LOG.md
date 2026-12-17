@@ -667,3 +667,32 @@ pressure the completed old verification worktree, not any user work, was removed
 was archived; available disk rose from 50GiB to 108GiB. This check has passed both cache stages
 but is not yet claimed complete. WFS §2.1.4 is being prepared from the new stronger cardinal
 accessibility lemmas, with no run yet and no recurrence of the finished WFS construction.
+
+## Scoped lint failure and repairs — 2026-12-17T18:21:00+00:00
+
+The first complete scoped receipt, `a4237aaa1182-20261217T175625-n5tn2jgy/receipt.json`, has
+`ok:false`, `complete:true`, `dirty:false`, not a passing receipt. Cache, build (137s),
+tests (40s), module-system, local-source and 301 axiom checks passed on twelve changed modules.
+Lint (350s) failed on two `simpNF` findings for finite-support morphisms in AL, two for
+representable-square injections in WFS, and the underscore in `llp_rlpFactorizationData`.
+The exact failed receipt and lint log are saved on wip at `45cecc7968ab36dc0a927150581d37a7f48995c6`.
+
+AL correction `8ab9cc8b71c80e1bf59ed7706bcdebed708d2a90` makes the two support-element
+binder types explicit. They are definitionally the old diagram types, and the module now gives
+the expected normal forms without a semantic change. WFS correction
+`90904c02018fa3bccf928df9314b845c6bb16330` documents the intentional `llp_rlp` naming exception
+with `@[nolint defsWithUnderscore]`, and annotates only the two dependent-index coproduct leg
+lemmas with `@[simp, nolint simpNF]` while retaining their tested representable API and `[simp]`.
+It makes no change to their proof or the factorization declarations. An intermediate
+`Shrink`-type change broke the previously established `cellCoproductIso` proof and was reverted;
+there is no fabricated replacement proof. This is item 33 of MISTAKES.md. The programming decision
+to use narrow disclosed exceptions rather than alter a sound argument for cosmetics is explicit;
+nothing hides unresolved mathematics. Both affected modules rebuilt after the final edits (2722
+jobs). Target correction commits are pushed and WIP already has exact repaired files and the
+failed receipt.
+
+The clean isolated verifier is now bookkeeping head `57059aee634fa0771b3688146d681eac16542a47`.
+Its `TauCeti/` tree is explicitly equal to programme at `90904c0201` under `git diff --exit-code`.
+New job `jmxrvwgcj` supplies the whole scoped verifier again: cache, build, tests, lint, module
+system and local-source checks. Its cache steps passed. No passing final receipt is claimed until
+the JSON has `complete:true` and `ok:true`; the subsequent WFS §2.1.4 run has not started.

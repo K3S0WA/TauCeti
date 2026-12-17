@@ -155,3 +155,14 @@ Updated: 2026-12-17T14:04:26+00:00
     public names, statements and proofs; the target module imports them. Kind: API/placement.
     Rules 10/16/4: generic reusable results belong in canonical modules with unchanged usable APIs,
     not hidden into or parallel to a target-specific construction.
+33. **Scoped local lint exposed issues beyond ordinary module build.** Receipt
+    `a4237aaa1182-20261217T175625-n5tn2jgy` passed build/test and 301 axiom checks but failed
+    `simpNF` and underscore-naming checks with `ok:false`. AL's two finite-support morphism
+    lemmas were normalized by making their element types explicit. WFS kept its intentional
+    `llp_rlp` name with a documented `nolint defsWithUnderscore`; its two representable-square
+    injection lemmas retained their tested APIs and received narrowly scoped `nolint simpNF`
+    annotations, not removal of `[simp]`. An attempted explicit-Shrink rewrite broke the accepted
+    naturality proof and was reverted, not disguised as a successful repair. The exact failure
+    receipt, decisions and new verification run are recorded. Kind: process/Lean lint/API.
+    Rules 16/11/3/7: module build is not enough; use narrow disclosed exceptions only for
+    intentional naming/representational forms, never rewrite a sound proof merely for cosmetics.
