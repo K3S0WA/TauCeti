@@ -47,11 +47,31 @@ namespace SolutionSetConditionAt
 
 variable {W I I' : MorphismProperty C}
 
+/-- Introduce a solution-set condition from its defining per-source factorization property. -/
+lemma of (h : ∀ ⦃A B : C⦄ (i : A ⟶ B), I i → ∃ W₀ : MorphismProperty C,
+    W₀.IsSmall.{w} ∧ W₀ ≤ W ∧ ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f →
+      ∀ sq : Arrow.mk i ⟶ Arrow.mk f,
+        ∃ (X' Y' : C) (f' : X' ⟶ Y') (_ : W₀ f')
+          (a : Arrow.mk i ⟶ Arrow.mk f')
+          (b : Arrow.mk f' ⟶ Arrow.mk f), a ≫ b = sq) :
+    SolutionSetConditionAt.{w} W I := h
+
+/-- Extract the small solution set attached to one source map, together with its factorization
+property. -/
+lemma exists_solutionSet (h : SolutionSetConditionAt.{w} W I) {A B : C} (i : A ⟶ B)
+    (hi : I i) : ∃ W₀ : MorphismProperty C, W₀.IsSmall.{w} ∧ W₀ ≤ W ∧
+      ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f →
+        ∀ sq : Arrow.mk i ⟶ Arrow.mk f,
+          ∃ (X' Y' : C) (f' : X' ⟶ Y') (_ : W₀ f')
+            (a : Arrow.mk i ⟶ Arrow.mk f')
+            (b : Arrow.mk f' ⟶ Arrow.mk f), a ≫ b = sq :=
+  h i hi
+
 /-- The solution-set condition is antitone in the class of sources. -/
 lemma anti (h : SolutionSetConditionAt.{w} W I) (hI : I' ≤ I) :
     SolutionSetConditionAt.{w} W I' := by
   intro A B i hi
-  obtain ⟨W₀, hsmall, hle, hfac⟩ := h i (hI _ hi)
+  obtain ⟨W₀, hsmall, hle, hfac⟩ := h.exists_solutionSet i (hI _ hi)
   exact ⟨W₀, hsmall, hle, hfac⟩
 
 end SolutionSetConditionAt
