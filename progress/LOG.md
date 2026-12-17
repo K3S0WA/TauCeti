@@ -353,3 +353,14 @@ conditional dense-J helper and named chosen model structure, all five class form
 nested existence corollary. No corrections or missing definitions were found. Coproduct saturation
 and MC §4.2.2 are now marked statement checked; their target commits are next, followed by full
 scoped verification.
+
+## Smith final verification — 2026-12-17T14:50:58+00:00
+
+Final isolated verifier `jmxro31b9` printed **ALL LOCAL CHECKS PASS** with complete receipt
+`24ba3e577499-20261217T144106-abs3f3mt/receipt.json`. Precheck, both cache steps, build (135s), test (40s), and lint (298s) passed.
+Local axiom checks covered 142 declarations in the eight changed modules with zero violations;
+module-system and local-source checks passed. The tested `TauCeti/` tree matches programme at
+`0d544c44daab134665975247e6b8cc97ae144941`, with temporary bookkeeping commit `24ba3e577499`.
+This is scoped local verification, not external CI or reviewer approval. Coproduct saturation and
+Smith are complete for this batch. The next independent targets are AL §1.1.1 and WFS §2.1.3,
+started in run `smxrof9ox` after no open Intention/competing declarations were found.
