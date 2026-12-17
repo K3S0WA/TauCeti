@@ -1,0 +1,2 @@
+$ python3 ../../../.skill/tauceti-contribute/scripts/tauceti.py --repo ../../.. lake env lean "$PWD/AL-1.1.3-products/Pi.lean"
+exit status: 0

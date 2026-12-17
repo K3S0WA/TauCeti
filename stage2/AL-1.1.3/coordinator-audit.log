@@ -1,0 +1,159 @@
+@CategoryTheory.Pi.componentCocone : {I : Type u_3} →
+  {C : I → Type u_2} →
+    [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] →
+      {J : Type u_4} →
+        [inst_1 : CategoryTheory.Category.{u_5, u_4} J] →
+          {F : CategoryTheory.Functor J ((i : I) → C i)} →
+            CategoryTheory.Limits.Cocone F →
+              (i : I) → CategoryTheory.Limits.Cocone (F.comp (CategoryTheory.Pi.eval C i))
+'CategoryTheory.Pi.componentCocone' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.componentCocone_pt : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {J : Type u_4}
+  [inst_1 : CategoryTheory.Category.{u_5, u_4} J] {F : CategoryTheory.Functor J ((i : I) → C i)}
+  (c : CategoryTheory.Limits.Cocone F) (i : I), (CategoryTheory.Pi.componentCocone c i).pt = c.pt i
+'CategoryTheory.Pi.componentCocone_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.componentCocone_ι_app : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {J : Type u_4}
+  [inst_1 : CategoryTheory.Category.{u_5, u_4} J] {F : CategoryTheory.Functor J ((i : I) → C i)}
+  (c : CategoryTheory.Limits.Cocone F) (i : I) (j : J), (CategoryTheory.Pi.componentCocone c i).ι.app j = c.ι.app j i
+'CategoryTheory.Pi.componentCocone_ι_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.coconeOfComponents : {I : Type u_3} →
+  {C : I → Type u_2} →
+    [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] →
+      {J : Type u_4} →
+        [inst_1 : CategoryTheory.Category.{u_5, u_4} J] →
+          {F : CategoryTheory.Functor J ((i : I) → C i)} →
+            ((i : I) → CategoryTheory.Limits.Cocone (F.comp (CategoryTheory.Pi.eval C i))) →
+              CategoryTheory.Limits.Cocone F
+'CategoryTheory.Pi.coconeOfComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.coconeOfComponents_pt : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {J : Type u_4}
+  [inst_1 : CategoryTheory.Category.{u_5, u_4} J] {F : CategoryTheory.Functor J ((i : I) → C i)}
+  (c : (i : I) → CategoryTheory.Limits.Cocone (F.comp (CategoryTheory.Pi.eval C i))) (i : I),
+  (CategoryTheory.Pi.coconeOfComponents c).pt i = (c i).pt
+'CategoryTheory.Pi.coconeOfComponents_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.coconeOfComponents_ι_app : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {J : Type u_4}
+  [inst_1 : CategoryTheory.Category.{u_5, u_4} J] {F : CategoryTheory.Functor J ((i : I) → C i)}
+  (c : (i : I) → CategoryTheory.Limits.Cocone (F.comp (CategoryTheory.Pi.eval C i))) (j : J) (i : I),
+  (CategoryTheory.Pi.coconeOfComponents c).ι.app j i = (c i).ι.app j
+'CategoryTheory.Pi.coconeOfComponents_ι_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.isColimitCoconeOfComponents : {I : Type u_3} →
+  {C : I → Type u_2} →
+    [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] →
+      {J : Type u_4} →
+        [inst_1 : CategoryTheory.Category.{u_5, u_4} J] →
+          {F : CategoryTheory.Functor J ((i : I) → C i)} →
+            {c : (i : I) → CategoryTheory.Limits.Cocone (F.comp (CategoryTheory.Pi.eval C i))} →
+              ((i : I) → CategoryTheory.Limits.IsColimit (c i)) →
+                CategoryTheory.Limits.IsColimit (CategoryTheory.Pi.coconeOfComponents c)
+'CategoryTheory.Pi.isColimitCoconeOfComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.isColimitComponentCocone : {I : Type u_3} →
+  {C : I → Type u_2} →
+    [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] →
+      {J : Type u_4} →
+        [inst_1 : CategoryTheory.Category.{u_5, u_4} J] →
+          {F : CategoryTheory.Functor J ((i : I) → C i)} →
+            [∀ (i : I), CategoryTheory.Limits.HasColimit (F.comp (CategoryTheory.Pi.eval C i))] →
+              (c : CategoryTheory.Limits.Cocone F) →
+                CategoryTheory.Limits.IsColimit c →
+                  (i : I) → CategoryTheory.Limits.IsColimit (CategoryTheory.Pi.componentCocone c i)
+'CategoryTheory.Pi.isColimitComponentCocone' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.hasColimitOfHasColimitCompEval : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {J : Type u_4}
+  [inst_1 : CategoryTheory.Category.{u_5, u_4} J] {F : CategoryTheory.Functor J ((i : I) → C i)}
+  [∀ (i : I), CategoryTheory.Limits.HasColimit (F.comp (CategoryTheory.Pi.eval C i))],
+  CategoryTheory.Limits.HasColimit F
+'CategoryTheory.Pi.hasColimitOfHasColimitCompEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.generator : {I : Type u_3} →
+  {C : I → Type u_2} →
+    [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] →
+      ((i : I) → CategoryTheory.ObjectProperty (C i)) → CategoryTheory.ObjectProperty ((i : I) → C i)
+'CategoryTheory.Pi.generator' depends on axioms: [propext, Quot.sound]
+@CategoryTheory.Pi.mem_generator_iff : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {Q : (i : I) → CategoryTheory.ObjectProperty (C i)}
+  (X : (i : I) → C i), CategoryTheory.Pi.generator Q X ↔ ∃ x, (fun i => ↑(x i)) = X
+'CategoryTheory.Pi.mem_generator_iff' depends on axioms: [propext, Quot.sound]
+@CategoryTheory.Pi.smallGenerator : ∀ {I : Type u_4} {C : I → Type u_3}
+  [inst : (i : I) → CategoryTheory.Category.{u_2, u_3} (C i)] (Q : (i : I) → CategoryTheory.ObjectProperty (C i))
+  [Small.{u_1, u_4} I] [∀ (i : I), CategoryTheory.ObjectProperty.Small.{u_1, u_2, u_3} (Q i)],
+  CategoryTheory.ObjectProperty.Small.{u_1, max u_4 u_2, max u_4 u_3} (CategoryTheory.Pi.generator Q)
+'CategoryTheory.Pi.smallGenerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.isCardinalPresentable_pi_of_forall : ∀ {κ : Cardinal.{u_1}} [inst : Fact κ.IsRegular] {I : Type u_4}
+  {C : I → Type u_3} [inst_1 : (i : I) → CategoryTheory.Category.{u_2, u_3} (C i)],
+  HasCardinalLT I κ →
+    ∀ [∀ (i : I), CategoryTheory.HasCardinalFilteredColimits (C i) κ] (X : (i : I) → C i),
+      (∀ (i : I), CategoryTheory.IsCardinalPresentable (X i) κ) → CategoryTheory.IsCardinalPresentable X κ
+'CategoryTheory.isCardinalPresentable_pi_of_forall' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.isCardinalFilteredGenerator_piGenerator : ∀ {κ : Cardinal.{u_1}} [inst : Fact κ.IsRegular]
+  {I : Type u_4} {C : I → Type u_3} [inst_1 : (i : I) → CategoryTheory.Category.{u_2, u_3} (C i)],
+  HasCardinalLT I κ →
+    ∀ [∀ (i : I), CategoryTheory.HasCardinalFilteredColimits (C i) κ]
+      {Q : (i : I) → CategoryTheory.ObjectProperty (C i)},
+      (∀ (i : I), (Q i).IsCardinalFilteredGenerator κ) → (CategoryTheory.Pi.generator Q).IsCardinalFilteredGenerator κ
+'CategoryTheory.isCardinalFilteredGenerator_piGenerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.isCardinalFilteredGenerator_isCardinalPresentable_pi : ∀ {κ : Cardinal.{u_1}} [inst : Fact κ.IsRegular]
+  {I : Type u_4} {C : I → Type u_3} [inst_1 : (i : I) → CategoryTheory.Category.{u_2, u_3} (C i)],
+  HasCardinalLT I κ →
+    ∀ [∀ (i : I), CategoryTheory.IsCardinalAccessibleCategory (C i) κ],
+      (have this := fun X => ∀ (i : I), CategoryTheory.IsCardinalPresentable (X i) κ;
+          this).IsCardinalFilteredGenerator
+        κ
+'CategoryTheory.isCardinalFilteredGenerator_isCardinalPresentable_pi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CategoryTheory.isCardinalPresentable_pi_iff : ∀ {κ : Cardinal.{u_1}} [inst : Fact κ.IsRegular] {I : Type u_4}
+  {C : I → Type u_3} [inst_1 : (i : I) → CategoryTheory.Category.{u_2, u_3} (C i)],
+  HasCardinalLT I κ →
+    ∀ [∀ (i : I), CategoryTheory.IsCardinalAccessibleCategory (C i) κ] (X : (i : I) → C i),
+      CategoryTheory.IsCardinalPresentable X κ ↔ ∀ (i : I), CategoryTheory.IsCardinalPresentable (X i) κ
+'CategoryTheory.isCardinalPresentable_pi_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.isCardinalAccessibleCategory_pi : ∀ {κ : Cardinal.{u_1}} [inst : Fact κ.IsRegular] {I : Type u_4}
+  {C : I → Type u_3} [inst_1 : (i : I) → CategoryTheory.Category.{u_2, u_3} (C i)],
+  HasCardinalLT I κ →
+    ∀ [∀ (i : I), CategoryTheory.IsCardinalAccessibleCategory (C i) κ],
+      CategoryTheory.IsCardinalAccessibleCategory ((i : I) → C i) κ
+'CategoryTheory.isCardinalAccessibleCategory_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram : CategoryTheory.Functor
+  (HasCardinalLT.Set ℕ Cardinal.aleph0) (ℕ → Type)
+'CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram_obj : ∀ (A : HasCardinalLT.Set ℕ Cardinal.aleph0) (n : ℕ),
+  CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.obj A n = { _x // n ∈ ↑A }
+'CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram_map : ∀ {A B : HasCardinalLT.Set ℕ Cardinal.aleph0}
+  (f : A ⟶ B) (n : ℕ) (x : CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.obj A n),
+  (CategoryTheory.ConcreteCategory.hom (CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.map f n)) x =
+    ⟨↑x, ⋯⟩
+'CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CategoryTheory.AlephZeroCounterexample.finiteSupportCocone : CategoryTheory.Limits.Cocone
+  CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram
+'CategoryTheory.AlephZeroCounterexample.finiteSupportCocone' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.AlephZeroCounterexample.finiteSupportCocone_pt : ∀ (n : ℕ),
+  CategoryTheory.AlephZeroCounterexample.finiteSupportCocone.pt n = PUnit.{1}
+'CategoryTheory.AlephZeroCounterexample.finiteSupportCocone_pt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CategoryTheory.AlephZeroCounterexample.finiteSupportCocone_ι_app : ∀ (A : HasCardinalLT.Set ℕ Cardinal.aleph0) (n : ℕ)
+  (x : CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.obj A n),
+  (CategoryTheory.ConcreteCategory.hom (CategoryTheory.AlephZeroCounterexample.finiteSupportCocone.ι.app A n)) x =
+    PUnit.unit
+'CategoryTheory.AlephZeroCounterexample.finiteSupportCocone_ι_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CategoryTheory.AlephZeroCounterexample.isColimitFiniteSupportCocone : CategoryTheory.Limits.IsColimit
+  CategoryTheory.AlephZeroCounterexample.finiteSupportCocone
+'CategoryTheory.AlephZeroCounterexample.isColimitFiniteSupportCocone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CategoryTheory.AlephZeroCounterexample.exists_not_mem : ∀ (A : HasCardinalLT.Set ℕ Cardinal.aleph0), ∃ n, n ∉ ↑A
+'CategoryTheory.AlephZeroCounterexample.exists_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.AlephZeroCounterexample.components_presentable_but_product_not : (∀ (x : ℕ),
+    CategoryTheory.IsCardinalPresentable PUnit.{1} Cardinal.aleph0) ∧
+  ¬CategoryTheory.IsCardinalPresentable (fun x => PUnit.{1}) Cardinal.aleph0
+'CategoryTheory.AlephZeroCounterexample.components_presentable_but_product_not' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

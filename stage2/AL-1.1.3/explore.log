@@ -1,0 +1,63 @@
+@IsColimit.uniqueUpToIso : {J : Type u_3} →
+  [inst : Category.{u_1, u_3} J] →
+    {C : Type u_4} →
+      [inst_1 : Category.{u_2, u_4} C] → {F : J ⥤ C} → {s t : Cocone F} → IsColimit s → IsColimit t → (s ≅ t)
+@IsColimit.ofIsoColimit : {J : Type u_3} →
+  [inst : Category.{u_1, u_3} J] →
+    {C : Type u_4} →
+      [inst_1 : Category.{u_2, u_4} C] → {F : J ⥤ C} → {r t : Cocone F} → IsColimit r → (r ≅ t) → IsColimit t
+@Cocone.ext : {J : Type u_3} →
+  [inst : Category.{u_1, u_3} J] →
+    {C : Type u_4} →
+      [inst_1 : Category.{u_2, u_4} C] →
+        {F : J ⥤ C} →
+          {c c' : Cocone F} →
+            (φ : c.pt ≅ c'.pt) → autoParam (∀ (j : J), c.ι.app j ≫ φ.hom = c'.ι.app j) Cocone.ext._auto_1 → (c ≅ c')
+@Cocone.forget : {J : Type u_3} →
+  [inst : Category.{u_1, u_3} J] → {C : Type u_4} → [inst_1 : Category.{u_2, u_4} C] → (F : J ⥤ C) → Cocone F ⥤ C
+@Pi.isoApp : {I : Type u_1} →
+  {C : I → Type u_3} →
+    [inst : (i : I) → Category.{u_2, u_3} (C i)] → {X Y : (i : I) → C i} → (X ≅ Y) → (i : I) → X i ≅ Y i
+@pi.coconeOfCoconeEvalIsColimit : {I : Type u_1} →
+  {C : I → Type u_2} →
+    [inst : (i : I) → Category.{u_1, u_2} (C i)] →
+      {J : Type u_1} →
+        [inst_1 : SmallCategory J] →
+          {F : J ⥤ ((i : I) → C i)} →
+            {c : (i : I) → Cocone (F ⋙ Pi.eval C i)} →
+              ((i : I) → IsColimit (c i)) → IsColimit (pi.coconeOfCoconeCompEval c)
+@IsCardinalPresentable.exists_hom_of_isColimit : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C] {X : C}
+  (κ : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular] {J : Type u_5} [inst_2 : Category.{u_4, u_5} J]
+  [IsCardinalPresentable X κ] [EssentiallySmall.{u_1, u_4, u_5} J] [IsCardinalFiltered J κ] {F : J ⥤ C} {c : Cocone F}
+  (hc : IsColimit c) (f : X ⟶ c.pt), ∃ j f', f' ≫ c.ι.app j = f
+@IsCardinalPresentable.exists_eq_of_isColimit' : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C] {X : C}
+  (κ : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular] {J : Type u_5} [inst_2 : Category.{u_4, u_5} J]
+  [IsCardinalPresentable X κ] [EssentiallySmall.{u_1, u_4, u_5} J] [IsCardinalFiltered J κ] {F : J ⥤ C} {c : Cocone F}
+  (hc : IsColimit c) {i : J} (f₁ f₂ : X ⟶ F.obj i), f₁ ≫ c.ι.app i = f₂ ≫ c.ι.app i → ∃ j u, f₁ ≫ F.map u = f₂ ≫ F.map u
+@IsCardinalFiltered.max : {J : Type u_4} →
+  [inst : Category.{u_2, u_4} J] →
+    {κ : Cardinal.{u_1}} →
+      [hκ : Fact κ.IsRegular] → [IsCardinalFiltered J κ] → {K : Type u_3} → (K → J) → HasCardinalLT K κ → J
+@IsCardinalFiltered.toMax : {J : Type u_4} →
+  [inst : Category.{u_2, u_4} J] →
+    {κ : Cardinal.{u_1}} →
+      [hκ : Fact κ.IsRegular] →
+        [inst_1 : IsCardinalFiltered J κ] →
+          {K : Type u_3} → (S : K → J) → (hS : HasCardinalLT K κ) → (k : K) → S k ⟶ IsCardinalFiltered.max S hS
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxrrypw2/m2/AL-1.1.3-products/Explore.lean:18:8: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.ObjectProperty.HasCardinalFilteredGenerator.exists_small_generator`
+HasCardinalFilteredGenerator.exists_small_generator : ∀ (C : Type u_3) [inst : Category.{u_2, u_3} C]
+  (κ : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular] [HasCardinalFilteredGenerator C κ],
+  ∃ P, ∃ (_ : ObjectProperty.Small.{u_1, u_2, u_3} P), P.IsCardinalFilteredGenerator κ
+essentiallySmall_of_small_of_locallySmall : ∀ (C : Type u_3) [inst : Category.{u_2, u_3} C] [Small.{u_1, u_3} C]
+  [LocallySmall.{u_1, u_2, u_3} C], EssentiallySmall.{u_1, u_2, u_3} C
+@Set.Finite.exists_notMem : ∀ {α : Type u_1} {s : Set α} [Infinite α], s.Finite → ∃ a, a ∉ s
+@Set.Infinite.exists_notMem_finite : ∀ {α : Type u_1} {s t : Set α}, s.Infinite → t.Finite → ∃ a ∈ s, a ∉ t
+@Set.finite_coe_iff : ∀ {α : Type u_1} {s : Set α}, Finite ↑s ↔ s.Finite
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxrrypw2/m2/AL-1.1.3-products/Explore.lean:32:74: error: Application type mismatch: The argument
+  c
+has type
+  Cocone.{w, max t v, w, max t u} F
+but is expected to have type
+  Cocone.{t, t, t, max ?u.51 t} ?m.37
+in the application
+  coconeCompEval c
