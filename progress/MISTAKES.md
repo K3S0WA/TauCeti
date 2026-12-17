@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-17T21:44:31+00:00
+Updated: 2026-12-17T21:48:08+00:00
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -254,3 +254,9 @@ Updated: 2026-12-17T21:44:31+00:00
     printed for confirmation. No Lean file changed. Kind: process/path/record integrity.
     Rules 16/39/42: derive source paths from the checkout and inspect the complete final prose,
     including older sections when a global normalization is needed.
+47. **A repeat source-identity guard with malformed paths was vacuous.** A scope-file version of the
+    four-path diff used mistyped pathspecs and therefore compared nothing. Direct inspection of the
+    generated scope text exposed it before pushing. Replaced by checkout-derived paths,
+    `git cat-file -e` checks in both commits, then the successful exact diff. Original `cmp` and verifier
+    builds were correct, but the bad repeat guard is not evidence. Kind: process/verification.
+    Rules 16/17/39/46: zero diff output is meaningful only after every compared path exists.
