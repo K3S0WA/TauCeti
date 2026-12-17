@@ -104,7 +104,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [SuccOrder α] [WellFoundedLT α] [OrderBot α] [HasCoproducts.{w, v, u} C] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-.ultramath/smxrfwxxq/m1/Smith.lean:253:4: warning: Try this: 
+.ultramath/smxrfwxxq/m1/Smith.lean:253:4: warning: Try this:
   haveI̵
 
 The goal is a proposition, so `have` is preferred over `haveI`.
@@ -112,7 +112,7 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-.ultramath/smxrfwxxq/m1/Smith.lean:258:4: warning: Try this: 
+.ultramath/smxrfwxxq/m1/Smith.lean:258:4: warning: Try this:
   haveI̵
 
 The goal is a proposition, so `have` is preferred over `haveI`.
@@ -120,7 +120,7 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-.ultramath/smxrfwxxq/m1/Smith.lean:299:6: warning: Try this: 
+.ultramath/smxrfwxxq/m1/Smith.lean:299:6: warning: Try this:
   haveI̵
 
 The goal is a proposition, so `have` is preferred over `haveI`.
@@ -128,7 +128,7 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-.ultramath/smxrfwxxq/m1/Smith.lean:304:6: warning: Try this: 
+.ultramath/smxrfwxxq/m1/Smith.lean:304:6: warning: Try this:
   haveI̵
 
 The goal is a proposition, so `have` is preferred over `haveI`.
