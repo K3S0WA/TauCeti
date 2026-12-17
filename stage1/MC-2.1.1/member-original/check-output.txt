@@ -1,0 +1,65 @@
+'HomotopicalAlgebra.IsLeftQuillen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsRightQuillen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillen.of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillen.map_cofibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillen.map_trivialCofibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsRightQuillen.of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsRightQuillen.map_fibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsRightQuillen.map_trivialFibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.cofibrations_le_inverseImage_iff_trivialFibrations_le_inverseImage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.trivialCofibrations_le_inverseImage_iff_fibrations_le_inverseImage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isLeftQuillen_iff_isRightQuillen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.isLeftQuillen_iff_cofibrations_le_and_fibrations_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.IsQuillen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.instIsQuillen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.isLeftQuillen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.isRightQuillen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.isQuillen_iff_isLeftQuillen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.isQuillen_iff_isRightQuillen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.isQuillen_iff_cofibrations_le_and_fibrations_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@HomotopicalAlgebra.IsLeftQuillen : {C : Type u_3} →
+  [inst : Category.{u_1, u_3} C] →
+    [HomotopicalAlgebra.ModelCategory C] →
+      {D : Type u_4} → [inst_2 : Category.{u_2, u_4} D] → [HomotopicalAlgebra.ModelCategory D] → C ⥤ D → Prop
+@HomotopicalAlgebra.IsRightQuillen : {C : Type u_3} →
+  [inst : Category.{u_1, u_3} C] →
+    [HomotopicalAlgebra.ModelCategory C] →
+      {D : Type u_4} → [inst_2 : Category.{u_2, u_4} D] → [HomotopicalAlgebra.ModelCategory D] → D ⥤ C → Prop
+@HomotopicalAlgebra.isLeftQuillen_iff_isRightQuillen : ∀ {C : Type u_3} [inst : Category.{u_1, u_3} C]
+  [inst_1 : HomotopicalAlgebra.ModelCategory C] {D : Type u_4} [inst_2 : Category.{u_2, u_4} D]
+  [inst_3 : HomotopicalAlgebra.ModelCategory D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G),
+  HomotopicalAlgebra.IsLeftQuillen F ↔ HomotopicalAlgebra.IsRightQuillen G
+@HomotopicalAlgebra.isLeftQuillen_iff_cofibrations_le_and_fibrations_le : ∀ {C : Type u_3}
+  [inst : Category.{u_1, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C] {D : Type u_4}
+  [inst_2 : Category.{u_2, u_4} D] [inst_3 : HomotopicalAlgebra.ModelCategory D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G),
+  HomotopicalAlgebra.IsLeftQuillen F ↔
+    HomotopicalAlgebra.cofibrations C ≤ (HomotopicalAlgebra.cofibrations D).inverseImage F ∧
+      HomotopicalAlgebra.fibrations D ≤ (HomotopicalAlgebra.fibrations C).inverseImage G
+@Adjunction.IsQuillen : {C : Type u_3} →
+  [inst : Category.{u_1, u_3} C] →
+    [HomotopicalAlgebra.ModelCategory C] →
+      {D : Type u_4} →
+        [inst_2 : Category.{u_2, u_4} D] →
+          [HomotopicalAlgebra.ModelCategory D] → {F : C ⥤ D} → {G : D ⥤ C} → (F ⊣ G) → Prop
+@Adjunction.instIsQuillen : ∀ {C : Type u_3} [inst : Category.{u_1, u_3} C]
+  [inst_1 : HomotopicalAlgebra.ModelCategory C] {D : Type u_4} [inst_2 : Category.{u_2, u_4} D]
+  [inst_3 : HomotopicalAlgebra.ModelCategory D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
+  [HomotopicalAlgebra.IsLeftQuillen F], adj.IsQuillen
+@Adjunction.isQuillen_iff_isRightQuillen : ∀ {C : Type u_3} [inst : Category.{u_1, u_3} C]
+  [inst_1 : HomotopicalAlgebra.ModelCategory C] {D : Type u_4} [inst_2 : Category.{u_2, u_4} D]
+  [inst_3 : HomotopicalAlgebra.ModelCategory D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G),
+  adj.IsQuillen ↔ HomotopicalAlgebra.IsRightQuillen G
+@Adjunction.isQuillen_iff_cofibrations_le_and_fibrations_le : ∀ {C : Type u_3} [inst : Category.{u_1, u_3} C]
+  [inst_1 : HomotopicalAlgebra.ModelCategory C] {D : Type u_4} [inst_2 : Category.{u_2, u_4} D]
+  [inst_3 : HomotopicalAlgebra.ModelCategory D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G),
+  adj.IsQuillen ↔
+    HomotopicalAlgebra.cofibrations C ≤ (HomotopicalAlgebra.cofibrations D).inverseImage F ∧
+      HomotopicalAlgebra.fibrations D ≤ (HomotopicalAlgebra.fibrations C).inverseImage G
