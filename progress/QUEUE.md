@@ -1,6 +1,6 @@
 # Tau Ceti programme queue
 
-Updated: 2026-12-17T20:04:51+00:00
+Updated: 2026-12-17T20:25:04+00:00
 
 Stage 2 continues; Smith final verification passed at 2026-12-17T14:50:58+00:00. Rules are in progress/RULES.md and the mistake
 ledger is in progress/MISTAKES.md. States use the programme vocabulary. `in progress` includes
@@ -21,7 +21,7 @@ code-complete items awaiting independent statement interpretation or final repos
 | WFS §2.1.4 | statement checked | Target `34717bf9936696cdc95558b57506b4ada9bb72b6`; exact κ-accessibility, ∃F, and filtered preservation at aleph0. Two independent interpretations accepted. **ALL LOCAL CHECKS PASS**, receipt `cb1ba7548fd8-20261217T193456-ui9ua1l7` (13 modules, 321 declarations). |
 | WFS §3.1.1 | proved | Accepted exact `FunctorialFactorizationData.lFun`, `rFun`, `copoint`, `point` with public computational formulas and concrete Bool-to-PUnit range factorization. No extra WFS/accessibility/size hypotheses. Coordinator pinned elaboration and allowed axiom checks passed; `wip` at `515d40fc04`. Canonical integration awaits AL §1.2.2 completion. |
 | AL §1.2.1 | statement checked | Target `49d708d3d2efe40901ee965ab68862c0e32b1e82`. Exact single/indexed component-equality carriers and membership APIs, with identity and actual fixed-point witnesses. Two independent interpretations accepted. Same complete receipt `cb1ba7548fd8-20261217T193456-ui9ua1l7`: all checks pass. |
-| AL §1.2.2 | in progress | `smxrz1esf`: repleteness and closure under F-preserved colimits and G-preserved limits for the component-equality equifier, with no extra category/colimit-size assumptions. Concrete witnesses and Q1–Q5 audit required. |
+| AL §1.2.2 | proved | Accepted repleteness, colimit closure with F preservation and limit closure with G preservation, plus canonical shape instances. Exact co/cone inputs; no global colimit/limit or accessibility assumption. Fixed-point example and explicit nonempty binary/one-object Q3 countermodels checked. Coordinator pinned elaboration/signatures/allowed axioms passed; canonical module and downstream import built. `wip` at `182f95e3e5`; independent review `smxs083oh` active before target commit and scoped verification. |
 | MC §2.1.2 | statement checked | Commit `26ed3195676698c40588968314c51709b69d9d61`; two accepted interpretations; ALL LOCAL CHECKS PASS in receipt `a42dbf816c85-20261217T161819-hd1kom05`; 52 Quillen declarations axiom checked. |
 | MC §4.2.2 | statement checked | Both independent interpretations accepted; named structure, all class lemmas and exact corollary build and pass downstream checks. Final scoped verification passed (`24ba3e577499-20261217T144106-abs3f3mt`). |
 

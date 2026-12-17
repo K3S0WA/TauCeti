@@ -906,7 +906,7 @@ They cover the AL carrier and real fixed-point example, the exact WFS cardinal b
 the independent choice of iteration and preservation cardinal, full iteration cases, retention of
 old conclusions, and ordinary Q3 models. Their shared presentability-docstring omission was fixed
 without changing declarations. `wip` contains exact target sources: `1f94dcf9543a` plus WFS
-`625d5fb5a7...`; raw candidate proofs are retained. ""
+`625d5fb5a7...`; raw candidate proofs are retained.
 
 Next swarm `smxrz1esf` is active with 2 members, 400 steps, 720 minutes each,
 `moonshotai/kimi-k3.1-pro`. It targets `WFS-3.1.1-pointed-endofunctors` and
@@ -953,3 +953,40 @@ The AL closure member remains active. Repository integration of both current tar
 that it is accepted; the later typeclass/induction work is not being replaced by these direct APIs.
 Intermediate failure logs and the intentional draft `sorry` outline remain only on `wip`, clearly
 outside the clean canonical candidate. No unaccounted nolint or new proof workaround was accepted.
+
+## AL §1.2.2 accepted; both targets integrated — 2026-12-17T20:25:39+00:00
+
+Accepted the AL closure submission and ended the proof run with both targets accepted. The canonical
+Equi fier module now proves repleteness by cancelling F.map e.hom and using both naturalities, colimit
+membership using only F preserving the specified cocone, and limit membership using only G preserving
+the specified cone. The proof actually invokes the appropriate saved (co)limit hom_ext, rather than
+claiming an arbitrary global DataType/accessibility assumption. There are explicit per-leg computations
+from naturality and diagramwise membership, with no exchange of F and G. The two canonical shape
+instances correspond to those exact preserved cocones/cones, not merely finite prototypes or creation
+of co(cones/limits). No cardinal, SmallCategory, global colimit or accessibility premise was added.
+Original §1.2.1 meaning, identity examples and fixed-point characterization remain unchanged.
+
+The Q3 record was inspected: the nonempty binary thin category has F failing to preserve a nonempty
+coproduct where all diagram objects lie in equi fier but the coproduct does not. The opposite-category
+binary-limit model similarly has G mapping the product 1×1 to 2. One-object cases justify hD's
+membership and hc's genuine colimit conditions independently. Repleteness still requires the source
+membership. Those ordinary counterexamples are correctly marked uncompiled; the main five source
+closures have allowed axiom reports only. The concrete witness transplants A.str=𝟙 A.a across every
+isomorphism in Endofunctor.Algebra, using the actual algebra-morphism compatibility f.h, not a new structural assumption.
+
+WFS §3.1.1 is also now a canonical addition at
+`TauCeti/CategoryTheory/MorphismProperty/Factorization.lean`. It exposes the expected first/second
+arrow maps, copoint and point and their sixteen precise rfl formulas. It introduces no weak-factorization-system, accessibility, or cardinal hypotheses. The nonempty range-factorization on Bool→PUnit computes Set.range,
+range inclusion and explicit Boolean range witnesses on every required component. Module build
+caught a single numeric projection `y.1`, corrected to `.val` without mathematical change. The
+original failing build is saved separately as `logs/style-failure.log`. Recorded on `wip` at
+`182f95e3e5cd7c54768cbffe64fc244b21cf3dcb`, including all source/audit data and ordinary downstream
+API use. All three canonical modules now build with zero diagnostics.
+
+Independent statement interpretation `smxs083oh` was started with exactly 2 members × 80 steps,
+120 minutes, and `moonshotai/kimi-k3.1-pro`. It has to compare the four factorization definitions,
+range example, repleteness, co/cone proof orientation and actual Q3 hypotheses, not just the clean
+compiler output. One initial task path incorrectly omitted CategoryTheory; the actual elaborated
+file of record is `TauCeti/CategoryTheory/MorphismProperty/Factorization.lean`, and checking must use
+it, documented as item 39 of MISTAKES.md. Neither target commit is made before both reviews and all
+true issues are repaired. No next mathematical target has been selected or claimed complete.

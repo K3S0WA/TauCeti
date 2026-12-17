@@ -206,3 +206,12 @@ Updated: 2026-12-17T14:04:26+00:00
     rebuilt from its last clean commit while the historical section was left intact and the actual
     current targets reinstated once. Kind: process. Rule 19: assert target-row uniqueness and inspect
     the final complete table rather than checking that a loop ran without errors.
+39. **Repository-specific stylistic and prompt corrections.** Full module build, unlike plain
+    member elaboration, caught numeric projection `.1` in the Bool-range example; `.val` is required
+    and retains the same underlying function. Kind: Lean style. Separately, an interpretation-task
+    path omitted `CategoryTheory/` before `MorphismProperty/Factorization.lean`; the correct module
+    is `TauCeti/CategoryTheory/MorphismProperty/Factorization.lean`. Its canonical signature was
+    independently elaborated downstream and is what independent reviewers must use, not a missing
+    file or an alternate implementation. Kind: process/path. Rules 16/11/17: check full repository
+    build and exact file/declaration paths instead of approving a script, filename, or simplifier
+    command only because it elaborated or appeared in the report.
