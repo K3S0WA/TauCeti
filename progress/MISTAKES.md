@@ -87,3 +87,7 @@ Updated: 2026-12-17T14:04:26+00:00
 19. **Stale progress state during parallel work.** Hourly checks found MARKs such as "not started" after
     work had begun. Progress files now receive explicit state/result updates before each batch.
     Kind: process. Rule 19.
+20. **Stage 2 coproduct adaptation passed plain Lean but failed the module build.** The initial source
+    needed lawful import placement, <=100-character lines, and `.val`/`.property` instead of numeric
+    projections. Caught by `lake build`; fixed before delegation. Kind: Lean formulation/process.
+    Rule 11/16: check library modules, not only isolated elaboration.

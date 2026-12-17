@@ -300,3 +300,19 @@ and incomplete successor/transfinite-chain composition after three different rou
 to Smith's statement was identified, no conditional helper was promoted, and no Stage 2 work began.
 The full user-facing report is `progress/REPORT_STAGE_1.md`. It records target statements, all new
 definitions, the complete checks above, examples not formalized, timings, and the exact blocker.
+
+## Stage 2 start and Smith recovery — 2026-12-17T14:11:55+00:00
+
+- `progress/RULES.md` records revised Sections 1–4; `progress/MISTAKES.md` begins with Stage 1 and
+  first-theorem mistakes. Five reminder series are active again.
+- Fetched corrected remote `model-category-recognition` at `ec0f25b7af30c5faf29428e087749b12597e8874`
+  and merged it without editing that branch (merge `0dcfbf8767915a26cbf96eb3f249e912707f7d19`).
+  It replaces small-object instances by ordinary factorization and one-sided cancellation hypotheses.
+- Supplied monotone-step coproduct proof now builds as
+  `TauCeti/CategoryTheory/MorphismProperty/CoproductSaturation.lean`, theorem
+  `isStableUnderCoproducts_of_isStableUnderTransfiniteComposition`. Import placement, long lines,
+  numeric projections and comments for both `change` steps were repaired. No semantic gap was hidden.
+- Run `smxrn12e9` (two members, 400 steps, 12 hours): direction A finalizes the coproduct module;
+  direction B turns the recovery assembly into named model-structure data, class lemmas and exact
+  Smith existence corollary with fibration formula, using corrected recognition and no coproduct
+  assumption. Neither result is accepted yet. Stage 2 ordering continues only after this target.
