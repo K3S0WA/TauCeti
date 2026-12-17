@@ -1,0 +1,7 @@
+scope: scoped: against b31dc62b2a489c8c1f7904e3002eea3556927c88
+local-axioms: TauCeti.CategoryTheory.Presentable.AlgebraEquifiers: checked 219 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.Equifier: checked 18 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Endofunctor.Pointed: checked 118 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Inserter.Algebra: checked 63 compiled declaration(s)
+local-axioms: checked 4 changed module(s), 418 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+module-system: all 73663 TauCeti module(s) opt into the module system.
