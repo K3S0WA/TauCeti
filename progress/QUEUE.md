@@ -2,9 +2,9 @@
 
 Updated: 2026-12-17T12:33:37+00:00
 
-Only Stage 1 is active. Later roadmap targets are deliberately not queued until Stage 2 is
-explicitly authorized. States use the programme vocabulary. `in progress` includes code-complete
-items awaiting independent statement interpretation or final repository checks.
+Stage 2 is authorized as of 2026-12-17T14:04:26+00:00. Rules are in progress/RULES.md and the mistake
+ledger is in progress/MISTAKES.md. States use the programme vocabulary. `in progress` includes
+code-complete items awaiting independent statement interpretation or final repository checks.
 
 | Roadmap target | State | Notes |
 |---|---|---|
@@ -13,9 +13,9 @@ items awaiting independent statement interpretation or final repository checks.
 | WFS §2.1.1 | statement checked | Local proof only, **not for submission**: upstream PR #59133 covers this as `hasSmallObjectArgument_of_isSmall`. Build passed; replace by upstream after it lands. |
 | WFS §2.1.2 | statement checked | General theorem from `HasSmallObjectArgument`; roadmap form follows from WFS §2.1.1. Build passed; ALL LOCAL CHECKS PASS (isolated verify 7d2d391bb5). |
 | MC §4.2.1 | statement checked | Definition/basic lemmas/accessibility theorem and public constructor/eliminator are all statement checked; API commit `9532306a81`; downstream regression and allowed axioms passed. |
-| MC §4.2.2 | blocked | Three distinct routes exhausted. Exact residual: derive arbitrary-small-coproduct closure from pushout/transfinite closure; successor-pushout and chain-composite Lean proofs remain incomplete. No central theorem exists. |
+| MC §4.2.2 | in progress | Reopened by new supplied coproduct-saturation proof and instructions. Separate coproduct lemma first, then named Smith model structure with class-identification lemmas and the exact existence corollary. |
 
-## Stage 1 complete — 2026-12-17T12:33:37+00:00
+## Stage 2 start — 2026-12-17T14:04:26+00:00
 
 The final report is `progress/REPORT_STAGE_1.md`. Five targets are proved and independently statement
 checked; Smith is blocked as documented. Final isolated verifier `jmxrj7jeh` printed ALL LOCAL
@@ -23,9 +23,10 @@ CHECKS PASS (receipt `7fa7f5625be3-20261217T122438-q922tue3/receipt.json`) after
 lint, module-system, local-source and 55-declaration axiom checks passed. The tested `TauCeti/` tree
 exactly matches `programme` at `ee5507a78c`.
 
-No runs or background jobs are active. The report and recovery files are being pushed, then every
-reminder will be cancelled. Stage 2 has not begun. WFS §2.1.1 remains a local duplicate that is not
-for submission and must be replaced by upstream PR #59133 when it lands.
+Stage 2 has begun with MC §4.2.2 first. RULES.md and MISTAKES.md are committed. Reminders are being
+renewed. After Smith, follow Roadmap A in dependency order; Roadmap B fills queue gaps. WFS §2.1.1
+remains a local duplicate that is not for submission and must be replaced by upstream PR #59133 when
+it lands.
 
 External checks at setup: current upstream `main` searched locally; public upstream PR search found
 #59133 for the small-object result and no result for the proposed Quillen/Smith declaration names;

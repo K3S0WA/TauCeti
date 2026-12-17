@@ -1,0 +1,89 @@
+# Mistake ledger
+
+Updated: 2026-12-17T14:04:26+00:00
+
+## Recurring rules (most frequent first; at most 20)
+
+1. Never weaken, add, or hide a hypothesis or relocate the mathematical content into assumptions.
+2. Compare statements and definitions hypothesis-by-hypothesis with the roadmap and source before proving.
+3. When Lean resists, change the formulation so objects agree by construction; do not iterate fragile
+   `eqToHom`, `erw`, HEq, or case-split repairs.
+4. Every new definition needs a public introduction/elimination API and a concrete downstream witness.
+5. Audit every hypothesis and instance: give a counterexample without it or mark the Q3 line `declined`.
+6. Existence theorems must expose a named construction and class-identification lemmas before a short
+   existence corollary.
+7. Use `llp_rlp` for `T.rlp.llp` in declaration names.
+8. Document every needed hypothesis; never advertise a converse/generalization absent from the file.
+9. Do not accept a compiling conditional helper as the full roadmap theorem.
+10. Keep generic definitions/lemmas out of roadmap-specific files unless that is their canonical home.
+11. Avoid undocumented `change`/definition unfolding; use an API lemma or add a specific comment.
+12. Give explicit non-vacuity examples and any roadmap Checks, or record precisely why they are deferred.
+13. Prefer a general existing Mathlib result to a new computation or parallel implementation.
+14. A failed global instance declaration must be explained, not hidden behind typeclass synthesis tricks.
+15. Submit no checker result whose accessibility, smallness, uniformity, or quantifier scope is uncertain.
+16. Keep verification worktrees and Lake outputs aligned with the actual checkout being checked.
+17. Run the PR-shaped scoped verifier only on committed TauCeti-only changes; programme records belong
+   in separate commits/worktrees.
+18. Record a false proof idea before pursuing another formulation; two failed formulations require
+   `progress/HELP.md` and a blocked entry.
+19. Save the exact failing Lean output and helper state on `wip`; unverified code is never claimed proved.
+20. Keep one mathematical topic per target commit and tag corrections to earlier targets explicitly.
+
+## Entries
+
+### First theorem and reviewer requirements
+
+1. **Overstrong retract-argument hypotheses.** The first MC §4.1.4 version required `I.rlp ≤ W ⊓ J.rlp`
+   and full two-out-of-three where only `I.rlp ≤ W` and one cancellation half were used. Found by
+   review. Kind: hypothesis. Rule 1/5: derive or weaken premises and justify every retained one.
+2. **Hidden model-structure data.** The first existence statement returned only `∃ M : ModelCategory C`.
+   The first review requested a named `@[instance_reducible] def` and identification lemmas for all
+   classes, then a short existence corollary. Kind: definition/API. Rule 6/4.
+3. **Naming lifting closures.** Review names require `llp_rlp` for `T.rlp.llp`, not `llp`.
+   Kind: process/naming. Rule 7.
+4. **Documentation that can overclaim.** Docstrings must state all hypotheses and must not advertise an
+   unproved converse or generalization. Kind: documentation/process. Rule 8.
+5. **Q3 justification and counterexamples.** "The conclusion implies this" is not a counterexample;
+   one declined smallness item remained in Stage 1. Kind: hypothesis/process. Rule 5/12.
+6. **Definition-unfolding repairs.** Review requires a comment on each necessary `change`, preferably a
+   lemma. Kind: Lean formulation. Rule 11/3.
+
+### Stage 1 implementation and proof work
+
+7. **Misplaced generic arrow-property abbreviation.** `toObjectProperty` was first placed in the special
+   Smith solution-set file; review found it should not create a parallel general API there. Removed
+   and inlined Mathlib's `ObjectProperty`. Kind: duplicate/placement. Rule 10/13.
+8. **Roadmap-process text in a module docstring.** `Generated.lean` cited its roadmap node under
+   References; removed after documentation review. Kind: documentation/process. Rule 8.
+9. **Impossible global Quillen projection instances.** Changing the projections to instances failed:
+   the other functor/adjunction was not determined by the output class. Reverted to explicit lemmas.
+   Kind: Lean formulation/API. Rule 14/4.
+10. **Unusable public solution-set definition.** Ordinary downstream import hid the definition body;
+    Smith's m1 needed `import all`. The build/downstream experiment exposed the defect; added public
+    `of` and `exists_solutionSet`. Kind: unusable definition. Rule 4/11.
+11. **Initially missing concrete solution-set witness.** Review found no explicit compiled witness; a
+   `Discrete (Fin 2)` two-identity example was then checked and added. Kind: definition/process.
+    Rule 12/4.
+12. **Invalid automatic monotonicity in the approximated class.** An early draft tried to prove
+    `SolutionSetConditionAt.mono` in `W`, but the factorization property does not coerce that way.
+    Build caught it and only source-antitonicity remained. Kind: false proof idea/statement. Rule 2/15.
+13. **False accessibility shortcut.** HTT A.2.6.10 was initially considered from
+    `SolutionSetConditionAt`; m2 showed SSC does not imply accessibility in ZFC (Beke Remark 1.16).
+    Kind: false proof idea/hypothesis. Rule 1/15/18.
+14. **Conditional Smith assembly hid the sole gap.** `exists_smithModelData` required an extra
+    coproduct-stability instance absent from Smith. The submission was rejected. Kind: hypothesis/process.
+    Rule 1/9/5.
+15. **Two fragile coproduct-chain formulations.** Both left heavy `eqToHom`/dependent-if/cast errors in
+    successor-pushout proofs instead of obtaining agreement by construction. The new Stage 2 task
+    replaces this by monotone step maps and eventually constant functors. Kind: Lean formulation.
+    Rule 3/18/19.
+16. **Treating conditional work as a submission.** The conditional Smith assembly was inspected and
+    rejected rather than accepted as full Smith. Kind: process. Rule 9/19.
+17. **Verifier mixed-diff precheck.** The first scoped run mixed uncommitted `progress/` records with
+    Lean edits and was rejected by the PR-shaped precheck. Kind: process. Rule 17.
+18. **Shared-Lake worktree mismatch.** A `.lake` symlink made lint evaluate the main checkout rather
+    than the detached one. Diagnosed from unexpected `progress/` diagnostics and fixed with a sibling
+    worktree and independent Lake outputs. Kind: process/tooling. Rule 16.
+19. **Stale progress state during parallel work.** Hourly checks found MARKs such as "not started" after
+    work had begun. Progress files now receive explicit state/result updates before each batch.
+    Kind: process. Rule 19.
