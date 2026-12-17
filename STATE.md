@@ -1,33 +1,25 @@
-# Stage 1 recovery state — 2026-12-17T12:19:06+00:00
+# Stage 1 recovery state — 2026-12-17T12:26:49+00:00
 
-## Final Smith status: blocked
+## Terminal task status
 
-Run `smxrfwxxq` ended exhausted after 43m11s. No report or declaration was accepted and no Smith code
-exists on `programme`. The final drafts and pinned compiler logs are under `stage1/MC-4.2.2/`:
+- Smith (MC §4.2.2) is blocked after three distinct attempts; no Smith theorem or library code was
+  accepted. Exact final m1/m2 Lean errors and conditional helper code are in `stage1/MC-4.2.2/`.
+- MC §4.2.1 API repair is complete and independently statement checked. Main commit `9532306a81` is
+  pushed. Both constructor and eliminator compile downstream with no import-all and standard axioms.
+- `stage1/REPORT_STAGE_1_DRAFT.md` contains exact central statements, definitions, checks, duration
+  record and the Smith blocker. Its final verification section still needs the current receipt.
 
-- m1's `Smith.lean` still fails in `isPushoutChainMapSucc` on `singleMap`/`eqToHom` simplification and
-  rewrites, before the final transfinite-composite identification.
-- m2's `Smith.lean` fails in `chain_step_comm`; its earlier `exists_smithModelData` compiles only with
-  an extra `IsStableUnderCoproducts (I.rlp.llp ⊓ W)` hypothesis forbidden by the roadmap.
-- Three routes are exhausted: invalid HTT accessibility strengthening; conditional density/retract
-  assembly; and partial-coproduct transfinite chains with unfinished successor/composite arguments.
-  Do not mistake any of these recovery files for proofs. No further identical run will be restarted.
+## Active final check
 
-## MC §4.2.1 API repair
+Final isolated verifier `jmxrj7jeh` is running at detached `7fa7f5625b` against upstream base
+`065d36b321db`. Its TauCeti tree exactly matches programme at `ee5507a78c`. Cache steps passed;
+build/test/lint are still pending. The helper requires a PR-shaped diff, so this detached temporary
+commit merely removes `progress/` from a worktree with its own Lake outputs.
 
-The original prerequisite remains mathematically statement checked. `SolutionSetConditionAt.of` and
-`exists_solutionSet` have now been added so downstream users need no `import all`. The main module
-builds with warnings as errors; `DownstreamRegression.lean` separately compiles without import-all
-using both constructor and eliminator. Independent interpretation run `smxriyozq` is still active, so
-this repair is not yet committed on `programme`.
+## Required finish actions
 
-The earlier complete receipt `7d2d391bb5d6-20261217T104246-ogci9svw` predates both the Smith work and
-this API repair. A fresh final verification is still required after the API statement check.
-
-## Next actions
-
-1. Accept the API interpretation only if both readings match the exact per-source witness scopes.
-2. Commit/push MC §4.2.1 repair, rebuild in a fresh isolated worktree with no progress/ files, and
-   record precheck/cache/build/test/lint results.
-3. Push all recovery files, finish `progress/REPORT_STAGE_1.md`, cancel every reminder, and stop
-   before Stage 2. WFS §2.1.1 remains local not for submission and must later be replaced by upstream.
+1. Record final build/test/lint result and receipt in progress/REPORT_STAGE_1.md and LOG.md. Do not
+   use the old receipt as if it covered the API repair.
+2. Push final report and current recovery state; cancel all pending reminders. Do not begin Stage 2.
+3. Smith helpers stay on `wip` only. For a future retry, the exact new work needed is coproduct
+   closure plus successor/transfinite chain completion, not a weaker theorem.
