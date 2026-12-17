@@ -149,3 +149,9 @@ Updated: 2026-12-17T14:04:26+00:00
     its premise, and `llp_rlpFactorizationData` omitted I.IsSmall in prose. Direct comparison
     confirmed all three; corrected without changing declarations. Kind: documentation/review.
     Rules 8/12/5: hypothesis precision is required in prose too, not only signatures.
+32. **Generic accessibility helpers initially lived in the WFS-specific module.** Both independent
+    reviewers flagged canonical placement for pointwise colimit accessibility and uniform
+    presentability. They were mechanically moved to `Presentable/AccessibleColimits.lean`, preserving
+    public names, statements and proofs; the target module imports them. Kind: API/placement.
+    Rules 10/16/4: generic reusable results belong in canonical modules with unchanged usable APIs,
+    not hidden into or parallel to a target-specific construction.

@@ -1,6 +1,6 @@
 # Decisions for human review
 
-Updated: 2026-12-17T10:27:06+00:00
+Updated: 2026-12-17T18:00:00+00:00
 
 1. **Known small-object duplication.** As instructed, a local WFS §2.1.1 proof exists despite open
    upstream PR #59133. The file is logged `not for submission`; it must be replaced by the upstream
@@ -22,7 +22,11 @@ Updated: 2026-12-17T10:27:06+00:00
 5. **MC §4.2.1 module-system API (resolved).** The `of`/`exists_solutionSet` API was accepted by
    two independent interpreters, compiled downstream without `import all`, and committed as
    `9532306a81`. This was an API repair only, not a mathematical statement change.
-6. **Smith blocked.** No counterexample to the roadmap was found. Blocking is a formalization
+6. **Smith blocked at Stage 1 (resolved in Stage 2).**  The named Smith construction, all five
+   model-class identifications, fibration formula and exact existence corollary were later completed.
+   Coproduct saturation was proved by the monotone-step chain route, rather than the discarded
+   Stage 1 chain. Independent interpretations and scoped receipt
+   `24ba3e577499-20261217T144106-abs3f3mt` verified the corrected result. This is not a live blocker. No counterexample to the roadmap was found. Blocking is a formalization
    resource/obstacle record: arbitrary coproduct closure and successor-chain composition remained
    unproved after three distinct routes. The exact evidence is on `wip`; no Smith statement was
    weakened and no conditional model structure was promoted to the target.

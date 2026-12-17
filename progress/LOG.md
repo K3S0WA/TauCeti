@@ -622,3 +622,48 @@ The review found three actual documentation omissions/overclaims (not statement 
 Those repairs make no declaration or proof changes; a fresh build/backups will follow after the
 second interpreter finishes. Direction A is still running, so this batch is not yet statement
 checked and neither target has been committed.
+
+## Both statements checked; AL/WFS targets committed — 2026-12-17T18:00:00+00:00
+
+Second independent interpreter (direction A) was also accepted after complete source comparison and
+closed `smxru5we2` solved, with two independent mathematical reports. It confirms both exact AL
+results, their independent universes and global index bound, genuine component filtered-generator
+and retract arguments, and the finite-support counterexample. It confirms all three WFS results,
+the actual small-object middle Z, the precise cardinal-specific accessibility existential, every
+iteration case, and the internally derived uniform κ'. No primary declaration has acquired a hidden
+category/cardinal/small-object/choice premise or weakened conclusion.
+
+A is archived as `progress/checks/products-factorization-interpretation-A.md`. B's three docstring
+defects had already been corrected. A also explicitly noted that the optional X⊔Y computation had
+no source-level deferral sentence; that sentence is now in the example docstring. The same note
+does not pretend this formula is required by the target. WFS Q3 models remain explicitly uncompiled
+ordinary mathematical counterexamples, not additional proved library declarations. Direction A's
+point about the named WFS Z theorem's docstring was also fixed to state I small explicitly.
+
+Both reviewers' generic-helper placement concern was addressed by mechanical relocation of the
+colimit interchange/accessibility lemmas and small-family uniformization to
+`TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean`. Names, statements, proof terms and
+`SmallObject.Functor` declaration addresses are preserved, so existing next-target consumers do not
+break. WFS-specific `AccessibleFactorization.lean` imports this new general module. There is no
+parallel alias/forwarding surface. Exact ordinary downstream import records confirm all five central
+results with allowed axioms only. Repository build passes 2722 jobs for AL, common helper and WFS;
+ordinary downstream import passes after that move.
+
+AL §1.1.3 target commit `c125075343f8f69e834b7f8a7f491fd732b91251` was pushed first as a separate
+commit. WFS §2.1.3 target commit `786e00e1b9688a5cda11afd11758cfe5be1288d7` then added its module
+plus the required common presentability module and was pushed separately. One staged precommit
+check caught excess blank lines at WFS EOF; they were removed and that module rebuilt, with only
+whitespace changed. No source theorem modifications followed independent acceptance other than
+non-semantic documentation, whitespace, public-file relocation and prior linter-only proof rewrite.
+All accepted linguistic status distinctions (old Q3 declines, optional Type formula, raw versus
+integrated build) were retained instead of hidden.
+
+Exact committed source copies are pushed to `wip` at `c0c443d38e0051dd5beaf83e0d2caf5ea97f2666`.
+Final integrated source before the last EOF-only cleanup was at `a9383b980c`.
+Explicit `git diff --exit-code ... -- TauCeti` confirmed the verifier's TauCeti tree at bookkeeping
+commit `a4237aaa1182` exactly equals programme commit `786e00e1b9`. New isolated verifier
+`jmxrv26u9` is running on that exact tree against Lean 4.37/Mathlib b19a33db3379. To avoid cache
+pressure the completed old verification worktree, not any user work, was removed after its receipt
+was archived; available disk rose from 50GiB to 108GiB. This check has passed both cache stages
+but is not yet claimed complete. WFS §2.1.4 is being prepared from the new stronger cardinal
+accessibility lemmas, with no run yet and no recurrence of the finished WFS construction.

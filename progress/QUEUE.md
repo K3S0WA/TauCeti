@@ -1,6 +1,6 @@
 # Tau Ceti programme queue
 
-Updated: 2026-12-17T17:31:49+00:00
+Updated: 2026-12-17T18:00:00+00:00
 
 Stage 2 continues; Smith final verification passed at 2026-12-17T14:50:58+00:00. Rules are in progress/RULES.md and the mistake
 ledger is in progress/MISTAKES.md. States use the programme vocabulary. `in progress` includes
@@ -16,8 +16,9 @@ code-complete items awaiting independent statement interpretation or final repos
 | Prerequisite: coproduct saturation | statement checked | Both independent interpretations accepted; separate target commit `ce35e5ec7b88`; scoped verification included in `24ba3e577499-20261217T144106-abs3f3mt`. |
 | AL §1.1.1 | taken by others | Exact implementation already in `TauCeti/CategoryTheory/ObjectProperty/CardinalInd.lean`, upstream historical c8ce5e1dee (PR #59460). Existing APIs and witness checked; no new target commit. |
 | AL §1.1.2 | statement checked | Commit `5b25b34ad1f053c78dcdfdf72f380cb47b55fe04`; two accepted interpretations; ALL LOCAL CHECKS PASS in fresh isolated combined receipt `a42dbf816c85-20261217T161819-hd1kom05`. |
-| AL §1.1.3 | proved | Accepted from `smxrrypw2`; canonical `Presentable/Pi.lean` now builds with repository lint, including the two exact product declarations, countably infinite Type witness and index-bound counterexample. Ordinary import and allowed axioms checked. Final source/backups on `wip` at `d03857bc99`; independent interpretation `smxru5we2` active, target commit/scoped verifier pending. |
-| WFS §2.1.3 | proved | Accepted from `smxrrypw2`: actual named small-object factorization, accessible Z via one-step square coproduct and full transfinite induction, uniform regular cardinal and short existential corollary. `SmallObject/AccessibleFactorization.lean` builds with repository lint. Resolved earlier naturality failure by clean injection/reindex computations; exact old failure retained. Interpretation `smxru5we2` active; target commit/scoped verifier pending. |
+| AL §1.1.3 | statement checked | Target commit `c125075343f8f69e834b7f8a7f491fd732b91251` pushed. Full dependent product accessibility and the exact componentwise presentability iff, public cocone/generator APIs, infinite Type example and finite-support counterexample. Both independent interpretations accepted after documentation repair; repo build/downstream and axioms pass. Fresh combined verifier `jmxrv26u9` running. |
+| WFS §2.1.3 | statement checked | Target commit `786e00e1b9688a5cda11afd11758cfe5be1288d7` pushed. Actual named small-object data, cardinal-specific/existential accessible Z, one-step pushout and full-stage induction. `Presentable/AccessibleColimits.lean` holds generic helpers without name changes. Both interpretations accepted; no remaining statement issue. Fresh combined verifier running; optional X⊔Y computation explicitly deferred. |
+| WFS §2.1.4 | next | Derive the specified κ-filtered preservation result from the new full-stage cardinal accessibility API, with finite-presented special case. Reuse existing APIs; check small-object suitability constructors rather than rebuilding. No run started yet. |
 | MC §2.1.2 | statement checked | Commit `26ed3195676698c40588968314c51709b69d9d61`; two accepted interpretations; ALL LOCAL CHECKS PASS in receipt `a42dbf816c85-20261217T161819-hd1kom05`; 52 Quillen declarations axiom checked. |
 | MC §4.2.2 | statement checked | Both independent interpretations accepted; named structure, all class lemmas and exact corollary build and pass downstream checks. Final scoped verification passed (`24ba3e577499-20261217T144106-abs3f3mt`). |
 
