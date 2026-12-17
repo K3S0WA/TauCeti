@@ -1,0 +1,22 @@
+.ultramath/smxrz1esf/m2/Equifier.lean:134:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F.map ?f ≫ φ.app ?Y
+in the target expression
+  F.map (c.ι.app j) ≫ φ.app c.pt = F.map (c.ι.app j) ≫ ψ.app c.pt
+
+K : Type u
+inst✝³ : Category.{v, u} K
+L : Type u'
+inst✝² : Category.{v', u'} L
+F G : K ⥤ L
+φ ψ : F ⟶ G
+J : Type w
+inst✝¹ : Category.{w', w} J
+D : J ⥤ K
+c : Cocone D
+inst✝ : PreservesColimit D F
+hc : IsColimit c
+hD : ∀ (j : J), equifier φ ψ (D.obj j)
+j : J
+⊢ F.map (c.ι.app j) ≫ φ.app c.pt = F.map (c.ι.app j) ≫ ψ.app c.pt
+.ultramath/smxrz1esf/m2/Equifier.lean:152:9: warning: declaration uses `sorry`
+.ultramath/smxrz1esf/m2/Equifier.lean:159:9: warning: declaration uses `sorry`

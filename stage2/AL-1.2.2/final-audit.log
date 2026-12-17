@@ -1,0 +1,23 @@
+COMMAND: python3 ../../../.skill/tauceti-contribute/scripts/tauceti.py --repo ../../.. lake env lean .ultramath/smxrz1esf/m2/Audit.lean
+@equifier_isClosedUnderIsomorphisms : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4}
+  [inst_1 : Category.{u_2, u_4} L] {F G : K ⥤ L} (φ ψ : F ⟶ G), (equifier φ ψ).IsClosedUnderIsomorphisms
+@mem_equifier_of_isColimit : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4}
+  [inst_1 : Category.{u_2, u_4} L] {F G : K ⥤ L} (φ ψ : F ⟶ G) {J : Type u_5} [inst_2 : Category.{u_6, u_5} J]
+  {D : J ⥤ K} {c : Limits.Cocone D} [Limits.PreservesColimit D F] (hc : Limits.IsColimit c),
+  (∀ (j : J), equifier φ ψ (D.obj j)) → equifier φ ψ c.pt
+@mem_equifier_of_isLimit : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4}
+  [inst_1 : Category.{u_2, u_4} L] {F G : K ⥤ L} (φ ψ : F ⟶ G) {J : Type u_5} [inst_2 : Category.{u_6, u_5} J]
+  {D : J ⥤ K} {c : Limits.Cone D} [Limits.PreservesLimit D G] (hc : Limits.IsLimit c),
+  (∀ (j : J), equifier φ ψ (D.obj j)) → equifier φ ψ c.pt
+@equifier_isClosedUnderColimitsOfShape : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4}
+  [inst_1 : Category.{u_2, u_4} L] {F G : K ⥤ L} (φ ψ : F ⟶ G) (J : Type u_5) [inst_2 : Category.{u_6, u_5} J]
+  [Limits.PreservesColimitsOfShape J F], (equifier φ ψ).IsClosedUnderColimitsOfShape J
+@equifier_isClosedUnderLimitsOfShape : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4}
+  [inst_1 : Category.{u_2, u_4} L] {F G : K ⥤ L} (φ ψ : F ⟶ G) (J : Type u_5) [inst_2 : Category.{u_6, u_5} J]
+  [Limits.PreservesLimitsOfShape J G], (equifier φ ψ).IsClosedUnderLimitsOfShape J
+'CategoryTheory.equifier_isClosedUnderIsomorphisms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.mem_equifier_of_isColimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.mem_equifier_of_isLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.equifier_isClosedUnderColimitsOfShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.equifier_isClosedUnderLimitsOfShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT=0

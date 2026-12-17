@@ -1,0 +1,2 @@
+COMMAND: python3 ../../../.skill/tauceti-contribute/scripts/tauceti.py --repo ../../.. lake env lean .ultramath/smxrz1esf/m2/Equifier.lean
+LEAN_EXIT=0
