@@ -4,8 +4,8 @@ Started: 2026-12-17T10:02:10+00:00. Checkpoint: 2026-12-17T10:22:32+00:00.
 
 ## New definitions
 
-All definitions added so far are listed here. Their proofs compile, but they are not marked
-`statement checked` until the independent interpretation reports have been reviewed.
+All definitions added so far are listed here. Their proofs compile and, following the two independent
+interpretation reports, they are marked `statement checked`.
 
 ### `HomotopicalAlgebra.IsLeftQuillen` and `HomotopicalAlgebra.IsRightQuillen` (MC §2.1.1)
 
@@ -90,7 +90,8 @@ accessible-functor theorem. No smallness assumption on `I` is needed.
   `I = {∅ ⟶ *}`, where the generated left class is injections, not isomorphisms. Q4: no extra
   section binders. Q5: one-line proof. Nonvacuity: `I = J` always satisfies `le_llp_rlp`, including
   the roadmap's injection/surjection generators on sets.
-- Independent statement interpretation: pending.
+- Independent statement interpretation: **statement checked** — independent reports A and B in
+  `progress/checks/` agree with the roadmap and `Suggested.lean`; no discrepancy found.
 
 ### MC §2.1.1
 
@@ -109,7 +110,8 @@ accessible-functor theorem. No smallness assumption on `I` is needed.
   supply the four classes and WFSs; no extra hypotheses are present. Q4: central `#check` outputs
   have only the intended categories/model structures, functors and adjunction. Q5: every proof below
   50 lines (longest 13). Nonvacuity: identity functor/adjunction example is included.
-- Independent statement interpretation: pending.
+- Independent statement interpretation: **statement checked** — independent reports A and B in
+  `progress/checks/` agree with the roadmap and `Suggested.lean`; no discrepancy found.
 
 ### WFS §2.1.1 — local, not for submission
 
@@ -128,8 +130,9 @@ accessible-functor theorem. No smallness assumption on `I` is needed.
   presentability, the empty category with `I = ∅` lacks the initial object/coproducts required by
   the cardinal-small-object structure. Q4: only the intended binders. Q5: under 25 lines.
   Nonvacuity: `Type u` with the singleton family `∅ ⟶ *`.
-- Sources: roadmap; Beke Proposition 1.3 and HTT Proposition A.1.2.5 were opened locally. Full
-  source verification is recorded, but the independent statement interpretation is pending.
+- Sources: roadmap; Beke Proposition 1.3 and HTT Proposition A.1.2.5 were opened locally.
+- Independent statement interpretation: **statement checked** — independent reports A and B in
+  `progress/checks/` agree with the roadmap and `Suggested.lean`; no discrepancy found.
 
 ### WFS §2.1.2
 
@@ -145,7 +148,8 @@ accessible-functor theorem. No smallness assumption on `I` is needed.
   the non-small class of all maps the roadmap's own Check still gives `(all maps, bijections)` as a
   WFS although the small-object hypothesis is unavailable. Q4: no extra binders. Q5: one-line proof.
   Nonvacuity: any small generating family in `Type u`.
-- Independent statement interpretation: pending.
+- Independent statement interpretation: **statement checked** — independent reports A and B in
+  `progress/checks/` agree with the roadmap and `Suggested.lean`; no discrepancy found.
 
 ### MC §4.2.1
 
@@ -167,10 +171,18 @@ accessible-functor theorem. No smallness assumption on `I` is needed.
   theorem being applied. Q4: signatures contain only used binders. Q5: all proofs below 50 lines.
   Nonvacuity: `solutionSetConditionAt_of_isSmall` gives any small class in a finite category as a
   concrete witness, and is also a consumer of the new predicate.
-- Independent statement interpretation: pending.
+- Independent statement interpretation: **statement checked** — independent reports A and B in
+  `progress/checks/` agree with the roadmap and `Suggested.lean`; no discrepancy found.
 
 ### MC §4.2.2
 
 Not started as a proof batch. Beke Theorem 1.7, Lemmas 1.8–1.9 and HTT Proposition A.2.6.10 were
 opened and read locally. The suggested final statement remains unchanged. Start this target only
 after the current statement-check batch has been reviewed.
+
+## Verification checkpoint — 2026-12-17T10:26:46+00:00
+
+All five completed target modules are now **statement checked**. Scoped `tauceti.py verify` is
+running as background job `jmxrezb9y`; its result must be added before the target commits. The two
+independent interpretation reports were accepted in run `smxresaiq`. No finished target is claimed
+to have passed the full scoped verification yet. The Smith target has not started.

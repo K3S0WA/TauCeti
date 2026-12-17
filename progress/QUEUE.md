@@ -8,18 +8,18 @@ items awaiting independent statement interpretation or final repository checks.
 
 | Roadmap target | State | Notes |
 |---|---|---|
-| WFS §1.1.1 | in progress | `llp_rlp_le_llp_rlp`; direct elaboration and module build passed; statement check pending. |
-| MC §2.1.1 | in progress | Both functor classes, adjunction class and all equivalences accepted after referee checks; build passed; statement check pending. |
-| WFS §2.1.1 | in progress | Local proof only, **not for submission**: upstream PR #59133 covers this as `hasSmallObjectArgument_of_isSmall`. Build passed; replace by upstream after it lands. |
-| WFS §2.1.2 | in progress | General theorem from `HasSmallObjectArgument`; roadmap form follows from WFS §2.1.1. Build passed; statement check pending. |
-| MC §4.2.1 | in progress | Definition, small-class/source-antitone API and accessible proposition. Build passed; statement check pending. |
+| WFS §1.1.1 | statement checked | `llp_rlp_le_llp_rlp`; direct elaboration and module build passed; repository verification and commit pending. |
+| MC §2.1.1 | statement checked | Both functor classes, adjunction class and all equivalences accepted after referee checks; build passed; repository verification and commit pending. |
+| WFS §2.1.1 | statement checked | Local proof only, **not for submission**: upstream PR #59133 covers this as `hasSmallObjectArgument_of_isSmall`. Build passed; replace by upstream after it lands. |
+| WFS §2.1.2 | statement checked | General theorem from `HasSmallObjectArgument`; roadmap form follows from WFS §2.1.1. Build passed; repository verification and commit pending. |
+| MC §4.2.1 | statement checked | Definition, small-class/source-antitone API and accessible proposition. Build passed; repository verification and commit pending. |
 | MC §4.2.2 | ready | Smith recognition. All Stage 1 dependencies now have compiled local proofs; this is the next proof batch. MC §4.1.4 is merged on this branch. |
 
-## Current run
+## Current checks
 
-Independent statement-interpretation run `smxresaiq`: two members, no roadmap text, covering all
-declarations above. After it, review any differences, run scoped repository checks, and start the
-Smith batch.
+Independent statement-interpretation run `smxresaiq` ended solved with both reports accepted. Exact
+reports are in `progress/checks/`. Scoped `tauceti.py verify` is running as background job
+`jmxrezb9y`. After it passes, commit and push each target separately, then start the Smith batch.
 
 External checks at setup: current upstream `main` searched locally; public upstream PR search found
 #59133 for the small-object result and no result for the proposed Quillen/Smith declaration names;
