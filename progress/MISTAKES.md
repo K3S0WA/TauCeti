@@ -166,3 +166,13 @@ Updated: 2026-12-17T14:04:26+00:00
     receipt, decisions and new verification run are recorded. Kind: process/Lean lint/API.
     Rules 16/11/3/7: module build is not enough; use narrow disclosed exceptions only for
     intentional naming/representational forms, never rewrite a sound proof merely for cosmetics.
+34. **Unaccounted `nolint` is rejected by this verifier.** The second scoped run
+    (`57059aee634f-20261217T181958-0nhfagjp`) reported `unaccounted nolint` for all three proposed
+    exceptions and still reported the finite-support `simpNF` findings. The exception approach was
+    therefore a process mistake, not a valid repair. Removed every `nolint`. The two WFS
+    coproduct-injection lemmas and two finite-support example lemmas are no longer in the default
+    simp set; they remain public and explicitly usable in the naturality proof. The data
+    constructor is canonically renamed `llpRlpFactorizationData` (lower camel), with documentation
+    making `I.rlp.llp` meaning explicit and no compatibility alias; the existing `_llp_rlp` theorem
+    naming is retained. Kind: process/API/naming. Rules 16/3: read the actual linter's exception
+    model; prefer ordinary public API choices to cosmetic exceptions or fragile proof changes.

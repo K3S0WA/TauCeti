@@ -696,3 +696,41 @@ Its `TauCeti/` tree is explicitly equal to programme at `90904c0201` under `git 
 New job `jmxrvwgcj` supplies the whole scoped verifier again: cache, build, tests, lint, module
 system and local-source checks. Its cache steps passed. No passing final receipt is claimed until
 the JSON has `complete:true` and `ok:true`; the subsequent WFS §2.1.4 run has not started.
+
+## Exception-free naming/API repairs — 2026-12-17T18:38:00+00:00
+
+The second complete receipt, `57059aee634f-20261217T181958-0nhfagjp`, was also `ok:false`:
+build/tests and the 301 axiom checks passed, but its lint (214s) reported `unaccounted nolint` on
+all three proposed exceptions, plus a remaining finite-support `simpNF` finding. Neither failed
+receipt is a passing verification, and the earlier response treating narrow exceptions as settled
+has been corrected rather than hidden. Both receipt/log files are preserved on wip at
+`b80e4109d39b0b65416a309754afbdec08836f4b`.
+
+The final repair removes every `nolint`. The two representable-square injection lemmas are no
+longer `[simp]`, but remain public and are still invoked explicitly by name in the working
+naturality proof, so its implementation is unchanged. The two finite-support morphism computation
+lemmas likewise are no longer default simp lemmas; both retain their mathematical statement and
+proof. This is an explicit API formatting choice, not a suppression of a proof failure or a change
+to the target presentation. The corrected naming follows the repository convention without an
+artificial alias: `llpRlpFactorizationData` is the canonical lower-camel constructor name. Its
+body remains `SmallObject.functorialFactorizationData I I.smallObjectκ`, and it still has type
+`FunctorialFactorizationData I.rlp.llp I.rlp`. The existing theorem names with `_llp_rlp` denote
+the same nested lifting operation and are retained. No compatibility or alias declaration was
+added. These changes supersede the rejected `90904c0201` exception approach and are entered in
+MISTAKES.md item 34.
+
+Current source correction commits are AL `8ab9cc8b71c80e1bf59ed7706bcdebed708d2a90` (initial
+annotation repair) followed by `ac2736f4c0f27ceeeece2698414a226f5bd57f49` (remove fragile simp
+tags), and WFS `bff559ca13a6976ca8c1b2c8496534d568aa3d4a` (canonical naming/no exceptions).
+All are pushed. Repository build and ordinary downstream imports pass, including the current data
+constructor and all core examples with only allowed axioms. Statement interpretations remain
+applicable: only compilation-policy attributes and one identifier's casing changed, not premises
+or mathematical claims. Their original source names and hashes are retained as historical reports.
+
+A clean isolated verifier is at `2a0840b22387fd7dc5ad3d61b1832e049d9fc444`; its TauCeti tree
+exactly equals programme's `bff559ca13` by an explicit diff. Current `jmxrwfvk0` has both cache,
+build (45s), test (39s), module-system and all 301 axiom checks passing, with lint still running.
+The next WFS §2.1.4 proof run remains unstarted until the receipt certifies all steps. Current
+upstream b31dc62b2 contains no matching new product/factorization declarations, open Intention
+queries for WFS and AL equifiers are empty, no competing relevant open PR was found, and no
+steering branch exists. That is scheduling evidence only, not external CI approval.
