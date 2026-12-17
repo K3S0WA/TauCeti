@@ -186,3 +186,12 @@ Updated: 2026-12-17T14:04:26+00:00
     and the stronger preservation theorem is proven for the actual factorization. Kind:
     hypothesis/API/reuse. Rules 1/13/14: before assuming a class needed by an old proof, check for
     existing weaker constructions rather than duplicate a strengthening or bypass instance search.
+36. **Bundled Type-hom and structure-map equalities required their actual APIs.** The first
+    endofunctor-fixed-point example incorrectly tried `congrFun`, generic wrappers and an omitted
+    implicit-object patterns for the naturality law. The correct equality proof uses
+    `ConcreteCategory.congr_hom`/`ConcreteCategory.hom_ext`, `ConcreteCategory.id_apply` with the
+    Type parameter, the transformation's existing naturality law `fun _ _ f ↦ f.h`, and a commented
+    `change` for its components. No additional hypothesis or global instance was supplied. Kind:
+    Lean formulation/non-vacuity. Rules 11/13/15/4: interpret the natural transformation at the
+    genuine object/arrow level and use the bundled concrete-category API, not guessed function
+    extensionality.

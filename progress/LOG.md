@@ -805,3 +805,48 @@ smallness and local-presentability ordinary countermodels are marked uncompiled,
 is asserted from construction-dependency. No conditional helper was accepted as WFS §2.1.4.
 The accepted level is proof/pinned elaboration; statements interpretation, canonical module build,
 separate target commit and a fresh complete verifier still have to happen after AL completes.
+
+## AL §1.2.1 accepted and both targets integrated — 2026-12-17T19:19:00+00:00
+
+Accepted the equifier member and ended `smxrwra8q` solved with both targets accepted. The single
+`equifier` is exactly `fun X ↦ φ.app X = ψ.app X`, for parallel functors F, G and φ, ψ : F ⟶ G.
+`jointEquifier` is `fun X ↦ ∀ i, (φ i).app X = (ψ i).app X`, where i can have independently
+varying parallel functor pairs and has no cardinal bound. This does not encode an equality of
+categories or impose an extra natural-commutativity condition on morphisms. Public membership iff,
+introduction/elimination and singleton-family identification cover exactly their mathematical
+meanings; `equifier_self`/`jointEquifier_self` give top, and `jointEquifier_unit` agrees with the
+single equifier on a constant family. `ObjectProperty.FullSubcategory`/`ι` supplies the ordinary
+full-subcategory semantics, not an extra commutativity axiom. The identity non-vacuity witness
+is compiled, as is the more informative fixed-point witness.
+
+In that witness, A is `Endofunctor.Algebra (𝟭 (Type u))`; the transformation on the forgetful
+functor is natural by the existing algebra morphism law `f.h` (correctly written `fun _ _ f ↦ f.h`).
+Its equifier membership with the identity means exactly ∀x:A.a, A.str x=x. The underlying
+function equality A.str = 𝟙 A.a, not an accidental equality of categories, is asserted. The
+source's required one `change` has a specific comment. The definition semantics are thus
+do not depend on the bare elaborated type or a vacuous empty family check. Repleteness, limit and
+colimit closure, presentability and accessibility are intentionally unproved and explicitly
+deferred to §§1.2.2–1.2.5 instead of being claimed by a documentation sentence.
+
+Independent coordinator elaboration of Equifier.lean and its audit had zero diagnostics. All 11
+principal declaration signatures were inspected with only allowed axioms. Source hash
+`c7b551561ff569fd6448ffc4b70b0c8f47035cf50ab3e23d923ba21ce06e3e06` agrees with the reviewed file.
+Local example failures used existing `ConcreteCategory.congr_hom`, `hom_ext` and
+`id_apply (C := Type u)` rather than inappropriate `congrFun`/generic wrappers; the fixes are
+recorded as item 36 of MISTAKES.md. No source hidden premise or fake global instance was added.
+
+The integrated canonical AL module is `TauCeti/CategoryTheory/Presentable/Equifier.lean`. WFS
+§2.1.4 is now the accepted drop-in canonical `AccessibleFactorization.lean`; no parallel file or
+compatibility alias. Repository build succeeds for both (2722 jobs). Ordinary downstream import
+checks for both expose the same target signatures, with allowed axioms only. The two exact current
+full source and build/import logs are pushed on wip at `e58142b02612ab22bbe8cef71c8a07fefa53ea27`;
+AL raw candidate/API files at cc12cb0c1a6c600386a3a4618c2b3aeec1bc1009 and WFS candidate files at
+938e6b47b3... are retained as well.
+
+Independent interpretation `smxrxx5hj` now runs with exactly 2 members, 80 steps each, 120
+minutes, `moonshotai/kimi-k3.1-pro`. It covers both equifier semantics and the three new WFS
+preservation results as well as the weakened old helper premises (now the genuinely needed
+Comma/filter-colimit machinery, with no loss of the previous final targets). No target commit has
+been made. Both accepted reports must be reviewed and any genuine doc/statement issue fixed before
+AL and WFS separate target commits and fresh combined scoped verification. Recognition is still
+unchanged at already merged `ec0f25b7af30...`, with no steering branch.
