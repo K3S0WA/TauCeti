@@ -1,6 +1,6 @@
 # Tau Ceti programme queue
 
-Updated: 2026-12-17T15:08:18+00:00
+Updated: 2026-12-17T16:22:00+00:00
 
 Stage 2 continues; Smith final verification passed at 2026-12-17T14:50:58+00:00. Rules are in progress/RULES.md and the mistake
 ledger is in progress/MISTAKES.md. States use the programme vocabulary. `in progress` includes
@@ -13,12 +13,13 @@ code-complete items awaiting independent statement interpretation or final repos
 | WFS §2.1.1 | statement checked | Local proof only, **not for submission**: upstream PR #59133 covers this as `hasSmallObjectArgument_of_isSmall`. Build passed; replace by upstream after it lands. |
 | WFS §2.1.2 | statement checked | General theorem from `HasSmallObjectArgument`; roadmap form follows from WFS §2.1.1. Build passed; ALL LOCAL CHECKS PASS (isolated verify 7d2d391bb5). |
 | MC §4.2.1 | statement checked | Definition/basic lemmas/accessibility theorem and public constructor/eliminator are all statement checked; API commit `9532306a81`; downstream regression and allowed axioms passed. |
-| Prerequisite: coproduct saturation | proved | Both independent interpretations accepted; final separate target commit next, then scoped verification. |
+| Prerequisite: coproduct saturation | statement checked | Both independent interpretations accepted; separate target commit `ce35e5ec7b88`; scoped verification included in `24ba3e577499-20261217T144106-abs3f3mt`. |
 | AL §1.1.1 | taken by others | Exact implementation already in `TauCeti/CategoryTheory/ObjectProperty/CardinalInd.lean`, upstream historical c8ce5e1dee (PR #59460). Existing APIs and witness checked; no new target commit. |
-| AL §1.1.2 | in progress | Integrated `OrdinalChains.lean` now builds after adding mathematical-only module documentation; correct 2-member independent interpretation active. |
-| WFS §2.1.3 | in progress | Current run `smxrof9ox` ended without theorem: an unsolved naturality proof in `cellCoproductIso`. One formulation only; not marked blocked; alternate API construction/definition needed. |
-| MC §2.1.2 | in progress | All seven clause groups accepted and appended to canonical Quillen.lean with proper imports/public API; integrated build passes. Correct 2-member interpretation active. |
-| MC §4.2.2 | proved | Both independent interpretations accepted; named structure, all class lemmas and exact corollary build and pass downstream checks. Final scoped verification passed (`24ba3e577499-20261217T144106-abs3f3mt`). |
+| AL §1.1.2 | statement checked | Both independent interpretations accepted and archived; target commit `5b25b34ad1f053c78dcdfdf72f380cb47b55fe04`. Fresh combined isolated scoped verification is running. |
+| AL §1.1.3 | in progress | Next: products of fewer than κ accessible categories and componentwise κ-presentability. Current upstream/history and public open-Intention checks show no duplicate. |
+| WFS §2.1.3 | in progress | One earlier formulation ended without theorem at `cellCoproductIso` naturality. Exact latest source/log now saved on `wip` at `ce1e71c88a`; a different construction is next, not another tactic-repair loop. |
+| MC §2.1.2 | statement checked | Both interpretations accepted and archived; target commit `26ed3195676698c40588968314c51709b69d9d61`. Fresh combined isolated scoped verification is running. |
+| MC §4.2.2 | statement checked | Both independent interpretations accepted; named structure, all class lemmas and exact corollary build and pass downstream checks. Final scoped verification passed (`24ba3e577499-20261217T144106-abs3f3mt`). |
 
 ## Stage 2 start — 2026-12-17T14:04:26+00:00
 

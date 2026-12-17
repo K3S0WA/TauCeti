@@ -433,3 +433,59 @@ were stopped for accidentally using the default 8-member configuration, a proces
 MISTAKES.md. WFS §2.1.3 remains unfinished after m2's run ends without a solution on one
 `cellCoproductIso` naturality goal. This is only one failed formulation, so no blocked status yet:
 another definitional/accessibility approach is still permitted after AL and MC integration.
+
+## Ordinal chains and Quillen closure statement checked — 2026-12-17T16:22:00+00:00
+
+- Correct independent interpretation swarm `smxrqu9va` (2 members, 80 steps each) ended solved.
+  Both full reports were checked against the declarations before acceptance, focused on the actual
+  implementations rather than the roadmap, and accepted without statement changes. They are archived
+  as `progress/checks/ordinal-quillen-interpretation-A.md` and `...-B.md`. They preserve AL's all-three
+  conjuncts, the exact universes and `hlk` public packaging, Quillen composition/opposites/slices, and
+  arbitrary under-category base change. Accepting these reports is not a fresh compiler check.
+- Older oversized duplicate checker `smxrqqu8f` was surprisingly still active. Stopped now without
+  using any of its four reported partial results; this concrete process failure is added to MISTAKES.MD.
+- AL target committed separately as `5b25b34ad1f053c78dcdfdf72f380cb47b55fe04`; MC target as
+  `26ed3195676698c40588968314c51709b69d9d61`, both pushed on `programme`. Corrected recognition HEAD
+  `ec0f25b7af30...` remains exactly the already-merged commit. No `steering` branch exists.
+- First isolated verifier `jmxrrgyth` was rejected immediately by its precheck for historical and new
+  `progress/` records (no build/check ran). Verification-only tree `a42dbf816c85` adds one bookkeeping
+  commit removing only `progress/`, leaving TauCeti exactly at `26ed319567`. Fresh `jmxrrk1hv` has both
+  cache passes and is currently building, at Lean 4.37/Mathlib b19a33db3379. It is not complete yet.
+- Latest WFS §2.1.3 draft and exact `cellCoproductIso` failure are now saved in `wip` commit
+  `ce1e71c88ac3ca27715de93cdf78266c7151762a`. The prior 118-line saved file was stale; current file is
+  296 lines. This is still only one mathematical formulation failed, so the target is not blocked and
+  no helper/conditional statement is promoted to the roadmap target.
+- Before next target, searched current upstream `1489af9118deb` and history for definitions and APIs.
+  No matching open `[Intention]` issue was found for AccessibleLimits, WeakFactorizationSystems, or
+  ModelCategoryTheory; only unrelated Quillen-action PR #59134 on GeneralizedCohomology was found by
+  an open draft-PR search. Exact old names/declarations still absent from current upstream main.
+
+## Ordinal chains and Quillen closure statement checked — 2026-12-17T16:22:00+00:00
+
+- Correct independent interpretation swarm `smxrqu9va` (2 members, 80 steps each) ended solved.
+  Both full reports were checked against the source before acceptance, and are archived as
+  `progress/checks/ordinal-quillen-interpretation-A.md` and `...-B.md`. Neither found a statement
+  correction. They preserve AL's three conclusions and quantifier/universe scope, keep `hlk` only in
+  the mathematical proof of the general filtered-shape clause, and give every canonical Quillen
+  adjunction with the right orientation. No hidden source/target accessibility, base-object,
+  cofibration or fibrancy hypothesis was found. Their witnesses and explicit Q3 limitations are
+  scoped honestly. Acceptance is mathematical interpretation, not a fresh compilation claim.
+- The older accidental checker `smxrqqu8f` was found still running at 8 members/100 steps despite
+  earlier bookkeeping saying these starts had been stopped. It is now stopped; none of its partial
+  reports was used. This continuing configuration/process mistake was added to `MISTAKES.md`.
+- AL §1.1.2 was committed as `5b25b34ad1f053c78dcdfdf72f380cb47b55fe04`; MC §2.1.2 as
+  `26ed3195676698c40588968314c51709b69d9d61`. Both are on `programme`. Current recognition HEAD
+  `ec0f25b7af30c5faf29428e087749b12597e8874` is already merged, and no `steering` branch exists.
+- Fresh isolated scoped verifier `jmxrrk1hv` is running at TauCeti commit `26ed319567`, with only
+  a verification-only commit that removes `progress/` bookkeeping from the PR-shaped scope. The
+  first attempt failed its precheck because those files were still included; no Lean check ran in
+  that attempt. Source pins remain Lean 4.37.0, Mathlib `b19a33db3379`.
+- Latest WFS §2.1.3 source and its exact large `cellCoproductIso` naturality failure were recovered
+  from `.ultramath/smxrof9ox/m2/`: the earlier copy on `wip` was stale. The current source/log are
+  now backed up on `wip` at `ce1e71c88ac3ca27715de93cdf78266c7151762a`. WFS remains unfinished
+  after one full formulation, not blocked.
+- Current upstream main `1489af9118deb` and local history contain no matching OrdinalChains or new
+  Quillen declarations. Public open-Intention queries for AccessibleLimits, ModelCategoryTheory
+  and WeakFactorizationSystems returned no issue; the Quillen/accessible-related open-PR search
+  returned only unrelated GeneralizedCohomology work (#59134). The next proof preparations are
+  AL §1.1.3 and a genuinely different WFS §2.1.3 construction.

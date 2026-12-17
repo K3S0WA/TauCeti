@@ -110,3 +110,11 @@ Updated: 2026-12-17T14:04:26+00:00
     One active correct run `smxrqu9va` was then confirmed with members=2, steps=80, minutes=120.
     Kind: process/configuration. Rule 16/19: inspect returned run ids and concrete limits before
     proceeding, and clean up accidental concurrent defaults instead of relying on the text announce.
+25. **Oversized checker remained live**. At handoff `smxrqqu8f` was still active with 8 members/100
+    steps despite the record saying accidental starts were stopped. Live state exposed it; stopped
+    without accepting any reports. Kind: process. Rules 16/19: inspect running swarms, not summaries.
+26. **Stale WFS backup and invalid necessity phrasing.** The last 296-line WFS draft and error were
+    absent from the saved 118-line backup; the old STATEMENT.md used unsuccessful-construction phrasing
+    for necessity instead of a counterexample or `declined`. Found by direct comparison. Latest exact
+    files backed up on wip. Kind: process/Q3. Rules 5/12/18/19: save exact errors and do not confuse
+    proof dependency with necessity of a retained hypothesis.
