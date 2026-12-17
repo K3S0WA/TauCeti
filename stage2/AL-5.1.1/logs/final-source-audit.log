@@ -1,0 +1,9 @@
+ef37bab264291196f08950239f95673f0c8955a23d1a874ccc52239a931ad5f4  TauCeti/CategoryTheory/Inserter/Algebra.lean
+b63bcdee0c14ed697c2e0241ec32e6b9a254a464a6234659d41351471da2d9f1  Downstream.lean
+de65039f1977a04df54768392f1c5b97d3d87b1af4eeb3ade187dc75ba70a01a  Signatures.lean
+  297 TauCeti/CategoryTheory/Inserter/Algebra.lean
+   71 Downstream.lean
+   33 Signatures.lean
+  401 total
+Line-length check: PASS (all candidate lines <= 100 columns)
+Forbidden-construct scan: PASS

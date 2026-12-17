@@ -1,0 +1,4 @@
+  297 TauCeti/CategoryTheory/Inserter/Algebra.lean
+   93 Downstream.lean
+   33 Signatures.lean
+  423 total

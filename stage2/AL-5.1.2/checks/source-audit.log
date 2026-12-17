@@ -1,0 +1,11 @@
+Candidate forbidden-token scan:
+No matches
+Line lengths:
+.ultramath/smxs1a9no/m1/TauCeti/CategoryTheory/Endofunctor/Pointed.lean 97
+.ultramath/smxs1a9no/m1/TauCeti/CategoryTheory/Presentable/AlgebraEquifiers.lean 100
+Canonical status:
+?? .scratch/
+?? TauCeti/CategoryTheory/Inserter/
+Pins/tooling diff:
+REPORT declined line:
+122:declined — `[Category C]` and the explicit functor/natural-transformation/(co)monad parameters

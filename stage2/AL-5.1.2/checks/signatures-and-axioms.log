@@ -1,0 +1,115 @@
+structure CategoryTheory.PointedEndofunctor.Algebra.{v, u} {C : Type u} [Category.{v, u} C] (R : C ⥤ C) (η : 𝟭 C ⟶ R) :
+  Type (max u v)
+number of parameters: 4
+fields:
+  CategoryTheory.PointedEndofunctor.Algebra.obj : C
+  CategoryTheory.PointedEndofunctor.Algebra.str : R.obj self.obj ⟶ self.obj
+  CategoryTheory.PointedEndofunctor.Algebra.unit : η.app self.obj ≫ self.str = 𝟙 self.obj
+constructor:
+  CategoryTheory.PointedEndofunctor.Algebra.mk.{v, u} {C : Type u} [Category.{v, u} C] {R : C ⥤ C} {η : 𝟭 C ⟶ R}
+    (obj : C) (str : R.obj obj ⟶ obj) (unit : η.app obj ≫ str = 𝟙 obj) : PointedEndofunctor.Algebra R η
+structure CategoryTheory.PointedEndofunctor.Algebra.Hom.{v, u} {C : Type u} [Category.{v, u} C] {R : C ⥤ C}
+  {η : 𝟭 C ⟶ R} (A B : PointedEndofunctor.Algebra R η) : Type v
+number of parameters: 6
+fields:
+  CategoryTheory.PointedEndofunctor.Algebra.Hom.f : A.obj ⟶ B.obj
+  CategoryTheory.PointedEndofunctor.Algebra.Hom.comm : R.map self.f ≫ B.str = A.str ≫ self.f
+constructor:
+  CategoryTheory.PointedEndofunctor.Algebra.Hom.mk.{v, u} {C : Type u} [Category.{v, u} C] {R : C ⥤ C} {η : 𝟭 C ⟶ R}
+    {A B : PointedEndofunctor.Algebra R η} (f : A.obj ⟶ B.obj) (comm : R.map f ≫ B.str = A.str ≫ f) : A.Hom B
+structure CategoryTheory.CopointedEndofunctor.Coalgebra.{v, u} {C : Type u} [Category.{v, u} C] (L : C ⥤ C)
+  (ε : L ⟶ 𝟭 C) : Type (max u v)
+number of parameters: 4
+fields:
+  CategoryTheory.CopointedEndofunctor.Coalgebra.obj : C
+  CategoryTheory.CopointedEndofunctor.Coalgebra.str : self.obj ⟶ L.obj self.obj
+  CategoryTheory.CopointedEndofunctor.Coalgebra.counit : self.str ≫ ε.app self.obj = 𝟙 self.obj
+constructor:
+  CategoryTheory.CopointedEndofunctor.Coalgebra.mk.{v, u} {C : Type u} [Category.{v, u} C] {L : C ⥤ C} {ε : L ⟶ 𝟭 C}
+    (obj : C) (str : obj ⟶ L.obj obj) (counit : str ≫ ε.app obj = 𝟙 obj) : CopointedEndofunctor.Coalgebra L ε
+structure CategoryTheory.CopointedEndofunctor.Coalgebra.Hom.{v, u} {C : Type u} [Category.{v, u} C] {L : C ⥤ C}
+  {ε : L ⟶ 𝟭 C} (A B : CopointedEndofunctor.Coalgebra L ε) : Type v
+number of parameters: 6
+fields:
+  CategoryTheory.CopointedEndofunctor.Coalgebra.Hom.f : A.obj ⟶ B.obj
+  CategoryTheory.CopointedEndofunctor.Coalgebra.Hom.comm : A.str ≫ L.map self.f = self.f ≫ B.str
+constructor:
+  CategoryTheory.CopointedEndofunctor.Coalgebra.Hom.mk.{v, u} {C : Type u} [Category.{v, u} C] {L : C ⥤ C} {ε : L ⟶ 𝟭 C}
+    {A B : CopointedEndofunctor.Coalgebra L ε} (f : A.obj ⟶ B.obj) (comm : A.str ≫ L.map f = f ≫ B.str) : A.Hom B
+@PointedEndofunctor.Algebra.forget : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] → (R : C ⥤ C) → (η : 𝟭 C ⟶ R) → PointedEndofunctor.Algebra R η ⥤ C
+@CopointedEndofunctor.Coalgebra.forget : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] → (L : C ⥤ C) → (ε : L ⟶ 𝟭 C) → CopointedEndofunctor.Coalgebra L ε ⥤ C
+@PointedEndofunctor.Algebra.unitEnd : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] → (R : C ⥤ C) → (𝟭 C ⟶ R) → (Inserter.proj R (𝟭 C) ⟶ Inserter.proj R (𝟭 C))
+@CopointedEndofunctor.Coalgebra.counitEnd : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] → (L : C ⥤ C) → (L ⟶ 𝟭 C) → (Inserter.proj (𝟭 C) L ⟶ Inserter.proj (𝟭 C) L)
+@Monad.algebraAssocLeft : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] →
+    (T : CategoryTheory.Monad C) →
+      Inserter.proj T.toFunctor (𝟭 C) ⋙ T.toFunctor ⋙ T.toFunctor ⟶ Inserter.proj T.toFunctor (𝟭 C)
+@Monad.algebraAssocRight : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] →
+    (T : CategoryTheory.Monad C) →
+      Inserter.proj T.toFunctor (𝟭 C) ⋙ T.toFunctor ⋙ T.toFunctor ⟶ Inserter.proj T.toFunctor (𝟭 C)
+@Comonad.coalgebraCoassocLeft : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] →
+    (T : Comonad C) → Inserter.proj (𝟭 C) T.toFunctor ⟶ Inserter.proj (𝟭 C) T.toFunctor ⋙ T.toFunctor ⋙ T.toFunctor
+@Comonad.coalgebraCoassocRight : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] →
+    (T : Comonad C) → Inserter.proj (𝟭 C) T.toFunctor ⟶ Inserter.proj (𝟭 C) T.toFunctor ⋙ T.toFunctor ⋙ T.toFunctor
+@PointedEndofunctor.Algebra.unitEquifierEquivalence : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] →
+    (R : C ⥤ C) →
+      (η : 𝟭 C ⟶ R) → PointedEndofunctor.Algebra R η ≌ (PointedEndofunctor.Algebra.unitEquifier R η).FullSubcategory
+@CopointedEndofunctor.Coalgebra.counitEquifierEquivalence : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] →
+    (L : C ⥤ C) →
+      (ε : L ⟶ 𝟭 C) →
+        CopointedEndofunctor.Coalgebra L ε ≌ (CopointedEndofunctor.Coalgebra.counitEquifier L ε).FullSubcategory
+@Monad.algebraEquifierEquivalence : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] → (T : CategoryTheory.Monad C) → T.Algebra ≌ T.algebraEquifier.FullSubcategory
+@Comonad.coalgebraEquifierEquivalence : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] → (T : Comonad C) → T.Coalgebra ≌ T.coalgebraEquifier.FullSubcategory
+@PointedEndofunctor.Algebra.toUnitEquifier_comp_forget : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] (R : C ⥤ C)
+  (η : 𝟭 C ⟶ R),
+  PointedEndofunctor.Algebra.toUnitEquifier R η ⋙
+      (PointedEndofunctor.Algebra.unitEquifier R η).ι ⋙ Inserter.proj R (𝟭 C) =
+    PointedEndofunctor.Algebra.forget R η
+@CopointedEndofunctor.Coalgebra.toCounitEquifier_comp_forget : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C]
+  (L : C ⥤ C) (ε : L ⟶ 𝟭 C),
+  CopointedEndofunctor.Coalgebra.toCounitEquifier L ε ⋙
+      (CopointedEndofunctor.Coalgebra.counitEquifier L ε).ι ⋙ Inserter.proj (𝟭 C) L =
+    CopointedEndofunctor.Coalgebra.forget L ε
+@Monad.toAlgebraEquifier_comp_forget : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] (T : CategoryTheory.Monad C),
+  T.toAlgebraEquifier ⋙ T.algebraEquifier.ι ⋙ Inserter.proj T.toFunctor (𝟭 C) = T.forget
+@Comonad.toCoalgebraEquifier_comp_forget : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] (T : Comonad C),
+  T.toCoalgebraEquifier ⋙ T.coalgebraEquifier.ι ⋙ Inserter.proj (𝟭 C) T.toFunctor = T.forget
+@Monad.mem_algebraEquifier_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] (T : CategoryTheory.Monad C)
+  (X : Inserter T.toFunctor (𝟭 C)),
+  T.algebraEquifier X ↔ T.η.app X.obj ≫ X.hom = 𝟙 X.obj ∧ T.μ.app X.obj ≫ X.hom = T.map X.hom ≫ X.hom
+@Comonad.mem_coalgebraEquifier_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] (T : Comonad C)
+  (X : Inserter (𝟭 C) T.toFunctor),
+  T.coalgebraEquifier X ↔ X.hom ≫ T.ε.app X.obj = 𝟙 X.obj ∧ X.hom ≫ T.δ.app X.obj = X.hom ≫ T.map X.hom
+'CategoryTheory.PointedEndofunctor.Algebra.unitEquifierEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.CopointedEndofunctor.Coalgebra.counitEquifierEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Monad.algebraEquifierEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Comonad.coalgebraEquifierEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.PointedEndofunctor.Algebra.toUnitEquifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.CopointedEndofunctor.Coalgebra.toCounitEquifier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Monad.toAlgebraEquifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Comonad.toCoalgebraEquifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.PointedEndofunctor.Algebra.unitEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.CopointedEndofunctor.Coalgebra.counitEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.algebraAssocLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.algebraAssocRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Comonad.coalgebraCoassocLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Comonad.coalgebraCoassocRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.PointedEndofunctor.Algebra.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.CopointedEndofunctor.Coalgebra.identity' depends on axioms: [propext, Classical.choice, Quot.sound]

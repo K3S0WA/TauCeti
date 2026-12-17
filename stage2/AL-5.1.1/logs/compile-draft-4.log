@@ -1,0 +1,50 @@
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:92:67: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+T : C ⥤ C
+X Y : Algebra T
+f : X ⟶ Y
+⊢ autoParam
+    (f.f ≫ (isoMk (Iso.refl Y.a) ⋯).hom.f =
+      ((isoMk (Iso.refl X.a) ⋯).hom ≫ (ofInserter T).map ((toInserter T).map f)).f)
+    ext._auto_1
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:100:78: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+T : C ⥤ C
+X Y : Inserter T (𝟭 C)
+f : X ⟶ Y
+⊢ ((toInserter T).map ((ofInserter T).map f) ≫ (Inserter.mkIso (Iso.refl Y.obj) ⋯).hom).hom =
+    (Inserter.mkIso (Iso.refl X.obj) ⋯).hom.hom ≫ f.hom
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:132:28: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+T : C ⥤ C
+A : Algebra T
+⊢ ((toInserter T).map ((inserterUnitIso T).hom.app A) ≫ (inserterCounitIso T).hom.app ((toInserter T).obj A)).hom =
+    𝟙 A.a
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:210:67: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+T : C ⥤ C
+X Y : Coalgebra T
+f : X ⟶ Y
+⊢ autoParam
+    (f.f ≫ (isoMk (Iso.refl Y.V) ⋯).hom.f =
+      ((isoMk (Iso.refl X.V) ⋯).hom ≫ (ofInserter T).map ((toInserter T).map f)).f)
+    ext._auto_1
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:218:78: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+T : C ⥤ C
+X Y : Inserter (𝟭 C) T
+f : X ⟶ Y
+⊢ ((toInserter T).map ((ofInserter T).map f) ≫ (Inserter.mkIso (Iso.refl Y.obj) ⋯).hom).hom =
+    (Inserter.mkIso (Iso.refl X.obj) ⋯).hom.hom ≫ f.hom
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:250:28: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+T : C ⥤ C
+X : Coalgebra T
+⊢ ((toInserter T).map ((inserterUnitIso T).hom.app X) ≫ (inserterCounitIso T).hom.app ((toInserter T).obj X)).hom =
+    𝟙 X.V

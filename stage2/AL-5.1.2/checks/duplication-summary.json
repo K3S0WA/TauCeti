@@ -1,0 +1,20 @@
+{
+  "url": "https://github.com/leanprover-community/mathlib4/pull/44766",
+  "verified_state": "closed",
+  "verified_merged": false,
+  "verified_head": "6b52c87fcf19772148e0d462ef6093938a35a5d7",
+  "tauceti_open_pr_searches": {
+    "PointedEndofunctor OR CopointedEndofunctor OR algebraEquifier": 0,
+    "equifier": 0,
+    "AccessibleLimits": 0
+  },
+  "master_raw_checks": {
+    "Mathlib/CategoryTheory/Endofunctor/Pointed/Algebra.lean": 404,
+    "Mathlib/CategoryTheory/Endofunctor/EquivInserter.lean": 404
+  },
+  "assessment": {
+    "Mathlib/CategoryTheory/Endofunctor/EquivInserter.lean": "https://github.com/leanprover-community/mathlib4/raw/6b52c87fcf19772148e0d462ef6093938a35a5d7/Mathlib%2FCategoryTheory%2FEndofunctor%2FEquivInserter.lean",
+    "Mathlib/CategoryTheory/Endofunctor/Pointed/Algebra.lean": "https://github.com/leanprover-community/mathlib4/raw/6b52c87fcf19772148e0d462ef6093938a35a5d7/Mathlib%2FCategoryTheory%2FEndofunctor%2FPointed%2FAlgebra.lean",
+    "Mathlib/CategoryTheory/Monad/Accessible.lean": "https://github.com/leanprover-community/mathlib4/raw/6b52c87fcf19772148e0d462ef6093938a35a5d7/Mathlib%2FCategoryTheory%2FMonad%2FAccessible.lean"
+  }
+}

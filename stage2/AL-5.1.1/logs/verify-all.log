@@ -1,0 +1,121 @@
++ ROOT=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo
++ M2=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2
++ LEARNER=(python3 .skill/tauceti-contribute/scripts/tauceti.py lake env)
++ SOURCE=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean
++ OLEAN=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/build/lib/lean/TauCeti/CategoryTheory/Inserter/Algebra.olean
++ cd /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo
++ mkdir -p /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/logs
++ git rev-parse HEAD
++ tee /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/logs/check-checkout.txt
+2696fc279927932e04f7f7eba32fd6df06a68df5
++ python3 -c 'import json; print(next(p['\''rev'\''] for p in json.load(open('\''lake-manifest.json'\''))['\''packages'\''] if p['\''name'\''] == '\''mathlib'\''))'
++ tee /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/logs/check-mathlib-pin.txt
+b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+++ dirname /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/build/lib/lean/TauCeti/CategoryTheory/Inserter/Algebra.olean
++ mkdir -p /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/build/lib/lean/TauCeti/CategoryTheory/Inserter /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/logs
+++ python3 .skill/tauceti-contribute/scripts/tauceti.py lake env printenv LEAN_PATH
++ BASE=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.37.0/lib/lean
++ printf '%s\n' /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.37.0/lib/lean
++ python3 .skill/tauceti-contribute/scripts/tauceti.py lake env lean --version
++ tee /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/logs/toolchain-version-only.txt
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
++ python3 .skill/tauceti-contribute/scripts/tauceti.py lake env lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean
++ tee /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/logs/compile-final.log
++ rm -f /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/build/lib/lean/TauCeti/CategoryTheory/Inserter/Algebra.olean
++ python3 .skill/tauceti-contribute/scripts/tauceti.py lake env lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/build/lib/lean/TauCeti/CategoryTheory/Inserter/Algebra.olean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean
++ tee /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/logs/compile-module.log
++ test -f /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/build/lib/lean/TauCeti/CategoryTheory/Inserter/Algebra.olean
++ python3 .skill/tauceti-contribute/scripts/tauceti.py lake env env LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.37.0/lib/lean lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/Downstream.lean
++ tee /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/logs/downstream-final.log
++ tee /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/logs/signatures.log
++ python3 .skill/tauceti-contribute/scripts/tauceti.py lake env env LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.37.0/lib/lean lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2/Signatures.lean
+CategoryTheory.Endofunctor.Algebra.toInserter.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Functor (CategoryTheory.Endofunctor.Algebra T)
+    (CategoryTheory.Inserter T (CategoryTheory.Functor.id C))
+CategoryTheory.Endofunctor.Algebra.ofInserter.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Functor (CategoryTheory.Inserter T (CategoryTheory.Functor.id C))
+    (CategoryTheory.Endofunctor.Algebra T)
+CategoryTheory.Endofunctor.Algebra.inserterUnitIso.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Functor.id (CategoryTheory.Endofunctor.Algebra T) ≅
+    (CategoryTheory.Endofunctor.Algebra.toInserter T).comp (CategoryTheory.Endofunctor.Algebra.ofInserter T)
+CategoryTheory.Endofunctor.Algebra.inserterCounitIso.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  (CategoryTheory.Endofunctor.Algebra.ofInserter T).comp (CategoryTheory.Endofunctor.Algebra.toInserter T) ≅
+    CategoryTheory.Functor.id (CategoryTheory.Inserter T (CategoryTheory.Functor.id C))
+CategoryTheory.Endofunctor.Algebra.inserterEquivalence.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Endofunctor.Algebra T ≌ CategoryTheory.Inserter T (CategoryTheory.Functor.id C)
+CategoryTheory.Endofunctor.Algebra.toInserter_comp_proj.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  (CategoryTheory.Endofunctor.Algebra.toInserter T).comp
+      (CategoryTheory.Inserter.proj T (CategoryTheory.Functor.id C)) =
+    CategoryTheory.Endofunctor.Algebra.forget T
+CategoryTheory.Endofunctor.Algebra.ofInserter_comp_forget.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  (CategoryTheory.Endofunctor.Algebra.ofInserter T).comp (CategoryTheory.Endofunctor.Algebra.forget T) =
+    CategoryTheory.Inserter.proj T (CategoryTheory.Functor.id C)
+CategoryTheory.Endofunctor.Coalgebra.toInserter.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Functor (CategoryTheory.Endofunctor.Coalgebra T)
+    (CategoryTheory.Inserter (CategoryTheory.Functor.id C) T)
+CategoryTheory.Endofunctor.Coalgebra.ofInserter.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Functor (CategoryTheory.Inserter (CategoryTheory.Functor.id C) T)
+    (CategoryTheory.Endofunctor.Coalgebra T)
+CategoryTheory.Endofunctor.Coalgebra.inserterUnitIso.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Functor.id (CategoryTheory.Endofunctor.Coalgebra T) ≅
+    (CategoryTheory.Endofunctor.Coalgebra.toInserter T).comp (CategoryTheory.Endofunctor.Coalgebra.ofInserter T)
+CategoryTheory.Endofunctor.Coalgebra.inserterCounitIso.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  (CategoryTheory.Endofunctor.Coalgebra.ofInserter T).comp (CategoryTheory.Endofunctor.Coalgebra.toInserter T) ≅
+    CategoryTheory.Functor.id (CategoryTheory.Inserter (CategoryTheory.Functor.id C) T)
+CategoryTheory.Endofunctor.Coalgebra.inserterEquivalence.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Endofunctor.Coalgebra T ≌ CategoryTheory.Inserter (CategoryTheory.Functor.id C) T
+CategoryTheory.Endofunctor.Coalgebra.toInserter_comp_proj.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  (CategoryTheory.Endofunctor.Coalgebra.toInserter T).comp
+      (CategoryTheory.Inserter.proj (CategoryTheory.Functor.id C) T) =
+    CategoryTheory.Endofunctor.Coalgebra.forget T
+CategoryTheory.Endofunctor.Coalgebra.ofInserter_comp_forget.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  (CategoryTheory.Endofunctor.Coalgebra.ofInserter T).comp (CategoryTheory.Endofunctor.Coalgebra.forget T) =
+    CategoryTheory.Inserter.proj (CategoryTheory.Functor.id C) T
+'CategoryTheory.Endofunctor.Algebra.toInserter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.ofInserter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.inserterUnitIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.inserterCounitIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.inserterEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.toInserter_comp_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.ofInserter_comp_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Coalgebra.toInserter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Coalgebra.ofInserter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Coalgebra.inserterUnitIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Coalgebra.inserterCounitIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Coalgebra.inserterEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Coalgebra.toInserter_comp_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Coalgebra.ofInserter_comp_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
++ cd /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxs1a9no/m2
++ sha256sum TauCeti/CategoryTheory/Inserter/Algebra.lean Downstream.lean Signatures.lean
++ tee logs/final-sha256.txt
+ef37bab264291196f08950239f95673f0c8955a23d1a874ccc52239a931ad5f4  TauCeti/CategoryTheory/Inserter/Algebra.lean
+cb3121b9ab0133d6e1d760a83eda79c336ffde2121942e6c4a6965844342cf33  Downstream.lean
+de65039f1977a04df54768392f1c5b97d3d87b1af4eeb3ade187dc75ba70a01a  Signatures.lean
++ wc -l TauCeti/CategoryTheory/Inserter/Algebra.lean Downstream.lean Signatures.lean
++ tee logs/final-line-counts.txt
+  297 TauCeti/CategoryTheory/Inserter/Algebra.lean
+   93 Downstream.lean
+   33 Signatures.lean
+  423 total
++ awk 'length($0) > 100 { print FNR ":" length($0); bad = 1 } END { exit bad }' TauCeti/CategoryTheory/Inserter/Algebra.lean
++ echo 'Line-length check: PASS (all candidate lines <= 100 columns)'
+Line-length check: PASS (all candidate lines <= 100 columns)
++ rg -n '\b(sorry|admit|axiom|native_decide|unsafe|set_option|erw|eqToHom|HEq)\b|import all|#eval|run_(cmd|elab|tac|meta)' TauCeti/CategoryTheory/Inserter/Algebra.lean Downstream.lean Signatures.lean
++ echo 'Forbidden-construct scan: PASS'
+Forbidden-construct scan: PASS
++ printf '%s\n' 'ALL CHECKS PASSED'
+ALL CHECKS PASSED

@@ -1,0 +1,184 @@
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:92:67: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+T : C ⥤ C
+X Y : Algebra T
+f : X ⟶ Y
+⊢ f.f ≫ (isoMk (Iso.refl Y.a) ⋯).hom.f = (isoMk (Iso.refl X.a) ⋯).hom.f ≫ f.f
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:94:23: warning: This simp argument is unused:
+  isoMk_hom_f
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [comp_f, Functor.comp_map, ofInserter_map_f, toInserter_map_hom, Iso.refl_hom, Category.comp_id,
+    Category.id_comp, Functor.id_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:95:26: warning: This simp argument is unused:
+  Iso.refl_hom
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [comp_f, isoMk_hom_f, Functor.comp_map, ofInserter_map_f, toInserter_map_hom, Category.comp_id,
+    Category.id_comp, Functor.id_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:95:40: warning: This simp argument is unused:
+  Category.comp_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [comp_f, isoMk_hom_f, Functor.comp_map, ofInserter_map_f, toInserter_map_hom, Iso.refl_hom,
+    Category.id_comp, Functor.id_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:95:58: warning: This simp argument is unused:
+  Category.id_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [comp_f, isoMk_hom_f, Functor.comp_map, ofInserter_map_f, toInserter_map_hom, Iso.refl_hom,
+    Category.comp_id, Functor.id_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:101:78: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+T : C ⥤ C
+X Y : Inserter T (𝟭 C)
+f : X ⟶ Y
+⊢ f.hom ≫ (Inserter.mkIso (Iso.refl Y.obj) ⋯).hom.hom = (Inserter.mkIso (Iso.refl X.obj) ⋯).hom.hom ≫ f.hom
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:104:6: warning: This simp argument is unused:
+  Inserter.mkIso_hom_hom
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Inserter.comp_hom, Functor.comp_map, toInserter_map_hom, ofInserter_map_f, Iso.refl_hom,
+    Category.comp_id, Category.id_comp, Functor.id_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:104:30: warning: This simp argument is unused:
+  Iso.refl_hom
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Inserter.comp_hom, Functor.comp_map, toInserter_map_hom, ofInserter_map_f, Inserter.mkIso_hom_hom,
+    Category.comp_id, Category.id_comp, Functor.id_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:104:44: warning: This simp argument is unused:
+  Category.comp_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Inserter.comp_hom, Functor.comp_map, toInserter_map_hom, ofInserter_map_f, Inserter.mkIso_hom_hom,
+    Iso.refl_hom, Category.id_comp, Functor.id_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:104:62: warning: This simp argument is unused:
+  Category.id_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Inserter.comp_hom, Functor.comp_map, toInserter_map_hom, ofInserter_map_f, Inserter.mkIso_hom_hom,
+    Iso.refl_hom, Category.comp_id, Functor.id_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:134:28: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+T : C ⥤ C
+A : Algebra T
+⊢ 𝟙 A.a ≫ 𝟙 ((toInserter T).obj A).obj = 𝟙 ((toInserter T).obj A).obj
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:137:37: warning: This simp argument is unused:
+  Category.id_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Inserter.comp_hom, toInserter_map_hom, inserterUnitIso_hom_app_f, inserterCounitIso_hom_app_hom,
+    Inserter.id_hom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:213:67: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+T : C ⥤ C
+X Y : Coalgebra T
+f : X ⟶ Y
+⊢ f.f ≫ (isoMk (Iso.refl Y.V) ⋯).hom.f = (isoMk (Iso.refl X.V) ⋯).hom.f ≫ f.f
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:215:23: warning: This simp argument is unused:
+  isoMk_hom_f
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [comp_f, Functor.comp_map, ofInserter_map_f, toInserter_map_hom, Iso.refl_hom, Category.comp_id,
+    Category.id_comp, Functor.id_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:216:26: warning: This simp argument is unused:
+  Iso.refl_hom
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [comp_f, isoMk_hom_f, Functor.comp_map, ofInserter_map_f, toInserter_map_hom, Category.comp_id,
+    Category.id_comp, Functor.id_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:216:40: warning: This simp argument is unused:
+  Category.comp_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [comp_f, isoMk_hom_f, Functor.comp_map, ofInserter_map_f, toInserter_map_hom, Iso.refl_hom,
+    Category.id_comp, Functor.id_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:216:58: warning: This simp argument is unused:
+  Category.id_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [comp_f, isoMk_hom_f, Functor.comp_map, ofInserter_map_f, toInserter_map_hom, Iso.refl_hom,
+    Category.comp_id, Functor.id_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:222:78: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+T : C ⥤ C
+X Y : Inserter (𝟭 C) T
+f : X ⟶ Y
+⊢ f.hom ≫ (Inserter.mkIso (Iso.refl Y.obj) ⋯).hom.hom = (Inserter.mkIso (Iso.refl X.obj) ⋯).hom.hom ≫ f.hom
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:225:6: warning: This simp argument is unused:
+  Inserter.mkIso_hom_hom
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Inserter.comp_hom, Functor.comp_map, toInserter_map_hom, ofInserter_map_f, Iso.refl_hom,
+    Category.comp_id, Category.id_comp, Functor.id_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:225:30: warning: This simp argument is unused:
+  Iso.refl_hom
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Inserter.comp_hom, Functor.comp_map, toInserter_map_hom, ofInserter_map_f, Inserter.mkIso_hom_hom,
+    Category.comp_id, Category.id_comp, Functor.id_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:225:44: warning: This simp argument is unused:
+  Category.comp_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Inserter.comp_hom, Functor.comp_map, toInserter_map_hom, ofInserter_map_f, Inserter.mkIso_hom_hom,
+    Iso.refl_hom, Category.id_comp, Functor.id_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:225:62: warning: This simp argument is unused:
+  Category.id_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Inserter.comp_hom, Functor.comp_map, toInserter_map_hom, ofInserter_map_f, Inserter.mkIso_hom_hom,
+    Iso.refl_hom, Category.comp_id, Functor.id_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:255:28: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+T : C ⥤ C
+X : Coalgebra T
+⊢ 𝟙 X.V ≫ 𝟙 ((toInserter T).obj X).obj = 𝟙 ((toInserter T).obj X).obj
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:258:37: warning: This simp argument is unused:
+  Category.id_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Inserter.comp_hom, toInserter_map_hom, inserterUnitIso_hom_app_f, inserterCounitIso_hom_app_hom,
+    Inserter.id_hom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

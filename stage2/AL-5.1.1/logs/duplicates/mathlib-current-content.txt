@@ -1,0 +1,30 @@
+Source files scanned: 1141
+.scratch/mathlib-current/mathlib4-ec1deb382475afb45e011b2d4ce1bb1be0971186/Mathlib/CategoryTheory/Inserter/Basic.lean
+  16: # Inserter categories
+  18: Let `F G : C ⥤ D` be a parallel pair of functors. In this file, we define a category `Inserter F G`.
+  19: Objects of `Inserter F G` correspond to pairs `(K : C) × (F.obj K ⟶ G.obj K)`.
+  25: * `Inserter F G`: the inserter category
+  26: * `Inserter.proj`: the projection functor `Inserter F G ⥤ C`
+  27: * `Inserter.τ`: the structure morphism of the inserter as a natural transformation
+  32: * [nLab, _inserter_](https://ncatlab.org/nlab/show/inserter).
+  36: * Link `Inserter F (𝟭 C)` with `Endofunctor.Algebra F` when `F` is an endofunctor.
+  37: * Link `Inserter (𝟭 C) F` with `Endofunctor.Coalgebra F` when `F` is an endofunctor.
+  38: * Show that `Inserter F G` is an accessible category when `F` and `G` are accessible functors.
+  47: /-- The _inserter_ of a pair of parallel functors `F G : C ⥤ D` is the
+  50: structure Inserter (F G : C ⥤ D) where
+  56: namespace Inserter
+  60: /-- Morphisms in the inserter category are given by morphisms between the underlying objects
+  62: structure Hom (x y : Inserter F G) where
+  70: instance : Category (Inserter F G) where
+  76: lemma comp_hom {x y z : Inserter F G} (f : x ⟶ y) (g : y ⟶ z) :
+  81: lemma comm {x y : Inserter F G} (f : x ⟶ y) :
+  87: lemma hom_ext {x y : Inserter F G} {f g : x ⟶ y} (h : f.hom = g.hom) : f = g := Hom.ext h
+  91: /-- The projection `Inserter F G ⥤ C` that sends an object to its underlying object of `C`. -/
+  93: def proj : Inserter F G ⥤ C where
+  99: /-- The structure morphisms of objects of the inserter assemble into a natural transformation
+  105: /-- Construct an isomorphism of inserters from an isomorphism of the underlying objects -/
+  107: def mkIso {E E' : Inserter F G} (e : E.obj ≅ E'.obj)
+  112: instance {E E' : Inserter F G} (f : E ⟶ E') [IsIso f] : IsIso f.hom :=
+  116: lemma inv_hom {E E' : Inserter F G} (f : E ⟶ E') [IsIso f] :
+  126: lemma isIso_iff {E E' : Inserter F G} (f : E ⟶ E') :
+  130: end Inserter

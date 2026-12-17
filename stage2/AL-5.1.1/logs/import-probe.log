@@ -1,0 +1,22 @@
+CategoryTheory.Endofunctor.Algebra.toInserter.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Functor (CategoryTheory.Endofunctor.Algebra T)
+    (CategoryTheory.Inserter T (CategoryTheory.Functor.id C))
+CategoryTheory.Endofunctor.Algebra.toInserter_map_hom.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) {A B : CategoryTheory.Endofunctor.Algebra T} (f : A ⟶ B) :
+  ((CategoryTheory.Endofunctor.Algebra.toInserter T).map f).hom = f.f
+CategoryTheory.Endofunctor.Algebra.inserterUnitIso.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Functor.id (CategoryTheory.Endofunctor.Algebra T) ≅
+    (CategoryTheory.Endofunctor.Algebra.toInserter T).comp (CategoryTheory.Endofunctor.Algebra.ofInserter T)
+.ultramath/smxs1a9no/m2/ImportProbe.lean:5:7: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Endofunctor.Algebra.inserterUnitIso_hom_app_f`
+CategoryTheory.Endofunctor.Algebra.inserterEquivalence.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Endofunctor.Algebra T ≌ CategoryTheory.Inserter T (CategoryTheory.Functor.id C)
+def CategoryTheory.Endofunctor.Algebra.inserterUnitIso.{v, u} : {C : Type u} →
+  [inst : CategoryTheory.Category.{v, u} C] →
+    (T : CategoryTheory.Functor C C) →
+      CategoryTheory.Functor.id (CategoryTheory.Endofunctor.Algebra T) ≅
+        (CategoryTheory.Endofunctor.Algebra.toInserter T).comp (CategoryTheory.Endofunctor.Algebra.ofInserter T) :=
+fun {C} [CategoryTheory.Category.{v, u} C] T =>
+  CategoryTheory.NatIso.ofComponents (fun A => CategoryTheory.Iso.refl A) ⋯

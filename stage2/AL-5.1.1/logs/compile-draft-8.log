@@ -1,0 +1,64 @@
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:128:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((toInserter ?T).map ?f).hom
+in the target expression
+  ((toInserter T).map ((inserterUnitIso T).hom.app A)).hom ≫ 𝟙 A.a = 𝟙 A.a
+
+C : Type u
+inst✝ : Category.{v, u} C
+T : C ⥤ C
+A : Algebra T
+⊢ ((toInserter T).map ((inserterUnitIso T).hom.app A)).hom ≫ 𝟙 A.a = 𝟙 A.a
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (inserterUnitIso T).hom.app A
+  has type
+    (𝟭 (Algebra T)).obj A ⟶ (toInserter T ⋙ ofInserter T).obj A
+  but is expected to have type
+    A ⟶ A
+  in the application
+    (toInserter T).map ((inserterUnitIso T).hom.app A)
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:119:4: error: (kernel) declaration has metavariables 'CategoryTheory.Endofunctor.Algebra.inserterEquivalence'
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:132:6: error: (kernel) declaration type mismatch, 'CategoryTheory.Endofunctor.Algebra.inserterEquivalence_functor' has type
+  ∀ {C : Type u} [inst : Category.{v, u} C] (T : Functor C C),
+    (inserterEquivalence T).functor = (inserterEquivalence T).functor
+but it is expected to have type
+  ∀ {C : Type u} [inst : Category.{v, u} C] (T : Functor C C), (inserterEquivalence T).functor = toInserter T
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:136:6: error: (kernel) declaration type mismatch, 'CategoryTheory.Endofunctor.Algebra.inserterEquivalence_inverse' has type
+  ∀ {C : Type u} [inst : Category.{v, u} C] (T : Functor C C),
+    (inserterEquivalence T).inverse = (inserterEquivalence T).inverse
+but it is expected to have type
+  ∀ {C : Type u} [inst : Category.{v, u} C] (T : Functor C C), (inserterEquivalence T).inverse = ofInserter T
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:241:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((toInserter ?T).map ?f).hom
+in the target expression
+  ((toInserter T).map ((inserterUnitIso T).hom.app X)).hom ≫ 𝟙 X.V = 𝟙 X.V
+
+C : Type u
+inst✝ : Category.{v, u} C
+T : C ⥤ C
+X : Coalgebra T
+⊢ ((toInserter T).map ((inserterUnitIso T).hom.app X)).hom ≫ 𝟙 X.V = 𝟙 X.V
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (inserterUnitIso T).hom.app X
+  has type
+    (𝟭 (Coalgebra T)).obj X ⟶ (toInserter T ⋙ ofInserter T).obj X
+  but is expected to have type
+    X ⟶ X
+  in the application
+    (toInserter T).map ((inserterUnitIso T).hom.app X)
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:232:4: error: (kernel) declaration has metavariables 'CategoryTheory.Endofunctor.Coalgebra.inserterEquivalence'
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:245:6: error: (kernel) declaration type mismatch, 'CategoryTheory.Endofunctor.Coalgebra.inserterEquivalence_functor' has type
+  ∀ {C : Type u} [inst : Category.{v, u} C] (T : Functor C C),
+    (inserterEquivalence T).functor = (inserterEquivalence T).functor
+but it is expected to have type
+  ∀ {C : Type u} [inst : Category.{v, u} C] (T : Functor C C), (inserterEquivalence T).functor = toInserter T
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:249:6: error: (kernel) declaration type mismatch, 'CategoryTheory.Endofunctor.Coalgebra.inserterEquivalence_inverse' has type
+  ∀ {C : Type u} [inst : Category.{v, u} C] (T : Functor C C),
+    (inserterEquivalence T).inverse = (inserterEquivalence T).inverse
+but it is expected to have type
+  ∀ {C : Type u} [inst : Category.{v, u} C] (T : Functor C C), (inserterEquivalence T).inverse = ofInserter T

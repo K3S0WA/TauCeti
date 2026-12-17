@@ -1,0 +1,4 @@
+.ultramath/smxs1a9no/m2/Downstream.lean:54:89: error: unsolved goals
+⊢ ((Endofunctor.Algebra.inserterUnitIso (𝟭 Type)).hom.app { a := Bool, str := 𝟙 Bool }).f = 𝟙 Bool
+.ultramath/smxs1a9no/m2/Downstream.lean:58:93: error: unsolved goals
+⊢ ((Endofunctor.Coalgebra.inserterUnitIso (𝟭 Type)).hom.app { V := Bool, str := 𝟙 Bool }).f = 𝟙 Bool

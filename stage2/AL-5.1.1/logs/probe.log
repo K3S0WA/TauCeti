@@ -1,0 +1,34 @@
+CategoryTheory.Endofunctor.Algebra.Hom.ext.{v, u} {C : Type u} {inst✝ : Category.{v, u} C} {F : C ⥤ C}
+  {A₀ A₁ : Endofunctor.Algebra F} {x y : A₀.Hom A₁} (f : x.f = y.f) : x = y
+CategoryTheory.Endofunctor.Algebra.isoMk_hom_f.{v, u} {C : Type u} [Category.{v, u} C] {F : C ⥤ C}
+  {A₀ A₁ : Endofunctor.Algebra F} (h : A₀.a ≅ A₁.a) (w : F.map h.hom ≫ A₁.str = A₀.str ≫ h.hom := by cat_disch) :
+  (Endofunctor.Algebra.isoMk h w).hom.f = h.hom
+CategoryTheory.Endofunctor.Algebra.isoMk_inv_f.{v, u} {C : Type u} [Category.{v, u} C] {F : C ⥤ C}
+  {A₀ A₁ : Endofunctor.Algebra F} (h : A₀.a ≅ A₁.a) (w : F.map h.hom ≫ A₁.str = A₀.str ≫ h.hom := by cat_disch) :
+  (Endofunctor.Algebra.isoMk h w).inv.f = h.inv
+CategoryTheory.Endofunctor.Coalgebra.Hom.ext.{v, u} {C : Type u} {inst✝ : Category.{v, u} C} {F : C ⥤ C}
+  {V₀ V₁ : Endofunctor.Coalgebra F} {x y : V₀.Hom V₁} (f : x.f = y.f) : x = y
+CategoryTheory.Endofunctor.Coalgebra.isoMk_hom_f.{v, u} {C : Type u} [Category.{v, u} C] {F : C ⥤ C}
+  {V₀ V₁ : Endofunctor.Coalgebra F} (h : V₀.V ≅ V₁.V) (w : V₀.str ≫ F.map h.hom = h.hom ≫ V₁.str := by cat_disch) :
+  (Endofunctor.Coalgebra.isoMk h w).hom.f = h.hom
+CategoryTheory.Endofunctor.Coalgebra.isoMk_inv_f.{v, u} {C : Type u} [Category.{v, u} C] {F : C ⥤ C}
+  {V₀ V₁ : Endofunctor.Coalgebra F} (h : V₀.V ≅ V₁.V) (w : V₀.str ≫ F.map h.hom = h.hom ≫ V₁.str := by cat_disch) :
+  (Endofunctor.Coalgebra.isoMk h w).inv.f = h.inv
+CategoryTheory.Inserter.mkIso_hom_hom.{v_1, u_1, v_2, u_2} {C : Type u_1} {D : Type u_2} [Category.{v_1, u_1} C]
+  [Category.{v_2, u_2} D] {F G : C ⥤ D} {E E' : Inserter F G} (e : E.obj ≅ E'.obj)
+  (he : F.map e.hom ≫ E'.hom = E.hom ≫ G.map e.hom := by cat_disch) : (Inserter.mkIso e he).hom.hom = e.hom
+CategoryTheory.Inserter.mkIso_inv_hom.{v_1, u_1, v_2, u_2} {C : Type u_1} {D : Type u_2} [Category.{v_1, u_1} C]
+  [Category.{v_2, u_2} D] {F G : C ⥤ D} {E E' : Inserter F G} (e : E.obj ≅ E'.obj)
+  (he : F.map e.hom ≫ E'.hom = E.hom ≫ G.map e.hom := by cat_disch) : (Inserter.mkIso e he).inv.hom = e.inv
+CategoryTheory.Inserter.comp_hom.{v_1, u_1, v_2, u_2} {C : Type u_1} {D : Type u_2} [Category.{v_1, u_1} C]
+  [Category.{v_2, u_2} D] {F G : C ⥤ D} {x y z : Inserter F G} (f : x ⟶ y) (g : y ⟶ z) : (f ≫ g).hom = f.hom ≫ g.hom
+@[backward_defeq] theorem CategoryTheory.Endofunctor.Algebra.isoMk_hom_f.{v, u} : ∀ {C : Type u}
+  [inst : Category.{v, u} C] {F : C ⥤ C} {A₀ A₁ : Endofunctor.Algebra F} (h : A₀.a ≅ A₁.a)
+  (w : autoParam (F.map h.hom ≫ A₁.str = A₀.str ≫ h.hom) Endofunctor.Algebra.isoMk._auto_1),
+  (Endofunctor.Algebra.isoMk h w).hom.f = h.hom :=
+fun {C} [Category.{v, u} C] {F} {A₀ A₁} h w => Eq.refl (Endofunctor.Algebra.isoMk h w).hom.f
+@[backward_defeq] theorem CategoryTheory.Inserter.mkIso_hom_hom.{v_1, u_1, v_2, u_2} : ∀ {C : Type u_1} {D : Type u_2}
+  [inst : Category.{v_1, u_1} C] [inst_1 : Category.{v_2, u_2} D] {F G : C ⥤ D} {E E' : Inserter F G}
+  (e : E.obj ≅ E'.obj) (he : autoParam (F.map e.hom ≫ E'.hom = E.hom ≫ G.map e.hom) Inserter.mkIso._auto_1),
+  (Inserter.mkIso e he).hom.hom = e.hom :=
+fun {C} {D} [Category.{v_1, u_1} C] [Category.{v_2, u_2} D] {F G} {E E'} e he => Eq.refl (Inserter.mkIso e he).hom.hom

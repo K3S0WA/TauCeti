@@ -1,0 +1,3 @@
+ef37bab264291196f08950239f95673f0c8955a23d1a874ccc52239a931ad5f4  TauCeti/CategoryTheory/Inserter/Algebra.lean
+cb3121b9ab0133d6e1d760a83eda79c336ffde2121942e6c4a6965844342cf33  Downstream.lean
+de65039f1977a04df54768392f1c5b97d3d87b1af4eeb3ade187dc75ba70a01a  Signatures.lean

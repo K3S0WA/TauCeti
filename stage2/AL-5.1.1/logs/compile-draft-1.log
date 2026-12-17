@@ -1,0 +1,364 @@
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:50:0: error: Not a definitional equality: the left-hand side
+  ((toInserter T).obj A).obj
+is not definitionally equal to the right-hand side
+  A.a
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:55:72: error: Type mismatch
+  A.str
+has type
+  T.obj A.a ⟶ A.a
+but is expected to have type
+  T.obj ((toInserter T).obj A).obj ⟶ (𝟭 C).obj ((toInserter T).obj A).obj
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  toInserter ↦ 4
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:54:2: error: Cannot add `simp` attribute to `toInserter_obj_hom`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:60:33: error: Type mismatch
+  f.f
+has type
+  A.a ⟶ B.a
+but is expected to have type
+  ((toInserter T).obj A).obj ⟶ ((toInserter T).obj B).obj
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  toInserter ↦ 4
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:58:2: error: Cannot add `simp` attribute to `toInserter_map_hom`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:63:0: error: Not a definitional equality: the left-hand side
+  ((ofInserter T).obj X).a
+is not definitionally equal to the right-hand side
+  X.obj
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:68:79: error: Type mismatch
+  X.hom
+has type
+  T.obj X.obj ⟶ (𝟭 C).obj X.obj
+but is expected to have type
+  T.obj ((ofInserter T).obj X).a ⟶ ((ofInserter T).obj X).a
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  ofInserter ↦ 4
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:67:2: error: Cannot add `simp` attribute to `ofInserter_obj_str`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:73:31: error: Type mismatch
+  f.hom
+has type
+  X.obj ⟶ Y.obj
+but is expected to have type
+  ((ofInserter T).obj X).a ⟶ ((ofInserter T).obj Y).a
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  ofInserter ↦ 4
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:71:2: error: Cannot add `simp` attribute to `ofInserter_map_f`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:76:0: error: Not a definitional equality: the left-hand side
+  (ofInserter T).obj ((toInserter T).obj A)
+is not definitionally equal to the right-hand side
+  A
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:81:0: error: Not a definitional equality: the left-hand side
+  (toInserter T).obj ((ofInserter T).obj X)
+is not definitionally equal to the right-hand side
+  X
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:89:30: error: could not synthesize default value for parameter 'w' using tactics
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:89:30: error: Tactic `aesop` failed, failed to prove the goal after exhaustive search.
+Initial goal:
+  C : Type u
+  inst✝ : Category.{v, u} C
+  T : C ⥤ C
+  A : Algebra T
+  ⊢ T.map (Iso.refl A.a).hom ≫ ((toInserter T ⋙ ofInserter T).obj A).str =
+      ((𝟭 (Algebra T)).obj A).str ≫ (Iso.refl A.a).hom
+Remaining goals after safe rules:
+  C : Type u
+  inst : Category.{v, u} C
+  T : C ⥤ C
+  A : Algebra T
+  ⊢ T.map (𝟙 A.a) ≫ ((ofInserter T).obj ((toInserter T).obj A)).str = A.str ≫ 𝟙 A.a
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:94:30: error: could not synthesize default value for parameter 'he' using tactics
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:94:30: error: Tactic `aesop` failed, failed to prove the goal after exhaustive search.
+Initial goal:
+  C : Type u
+  inst✝ : Category.{v, u} C
+  T : C ⥤ C
+  X : Inserter T (𝟭 C)
+  ⊢ T.map (Iso.refl X.obj).hom ≫ ((𝟭 (Inserter T (𝟭 C))).obj X).hom =
+      ((ofInserter T ⋙ toInserter T).obj X).hom ≫ (𝟭 C).map (Iso.refl X.obj).hom
+Remaining goals after safe rules:
+  C : Type u
+  inst : Category.{v, u} C
+  T : C ⥤ C
+  X : Inserter T (𝟭 C)
+  ⊢ T.map (𝟙 X.obj) ≫ X.hom = ((toInserter T).obj ((ofInserter T).obj X)).hom ≫ (𝟭 C).map (𝟙 X.obj)
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:98:40: error: Type mismatch
+  𝟙 A.a
+has type
+  A.a ⟶ A.a
+but is expected to have type
+  ((𝟭 (Algebra T)).obj A).a ⟶ ((toInserter T ⋙ ofInserter T).obj A).a
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  ofInserter ↦ 7
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:96:2: error: Cannot add `simp` attribute to `inserterUnitIso_hom_app_f`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:103:40: error: Type mismatch
+  𝟙 A.a
+has type
+  A.a ⟶ A.a
+but is expected to have type
+  ((toInserter T ⋙ ofInserter T).obj A).a ⟶ ((𝟭 (Algebra T)).obj A).a
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  ofInserter ↦ 7
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:101:2: error: Cannot add `simp` attribute to `inserterUnitIso_inv_app_f`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:108:44: error: Type mismatch
+  𝟙 X.obj
+has type
+  X.obj ⟶ X.obj
+but is expected to have type
+  ((ofInserter T ⋙ toInserter T).obj X).obj ⟶ ((𝟭 (Inserter T (𝟭 C))).obj X).obj
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  toInserter ↦ 7
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:106:2: error: Cannot add `simp` attribute to `inserterCounitIso_hom_app_hom`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:113:44: error: Type mismatch
+  𝟙 X.obj
+has type
+  X.obj ⟶ X.obj
+but is expected to have type
+  ((𝟭 (Inserter T (𝟭 C))).obj X).obj ⟶ ((ofInserter T ⋙ toInserter T).obj X).obj
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  toInserter ↦ 7
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:111:2: error: Cannot add `simp` attribute to `inserterCounitIso_inv_app_hom`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:123:28: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+T : C ⥤ C
+A : Algebra T
+⊢ ((toInserter T).map ((inserterUnitIso T).hom.app A)).hom ≫
+      ((inserterCounitIso T).hom.app ((toInserter T).obj A)).hom =
+    𝟙 ((toInserter T).obj A).obj
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:127:0: error: Not a definitional equality: the left-hand side
+  (inserterEquivalence T).functor
+is not definitionally equal to the right-hand side
+  toInserter T
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:131:0: error: Not a definitional equality: the left-hand side
+  (inserterEquivalence T).inverse
+is not definitionally equal to the right-hand side
+  ofInserter T
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:135:0: error: Not a definitional equality: the left-hand side
+  toInserter T ⋙ Inserter.proj T (𝟭 C)
+is not definitionally equal to the right-hand side
+  forget T
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:139:0: error: Not a definitional equality: the left-hand side
+  ofInserter T ⋙ forget T
+is not definitionally equal to the right-hand side
+  Inserter.proj T (𝟭 C)
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:159:0: error: Not a definitional equality: the left-hand side
+  ((toInserter T).obj X).obj
+is not definitionally equal to the right-hand side
+  X.V
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:164:74: error: Type mismatch
+  X.str
+has type
+  X.V ⟶ T.obj X.V
+but is expected to have type
+  (𝟭 C).obj ((toInserter T).obj X).obj ⟶ T.obj ((toInserter T).obj X).obj
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  toInserter ↦ 4
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:163:2: error: Cannot add `simp` attribute to `toInserter_obj_hom`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:169:33: error: Type mismatch
+  f.f
+has type
+  X.V ⟶ Y.V
+but is expected to have type
+  ((toInserter T).obj X).obj ⟶ ((toInserter T).obj Y).obj
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  toInserter ↦ 4
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:167:2: error: Cannot add `simp` attribute to `toInserter_map_hom`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:172:0: error: Not a definitional equality: the left-hand side
+  ((ofInserter T).obj X).V
+is not definitionally equal to the right-hand side
+  X.obj
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:177:79: error: Type mismatch
+  X.hom
+has type
+  (𝟭 C).obj X.obj ⟶ T.obj X.obj
+but is expected to have type
+  ((ofInserter T).obj X).V ⟶ T.obj ((ofInserter T).obj X).V
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  ofInserter ↦ 8
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:176:2: error: Cannot add `simp` attribute to `ofInserter_obj_str`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:182:31: error: Type mismatch
+  f.hom
+has type
+  X.obj ⟶ Y.obj
+but is expected to have type
+  ((ofInserter T).obj X).V ⟶ ((ofInserter T).obj Y).V
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  ofInserter ↦ 4
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:180:2: error: Cannot add `simp` attribute to `ofInserter_map_f`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:185:0: error: Not a definitional equality: the left-hand side
+  (ofInserter T).obj ((toInserter T).obj X)
+is not definitionally equal to the right-hand side
+  X
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:190:0: error: Not a definitional equality: the left-hand side
+  (toInserter T).obj ((ofInserter T).obj X)
+is not definitionally equal to the right-hand side
+  X
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:198:30: error: could not synthesize default value for parameter 'w' using tactics
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:198:30: error: Tactic `aesop` failed, failed to prove the goal after exhaustive search.
+Initial goal:
+  C : Type u
+  inst✝ : Category.{v, u} C
+  T : C ⥤ C
+  X : Coalgebra T
+  ⊢ ((𝟭 (Coalgebra T)).obj X).str ≫ T.map (Iso.refl X.V).hom =
+      (Iso.refl X.V).hom ≫ ((toInserter T ⋙ ofInserter T).obj X).str
+Remaining goals after safe rules:
+  C : Type u
+  inst : Category.{v, u} C
+  T : C ⥤ C
+  X : Coalgebra T
+  ⊢ X.str ≫ T.map (𝟙 X.V) = 𝟙 X.V ≫ ((ofInserter T).obj ((toInserter T).obj X)).str
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:203:30: error: could not synthesize default value for parameter 'he' using tactics
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:203:30: error: Tactic `aesop` failed, failed to prove the goal after exhaustive search.
+Initial goal:
+  C : Type u
+  inst✝ : Category.{v, u} C
+  T : C ⥤ C
+  X : Inserter (𝟭 C) T
+  ⊢ (𝟭 C).map (Iso.refl X.obj).hom ≫ ((𝟭 (Inserter (𝟭 C) T)).obj X).hom =
+      ((ofInserter T ⋙ toInserter T).obj X).hom ≫ T.map (Iso.refl X.obj).hom
+Remaining goals after safe rules:
+  C : Type u
+  inst : Category.{v, u} C
+  T : C ⥤ C
+  X : Inserter (𝟭 C) T
+  ⊢ (𝟭 C).map (𝟙 X.obj) ≫ X.hom = ((toInserter T).obj ((ofInserter T).obj X)).hom ≫ T.map (𝟙 X.obj)
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:207:40: error: Type mismatch
+  𝟙 X.V
+has type
+  X.V ⟶ X.V
+but is expected to have type
+  ((𝟭 (Coalgebra T)).obj X).V ⟶ ((toInserter T ⋙ ofInserter T).obj X).V
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  ofInserter ↦ 7
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:205:2: error: Cannot add `simp` attribute to `inserterUnitIso_hom_app_f`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:212:40: error: Type mismatch
+  𝟙 X.V
+has type
+  X.V ⟶ X.V
+but is expected to have type
+  ((toInserter T ⋙ ofInserter T).obj X).V ⟶ ((𝟭 (Coalgebra T)).obj X).V
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  ofInserter ↦ 7
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:210:2: error: Cannot add `simp` attribute to `inserterUnitIso_inv_app_f`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:217:44: error: Type mismatch
+  𝟙 X.obj
+has type
+  X.obj ⟶ X.obj
+but is expected to have type
+  ((ofInserter T ⋙ toInserter T).obj X).obj ⟶ ((𝟭 (Inserter (𝟭 C) T)).obj X).obj
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  toInserter ↦ 7
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:215:2: error: Cannot add `simp` attribute to `inserterCounitIso_hom_app_hom`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:222:44: error: Type mismatch
+  𝟙 X.obj
+has type
+  X.obj ⟶ X.obj
+but is expected to have type
+  ((𝟭 (Inserter (𝟭 C) T)).obj X).obj ⟶ ((ofInserter T ⋙ toInserter T).obj X).obj
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  toInserter ↦ 7
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:220:2: error: Cannot add `simp` attribute to `inserterCounitIso_inv_app_hom`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:232:28: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+T : C ⥤ C
+X : Coalgebra T
+⊢ ((toInserter T).map ((inserterUnitIso T).hom.app X)).hom ≫
+      ((inserterCounitIso T).hom.app ((toInserter T).obj X)).hom =
+    𝟙 ((toInserter T).obj X).obj
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:236:0: error: Not a definitional equality: the left-hand side
+  (inserterEquivalence T).functor
+is not definitionally equal to the right-hand side
+  toInserter T
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:240:0: error: Not a definitional equality: the left-hand side
+  (inserterEquivalence T).inverse
+is not definitionally equal to the right-hand side
+  ofInserter T
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:244:0: error: Not a definitional equality: the left-hand side
+  toInserter T ⋙ Inserter.proj (𝟭 C) T
+is not definitionally equal to the right-hand side
+  forget T
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+.ultramath/smxs1a9no/m2/TauCeti/CategoryTheory/Inserter/Algebra.lean:248:0: error: Not a definitional equality: the left-hand side
+  ofInserter T ⋙ forget T
+is not definitionally equal to the right-hand side
+  Inserter.proj (𝟭 C) T
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.

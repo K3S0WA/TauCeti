@@ -1,0 +1,24 @@
+.ultramath/smxs1a9no/m2/Downstream.lean:20:2: error: Type mismatch
+  fun b => !b
+has type
+  Bool → Bool
+but is expected to have type
+  Bool ⟶ Bool
+.ultramath/smxs1a9no/m2/Downstream.lean:25:7: error: unsolved goals
+⊢ (𝟭 Type).map boolNot ≫ boolAlgebra.str = boolAlgebra.str ≫ boolNot
+.ultramath/smxs1a9no/m2/Downstream.lean:30:7: error: unsolved goals
+⊢ boolCoalgebra.str ≫ (𝟭 Type).map boolNot = boolNot ≫ boolCoalgebra.str
+.ultramath/smxs1a9no/m2/Downstream.lean:33:2: error: Type mismatch
+  rfl
+has type
+  ?m.4 = ?m.4
+but is expected to have type
+  (ConcreteCategory.hom boolNot) true = false
+.ultramath/smxs1a9no/m2/Downstream.lean:54:89: error: unsolved goals
+⊢ ((Endofunctor.Algebra.inserterUnitIso (𝟭 Type)).hom.app boolAlgebra).f = 𝟙 Bool
+.ultramath/smxs1a9no/m2/Downstream.lean:58:93: error: unsolved goals
+⊢ ((Endofunctor.Coalgebra.inserterUnitIso (𝟭 Type)).hom.app boolCoalgebra).f = 𝟙 Bool
+.ultramath/smxs1a9no/m2/Downstream.lean:63:85: error: unsolved goals
+⊢ 𝟙 boolAlgebra.a = 𝟙 Bool
+.ultramath/smxs1a9no/m2/Downstream.lean:68:89: error: unsolved goals
+⊢ 𝟙 boolCoalgebra.V = 𝟙 Bool

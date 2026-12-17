@@ -1,0 +1,70 @@
+CategoryTheory.Endofunctor.Algebra.toInserter.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Functor (CategoryTheory.Endofunctor.Algebra T)
+    (CategoryTheory.Inserter T (CategoryTheory.Functor.id C))
+CategoryTheory.Endofunctor.Algebra.ofInserter.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Functor (CategoryTheory.Inserter T (CategoryTheory.Functor.id C))
+    (CategoryTheory.Endofunctor.Algebra T)
+CategoryTheory.Endofunctor.Algebra.inserterUnitIso.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Functor.id (CategoryTheory.Endofunctor.Algebra T) ≅
+    (CategoryTheory.Endofunctor.Algebra.toInserter T).comp (CategoryTheory.Endofunctor.Algebra.ofInserter T)
+CategoryTheory.Endofunctor.Algebra.inserterCounitIso.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  (CategoryTheory.Endofunctor.Algebra.ofInserter T).comp (CategoryTheory.Endofunctor.Algebra.toInserter T) ≅
+    CategoryTheory.Functor.id (CategoryTheory.Inserter T (CategoryTheory.Functor.id C))
+CategoryTheory.Endofunctor.Algebra.inserterEquivalence.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Endofunctor.Algebra T ≌ CategoryTheory.Inserter T (CategoryTheory.Functor.id C)
+CategoryTheory.Endofunctor.Algebra.toInserter_comp_proj.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  (CategoryTheory.Endofunctor.Algebra.toInserter T).comp
+      (CategoryTheory.Inserter.proj T (CategoryTheory.Functor.id C)) =
+    CategoryTheory.Endofunctor.Algebra.forget T
+CategoryTheory.Endofunctor.Algebra.ofInserter_comp_forget.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  (CategoryTheory.Endofunctor.Algebra.ofInserter T).comp (CategoryTheory.Endofunctor.Algebra.forget T) =
+    CategoryTheory.Inserter.proj T (CategoryTheory.Functor.id C)
+CategoryTheory.Endofunctor.Coalgebra.toInserter.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Functor (CategoryTheory.Endofunctor.Coalgebra T)
+    (CategoryTheory.Inserter (CategoryTheory.Functor.id C) T)
+CategoryTheory.Endofunctor.Coalgebra.ofInserter.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Functor (CategoryTheory.Inserter (CategoryTheory.Functor.id C) T)
+    (CategoryTheory.Endofunctor.Coalgebra T)
+CategoryTheory.Endofunctor.Coalgebra.inserterUnitIso.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Functor.id (CategoryTheory.Endofunctor.Coalgebra T) ≅
+    (CategoryTheory.Endofunctor.Coalgebra.toInserter T).comp (CategoryTheory.Endofunctor.Coalgebra.ofInserter T)
+CategoryTheory.Endofunctor.Coalgebra.inserterCounitIso.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  (CategoryTheory.Endofunctor.Coalgebra.ofInserter T).comp (CategoryTheory.Endofunctor.Coalgebra.toInserter T) ≅
+    CategoryTheory.Functor.id (CategoryTheory.Inserter (CategoryTheory.Functor.id C) T)
+CategoryTheory.Endofunctor.Coalgebra.inserterEquivalence.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  CategoryTheory.Endofunctor.Coalgebra T ≌ CategoryTheory.Inserter (CategoryTheory.Functor.id C) T
+CategoryTheory.Endofunctor.Coalgebra.toInserter_comp_proj.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  (CategoryTheory.Endofunctor.Coalgebra.toInserter T).comp
+      (CategoryTheory.Inserter.proj (CategoryTheory.Functor.id C) T) =
+    CategoryTheory.Endofunctor.Coalgebra.forget T
+CategoryTheory.Endofunctor.Coalgebra.ofInserter_comp_forget.{v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+  (T : CategoryTheory.Functor C C) :
+  (CategoryTheory.Endofunctor.Coalgebra.ofInserter T).comp (CategoryTheory.Endofunctor.Coalgebra.forget T) =
+    CategoryTheory.Inserter.proj (CategoryTheory.Functor.id C) T
+'CategoryTheory.Endofunctor.Algebra.toInserter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.ofInserter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.inserterUnitIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.inserterCounitIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.inserterEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.toInserter_comp_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.ofInserter_comp_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Coalgebra.toInserter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Coalgebra.ofInserter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Coalgebra.inserterUnitIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Coalgebra.inserterCounitIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Coalgebra.inserterEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Coalgebra.toInserter_comp_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Coalgebra.ofInserter_comp_forget' depends on axioms: [propext, Classical.choice, Quot.sound]

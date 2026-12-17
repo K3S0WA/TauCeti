@@ -1,0 +1,2 @@
+.ultramath/smxs1a9no/m2/Downstream.lean:55:2: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Endofunctor.Algebra.inserterUnitIso_hom_app_f`
+.ultramath/smxs1a9no/m2/Downstream.lean:59:2: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Endofunctor.Coalgebra.inserterUnitIso_hom_app_f`
