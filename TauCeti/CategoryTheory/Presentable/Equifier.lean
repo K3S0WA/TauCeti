@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Endofunctor.Algebra
 public import Mathlib.CategoryTheory.Functor.Category
+public import Mathlib.CategoryTheory.Limits.Preserves.Basic
+public import Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
 /-!
@@ -23,8 +25,9 @@ family of equations. A morphism is just a morphism between the underlying object
 `ObjectProperty.homMk`; there is no additional equivariance condition. The fully faithful inclusion
 into the ambient category is `ObjectProperty.ι`.
 
-Repleteness, closure under limits or colimits, presentability, and accessibility are not asserted
-in this file.
+Repleteness is proved, as are closure under every colimit preserved by the source functor and
+closure under every limit preserved by the target functor. Presentability and accessibility are
+deferred; no creation of limits or colimits is asserted.
 -/
 
 public section
@@ -103,6 +106,91 @@ lemma jointEquifier_unit {F G : K ⥤ L} (φ ψ : F ⟶ G) :
     exact mem_equifier φ ψ (app_eq_of_mem_jointEquifier hX ())
   · intro X hX
     exact mem_jointEquifier _ _ (fun _ ↦ eq_of_mem_equifier hX)
+
+open Limits
+
+universe w w'
+
+/-- The equifier of two natural transformations is closed under isomorphisms. -/
+instance equifier_isClosedUnderIsomorphisms {F G : K ⥤ L} (φ ψ : F ⟶ G) :
+    (equifier φ ψ).IsClosedUnderIsomorphisms where
+  of_iso {X Y} e hX := by
+    apply mem_equifier φ ψ
+    -- Cancel the isomorphism on the sources, then use both naturality squares at `e.hom`.
+    rw [← cancel_epi (F.map e.hom), φ.naturality, ψ.naturality,
+      eq_of_mem_equifier hX]
+
+/-- If `F` preserves a colimit cocone whose diagram objects lie in the equifier of `φ` and `ψ`,
+then its cocone point also lies in that equifier. -/
+lemma mem_equifier_of_isColimit {F G : K ⥤ L} (φ ψ : F ⟶ G)
+    {J : Type w} [Category.{w'} J] {D : J ⥤ K} {c : Cocone D}
+    [PreservesColimit D F] (hc : IsColimit c) (hD : ∀ j, equifier φ ψ (D.obj j)) :
+    equifier φ ψ c.pt := by
+  apply mem_equifier φ ψ
+  -- The preserved `F`-colimit reduces the equality to precomposition with every diagram leg.
+  apply (isColimitOfPreserves F hc).hom_ext
+  intro j
+  -- Expose the leg of `F.mapCocone c`; no colimit on `G` is needed for the common postcomposite.
+  change F.map (c.ι.app j) ≫ φ.app c.pt = F.map (c.ι.app j) ≫ ψ.app c.pt
+  calc
+    F.map (c.ι.app j) ≫ φ.app c.pt =
+        φ.app (D.obj j) ≫ G.map (c.ι.app j) := by
+      -- Reduce the constant diagram's object in the naturality square to the cocone point.
+      simpa only [Functor.const_obj_obj] using φ.naturality (c.ι.app j)
+    _ = ψ.app (D.obj j) ≫ G.map (c.ι.app j) := by rw [eq_of_mem_equifier (hD j)]
+    _ = F.map (c.ι.app j) ≫ ψ.app c.pt := by
+      simpa only [Functor.const_obj_obj] using (ψ.naturality (c.ι.app j)).symm
+
+/-- If `G` preserves a limit cone whose diagram objects lie in the equifier of `φ` and `ψ`,
+then its cone point also lies in that equifier. -/
+lemma mem_equifier_of_isLimit {F G : K ⥤ L} (φ ψ : F ⟶ G)
+    {J : Type w} [Category.{w'} J] {D : J ⥤ K} {c : Cone D}
+    [PreservesLimit D G] (hc : IsLimit c) (hD : ∀ j, equifier φ ψ (D.obj j)) :
+    equifier φ ψ c.pt := by
+  apply mem_equifier φ ψ
+  -- The preserved `G`-limit reduces the equality to postcomposition with every diagram leg.
+  apply (isLimitOfPreserves G hc).hom_ext
+  intro j
+  -- Expose the leg of `G.mapCone c`; no limit on `F` is needed for the common precomposite.
+  change φ.app c.pt ≫ G.map (c.π.app j) = ψ.app c.pt ≫ G.map (c.π.app j)
+  calc
+    φ.app c.pt ≫ G.map (c.π.app j) =
+        F.map (c.π.app j) ≫ φ.app (D.obj j) := by
+      -- Reduce the constant diagram's object in the naturality square to the cone point.
+      simpa only [Functor.const_obj_obj] using (φ.naturality (c.π.app j)).symm
+    _ = F.map (c.π.app j) ≫ ψ.app (D.obj j) := by rw [eq_of_mem_equifier (hD j)]
+    _ = ψ.app c.pt ≫ G.map (c.π.app j) := by
+      simpa only [Functor.const_obj_obj] using ψ.naturality (c.π.app j)
+
+/-- If `F` preserves all colimits of shape `J`, then the equifier of `φ` and `ψ` is closed under
+colimits of shape `J`. -/
+instance equifier_isClosedUnderColimitsOfShape {F G : K ⥤ L} (φ ψ : F ⟶ G)
+    (J : Type w) [Category.{w'} J] [PreservesColimitsOfShape J F] :
+    (equifier φ ψ).IsClosedUnderColimitsOfShape J where
+  colimitsOfShape_le := by
+    rintro X ⟨h⟩
+    -- A colimit presentation supplies exactly the cocone and diagramwise membership hypotheses.
+    exact mem_equifier_of_isColimit φ ψ h.isColimit h.prop_diag_obj
+
+/-- If `G` preserves all limits of shape `J`, then the equifier of `φ` and `ψ` is closed under
+limits of shape `J`. -/
+instance equifier_isClosedUnderLimitsOfShape {F G : K ⥤ L} (φ ψ : F ⟶ G)
+    (J : Type w) [Category.{w'} J] [PreservesLimitsOfShape J G] :
+    (equifier φ ψ).IsClosedUnderLimitsOfShape J where
+  limitsOfShape_le := by
+    rintro X ⟨h⟩
+    -- A limit presentation supplies exactly the cone and diagramwise membership hypotheses.
+    exact mem_equifier_of_isLimit φ ψ h.isLimit h.prop_diag_obj
+
+/-- An isomorphism of sets-with-endomorphism transports the identity structure-map equation. -/
+example {A B : Endofunctor.Algebra (𝟭 (Type u))} (e : A ≅ B)
+    (hA : A.str = 𝟙 A.a) : B.str = 𝟙 B.a := by
+  let φ : Endofunctor.Algebra.forget (𝟭 (Type u)) ⟶
+      Endofunctor.Algebra.forget (𝟭 (Type u)) :=
+    { app := fun A ↦ A.str
+      naturality := fun _ _ f ↦ f.h }
+  -- The source equation is membership in the structure-map/identity equifier; apply repleteness.
+  exact (equifier_isClosedUnderIsomorphisms φ (𝟙 _)).of_iso e hA
 
 /-- The identity natural transformation on the identity functor has the universal equifier. -/
 example : equifier (F := 𝟭 K) (G := 𝟭 K) (𝟙 (𝟭 K)) (𝟙 (𝟭 K)) = ⊤ :=
