@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-17T21:48:08+00:00
+Updated: 2026-12-17T22:00:24+00:00
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -260,3 +260,9 @@ Updated: 2026-12-17T21:48:08+00:00
     `git cat-file -e` checks in both commits, then the successful exact diff. Original `cmp` and verifier
     builds were correct, but the bad repeat guard is not evidence. Kind: process/verification.
     Rules 16/17/39/46: zero diff output is meaningful only after every compared path exists.
+48. **Line-based axiom parsing mishandled Lean's wrapped output.** The first recognition-merge
+    summary rejected two valid reports because only the first line of each bracketed axiom list was
+    inspected. The raw four reports already contained exactly the allowed axioms. Corrected the
+    validator to parse complete bracketed lists across lines and reran it successfully. Kind:
+    process/check parsing. Rule 16: validate structured output without truncating pretty printing;
+    do not convert a summary-parser error into a source failure.

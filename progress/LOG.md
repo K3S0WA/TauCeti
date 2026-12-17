@@ -1084,3 +1084,32 @@ Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. This is current-main, PR-siz
 verification of the exact AL sources, not a whole-programme pass, external CI or reviewer approval.
 The prior group-level source-identity habit was deliberately narrowed to the four verified paths
 rather than pretending the isolated and programme trees are identical.
+
+## Recognition review merge and WFS §3.1.2 start — 2026-12-17T22:00:24+00:00
+
+Fetched the user-corrected `model-category-recognition` at
+`7641d43445dea95cb0af6badcbc396ecd127fd16` and merged it as
+`0ed8b78c8e61dd27e944e83d4763545dda3f5689`. Its only changed path was Recognition. The helpers
+are now `inf_rlp_le_rlp_of_inf_llp_rlp_le_llp_rlp` and
+`inf_llp_rlp_le_llp_rlp_of_inf_rlp_le_rlp`; the statement of
+`exists_modelCategory_of_generators` is unchanged, and the named exposed
+`HomotopicalAlgebra.ModelCategory.ofGenerators` construction plus class-identification lemmas are
+now present. Updated the sole Smith call site separately in
+`4c2f17dc0eedafc1a8cee589de975c75ecbb39af`. No other Tau Ceti call sites of the old names remain.
+Neither statement was altered or weakened by this local adaptation.
+
+Both corrected modules built successfully (2750 jobs). Separate signatures for the two renamed
+retract lemmas, `ModelCategory.ofGenerators` and `exists_modelCategory_of_generators` all report
+only `propext`, `Classical.choice`, `Quot.sound`. A first summary parser erroneously treated wrapped
+axiom lists as failures; a corrected complete-bracket parser confirms all four reports. This was an
+adapter/checking correction, not a fresh scoped PR run. The active WFS run is independent of these
+model-category files.
+
+The next queue target is WFS §3.1.2. Exact roadmap text and primary GKR Lemma 3.1 (page 10 of
+arXiv:1802.09889) were read, including footnote 3's retract-based realization semantics. Live
+current-main/claims/open-PR checks found no relevant target; #59134 uses base factorization data
+for unrelated homotopy-orbit work. Run `smxs3n1qo` is active with 2 members × 400 steps, 12 hours
+and `moonshotai/kimi-k3.1-pro` at maximum reasoning. Direct-arrow and structured-lifting directions
+both attempt the full equivalence, requiring copointed coalgebra structure on each actual first
+factor and pointed algebra structure on each actual second factor. Stronger (co)monad or AWFS laws
+and accessibility premises are explicitly rejected. No candidate has been accepted yet.
