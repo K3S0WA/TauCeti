@@ -1,0 +1,5 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:538:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fact κ₁.IsRegular
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:538:9: error: Tactic `rcases` failed: `x✝ : ?m.75` is not an inductive datatype

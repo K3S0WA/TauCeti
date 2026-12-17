@@ -1,0 +1,19 @@
+CategoryTheory.Functor.isoWhiskerRight.{u₁, v₁, u₂, v₂, u₃, v₃} {C : Type u₁} [Category.{v₁, u₁} C] {D : Type u₂}
+  [Category.{v₂, u₂} D] {E : Type u₃} [Category.{v₃, u₃} E] {G H : C ⥤ D} (α : G ≅ H) (F : D ⥤ E) : G ⋙ F ≅ H ⋙ F
+CategoryTheory.SmallObject.hasIterationOfShape.{w, v, u} {C : Type u} [Category.{v, u} C] (I : MorphismProperty C)
+  (κ : Cardinal.{w}) [Fact κ.IsRegular] [OrderBot κ.ord.ToType] [I.IsCardinalForSmallObjectArgument κ] :
+  HasIterationOfShape κ.ord.ToType C
+.ultramath/smxrrypw2/m1/WFS-2.1.3/Inspect.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `hasIterationOfShape_of_hasColimitsOfShape`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/Inspect.lean:7:7: error(lean.unknownIdentifier): Unknown identifier `hasIterationOfShape_of_hasColimitsOfSize`
+CategoryTheory.Functor.isWellOrderContinuous_of_iso.{w, v, u} {C : Type u} [Category.{v, u} C] {J : Type w}
+  [PartialOrder J] {F G : J ⥤ C} (e : F ≅ G) [F.IsWellOrderContinuous] : G.IsWellOrderContinuous
+CategoryTheory.SmallObject.SuccStruct.instIsWellOrderContinuousIterationFunctor.{w, v, u} {C : Type u}
+  [Category.{v, u} C] (Φ : SmallObject.SuccStruct C) (J : Type w) [LinearOrder J] [OrderBot J] [SuccOrder J]
+  [WellFoundedLT J] [HasIterationOfShape J C] : (Φ.iterationFunctor J).IsWellOrderContinuous
+.ultramath/smxrrypw2/m1/WFS-2.1.3/Inspect.lean:10:7: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.SmallObject.SuccStruct.iterationFunctor.instIsWellOrderContinuous`
+CategoryTheory.SmallObject.SuccStruct.isColimitIterationCocone.{w, v, u} {C : Type u} [Category.{v, u} C]
+  (Φ : SmallObject.SuccStruct C) (J : Type w) [LinearOrder J] [OrderBot J] [SuccOrder J] [WellFoundedLT J]
+  [HasIterationOfShape J C] : IsColimit (Φ.iterationCocone J)
+CategoryTheory.SmallObject.iterationFunctor.{w, v, u} {C : Type u} [Category.{v, u} C] (I : MorphismProperty C)
+  (κ : Cardinal.{w}) [Fact κ.IsRegular] [OrderBot κ.ord.ToType] [I.IsCardinalForSmallObjectArgument κ] :
+  κ.ord.ToType ⥤ Arrow C ⥤ Arrow C

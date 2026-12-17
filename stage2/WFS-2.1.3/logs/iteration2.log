@@ -1,0 +1,13 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:463:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ((succStruct I κ).X₀ ⋙ Arrow.leftFunc).IsCardinalAccessible κ'
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:467:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ((succStruct I κ).succ (((succStruct I κ).iterationFunctor κ.ord.ToType).obj j) ⋙ Arrow.leftFunc).IsCardinalAccessible
+    κ'
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:494:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ∀ (k : κ.ord.ToType), (((succStruct I κ).iterationFunctor κ.ord.ToType ⋙ H).obj k).IsCardinalAccessible κ'
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

@@ -1,0 +1,19 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:284:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.88 = ?m.89
+in the target expression
+  (cellCoproduct f X).map τ ≫ (cellCoproductObjIso f X π').hom =
+    (cellCoproductObjIso f X π).hom ≫ (squareCoproduct f X).map τ
+
+C : Type u
+inst✝³ : Category.{v, u} C
+ι : Type w
+inst✝² : Small.{w, w} ι
+A B : ι → C
+f : (i : ι) → A i ⟶ B i
+inst✝¹ : LocallySmall.{w, v, u} C
+inst✝ : HasColimitsOfSize.{w, w, v, u} C
+X : ι → C
+π π' : Arrow C
+τ : π ⟶ π'
+⊢ (cellCoproduct f X).map τ ≫ (cellCoproductObjIso f X π').hom =
+    (cellCoproductObjIso f X π).hom ≫ (squareCoproduct f X).map τ

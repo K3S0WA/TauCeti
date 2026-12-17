@@ -1,0 +1,6 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:548:2: error: Type mismatch
+  isCardinalPresentable_monotone C (Cardinal.SharplyLT.le hκ₁κ₂) (X i)
+has type
+  isCardinalPresentable C κ₁ (X i) ≤ isCardinalPresentable C κ₂ (X i)
+but is expected to have type
+  IsCardinalPresentable (X i) κ₂

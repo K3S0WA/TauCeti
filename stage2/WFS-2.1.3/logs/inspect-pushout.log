@@ -1,0 +1,15 @@
+CategoryTheory.Limits.pushout.inl_desc.{v, u} {C : Type u} [Category.{v, u} C] {W X Y Z : C} {f : Z ⟶ X} {g : Z ⟶ Y}
+  [HasPushout f g] (h : X ⟶ W) (k : Y ⟶ W) (w : f ≫ h = g ≫ k) : pushout.inl f g ≫ pushout.desc h k w = h
+CategoryTheory.Limits.pushout.inr_desc.{v, u} {C : Type u} [Category.{v, u} C] {W X Y Z : C} {f : Z ⟶ X} {g : Z ⟶ Y}
+  [HasPushout f g] (h : X ⟶ W) (k : Y ⟶ W) (w : f ≫ h = g ≫ k) : pushout.inr f g ≫ pushout.desc h k w = k
+.ultramath/smxrrypw2/m1/WFS-2.1.3/Inspect.lean:5:7: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Limits.pushout.inl_map`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/Inspect.lean:6:7: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Limits.pushout.inr_map`
+CategoryTheory.Limits.pullback.lift_fst.{v, u} {C : Type u} [Category.{v, u} C] {W X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z}
+  [HasPullback f g] (h : W ⟶ X) (k : W ⟶ Y) (w : h ≫ f = k ≫ g) : pullback.lift h k w ≫ pullback.fst f g = h
+CategoryTheory.Limits.pullback.lift_snd.{v, u} {C : Type u} [Category.{v, u} C] {W X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z}
+  [HasPullback f g] (h : W ⟶ X) (k : W ⟶ Y) (w : h ≫ f = k ≫ g) : pullback.lift h k w ≫ pullback.snd f g = k
+theorem CategoryTheory.Limits.pushout.inr_desc.{v, u} : ∀ {C : Type u} [inst : Category.{v, u} C] {W X Y Z : C}
+  {f : Z ⟶ X} {g : Z ⟶ Y} [inst_1 : HasPushout f g] (h : X ⟶ W) (k : Y ⟶ W) (w : f ≫ h = g ≫ k),
+  pushout.inr f g ≫ pushout.desc h k w = k :=
+fun {C} [Category.{v, u} C] {W X Y Z} {f} {g} [HasPushout f g] h k w =>
+  colimit.ι_desc (PushoutCocone.mk h k w) WalkingSpan.right

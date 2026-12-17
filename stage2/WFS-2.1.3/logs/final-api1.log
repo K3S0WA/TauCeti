@@ -1,0 +1,8 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:564:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fact I.smallObjectκ.IsRegular
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:581:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fact I.smallObjectκ.IsRegular
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

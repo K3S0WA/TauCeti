@@ -1,0 +1,14 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:449:4: error: Type mismatch: After simplification, term
+  isColimitOfPreserves Arrow.rightFunc hc
+ has type
+  @IsColimit J x✝¹ C inst✝⁶ (G ⋙ Arrow.rightFunc) (Arrow.rightFunc.mapCocone c)
+but is expected to have type
+  @IsColimit J x✝¹ C inst✝⁶ ((G ⋙ functor f) ⋙ Comma.snd (𝟭 C) (𝟭 C))
+    ((Comma.snd (𝟭 C) (𝟭 C)).mapCocone ((functor f).mapCocone c))
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  getColimitCocone ↦ 30
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:486:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (((iterationFunctor I κ).obj j ⋙ functor I.homFamily) ⋙ Arrow.leftFunc).IsCardinalAccessible κ'
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

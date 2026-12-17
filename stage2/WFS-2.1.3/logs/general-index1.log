@@ -1,0 +1,18 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:353:6: warning: Overlapping instance parameters in `isCardinalAccessible_cellCoproduct`:
+
+⚠️ `[LocallySmall.{w, v, u} C]` and `[IsCardinalAccessibleCategory C κ]` each imply `[LocallySmall.{w, v, u} C]`.
+💡️ Of these, `[LocallySmall.{w, v, u} C]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:367:6: warning: Overlapping instance parameters in `isCardinalAccessible_squareCoproduct`:
+
+⚠️ `[LocallySmall.{w, v, u} C]` and `[IsCardinalAccessibleCategory C κ]` each imply `[LocallySmall.{w, v, u} C]`.
+💡️ Of these, `[LocallySmall.{w, v, u} C]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:423:6: warning: Overlapping instance parameters in `isCardinalAccessible_oneStepCompLeft`:
+
+⚠️ `[LocallySmall.{w, v, u} C]` and `[IsCardinalAccessibleCategory C κ]` each imply `[LocallySmall.{w, v, u} C]`.
+💡️ Of these, `[LocallySmall.{w, v, u} C]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`

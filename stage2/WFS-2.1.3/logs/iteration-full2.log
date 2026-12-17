@@ -1,0 +1,5 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:469:23: warning: Overlapping instance parameters in `arrow_hasColimitsOfSize`:
+
+⚠️ There are 2 `[HasColimitsOfSize.{w, w, v, u} C]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`

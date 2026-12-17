@@ -1,0 +1,8 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:610:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsSmall.{w, w, w + 1} emptyToUnitMorphismProperty
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:611:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsSmall.{w, w, w + 1} emptyToUnitMorphismProperty
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

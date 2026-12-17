@@ -1,0 +1,56 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:348:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.SmallObject.isCardinalAccessible_cellCoproduct`:
+  [Small.{w, w} ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Small.{w, w} ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:348:6: warning: Overlapping instance parameters in `isCardinalAccessible_cellCoproduct`:
+
+⚠️ `[LocallySmall.{w, v, u} C]` and `[IsCardinalAccessibleCategory C κ]` each imply `[LocallySmall.{w, v, u} C]`.
+💡️ Of these, `[LocallySmall.{w, v, u} C]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:362:6: warning: Overlapping instance parameters in `isCardinalAccessible_squareCoproduct`:
+
+⚠️ `[LocallySmall.{w, v, u} C]` and `[IsCardinalAccessibleCategory C κ]` each imply `[LocallySmall.{w, v, u} C]`.
+💡️ Of these, `[LocallySmall.{w, v, u} C]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:387:22: error: unsolved goals
+C : Type u
+inst✝³ : Category.{v, u} C
+ι : Type w
+inst✝² : Small.{w, w} ι
+A B : ι → C
+f : (i : ι) → A i ⟶ B i
+inst✝¹ : LocallySmall.{w, v, u} C
+inst✝ : HasColimitsOfSize.{w, w, v, u} C
+x✝¹ x✝ : Arrow C
+τ : x✝¹ ⟶ x✝
+⊢ (Sigma.map' (FunctorObjIndex.map f τ) fun x => 𝟙 (B x.i)) ≫
+      pushout.inr (functorObjTop f x✝.hom) (functorObjLeft f x✝.hom) =
+    pushout.inr (functorObjTop f x✝¹.hom) (functorObjLeft f x✝¹.hom) ≫
+      pushout.desc (Arrow.Hom.left τ ≫ pushout.inl (functorObjTop f x✝.hom) (functorObjLeft f x✝.hom))
+        (functorMapTgt f τ ≫ pushout.inr (functorObjTop f x✝.hom) (functorObjLeft f x✝.hom)) ⋯
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:414:6: warning: Overlapping instance parameters in `isCardinalAccessible_oneStepCompLeft`:
+
+⚠️ `[LocallySmall.{w, v, u} C]` and `[IsCardinalAccessibleCategory C κ]` each imply `[LocallySmall.{w, v, u} C]`.
+💡️ Of these, `[LocallySmall.{w, v, u} C]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:441:4: error: Type mismatch: After simplification, term
+  isColimitOfPreserves Arrow.rightFunc hc
+ has type
+  @IsColimit J x✝¹ C inst✝⁷ (G ⋙ Arrow.rightFunc) (Arrow.rightFunc.mapCocone c)
+but is expected to have type
+  @IsColimit J x✝¹ C inst✝⁷ ((G ⋙ functor f) ⋙ Comma.snd (𝟭 C) (𝟭 C))
+    ((Comma.snd (𝟭 C) (𝟭 C)).mapCocone ((functor f).mapCocone c))
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  getColimitCocone ↦ 30
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:430:6: warning: Overlapping instance parameters in `isCardinalAccessible_oneStep`:
+
+⚠️ `[LocallySmall.{w, v, u} C]` and `[IsCardinalAccessibleCategory C κ]` each imply `[LocallySmall.{w, v, u} C]`.
+💡️ Of these, `[LocallySmall.{w, v, u} C]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`

@@ -1,0 +1,19 @@
+CategoryTheory.MorphismProperty.ofHoms.{v, u, u_3} {C : Type u} [Category.{v, u} C] {ι : Type u_3} {X Y : ι → C}
+  (f : (i : ι) → X i ⟶ Y i) : MorphismProperty C
+fun x => PUnit.unit : PEmpty.{w + 1} → PUnit.{w + 1}
+fun x => PUnit.unit : PEmpty.{w + 1} → PUnit.{w + 1}
+.ultramath/smxrrypw2/m1/WFS-2.1.3/Inspect.lean:8:7: error: Type mismatch
+  fun x => PUnit.unit
+has type
+  PEmpty.{w + 1} → PUnit.{w + 1}
+but is expected to have type
+  PEmpty.{w + 1} ⟶ PUnit.{w + 1}
+.ultramath/smxrrypw2/m1/WFS-2.1.3/Inspect.lean:12:28: error: Type mismatch
+  fun x => PUnit.unit
+has type
+  PEmpty.{w + 1} → PUnit.{w + 1}
+but is expected to have type
+  PEmpty.{w + 1} ⟶ PUnit.{w + 1}
+MorphismProperty.ofHoms fun x => sorry : MorphismProperty (Type w)
+.ultramath/smxrrypw2/m1/WFS-2.1.3/Inspect.lean:13:7: error(lean.unknownIdentifier): Unknown identifier `CategoryTheory.typesHomEquiv`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/Inspect.lean:14:7: error(lean.unknownIdentifier): Unknown identifier `CategoryTheory.homEquiv`

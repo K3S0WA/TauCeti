@@ -1,0 +1,24 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:604:9: error: Invalid argument name `A` for function `ofHoms`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `C`: A̵C̲
+  • `ι`: A̵ι̲
+  • `X`: A̵X̲
+  • `Y`: A̵Y̲
+  • `f`: A̵f̲
+  • `X`: A̵X̲
+  • `Y`: A̵Y̲
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:606:29: error: Type mismatch
+  fun x => PUnit.unit
+has type
+  PEmpty.{w + 1} → PUnit.{w + 1}
+but is expected to have type
+  ?m.5 x✝ ⟶ ?m.6 x✝
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:609:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsSmall.{?u.8, ?u.8, ?u.8 + 1} emptyToUnitMorphismProperty
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:610:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsSmall.{?u.13, ?u.13, ?u.13 + 1} emptyToUnitMorphismProperty
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

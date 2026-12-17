@@ -1,0 +1,13 @@
+CategoryTheory.shrinkCoyoneda_obj_map_shrinkCoyonedaObjObjEquiv_symm.{w, v, u} {C : Type u} [Category.{v, u} C]
+  [LocallySmall.{w, v, u} C] {X : Cᵒᵖ} {Y Y' : C} (g : Y ⟶ Y') (f : unop X ⟶ Y) :
+  (ConcreteCategory.hom ((shrinkCoyoneda.{w, v, u}.obj X).map g)) (shrinkCoyonedaObjObjEquiv.symm f) =
+    shrinkCoyonedaObjObjEquiv.symm (f ≫ g)
+CategoryTheory.shrinkYoneda_map_app_shrinkYonedaObjObjEquiv_symm.{w, v, u} {C : Type u} [Category.{v, u} C]
+  [LocallySmall.{w, v, u} C] {X X' : C} {Y : Cᵒᵖ} (f : unop Y ⟶ X) (g : X ⟶ X') :
+  (ConcreteCategory.hom ((shrinkYoneda.{w, v, u}.map g).app Y)) (shrinkYonedaObjObjEquiv.symm f) =
+    shrinkYonedaObjObjEquiv.symm (f ≫ g)
+CategoryTheory.shrinkYonedaObjObjEquiv.{w, v, u} {C : Type u} [Category.{v, u} C] [LocallySmall.{w, v, u} C] {X : C}
+  {Y : Cᵒᵖ} : (shrinkYoneda.{w, v, u}.obj X).obj Y ≃ (unop Y ⟶ X)
+CategoryTheory.shrinkCoyonedaObjObjEquiv.{w, v, u} {C : Type u} [Category.{v, u} C] [LocallySmall.{w, v, u} C] {X : Cᵒᵖ}
+  {Y : C} : (shrinkCoyoneda.{w, v, u}.obj X).obj Y ≃ (unop X ⟶ Y)
+equivShrink.{w, v} (α : Type v) [Small.{w, v} α] : α ≃ Shrink.{w, v} α

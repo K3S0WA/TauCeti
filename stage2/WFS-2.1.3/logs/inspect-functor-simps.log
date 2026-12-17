@@ -1,0 +1,14 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/Inspect.lean:3:7: error(lean.unknownIdentifier): Unknown identifier `SmallObject.functor_obj_left`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/Inspect.lean:4:7: error(lean.unknownIdentifier): Unknown identifier `SmallObject.functor_obj_right`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/Inspect.lean:5:7: error(lean.unknownIdentifier): Unknown identifier `SmallObject.functor_obj_hom`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/Inspect.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `SmallObject.functor_map_left`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/Inspect.lean:7:7: error(lean.unknownIdentifier): Unknown identifier `SmallObject.functor_map_right`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/Inspect.lean:8:7: error(lean.unknownIdentifier): Unknown identifier `SmallObject.functor_map_w`
+CategoryTheory.SmallObject.functor_obj.{w, v, u} {C : Type u} [Category.{v, u} C] {I : Type w} {A B : I → C}
+  (f : (i : I) → A i ⟶ B i) [HasPushouts C]
+  [∀ {X S : C} (πX : X ⟶ S), HasColimitsOfShape (Discrete (SmallObject.FunctorObjIndex f πX)) C] (π : Arrow C) :
+  (SmallObject.functor f).obj π = Arrow.mk (SmallObject.πFunctorObj f π.hom)
+CategoryTheory.SmallObject.functor_map.{w, v, u} {C : Type u} [Category.{v, u} C] {I : Type w} {A B : I → C}
+  (f : (i : I) → A i ⟶ B i) [HasPushouts C]
+  [∀ {X S : C} (πX : X ⟶ S), HasColimitsOfShape (Discrete (SmallObject.FunctorObjIndex f πX)) C] {π₁ π₂ : Arrow C}
+  (τ : π₁ ⟶ π₂) : (SmallObject.functor f).map τ = Arrow.homMk (SmallObject.functorMap f τ) (Arrow.Hom.right τ) ⋯

@@ -1,0 +1,90 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:451:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:452:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:458:15: error(lean.unknownIdentifier): Unknown identifier `isoWhiskerRight`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:462:15: error(lean.unknownIdentifier): Unknown identifier `isoWhiskerRight`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:469:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (iterationFunctor I κ).IsWellOrderContinuous
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:468:45: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  PreservesColimit (⋯.functor ⋙ iterationFunctor I κ) H
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:475:57: error: Application type mismatch: The argument
+  κ'
+has type
+  Cardinal.{w}
+but is expected to have type
+  IsColimit ?m.272
+in the application
+  Functor.isCardinalAccessible_of_isColimit ?m.271 κ'
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:475:54: error: Application type mismatch: The argument
+  hc
+has type
+  IsColimit (H.mapCocone c)
+but is expected to have type
+  ?m.269 ⥤ ?m.265 ⥤ ?m.267
+in the application
+  @Functor.isCardinalAccessible_of_isColimit ?m.265 ?m.266 ?m.267 ?m.268 ?m.269 ?m.270 hc
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:449:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.SmallObject.isCardinalAccessible_iterationFunctor_obj_compLeft`:
+  [IsCardinalAccessibleCategory C κ']
+  [HasColimitsOfSize.{w, w, v, u} C]
+  [∀ (f : ↑I.toSet), IsCardinalPresentable (↑f).left κ']
+  [∀ (f : ↑I.toSet), IsCardinalPresentable (↑f).right κ']
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsCardinalAccessibleCategory C
+  κ'] [HasColimitsOfSize.{w, w, v, u}
+  C] [∀ (f : ↑I.toSet),
+  IsCardinalPresentable (↑f).left κ'] [∀ (f : ↑I.toSet), IsCardinalPresentable (↑f).right κ'] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:480:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:481:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:484:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  PreservesColimit ((succStruct I κ).iterationFunctor κ.ord.ToType) H
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:489:53: error: Application type mismatch: The argument
+  κ'
+has type
+  Cardinal.{w}
+but is expected to have type
+  IsColimit ?m.170
+in the application
+  Functor.isCardinalAccessible_of_isColimit ?m.169 κ'
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:489:50: error: Application type mismatch: The argument
+  hc
+has type
+  IsColimit (H.mapCocone c)
+but is expected to have type
+  ?m.167 ⥤ ?m.163 ⥤ ?m.165
+in the application
+  @Functor.isCardinalAccessible_of_isColimit ?m.163 ?m.164 ?m.165 ?m.166 ?m.167 ?m.168 hc

@@ -1,0 +1,29 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:347:0: error: cannot omit referenced section variable `inst✝⁵`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:361:0: error: cannot omit referenced section variable `inst✝⁵`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:387:22: error: unsolved goals
+C : Type u
+inst✝³ : Category.{v, u} C
+ι : Type w
+inst✝² : Small.{w, w} ι
+A B : ι → C
+f : (i : ι) → A i ⟶ B i
+inst✝¹ : LocallySmall.{w, v, u} C
+inst✝ : HasColimitsOfSize.{w, w, v, u} C
+x✝¹ x✝ : Arrow C
+τ : x✝¹ ⟶ x✝
+⊢ (Sigma.map' (FunctorObjIndex.map f τ) fun x => 𝟙 (B x.i)) ≫ ρFunctorObj f x✝.hom =
+    ρFunctorObj f x✝¹.hom ≫
+      pushout.map (functorObjTop f x✝¹.hom) (functorObjLeft f x✝¹.hom) (functorObjTop f x✝.hom)
+        (functorObjLeft f x✝.hom) (Arrow.Hom.left τ) (functorMapTgt f τ) (functorMapSrc f τ) ⋯ ⋯
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:396:4: error: Type mismatch
+  functorObj_comm f π.hom
+has type
+  functorObjTop f π.hom ≫ ιFunctorObj f π.hom = functorObjLeft f π.hom ≫ ρFunctorObj f π.hom
+but is expected to have type
+  Sigma.ι (fun x => A x.i) b✝ ≫ (squareCoproductTop f ≫ oneStepInl f).app π =
+    Sigma.ι (fun x => A x.i) b✝ ≫ (squareCoproductLeft f ≫ oneStepInr f).app π
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  getColimitCocone ↦ 14
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:412:0: error: cannot omit referenced section variable `inst✝⁵`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:426:0: error: cannot omit referenced section variable `inst✝⁵`

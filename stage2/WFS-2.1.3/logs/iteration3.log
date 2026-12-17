@@ -1,0 +1,4 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:471:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (((iterationFunctor I κ).obj j ⋙ functor I.homFamily) ⋙ Arrow.leftFunc).IsCardinalAccessible κ'
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

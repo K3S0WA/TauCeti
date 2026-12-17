@@ -1,0 +1,23 @@
+import Mathlib.CategoryTheory.SmallObject.Basic
+import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Products
+open CategoryTheory CategoryTheory.Limits
+#check Sigma.ι_reindex_hom
+#check Sigma.ι_reindex_inv
+#check sigmaSigmaIso_hom
+#check sigmaSigmaIso_inv
+#check sigmaSigmaIso_hom_ι_ι
+#check sigmaSigmaIso_inv_ι
+#check ι_sigmaSigmaIso_hom
+#check ι_sigmaSigmaIso_inv
+#check ι_comp_sigmaObjIso_hom
+#check ι_comp_sigmaObjIso_inv
+#check Sigma.ι_comp_map'
+#check Sigma.ι_map
+#check Sigma.ι_comp_desc
+#check Functor.map_sigma
+#check Sigma.map
+#check Limits.sigmaSigmaIso
+#check Equiv.symm_apply_apply
+#check Equiv.apply_symm_apply
+#print CategoryTheory.Limits.Sigma.reindex
+#print CategoryTheory.Limits.sigmaSigmaIso

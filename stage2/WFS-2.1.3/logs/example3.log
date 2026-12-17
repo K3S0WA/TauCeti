@@ -1,0 +1,14 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:604:34: error: Type mismatch
+  fun x => PUnit.unit
+has type
+  ?m.9 → PUnit.{?u.15}
+but is expected to have type
+  PEmpty.{w + 1} ⟶ PUnit.{w + 1}
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:607:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsSmall.{?u.8, ?u.8, ?u.8 + 1} emptyToUnitMorphismProperty
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:608:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsSmall.{?u.13, ?u.13, ?u.13 + 1} emptyToUnitMorphismProperty
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

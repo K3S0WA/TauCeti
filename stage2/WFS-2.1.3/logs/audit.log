@@ -1,0 +1,38 @@
+@CategoryTheory.MorphismProperty.llp_rlpFactorizationData : {C : Type u_3} →
+  [inst : CategoryTheory.Category.{u_2, u_3} C] →
+    (I : CategoryTheory.MorphismProperty C) →
+      [CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C] →
+        [CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} I] → I.rlp.llp.FunctorialFactorizationData I.rlp
+@CategoryTheory.MorphismProperty.llp_rlpFactorizationData_Z_isAccessible : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (I : CategoryTheory.MorphismProperty C)
+  [inst_1 : CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C]
+  [inst_2 : CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} I],
+  CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} I.llp_rlpFactorizationData.Z
+@CategoryTheory.MorphismProperty.exists_llp_rlpFactorizationData_isAccessibleZ : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (I : CategoryTheory.MorphismProperty C)
+  [CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C] [CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} I],
+  ∃ F, CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} F.Z
+@CategoryTheory.MorphismProperty.exists_isCardinalAccessible_llp_rlpFactorizationData_Z : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (I : CategoryTheory.MorphismProperty C)
+  [inst_1 : CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C]
+  [inst_2 : CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} I],
+  ∃ κ, ∃ (x : Fact κ.IsRegular), I.llp_rlpFactorizationData.Z.IsCardinalAccessible κ
+@CategoryTheory.exists_isCardinalAccessibleCategory_and_isCardinalPresentable : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C] {ι : Type u_4}
+  [Small.{u_1, u_4} ι] (X : ι → C),
+  ∃ κ,
+    ∃ (x : Fact κ.IsRegular),
+      CategoryTheory.IsCardinalAccessibleCategory C κ ∧ ∀ (i : ι), CategoryTheory.IsCardinalPresentable (X i) κ
+'CategoryTheory.MorphismProperty.llp_rlpFactorizationData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.llp_rlpFactorizationData_Z_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.exists_llp_rlpFactorizationData_isAccessibleZ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.exists_isCardinalAccessible_llp_rlpFactorizationData_Z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.exists_isCardinalAccessibleCategory_and_isCardinalPresentable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

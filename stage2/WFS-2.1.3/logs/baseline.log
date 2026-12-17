@@ -1,0 +1,54 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:282:49: error: unsolved goals
+C : Type u
+inst✝³ : Category.{v, u} C
+ι : Type w
+inst✝² : Small.{w, w} ι
+A B : ι → C
+f : (i : ι) → A i ⟶ B i
+inst✝¹ : LocallySmall.{w, v, u} C
+inst✝ : HasColimitsOfSize.{w, w, v, u} C
+X : ι → C
+π π' : Arrow C
+τ : π ⟶ π'
+x : FunctorObjIndex f π.hom
+⊢ Sigma.ι (fun x => X x.i) x ≫
+      ({ hom := Sigma.desc fun i => Sigma.desc fun x => Sigma.ι (fun p => X p.fst) ⟨i, x⟩,
+              inv := Sigma.desc fun x => Sigma.ι (fun x_1 => X x.fst) x.snd ≫ Sigma.ι (fun i => ∐ fun x => X i) x.fst,
+              hom_inv_id := ⋯, inv_hom_id := ⋯ } ≪≫
+            HasColimit.isoOfEquivalence
+              (Discrete.equivalence
+                {
+                  toFun := fun z =>
+                    { i := z.fst, t := Arrow.Hom.left ((equivShrink (Arrow.mk (f z.fst) ⟶ π)).symm z.snd),
+                      b := Arrow.Hom.right ((equivShrink (Arrow.mk (f z.fst) ⟶ π)).symm z.snd), w := ⋯ },
+                  invFun := fun x => ⟨x.i, (equivShrink (Arrow.mk (f x.i) ⟶ π)) (Arrow.homMk x.t x.b ⋯)⟩, left_inv := ⋯,
+                  right_inv := ⋯ })
+              (Discrete.natIso fun x => Iso.refl (X x.as.fst))).inv ≫
+        (sigmaObjIso (fun i => shrinkCoyoneda.{w, v, max u v}.obj (Opposite.op (Arrow.mk (f i))) ⋙ sigmaConst.obj (X i))
+              π).inv ≫
+          (∐ fun i => shrinkCoyoneda.{w, v, max u v}.obj (Opposite.op (Arrow.mk (f i))) ⋙ sigmaConst.obj (X i)).map τ ≫
+            (sigmaObjIso
+                  (fun i => shrinkCoyoneda.{w, v, max u v}.obj (Opposite.op (Arrow.mk (f i))) ⋙ sigmaConst.obj (X i))
+                  π').hom ≫
+              ({ hom := Sigma.desc fun i => Sigma.desc fun x => Sigma.ι (fun p => X p.fst) ⟨i, x⟩,
+                    inv :=
+                      Sigma.desc fun x => Sigma.ι (fun x_1 => X x.fst) x.snd ≫ Sigma.ι (fun i => ∐ fun x => X i) x.fst,
+                    hom_inv_id := ⋯, inv_hom_id := ⋯ } ≪≫
+                  HasColimit.isoOfEquivalence
+                    (Discrete.equivalence
+                      {
+                        toFun := fun z =>
+                          { i := z.fst, t := Arrow.Hom.left ((equivShrink (Arrow.mk (f z.fst) ⟶ π')).symm z.snd),
+                            b := Arrow.Hom.right ((equivShrink (Arrow.mk (f z.fst) ⟶ π')).symm z.snd), w := ⋯ },
+                        invFun := fun x => ⟨x.i, (equivShrink (Arrow.mk (f x.i) ⟶ π')) (Arrow.homMk x.t x.b ⋯)⟩,
+                        left_inv := ⋯, right_inv := ⋯ })
+                    (Discrete.natIso fun x => Iso.refl (X x.as.fst))).hom =
+    Sigma.ι (fun x => X x.i) { i := x.i, t := x.t ≫ Arrow.Hom.left τ, b := x.b ≫ Arrow.Hom.right τ, w := ⋯ }
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:288:59: warning: This simp argument is unused:
+  Sigma.whiskerEquiv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cellCoproductObjIso, cellCoproduct, squareRepresentable, squaresEquiv, squareCoproduct,
+    FunctorObjIndex.map, sigmaSigmaIso, Sigma.reindex, Iso.trans_inv, Iso.trans_hom, Category.assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

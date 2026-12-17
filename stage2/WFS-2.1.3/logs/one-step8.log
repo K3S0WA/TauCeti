@@ -1,0 +1,24 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:348:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.SmallObject.isCardinalAccessible_cellCoproduct`:
+  [Small.{w, w} ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Small.{w, w} ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:348:6: warning: Overlapping instance parameters in `isCardinalAccessible_cellCoproduct`:
+
+⚠️ `[LocallySmall.{w, v, u} C]` and `[IsCardinalAccessibleCategory C κ]` each imply `[LocallySmall.{w, v, u} C]`.
+💡️ Of these, `[LocallySmall.{w, v, u} C]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:362:6: warning: Overlapping instance parameters in `isCardinalAccessible_squareCoproduct`:
+
+⚠️ `[LocallySmall.{w, v, u} C]` and `[IsCardinalAccessibleCategory C κ]` each imply `[LocallySmall.{w, v, u} C]`.
+💡️ Of these, `[LocallySmall.{w, v, u} C]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:418:6: warning: Overlapping instance parameters in `isCardinalAccessible_oneStepCompLeft`:
+
+⚠️ `[LocallySmall.{w, v, u} C]` and `[IsCardinalAccessibleCategory C κ]` each imply `[LocallySmall.{w, v, u} C]`.
+💡️ Of these, `[LocallySmall.{w, v, u} C]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`

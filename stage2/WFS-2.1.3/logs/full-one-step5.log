@@ -1,0 +1,37 @@
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:441:4: error: Tactic `aesop` failed, failed to prove the goal after exhaustive search.
+Initial goal:
+  C : Type u
+  inst✝⁶ : Category.{v, u} C
+  ι : Type uι
+  inst✝⁵ : Small.{w, uι} ι
+  A B : ι → C
+  f : (i : ι) → A i ⟶ B i
+  inst✝⁴ : HasColimitsOfSize.{w, w, v, u} C
+  κ : Cardinal.{w}
+  inst✝³ : Fact κ.IsRegular
+  inst✝² : IsCardinalAccessibleCategory C κ
+  inst✝¹ : ∀ (i : ι), IsCardinalPresentable (A i) κ
+  inst✝ : ∀ (i : ι), IsCardinalPresentable (B i) κ
+  X✝ Y✝ : Arrow C
+  τ : X✝ ⟶ Y✝
+  ⊢ (functor f ⋙ Arrow.rightFunc).map τ ≫ (eqToIso ⋯).hom = (eqToIso ⋯).hom ≫ Arrow.rightFunc.map τ
+Remaining goals after safe rules:
+  C : Type u
+  inst : Category.{v, u} C
+  ι : Type uι
+  inst_1 : Small.{w, uι} ι
+  A B : ι → C
+  f : (i : ι) → A i ⟶ B i
+  inst_2 : HasColimitsOfSize.{w, w, v, u} C
+  κ : Cardinal.{w}
+  inst_3 : Fact κ.IsRegular
+  inst_4 : IsCardinalAccessibleCategory C κ
+  inst_5 : ∀ (i : ι), IsCardinalPresentable (A i) κ
+  inst_6 : ∀ (i : ι), IsCardinalPresentable (B i) κ
+  X Y : Arrow C
+  τ : X ⟶ Y
+  ⊢ Arrow.rightFunc.map (Arrow.homMk (functorMap f τ) (Arrow.Hom.right τ) ⋯) ≫ eqToHom ⋯ = eqToHom ⋯ ≫ Arrow.Hom.right τ
+.ultramath/smxrrypw2/m1/WFS-2.1.3/AccessibleMiddleObject.lean:495:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (((iterationFunctor I κ).obj j ⋙ functor I.homFamily) ⋙ Arrow.leftFunc).IsCardinalAccessible κ'
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
