@@ -1,26 +1,22 @@
-# Stage 2 Smith complete; AL/WFS batch active — 2026-12-17T14:50:58+00:00
+# Stage 2target ownership and current AL/WFS work — 2026-12-17T15:05:20+00:00
 
-## Final Smith result and verification
+## AL §1.1.1: taken by others
 
-Coproduct `ce35e5ec7b` and Smith `48aef34ecb` are pushed. Both are independently statement checked
-and final isolated verification now passed: precheck, caches, build 135s, test 40s, lint 298s,
-module-system, local-source and 142 axiom checks, all with zero violations.
-Receipt `24ba3e577499-20261217T144106-abs3f3mt/receipt.json` in the Tau Ceti verify cache. Its detached tree matched programme TauCeti at
-`0d544c44da`; that verification worktree can be removed. Smith is no longer blocked.
+`TauCeti/CategoryTheory/ObjectProperty/CardinalInd.lean` already implements all four target clauses
+and is in `programme` history as `c8ce5e1dee` (upstream PR #59460). We reused and verified this
+existing API on a concrete natural-number membership witness instead of creating a duplicate.
+The aggregate member audit and source STATEMENT/REPORT are stored in `stage2/AL-1.1.1/` only;
+do not integrate that theorem into TauCeti or claim a new target commit.
 
-## Current run `smxrof9ox`
+## Active targets
 
-- AL §1.1.1: directed colimits of a set of presentable objects, exact four clauses with canonical
-  factorization criterion and presentables/retracts.
-- WFS §2.1.3: existence of small-object FunctorialFactorizationData whose middle-object functor Z
-  is accessible.
-- Both have 400 steps/member and 12-hour limits, no competing open Intentions found.
-- No new target draft is accepted yet; no main build/checkout should happen during the run.
+- AL §1.1.2 (`smxrox4pk`): λ-chain existence and filtered-colimit preservation, regular λ≤κ.
+- WFS §2.1.3 (`smxrof9ox`): accessible middle-object functor for SOA-generated WFS.
+- Both are unaccepted. Smith is `48aef34ecb`; its final receipt is
+  `24ba3e577499-20261217T144106-abs3f3mt` in the Tau Ceti verify cache.
 
-## Next queues after this batch
+## Process checkpoint
 
-AL Layers 1,2,3,6 and §7.1.4 in dependency order, WFS §2.1.4/§3.1/§3.2, MC §4.1.1–§4.1.3.
-MC Layers 1–3, including already unblocked §2.1.2, can fill a batch. Continue rest AL/WFS then
-MC §4.2.3–§6.2. Use CohomologyOfGroups layers 1–8 when fewer A targets are ready.
-
-At this milestone recognition head `ec0f25b7` is already merged; no steering branch appeared.
+MISTAKES.md includes the duplicate-discovery lesson. Before every target, check current Mathlib,
+upstream TauCeti implementation and history, open PRs, and open Intentions. Then respect roadmap
+dependency order. No new target commit should be made for AL §1.1.1.
