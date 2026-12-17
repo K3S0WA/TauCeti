@@ -4,10 +4,11 @@ Scope base: b31dc62b2a489c8c1f7904e3002eea3556927c88
 Complete: True; ok: True; dirty: False
 Started: 2026-12-17T21:37:46Z; finished: 2026-12-17T21:43:35Z
 Toolchain: leanprover/lean4:v4.37.0; Mathlib: b19a33db3379b26e9dd8e640ee93c4f0548fca0a
-Repeated git diff --exit-code over these four paths returned no differences:
+Each listed path was checked to exist in both commits by git cat-file -e.
+A repeated git diff --exit-code over these four existing paths returned no differences:
 TauCeti/CategoryTheory/Inserter/Algebra.lean
 TauCeti/CategoryTheory/Endofunctor/Pointed.lean
-TauCeti/CategoryTheory/Presentable/AlgebraEqui fiers.lean
-TauCeti/CategoryTheory/Presentable/Equi fier.lean
+TauCeti/CategoryTheory/Presentable/AlgebraEquifiers.lean
+TauCeti/CategoryTheory/Presentable/Equifier.lean
 The first whole-programme verifier was rejected solely by the PR size cap; it is not a passing receipt.
 No whole-programme pass or external CI/reviewer verdict is claimed.
