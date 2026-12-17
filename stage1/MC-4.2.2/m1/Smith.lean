@@ -154,7 +154,13 @@ variable {α : Type w} [LinearOrder α] [SuccOrder α] [WellFoundedLT α] [Order
 variable {A B : α → C} (f : ∀ i, A i ⟶ B i) [HasCoproducts.{w} C]
 
 /-- The value of a single-transition chain on the `i`th factor. -/
-@[expose] def singleObj (i : α) (j : WithTop α) : C := if (i : WithTop α) < j then B i else A i
+@[expose, implicit_reducible] def singleObj (i : α) (j : WithTop α) : C := if (i : WithTop α) < j then B i else A i
+
+lemma singleObjTop (i : α) : singleObj (A := A) (B := B) i ⊤ = B i := by
+  simp [singleObj]
+
+lemma singleObjBot (i : α) : singleObj (A := A) (B := B) i ⊥ = A i := by
+  simp [singleObj]
 
 include f
 
@@ -185,7 +191,7 @@ lemma singleMap_of_not_lt {i : α} {j k : WithTop α} (h₁ : ¬(i : WithTop α)
   simp [singleMap, singleObj, h₁, h₂]
 
 /-- On the `i`th factor, replace `A i` by `B i` immediately after stage `i`. -/
-def single (i : α) : WithTop α ⥤ C where
+@[expose, implicit_reducible] def single (f : ∀ i, A i ⟶ B i) (i : α) : WithTop α ⥤ C where
   obj := singleObj (B := B) i
   map φ := singleMap (f := f) i (leOfHom φ)
   map_id j := by
@@ -209,17 +215,20 @@ def single (i : α) : WithTop α ⥤ C where
         · simp [singleMap, singleObj, hij, hik, hil]
 
 /-- The coproduct of the single-transition chains. -/
-def family : WithTop α ⥤ Discrete α ⥤ C where
-  obj j := Discrete.functor fun i ↦ (single (f := f) i).obj j
+@[expose, implicit_reducible] def family (f : ∀ i, A i ⟶ B i) : WithTop α ⥤ Discrete α ⥤ C where
+  obj j := Discrete.functor fun i ↦ singleObj (A := A) (B := B) i j
   map φ := Discrete.natTrans fun ⟨i⟩ ↦ (single (f := f) i).map φ
-  map_id j := by ext ⟨i⟩; simp
-  map_comp φ ψ := by ext ⟨i⟩; simp
+  map_id j := by ext ⟨i⟩; simp [single]
+  map_comp φ ψ := by ext ⟨i⟩; simp [single]
+
+private lemma family_map_app {j k : WithTop α} (φ : j ⟶ k) (i : α) :
+    ((family (f := f)).map φ).app (Discrete.mk i) = (single (f := f) i).map φ := by
+  change (single (f := f) i).map φ = (single (f := f) i).map φ
+  rfl
 
 /-- The transfinite chain of partial coproducts. -/
-noncomputable def chain : WithTop α ⥤ C := family (f := f) ⋙ colim
-
-lemma chain_obj (j : WithTop α) :
-    (chain (f := f)).obj j = ∐ fun i ↦ (single (f := f) i).obj j := (rfl)
+@[expose, implicit_reducible] noncomputable def chain (f : ∀ i, A i ⟶ B i) : WithTop α ⥤ C :=
+  family (f := f) ⋙ colim
 
 /-- A single-transition chain is continuous at a limit before its transition. -/
 noncomputable def singleIsColimitOfNotLt (i : α) (m : WithTop α) (hm : Order.IsSuccLimit m)
@@ -316,6 +325,7 @@ noncomputable instance : (family (f := f)).IsWellOrderContinuous where
   nonempty_isColimit m hm := ⟨by
     apply evaluationJointlyReflectsColimits
     rintro ⟨i⟩
+    change IsColimit ((Set.principalSegIio m).cocone (single (f := f) i))
     exact (single (f := f) i).isColimitOfIsWellOrderContinuous m hm⟩
 
 section
@@ -327,32 +337,162 @@ noncomputable instance : (chain (f := f)).IsWellOrderContinuous where
     ⟨isColimitOfPreserves colim ((family (f := f)).isColimitOfIsWellOrderContinuous m hm)⟩
 
 /-- The partial coproduct at the bottom is the coproduct of the sources. -/
-noncomputable def chainObjBotIso : (chain (f := f)).obj ⊥ ≅ ∐ A :=
-  eqToIso (by simp [chain, family, single, singleObj])
+noncomputable def chainObjBotIso : (chain (f := f)).obj ⊥ ≅ ∐ A := by
+  dsimp [chain, family]
+  exact Limits.Sigma.mapIso (fun i ↦ eqToIso (singleObjBot (A := A) i))
 
 /-- The partial coproduct at the top is the coproduct of the targets. -/
-noncomputable def chainObjTopIso : (chain (f := f)).obj ⊤ ≅ ∐ B :=
-  eqToIso (by simp [chain, family, single, singleObj])
+noncomputable def chainObjTopIso : (chain (f := f)).obj ⊤ ≅ ∐ B := by
+  dsimp [chain, family]
+  exact Limits.Sigma.mapIso (fun i ↦ eqToIso (singleObjTop (A := A) i))
 
-/-- The canonical cocone from partial coproducts to the coproduct of the targets. -/
-noncomputable def chainIncl : chain (f := f) ⟶ (Functor.const (WithTop α)).obj (∐ B) where
-  app j := colimit.desc _ (Cofan.mk _ fun i ↦ singleMap (f := f) i (show j ≤ ⊤ from le_top) ≫
-    eqToHom (by simp [singleObj]) ≫ Sigma.ι B i)
-  naturality {j k} φ := by
+/-- The terminal cocone, transported to the coproduct of the targets. -/
+noncomputable def chainIncl : chain (f := f) ⟶ (Functor.const (WithTop α)).obj (∐ B) :=
+  (coconeOfDiagramTerminal isTerminalTop (chain (f := f))).ι ≫
+    (Functor.const (WithTop α)).map (chainObjTopIso (f := f)).hom
+
+noncomputable def chainIsColimit : IsColimit (Cocone.mk (∐ B) (chainIncl (f := f))) :=
+  IsColimit.ofIsoColimit (colimitOfDiagramTerminal isTerminalTop (chain (f := f)))
+    (Cocone.ext (chainObjTopIso (f := f)) (fun _ ↦ rfl))
+
+lemma chainObjBotIso_inv_comp_chainIncl_app_bot :
+    (chainObjBotIso (f := f)).inv ≫ (chainIncl (f := f)).app ⊥ = Limits.Sigma.map f := by
+  apply colimit.hom_ext
+  rintro ⟨i⟩
+  dsimp [chainIncl, chainObjBotIso, chainObjTopIso, chain]
+  rw [family_map_app]
+  simp [chain, family, single, singleMap, singleObj, eqToIso, Category.assoc]
+  erw [eqToHom_trans_assoc]
+
+lemma singleObj_before_self (a : α) : singleObj (A := A) (B := B) a (a : WithTop α) = A a := by
+  simp [singleObj]
+
+lemma singleObj_succ_self (a : α) :
+    singleObj (A := A) (B := B) a (Order.succ (a : WithTop α)) = B a := by
+  have ha : ¬IsMax (a : WithTop α) := not_isMax_iff.2 ⟨⊤, WithTop.coe_lt_top a⟩
+  simp [singleObj, Order.lt_succ_of_not_isMax ha]
+
+lemma singleObj_succ_of_ne (i a : α) (h : i ≠ a) :
+    singleObj (A := A) (B := B) i (Order.succ (a : WithTop α)) =
+      singleObj (A := A) (B := B) i (a : WithTop α) := by
+  have ha : ¬IsMax (a : WithTop α) := not_isMax_iff.2 ⟨⊤, WithTop.coe_lt_top a⟩
+  have hia : (i : WithTop α) ≠ (a : WithTop α) := by simpa using h
+  by_cases hi : (i : WithTop α) < (a : WithTop α)
+  · have hs := lt_of_lt_of_le hi (Order.le_succ (a : WithTop α))
+    simp [singleObj, hi, hs]
+  · have hai : (a : WithTop α) < (i : WithTop α) := lt_of_le_of_ne (le_of_not_gt hi) hia.symm
+    have hle : ¬(i : WithTop α) ≤ (a : WithTop α) := not_le_of_gt hai
+    have hs : ¬(i : WithTop α) < Order.succ (a : WithTop α) := by
+      rw [Order.lt_succ_iff_of_not_isMax ha]
+      exact hle
+    simp [singleObj, hi, hs]
+
+lemma singleMap_succ_self (a : α) :
+    singleMap (A := A) (f := f) a (Order.le_succ (a : WithTop α)) =
+      eqToHom (singleObj_before_self (f := f) a) ≫ f a ≫ eqToHom (singleObj_succ_self (f := f) a).symm := by
+  exact singleMap_transition (f := f) (lt_irrefl _)
+    (Order.lt_succ_of_not_isMax (by simp)) (Order.le_succ _)
+
+lemma singleMap_succ_of_ne (i a : α) (h : i ≠ a) :
+    singleMap (A := A) (f := f) i (Order.le_succ (a : WithTop α)) =
+      eqToHom (singleObj_succ_of_ne (f := f) i a h).symm := by
+  by_cases hi : (i : WithTop α) < (a : WithTop α)
+  · have hs := lt_of_lt_of_le hi (Order.le_succ (a : WithTop α))
+    exact singleMap_of_lt (f := f) hi hs _
+  · have hai : (a : WithTop α) < (i : WithTop α) :=
+      lt_of_le_of_ne (le_of_not_gt hi) (by simpa using h.symm)
+    apply singleMap_of_not_lt (f := f) hi
+    have ha : ¬IsMax (a : WithTop α) := not_isMax_iff.2 ⟨⊤, WithTop.coe_lt_top a⟩
+    rw [Order.lt_succ_iff_of_not_isMax ha]
+    exact not_le_of_gt hai
+
+/-- Each successor of the partial coproduct chain is a pushout of its next basic map. -/
+private lemma isPushoutChainMapSucc (a : α) :
+    IsPushout
+      (eqToHom (singleObj_before_self (f := f) a).symm ≫
+        colimit.ι ((family (f := f)).obj (a : WithTop α)) (Discrete.mk a)) (f a)
+      ((chain (f := f)).map (homOfLE (Order.le_succ (a : WithTop α))))
+      (eqToHom (singleObj_succ_self (f := f) a).symm ≫
+        colimit.ι ((family (f := f)).obj (Order.succ (a : WithTop α))) (Discrete.mk a)) := by
+  let top := eqToHom (singleObj_before_self (f := f) a).symm ≫
+    colimit.ι ((family (f := f)).obj (a : WithTop α)) (Discrete.mk a)
+  let next := (chain (f := f)).map (homOfLE (Order.le_succ (a : WithTop α)))
+  let bottom := eqToHom (singleObj_succ_self (f := f) a).symm ≫
+    colimit.ι ((family (f := f)).obj (Order.succ (a : WithTop α))) (Discrete.mk a)
+  let desc (s : PushoutCocone top (f a)) : (chain (f := f)).obj (Order.succ (a : WithTop α)) ⟶ s.pt :=
+    colimit.desc _ (Cofan.mk s.pt fun i ↦ if h : i = a then by
+      subst i
+      exact eqToHom (singleObj_succ_self (f := f) a) ≫ s.inr
+    else
+      eqToHom (singleObj_succ_of_ne (f := f) i a h) ≫
+        colimit.ι ((family (f := f)).obj (a : WithTop α)) (Discrete.mk i) ≫ s.inl)
+  have fac : ∀ s : PushoutCocone top (f a), next ≫ desc s = s.inl ∧ bottom ≫ desc s = s.inr := by
+    intro s
+    constructor
+    · apply colimit.hom_ext
+      rintro ⟨i⟩
+      dsimp [next, chain]
+      erw [ι_colimMap_assoc]
+      erw [colimit.ι_desc]
+      rw [family_map_app]
+      by_cases h : i = a
+      · subst i
+        change singleMap (f := f) a (Order.le_succ (a : WithTop α)) ≫ _ = _
+        rw [singleMap_succ_self (f := f)]
+        dsimp [desc]
+        simp only [dif_pos]
+        simp only [Cofan.mk_ι_app, Category.assoc]
+        erw [eqToHom_trans_assoc]
+        have hs := congrArg (fun t ↦ eqToHom (singleObj_before_self (f := f) a) ≫ t)
+          s.condition
+        simpa only [top, Category.assoc, eqToHom_trans_assoc] using hs
+      · change singleMap (f := f) i (Order.le_succ (a : WithTop α)) ≫ _ = _
+        rw [singleMap_succ_of_ne (f := f) i a h]
+        dsimp [desc]
+        simp only [dif_neg h]
+        simp only [Cofan.mk_ι_app, Category.assoc]
+        erw [eqToHom_trans_assoc]
+    · dsimp [bottom, desc]
+      erw [Category.assoc]
+      erw [colimit.ι_desc]
+      simp only [dif_pos]
+      simp only [Cofan.mk_ι_app, Category.assoc]
+      erw [eqToHom_trans_assoc]
+      simp
+  have w : top ≫ next = f a ≫ bottom := by
+    dsimp [top, next, bottom, chain]
+    erw [Category.assoc]
+    erw [ι_colimMap]
+    rw [family_map_app]
+    change eqToHom (singleObj_before_self (f := f) a).symm ≫
+      singleMap (f := f) a (Order.le_succ (a : WithTop α)) ≫ _ = _
+    rw [singleMap_succ_self (f := f)]
+    erw [Category.assoc, eqToHom_trans_assoc, Category.id_comp]
+    simp
+  refine { w := w, isColimit' := ⟨PushoutCocone.IsColimit.mk w (fun s ↦ desc s)
+    (fun s ↦ (fac s).1) (fun s ↦ (fac s).2) ?_⟩ }
+  · intro s z hz₁ hz₂
     apply colimit.hom_ext
     rintro ⟨i⟩
-    simp only [singleObj]
-    rw [ι_colimMap_assoc]
-    simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.comp_id,
-      colimit.ι_desc, colimit.ι_desc_assoc, NatTrans.comp_app, Discrete.natTrans_app,
-      Category.assoc]
-    exact congrArg (fun t ↦ t ≫ eqToHom (show singleObj (B := B) i ⊤ = B i by
-        simp [singleObj]) ≫ Sigma.ι B i) ((single (f := f) i).map_comp φ (homOfLE le_top)).symm
+    by_cases h : i = a
+    · subst i
+      have hz := congrArg (fun t ↦ eqToHom (singleObj_succ_self (f := f) a) ≫ t)
+        (hz₂.trans (fac s).2.symm)
+      dsimp [bottom] at hz
+      erw [Category.assoc, eqToHom_trans_assoc, Category.id_comp] at hz
+      simpa using hz
+    · have hz' := congrArg (fun t ↦ colimit.ι ((family (f := f)).obj (a : WithTop α))
+          (Discrete.mk i) ≫ t) hz₁
+      erw [ι_colimMap_assoc] at hz'
+      rw [family_map_app] at hz'
+      change singleMap (f := f) i (Order.le_succ (a : WithTop α)) ≫ _ = _ at hz'
+      rw [singleMap_succ_of_ne (f := f) i a h] at hz'
+      erw [colimit.ι_desc]
+      simpa [desc, h, Category.assoc, eqToHom_trans_assoc] using hz'
 
 end
 
-#check ι_colimMap
-#check ι_colimMap_assoc
+#check PushoutCocone.IsColimit.mk
 
 end CoproductSaturation
 

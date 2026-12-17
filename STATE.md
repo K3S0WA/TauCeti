@@ -1,33 +1,26 @@
-# Stage 1 recovery state — 2026-12-17T11:35:01+00:00
+# Stage 1 recovery state — 2026-12-17T12:07:59+00:00
 
-## Smith drafts and exact current blocker
+## Active and ended Smith routes
 
-Run `smxrfwxxq` remains active. Newest drafts are under `stage1/MC-4.2.2/`; none is adjudicated as
-Smith's theorem.
+Run `smxrfwxxq` remains active only in m1. Files under `stage1/MC-4.2.2/` are recovery drafts.
 
-- m2 submitted a BLOCKED conditional assembly, which I rejected rather than accept as complete.
-  `exists_isSmall_isDenseBetween` constructs small J with `J ≤ I.rlp.llp ⊓ W` and per-square density;
-  its independent pinned Lean and four axiom reports passed. `exists_smithModelData` additionally
-  assumes `IsStableUnderCoproducts (I.rlp.llp ⊓ W)`, forbidden for the final exact signature.
-- m2 continues once with the precise blocker. Its direct lifting reduction avoids Beke Lemma 1.8 and
-  is useful. No `exists_modelCategory_of_smith` has been accepted.
-- m1 continues direct Beke. Its `Smith.lean` now includes `CoproductSaturation`, a partial-coproduct
-  chain based on single-transition chains over WithTop α and colimits. It is unfinished and has not
-  been accepted as proving the missing coproduct-closure instance.
-- The other API follow-up remains: add a public elimination/factorization lemma for
-  SolutionSetConditionAt so downstream users need neither unfolding nor `import all`. The earlier
-  full verification receipt predates this finding and does not validate that downstream use.
+- m1 (`m1/Smith.lean`, 498 lines at backup) continues direct Beke and is proving
+  `isPushoutChainMapSucc`, followed by identification of the chain's transfinite composite.
+- m2's continuation ended without a solution; d3 is abandoned. Its `Smith.lean` (561 lines) has a
+  compiled continuous CoproductSaturation chain and Sigma.mapIso bottom/top isomorphisms. The exact
+  remaining steps are successor IsPushout and Sigma.map/transfinite-composition identification.
+- The older rejected conditional assembly is embedded in m2's file and is NOT proof of Smith.
+  Its only additional hypothesis is still `IsStableUnderCoproducts (I.rlp.llp ⊓ W)`.
+- SolutionSetConditionAt still needs its public elimination/factorization API in a separate later
+  commit; member files currently use `import all` only as a temporary module-system workaround.
 
-## Prior verified batch
+## Prior checks and next actions
 
-WFS §1.1.1, MC §2.1.1, WFS §2.1.1 (local NOT FOR SUBMISSION), WFS §2.1.2, MC §4.2.1 remain built
-and independently statement checked. Complete receipt `7d2d391bb5d6-20261217T104246-ogci9svw`
-passed precheck, caches, build, test and lint on their exact TauCeti tree before the new API finding.
+The five prerequisite targets remain statement checked and covered by complete receipt
+`7d2d391bb5d6-20261217T104246-ogci9svw`; that receipt does not cover the new Smith/API work.
 
-## Next actions
-
-1. Review any new coproduct proof mathematically, especially identities, continuity, and the bottom
-   and top isomorphisms. Reject hidden extra hypotheses or an unfinished colimit/cast argument.
-2. Preserve new drafts and exact obstacle reports hourly. After the run, repair the MC §4.2.1
-   elimination API in a separate target-named commit and rerun downstream checks.
-3. Only after exact Smith proof + statement check + fresh scoped verification should Stage 1 stop.
+1. Read both chain implementations before reusing them: m2 documents what compiled, but neither
+   member completed the successor pushout and final transfinite identification.
+2. Check identities, continuity, bottom/top universal properties, and coproduct indexing explicitly.
+3. Keep hourly backups. Do not edit old prerequisite modules while m1 is active. Only after exact
+   Smith acceptance, statement checking, API repair and fresh verification should Stage 1 finish.

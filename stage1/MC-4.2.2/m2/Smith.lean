@@ -220,6 +220,300 @@ theorem exists_isSmall_isDenseBetween [IsLocallyPresentable.{w} C]
 
 end SmithConstruction
 
+namespace CoproductSaturation
+
+variable {α : Type w} [LinearOrder α] [SuccOrder α] [WellFoundedLT α] [OrderBot α]
+variable {A B : α → C} (f : ∀ i, A i ⟶ B i) [HasCoproducts.{w} C]
+
+/-- The value of a single-transition chain on the `i`th factor. -/
+@[expose] def singleObj (i : α) (j : WithTop α) : C := if (i : WithTop α) < j then B i else A i
+
+lemma singleObjTop (i : α) : singleObj (A := A) (B := B) i ⊤ = B i := by
+  simp [singleObj]
+
+@[simp]
+lemma singleObjBot (i : α) : singleObj (A := A) (B := B) i ⊥ = A i := by
+  simp [singleObj, not_lt_of_ge bot_le]
+
+lemma singleObj_succ_of_ne (i k : α) (h : k ≠ i) :
+    singleObj (A := A) (B := B) k (Order.succ (i : WithTop α)) =
+      singleObj (A := A) (B := B) k (i : WithTop α) := by
+  by_cases hki : (k : WithTop α) < (i : WithTop α)
+  · have hks : (k : WithTop α) < Order.succ (i : WithTop α) :=
+      hki.trans_le (Order.le_succ _)
+    simp [singleObj, hki, hks]
+  · have hks : ¬(k : WithTop α) < Order.succ (i : WithTop α) := by
+      intro hk
+      have hle : (k : WithTop α) ≤ (i : WithTop α) :=
+        (Order.lt_succ_iff_of_not_isMax (by simp)).1 hk
+      exact hki (lt_of_le_of_ne hle (by exact_mod_cast h))
+    simp [singleObj, hki, hks]
+
+include f
+
+/-- The transition map on the `i`th factor. -/
+def singleMap (i : α) {j k : WithTop α} (h : j ≤ k) :
+    singleObj (A := A) (B := B) i j ⟶ singleObj (A := A) (B := B) i k := by
+  dsimp [singleObj]
+  split_ifs with h₁ h₂
+  · exact 𝟙 _
+  · exact (h₂ (h₁.trans_le h)).elim
+  · exact f i
+  · exact 𝟙 _
+
+lemma singleMap_of_lt {i : α} {j k : WithTop α} (h₁ : (i : WithTop α) < j)
+    (h₂ : (i : WithTop α) < k) (h : j ≤ k) :
+    singleMap (A := A) (f := f) i h = eqToHom (by simp [singleObj, h₁, h₂]) := by
+  simp [singleMap, singleObj, h₁, h₂]
+
+lemma singleMap_transition {i : α} {j k : WithTop α} (h₁ : ¬(i : WithTop α) < j)
+    (h₂ : (i : WithTop α) < k) (h : j ≤ k) :
+    singleMap (A := A) (f := f) i h =
+      eqToHom (if_neg h₁) ≫ f i ≫ eqToHom (if_pos h₂).symm := by
+  simp [singleMap, singleObj, h₁, h₂]
+
+lemma singleMap_of_not_lt {i : α} {j k : WithTop α} (h₁ : ¬(i : WithTop α) < j)
+    (h₂ : ¬(i : WithTop α) < k) (h : j ≤ k) :
+    singleMap (A := A) (f := f) i h = eqToHom (by simp [singleObj, h₁, h₂]) := by
+  simp [singleMap, singleObj, h₁, h₂]
+
+/-- On the `i`th factor, replace `A i` by `B i` immediately after stage `i`. -/
+@[expose] def single (i : α) : WithTop α ⥤ C where
+  obj := singleObj (B := B) i
+  map φ := singleMap (f := f) i (leOfHom φ)
+  map_id j := by
+    by_cases h : (i : WithTop α) < j
+    · rw [singleMap_of_lt (f := f) h h]
+      simp
+    · rw [singleMap_of_not_lt (f := f) h h]
+      simp
+  map_comp {j k l} φ ψ := by
+    have h₁ := leOfHom φ
+    have h₂ := leOfHom ψ
+    by_cases hij : (i : WithTop α) < j
+    · have hik := hij.trans_le h₁
+      have hil := hik.trans_le h₂
+      simp [singleMap, singleObj, hij, hik, hil]
+    · by_cases hik : (i : WithTop α) < k
+      · have hil := hik.trans_le h₂
+        simp [singleMap, singleObj, hij, hik, hil]
+      · by_cases hil : (i : WithTop α) < l
+        · simp [singleMap, singleObj, hij, hik, hil]
+        · simp [singleMap, singleObj, hij, hik, hil]
+
+/-- The coproduct of the single-transition chains. -/
+@[expose] def family : WithTop α ⥤ Discrete α ⥤ C where
+  obj j := Discrete.functor fun i ↦ (single (f := f) i).obj j
+  map φ := Discrete.natTrans fun ⟨i⟩ ↦ (single (f := f) i).map φ
+  map_id j := by ext ⟨i⟩; simp
+  map_comp φ ψ := by ext ⟨i⟩; simp
+
+noncomputable local instance hasColimitSingle (j : WithTop α) :
+    HasColimit (Discrete.functor fun i ↦ (single (f := f) i).obj j) :=
+  inferInstanceAs (HasColimit ((family (f := f)).obj j))
+
+/-- The transfinite chain of partial coproducts. -/
+@[expose] noncomputable def chain : WithTop α ⥤ C := family (f := f) ⋙ colim
+
+lemma chain_obj (j : WithTop α) :
+    (chain (f := f)).obj j = ∐ fun i ↦ (single (f := f) i).obj j := (rfl)
+
+/-- A single-transition chain is continuous at a limit before its transition. -/
+noncomputable def singleIsColimitOfNotLt (i : α) (m : WithTop α) (hm : Order.IsSuccLimit m)
+    (h : ¬(i : WithTop α) < m) :
+    IsColimit ((Set.principalSegIio m).cocone (single (f := f) i)) := by
+  let j₀ : Set.Iio m := ⟨⊥, Order.IsSuccLimit.bot_lt hm⟩
+  let c := (Set.principalSegIio m).cocone (single (f := f) i)
+  have hi₀ : ¬(i : WithTop α) < (j₀ : WithTop α) := by simp [j₀]
+  haveI : IsIso (c.ι.app j₀) := by
+    change IsIso (singleMap (f := f) i (show (⊥ : WithTop α) ≤ m from bot_le))
+    rw [singleMap_of_not_lt (f := f) hi₀ h]
+    infer_instance
+  let desc (s : Cocone ((Set.principalSegIio m).monotone.functor ⋙ single (f := f) i)) :=
+    inv (c.ι.app j₀) ≫ s.ι.app j₀
+  have fac : ∀ (s : Cocone ((Set.principalSegIio m).monotone.functor ⋙ single (f := f) i))
+      (j : Set.Iio m), c.ι.app j ≫ desc s = s.ι.app j := by
+    intro s j
+    have hj : (j₀ : WithTop α) ≤ (j : WithTop α) := bot_le
+    let φ : j₀ ⟶ j := homOfLE hj
+    have hjm : ¬(i : WithTop α) < (j : WithTop α) :=
+      fun hij ↦ h (hij.trans j.property)
+    haveI : IsIso (((Set.principalSegIio m).monotone.functor ⋙
+        single (f := f) i).map φ) := by
+      change IsIso (singleMap (f := f) i hj)
+      rw [singleMap_of_not_lt (f := f) hi₀ hjm]
+      infer_instance
+    haveI : IsIso (c.ι.app j) := by
+      change IsIso (singleMap (f := f) i (le_of_lt j.property))
+      rw [singleMap_of_not_lt (f := f) hjm h]
+      infer_instance
+    have hs := s.w φ
+    have hc := c.w φ
+    dsimp [desc]
+    simp only [← hs, ← hc, IsIso.inv_comp, Category.assoc, IsIso.hom_inv_id_assoc,
+      IsIso.inv_hom_id_assoc]
+  refine ⟨desc, fac, ?_⟩
+  intro s z hz
+  rw [← cancel_epi (c.ι.app j₀)]
+  exact (hz j₀).trans (fac s j₀).symm
+
+/-- A single-transition chain is continuous at a limit after its transition. -/
+noncomputable def singleIsColimitOfLt (i : α) (m : WithTop α) (hm : Order.IsSuccLimit m)
+    (h : (i : WithTop α) < m) :
+    IsColimit ((Set.principalSegIio m).cocone (single (f := f) i)) := by
+  let j₀ : Set.Iio m := ⟨Order.succ i, (Order.IsSuccLimit.succ_lt_iff hm).2 h⟩
+  let c := (Set.principalSegIio m).cocone (single (f := f) i)
+  have hi₀ : (i : WithTop α) < (j₀ : WithTop α) :=
+    Order.lt_succ_of_not_isMax (by simp)
+  haveI : IsIso (c.ι.app j₀) := by
+    change IsIso (singleMap (f := f) i (le_of_lt j₀.property))
+    rw [singleMap_of_lt (f := f) hi₀ h]
+    infer_instance
+  let desc (s : Cocone ((Set.principalSegIio m).monotone.functor ⋙ single (f := f) i)) :=
+    inv (c.ι.app j₀) ≫ s.ι.app j₀
+  have fac : ∀ (s : Cocone ((Set.principalSegIio m).monotone.functor ⋙ single (f := f) i))
+      (j : Set.Iio m), c.ι.app j ≫ desc s = s.ι.app j := by
+    intro s j
+    rcases le_total j j₀ with hj | hj
+    · let φ : j ⟶ j₀ := homOfLE hj
+      have hs := s.w φ
+      have hc := c.w φ
+      dsimp [desc]
+      rw [← hc]
+      simp only [Category.assoc, IsIso.hom_inv_id_assoc]
+      exact hs
+    · have hji : (i : WithTop α) < (j : WithTop α) := hi₀.trans_le hj
+      let φ : j₀ ⟶ j := homOfLE hj
+      haveI : IsIso (((Set.principalSegIio m).monotone.functor ⋙
+          single (f := f) i).map φ) := by
+        change IsIso (singleMap (f := f) i hj)
+        rw [singleMap_of_lt (f := f) hi₀ hji]
+        infer_instance
+      haveI : IsIso (c.ι.app j) := by
+        change IsIso (singleMap (f := f) i (le_of_lt j.property))
+        rw [singleMap_of_lt (f := f) hji h]
+        infer_instance
+      have hs := s.w φ
+      have hc := c.w φ
+      dsimp [desc]
+      simp only [← hs, ← hc, IsIso.inv_comp, Category.assoc, IsIso.hom_inv_id_assoc,
+        IsIso.inv_hom_id_assoc]
+  refine ⟨desc, fac, ?_⟩
+  intro s z hz
+  rw [← cancel_epi (c.ι.app j₀)]
+  exact (hz j₀).trans (fac s j₀).symm
+
+noncomputable instance (i : α) : (single (f := f) i).IsWellOrderContinuous where
+  nonempty_isColimit m hm := ⟨by
+    by_cases h : (i : WithTop α) < m
+    · exact singleIsColimitOfLt (f := f) i m hm h
+    · exact singleIsColimitOfNotLt (f := f) i m hm h⟩
+
+noncomputable instance : (family (f := f)).IsWellOrderContinuous where
+  nonempty_isColimit m hm := ⟨by
+    apply evaluationJointlyReflectsColimits
+    rintro ⟨i⟩
+    exact (single (f := f) i).isColimitOfIsWellOrderContinuous m hm⟩
+
+section
+
+variable [HasIterationOfShape (WithTop α) C]
+
+noncomputable instance : (chain (f := f)).IsWellOrderContinuous where
+  nonempty_isColimit m hm :=
+    ⟨isColimitOfPreserves colim ((family (f := f)).isColimitOfIsWellOrderContinuous m hm)⟩
+
+/-- The partial coproduct at the bottom is the coproduct of the sources. -/
+noncomputable def chainObjBotIso : (chain (f := f)).obj ⊥ ≅ ∐ A :=
+  Sigma.mapIso (fun i ↦ eqToIso (singleObjBot (A := A) (B := B) i))
+
+/-- The partial coproduct at the top is the coproduct of the targets. -/
+noncomputable def chainObjTopIso : (chain (f := f)).obj ⊤ ≅ ∐ B :=
+  Sigma.mapIso (fun i ↦ eqToIso (singleObjTop (A := A) (B := B) i))
+
+/-- Inclusion of a source summand at the stage before its transition. -/
+noncomputable def chainSourceι (i : α) :
+    A i ⟶ colimit ((family (f := f)).obj (i : WithTop α)) :=
+  eqToHom (show A i = ((family (f := f)).obj (i : WithTop α)).obj ⟨i⟩ by
+    simp [family, single, singleObj]) ≫ colimit.ι ((family (f := f)).obj (i : WithTop α)) ⟨i⟩
+
+/-- Inclusion of a target summand at the stage after its transition. -/
+noncomputable def chainTargetι (i : α) :
+    B i ⟶ colimit ((family (f := f)).obj (Order.succ (i : WithTop α))) :=
+  eqToHom (show B i = ((family (f := f)).obj (Order.succ (i : WithTop α))).obj ⟨i⟩ by
+    simp [family, single, singleObj]) ≫
+    colimit.ι ((family (f := f)).obj (Order.succ (i : WithTop α))) ⟨i⟩
+
+@[reassoc]
+lemma chain_map_ι (i : α) :
+    colimit.ι ((family (f := f)).obj (i : WithTop α)) ⟨i⟩ ≫
+        colimMap ((family (f := f)).map (homOfLE (Order.le_succ (i : WithTop α)))) =
+      (single (f := f) i).map (homOfLE (Order.le_succ (i : WithTop α))) ≫
+        colimit.ι ((family (f := f)).obj (Order.succ (i : WithTop α))) ⟨i⟩ := by
+  exact ι_colimMap ((family (f := f)).map (homOfLE (Order.le_succ (i : WithTop α)))) ⟨i⟩
+
+/-- The source inclusion followed by the source transport back to `A i` is the identity. -/
+lemma chainSourceι_toHom (i : α) :
+    eqToHom (show A i = ((family (f := f)).obj (i : WithTop α)).obj ⟨i⟩ by
+        simp [family, single, singleObj]) ≫
+      eqToHom (show ((family (f := f)).obj (i : WithTop α)).obj ⟨i⟩ = A i by
+        simp [family, single, singleObj]) = 𝟙 (A i) := by
+  simp only [eqToHom_trans, eqToHom_refl]
+
+/-- The square presenting a single transition as a pushout commutes. -/
+@[reassoc]
+lemma chain_step_comm (i : α) :
+    f i ≫ chainTargetι (f := f) i = chainSourceι (f := f) i ≫
+      colimMap ((family (f := f)).map (homOfLE (Order.le_succ (i : WithTop α)))) := by
+  dsimp [chainTargetι, chainSourceι]
+  simp only [Category.assoc]
+  erw [chain_map_ι]
+  dsimp only [family]
+  simp only [single]
+  erw [singleMap_transition (f := f) (by simp) (by simp)]
+  erw [← Category.assoc]
+  erw [eqToHom_trans]
+  erw [eqToHom_refl]
+  rw [Category.id_comp]
+
+/-- Descent for the pushout presentation of a single-transition step. -/
+noncomputable def chainTargetDesc (i : α) {Z : C} (x : B i ⟶ Z)
+    (y : colimit ((family (f := f)).obj (i : WithTop α)) ⟶ Z) :
+    colimit ((family (f := f)).obj (Order.succ (i : WithTop α))) ⟶ Z := by
+  classical
+  refine colimit.desc _ (Cofan.mk _ fun k ↦ ?_)
+  by_cases h : k = i
+  · exact eqToHom (by subst k; simp [single, singleObj]) ≫ x
+  · exact eqToHom (singleObj_succ_of_ne (A := A) (B := B) i k h) ≫
+      colimit.ι ((family (f := f)).obj (i : WithTop α)) ⟨k⟩ ≫ y
+
+/-- The canonical cocone from partial coproducts to the coproduct of the targets. -/
+noncomputable def chainTerminalIncl : chain (f := f) ⟶ (Functor.const (WithTop α)).obj (∐ B) where
+  app j := (chain (f := f)).map (homOfLE le_top) ≫ chainObjTopIso (f := f).hom
+  naturality {j k} φ := by
+    dsimp
+    simp only [← Category.assoc, ← (chain (f := f)).map_comp, Category.comp_id]
+    rfl
+
+@[reassoc]
+lemma chainObjBotIso_inv_ι (i : α) :
+    Sigma.ι A i ≫ (chainObjBotIso (f := f)).inv =
+      eqToHom (by simp [chain, family, single, singleObj]) ≫
+        colimit.ι ((family (f := f)).obj ⊥) ⟨i⟩ := by
+  dsimp [chainObjBotIso, family]
+  exact Sigma.ι_mapIso_inv _ i
+
+@[reassoc]
+lemma chainObjTopIso_hom_ι (i : α) :
+    colimit.ι ((family (f := f)).obj ⊤) ⟨i⟩ ≫ (chainObjTopIso (f := f)).hom =
+      eqToHom (by simp [chain, family, single, singleObj]) ≫ Sigma.ι B i := by
+  dsimp [chainObjTopIso, family]
+  exact Sigma.ι_mapIso_hom _ i
+
+end
+
+end CoproductSaturation
+
 /-- The lifting closure of a small class is contained in any class which is closed under
 retracts, pushouts, coproducts, and transfinite compositions. -/
 lemma llp_rlp_le_of_le_of_isStable (J K : MorphismProperty C)
