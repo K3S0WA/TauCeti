@@ -1,0 +1,50 @@
+scope: scoped: against 065d36b321dbe968ff5cf845f6f55a8cce0ac8b9
+check-imports: all local imports exist and no forbidden imports in 73180 exact-candidate source(s)
+diff size: +2450 / -0 across 12 files against 065d36b321dbe968ff5cf845f6f55a8cce0ac8b9
+local-sources: PASS
+check-expired-mathlib-shims: 55 tracked files, 0 with available replacements (0 blocking)
+header-style: all 12 TauCeti source file(s) have conforming headers.
+lint-dot-notation: checking the 12 changed module(s) only
+lint-dot-notation: parsed context for 0 Mathlib and 2 TauCeti new source contents
+lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+local-lint: checked 12 changed module(s), 301 declarations; 32 documentation checks; 0 docstring terms; 13 environment linters
+simpNF CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram_map: Left-hand side simplifies from
+  @DFunLike.coe
+    (TypeCat.Fun (CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.obj A n)
+      (CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.obj B n))
+    ((fun X => X) (CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.obj A n))
+    (fun x => (fun X => X) (CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.obj B n)) TypeCat.instFunLikeFun
+    (CategoryTheory.ConcreteCategory.hom (CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.map f n)) x
+to
+  @DFunLike.coe (TypeCat.Fun { _x // n ∈ ↑A } { _x // n ∈ ↑B }) { _x // n ∈ ↑A } (fun x => { _x // n ∈ ↑B })
+    TypeCat.instFunLikeFun
+    (CategoryTheory.ConcreteCategory.hom (CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.map f n)) x
+using
+  dsimp only [*, CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram_obj]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.AlephZeroCounterexample.finiteSupportCocone_ι_app: Left-hand side simplifies from
+  @DFunLike.coe
+    (TypeCat.Fun (CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.obj A n)
+      (((CategoryTheory.Functor.const (HasCardinalLT.Set ℕ Cardinal.aleph0)).obj
+            CategoryTheory.AlephZeroCounterexample.finiteSupportCocone.pt).obj
+        A n))
+    ((fun X => X) (CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.obj A n))
+    (fun x =>
+      (fun X => X)
+        (((CategoryTheory.Functor.const (HasCardinalLT.Set ℕ Cardinal.aleph0)).obj
+              CategoryTheory.AlephZeroCounterexample.finiteSupportCocone.pt).obj
+          A n))
+    TypeCat.instFunLikeFun
+    (CategoryTheory.ConcreteCategory.hom (CategoryTheory.AlephZeroCounterexample.finiteSupportCocone.ι.app A n)) x
+to
+  @DFunLike.coe (TypeCat.Fun { _x // n ∈ ↑A } PUnit.{1}) { _x // n ∈ ↑A } (fun x => PUnit.{1}) TypeCat.instFunLikeFun
+    (CategoryTheory.ConcreteCategory.hom (CategoryTheory.AlephZeroCounterexample.finiteSupportCocone.ι.app A n)) x
+using
+  dsimp only [*,
+   CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram_obj,
+   CategoryTheory.Functor.const_obj_obj,
+   CategoryTheory.AlephZeroCounterexample.finiteSupportCocone_pt]
+Try to change the left-hand side to the simplified term!
+unaccounted nolint: defsWithUnderscore CategoryTheory.MorphismProperty.llp_rlpFactorizationData
+unaccounted nolint: simpNF CategoryTheory.SmallObject.ι_cellCoproductObjIso_hom_assoc
+unaccounted nolint: simpNF CategoryTheory.SmallObject.ι_cellCoproductObjIso_hom

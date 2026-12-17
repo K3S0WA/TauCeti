@@ -265,7 +265,7 @@ attribute [local instance] Cardinal.fact_isRegular_aleph0
 @[simp] lemma finiteSupportDiagram_obj (A : HasCardinalLT.Set ℕ Cardinal.aleph0.{0}) (n : ℕ) :
     finiteSupportDiagram.obj A n = { _x : PUnit.{1} // n ∈ A.val } := rfl
 
-@[simp] lemma finiteSupportDiagram_map {A B : HasCardinalLT.Set ℕ Cardinal.aleph0.{0}}
+lemma finiteSupportDiagram_map {A B : HasCardinalLT.Set ℕ Cardinal.aleph0.{0}}
     (f : A ⟶ B) (n : ℕ) (x : { _x : PUnit.{1} // n ∈ A.val }) :
     finiteSupportDiagram.map f n x = ⟨x.val, f.le x.property⟩ := rfl
 
@@ -285,7 +285,7 @@ attribute [local instance] Cardinal.fact_isRegular_aleph0
 
 @[simp] lemma finiteSupportCocone_pt (n : ℕ) : finiteSupportCocone.pt n = PUnit := rfl
 
-@[simp] lemma finiteSupportCocone_ι_app (A : HasCardinalLT.Set ℕ Cardinal.aleph0.{0})
+lemma finiteSupportCocone_ι_app (A : HasCardinalLT.Set ℕ Cardinal.aleph0.{0})
     (n : ℕ) (x : { _x : PUnit.{1} // n ∈ A.val }) :
     finiteSupportCocone.ι.app A n x = PUnit.unit := rfl
 
