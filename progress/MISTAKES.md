@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-17T20:51:44+00:00
+Updated: 2026-12-17T21:25:04+00:00
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -230,3 +230,13 @@ Updated: 2026-12-17T20:51:44+00:00
     commit; both were replaced by the actual IDs `89ed5809d1fc…` and `7f317b9c9b2453…`. Kind:
     process/record integrity. Rules 16/19: copy commit IDs from command output or use their verified
     abbreviations, never complete a hash from expectation.
+43. **Roadmap-process text reappeared in generic module docstrings.** Both accepted AL §5.1 candidates
+    included README/roadmap references despite Stage 1 entry 8. Coordinator review found them before
+    target commits and removed them without changing declarations or proofs. Kind: documentation.
+    Rules 8/10: module documentation describes mathematical content; PR records carry attribution.
+44. **Two inserter-equivalence formulations avoided the definitional structure.** Default naturality
+    automation and separately packaged `isoMk` components left extensionality, projection and
+    dependent-transparency goals. Exact failures and a compiling historical `sorry` outline are in
+    HELP and on `wip`; the accepted formulation instead uses definitional round trips and `Iso.refl`.
+    Kind: Lean formulation. Rules 3/11/18/19: solve representation mismatch by construction, not
+    by iterating transports, and retain the recovery record after the target is no longer blocked.

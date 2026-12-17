@@ -1021,3 +1021,29 @@ area PR reported is the pre-existing recognition-theorem PR #61541. Run `smxs1a9
 `AL-5.1.1-inserter-equivalences` and `AL-5.1.2-algebra-equifiers`. The first requires real categorical
 equivalences over the base; the second includes single-equifier and two-pair monad/comonad equifier
 identifications, not merely definitions or membership tests. No candidate has been accepted yet.
+
+## AL §5.1.1 statement checked; both candidates integrated — 2026-12-17T21:27:28+00:00
+
+Proof run `smxs1a9no` ended solved with both AL §5.1.1 and §5.1.2 accepted. Direction A supplies
+explicit algebra/inserter and coalgebra/inserter `Equivalence` values, named forward/inverse functors,
+unit/counit isos and strict base triangles; coalgebra uses the required equation symmetries. Its
+Boolean identity structures and nonidentity negation examples exercise both directions. Direction B
+provides the exact pointed/copointed structures and all four true categorical equivalences to single
+or two-pair joint equifiers over the base, with no accessibility or extra monad-law premise. All
+three canonical modules build together. Fresh ordinary-import downstream and signature/axiom checks
+were rerun by the coordinator, not merely reported by the members. The recovered two formulation
+failures and compiling historical `sorry` outline are recorded in `progress/HELP.md` and on `wip`.
+
+Independent interpretation `smxs26714` ended solved for AL §5.1.1 with both reports accepted. The
+literal report's 46-declaration inventory matches a direct source scan. The adversarial report checks
+all over-base content and exhibits why arbitrary equivalences and arbitrary unit/counit choices need
+not satisfy it; its discrete-swap and AddCommGrp-negation models were separately checked. It also
+located Mathlib's exact `unit_inverse_comp` theorem, confirming no omitted second stored triangle.
+The accepted reports are `progress/checks/inserter-equivalence-interpretation-A.md` and `-B.md`.
+
+AL §5.1.1 is committed as `457d9a78c75780938bbf0854deb9d58b532e7e60`. Its canonical file is
+`TauCeti/CategoryTheory/Inserter/Algebra.lean`. Only the generic roadmap-process attribution sentence
+was removed before the build/commit, not any declaration. Combined scoped verification remains
+pending. AL §5.1.2 is integrated but not committed; independent interpretation `smxs2f6tv` is active.
+No claim of external CI or reviewer approval is made. Accepted candidate/source bundles and exact
+failure/check logs were saved and pushed on `wip` at `e03a6fbe9f`.

@@ -56,3 +56,19 @@ Scoped verifier `jmxs11g9o` subsequently printed ALL LOCAL CHECKS PASS. Its comp
 [receipt](endofunctor-equifier-receipt.json) is archived here: 14 changed modules and 358 checked
 declarations, zero axiom violations, with build, test, lint, module-system and local-source checks
 passing at the project pins. This is proof/build verification, separate from the semantic audit.
+
+## AL §5.1.1 inserter-equivalence statement checks
+
+Independent run `smxs26714` ended solved after acceptance of the
+[literal interpretation](inserter-equivalence-interpretation-A.md) and the
+[adversarial interpretation](inserter-equivalence-interpretation-B.md). The literal report inventories
+all 46 declarations and the exact named functor, natural-isomorphism and equivalence data. The
+adversarial report reconstructs both ordinary equivalences, confirms the two required coalgebra
+symmetries and strict over-base conditions, and verifies the derivation of the other triangle by
+`Equivalence.unit_inverse_comp` rather than a hidden premise. Both honestly distinguish semantic
+analysis from compilation and execution.
+
+Coordinator checks separately reproduced fresh pinned compilation, canonical module build, ordinary
+downstream imports, Boolean-negation round trips, signatures and restricted axioms. The target commit
+is `457d9a78c75780938bbf0854deb9d58b532e7e60`; combined scoped verification is pending for the
+second AL §5.1 target.
