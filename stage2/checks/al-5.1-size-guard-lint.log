@@ -1,0 +1,5 @@
+scope: scoped: against 065d36b321dbe968ff5cf845f6f55a8cce0ac8b9
+check-imports: all local imports exist and no forbidden imports in 73185 exact-candidate source(s)
+diff size: +4251 / -0 across 17 files against 065d36b321dbe968ff5cf845f6f55a8cce0ac8b9
+local-checks: PR diff guards failed:
+  too large to review: +4251 / -0 lines across 17 files (cap: 3000 added lines, 2000 removed lines, 2000 files; Lake-pin bumps are exempt from the line caps). Split it into smaller PRs, one topic each.
