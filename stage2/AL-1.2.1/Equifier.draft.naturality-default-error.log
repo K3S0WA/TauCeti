@@ -1,0 +1,19 @@
+Exact failing Lean output captured from the first draft check (before explicit naturality):
+.ultramath/smxrwra8q/m2/AL-1.2.1-equifiers/Equifier.draft.lean:80:7: error: could not synthesize default value for field 'naturality' of 'CategoryTheory.NatTrans' using tactics
+.ultramath/smxrwra8q/m2/AL-1.2.1-equifiers/Equifier.draft.lean:80:7: error: Tactic `aesop` failed, failed to prove the goal after exhaustive search.
+Initial goal:
+  K : Type u
+  inst✝¹ : Category.{v, u} K
+  L : Type u'
+  inst✝ : Category.{v', u'} L
+  A : Endofunctor.Algebra (𝟭 (Type u))
+  ⊢ ∀ ⦃X Y : Endofunctor.Algebra (𝟭 (Type u))⦄ (f : X ⟶ Y),
+      (Endofunctor.Algebra.forget (𝟭 (Type u))).map f ≫ Y.str = X.str ≫ (Endofunctor.Algebra.forget (𝟭 (Type u))).map f
+Remaining goals after safe rules:
+  K : Type u
+  inst : Category.{v, u} K
+  L : Type u'
+  inst_1 : Category.{v', u'} L
+  A X Y : Endofunctor.Algebra (𝟭 (Type u))
+  f : X ⟶ Y
+  ⊢ f.f ≫ Y.str = X.str ≫ f.f

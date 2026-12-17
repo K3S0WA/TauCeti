@@ -1,0 +1,35 @@
+.ultramath/smxrwra8q/m2/AL-1.2.1-equifiers/Equifier.lean:132:19: error: Application type mismatch: The argument
+  h
+has type
+  { app := fun A => A.str, naturality := ⋯ }.app A = (𝟙 (Endofunctor.Algebra.forget (𝟭 (Type u)))).app A
+but is expected to have type
+  ?m.68 = ?m.69
+in the application
+  congrFun h
+.ultramath/smxrwra8q/m2/AL-1.2.1-equifiers/Equifier.lean:134:4: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  { app := fun A => A.str, naturality := ⋯ }.app A = (𝟙 (Endofunctor.Algebra.forget (𝟭 (Type u)))).app A
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.57} {β : α → Sort ?u.56} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+case mpr
+K : Type u
+inst✝¹ : Category.{v, u} K
+L : Type u'
+inst✝ : Category.{v', u'} L
+A : Endofunctor.Algebra (𝟭 (Type u))
+h : ∀ (x : A.a), (ConcreteCategory.hom A.str) x = x
+⊢ { app := fun A => A.str, naturality := ⋯ }.app A = (𝟙 (Endofunctor.Algebra.forget (𝟭 (Type u)))).app A
+'CategoryTheory.equifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.mem_equifier_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.mem_equifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.eq_of_mem_equifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.equifier_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.jointEquifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.mem_jointEquifier_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.mem_jointEquifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.app_eq_of_mem_jointEquifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.jointEquifier_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.jointEquifier_unit' depends on axioms: [propext, Classical.choice, Quot.sound]

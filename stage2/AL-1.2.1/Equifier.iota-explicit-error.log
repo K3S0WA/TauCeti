@@ -1,0 +1,6 @@
+.ultramath/smxrwra8q/m2/AL-1.2.1-equifiers/Equifier.lean:116:2: error: Type mismatch
+  ObjectProperty.ι_obj
+has type
+  ∀ (P : ObjectProperty ?m.48) {X : P.FullSubcategory}, P.ι.obj X = X.obj
+but is expected to have type
+  (equifier (𝟙 (𝟭 K)) (𝟙 (𝟭 K))).ι.obj { obj := X, property := ⋯ } = X

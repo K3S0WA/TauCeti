@@ -1,0 +1,40 @@
+@equifier : {K : Type u_3} →
+  [inst : Category.{u_1, u_3} K] →
+    {L : Type u_4} → [inst_1 : Category.{u_2, u_4} L] → {F G : K ⥤ L} → (F ⟶ G) → (F ⟶ G) → ObjectProperty K
+@mem_equifier_iff : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4} [inst_1 : Category.{u_2, u_4} L]
+  {F G : K ⥤ L} (φ ψ : F ⟶ G) (X : K), equifier φ ψ X ↔ φ.app X = ψ.app X
+@mem_equifier : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4} [inst_1 : Category.{u_2, u_4} L]
+  {F G : K ⥤ L} (φ ψ : F ⟶ G) {X : K}, φ.app X = ψ.app X → equifier φ ψ X
+@eq_of_mem_equifier : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4} [inst_1 : Category.{u_2, u_4} L]
+  {F G : K ⥤ L} {φ ψ : F ⟶ G} {X : K}, equifier φ ψ X → φ.app X = ψ.app X
+@equifier_self : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4} [inst_1 : Category.{u_2, u_4} L]
+  {F G : K ⥤ L} (φ : F ⟶ G), equifier φ φ = ⊤
+@jointEquifier : {K : Type u_3} →
+  [inst : Category.{u_1, u_3} K] →
+    {L : Type u_4} →
+      [inst_1 : Category.{u_2, u_4} L] →
+        {ι : Type u_5} → {F G : ι → K ⥤ L} → ((i : ι) → F i ⟶ G i) → ((i : ι) → F i ⟶ G i) → ObjectProperty K
+@mem_jointEquifier_iff : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4} [inst_1 : Category.{u_2, u_4} L]
+  {ι : Type u_5} {F G : ι → K ⥤ L} (φ ψ : (i : ι) → F i ⟶ G i) (X : K),
+  jointEquifier φ ψ X ↔ ∀ (i : ι), (φ i).app X = (ψ i).app X
+@mem_jointEquifier : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4} [inst_1 : Category.{u_2, u_4} L]
+  {ι : Type u_5} {F G : ι → K ⥤ L} (φ ψ : (i : ι) → F i ⟶ G i) {X : K},
+  (∀ (i : ι), (φ i).app X = (ψ i).app X) → jointEquifier φ ψ X
+@app_eq_of_mem_jointEquifier : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4}
+  [inst_1 : Category.{u_2, u_4} L] {ι : Type u_5} {F G : ι → K ⥤ L} {φ ψ : (i : ι) → F i ⟶ G i} {X : K},
+  jointEquifier φ ψ X → ∀ (i : ι), (φ i).app X = (ψ i).app X
+@jointEquifier_self : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4} [inst_1 : Category.{u_2, u_4} L]
+  {ι : Type u_5} {F G : ι → K ⥤ L} (φ : (i : ι) → F i ⟶ G i), jointEquifier φ φ = ⊤
+@jointEquifier_unit : ∀ {K : Type u_3} [inst : Category.{u_1, u_3} K] {L : Type u_4} [inst_1 : Category.{u_2, u_4} L]
+  {F G : K ⥤ L} (φ ψ : F ⟶ G), (jointEquifier (fun x => φ) fun x => ψ) = equifier φ ψ
+'CategoryTheory.equifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.mem_equifier_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.mem_equifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.eq_of_mem_equifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.equifier_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.jointEquifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.mem_jointEquifier_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.mem_jointEquifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.app_eq_of_mem_jointEquifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.jointEquifier_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.jointEquifier_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
