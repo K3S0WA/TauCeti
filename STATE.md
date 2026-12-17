@@ -1,35 +1,33 @@
-# Stage 1 recovery state — 2026-12-17T11:07:47+00:00
+# Stage 1 recovery state — 2026-12-17T11:35:01+00:00
 
-## Active Smith run and unvalidated drafts
+## Smith drafts and exact current blocker
 
-Run `smxrfwxxq` is active. Drafts are copied under `stage1/MC-4.2.2/`; they may contain unfinished
-proofs and have NOT been adjudicated. Nothing on `wip` counts as proved.
+Run `smxrfwxxq` remains active. Newest drafts are under `stage1/MC-4.2.2/`; none is adjudicated as
+Smith's theorem.
 
-- d1 (`m1/Smith.lean`): direct Beke modified small-object route. A possible implementation uses
-  non-functorial `SmallObject.SuccStruct`, choose dense J-interpolants and stage-dependent cells.
-- d2 was abandoned: HTT accessibility/cardinality selection needs W accessible, which does not
-  follow from SolutionSetConditionAt in ZFC (Beke Remark 1.16).
-- d3 (`m2/Smith.lean`, 139 lines at backup): bypasses Beke Lemma 1.8. Per-square density gives
-  `W ⊓ J.rlp ≤ I.rlp` by interpolation/lifting; the recognition retract lemma then gives
-  `W ⊓ I.rlp.llp ≤ J.rlp.llp` using ordinary J-SOA. The shared unresolved step is the coproduct part
-  of `J.rlp.llp ≤ I.rlp.llp ⊓ W` (weak saturation under coproducts/pushouts/transfinite/retracts).
-- d1 also found that ordinary downstream public import hides the body of SolutionSetConditionAt and
-  `import all` exposes it. Do not treat this as a statement change. MC §4.2.1 needs a public
-  elimination/factorization lemma, added in a new commit after the run so users need no import-all.
+- m2 submitted a BLOCKED conditional assembly, which I rejected rather than accept as complete.
+  `exists_isSmall_isDenseBetween` constructs small J with `J ≤ I.rlp.llp ⊓ W` and per-square density;
+  its independent pinned Lean and four axiom reports passed. `exists_smithModelData` additionally
+  assumes `IsStableUnderCoproducts (I.rlp.llp ⊓ W)`, forbidden for the final exact signature.
+- m2 continues once with the precise blocker. Its direct lifting reduction avoids Beke Lemma 1.8 and
+  is useful. No `exists_modelCategory_of_smith` has been accepted.
+- m1 continues direct Beke. Its `Smith.lean` now includes `CoproductSaturation`, a partial-coproduct
+  chain based on single-transition chains over WithTop α and colimits. It is unfinished and has not
+  been accepted as proving the missing coproduct-closure instance.
+- The other API follow-up remains: add a public elimination/factorization lemma for
+  SolutionSetConditionAt so downstream users need neither unfolding nor `import all`. The earlier
+  full verification receipt predates this finding and does not validate that downstream use.
 
-## Verified prior batch
+## Prior verified batch
 
-WFS §1.1.1, MC §2.1.1, WFS §2.1.1 (local NOT FOR SUBMISSION), WFS §2.1.2 and MC §4.2.1 are built,
-independently statement checked and covered by complete passing verify receipt
-`7d2d391bb5d6-20261217T104246-ogci9svw/receipt.json`. That verifier cannot cover the newly found
-module-system downstream API issue; record the API repair separately rather than claiming the old
-receipt validates it.
+WFS §1.1.1, MC §2.1.1, WFS §2.1.1 (local NOT FOR SUBMISSION), WFS §2.1.2, MC §4.2.1 remain built
+and independently statement checked. Complete receipt `7d2d391bb5d6-20261217T104246-ogci9svw`
+passed precheck, caches, build, test and lint on their exact TauCeti tree before the new API finding.
 
 ## Next actions
 
-1. Judge any Smith submission against the exact Suggested.lean theorem and Beke's direct lifting
-   equations. Check the weak-saturation/coprod step and fibration formula explicitly.
-2. Recover backups at least hourly. Rebuild only when no run is active. Do not merge upstream during
-   an active run. No steering branch has appeared.
-3. When Smith is accepted, repair MC §4.2.1 API in its own commit, rerun statement interpretation
-   and full isolated verification for all current changes, then finish Stage 1 and cancel reminders.
+1. Review any new coproduct proof mathematically, especially identities, continuity, and the bottom
+   and top isomorphisms. Reject hidden extra hypotheses or an unfinished colimit/cast argument.
+2. Preserve new drafts and exact obstacle reports hourly. After the run, repair the MC §4.2.1
+   elimination API in a separate target-named commit and rerun downstream checks.
+3. Only after exact Smith proof + statement check + fresh scoped verification should Stage 1 stop.
