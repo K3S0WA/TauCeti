@@ -1,0 +1,19 @@
+'CategoryTheory.MorphismProperty.inf_rlp_le_rlp_of_inf_llp_rlp_le_llp_rlp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.inf_llp_rlp_le_llp_rlp_of_inf_rlp_le_rlp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelCategory.ofGenerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.exists_modelCategory_of_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HomotopicalAlgebra.exists_modelCategory_of_generators : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  [CategoryTheory.Limits.HasFiniteLimits C] [CategoryTheory.Limits.HasFiniteColimits C]
+  (W I J : CategoryTheory.MorphismProperty C) [W.HasTwoOutOfThreeProperty] [I.rlp.llp.HasFactorization I.rlp]
+  [J.rlp.llp.HasFactorization J.rlp],
+  J.rlp.llp ≤ W ⊓ I.rlp.llp →
+    I.rlp ≤ W →
+      W ⊓ I.rlp.llp ≤ J.rlp.llp ∨ W ⊓ J.rlp ≤ I.rlp →
+        ∃ M,
+          HomotopicalAlgebra.weakEquivalences C = W ∧
+            HomotopicalAlgebra.cofibrations C = I.rlp.llp ∧
+              HomotopicalAlgebra.fibrations C = J.rlp ∧ HomotopicalAlgebra.trivialCofibrations C = J.rlp.llp

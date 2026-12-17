@@ -1,0 +1,8 @@
+import TauCeti.AlgebraicTopology.ModelCategory.Recognition
+
+#print axioms CategoryTheory.MorphismProperty.inf_rlp_le_rlp_of_inf_llp_rlp_le_llp_rlp
+#print axioms CategoryTheory.MorphismProperty.inf_llp_rlp_le_llp_rlp_of_inf_rlp_le_rlp
+#print axioms HomotopicalAlgebra.ModelCategory.ofGenerators
+#print axioms HomotopicalAlgebra.exists_modelCategory_of_generators
+
+#check @HomotopicalAlgebra.exists_modelCategory_of_generators

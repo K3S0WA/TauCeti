@@ -1,0 +1,4 @@
+8a9b764659f54f441b1fcd49043acaf511f6e053 docs: record recognition merge and WFS realization work
+4c2f17dc0eedafc1a8cee589de975c75ecbb39af refactor: use corrected retract lemma name in Smith
+0ed8b78c8e61dd27e944e83d4763545dda3f5689 Merge remote-tracking branch 'omm/model-category-recognition' into programme
+06bac3ee6b708dd4528572719ceefb2901295559 docs: harden verifier source-path guards
