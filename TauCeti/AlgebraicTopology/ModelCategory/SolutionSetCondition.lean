@@ -90,4 +90,10 @@ theorem solutionSetConditionAt_of_isAccessible (W I : MorphismProperty C)
   simpa only [a, b, Category.assoc, eqToHom_trans_assoc, eqToHom_trans, eqToHom_refl,
     Category.id_comp] using h
 
+/-- Two identity maps in a discrete two-object category give a concrete small class satisfying the
+solution-set condition at the whole class of maps. -/
+example : SolutionSetConditionAt.{0}
+    (ofHoms (fun x : Fin 2 ↦ 𝟙 (Discrete.mk x))) (⊤ : MorphismProperty (Discrete (Fin 2))) :=
+  solutionSetConditionAt_of_isSmall _ _
+
 end CategoryTheory.MorphismProperty
