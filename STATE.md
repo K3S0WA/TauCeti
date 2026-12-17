@@ -1,29 +1,32 @@
-# Stage 2 accepted components pending integration — 2026-12-17T15:29:19+00:00
+# Stage 2 integrated AL/MC and active checker — 2026-12-17T15:59:00+00:00
 
-## MC §2.1.2 mathematically covered
+## Current source
 
-Both Direction A identity/composite/opposite and Direction B slice/special Under X are accepted.
-`stage2/MC-2.1.2/` has all files and verification reports:
-- exact `Over.postAdjunctionRight` and `Under.postAdjunctionLeft` forms;
-- arbitrary `Under.mapPushoutAdj x`, with `Under.map x` right Quillen without cofibration or
-  fibrancy assumptions;
-- current allowed axiom output and discrete concrete downstream checks in `QuillenSlicesChecks.lean`.
+- `stage2/AL-1.1.2/OrdinalChains.lean` builds and now has a generic mathematical docstring rather
+  than a roadmap-process header. Full λ/κ independent clauses, regularity and allowed axioms are
+  independently checked. `AccessibleLimits.lean` remains the original member verification copy.
+- `stage2/MC-2.1.2/Quillen.lean` has the canonical Quillen definitions plus all accepted identities,
+  composites, opposites, post/slice and special Under X results. Imports were added for Opposite,
+  Over, Opposites and Comma.Over.Pullback. It builds with the repository linter; all source has the
+  normal copyright/module/public-section header. Target commits await the current interpretation
+  and fresh scoped verifier.
 
-The slice file needs normal copyright/module/public-section headers before integration; this is a
-known process issue, not mathematical doubt. Do not commit until a final integrated build/interp.
-No source rebuild is allowed while WFS §2.1.3 is still active.
+## Active interpretation and WFS unfinished state
 
-## Other acceptance/integration queue
+Correct interpretation run is `smxrqu9va` with members=2, steps=80, minutes=120. Several earlier
+runs were stopped for accidental default 8-member configuration and no partial results are retained
+as successful proofs. These errors are logged in MISTAKES.md.
 
-- AL §1.1.2 is accepted but unbuilt/uncommitted; integration is safe after WFS completes.
-- WFS §2.1.3 remains ongoing in `smxrof9ox`, with HasColimit/interchange errors in its wip.log.
-- Coproduct and Smith are committed and final receipt `24ba3e577499-20261217T144106-abs3f3mt`
-  already passed.
+WFS §2.1.3 (`smxrof9ox`) finished without a solution at only the naturality proof of
+`cellCoproductIso`, in the shrink-coproduct equivalence. The applicant has no completed middle-object
+factorization/accessibility output. One formulation only does NOT trigger blocking: after this
+checker, an alternative API construction avoiding nested shrink/isomorphism reasoning may be tried.
+Its full current file and error log remain in `stage2/WFS-2.1.3/`.
 
 ## Next actions
 
-1. Treat QC header issue as required integration work; don't accept its exceptional import-only
-   standalone style without the repository header.
-2. After WFS completes, combine AL and all MC components, build with main linter, run independent
-   statement interpretation across all new APIs and target statements, and verify scoped PR checks.
-3. Only then continue AL §1.1.3 and WFS §2.1.4+; never treat successful MC parts as committed code.
+1. Compare interpretations, correct only genuine statement mismatches, commit AL and MC separately,
+   then run isolated scoped verification for both plus Recognition/Smith history.
+2. For WFS, either find a definitional small-model construction whose naturality is definitional
+   from `sigmaObjIso`/`sigmaSigmaIso` or prove/generalize their naturality lemmas rather than rewriting.
+3. Continue the dependency queue (AL §1.1.3, WFS §2.1.4, §3.1/3.2) with normal overlap checks.
