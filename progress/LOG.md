@@ -489,3 +489,18 @@ another definitional/accessibility approach is still permitted after AL and MC i
   and WeakFactorizationSystems returned no issue; the Quillen/accessible-related open-PR search
   returned only unrelated GeneralizedCohomology work (#59134). The next proof preparations are
   AL §1.1.3 and a genuinely different WFS §2.1.3 construction.
+
+## Next two-target run — 2026-12-17T16:24:00+00:00
+
+`smxrrqcqv` started with exact required parameters 2 members × 400 steps, 12 hours, model
+`moonshotai/kimi-k3.1-pro`, max reasoning. AL §1.1.3 products/componentwise presentability and
+WFS §2.1.3 alternate construction are separately assigned. Both have all 20 mistake rules, original
+target scope, public-API/witness/Q1-Q5 requirements and pinned-toolchain instructions. The WFS task
+requires a math-first sorry-outline followed by small proved lemmas and a genuinely different
+square-coproduct naturality treatment, rather than continuing the rejected large simp expansion.
+It also requires honestly declined Q3 conclusions where no counterexample is available. Nothing is
+accepted in this batch yet. Sources/main .lake must remain unchanged while it is active.
+
+The ongoing combined verifier `jmxrrk1hv` now has cache, full build (138s) and test (41s) passing;
+154 declarations in nine changed modules have no local axiom violations and module-system checks
+passed. Lint and complete receipt are pending; it is not yet a final verifier receipt.
