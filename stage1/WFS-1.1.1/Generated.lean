@@ -12,10 +12,6 @@ public import Mathlib.CategoryTheory.MorphismProperty.LiftingProperty
 
 The lifting-class construction sends a class `I` to `I.rlp.llp`. This file records its
 monotonicity in the form used when replacing one generating class by another.
-
-## References
-
-* Roadmap `ModelCategoryTheory/WeakFactorizationSystems`, §1.1.1.
 -/
 
 public section
