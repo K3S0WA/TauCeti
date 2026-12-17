@@ -1,0 +1,40 @@
+@MorphismProperty.llp_rlpFactorizationData : {C : Type u_3} →
+  [inst : Category.{u_2, u_3} C] →
+    (I : MorphismProperty C) →
+      [IsLocallyPresentable.{u_1, u_2, u_3} C] →
+        [MorphismProperty.IsSmall.{u_1, u_2, u_3} I] → I.rlp.llp.FunctorialFactorizationData I.rlp
+@MorphismProperty.llp_rlpFactorizationData_Z_isAccessible : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  (I : MorphismProperty C) [inst_1 : IsLocallyPresentable.{u_1, u_2, u_3} C]
+  [inst_2 : MorphismProperty.IsSmall.{u_1, u_2, u_3} I],
+  Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} I.llp_rlpFactorizationData.Z
+@isCardinalAccessibleCategory_pi : ∀ {κ : Cardinal.{u_1}} [inst : Fact κ.IsRegular] {I : Type u_4} {C : I → Type u_3}
+  [inst_1 : (i : I) → Category.{u_2, u_3} (C i)],
+  HasCardinalLT I κ →
+    ∀ [∀ (i : I), IsCardinalAccessibleCategory (C i) κ], IsCardinalAccessibleCategory ((i : I) → C i) κ
+@isCardinalPresentable_pi_iff : ∀ {κ : Cardinal.{u_1}} [inst : Fact κ.IsRegular] {I : Type u_4} {C : I → Type u_3}
+  [inst_1 : (i : I) → Category.{u_2, u_3} (C i)],
+  HasCardinalLT I κ →
+    ∀ [∀ (i : I), IsCardinalAccessibleCategory (C i) κ] (X : (i : I) → C i),
+      IsCardinalPresentable X κ ↔ ∀ (i : I), IsCardinalPresentable (X i) κ
+@Pi.mem_generator_iff : ∀ {I : Type u_3} {C : I → Type u_2} [inst : (i : I) → Category.{u_1, u_2} (C i)]
+  {Q : (i : I) → ObjectProperty (C i)} (X : (i : I) → C i), Pi.generator Q X ↔ ∃ x, (fun i => ↑(x i)) = X
+@Pi.isColimitComponentCocone : {I : Type u_3} →
+  {C : I → Type u_2} →
+    [inst : (i : I) → Category.{u_1, u_2} (C i)] →
+      {J : Type u_4} →
+        [inst_1 : Category.{u_5, u_4} J] →
+          {F : J ⥤ ((i : I) → C i)} →
+            [∀ (i : I), Limits.HasColimit (F ⋙ Pi.eval C i)] →
+              (c : Limits.Cocone F) → Limits.IsColimit c → (i : I) → Limits.IsColimit (Pi.componentCocone c i)
+'CategoryTheory.MorphismProperty.llp_rlpFactorizationData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.llp_rlpFactorizationData_Z_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.exists_llp_rlpFactorizationData_isAccessibleZ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.isCardinalAccessibleCategory_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.isCardinalPresentable_pi_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.AlephZeroCounterexample.components_presentable_but_product_not' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
