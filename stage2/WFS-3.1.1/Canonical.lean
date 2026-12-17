@@ -114,8 +114,8 @@ lemma point_app_right (f : Arrow C) : ((point F).app f).right = 𝟙 f.right := 
 
 section ConcreteExample
 
-/-- The range factorization of `Bool ⟶ PUnit` has a nontrivial middle object computed by the
-first-factor endofunctor. -/
+/-- The range factorization of `Bool ⟶ PUnit` has the explicit range subtype as its
+middle object under the first-factor endofunctor. -/
 example :
     ((lFun CategoryTheory.functorialSurjectiveInjectiveFactorizationData).obj
       (Arrow.mk (T := Type 0) (↾fun _ : Bool ↦ PUnit.unit))).right =
