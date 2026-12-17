@@ -12,3 +12,11 @@ accepted and the run ended solved.
 
 - [Independent interpretation A](statement-interpretation-A.md)
 - [Independent interpretation B](statement-interpretation-B.md)
+
+## MC §4.2.1 public API repair — 2026-12-17T12:23:06+00:00
+
+Independent run `smxriyozq` checked only the new `SolutionSetConditionAt.of` introducer and
+`exists_solutionSet` eliminator. Reports [A](api-interpretation-A.md) and
+[B](api-interpretation-B.md) agree with the original definition: no global selector and no new
+uniformity, uniqueness, or naturality. Both reports were accepted. A separate downstream file also
+compiled with no `import all` using both declarations and printed only the allowed axioms.

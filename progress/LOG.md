@@ -271,3 +271,15 @@ transfinite chains, whose successor-pushout and final composition identification
 MC §4.2.2 is therefore marked **blocked**, with those exact Lean and mathematical obstacles. Its
 helpers and failing experiments remain only on `wip`, never counted as proved or merged. No further
 identical run will be restarted indefinitely.
+
+## MC §4.2.1 API repair accepted — 2026-12-17T12:23:06+00:00
+
+`SolutionSetConditionAt.of` and `exists_solutionSet` were added in commit
+`9532306a81c1e540c2030ec7d177d245cf2c0d63` and pushed. The original solution-set definition is
+unchanged. `anti` now consumes the public eliminator. The module builds with warnings as errors;
+a separate downstream file compiles with **no `import all`** using both the constructor (to build a
+condition from its factorization property) and the eliminator (to extract the per-source small
+solution set). Both new declarations' axiom reports contain only propext, Classical.choice and
+Quot.sound. Two independent interpretations in run `smxriyozq` confirmed exact quantifier/witness
+scope and are accepted. This resolves the module-system issue found by Smith's m1; it changes no
+Smith hypothesis or conclusion. A fresh final verification is still required before Stage 1 closes.

@@ -1,6 +1,6 @@
 # Tau Ceti programme queue
 
-Updated: 2026-12-17T12:18:50+00:00
+Updated: 2026-12-17T12:23:06+00:00
 
 Only Stage 1 is active. Later roadmap targets are deliberately not queued until Stage 2 is
 explicitly authorized. States use the programme vocabulary. `in progress` includes code-complete
@@ -12,7 +12,7 @@ items awaiting independent statement interpretation or final repository checks.
 | MC §2.1.1 | statement checked | Both functor classes, adjunction class and all equivalences accepted after referee checks; build passed; ALL LOCAL CHECKS PASS (isolated verify 7d2d391bb5). |
 | WFS §2.1.1 | statement checked | Local proof only, **not for submission**: upstream PR #59133 covers this as `hasSmallObjectArgument_of_isSmall`. Build passed; replace by upstream after it lands. |
 | WFS §2.1.2 | statement checked | General theorem from `HasSmallObjectArgument`; roadmap form follows from WFS §2.1.1. Build passed; ALL LOCAL CHECKS PASS (isolated verify 7d2d391bb5). |
-| MC §4.2.1 | in progress | Original target statement checked and verified. Added public constructor/eliminator so downstream needs no `import all`; build and downstream regression passed; independent API interpretation is active. |
+| MC §4.2.1 | statement checked | Definition/basic lemmas/accessibility theorem and public constructor/eliminator are all statement checked; API commit `9532306a81`; downstream regression and allowed axioms passed. |
 | MC §4.2.2 | blocked | Three distinct routes exhausted. Exact residual: derive arbitrary-small-coproduct closure from pushout/transfinite closure; successor-pushout and chain-composite Lean proofs remain incomplete. No central theorem exists. |
 
 ## Current checks
@@ -30,8 +30,8 @@ matches `programme` at `801e46bc`; the detached bookkeeping commit is `7d2d391bb
 
 Smith run `smxrfwxxq` ended exhausted after 43 minutes without a solution. Its specific remaining
 obstacle and conditional helper results are recorded in LOG.md. No Smith declaration will be added to
-`TauCeti/`; recovery drafts remain only on `wip`. The MC §4.2.1 API interpretation run `smxriyozq`
-is active. After it, commit the API repair, run final verification and issue the Stage 1 report. Earlier failed jobs were infrastructure
+`TauCeti/`; recovery drafts remain only on `wip`. The MC §4.2.1 API interpretation run accepted both independent readings; API commit `9532306a81`
+is pushed. Final isolated verification and the Stage 1 report are the only remaining actions. Earlier failed jobs were infrastructure
 setup failures, not mathematical checks; they are superseded by this passing receipt.
 
 External checks at setup: current upstream `main` searched locally; public upstream PR search found

@@ -18,3 +18,11 @@ Updated: 2026-12-17T10:27:06+00:00
    theorem remains `declined`: no counterexample has been constructed, and none is claimed.
 4. **No steering branch.** No `steering` branch was listed at setup or at the statement-check
    milestone. Check again at later milestones.
+
+5. **MC §4.2.1 module-system API (resolved).** The `of`/`exists_solutionSet` API was accepted by
+   two independent interpreters, compiled downstream without `import all`, and committed as
+   `9532306a81`. This was an API repair only, not a mathematical statement change.
+6. **Smith blocked.** No counterexample to the roadmap was found. Blocking is a formalization
+   resource/obstacle record: arbitrary coproduct closure and successor-chain composition remained
+   unproved after three distinct routes. The exact evidence is on `wip`; no Smith statement was
+   weakened and no conditional model structure was promoted to the target.
