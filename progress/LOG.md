@@ -925,3 +925,31 @@ corrupted table region was rebuilt from the last clean commit while preserving t
 section and current mathematical facts, then inserting each verified/current target exactly once.
 MISTAKES.md item 38 records the duplication. No TauCeti source, target commit or verification result
 was changed by that bookkeeping corrective action.
+
+## WFS §3.1.1 accepted at proof level — 2026-12-17T20:05:18+00:00
+
+Accepted m1's exact factorization endofunctors and saved the source, proofs, report and logs to
+`wip` commit `515d40fc04354ed3316459ee1140ccee72339b80`.
+`lFun F` takes each arrow to `Arrow.mk (F.i.app f)`; on φ it uses φ.left and F.Z.map φ.
+`rFun F` uses `F.p` with F.Z.map φ and φ.right. The copoint is `(𝟙 f.left, F.p.app f)` and its
+second naturality invokes F.p.naturality. The point is `(F.i.app f, 𝟙 f.right)` and its first
+naturality invokes F.i.naturality. The square identities use the factorization equation directly,
+not an extra weak-factorization-system or category accessibility premise. Exposed definitions and sixteen explicit
+computational lemmas preserve actual object/map/component meanings for downstream use.
+
+My pinned elaboration of the source and audit produced zero diagnostics; all four principal
+constructors use only permitted axioms. Exact source hash
+`e01a26b814fd07fa2e2e3c920c98709bfeddffb80eae84e38fc243f2154dcd09` matches the submitted report.
+The Bool→PUnit range factorization gives the range subtype in both endofunctors, its inclusion
+in the copoint, and the explicit Boolean range witness in the point, so all four definitions are
+exercised on genuine concrete data. No WFS, local-presentability, cardinal, model-category or
+accessibility hypothesis was added. Current main/open-work searches found no duplicate; the
+separate PR #59134's use of the base data is unrelated. No current main or other body was changed.
+
+The file is a drop-in canonical addition at `TauCeti/CategoryTheory/MorphismProperty/Factorization.lean`,
+under the precise `CategoryTheory.MorphismProperty.FunctorialFactorizationData` namespace. It is
+accepted at mathematical/pin-elaboration level, not as canonical integrated proof or scoped CI.
+The AL closure member remains active. Repository integration of both current targets starts when
+that it is accepted; the later typeclass/induction work is not being replaced by these direct APIs.
+Intermediate failure logs and the intentional draft `sorry` outline remain only on `wip`, clearly
+outside the clean canonical candidate. No unaccounted nolint or new proof workaround was accepted.

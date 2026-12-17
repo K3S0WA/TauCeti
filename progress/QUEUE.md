@@ -1,6 +1,6 @@
 # Tau Ceti programme queue
 
-Updated: 2026-12-17T19:54:21+00:00
+Updated: 2026-12-17T20:04:51+00:00
 
 Stage 2 continues; Smith final verification passed at 2026-12-17T14:50:58+00:00. Rules are in progress/RULES.md and the mistake
 ledger is in progress/MISTAKES.md. States use the programme vocabulary. `in progress` includes
@@ -19,7 +19,7 @@ code-complete items awaiting independent statement interpretation or final repos
 | AL §1.1.3 | statement checked | Target commit `c125075343f8f69e834b7f8a7f491fd732b91251`; latest correction `ac2736f4c0f27ceeeece2698414a226f5bd57f49`. Two independent interpretations accepted. **ALL LOCAL CHECKS PASS** on 12 modules and 301 declarations, receipt `2a0840b22387-20261217T183503-sfbbbyyn`. |
 | WFS §2.1.3 | statement checked | Target commit `786e00e1b9688a5cda11afd11758cfe5be1288d7`; latest correction `bff559ca13a6976ca8c1b2c8496534d568aa3d4a`. Canonical `llpRlpFactorizationData`, actual accessible Z and helper module. Two independent interpretations unchanged semantically. **ALL LOCAL CHECKS PASS**, receipt `2a0840b22387-20261217T183503-sfbbbyyn`; optional X⊔Y computation explicitly deferred. |
 | WFS §2.1.4 | statement checked | Target `34717bf9936696cdc95558b57506b4ada9bb72b6`; exact κ-accessibility, ∃F, and filtered preservation at aleph0. Two independent interpretations accepted. **ALL LOCAL CHECKS PASS**, receipt `cb1ba7548fd8-20261217T193456-ui9ua1l7` (13 modules, 321 declarations). |
-| WFS §3.1.1 | in progress | `smxrz1esf`: define `lFun`, `rFun`, `copoint` and `point` for arbitrary `FunctorialFactorizationData`, with computational/naturality API and a concrete data witness. No extra WFS or accessibility premises in the definitions. |
+| WFS §3.1.1 | proved | Accepted exact `FunctorialFactorizationData.lFun`, `rFun`, `copoint`, `point` with public computational formulas and concrete Bool-to-PUnit range factorization. No extra WFS/accessibility/size hypotheses. Coordinator pinned elaboration and allowed axiom checks passed; `wip` at `515d40fc04`. Canonical integration awaits AL §1.2.2 completion. |
 | AL §1.2.1 | statement checked | Target `49d708d3d2efe40901ee965ab68862c0e32b1e82`. Exact single/indexed component-equality carriers and membership APIs, with identity and actual fixed-point witnesses. Two independent interpretations accepted. Same complete receipt `cb1ba7548fd8-20261217T193456-ui9ua1l7`: all checks pass. |
 | AL §1.2.2 | in progress | `smxrz1esf`: repleteness and closure under F-preserved colimits and G-preserved limits for the component-equality equifier, with no extra category/colimit-size assumptions. Concrete witnesses and Q1–Q5 audit required. |
 | MC §2.1.2 | statement checked | Commit `26ed3195676698c40588968314c51709b69d9d61`; two accepted interpretations; ALL LOCAL CHECKS PASS in receipt `a42dbf816c85-20261217T161819-hd1kom05`; 52 Quillen declarations axiom checked. |
