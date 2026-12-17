@@ -734,3 +734,36 @@ The next WFS §2.1.4 proof run remains unstarted until the receipt certifies all
 upstream b31dc62b2 contains no matching new product/factorization declarations, open Intention
 queries for WFS and AL equifiers are empty, no competing relevant open PR was found, and no
 steering branch exists. That is scheduling evidence only, not external CI approval.
+
+## AL §1.1.3 and WFS §2.1.3 verified; next batch — 2026-12-17T18:46:00+00:00
+
+The repaired scoped verifier `jmxrwfvk0` printed **ALL LOCAL CHECKS PASS** and exited 0. Its
+complete receipt `2a0840b22387-20261217T183503-sfbbbyyn/receipt.json`, archived as
+`progress/checks/al-wfs-products-factorization-receipt.json`, has `ok:true`, `complete:true`,
+`dirty:false`, finished 2026-12-17T18:40:21Z. All five steps passed: precheck, cache-mathlib (5s),
+cache-tauceti (51s), build (45s), test (39s) and lint (177s). Module-system and local-source
+checks also passed. The scope is 12 changed modules against `065d36b321db`, with all 301 checked
+declarations having zero axiom violations. Toolchain is Lean 4.37.0 and Mathlib b19a33db3379.
+An explicit TauCeti-tree diff confirms verifier bookkeeping head `2a0840b22387...` has exactly
+the mathematical source of programme `bff559ca13a6976ca8c1b2c8496534d568aa3d4a`. AL is at
+programme commit `ac2736f4c0f27ceeeece2698414a226f5bd57f49` before that parent in the chain.
+This is scoped local verification matching PR CI inputs, not external CI or reviewer approval.
+The two prior failed complete receipts are retained separately; neither was counted as passing.
+
+The naming decision is explicit: `llpRlpFactorizationData` is the canonical data constructor
+with the nested lifting meaning documented, and existing `llp_rlp` theorem names are untouched.
+There is no compatibility alias and no `nolint`; sensitive computation lemmas are not forced into
+the default simp set, but are still public and usable by the established naturality proof.
+Every central theorem's mathematical statement is unchanged after the two accepted independent
+interpretations. The optional one-step `X ⊔ Y` computation and uncompiled Q3 countermodels keep
+their explicitly deferred/ordinary-math status rather than being silently upgraded.
+
+Started `smxrwra8q` with required 2 members × 400 steps, 12 hours, `moonshotai/kimi-k3.1-pro`,
+maximum reasoning. Directions `WFS-2.1.4-preservation` and `AL-1.2.1-equifiers` are registered.
+WFS reuses the actual iteration and accessible-middle API to give **cardinal** preservation with a
+finite-presented specialization, not merely the already proved existential `IsAccessible`; AL
+must give faithful public equifier/indexed-equifier definitions and introduction/elimination and
+non-vacuity, with closure/accessibility deferred to their proper targets. Instructions require all
+20 rules, no hidden premises, named/public characterizations, examples and exact Q1–Q5 review,
+plus the previously learned rejection of unaccounted linter exceptions. No new proof result is
+accepted yet. Current upstream/intentions and steering were rechecked before selection.
