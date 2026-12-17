@@ -15,9 +15,9 @@ code-complete items awaiting independent statement interpretation or final repos
 | MC §4.2.1 | statement checked | Definition/basic lemmas/accessibility theorem and public constructor/eliminator are all statement checked; API commit `9532306a81`; downstream regression and allowed axioms passed. |
 | Prerequisite: coproduct saturation | proved | Both independent interpretations accepted; final separate target commit next, then scoped verification. |
 | AL §1.1.1 | taken by others | Exact implementation already in `TauCeti/CategoryTheory/ObjectProperty/CardinalInd.lean`, upstream historical c8ce5e1dee (PR #59460). Existing APIs and witness checked; no new target commit. |
-| AL §1.1.2 | in progress | Accepted full ordinal-chain and filtered-colimit proof with allowed axioms and Q3 counterexamples; integrated build/commit deferred until all other active runs finish. |
-| WFS §2.1.3 | in progress | Accessible middle-object functor for the small-object factorization; ownership checked run `smxrof9ox`. |
-| MC §2.1.2 | in progress | All seven clause groups accepted: identities, composites, opposite, Over/Under, special Under X. Integrated build and independent interpretation pending once WFS run ends. Slice file needs repository module header. |
+| AL §1.1.2 | in progress | Integrated `OrdinalChains.lean` now builds after adding mathematical-only module documentation; correct 2-member independent interpretation active. |
+| WFS §2.1.3 | in progress | Current run `smxrof9ox` ended without theorem: an unsolved naturality proof in `cellCoproductIso`. One formulation only; not marked blocked; alternate API construction/definition needed. |
+| MC §2.1.2 | in progress | All seven clause groups accepted and appended to canonical Quillen.lean with proper imports/public API; integrated build passes. Correct 2-member interpretation active. |
 | MC §4.2.2 | proved | Both independent interpretations accepted; named structure, all class lemmas and exact corollary build and pass downstream checks. Final scoped verification passed (`24ba3e577499-20261217T144106-abs3f3mt`). |
 
 ## Stage 2 start — 2026-12-17T14:04:26+00:00

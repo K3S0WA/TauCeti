@@ -419,3 +419,17 @@ witnesses compile. The submission lacks the copyright/module/public-section head
 coordinator must add before integration rather than attracting a header-style failure. With
 Direction A already accepted, MC §2.1.2 is mathematically covered; integration waits until all
 active runs end, including WFS §2.1.3.
+
+## Integration and next checker — 2026-12-17T15:59:00+00:00
+
+Accepted AL §1.1.2 now lives in `TauCeti/CategoryTheory/Presentable/OrdinalChains.lean` with generic
+math documentation; its full independent-clause proof builds. All accepted MC §2.1.2 components
+were appended to canonical `Quillen.lean`, with required opposite/slice imports and post/slice APIs;
+the full module builds with repository lint options, no new typeclass tricks or semantic changes.
+The arbitrary Under.pushout pullback etc are canonical Mathlib constructions, not existential aliases.
+
+Correct independent interpretation `smxrqu9va` now runs on both. Its several predecessor starts
+were stopped for accidentally using the default 8-member configuration, a process mistake logged in
+MISTAKES.md. WFS §2.1.3 remains unfinished after m2's run ends without a solution on one
+`cellCoproductIso` naturality goal. This is only one failed formulation, so no blocked status yet:
+another definitional/accessibility approach is still permitted after AL and MC integration.

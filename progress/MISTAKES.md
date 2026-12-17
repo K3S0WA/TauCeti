@@ -105,3 +105,8 @@ Updated: 2026-12-17T14:04:26+00:00
     explicitly set members=2, member_steps=400, minutes=720 and their returned parameter lists
     were checked. Kind: process/configuration. Rule 16: inspect the actual start response instead
     of assuming prose instructions configure the tool call.
+24. **Repeated checker starts used default size.** Several interpretation runs omitted members/steps,
+    yielding 8-member/100-step defaults; all were stopped without using their partial results.
+    One active correct run `smxrqu9va` was then confirmed with members=2, steps=80, minutes=120.
+    Kind: process/configuration. Rule 16/19: inspect returned run ids and concrete limits before
+    proceeding, and clean up accidental concurrent defaults instead of relying on the text announce.
