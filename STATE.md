@@ -1,32 +1,35 @@
-# Stage 1 recovery state — 2026-12-17T10:53:23+00:00
+# Stage 1 recovery state — 2026-12-17T11:07:47+00:00
 
-## Current work
+## Active Smith run and unvalidated drafts
 
-- `programme` is the main checkout; its verification/progress checkpoint is `dcd76e8bd5`.
-- Smith run `smxrfwxxq` is active with 2 members, 400 steps/member and a 16-hour limit. Direction A is
-  direct Beke; direction B is reuse-first/alternate. Members write only in `.ultramath/smxrfwxxq/`.
-  Do not rebuild, merge or switch the main checkout during that run.
-- This is `wip`; files under `stage1/` are recovery copies and nothing here counts as proved.
+Run `smxrfwxxq` is active. Drafts are copied under `stage1/MC-4.2.2/`; they may contain unfinished
+proofs and have NOT been adjudicated. Nothing on `wip` counts as proved.
 
-## Completed and checked batch
+- d1 (`m1/Smith.lean`): direct Beke modified small-object route. A possible implementation uses
+  non-functorial `SmallObject.SuccStruct`, choose dense J-interpolants and stage-dependent cells.
+- d2 was abandoned: HTT accessibility/cardinality selection needs W accessible, which does not
+  follow from SolutionSetConditionAt in ZFC (Beke Remark 1.16).
+- d3 (`m2/Smith.lean`, 139 lines at backup): bypasses Beke Lemma 1.8. Per-square density gives
+  `W ⊓ J.rlp ≤ I.rlp` by interpolation/lifting; the recognition retract lemma then gives
+  `W ⊓ I.rlp.llp ≤ J.rlp.llp` using ordinary J-SOA. The shared unresolved step is the coproduct part
+  of `J.rlp.llp ≤ I.rlp.llp ⊓ W` (weak saturation under coproducts/pushouts/transfinite/retracts).
+- d1 also found that ordinary downstream public import hides the body of SolutionSetConditionAt and
+  `import all` exposes it. Do not treat this as a statement change. MC §4.2.1 needs a public
+  elimination/factorization lemma, added in a new commit after the run so users need no import-all.
 
-- WFS §1.1.1, MC §2.1.1, WFS §2.1.1 (local not for submission), WFS §2.1.2, and MC §4.2.1 are built
-  and independently statement checked. Reports are copied in `stage1/checks/`.
-- Their target commits are `108a7886ba`, `1c26d71c37`, `697f222a66`, `b0310efd73`, and `fef1ec7b03`.
-  Follow-ups `d4040d3f16` and `801e46bcae` are also included in these recovery copies.
-- Full scoped verifier `jmxrfkj0e` printed ALL LOCAL CHECKS PASS on the exact `TauCeti/` tree at
-  `801e46bc`: precheck, caches, build, test and lint. Complete receipt:
-  `7d2d391bb5d6-20261217T104246-ogci9svw/receipt.json` in the Tau Ceti verify cache.
-- Earlier failures were only mixed-diff/shared-Lake setup issues. The final run used a sibling
-  worktree with its own Lake output; that temporary worktree can be removed after backup.
+## Verified prior batch
+
+WFS §1.1.1, MC §2.1.1, WFS §2.1.1 (local NOT FOR SUBMISSION), WFS §2.1.2 and MC §4.2.1 are built,
+independently statement checked and covered by complete passing verify receipt
+`7d2d391bb5d6-20261217T104246-ogci9svw/receipt.json`. That verifier cannot cover the newly found
+module-system downstream API issue; record the API repair separately rather than claiming the old
+receipt validates it.
 
 ## Next actions
 
-1. Monitor `smxrfwxxq`; judge each submission by exact source fidelity, independent pinned
-   elaboration, #print axioms and build/code-quality checks. Do not accept a plausible Smith argument
-   with an unchecked J construction or modified small-object step.
-2. If a route reports a gap, preserve the exact obstacle and complete helper lemmas here. After three
-   seriously different attempts, mark Smith blocked and record why rather than weakening the theorem.
-3. When Smith succeeds, integrate in a target-only commit, run a fresh statement-interpretation run,
-   scoped verify, and update the final Stage 1 report. Then cancel all reminders and stop before
-   Stage 2. The elementary MC §4.2.1 Q3 smallness item remains declined as documented.
+1. Judge any Smith submission against the exact Suggested.lean theorem and Beke's direct lifting
+   equations. Check the weak-saturation/coprod step and fibration formula explicitly.
+2. Recover backups at least hourly. Rebuild only when no run is active. Do not merge upstream during
+   an active run. No steering branch has appeared.
+3. When Smith is accepted, repair MC §4.2.1 API in its own commit, rerun statement interpretation
+   and full isolated verification for all current changes, then finish Stage 1 and cancel reminders.
