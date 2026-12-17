@@ -399,3 +399,12 @@ MC §2.1.2 started as `smxrpdmaf` after inspecting overlapping open PRs and find
 GeneralizedCohomology work. Two earlier run starts accidentally used default 8-member/100-step
 configuration and were stopped immediately; `smxrpdmaf` has explicit members=2, steps=400,
 minutes=720. This is logged in MISTAKES.md rather than hidden.
+
+## MC §2.1.2 Direction A accepted — 2026-12-17T15:26:24+00:00
+
+`QuillenClosure.lean` proves `Adjunction.isQuillen_id`, `IsQuillen.comp` with left `F ⋙ H` and
+right `I ⋙ G`, and `IsQuillen.op` for `adj.op : G.op ⊣ F.op`. It reuses the existing class and
+canonical opposite instances, with no typeclass workaround. Independently elaborated, signature and
+axiom checks pass with only allowed axioms; concrete discrete downstream checks also reported by
+the member. Direction B's slice/undercategory results are still required before MC §2.1.2 is
+considered complete. File and review are saved on wip, not committed as a finished target.
