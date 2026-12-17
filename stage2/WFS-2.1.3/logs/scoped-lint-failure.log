@@ -1,0 +1,217 @@
+✔ [3/6] Built scripts.LocalLintMain (107ms)
+✔ [5/6] Built scripts.LocalLintMain:c.o (57ms)
+✔ [6/6] Built localLint:exe (211ms)
+scope: scoped: against 065d36b321dbe968ff5cf845f6f55a8cce0ac8b9
+check-imports: all local imports exist and no forbidden imports in 73180 exact-candidate source(s)
+diff size: +2448 / -0 across 12 files against 065d36b321dbe968ff5cf845f6f55a8cce0ac8b9
+local-sources: PASS
+check-expired-mathlib-shims: 55 tracked files, 0 with available replacements (0 blocking)
+header-style: all 12 TauCeti source file(s) have conforming headers.
+✔ [225/338] Built Batteries.Data.String.Basic:c.o (100ms)
+✔ [226/338] Built Batteries.Util.LibraryNote:c.o (198ms)
+✔ [227/338] Built ImportGraph.Lean.Syntax:c.o (86ms)
+✔ [228/338] Built ImportGraph.Lean.MessageData:c.o (51ms)
+✔ [229/338] Built ImportGraph.Shake.Core:c.o (210ms)
+✔ [230/338] Built ImportGraph.Shake.Basic:c.o (579ms)
+✔ [231/338] Built Batteries.Tactic.HelpCmd:c.o (1.1s)
+✔ [232/338] Built ImportGraph.Lean.EnvExtension:c.o (54ms)
+✔ [233/338] Built ImportGraph.Lean.List:c.o (43ms)
+✔ [234/338] Built ImportGraph.Lean.PHashSet:c.o (44ms)
+✔ [235/338] Built ImportGraph.Imports.Pretty:c.o (1.1s)
+✔ [236/338] Built ImportGraph.Shake.Algebra:c.o (399ms)
+✔ [237/338] Built ImportGraph.Shake.EnvExtension:c.o (150ms)
+✔ [238/338] Built ImportGraph.Util.Modules:c.o (143ms)
+✔ [239/338] Built ImportGraph.Lean.Json:c.o (370ms)
+✔ [240/338] Built ImportGraph.WorkspaceModel.Base:c.o (379ms)
+✔ [241/338] Built ImportGraph.WorkspaceModel.Model:c.o (377ms)
+✔ [242/338] Built ImportGraph.WorkspaceModel.Summary.Cache:c.o (87ms)
+✔ [243/338] Built Cli.Basic (2.3s)
+✔ [244/338] Built ImportGraph.WorkspaceModel.Summary.Core:c.o (323ms)
+✔ [245/338] Built ImportGraph.WorkspaceModel.Summary.Get:c.o (78ms)
+✔ [246/338] Built ImportGraph.WorkspaceModel.Summary:c.o (38ms)
+✔ [247/338] Built ImportGraph.Imports.ImportGraph:c.o (313ms)
+✔ [248/338] Built ImportGraph.Lean.Environment:c.o (51ms)
+✔ [249/338] Built ImportGraph.WorkspaceModel.Build:c.o (612ms)
+✔ [250/338] Built ImportGraph.Graph.TransitiveClosure:c.o (68ms)
+✔ [251/338] Built ImportGraph.Widget.Collapsible:c.o (94ms)
+✔ [252/338] Built ImportGraph.Shake.Workspace:c.o (854ms)
+✔ [253/338] Built ImportGraph.Widget.Copy:c.o (105ms)
+✔ [254/338] Built ImportGraph.Shake.DeclNeeds:c.o (2.1s)
+✔ [255/338] Built ImportGraph.Imports.RequiredModules:c.o (703ms)
+✔ [256/338] Built ImportGraph.Widget.GoToModule:c.o (274ms)
+✔ [257/338] Built ImportGraph.Util.Diff.Basic:c.o (174ms)
+✔ [258/338] Built ImportGraph.Util.TableMessage:c.o (144ms)
+✔ [259/338] Built ImportGraph.Util.Diff.Message:c.o (51ms)
+✔ [260/338] Built ImportGraph.Util.Diff.Shake:c.o (66ms)
+✔ [261/338] Built ImportGraph.Imports.Redundant:c.o (79ms)
+✔ [262/338] Built ImportGraph.Imports.FromSource:c.o (131ms)
+✔ [263/338] Built ImportGraph.Shake.Environment:c.o (717ms)
+✔ [264/338] Built ImportGraph.Tools.MinImports:c.o (705ms)
+✔ [265/338] Built ImportGraph.Tools.RedundantImports:c.o (128ms)
+✔ [266/338] Built ImportGraph.Tools.FindHome:c.o (1.5s)
+✔ [267/338] Built ImportGraph.Tools.ImportDiff:c.o (1.1s)
+✔ [268/338] Built ImportGraph.Tools.NormImports:c.o (265ms)
+✔ [269/338] Built ImportGraph.Tools:c.o (40ms)
+✔ [270/338] Built Mathlib.Lean.Linter:c.o (37ms)
+✔ [271/338] Built Mathlib.Tactic.AdaptationNote:c.o (145ms)
+✔ [272/338] Built Mathlib.Tactic.Lemma:c.o (53ms)
+✔ [273/338] Built ImportGraph.Tools.ShowImports:c.o (509ms)
+✔ [274/338] Built Batteries.Lean.Position:c.o (123ms)
+✔ [275/338] Built Mathlib.Lean.Environment:c.o (48ms)
+✔ [276/338] Built Mathlib.Tactic.Linter.DirectoryDependency:c.o (567ms)
+✔ [277/338] Built Mathlib.Tactic.Linter.Header:c.o (628ms)
+✔ [278/338] Built Mathlib.Lean.Elab.InfoTree:c.o (259ms)
+✔ [279/338] Built Mathlib.Tactic.Linter.DeclType:c.o (302ms)
+✔ [280/338] Built Mathlib.Tactic.Linter.UnusedInstancesInType:c.o (585ms)
+✔ [281/338] Built Mathlib.Tactic.Linter.DeprecatedSyntaxLinter:c.o (317ms)
+✔ [282/338] Built Mathlib.Lean.Expr.Basic:c.o (868ms)
+✔ [283/338] Built Mathlib.Tactic.Linter.DocPrime:c.o (185ms)
+✔ [284/338] Built Mathlib.Tactic.Linter.OverlappingInstances:c.o (1.3s)
+✔ [285/338] Built Mathlib.Tactic.Linter.EmptyLine:c.o (474ms)
+✔ [286/338] Built Mathlib.Tactic.Linter.DocString:c.o (665ms)
+✔ [287/338] Built Mathlib.Tactic.Linter.HashCommandLinter:c.o (309ms)
+✔ [288/338] Built Mathlib.Tactic.Linter.HaveILetI:c.o (171ms)
+✔ [289/338] Built Mathlib.Tactic.Linter.InternalConstructor:c.o (214ms)
+✔ [290/338] Built Batteries.CodeAction.Deprecated:c.o (298ms)
+✔ [291/338] Built Mathlib.Tactic.Linter.FlexibleLinter:c.o (1.1s)
+✔ [292/338] Built Batteries.Linter.Basic:c.o (669ms)
+✔ [293/338] Built Batteries.Linter.Misc:c.o (360ms)
+✔ [294/338] Built Batteries.Linter.TypeClass:c.o (251ms)
+✔ [295/338] Built Batteries.Tactic.Unreachable:c.o (72ms)
+✔ [296/338] Built Batteries.Tactic.Alias:c.o (1.4s)
+✔ [297/338] Built Batteries.Lean.TagAttribute:c.o (56ms)
+✔ [298/338] Built Batteries.Linter.Simp:c.o (771ms)
+✔ [299/338] Built Batteries.Lean.AttributeExtra:c.o (160ms)
+✔ [300/338] Built Batteries.Linter.UnreachableTactic:c.o (442ms)
+✔ [301/338] Built Batteries.Linter:c.o (43ms)
+✔ [302/338] Built Mathlib.Tactic.DeclarationNames:c.o (72ms)
+✔ [303/338] Built Batteries.Linter.Frontend:c.o (1.5s)
+✔ [304/338] Built Mathlib.Tactic.Linter.LongDeclaration:c.o (224ms)
+✔ [305/338] Built Batteries.Linter.UnnecessarySeqFocus:c.o (357ms)
+✔ [306/338] Built Mathlib.Tactic.Linter.Lint:c.o (352ms)
+✔ [307/338] Built Mathlib.Tactic.Linter.Multigoal:c.o (347ms)
+✔ [308/338] Built Mathlib.Tactic.Linter.NumericProjection:c.o (285ms)
+✔ [309/338] Built Mathlib.Tactic.Linter.PrivateModule:c.o (191ms)
+✔ [310/338] Built Batteries.Util.ExtendedBinder:c.o (161ms)
+✔ [311/338] Built Mathlib.Tactic.Linter.TacticDocumentation:c.o (129ms)
+✔ [312/338] Built Mathlib.Tactic.Linter.SyntaxBased:c.o (334ms)
+✔ [313/338] Built Mathlib.Tactic.Linter.Style:c.o (641ms)
+✔ [314/338] Built Mathlib.Lean.Elab.Tactic.Meta:c.o (227ms)
+✔ [315/338] Built Mathlib.Tactic.Linter.Whitespace:c.o (617ms)
+✔ [316/338] Built Mathlib.Tactic.Linter.UnusedTactic:c.o (1.0s)
+✔ [317/338] Built Mathlib.Lean.ContextInfo:c.o (364ms)
+✔ [318/338] Built Batteries.Lean.Meta.Inaccessible:c.o (182ms)
+✔ [319/338] Built Mathlib.Tactic.MinImports:c.o (1.1s)
+✔ [320/338] Built Mathlib.Tactic.TacticAnalysis:c.o (611ms)
+✔ [321/338] Built Mathlib.Util.ParseCommand:c.o (98ms)
+✔ [322/338] Built Mathlib.Tactic.TypeStar:c.o (81ms)
+✔ [323/338] Built Mathlib.Util.CodeActions.BinderPlicity:c.o (126ms)
+✔ [324/338] Built Mathlib.Util.CodeActions:c.o (37ms)
+✔ [325/338] Built Mathlib.Tactic.ExtractGoal:c.o (749ms)
+✔ [326/338] Built Mathlib.Init:c.o (60ms)
+✔ [327/338] Built Mathlib.Data.Nat.Notation:c.o (47ms)
+✔ [328/338] Built Mathlib.Util.VersoRoles:c.o (595ms)
+✔ [330/338] Built Mathlib.Tactic.Linter.TextBased.UnicodeLinter:c.o (367ms)
+✔ [331/338] Built Mathlib.Tactic.TacticAnalysis.Declarations:c.o (1.4s)
+✔ [332/338] Built Mathlib.Tactic.Linter.TextBased:c.o (815ms)
+✔ [333/338] Built Batteries.Util.ProofWanted:c.o (1.8s)
+✔ [334/338] Built Cli.Basic:c.o (2.1s)
+✔ [335/338] Built «lint-style» (2.1s)
+✔ [337/338] Built «lint-style»:c.o (489ms)
+✔ [338/338] Built «lint-style»:exe (677ms)
+lint-dot-notation: checking the 12 changed module(s) only
+lint-dot-notation: parsed context for 8785 Mathlib and 73179 TauCeti new source contents
+lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+local-lint: checked 12 changed module(s), 301 declarations; 32 documentation checks; 0 docstring terms; 13 environment linters
+defsWithUnderscore CategoryTheory.MorphismProperty.llp_rlpFactorizationData: The definition `CategoryTheory.MorphismProperty.llp_rlpFactorizationData` contains an underscore. This almost surely violates mathlib's naming convention; use lowerCamelCase or UpperCamelCase instead.
+simpNF CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram_map: Left-hand side simplifies from
+  @DFunLike.coe
+    (TypeCat.Fun (CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.obj A n)
+      (CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.obj B n))
+    ((fun X => X) (CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.obj A n))
+    (fun x => (fun X => X) (CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.obj B n)) TypeCat.instFunLikeFun
+    (CategoryTheory.ConcreteCategory.hom (CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.map f n)) x
+to
+  @DFunLike.coe (TypeCat.Fun { _x // n ∈ ↑A } { _x // n ∈ ↑B }) { _x // n ∈ ↑A } (fun x => { _x // n ∈ ↑B })
+    TypeCat.instFunLikeFun
+    (CategoryTheory.ConcreteCategory.hom (CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.map f n)) x
+using
+  dsimp only [*, CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram_obj]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.SmallObject.ι_cellCoproductObjIso_hom: Left-hand side simplifies from
+  CategoryTheory.CategoryStruct.comp
+    (CategoryTheory.Limits.Sigma.ι (fun (x : (CategoryTheory.SmallObject.squareRepresentable f i).obj π) => X i) h)
+    (CategoryTheory.CategoryStruct.comp
+      ((CategoryTheory.Limits.Sigma.ι
+            (fun i =>
+              (CategoryTheory.SmallObject.squareRepresentable f i).comp (CategoryTheory.Limits.sigmaConst.obj (X i)))
+            i).app
+        π)
+      (CategoryTheory.SmallObject.cellCoproductObjIso f X π).hom)
+to
+  CategoryTheory.CategoryStruct.comp
+    (CategoryTheory.Limits.Sigma.ι
+      (fun
+          (x : (CategoryTheory.shrinkYoneda.{w, v, max u v}.obj π).obj (Opposite.op (CategoryTheory.Arrow.mk (f i)))) =>
+        X i)
+      h)
+    (CategoryTheory.CategoryStruct.comp
+      ((CategoryTheory.Limits.Sigma.ι
+            (fun i =>
+              (CategoryTheory.SmallObject.squareRepresentable f i).comp (CategoryTheory.Limits.sigmaConst.obj (X i)))
+            i).app
+        π)
+      (CategoryTheory.SmallObject.cellCoproductObjIso f X π).hom)
+using
+  simp only [*, @CategoryTheory.Functor.flip_obj_obj]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.SmallObject.ι_cellCoproductObjIso_hom_assoc: Left-hand side simplifies from
+  CategoryTheory.CategoryStruct.comp
+    (CategoryTheory.Limits.Sigma.ι (fun (x : (CategoryTheory.SmallObject.squareRepresentable f i).obj π) => X i) h)
+    (CategoryTheory.CategoryStruct.comp
+      ((CategoryTheory.Limits.Sigma.ι
+            (fun i =>
+              (CategoryTheory.SmallObject.squareRepresentable f i).comp (CategoryTheory.Limits.sigmaConst.obj (X i)))
+            i).app
+        π)
+      (CategoryTheory.CategoryStruct.comp (CategoryTheory.SmallObject.cellCoproductObjIso f X π).hom q))
+to
+  CategoryTheory.CategoryStruct.comp
+    (CategoryTheory.Limits.Sigma.ι
+      (fun
+          (x : (CategoryTheory.shrinkYoneda.{w, v, max u v}.obj π).obj (Opposite.op (CategoryTheory.Arrow.mk (f i)))) =>
+        X i)
+      h)
+    (CategoryTheory.CategoryStruct.comp
+      ((CategoryTheory.Limits.Sigma.ι
+            (fun i =>
+              (CategoryTheory.SmallObject.squareRepresentable f i).comp (CategoryTheory.Limits.sigmaConst.obj (X i)))
+            i).app
+        π)
+      (CategoryTheory.CategoryStruct.comp (CategoryTheory.SmallObject.cellCoproductObjIso f X π).hom q))
+using
+  simp only [*, @CategoryTheory.Functor.flip_obj_obj]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.AlephZeroCounterexample.finiteSupportCocone_ι_app: Left-hand side simplifies from
+  @DFunLike.coe
+    (TypeCat.Fun (CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.obj A n)
+      (((CategoryTheory.Functor.const (HasCardinalLT.Set ℕ Cardinal.aleph0)).obj
+            CategoryTheory.AlephZeroCounterexample.finiteSupportCocone.pt).obj
+        A n))
+    ((fun X => X) (CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram.obj A n))
+    (fun x =>
+      (fun X => X)
+        (((CategoryTheory.Functor.const (HasCardinalLT.Set ℕ Cardinal.aleph0)).obj
+              CategoryTheory.AlephZeroCounterexample.finiteSupportCocone.pt).obj
+          A n))
+    TypeCat.instFunLikeFun
+    (CategoryTheory.ConcreteCategory.hom (CategoryTheory.AlephZeroCounterexample.finiteSupportCocone.ι.app A n)) x
+to
+  @DFunLike.coe (TypeCat.Fun { _x // n ∈ ↑A } PUnit.{1}) { _x // n ∈ ↑A } (fun x => PUnit.{1}) TypeCat.instFunLikeFun
+    (CategoryTheory.ConcreteCategory.hom (CategoryTheory.AlephZeroCounterexample.finiteSupportCocone.ι.app A n)) x
+using
+  dsimp only [*,
+   CategoryTheory.AlephZeroCounterexample.finiteSupportDiagram_obj,
+   CategoryTheory.Functor.const_obj_obj,
+   CategoryTheory.AlephZeroCounterexample.finiteSupportCocone_pt]
+Try to change the left-hand side to the simplified term!

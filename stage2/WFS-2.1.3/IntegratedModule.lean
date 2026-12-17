@@ -206,7 +206,7 @@ noncomputable def cellCoproductObjIso (X : ι → C) (π : Arrow C) :
 
 /-- The comparison isomorphism sends each coproduct injection to the injection indexed by the
 corresponding generator square. -/
-@[simp]
+@[simp, nolint simpNF] -- Keep the explicit representable-square index form.
 lemma ι_cellCoproductObjIso_hom (X : ι → C) (π : Arrow C) (i : ι)
     (h : (squareRepresentable f i).obj π) :
     Sigma.ι (fun _ : (squareRepresentable f i).obj π ↦ X i) h ≫
@@ -222,7 +222,7 @@ lemma ι_cellCoproductObjIso_hom (X : ι → C) (π : Arrow C) (i : ι)
     ⟨i, h⟩
 
 /-- Reassociated form of `ι_cellCoproductObjIso_hom`. -/
-@[simp]
+@[simp, nolint simpNF] -- Keep the explicit representable-square index form.
 lemma ι_cellCoproductObjIso_hom_assoc (X : ι → C) (π : Arrow C) (i : ι)
     (h : (squareRepresentable f i).obj π) {Z : C}
     (q : (∐ fun x : FunctorObjIndex f π.hom ↦ X x.i) ⟶ Z) :
@@ -441,7 +441,9 @@ open SmallObject
 variable {C : Type u} [Category.{v} C]
 
 /-- The small-object functorial factorization of a small family `I` of morphisms in a locally
-presentable category, using the regular cardinal chosen by Mathlib's `HasSmallObjectArgument`. -/
+presentable category, using the regular cardinal chosen by Mathlib's `HasSmallObjectArgument`.
+The prefix `llp_rlp` denotes `I.rlp.llp` and is retained intentionally in this name. -/
+@[nolint defsWithUnderscore]
 noncomputable def llp_rlpFactorizationData (I : MorphismProperty C)
     [IsLocallyPresentable.{w} C] [I.IsSmall.{w}] :
     FunctorialFactorizationData I.rlp.llp I.rlp :=
@@ -507,5 +509,3 @@ example : (llp_rlpFactorizationData.{w} emptyToUnitMorphismProperty.{w}).Z.IsAcc
 end MorphismProperty
 
 end CategoryTheory
-
-
