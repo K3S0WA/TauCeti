@@ -1,0 +1,35 @@
+@isCardinalAccessible_shrinkCoyoneda_obj : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C] (κ : Cardinal.{u_1})
+  [inst_1 : Fact κ.IsRegular] [inst_2 : IsCardinalAccessibleCategory C κ] (X : C) [IsCardinalPresentable X κ],
+  (shrinkCoyoneda.{u_1, u_2, u_3}.obj (Opposite.op X)).IsCardinalAccessible κ
+@isCardinalPresentable_arrowMk : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C] (κ : Cardinal.{u_1})
+  [inst_1 : Fact κ.IsRegular] [IsCardinalAccessibleCategory C κ] {X Y : C} (f : X ⟶ Y) [IsCardinalPresentable X κ]
+  [IsCardinalPresentable Y κ], IsCardinalPresentable (Arrow.mk f) κ
+@isCardinalAccessible_oneStep : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C] {ι : Type u_4}
+  [inst_1 : Small.{u_1, u_4} ι] {A B : ι → C} (f : (i : ι) → A i ⟶ B i)
+  [inst_2 : HasColimitsOfSize.{u_1, u_1, u_2, u_3} C] (κ : Cardinal.{u_1}) [inst_3 : Fact κ.IsRegular]
+  [inst_4 : IsCardinalAccessibleCategory C κ] [∀ (i : ι), IsCardinalPresentable (A i) κ]
+  [∀ (i : ι), IsCardinalPresentable (B i) κ], (functor f).IsCardinalAccessible κ
+@isCardinalAccessible_iterationCompLeft : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C] (I : MorphismProperty C)
+  (κ κ' : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular] [inst_2 : OrderBot κ.ord.ToType]
+  [inst_3 : I.IsCardinalForSmallObjectArgument κ] [inst_4 : Fact κ'.IsRegular] [IsCardinalAccessibleCategory C κ']
+  [HasColimitsOfSize.{u_1, u_1, u_2, u_3} C] [∀ (f : ↑I.toSet), IsCardinalPresentable (↑f).left κ']
+  [∀ (f : ↑I.toSet), IsCardinalPresentable (↑f).right κ'], (iteration I κ ⋙ Arrow.leftFunc).IsCardinalAccessible κ'
+@llpRlpFactorizationData : {C : Type u_3} →
+  [inst : Category.{u_2, u_3} C] →
+    (I : MorphismProperty C) →
+      [IsLocallyPresentable.{u_1, u_2, u_3} C] →
+        [IsSmall.{u_1, u_2, u_3} I] → I.rlp.llp.FunctorialFactorizationData I.rlp
+@exists_isCardinalAccessible_llp_rlpFactorizationData_Z : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  (I : MorphismProperty C) [inst_1 : IsLocallyPresentable.{u_1, u_2, u_3} C] [inst_2 : IsSmall.{u_1, u_2, u_3} I],
+  ∃ κ, ∃ (x : Fact κ.IsRegular), I.llpRlpFactorizationData.Z.IsCardinalAccessible κ
+@Functor.IsFinitelyAccessible_iff_preservesFilteredColimitsOfSize : ∀ {C : Type u_5} [inst : Category.{u_3, u_5} C]
+  {D : Type u_4} [inst_1 : Category.{u_2, u_4} D] {F : C ⥤ D},
+  F.IsFinitelyAccessible ↔ PreservesFilteredColimitsOfSize.{u_1, u_1, u_3, u_2, u_5, u_4} F
+isCardinalFiltered_aleph0_iff : ∀ (J : Type u_3) [inst : Category.{u_2, u_3} J],
+  IsCardinalFiltered J Cardinal.aleph0 ↔ IsFiltered J
+@Arrow.leftFunc : {C : Type u_2} → [inst : Category.{u_1, u_2} C] → Arrow C ⥤ C
+@Arrow.rightFunc : {C : Type u_2} → [inst : Category.{u_1, u_2} C] → Arrow C ⥤ C
+@preservesColimitsOfShape_of_reflects_of_preserves : ∀ {C : Type u_6} [inst : Category.{u_3, u_6} C] {D : Type u_7}
+  [inst_1 : Category.{u_4, u_7} D] {J : Type u_2} [inst_2 : Category.{u_1, u_2} J] {E : Type u_8}
+  [ℰ : Category.{u_5, u_8} E] (F : C ⥤ D) (G : D ⥤ E) [PreservesColimitsOfShape J (F ⋙ G)]
+  [ReflectsColimitsOfShape J G], PreservesColimitsOfShape J F

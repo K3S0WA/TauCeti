@@ -1,0 +1,18 @@
+import TauCeti.CategoryTheory.SmallObject.AccessibleFactorization
+import Mathlib.CategoryTheory.Presentable.Finite
+
+open CategoryTheory CategoryTheory.Limits
+open CategoryTheory.MorphismProperty
+open CategoryTheory.SmallObject
+
+#check @CategoryTheory.SmallObject.isCardinalAccessible_shrinkCoyoneda_obj
+#check @CategoryTheory.SmallObject.isCardinalPresentable_arrowMk
+#check @CategoryTheory.SmallObject.isCardinalAccessible_oneStep
+#check @CategoryTheory.SmallObject.isCardinalAccessible_iterationCompLeft
+#check @CategoryTheory.MorphismProperty.llpRlpFactorizationData
+#check @CategoryTheory.MorphismProperty.exists_isCardinalAccessible_llp_rlpFactorizationData_Z
+#check @CategoryTheory.Functor.IsFinitelyAccessible_iff_preservesFilteredColimitsOfSize
+#check @CategoryTheory.isCardinalFiltered_aleph0_iff
+#check @CategoryTheory.Arrow.leftFunc
+#check @CategoryTheory.Arrow.rightFunc
+#check @CategoryTheory.Limits.preservesColimitsOfShape_of_reflects_of_preserves

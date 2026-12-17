@@ -1,0 +1,176 @@
+diff --git a/../../../TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean b/AccessibleFactorization.lean
+index a18cbd0..a383e9b 100644
+--- a/../../../TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean
++++ b/AccessibleFactorization.lean
+@@ -13,6 +13,7 @@ public import Mathlib.CategoryTheory.Comma.LocallySmall
+ public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Products
+ public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks
+ public import TauCeti.CategoryTheory.Presentable.AccessibleColimits
++public import Mathlib.CategoryTheory.Presentable.Finite
+ public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
+ public import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
+ public import Mathlib.CategoryTheory.Limits.Preserves.Ulift
+@@ -42,8 +43,10 @@ variable {C : Type u} [Category.{v} C]
+ 
+ section SquareRepresentables
+ 
+-variable (κ : Cardinal.{w}) [Fact κ.IsRegular] [IsCardinalAccessibleCategory.{w} C κ]
++variable (κ : Cardinal.{w}) [Fact κ.IsRegular] [LocallySmall.{w} C]
++  [HasColimitsOfSize.{w, w} C]
+ 
++omit [HasColimitsOfSize.{w, w} C] in
+ /-- Shrinking a covariant representable to universe `w` preserves its accessibility class. -/
+ lemma isCardinalAccessible_shrinkCoyoneda_obj (X : C) [IsCardinalPresentable X κ] :
+     (shrinkCoyoneda.{w}.obj (op X)).IsCardinalAccessible κ := by
+@@ -56,13 +59,13 @@ lemma isCardinalAccessible_shrinkCoyoneda_obj (X : C) [IsCardinalPresentable X 
+     (shrinkCoyoneda.{w}.obj (op X) ⋙ uliftFunctor.{v, w}) κ J
+   exact preservesColimitsOfShape_of_reflects_of_preserves _ uliftFunctor.{v, w}
+ 
+-/-- An arrow is presentable when its source and target are presentable. -/
++omit [LocallySmall.{w} C] in
++/-- An arrow is presentable when its source and target are presentable and the base category
++has the relevant filtered colimits. -/
+ lemma isCardinalPresentable_arrowMk {X Y : C} (f : X ⟶ Y)
+     [IsCardinalPresentable X κ] [IsCardinalPresentable Y κ] :
+     IsCardinalPresentable (Arrow.mk f) κ :=
+-  (Comma.isCardinalPresentable_iff κ (Arrow.mk f)).2
+-    ⟨inferInstanceAs (IsCardinalPresentable X κ),
+-      inferInstanceAs (IsCardinalPresentable Y κ)⟩
++  Comma.isCardinalPresentable_mk (F₁ := 𝟭 C) (F₂ := 𝟭 C) f
+ 
+ end SquareRepresentables
+ 
+@@ -303,8 +306,8 @@ end OneStep
+ section AccessibleOneStep
+ 
+ variable {ι : Type uι} [Small.{w} ι] {A B : ι → C} (f : ∀ i, A i ⟶ B i)
+-  [HasColimitsOfSize.{w, w} C] (κ : Cardinal.{w}) [Fact κ.IsRegular]
+-  [IsCardinalAccessibleCategory.{w} C κ]
++  [LocallySmall.{w} C] [HasColimitsOfSize.{w, w} C]
++  (κ : Cardinal.{w}) [Fact κ.IsRegular]
+   [∀ i, IsCardinalPresentable (A i) κ] [∀ i, IsCardinalPresentable (B i) κ]
+ 
+ /-- The square coproduct of copies of a fixed family is accessible when both endpoints of every
+@@ -333,6 +336,10 @@ lemma isCardinalAccessible_squareCoproduct (X : ι → C) :
+ presentable at the same regular cardinal. -/
+ lemma isCardinalAccessible_oneStepCompLeft :
+     (functor f ⋙ Arrow.leftFunc).IsCardinalAccessible κ := by
++  -- Use the weaker `Comma.fst` instance: the global `Arrow` instance also assumes that `C` is
++  -- `κ`-accessible, whereas filtered colimits in `C` suffice here.
++  let _ : (Arrow.leftFunc : Arrow C ⥤ C).IsCardinalAccessible κ :=
++    inferInstanceAs (Functor.IsCardinalAccessible.{w} (Comma.fst (𝟭 C) (𝟭 C)) κ)
+   let F := span (squareCoproductTop f) (squareCoproductLeft f)
+   have (k : WalkingSpan) : (F.obj k).IsCardinalAccessible κ := by
+     rcases k with (_ | ⟨(_ | _)⟩)
+@@ -349,6 +356,11 @@ lemma isCardinalAccessible_oneStepCompLeft :
+ /-- The whole one-step endofunctor on arrows is accessible. -/
+ lemma isCardinalAccessible_oneStep : (functor f).IsCardinalAccessible κ := by
+   have h := isCardinalAccessible_oneStepCompLeft f κ
++  -- As above, the underlying `Comma` projections need only filtered colimits in `C`.
++  let _ : (Arrow.leftFunc : Arrow C ⥤ C).IsCardinalAccessible κ :=
++    inferInstanceAs (Functor.IsCardinalAccessible.{w} (Comma.fst (𝟭 C) (𝟭 C)) κ)
++  let _ : (Arrow.rightFunc : Arrow C ⥤ C).IsCardinalAccessible κ :=
++    inferInstanceAs (Functor.IsCardinalAccessible.{w} (Comma.snd (𝟭 C) (𝟭 C)) κ)
+   refine ⟨fun J _ _ ↦ ⟨fun {G} ↦ ?_⟩⟩
+   have := Functor.preservesColimitsOfShape_of_isCardinalAccessible
+     (functor f ⋙ Arrow.leftFunc) κ J
+@@ -369,8 +381,7 @@ section IterationAccessibility
+ 
+ variable (I : MorphismProperty C) (κ κ' : Cardinal.{w}) [Fact κ.IsRegular]
+   [OrderBot κ.ord.ToType] [I.IsCardinalForSmallObjectArgument κ]
+-  [Fact κ'.IsRegular] [IsCardinalAccessibleCategory.{w} C κ']
+-  [HasColimitsOfSize.{w, w} C]
++  [Fact κ'.IsRegular] [LocallySmall.{w} C] [HasColimitsOfSize.{w, w} C]
+   [∀ f : I.toSet, IsCardinalPresentable f.val.left κ']
+   [∀ f : I.toSet, IsCardinalPresentable f.val.right κ']
+ 
+@@ -425,6 +436,9 @@ lemma isCardinalAccessible_iteration :
+ lemma isCardinalAccessible_iterationCompLeft :
+     (iteration I κ ⋙ Arrow.leftFunc).IsCardinalAccessible κ' := by
+   have := isCardinalAccessible_iteration I κ κ'
++  -- Use `Comma.fst` rather than the stronger global `Arrow.leftFunc` accessibility instance.
++  let _ : (Arrow.leftFunc : Arrow C ⥤ C).IsCardinalAccessible κ' :=
++    inferInstanceAs (Functor.IsCardinalAccessible.{w} (Comma.fst (𝟭 C) (𝟭 C)) κ')
+   infer_instance
+ 
+ end IterationAccessibility
+@@ -449,6 +463,45 @@ noncomputable def llpRlpFactorizationData (I : MorphismProperty C)
+     HasSmallObjectArgument.exists_cardinal.choose_spec.choose
+   SmallObject.functorialFactorizationData I I.smallObjectκ
+ 
++/-- For a small family `I` in a locally presentable category, if the source and target of every
++generator are presentable at a regular cardinal `κ`, then the middle-object functor of the named
++small-object factorization is `κ`-accessible. The transfinite iteration uses the independently
++chosen cardinal `I.smallObjectκ`, which is not identified with `κ`. -/
++lemma llp_rlpFactorizationData_Z_isCardinalAccessible (I : MorphismProperty C)
++    [IsLocallyPresentable.{w} C] [I.IsSmall.{w}]
++    (κ : Cardinal.{w}) [Fact κ.IsRegular]
++    [∀ f : I.toSet, IsCardinalPresentable f.val.left κ]
++    [∀ f : I.toSet, IsCardinalPresentable f.val.right κ] :
++    (llpRlpFactorizationData I).Z.IsCardinalAccessible κ := by
++  let _ : HasSmallObjectArgument.{w} I := hasSmallObjectArgument_of_isLocallyPresentable I
++  let _ : Fact I.smallObjectκ.IsRegular :=
++    HasSmallObjectArgument.exists_cardinal.choose_spec.choose
++  -- The named middle functor is iteration at `I.smallObjectκ` followed by the left projection.
++  change (iteration I I.smallObjectκ ⋙ Arrow.leftFunc).IsCardinalAccessible κ
++  exact isCardinalAccessible_iterationCompLeft I I.smallObjectκ κ
++
++/-- Under the same local-presentability, smallness, regularity and two endpoint-presentability
++hypotheses, the named small-object factorization gives a factorization whose middle-object
++functor is `κ`-accessible. -/
++lemma exists_llp_rlpFactorizationData_isCardinalAccessibleZ (I : MorphismProperty C)
++    [IsLocallyPresentable.{w} C] [I.IsSmall.{w}]
++    (κ : Cardinal.{w}) [Fact κ.IsRegular]
++    [∀ f : I.toSet, IsCardinalPresentable f.val.left κ]
++    [∀ f : I.toSet, IsCardinalPresentable f.val.right κ] :
++    ∃ F : FunctorialFactorizationData I.rlp.llp I.rlp, F.Z.IsCardinalAccessible κ :=
++  ⟨llpRlpFactorizationData I, llp_rlpFactorizationData_Z_isCardinalAccessible I κ⟩
++
++/-- If both endpoints of every map in a small family `I` in a locally presentable category are
++finitely (`ℵ₀`-)presentable, then the named factorization's middle-object functor preserves
++filtered colimits of size `w`. -/
++lemma llp_rlpFactorizationData_Z_preservesFilteredColimitsOfSize
++    (I : MorphismProperty C) [IsLocallyPresentable.{w} C] [I.IsSmall.{w}]
++    [∀ f : I.toSet, IsCardinalPresentable f.val.left Cardinal.aleph0.{w}]
++    [∀ f : I.toSet, IsCardinalPresentable f.val.right Cardinal.aleph0.{w}] :
++    PreservesFilteredColimitsOfSize.{w, w} (llpRlpFactorizationData I).Z := by
++  rw [← Functor.IsFinitelyAccessible_iff_preservesFilteredColimitsOfSize]
++  exact llp_rlpFactorizationData_Z_isCardinalAccessible I Cardinal.aleph0.{w}
++
+ /-- There is a regular cardinal for which the middle-object functor of the small-object
+ factorization is accessible. -/
+ lemma exists_isCardinalAccessible_llp_rlpFactorizationData_Z (I : MorphismProperty C)
+@@ -498,11 +551,33 @@ local instance emptyToUnitMorphismProperty_isSmall :
+   unfold emptyToUnitMorphismProperty
+   infer_instance
+ 
++/-- The source of every map in the empty-to-singleton family is finitely presentable. -/
++local instance emptyToUnit_left_isFinitelyPresentable
++    (f : emptyToUnitMorphismProperty.{w}.toSet) :
++    IsCardinalPresentable f.val.left Cardinal.aleph0.{w} := by
++  rcases f with ⟨⟨X, Y, g⟩, ⟨_i⟩⟩
++  exact (Types.isCardinalPresentable_iff Cardinal.aleph0.{w}).2
++    (hasCardinalLT_of_finite _ _ le_rfl)
++
++/-- The target of every map in the empty-to-singleton family is finitely presentable. -/
++local instance emptyToUnit_right_isFinitelyPresentable
++    (f : emptyToUnitMorphismProperty.{w}.toSet) :
++    IsCardinalPresentable f.val.right Cardinal.aleph0.{w} := by
++  rcases f with ⟨⟨X, Y, g⟩, ⟨_i⟩⟩
++  exact (Types.isCardinalPresentable_iff Cardinal.aleph0.{w}).2
++    (hasCardinalLT_of_finite _ _ le_rfl)
++
+ /-- Non-vacuity of the named construction for the empty-to-singleton generator. This checks
+ accessibility; the optional one-step middle-object formula `X ⊔ Y` is not formalized here. -/
+ example : (llpRlpFactorizationData.{w} emptyToUnitMorphismProperty.{w}).Z.IsAccessible.{w} :=
+   llp_rlpFactorizationData_Z_isAccessible.{w} emptyToUnitMorphismProperty.{w}
+ 
++/-- The empty-to-singleton generator also witnesses the ordinary filtered-colimit conclusion. -/
++example : PreservesFilteredColimitsOfSize.{w, w}
++    (llpRlpFactorizationData.{w} emptyToUnitMorphismProperty.{w}).Z :=
++  llp_rlpFactorizationData_Z_preservesFilteredColimitsOfSize.{w}
++    emptyToUnitMorphismProperty.{w}
++
+ end MorphismProperty
+ 
+ end CategoryTheory

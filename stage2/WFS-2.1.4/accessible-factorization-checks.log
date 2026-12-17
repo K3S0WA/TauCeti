@@ -1,0 +1,139 @@
+@CategoryTheory.SmallObject.isCardinalAccessible_shrinkCoyoneda_obj : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (κ : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular]
+  [inst_2 : CategoryTheory.LocallySmall.{u_1, u_2, u_3} C] (X : C) [CategoryTheory.IsCardinalPresentable X κ],
+  (CategoryTheory.shrinkCoyoneda.{u_1, u_2, u_3}.obj (Opposite.op X)).IsCardinalAccessible κ
+@CategoryTheory.SmallObject.isCardinalPresentable_arrowMk : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (κ : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular]
+  [CategoryTheory.HasCardinalFilteredColimits C κ] {X Y : C} (f : X ⟶ Y) [CategoryTheory.IsCardinalPresentable X κ]
+  [CategoryTheory.IsCardinalPresentable Y κ], CategoryTheory.IsCardinalPresentable (CategoryTheory.Arrow.mk f) κ
+@CategoryTheory.SmallObject.isCardinalAccessible_cellCoproduct : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] {ι : Type u_4} [inst_1 : Small.{u_1, u_4} ι] {A B : ι → C}
+  (f : (i : ι) → A i ⟶ B i) [inst_2 : CategoryTheory.LocallySmall.{u_1, u_2, u_3} C]
+  [inst_3 : CategoryTheory.Limits.HasColimitsOfSize.{u_1, u_1, u_2, u_3} C] (κ : Cardinal.{u_1})
+  [inst_4 : Fact κ.IsRegular] [∀ (i : ι), CategoryTheory.IsCardinalPresentable (A i) κ]
+  [∀ (i : ι), CategoryTheory.IsCardinalPresentable (B i) κ] (X : ι → C),
+  (CategoryTheory.SmallObject.cellCoproduct f X).IsCardinalAccessible κ
+@CategoryTheory.SmallObject.isCardinalAccessible_squareCoproduct : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] {ι : Type u_4} [inst_1 : Small.{u_1, u_4} ι] {A B : ι → C}
+  (f : (i : ι) → A i ⟶ B i) [inst_2 : CategoryTheory.LocallySmall.{u_1, u_2, u_3} C]
+  [inst_3 : CategoryTheory.Limits.HasColimitsOfSize.{u_1, u_1, u_2, u_3} C] (κ : Cardinal.{u_1})
+  [inst_4 : Fact κ.IsRegular] [∀ (i : ι), CategoryTheory.IsCardinalPresentable (A i) κ]
+  [∀ (i : ι), CategoryTheory.IsCardinalPresentable (B i) κ] (X : ι → C),
+  (CategoryTheory.SmallObject.squareCoproduct f X).IsCardinalAccessible κ
+@CategoryTheory.SmallObject.isCardinalAccessible_oneStepCompLeft : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] {ι : Type u_4} [inst_1 : Small.{u_1, u_4} ι] {A B : ι → C}
+  (f : (i : ι) → A i ⟶ B i) [inst_2 : CategoryTheory.LocallySmall.{u_1, u_2, u_3} C]
+  [inst_3 : CategoryTheory.Limits.HasColimitsOfSize.{u_1, u_1, u_2, u_3} C] (κ : Cardinal.{u_1})
+  [inst_4 : Fact κ.IsRegular] [∀ (i : ι), CategoryTheory.IsCardinalPresentable (A i) κ]
+  [∀ (i : ι), CategoryTheory.IsCardinalPresentable (B i) κ],
+  ((CategoryTheory.SmallObject.functor f).comp CategoryTheory.Arrow.leftFunc).IsCardinalAccessible κ
+@CategoryTheory.SmallObject.isCardinalAccessible_oneStep : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] {ι : Type u_4} [inst_1 : Small.{u_1, u_4} ι] {A B : ι → C}
+  (f : (i : ι) → A i ⟶ B i) [inst_2 : CategoryTheory.LocallySmall.{u_1, u_2, u_3} C]
+  [inst_3 : CategoryTheory.Limits.HasColimitsOfSize.{u_1, u_1, u_2, u_3} C] (κ : Cardinal.{u_1})
+  [inst_4 : Fact κ.IsRegular] [∀ (i : ι), CategoryTheory.IsCardinalPresentable (A i) κ]
+  [∀ (i : ι), CategoryTheory.IsCardinalPresentable (B i) κ],
+  (CategoryTheory.SmallObject.functor f).IsCardinalAccessible κ
+@CategoryTheory.SmallObject.isCardinalAccessible_iterationFunctor_obj : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (I : CategoryTheory.MorphismProperty C) (κ κ' : Cardinal.{u_1})
+  [inst_1 : Fact κ.IsRegular] [inst_2 : OrderBot κ.ord.ToType] [inst_3 : I.IsCardinalForSmallObjectArgument κ]
+  [inst_4 : Fact κ'.IsRegular] [CategoryTheory.LocallySmall.{u_1, u_2, u_3} C]
+  [CategoryTheory.Limits.HasColimitsOfSize.{u_1, u_1, u_2, u_3} C]
+  [∀ (f : ↑I.toSet), CategoryTheory.IsCardinalPresentable (↑f).left κ']
+  [∀ (f : ↑I.toSet), CategoryTheory.IsCardinalPresentable (↑f).right κ'] (j : κ.ord.ToType),
+  ((CategoryTheory.SmallObject.iterationFunctor I κ).obj j).IsCardinalAccessible κ'
+@CategoryTheory.SmallObject.isCardinalAccessible_iteration : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (I : CategoryTheory.MorphismProperty C) (κ κ' : Cardinal.{u_1})
+  [inst_1 : Fact κ.IsRegular] [inst_2 : OrderBot κ.ord.ToType] [inst_3 : I.IsCardinalForSmallObjectArgument κ]
+  [inst_4 : Fact κ'.IsRegular] [CategoryTheory.LocallySmall.{u_1, u_2, u_3} C]
+  [CategoryTheory.Limits.HasColimitsOfSize.{u_1, u_1, u_2, u_3} C]
+  [∀ (f : ↑I.toSet), CategoryTheory.IsCardinalPresentable (↑f).left κ']
+  [∀ (f : ↑I.toSet), CategoryTheory.IsCardinalPresentable (↑f).right κ'],
+  (CategoryTheory.SmallObject.iteration I κ).IsCardinalAccessible κ'
+@CategoryTheory.SmallObject.isCardinalAccessible_iterationCompLeft : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (I : CategoryTheory.MorphismProperty C) (κ κ' : Cardinal.{u_1})
+  [inst_1 : Fact κ.IsRegular] [inst_2 : OrderBot κ.ord.ToType] [inst_3 : I.IsCardinalForSmallObjectArgument κ]
+  [inst_4 : Fact κ'.IsRegular] [CategoryTheory.LocallySmall.{u_1, u_2, u_3} C]
+  [CategoryTheory.Limits.HasColimitsOfSize.{u_1, u_1, u_2, u_3} C]
+  [∀ (f : ↑I.toSet), CategoryTheory.IsCardinalPresentable (↑f).left κ']
+  [∀ (f : ↑I.toSet), CategoryTheory.IsCardinalPresentable (↑f).right κ'],
+  ((CategoryTheory.SmallObject.iteration I κ).comp CategoryTheory.Arrow.leftFunc).IsCardinalAccessible κ'
+@CategoryTheory.MorphismProperty.llpRlpFactorizationData : {C : Type u_3} →
+  [inst : CategoryTheory.Category.{u_2, u_3} C] →
+    (I : CategoryTheory.MorphismProperty C) →
+      [CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C] →
+        [CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} I] → I.rlp.llp.FunctorialFactorizationData I.rlp
+@CategoryTheory.MorphismProperty.llp_rlpFactorizationData_Z_isCardinalAccessible : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (I : CategoryTheory.MorphismProperty C)
+  [inst_1 : CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C]
+  [inst_2 : CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} I] (κ : Cardinal.{u_1}) [inst_3 : Fact κ.IsRegular]
+  [∀ (f : ↑I.toSet), CategoryTheory.IsCardinalPresentable (↑f).left κ]
+  [∀ (f : ↑I.toSet), CategoryTheory.IsCardinalPresentable (↑f).right κ],
+  I.llpRlpFactorizationData.Z.IsCardinalAccessible κ
+@CategoryTheory.MorphismProperty.exists_llp_rlpFactorizationData_isCardinalAccessibleZ : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (I : CategoryTheory.MorphismProperty C)
+  [CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C] [CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} I]
+  (κ : Cardinal.{u_1}) [inst_3 : Fact κ.IsRegular] [∀ (f : ↑I.toSet), CategoryTheory.IsCardinalPresentable (↑f).left κ]
+  [∀ (f : ↑I.toSet), CategoryTheory.IsCardinalPresentable (↑f).right κ], ∃ F, F.Z.IsCardinalAccessible κ
+@CategoryTheory.MorphismProperty.llp_rlpFactorizationData_Z_preservesFilteredColimitsOfSize : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (I : CategoryTheory.MorphismProperty C)
+  [inst_1 : CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C]
+  [inst_2 : CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} I]
+  [∀ (f : ↑I.toSet), CategoryTheory.IsCardinalPresentable (↑f).left Cardinal.aleph0]
+  [∀ (f : ↑I.toSet), CategoryTheory.IsCardinalPresentable (↑f).right Cardinal.aleph0],
+  CategoryTheory.Limits.PreservesFilteredColimitsOfSize.{u_1, u_1, u_2, u_2, max u_3 u_2, u_3}
+    I.llpRlpFactorizationData.Z
+@CategoryTheory.MorphismProperty.exists_isCardinalAccessible_llp_rlpFactorizationData_Z : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (I : CategoryTheory.MorphismProperty C)
+  [inst_1 : CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C]
+  [inst_2 : CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} I],
+  ∃ κ, ∃ (x : Fact κ.IsRegular), I.llpRlpFactorizationData.Z.IsCardinalAccessible κ
+@CategoryTheory.MorphismProperty.llp_rlpFactorizationData_Z_isAccessible : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (I : CategoryTheory.MorphismProperty C)
+  [inst_1 : CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C]
+  [inst_2 : CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} I],
+  CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} I.llpRlpFactorizationData.Z
+@CategoryTheory.MorphismProperty.exists_llp_rlpFactorizationData_isAccessibleZ : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (I : CategoryTheory.MorphismProperty C)
+  [CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C] [CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} I],
+  ∃ F, CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} F.Z
+'CategoryTheory.SmallObject.isCardinalAccessible_shrinkCoyoneda_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.SmallObject.isCardinalPresentable_arrowMk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.SmallObject.isCardinalAccessible_cellCoproduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.SmallObject.isCardinalAccessible_squareCoproduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.SmallObject.isCardinalAccessible_oneStepCompLeft' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.SmallObject.isCardinalAccessible_oneStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.SmallObject.isCardinalAccessible_iterationFunctor_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.SmallObject.isCardinalAccessible_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.SmallObject.isCardinalAccessible_iterationCompLeft' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.llpRlpFactorizationData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.llp_rlpFactorizationData_Z_isCardinalAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.exists_llp_rlpFactorizationData_isCardinalAccessibleZ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.llp_rlpFactorizationData_Z_preservesFilteredColimitsOfSize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.exists_isCardinalAccessible_llp_rlpFactorizationData_Z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.llp_rlpFactorizationData_Z_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.exists_llp_rlpFactorizationData_isAccessibleZ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
