@@ -364,3 +364,16 @@ module-system and local-source checks passed. The tested `TauCeti/` tree matches
 This is scoped local verification, not external CI or reviewer approval. Coproduct saturation and
 Smith are complete for this batch. The next independent targets are AL §1.1.1 and WFS §2.1.3,
 started in run `smxrof9ox` after no open Intention/competing declarations were found.
+
+## AL §1.1.1 taken by others; next slots — 2026-12-17T15:05:20+00:00
+
+Member m1 uncovered that AL §1.1.1 was already implemented in `CardinalInd.lean` and merged into
+current upstream as `c8ce5e1dee01ff01001fb64b3d8ab57df5546ff5` (PR #59460).
+The four clauses match exactly: ambient filtered-colimit closure, accessibility, retract
+characterization of presentables and the factorization criterion. The member reused and independently
+checked this API plus a concrete ℕ witness with allowed axioms. Verdict: **taken by others**, no new
+TauCeti declaration, target commit, or duplicate aggregate audit in the library. The evidence is
+retained under recovery checks only.
+
+AL §1.1.2 is now running in `smxrox4pk` alongside WFS §2.1.3 (`smxrof9ox`). The scheduling lesson
+was added to MISTAKES.md: always search current upstream implementation/history, not only open PRs.

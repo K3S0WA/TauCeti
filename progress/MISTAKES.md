@@ -96,3 +96,7 @@ Updated: 2026-12-17T14:04:26+00:00
     The integrated build also found one unused binder `hj` in the Type example, renamed `_`.
     Kind: process/Lean formulation. Rule 16/11: rebuild merged sources and use the repository-wide
     warning/section-variable lints before accepting the final artifact.
+22. **Scheduling nearly duplicated an already-merged target.** AL §1.1.1 had already landed as
+    `CardinalInd.lean` in current upstream/history, not as an open PR hit. Member evidence exposed
+    it before any new file was integrated. Kind: duplicate/process. Rule 13/17: search mathematical
+    content and current implementation/history before queueing, not just open-PR names.

@@ -14,7 +14,8 @@ code-complete items awaiting independent statement interpretation or final repos
 | WFS §2.1.2 | statement checked | General theorem from `HasSmallObjectArgument`; roadmap form follows from WFS §2.1.1. Build passed; ALL LOCAL CHECKS PASS (isolated verify 7d2d391bb5). |
 | MC §4.2.1 | statement checked | Definition/basic lemmas/accessibility theorem and public constructor/eliminator are all statement checked; API commit `9532306a81`; downstream regression and allowed axioms passed. |
 | Prerequisite: coproduct saturation | proved | Both independent interpretations accepted; final separate target commit next, then scoped verification. |
-| AL §1.1.1 | in progress | Directed colimits of a set of presentable objects; ownership checked run `smxrof9ox`. |
+| AL §1.1.1 | taken by others | Exact implementation already in `TauCeti/CategoryTheory/ObjectProperty/CardinalInd.lean`, upstream historical c8ce5e1dee (PR #59460). Existing APIs and witness checked; no new target commit. |
+| AL §1.1.2 | in progress | λ-indexed chains and filtered-colimit preservation at regular λ≤κ; parallel slot after accepted duplicate audit, run `smxrox4pk`. |
 | WFS §2.1.3 | in progress | Accessible middle-object functor for the small-object factorization; ownership checked run `smxrof9ox`. |
 | MC §4.2.2 | proved | Both independent interpretations accepted; named structure, all class lemmas and exact corollary build and pass downstream checks. Final scoped verification passed (`24ba3e577499-20261217T144106-abs3f3mt`). |
 
