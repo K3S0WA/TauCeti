@@ -1,6 +1,6 @@
 # Tau Ceti programme queue
 
-Updated: 2026-12-17T12:23:06+00:00
+Updated: 2026-12-17T12:33:37+00:00
 
 Only Stage 1 is active. Later roadmap targets are deliberately not queued until Stage 2 is
 explicitly authorized. States use the programme vocabulary. `in progress` includes code-complete
@@ -15,24 +15,17 @@ items awaiting independent statement interpretation or final repository checks.
 | MC §4.2.1 | statement checked | Definition/basic lemmas/accessibility theorem and public constructor/eliminator are all statement checked; API commit `9532306a81`; downstream regression and allowed axioms passed. |
 | MC §4.2.2 | blocked | Three distinct routes exhausted. Exact residual: derive arbitrary-small-coproduct closure from pushout/transfinite closure; successor-pushout and chain-composite Lean proofs remain incomplete. No central theorem exists. |
 
-## Current checks
+## Stage 1 complete — 2026-12-17T12:33:37+00:00
 
-Updated: 2026-12-17T10:53:07+00:00
+The final report is `progress/REPORT_STAGE_1.md`. Five targets are proved and independently statement
+checked; Smith is blocked as documented. Final isolated verifier `jmxrj7jeh` printed ALL LOCAL
+CHECKS PASS (receipt `7fa7f5625be3-20261217T122438-q922tue3/receipt.json`) after the MC §4.2.1 API repair. Precheck, caches, build, test,
+lint, module-system, local-source and 55-declaration axiom checks passed. The tested `TauCeti/` tree
+exactly matches `programme` at `ee5507a78c`.
 
-Independent statement-interpretation run `smxresaiq` ended solved with both reports accepted; the
-reports are in `progress/checks/`. The five completed targets were pushed separately, with follow-ups
-through `801e46bcaec6ccbd09ae97864bbb7ca107f8f09a`.
-
-The corrected isolated verify `jmxrfkj0e` printed **ALL LOCAL CHECKS PASS**. Its complete receipt is
-`7d2d391bb5d6-20261217T104246-ogci9svw/receipt.json` in the Tau Ceti verify cache, with precheck,
-cache-mathlib, cache-tauceti, build, test and lint all passing. The tested `TauCeti/` tree exactly
-matches `programme` at `801e46bc`; the detached bookkeeping commit is `7d2d391bb5`.
-
-Smith run `smxrfwxxq` ended exhausted after 43 minutes without a solution. Its specific remaining
-obstacle and conditional helper results are recorded in LOG.md. No Smith declaration will be added to
-`TauCeti/`; recovery drafts remain only on `wip`. The MC §4.2.1 API interpretation run accepted both independent readings; API commit `9532306a81`
-is pushed. Final isolated verification and the Stage 1 report are the only remaining actions. Earlier failed jobs were infrastructure
-setup failures, not mathematical checks; they are superseded by this passing receipt.
+No runs or background jobs are active. The report and recovery files are being pushed, then every
+reminder will be cancelled. Stage 2 has not begun. WFS §2.1.1 remains a local duplicate that is not
+for submission and must be replaced by upstream PR #59133 when it lands.
 
 External checks at setup: current upstream `main` searched locally; public upstream PR search found
 #59133 for the small-object result and no result for the proposed Quillen/Smith declaration names;

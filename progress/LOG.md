@@ -283,3 +283,20 @@ solution set). Both new declarations' axiom reports contain only propext, Classi
 Quot.sound. Two independent interpretations in run `smxriyozq` confirmed exact quantifier/witness
 scope and are accepted. This resolves the module-system issue found by Smith's m1; it changes no
 Smith hypothesis or conclusion. A fresh final verification is still required before Stage 1 closes.
+
+## Final verification and Stage 1 closure — 2026-12-17T12:33:37+00:00
+
+**ALL LOCAL CHECKS PASS** in final isolated verifier `jmxrj7jeh`, with complete receipt
+`7fa7f5625be3-20261217T122438-q922tue3/receipt.json`. The exact `TauCeti/` tree at `ee5507a78c3f5051a163331251de2d435f843612` was tested
+under detached bookkeeping commit `7fa7f5625be3db436042847d0c5f2738ec80d76e` (only `progress/`
+omitted from that worktree). Precheck, both cache steps, build (120s), test (39s), and lint (284s)
+passed; 55 declarations had zero axiom violations. Receipt fields: `ok: true`, `complete: true`,
+`dirty: false`, finished `2026-12-17T12:32:46Z`. Base `065d36b321db`, Lean 4.37.0 and inherited
+Mathlib unchanged. This final run includes MC §4.2.1's API repair.
+
+Stage 1 outcome: WFS §1.1.1, MC §2.1.1, WFS §2.1.1 (local not for submission), WFS §2.1.2 and
+MC §4.2.1 are built and independently statement checked. MC §4.2.2 is blocked on coproduct closure
+and incomplete successor/transfinite-chain composition after three different routes. No counterexample
+to Smith's statement was identified, no conditional helper was promoted, and no Stage 2 work began.
+The full user-facing report is `progress/REPORT_STAGE_1.md`. It records target statements, all new
+definitions, the complete checks above, examples not formalized, timings, and the exact blocker.

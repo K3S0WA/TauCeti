@@ -26,3 +26,8 @@ Updated: 2026-12-17T10:27:06+00:00
    resource/obstacle record: arbitrary coproduct closure and successor-chain composition remained
    unproved after three distinct routes. The exact evidence is on `wip`; no Smith statement was
    weakened and no conditional model structure was promoted to the target.
+
+7. **Final verification (resolved).** Complete final receipt `7fa7f5625be3-20261217T122438-q922tue3/receipt.json`
+   passed after the MC §4.2.1 API repair. The standalone Stage 1 report discusses all remaining
+   blocked/deferred items, including examples not formalized. No steering branch appeared at any
+   milestone, and no open decision needs to block this report. Stage 2 remains unauthorized.

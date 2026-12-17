@@ -20,3 +20,11 @@ Independent run `smxriyozq` checked only the new `SolutionSetConditionAt.of` int
 [B](api-interpretation-B.md) agree with the original definition: no global selector and no new
 uniformity, uniqueness, or naturality. Both reports were accepted. A separate downstream file also
 compiled with no `import all` using both declarations and printed only the allowed axioms.
+
+## Smith blocked-route evidence
+
+`smith-m1-final-check.log` and `smith-m2-final-check.log` are the final pinned Lean outputs from
+the two unaccepted Smith drafts. They expose the remaining `isPushoutChainMapSucc` and
+`chain_step_comm` failures. They are evidence for the blocked status, not proofs or checks that
+passed. The compiler-generated warnings in these recovery logs were not reviewed as deliverable
+code because neither Smith file was admitted to `TauCeti/`.
