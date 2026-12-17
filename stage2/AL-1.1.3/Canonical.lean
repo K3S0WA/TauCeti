@@ -104,7 +104,8 @@ end Pi
 
 variable {κ : Cardinal.{w}} [Fact κ.IsRegular]
 
-/-- A family in a product category is presentable if all of its components are presentable. -/
+/-- A family in a product of fewer than `κ` categories with `κ`-filtered colimits is `κ`-presentable
+if all of its components are `κ`-presentable. -/
 theorem isCardinalPresentable_pi_of_forall {I : Type t} {C : I → Type u}
     [∀ i, Category.{v} (C i)] (hI : HasCardinalLT I κ)
     [∀ i, HasCardinalFilteredColimits (C i) κ] (X : ∀ i, C i)
@@ -147,7 +148,9 @@ theorem isCardinalPresentable_pi_of_forall {I : Type t} {C : I → Type u}
       Category.assoc, Pi.comp_apply] using hk'
 
 
-/-- The product of small component generators is itself a small filtered generator. -/
+/-- Products of componentwise filtered generators are filtered generators on a product of fewer
+than `κ` categories with `κ`-filtered colimits. Smallness of the resulting generator additionally
+requires a small index and small component generators. -/
 theorem isCardinalFilteredGenerator_piGenerator {I : Type t} {C : I → Type u}
     [∀ i, Category.{v} (C i)] (hI : HasCardinalLT I κ)
     [∀ i, HasCardinalFilteredColimits (C i) κ] {Q : ∀ i, ObjectProperty (C i)}

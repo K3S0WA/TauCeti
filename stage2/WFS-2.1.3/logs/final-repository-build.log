@@ -1,0 +1,4 @@
+✔ [2717/2722] Built TauCeti.CategoryTheory.Presentable.Pi (641ms)
+✔ [2719/2722] Built TauCeti.CategoryTheory.Presentable.AccessibleColimits (682ms)
+✔ [2721/2722] Built TauCeti.CategoryTheory.SmallObject.AccessibleFactorization (1.1s)
+Build completed successfully (2722 jobs).
