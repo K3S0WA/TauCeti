@@ -176,9 +176,9 @@ accessible-functor theorem. No smallness assumption on `I` is needed.
 
 ### MC §4.2.2
 
-Not started as a proof batch. Beke Theorem 1.7, Lemmas 1.8–1.9 and HTT Proposition A.2.6.10 were
-opened and read locally. The suggested final statement remains unchanged. Start this target only
-after the current statement-check batch has been reviewed.
+The proof batch is active in `smxrfwxxq`; the suggested final statement remains unchanged. Beke
+Theorem 1.7, Lemmas 1.8–1.9 and HTT Proposition A.2.6.10 were opened and read locally. No completed
+Smith declaration is claimed yet.
 
 ## Verification checkpoint — 2026-12-17T10:53:07+00:00
 
@@ -216,3 +216,19 @@ remains `declined`, as documented; no counterexample or stronger justification i
   Mathlib's presentable, orthogonal-reflection and small-object APIs were searched for an existing
   dense-generating-set theorem; none was found.
 - No proof, build, axiom result, or blocked status is claimed yet.
+
+## Hourly Smith checkpoint — 2026-12-17T11:07:31+00:00
+
+- The HTT/accessibility-only direction was correctly abandoned: HTT needs accessibility of W, while
+  SolutionSetConditionAt does not imply accessibility in ZFC (Beke Remark 1.16). Adding that
+  hypothesis would violate the target.
+- The alternate direction d3 proves `W ⊓ J.rlp ≤ I.rlp` directly from square density and then uses
+  the recognition lemma's second retract argument. If completed, this bypasses Beke Lemma 1.8's
+  modified transfinite construction. Its shared remaining need is the weak-saturation/coprod closure
+  step. Direct Beke direction d1 continues independently.
+- d1 reports that `SolutionSetConditionAt` is hidden as a definition body under ordinary downstream
+  public imports and works with `import all`. This is a **real API follow-up**, not a statement
+  mismatch: MC §4.2.1 needs a public elimination/factorization lemma so downstream users need neither
+  unfolding nor `import all`. It must be repaired in a new target-named commit after the run before
+  the final Stage 1 report. The earlier passing verifier does not cover this downstream-use issue.
+- Current member files are recovery copies only; no submission or verified helper result is implied.

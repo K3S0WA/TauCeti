@@ -1,6 +1,6 @@
 # Tau Ceti programme queue
 
-Updated: 2026-12-17T10:53:07+00:00
+Updated: 2026-12-17T11:07:31+00:00
 
 Only Stage 1 is active. Later roadmap targets are deliberately not queued until Stage 2 is
 explicitly authorized. States use the programme vocabulary. `in progress` includes code-complete
@@ -28,8 +28,8 @@ The corrected isolated verify `jmxrfkj0e` printed **ALL LOCAL CHECKS PASS**. Its
 cache-mathlib, cache-tauceti, build, test and lint all passing. The tested `TauCeti/` tree exactly
 matches `programme` at `801e46bc`; the detached bookkeeping commit is `7d2d391bb5`.
 
-Smith run `smxrfwxxq` is active with two members, 400 steps/member and a 16-hour limit: direct Beke
-and independent reuse-first/alternate proof decompositions. Earlier failed jobs were infrastructure
+Smith run `smxrfwxxq` is active with two members. Direct Beke continues; the inaccessible HTT route was
+abandoned, and direction d3 now attempts a direct density/lifting reduction avoiding Beke Lemma 1.8. Earlier failed jobs were infrastructure
 setup failures, not mathematical checks; they are superseded by this passing receipt.
 
 External checks at setup: current upstream `main` searched locally; public upstream PR search found
