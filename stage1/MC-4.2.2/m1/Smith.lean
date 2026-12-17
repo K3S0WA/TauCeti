@@ -360,9 +360,15 @@ lemma chainObjBotIso_inv_comp_chainIncl_app_bot :
   apply colimit.hom_ext
   rintro ⟨i⟩
   dsimp [chainIncl, chainObjBotIso, chainObjTopIso, chain]
+  erw [Limits.Sigma.ι_mapIso_inv_assoc]
+  erw [ι_colimMap_assoc]
   rw [family_map_app]
-  simp [chain, family, single, singleMap, singleObj, eqToIso, Category.assoc]
-  erw [eqToHom_trans_assoc]
+  change (eqToIso (singleObjBot (A := A) i)).inv ≫
+    singleMap (f := f) i (show (⊥ : WithTop α) ≤ ⊤ from bot_le) ≫ _ = _
+  rw [singleMap_transition (f := f) (by simp) (WithTop.coe_lt_top i)]
+  simp [singleObj, eqToIso, Category.assoc]
+  erw [Limits.Sigma.ι_mapIso_hom]
+  rfl
 
 lemma singleObj_before_self (a : α) : singleObj (A := A) (B := B) a (a : WithTop α) = A a := by
   simp [singleObj]
@@ -443,22 +449,26 @@ private lemma isPushoutChainMapSucc (a : α) :
         simp only [dif_pos]
         simp only [Cofan.mk_ι_app, Category.assoc]
         erw [eqToHom_trans_assoc]
+        simp
         have hs := congrArg (fun t ↦ eqToHom (singleObj_before_self (f := f) a) ≫ t)
           s.condition
-        simpa only [top, Category.assoc, eqToHom_trans_assoc] using hs
+        dsimp only [top] at hs
+        erw [Category.assoc, eqToHom_trans_assoc, Category.id_comp] at hs
+        exact hs.symm
       · change singleMap (f := f) i (Order.le_succ (a : WithTop α)) ≫ _ = _
         rw [singleMap_succ_of_ne (f := f) i a h]
         dsimp [desc]
         simp only [dif_neg h]
-        simp only [Cofan.mk_ι_app, Category.assoc]
         erw [eqToHom_trans_assoc]
+        simp only [eqToHom_refl, Category.id_comp]
     · dsimp [bottom, desc]
       erw [Category.assoc]
       erw [colimit.ι_desc]
-      simp only [dif_pos]
-      simp only [Cofan.mk_ι_app, Category.assoc]
+      trace_state
+      dsimp only [Cofan.mk_ι_app]
+      trace_state
       erw [eqToHom_trans_assoc]
-      simp
+      trace_state
   have w : top ≫ next = f a ≫ bottom := by
     dsimp [top, next, bottom, chain]
     erw [Category.assoc]
@@ -488,6 +498,7 @@ private lemma isPushoutChainMapSucc (a : α) :
       change singleMap (f := f) i (Order.le_succ (a : WithTop α)) ≫ _ = _ at hz'
       rw [singleMap_succ_of_ne (f := f) i a h] at hz'
       erw [colimit.ι_desc]
+      rw [← cancel_epi (eqToHom (singleObj_succ_of_ne (f := f) i a h).symm)]
       simpa [desc, h, Category.assoc, eqToHom_trans_assoc] using hz'
 
 end
