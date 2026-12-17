@@ -100,3 +100,8 @@ Updated: 2026-12-17T14:04:26+00:00
     `CardinalInd.lean` in current upstream/history, not as an open PR hit. Member evidence exposed
     it before any new file was integrated. Kind: duplicate/process. Rule 13/17: search mathematical
     content and current implementation/history before queueing, not just open-PR names.
+23. **Two run starts used platform defaults, not programme limits.** Required schema fields were
+    omitted, yielding 8 members/100 steps; both starts were stopped immediately. Correct starts
+    explicitly set members=2, member_steps=400, minutes=720 and their returned parameter lists
+    were checked. Kind: process/configuration. Rule 16: inspect the actual start response instead
+    of assuming prose instructions configure the tool call.

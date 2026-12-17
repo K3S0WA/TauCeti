@@ -15,8 +15,9 @@ code-complete items awaiting independent statement interpretation or final repos
 | MC §4.2.1 | statement checked | Definition/basic lemmas/accessibility theorem and public constructor/eliminator are all statement checked; API commit `9532306a81`; downstream regression and allowed axioms passed. |
 | Prerequisite: coproduct saturation | proved | Both independent interpretations accepted; final separate target commit next, then scoped verification. |
 | AL §1.1.1 | taken by others | Exact implementation already in `TauCeti/CategoryTheory/ObjectProperty/CardinalInd.lean`, upstream historical c8ce5e1dee (PR #59460). Existing APIs and witness checked; no new target commit. |
-| AL §1.1.2 | in progress | λ-indexed chains and filtered-colimit preservation at regular λ≤κ; parallel slot after accepted duplicate audit, run `smxrox4pk`. |
+| AL §1.1.2 | in progress | Accepted full ordinal-chain and filtered-colimit proof with allowed axioms and Q3 counterexamples; integrated build/commit deferred until all other active runs finish. |
 | WFS §2.1.3 | in progress | Accessible middle-object functor for the small-object factorization; ownership checked run `smxrof9ox`. |
+| MC §2.1.2 | in progress | Identities/composites/opposite/slices and Under X pushout/composition Quillen adjunctions; run `smxrpdmaf`. |
 | MC §4.2.2 | proved | Both independent interpretations accepted; named structure, all class lemmas and exact corollary build and pass downstream checks. Final scoped verification passed (`24ba3e577499-20261217T144106-abs3f3mt`). |
 
 ## Stage 2 start — 2026-12-17T14:04:26+00:00

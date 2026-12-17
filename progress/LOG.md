@@ -386,3 +386,16 @@ current `AccessibleMiddleObject.lean` does not compile: `HasColimit G` synthesis
 `colimit.post` isomorphism and accessibility instances all need resolution. It is not a completed
 proof. These exact errors are retained in `wip` with its statement/source audit; neither target has
 a submission or new verified implementation.
+
+## AL §1.1.2 accepted; MC §2.1.2 started — 2026-12-17T15:17:47+00:00
+
+AL §1.1.2 is complete: independent ordinal-chain colimit existence and both accessible-functor
+preservation clauses, with no source/target accessibility leak. The initial wrong grouping was
+corrected by the member before the final elaboration. Independent pinned checks, allowed axioms,
+Type/identity witness and Q3 counterexamples all pass. It remains uncommitted until all current
+other runs finish, so no other active run sees a main rebuild.
+
+MC §2.1.2 started as `smxrpdmaf` after inspecting overlapping open PRs and finding only unrelated
+GeneralizedCohomology work. Two earlier run starts accidentally used default 8-member/100-step
+configuration and were stopped immediately; `smxrpdmaf` has explicit members=2, steps=400,
+minutes=720. This is logged in MISTAKES.md rather than hidden.
