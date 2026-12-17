@@ -990,3 +990,34 @@ compiler output. One initial task path incorrectly omitted CategoryTheory; the a
 file of record is `TauCeti/CategoryTheory/MorphismProperty/Factorization.lean`, and checking must use
 it, documented as item 39 of MISTAKES.md. Neither target commit is made before both reviews and all
 true issues are repaired. No next mathematical target has been selected or claimed complete.
+
+## Endofunctor/equifier verification; next AL batch — 2026-12-17T20:51:44+00:00
+
+Both reports from independent interpretation `smxs083oh` are accepted, and that run ended solved.
+Direction A checked all literal signatures and formulas. Direction B independently reconstructed the
+mathematics and supplied the expected thin-category and Bool/identity-endofunctor countermodels for
+preservation, the universal properties, diagramwise membership and source membership. Its observation
+that the Bool-to-PUnit range subtype is a singleton led to removal of the misleading `nontrivial` word
+before commit; no statement or proof changed.
+
+WFS §3.1.1 is committed as `89ed5809d1fc2074a2ea1ac40b8c699e03198a01`; AL §1.2.2 follows as
+`7f317b9c9b2453e06985f50996d28e87b46d0d3a`, separate one-topic commits. The canonical module build
+passed. Scoped verifier `jmxs11g9o` then printed **ALL LOCAL CHECKS PASS**. The complete receipt is
+`b0a9dfccaf51-20261217T204348-gf2ke8eo/receipt.json`, archived as
+`progress/checks/endofunctor-equifier-receipt.json`, with `ok:true`, `complete:true`, `dirty:false`,
+finished 2026-12-17T20:49:17Z. Precheck, cache-mathlib (6s), cache-tauceti (51s), build (42s),
+test (39s), lint (191s), module-system and local-source checks passed. Fourteen changed modules and
+358 declarations were checked with zero axiom violations. The pinned toolchain is Lean 4.37.0,
+Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`; the scope base is `065d36b321db`.
+An explicit `--exit-code` diff proves the verifier's separate bookkeeping commit `b0a9dfccaf51`
+has exactly the same `TauCeti/` tree as target commit `7f317b9c9b2453`, tree `8173e2c450ba`.
+This was scoped local verification matching PR CI inputs, not external CI or reviewer approval.
+
+The next two independent targets are AL §5.1.1 and §5.1.2, needed before WFS §3.1.2. Exact roadmap
+text and Suggested.lean were read. Current local upstream, pinned Mathlib and live public searches
+found no pointed/copointed declarations, relevant open PR or AccessibleLimits Intention; the only
+area PR reported is the pre-existing recognition-theorem PR #61541. Run `smxs1a9no` started with
+2 members × 400 steps, 12 hours and `moonshotai/kimi-k3.1-pro` at maximum reasoning. Directions are
+`AL-5.1.1-inserter-equivalences` and `AL-5.1.2-algebra-equifiers`. The first requires real categorical
+equivalences over the base; the second includes single-equifier and two-pair monad/comonad equifier
+identifications, not merely definitions or membership tests. No candidate has been accepted yet.

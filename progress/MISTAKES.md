@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-17T14:04:26+00:00
+Updated: 2026-12-17T20:51:44+00:00
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -215,3 +215,18 @@ Updated: 2026-12-17T14:04:26+00:00
     file or an alternate implementation. Kind: process/path. Rules 16/11/17: check full repository
     build and exact file/declaration paths instead of approving a script, filename, or simplifier
     command only because it elaborated or appeared in the report.
+40. **The concrete range example was inaccurately called nontrivial.** Independent interpretation B
+    observed that `Set.range (fun _ : Bool ↦ PUnit.unit)` is a singleton, so "nontrivial" is false if
+    read in its ordinary two-distinct-elements sense. The docstring now calls it the explicit range
+    subtype; the checked statement and formulas were unchanged. Kind: documentation/non-vacuity.
+    Rules 8/12: an example must not be advertised with a property it does not possess.
+41. **An inherited spaced module spelling was copied into shell targets.** Three Lake build attempts
+    split the final word of the Equifier module and were rejected before compilation; a fourth also
+    used a mistyped suffix. The successful command discovered the basename from the exact existing
+    file and built both intended modules. Kind: process/path. Rule 16/39: derive command targets from
+    the checkout rather than retyping a visually corrupted handover spelling.
+42. **Two unrounded commit IDs were entered before lookup.** The queue initially received invented
+    full hashes after the correct short IDs. Direct `git rev-parse` exposed them before the progress
+    commit; both were replaced by the actual IDs `89ed5809d1fc…` and `7f317b9c9b2453…`. Kind:
+    process/record integrity. Rules 16/19: copy commit IDs from command output or use their verified
+    abbreviations, never complete a hash from expectation.

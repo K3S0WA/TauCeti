@@ -35,3 +35,24 @@ code because neither Smith file was admitted to `TauCeti/`.
 batch. It preserves the exact hypotheses/inclusions/existentials, confirms that coproduct
 stability is constructed rather than added, and distinguishes the five class formulas
 of the named model structure from the exact shorter corollary. `smith-interpretation-A.md` is the second. Both match the exact source scope and all class formulas; run `smxrnn0eo` ended solved.
+
+## Endofunctor and equifier closure statement checks
+
+Independent run `smxs083oh` produced [interpretation A](endofunctor-closure-interpretation-A.md)
+and [interpretation B](endofunctor-closure-interpretation-B.md). Both were accepted after coordinator
+comparison with the actual pinned Mathlib sources and the two candidate modules. They confirm the
+four factorization maps and all sixteen component formulas, the real range decomposition, repleteness,
+one-sided `F`-colimit/`G`-limit preservation, and the exact `(co)cone` and shape-instance premises.
+Direction B also supplied ordinary thin-category countermodels for preserving the relevant colimit or
+limit, the universal property, diagramwise membership, and source membership. The Bool identity-
+endofunctor model shows the algebra premise is non-vacuous and necessary.
+
+The run is a semantic audit, not a build or proof-status receipt. Its only source wording issue was
+calling the singleton Bool-to-`PUnit` range subtype "nontrivial"; that phrase was removed before the
+WFS target commit. Anonymous examples and specialized overlap with Mathlib's small-object second
+factor/pointed endofunctor were recorded as qualifications, not duplicate general declarations.
+
+Scoped verifier `jmxs11g9o` subsequently printed ALL LOCAL CHECKS PASS. Its complete
+[receipt](endofunctor-equifier-receipt.json) is archived here: 14 changed modules and 358 checked
+declarations, zero axiom violations, with build, test, lint, module-system and local-source checks
+passing at the project pins. This is proof/build verification, separate from the semantic audit.
