@@ -1,6 +1,6 @@
 # Tau Ceti programme queue
 
-Updated: 2026-12-17T12:33:37+00:00
+Updated: 2026-12-17T15:08:18+00:00
 
 Stage 2 continues; Smith final verification passed at 2026-12-17T14:50:58+00:00. Rules are in progress/RULES.md and the mistake
 ledger is in progress/MISTAKES.md. States use the programme vocabulary. `in progress` includes

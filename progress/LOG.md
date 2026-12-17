@@ -377,3 +377,12 @@ retained under recovery checks only.
 
 AL §1.1.2 is now running in `smxrox4pk` alongside WFS §2.1.3 (`smxrof9ox`). The scheduling lesson
 was added to MISTAKES.md: always search current upstream implementation/history, not only open PRs.
+
+## Hourly AL/WFS recovery — 2026-12-17T15:08:18+00:00
+
+AL §1.1.2 is still active without a Lean artifact. WFS §2.1.3 has an exact proposed named
+factorization/accessibility API and is proving auxiliary colimit-accessibility lemmas, but its
+current `AccessibleMiddleObject.lean` does not compile: `HasColimit G` synthesis, colimit interchange,
+`colimit.post` isomorphism and accessibility instances all need resolution. It is not a completed
+proof. These exact errors are retained in `wip` with its statement/source audit; neither target has
+a submission or new verified implementation.
