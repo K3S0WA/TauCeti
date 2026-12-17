@@ -128,3 +128,18 @@ Updated: 2026-12-17T14:04:26+00:00
     during repeated edits. Found by structured heading inspection, merged into one preserving content.
     Kind: process. Rule 19: verify the complete modified record rather than only a successful edit
     response.
+29. **Plain elaboration does not include the repository lint gate.** The accepted standalone AL/WFS
+    files were zero-output by plain Lean, but integrated module builds caught two unused binders,
+    flexible `simp` calls and numeric projection `.2` on an equivalence. Repaired with `_n`, `_hG`,
+    explicit stable rewrite sets and `.invFun`. Some overly short linter suggestions failed; exact
+    complete sets were obtained with `simp?` in scratch, not by changing mathematical statements.
+    Module documentation text was also replaced by mathematical content. Kind: process/Lean style.
+    Rule 16/11/3: do not call plain elaboration final repository verification; preserve the proof
+    while making lint changes explicit.
+30. **Left-projection-only iteration is not a full accessibility induction.** A discarded WFS
+    iteration attempt tried to strengthen only `G ⋙ Arrow.leftFunc`, which is not enough to compose
+    with the accessible one-step endofunctor at successors. The member caught this before submission;
+    the accepted induction proves accessibility of the whole stage endofunctor, then takes the left
+    projection. Kind: false proof idea. Rules 9/18/15: induction hypotheses must retain exactly what
+    each later construction consumes; a projected accessible functor need not make its source
+    accessible.

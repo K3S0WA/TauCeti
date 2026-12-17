@@ -1,6 +1,6 @@
 # Tau Ceti programme queue
 
-Updated: 2026-12-17T17:01:00+00:00
+Updated: 2026-12-17T17:31:49+00:00
 
 Stage 2 continues; Smith final verification passed at 2026-12-17T14:50:58+00:00. Rules are in progress/RULES.md and the mistake
 ledger is in progress/MISTAKES.md. States use the programme vocabulary. `in progress` includes
@@ -16,8 +16,8 @@ code-complete items awaiting independent statement interpretation or final repos
 | Prerequisite: coproduct saturation | statement checked | Both independent interpretations accepted; separate target commit `ce35e5ec7b88`; scoped verification included in `24ba3e577499-20261217T144106-abs3f3mt`. |
 | AL §1.1.1 | taken by others | Exact implementation already in `TauCeti/CategoryTheory/ObjectProperty/CardinalInd.lean`, upstream historical c8ce5e1dee (PR #59460). Existing APIs and witness checked; no new target commit. |
 | AL §1.1.2 | statement checked | Commit `5b25b34ad1f053c78dcdfdf72f380cb47b55fe04`; two accepted interpretations; ALL LOCAL CHECKS PASS in fresh isolated combined receipt `a42dbf816c85-20261217T161819-hd1kom05`. |
-| AL §1.1.3 | proved | Accepted from corrected run `smxrrypw2`: both dependent product accessibility and componentwise presentability, public cocone/generator APIs, countably infinite Type example and finite-support counterexample. Coordinator pinned build/signatures/26 axiom checks passed. Exact source/reports on `wip` at `076bbd0eb4`; canonical integration, two interpretations and scoped verification pending. |
-| WFS §2.1.3 | in progress | Same run, direction `WFS-2.1.3-new-construction`: representation-invariant square coproduct and full named factorization/accessibility API. Exact previous source/log saved on `wip` at `ce1e71c88a`; no blind retry of the large naturality equality. |
+| AL §1.1.3 | proved | Accepted from `smxrrypw2`; canonical `Presentable/Pi.lean` now builds with repository lint, including the two exact product declarations, countably infinite Type witness and index-bound counterexample. Ordinary import and allowed axioms checked. Final source/backups on `wip` at `d03857bc99`; independent interpretation `smxru5we2` active, target commit/scoped verifier pending. |
+| WFS §2.1.3 | proved | Accepted from `smxrrypw2`: actual named small-object factorization, accessible Z via one-step square coproduct and full transfinite induction, uniform regular cardinal and short existential corollary. `SmallObject/AccessibleFactorization.lean` builds with repository lint. Resolved earlier naturality failure by clean injection/reindex computations; exact old failure retained. Interpretation `smxru5we2` active; target commit/scoped verifier pending. |
 | MC §2.1.2 | statement checked | Commit `26ed3195676698c40588968314c51709b69d9d61`; two accepted interpretations; ALL LOCAL CHECKS PASS in receipt `a42dbf816c85-20261217T161819-hd1kom05`; 52 Quillen declarations axiom checked. |
 | MC §4.2.2 | statement checked | Both independent interpretations accepted; named structure, all class lemmas and exact corollary build and pass downstream checks. Final scoped verification passed (`24ba3e577499-20261217T144106-abs3f3mt`). |
 

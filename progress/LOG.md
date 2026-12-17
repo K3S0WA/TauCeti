@@ -541,4 +541,57 @@ All raw artifacts and independent coordinator logs are saved and pushed to wip c
 m2 is accepted and stopped. The WFS direction m1 remains active; no WFS solution has been judged.
 AL is **proved**, not yet statement checked: canonical integration after WFS, both ordinary-math
 statement interpretations, and a separate target commit/scoped verifier are still pending. No
-main-checkout source or build was changed during this acceptance.
+main-checkout source or build was changed during this acceptance. The active WFS direction remained
+unchanged at that point.
+
+## WFS §2.1.3 accepted and both targets integrated — 2026-12-17T17:31:49+00:00
+
+Accepted the corrected second formulation from m1 in `smxrrypw2` and ended the run solved with both
+AL and WFS mathematical proofs accepted. WFS has the exact named `llp_rlpFactorizationData`, its
+`llp_rlpFactorizationData_Z_isAccessible`, and the short
+`exists_llp_rlpFactorizationData_isAccessibleZ`. Type/find-signature checks show only local
+presentability and `I.IsSmall`, with no covert uniform-cardinal, class-accessibility, coproduct or
+endpoint premise. Construction is actual `SmallObject.functorialFactorizationData` at
+`I.smallObjectκ`. The accessible middle functor is its transfinite iteration followed by
+`Arrow.leftFunc`, not a broader category assertion.
+
+The former huge naturality equality has been replaced by exact representable-square index
+computation, the standalone `ι_cellCoproductObjIso_hom`, and `squareRepresentable_map`. The
+one-step construction is a pointwise span/pushout. Its left component is accessible; an
+additional documented change handles the identity right component. Full-stage ordinal induction
+covers identity at the minimum, composition at successors and pointwise colimit at limits. A
+left-projection-only induction was explicitly rejected by the member before submission and is
+recorded in MISTAKES.md: it does not provide enough accessibility for successor composition.
+Small-family uniformization chooses one regular cardinal for C and all endpoints together using
+I.toSet ⊕ I.toSet, without false assertions about λ≤κ' or a covert extra input.
+
+Independent coordinator reruns reproduced both target WFS files with pinned Lean 4.37, zero
+warnings, signatures and only permitted axioms. Current upstream `56ba3b759e` has no matching
+target declarations. Type non-vacuity uses the actual empty→singleton `ofHoms` generator. The
+optional explicit one-step middle formula X⊔Y remains deliberately deferred and is not claimed.
+Q3 corrects the old invalid construction-dependency wording: top/all maps on a given Type universe
+exhibits unnecessary smallness (f=f≫id with accessible right projection), and the empty category
+exhibits unnecessary local presentability (vacuous factorization without an initial object). These
+latter are explicitly ordinary mathematical accounts, not separately compiled examples.
+
+Integrated as separate source files `TauCeti/CategoryTheory/Presentable/Pi.lean` (AL) and
+`TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean` (WFS). Repository module build
+now passes (2720 jobs). It initially revealed unused binders, flexible simp tactics and an
+equivalence numeric projection; no plain-Lean proof gap or changed mathematical statement was
+hidden. Boundaries were fixed by `_n`/`_hG`, `.invFun` and explicit simplifier lists extracted with
+`simp?` debugging. Failed overly-short linter suggestions were not accepted. The WFS module
+docstring now contains mathematical rather than candidacy/process language. These tooling repairs
+are item 29 of MISTAKES.md. Ordinary downstream import of both canonical modules succeeds;
+principal signatures and the main AL/WFS/counterexample declarations have allowed axioms only.
+
+Current integrated hashes: AL `99fa013a8ae9448593fa49a5f799d4eb32cb1c14c700393a67d7f7331265dbbe`;
+WFS `594b3655129f99f4276e2960a744eb0658d74ac46239fe0a140ae26c5a2aaff9`.
+Exact integrated files, plain/coordinator/import checks and earlier failure logs are pushed on wip
+commit `d03857bc99e03445b9b65bc3ffc26745d7fcd726`; WFS accepted raw files are additionally at
+`9cb88c64146e8c9e97a47dc0ab8139d19aa03846`. Old `cellCoproductIso` failure remains preserved.
+
+Independent two-member statement interpretation `smxru5we2` was started with 80 steps/120 minutes,
+`moonshotai/kimi-k3.1-pro`; its complete recorded task was checked and both independent source/API
+and adversarial-model directions registered. No target commit yet: obtain both reports and repair
+any true statement difference first, then commit AL and WFS separately and run fresh combined scoped
+verification. Recognition remains unchanged at already merged `ec0f25b7af30...`; no steering branch.
