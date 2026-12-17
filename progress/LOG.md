@@ -208,7 +208,7 @@ remains `declined`, as documented; no counterexample or stronger justification i
 
 ## MC §4.2.2 — Smith recognition theorem
 
-- State: in progress in run `smxrfwxxq` (two members, 400 steps each, 16 hours).
+- State: blocked after run `smxrfwxxq` ended exhausted; no central Smith declaration was accepted.
 - Exact target: the `exists_modelCategory_of_smith` statement in Suggested.lean, plus a direct lemma
   for the roadmap fibration formula `(I.rlp.llp ⊓ W).rlp`.
 - Directions: direct Beke Lemmas 1.8–1.9 and an independent reuse-first/alternate proof decomposition.
@@ -253,3 +253,21 @@ successor `IsPushout` and identification of the transfinite composite with `Sigm
 abandoned after that run; m1 continues independently on the successor pushout square. No theorem
 is accepted or marked blocked as a whole: the target remains in progress with an exact recorded
 obstacle. Current drafts are for recovery, not final code.
+
+## Smith final blocked result — 2026-12-17T12:18:50+00:00
+
+The Smith run lasted 43 minutes 11 seconds (`2026-12-17T10:52:25Z`–`11:35:36Z`) and ended exhausted
+with no report accepted. Final pinned checks of both files find unresolved Lean errors: m1 still fails
+on `singleMap`/`eqToHom` simplification and rewrite steps in `isPushoutChainMapSucc`; m2 fails on
+`chain_step_comm`. Neither file constructs `exists_modelCategory_of_smith` nor discharges the final
+transfinite-composite/coproduct identification. m2's packaged `exists_smithModelData` still depends
+on the explicitly extra `IsStableUnderCoproducts (I.rlp.llp ⊓ W)` hypothesis and is not a proof of
+Smith.
+
+Three materially different attempts were exhausted as required by the programme: (1) HTT
+accessibility/cardinality selection, invalid because SSC does not imply accessibility; (2) direct
+density/lifting/retract assembly, conditional only on coproduct stability; (3) partial-coproduct
+transfinite chains, whose successor-pushout and final composition identification did not elaborate.
+MC §4.2.2 is therefore marked **blocked**, with those exact Lean and mathematical obstacles. Its
+helpers and failing experiments remain only on `wip`, never counted as proved or merged. No further
+identical run will be restarted indefinitely.
