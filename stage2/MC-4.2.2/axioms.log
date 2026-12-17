@@ -1,0 +1,99 @@
+@MorphismProperty.IsDenseBetween : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] → MorphismProperty C → MorphismProperty C → MorphismProperty C → Prop
+@MorphismProperty.IsDenseBetween.of : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {J I W : MorphismProperty C},
+  (∀ ⦃A B : C⦄ (i : A ⟶ B),
+      I i → ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f → ∀ (sq : Arrow.mk i ⟶ Arrow.mk f), ∃ P Q j, J j ∧ ∃ a b, a ≫ b = sq) →
+    J.IsDenseBetween I W
+@MorphismProperty.IsDenseBetween.exists_factorization : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C]
+  {J I W : MorphismProperty C},
+  J.IsDenseBetween I W →
+    ∀ {A B : C} (i : A ⟶ B),
+      I i → ∀ {X Y : C} (f : X ⟶ Y), W f → ∀ (sq : Arrow.mk i ⟶ Arrow.mk f), ∃ P Q j, J j ∧ ∃ a b, a ≫ b = sq
+@MorphismProperty.exists_isSmall_isDenseBetween : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [IsLocallyPresentable.{u_1, u_2, u_3} C] (W I : MorphismProperty C) [MorphismProperty.IsSmall.{u_1, u_2, u_3} I]
+  [W.HasTwoOutOfThreeProperty],
+  I.rlp ≤ W →
+    W.SolutionSetConditionAt I →
+      ∃ J, MorphismProperty.IsSmall.{u_1, u_2, u_3} J ∧ J ≤ I.rlp.llp ⊓ W ∧ J.IsDenseBetween I W
+@MorphismProperty.llp_rlp_le_of_le_of_isStable : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  (J K : MorphismProperty C) [J.HasSmallObjectArgument] [K.IsStableUnderRetracts] [K.IsStableUnderCobaseChange]
+  [MorphismProperty.IsStableUnderCoproducts.{u_1, u_2, u_3} K] [K.IsStableUnderTransfiniteComposition],
+  J ≤ K → J.rlp.llp ≤ K
+@MorphismProperty.llp_rlp_eq_inf_of_isDenseBetween : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [HasCoproducts.{u_1, u_2, u_3} C] (W I J : MorphismProperty C) [J.HasSmallObjectArgument] [W.HasTwoOutOfThreeProperty]
+  [W.IsStableUnderRetracts] [(I.rlp.llp ⊓ W).IsStableUnderCobaseChange]
+  [(I.rlp.llp ⊓ W).IsStableUnderTransfiniteComposition],
+  J ≤ I.rlp.llp ⊓ W → J.IsDenseBetween I W → J.rlp.llp = I.rlp.llp ⊓ W
+@smithModelCategory : {C : Type u_3} →
+  [inst : Category.{u_2, u_3} C] →
+    [IsLocallyPresentable.{u_1, u_2, u_3} C] →
+      (W I J : MorphismProperty C) →
+        [MorphismProperty.IsSmall.{u_1, u_2, u_3} I] →
+          [MorphismProperty.IsSmall.{u_1, u_2, u_3} J] →
+            [W.HasTwoOutOfThreeProperty] →
+              [W.IsStableUnderRetracts] →
+                [(I.rlp.llp ⊓ W).IsStableUnderCobaseChange] →
+                  [(I.rlp.llp ⊓ W).IsStableUnderTransfiniteComposition] →
+                    I.rlp ≤ W → J ≤ I.rlp.llp ⊓ W → J.IsDenseBetween I W → ModelCategory C
+@weakEquivalences_smithModelCategory : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [inst_1 : IsLocallyPresentable.{u_1, u_2, u_3} C] (W I J : MorphismProperty C)
+  [inst_2 : MorphismProperty.IsSmall.{u_1, u_2, u_3} I] [inst_3 : MorphismProperty.IsSmall.{u_1, u_2, u_3} J]
+  [inst_4 : W.HasTwoOutOfThreeProperty] [inst_5 : W.IsStableUnderRetracts]
+  [inst_6 : (I.rlp.llp ⊓ W).IsStableUnderCobaseChange] [inst_7 : (I.rlp.llp ⊓ W).IsStableUnderTransfiniteComposition]
+  (hI : I.rlp ≤ W) (hJ : J ≤ I.rlp.llp ⊓ W) (hd : J.IsDenseBetween I W), weakEquivalences C = W
+@cofibrations_smithModelCategory : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [inst_1 : IsLocallyPresentable.{u_1, u_2, u_3} C] (W I J : MorphismProperty C)
+  [inst_2 : MorphismProperty.IsSmall.{u_1, u_2, u_3} I] [inst_3 : MorphismProperty.IsSmall.{u_1, u_2, u_3} J]
+  [inst_4 : W.HasTwoOutOfThreeProperty] [inst_5 : W.IsStableUnderRetracts]
+  [inst_6 : (I.rlp.llp ⊓ W).IsStableUnderCobaseChange] [inst_7 : (I.rlp.llp ⊓ W).IsStableUnderTransfiniteComposition]
+  (hI : I.rlp ≤ W) (hJ : J ≤ I.rlp.llp ⊓ W) (hd : J.IsDenseBetween I W), cofibrations C = I.rlp.llp
+@fibrations_smithModelCategory : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [inst_1 : IsLocallyPresentable.{u_1, u_2, u_3} C] (W I J : MorphismProperty C)
+  [inst_2 : MorphismProperty.IsSmall.{u_1, u_2, u_3} I] [inst_3 : MorphismProperty.IsSmall.{u_1, u_2, u_3} J]
+  [inst_4 : W.HasTwoOutOfThreeProperty] [inst_5 : W.IsStableUnderRetracts]
+  [inst_6 : (I.rlp.llp ⊓ W).IsStableUnderCobaseChange] [inst_7 : (I.rlp.llp ⊓ W).IsStableUnderTransfiniteComposition]
+  (hI : I.rlp ≤ W) (hJ : J ≤ I.rlp.llp ⊓ W) (hd : J.IsDenseBetween I W), fibrations C = (I.rlp.llp ⊓ W).rlp
+@trivialCofibrations_smithModelCategory : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [inst_1 : IsLocallyPresentable.{u_1, u_2, u_3} C] (W I J : MorphismProperty C)
+  [inst_2 : MorphismProperty.IsSmall.{u_1, u_2, u_3} I] [inst_3 : MorphismProperty.IsSmall.{u_1, u_2, u_3} J]
+  [inst_4 : W.HasTwoOutOfThreeProperty] [inst_5 : W.IsStableUnderRetracts]
+  [inst_6 : (I.rlp.llp ⊓ W).IsStableUnderCobaseChange] [inst_7 : (I.rlp.llp ⊓ W).IsStableUnderTransfiniteComposition]
+  (hI : I.rlp ≤ W) (hJ : J ≤ I.rlp.llp ⊓ W) (hd : J.IsDenseBetween I W), trivialCofibrations C = I.rlp.llp ⊓ W
+@trivialFibrations_smithModelCategory : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [inst_1 : IsLocallyPresentable.{u_1, u_2, u_3} C] (W I J : MorphismProperty C)
+  [inst_2 : MorphismProperty.IsSmall.{u_1, u_2, u_3} I] [inst_3 : MorphismProperty.IsSmall.{u_1, u_2, u_3} J]
+  [inst_4 : W.HasTwoOutOfThreeProperty] [inst_5 : W.IsStableUnderRetracts]
+  [inst_6 : (I.rlp.llp ⊓ W).IsStableUnderCobaseChange] [inst_7 : (I.rlp.llp ⊓ W).IsStableUnderTransfiniteComposition]
+  (hI : I.rlp ≤ W) (hJ : J ≤ I.rlp.llp ⊓ W) (hd : J.IsDenseBetween I W), trivialFibrations C = I.rlp
+@exists_modelCategory_of_smith : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [IsLocallyPresentable.{u_1, u_2, u_3} C] (W I : MorphismProperty C) [MorphismProperty.IsSmall.{u_1, u_2, u_3} I]
+  [W.HasTwoOutOfThreeProperty] [W.IsStableUnderRetracts],
+  I.rlp ≤ W →
+    ∀ [(I.rlp.llp ⊓ W).IsStableUnderCobaseChange] [(I.rlp.llp ⊓ W).IsStableUnderTransfiniteComposition],
+      W.SolutionSetConditionAt I →
+        ∃ M,
+          weakEquivalences C = W ∧
+            cofibrations C = I.rlp.llp ∧ ∃ J, MorphismProperty.IsSmall.{u_1, u_2, u_3} J ∧ J.rlp.llp = I.rlp.llp ⊓ W
+'CategoryTheory.MorphismProperty.IsDenseBetween.of' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.MorphismProperty.IsDenseBetween.exists_factorization' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.MorphismProperty.inf_rlp_le_rlp_of_isDenseBetween' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.exists_isSmall_isDenseBetween' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.llp_rlp_le_of_le_of_isStable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.llp_rlp_eq_inf_of_isDenseBetween' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.smithModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.weakEquivalences_smithModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.cofibrations_smithModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.fibrations_smithModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.trivialCofibrations_smithModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.trivialFibrations_smithModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.exists_modelCategory_of_smith' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Final source elaboration + downstream check exit status: 0
