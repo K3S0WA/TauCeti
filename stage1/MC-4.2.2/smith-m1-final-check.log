@@ -1,0 +1,294 @@
+.ultramath/smxrfwxxq/m1/Smith.lean:44:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.MorphismProperty.Smith.solutionSet_isSmall`:
+  [IsSmall.{w, v, u} I]
+  [IsLocallyPresentable.{w, v, u} C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsSmall.{w, v, u} I] [IsLocallyPresentable.{w, v, u} C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrfwxxq/m1/Smith.lean:47:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.MorphismProperty.Smith.solutionSet_le`:
+  [IsSmall.{w, v, u} I]
+  [IsLocallyPresentable.{w, v, u} C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsSmall.{w, v, u} I] [IsLocallyPresentable.{w, v, u} C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrfwxxq/m1/Smith.lean:50:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.MorphismProperty.Smith.solutionSet_fac`:
+  [IsSmall.{w, v, u} I]
+  [IsLocallyPresentable.{w, v, u} C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsSmall.{w, v, u} I] [IsLocallyPresentable.{w, v, u} C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrfwxxq/m1/Smith.lean:95:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.MorphismProperty.Smith.fromI_comp_cellProjection`:
+  [W.HasTwoOutOfThreeProperty]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [W.HasTwoOutOfThreeProperty] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrfwxxq/m1/Smith.lean:101:15: warning: This simp argument is unused:
+  Arrow.comp_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Category.assoc, (factorizationData ..).fac]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxrfwxxq/m1/Smith.lean:111:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.MorphismProperty.Smith.cell_mem_generators`:
+  [W.HasTwoOutOfThreeProperty]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [W.HasTwoOutOfThreeProperty] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrfwxxq/m1/Smith.lean:114:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.MorphismProperty.Smith.cell_mem_llp`:
+  [W.HasTwoOutOfThreeProperty]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [W.HasTwoOutOfThreeProperty] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrfwxxq/m1/Smith.lean:120:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.MorphismProperty.Smith.cellProjection_fac`:
+  [W.HasTwoOutOfThreeProperty]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [W.HasTwoOutOfThreeProperty] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrfwxxq/m1/Smith.lean:159:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.MorphismProperty.CoproductSaturation.singleObjTop`:
+  [Category.{v, u} C]
+  [SuccOrder α]
+  [WellFoundedLT α]
+  [OrderBot α]
+  [HasCoproducts.{w, v, u} C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Category.{v, u} C] [SuccOrder α] [WellFoundedLT α] [OrderBot α] [HasCoproducts.{w, v, u} C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrfwxxq/m1/Smith.lean:162:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.MorphismProperty.CoproductSaturation.singleObjBot`:
+  [Category.{v, u} C]
+  [SuccOrder α]
+  [WellFoundedLT α]
+  [HasCoproducts.{w, v, u} C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Category.{v, u} C] [SuccOrder α] [WellFoundedLT α] [HasCoproducts.{w, v, u} C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrfwxxq/m1/Smith.lean:177:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.MorphismProperty.CoproductSaturation.singleMap_of_lt`:
+  [SuccOrder α]
+  [WellFoundedLT α]
+  [OrderBot α]
+  [HasCoproducts.{w, v, u} C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SuccOrder α] [WellFoundedLT α] [OrderBot α] [HasCoproducts.{w, v, u} C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrfwxxq/m1/Smith.lean:185:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+.ultramath/smxrfwxxq/m1/Smith.lean:185:43: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+.ultramath/smxrfwxxq/m1/Smith.lean:182:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.MorphismProperty.CoproductSaturation.singleMap_transition`:
+  [SuccOrder α]
+  [WellFoundedLT α]
+  [OrderBot α]
+  [HasCoproducts.{w, v, u} C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SuccOrder α] [WellFoundedLT α] [OrderBot α] [HasCoproducts.{w, v, u} C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrfwxxq/m1/Smith.lean:188:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.MorphismProperty.CoproductSaturation.singleMap_of_not_lt`:
+  [SuccOrder α]
+  [WellFoundedLT α]
+  [OrderBot α]
+  [HasCoproducts.{w, v, u} C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SuccOrder α] [WellFoundedLT α] [OrderBot α] [HasCoproducts.{w, v, u} C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrfwxxq/m1/Smith.lean:253:4: warning: Try this:
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smxrfwxxq/m1/Smith.lean:258:4: warning: Try this:
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smxrfwxxq/m1/Smith.lean:299:6: warning: Try this:
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smxrfwxxq/m1/Smith.lean:304:6: warning: Try this:
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smxrfwxxq/m1/Smith.lean:371:2: error: Tactic `rfl` failed: The left-hand side
+  f i ≫ (Iso.refl (B i)).hom ≫ Sigma.ι B i
+is not definitionally equal to the right-hand side
+  f i ≫ Sigma.ι B i
+
+C : Type u
+inst✝⁶ : Category.{v, u} C
+α : Type w
+inst✝⁵ : LinearOrder α
+inst✝⁴ : SuccOrder α
+inst✝³ : WellFoundedLT α
+inst✝² : OrderBot α
+A B : α → C
+f : (i : α) → A i ⟶ B i
+inst✝¹ : HasCoproducts.{w, v, u} C
+inst✝ : HasIterationOfShape (WithTop α) C
+i : α
+⊢ f i ≫ (Iso.refl (B i)).hom ≫ Sigma.ι B i = f i ≫ Sigma.ι B i
+.ultramath/smxrfwxxq/m1/Smith.lean:373:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.MorphismProperty.CoproductSaturation.singleObj_before_self`:
+  [SuccOrder α]
+  [WellFoundedLT α]
+  [OrderBot α]
+  f
+  [HasCoproducts.{w, v, u} C]
+  [HasIterationOfShape (WithTop α) C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SuccOrder
+  α] [WellFoundedLT α] [OrderBot α] f [HasCoproducts.{w, v, u} C] [HasIterationOfShape (WithTop α) C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrfwxxq/m1/Smith.lean:376:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.MorphismProperty.CoproductSaturation.singleObj_succ_self`:
+  [WellFoundedLT α]
+  [OrderBot α]
+  f
+  [HasCoproducts.{w, v, u} C]
+  [HasIterationOfShape (WithTop α) C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WellFoundedLT α] [OrderBot α] f [HasCoproducts.{w, v, u} C] [HasIterationOfShape (WithTop α) C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrfwxxq/m1/Smith.lean:381:0: warning: automatically included section variable(s) unused in theorem `CategoryTheory.MorphismProperty.CoproductSaturation.singleObj_succ_of_ne`:
+  [WellFoundedLT α]
+  [OrderBot α]
+  f
+  [HasCoproducts.{w, v, u} C]
+  [HasIterationOfShape (WithTop α) C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WellFoundedLT α] [OrderBot α] f [HasCoproducts.{w, v, u} C] [HasIterationOfShape (WithTop α) C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.ultramath/smxrfwxxq/m1/Smith.lean:449:19: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+.ultramath/smxrfwxxq/m1/Smith.lean:461:19: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+.ultramath/smxrfwxxq/m1/Smith.lean:470:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  eqToHom ?p ≫ eqToHom ?q ≫ ?h
+in the target expression
+  (eqToHom ⋯ ≫ if h : a = a then eqToHom ⋯ ≫ s.inr else eqToHom ⋯ ≫ colimit.ι ((family f).obj ↑a) { as := a } ≫ s.inl) =
+    s.inr
+
+case right
+C : Type u
+inst✝⁶ : Category.{v, u} C
+α : Type w
+inst✝⁵ : LinearOrder α
+inst✝⁴ : SuccOrder α
+inst✝³ : WellFoundedLT α
+inst✝² : OrderBot α
+A B : α → C
+f : (i : α) → A i ⟶ B i
+inst✝¹ : HasCoproducts.{w, v, u} C
+inst✝ : HasIterationOfShape (WithTop α) C
+a : α
+top : A a ⟶ colimit ((family f).obj ↑a) := eqToHom ⋯ ≫ colimit.ι ((family f).obj ↑a) { as := a }
+next : (chain f).obj ↑a ⟶ (chain f).obj (Order.succ ↑a) := (chain f).map (homOfLE ⋯)
+bottom : B a ⟶ colimit ((family f).obj (Order.succ ↑a)) :=
+  eqToHom ⋯ ≫ colimit.ι ((family f).obj (Order.succ ↑a)) { as := a }
+desc : (s : PushoutCocone top (f a)) → (chain f).obj (Order.succ ↑a) ⟶ s.pt :=
+  fun s =>
+    colimit.desc (Discrete.functor fun i => singleObj i (Order.succ ↑a))
+      (Cofan.mk s.pt fun i =>
+        if h : i = a then ⋯ ▸ eqToHom ⋯ ≫ s.inr else eqToHom ⋯ ≫ colimit.ι ((family f).obj ↑a) { as := i } ≫ s.inl)
+s : PushoutCocone top (f a)
+⊢ (eqToHom ⋯ ≫ if h : a = a then eqToHom ⋯ ≫ s.inr else eqToHom ⋯ ≫ colimit.ι ((family f).obj ↑a) { as := a } ≫ s.inl) =
+    s.inr
+case right
+C : Type u
+inst✝⁶ : Category.{v, u} C
+α : Type w
+inst✝⁵ : LinearOrder α
+inst✝⁴ : SuccOrder α
+inst✝³ : WellFoundedLT α
+inst✝² : OrderBot α
+A B : α → C
+f : (i : α) → A i ⟶ B i
+inst✝¹ : HasCoproducts.{w, v, u} C
+inst✝ : HasIterationOfShape (WithTop α) C
+a : α
+top : A a ⟶ colimit ((family f).obj ↑a) := eqToHom ⋯ ≫ colimit.ι ((family f).obj ↑a) { as := a }
+next : (chain f).obj ↑a ⟶ (chain f).obj (Order.succ ↑a) := (chain f).map (homOfLE ⋯)
+bottom : B a ⟶ colimit ((family f).obj (Order.succ ↑a)) :=
+  eqToHom ⋯ ≫ colimit.ι ((family f).obj (Order.succ ↑a)) { as := a }
+desc : (s : PushoutCocone top (f a)) → (chain f).obj (Order.succ ↑a) ⟶ s.pt :=
+  fun s =>
+    colimit.desc (Discrete.functor fun i => singleObj i (Order.succ ↑a))
+      (Cofan.mk s.pt fun i =>
+        if h : i = a then ⋯ ▸ eqToHom ⋯ ≫ s.inr else eqToHom ⋯ ≫ colimit.ι ((family f).obj ↑a) { as := i } ≫ s.inl)
+s : PushoutCocone top (f a)
+⊢ eqToHom ⋯ ≫
+      (Cofan.mk s.pt fun i =>
+              if h : i = a then ⋯ ▸ eqToHom ⋯ ≫ s.inr
+              else eqToHom ⋯ ≫ colimit.ι ((family f).obj ↑a) { as := i } ≫ s.inl).ι.app
+        { as := a } =
+    s.inr
+case right
+C : Type u
+inst✝⁶ : Category.{v, u} C
+α : Type w
+inst✝⁵ : LinearOrder α
+inst✝⁴ : SuccOrder α
+inst✝³ : WellFoundedLT α
+inst✝² : OrderBot α
+A B : α → C
+f : (i : α) → A i ⟶ B i
+inst✝¹ : HasCoproducts.{w, v, u} C
+inst✝ : HasIterationOfShape (WithTop α) C
+a : α
+top : A a ⟶ colimit ((family f).obj ↑a) := eqToHom ⋯ ≫ colimit.ι ((family f).obj ↑a) { as := a }
+next : (chain f).obj ↑a ⟶ (chain f).obj (Order.succ ↑a) := (chain f).map (homOfLE ⋯)
+bottom : B a ⟶ colimit ((family f).obj (Order.succ ↑a)) :=
+  eqToHom ⋯ ≫ colimit.ι ((family f).obj (Order.succ ↑a)) { as := a }
+desc : (s : PushoutCocone top (f a)) → (chain f).obj (Order.succ ↑a) ⟶ s.pt :=
+  fun s =>
+    colimit.desc (Discrete.functor fun i => singleObj i (Order.succ ↑a))
+      (Cofan.mk s.pt fun i =>
+        if h : i = a then ⋯ ▸ eqToHom ⋯ ≫ s.inr else eqToHom ⋯ ≫ colimit.ι ((family f).obj ↑a) { as := i } ≫ s.inl)
+s : PushoutCocone top (f a)
+⊢ (eqToHom ⋯ ≫ if h : a = a then eqToHom ⋯ ≫ s.inr else eqToHom ⋯ ≫ colimit.ι ((family f).obj ↑a) { as := a } ≫ s.inl) =
+    s.inr
+.ultramath/smxrfwxxq/m1/Smith.lean:450:19: warning: This simp argument is unused:
+  Cofan.mk_ι_app
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Category.assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CategoryTheory.Limits.PushoutCocone.IsColimit.mk.{v, u} {C : Type u} [Category.{v, u} C] {X Y Z : C} {f : Z ⟶ X}
+  {g : Z ⟶ Y} {W : C} {inl : X ⟶ W} {inr : Y ⟶ W} (eq : f ≫ inl = g ≫ inr) (desc : (s : PushoutCocone f g) → W ⟶ s.pt)
+  (fac_left : ∀ (s : PushoutCocone f g), inl ≫ desc s = s.inl)
+  (fac_right : ∀ (s : PushoutCocone f g), inr ≫ desc s = s.inr)
+  (uniq : ∀ (s : PushoutCocone f g) (m : W ⟶ s.pt), inl ≫ m = s.inl → inr ≫ m = s.inr → m = desc s) :
+  IsColimit (PushoutCocone.mk inl inr eq)
