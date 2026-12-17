@@ -507,3 +507,38 @@ files and previous-source audits remain available. No results from the malformed
 
 During checkpoint inspection LOG.md had two complete sections with identical title/timestamp;
 coalesced them into one before committing this update, not changing mathematical content.
+
+## AL §1.1.3 mathematical proof accepted — 2026-12-17T17:01:02+00:00
+
+Accepted m2 of corrected `smxrrypw2` after checking the complete source and proof argument,
+not merely the claim of successful elaboration. `Pi.lean` supplies
+`CategoryTheory.isCardinalAccessibleCategory_pi` and the exact dependent-universe
+`isCardinalPresentable_pi_iff`, with regular `κ` and `HasCardinalLT I κ`; both implications are
+proved, not assumed. Forward presentability uses component factorization and common filtered
+bounds/common equalizers. Component filtered generators reindex into a product-indexed filtered
+template, and the product-presentable reverse implication uses the retract characterization
+projected through `Pi.eval`, not an unjustified projector assertion. Componentwise colimit
+helpers, explicit product generator, membership eliminator and smallness introduce/eliminate the
+necessary definitions.
+
+The compiled Type example is an actual countably infinite family at `ℵ₁`, with both target
+conclusions. The required Q3 counterexample is
+`AlephZeroCounterexample.components_presentable_but_product_not`:
+the constant PUnit family over ℕ consists of finitely presentable components but is not finitely
+presentable. The finite-support diagram has that full family as colimit; an identity factored
+through a finite-support stage cannot exist, since some coordinate has an empty subtype. This is
+an actual infinitely supported counterexample, not a counting argument. Other retained hypotheses
+are countersigned or explicitly Q3-declined in the member report; unused smallness of component
+generators was removed.
+
+Coordinator independently reran pinned Lean 4.37 on `Pi.lean` (zero warnings/errors) and
+`Audit.lean`: all 26 declarations and axiom checks contain only the allowed axioms. Source hash
+`a06595064b85c928ef4e6a75ca4b14ad83f9ebf8e2b2f6d30bf5f646cc47a6a3` matches the report. Actual
+current upstream `56ba3b759ecb58aa601ae69eb88ca290a115dca3` has no matching declarations/files.
+All raw artifacts and independent coordinator logs are saved and pushed to wip commit
+`076bbd0eb4479c6e4de132511f7edf8643cd6434`, under `stage2/AL-1.1.3/`.
+
+m2 is accepted and stopped. The WFS direction m1 remains active; no WFS solution has been judged.
+AL is **proved**, not yet statement checked: canonical integration after WFS, both ordinary-math
+statement interpretations, and a separate target commit/scoped verifier are still pending. No
+main-checkout source or build was changed during this acceptance.
