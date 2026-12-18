@@ -141,39 +141,3 @@ example : ClovL.sectionMap boolIdentityClovL ≫
     typeFactorization.Z.map boolIdentityCompClovLMor.f =
       boolIdentityCompClovLMor.f.right ≫ ClovL.sectionMap boolIdentityCompClovL :=
   ClovL.sectionMap_naturality boolIdentityCompClovLMor
-
-#print axioms ClovL.compSquare
-#print axioms ClovL.compSquare_left
-#print axioms ClovL.compSquare_right
-#print axioms ClovL.compLiftSquare
-#print axioms ClovL.compLiftStruct
-#print axioms ClovL.compSection
-#print axioms ClovL.compLiftStruct_l
-#print axioms ClovL.g_compSection
-#print axioms ClovL.compSection_p
-#print axioms ClovL.hom_compSection
-#print axioms ClovL.compClovL
-#print axioms ClovL.compClovL_obj
-#print axioms ClovL.compClovL_str_left
-#print axioms ClovL.compClovL_str_right
-#print axioms ClovL.compClovL_sectionMap
-#print axioms ClovL.compClovL_forget_obj
-#print axioms ClovL.compClovLMor
-#print axioms ClovL.compClovLMor_f
-#print axioms ClovL.compClovLMor_left
-#print axioms ClovL.compClovLMor_right
-#print axioms ClovL.compClovLMor_forget
-#print axioms boolIdentity_isomorphisms
-#print axioms boolIdentityCompClovL
-#print axioms boolIdentityCompClovL_obj
-#print axioms boolIdentityCompClovL_str_left
-#print axioms boolIdentityCompClovL_sectionMap
-#print axioms boolIdentityCompClovL_str_right
-#print axioms boolIdentityCompClovL_forget_obj
-#print axioms boolIdentityCompClovLMor
-#print axioms boolIdentityCompClovLMor_f
-#print axioms boolIdentityCompClovLMor_left
-#print axioms boolIdentityCompClovLMor_right
-#print axioms boolIdentityCompClovLMor_forget
-
-end CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks
