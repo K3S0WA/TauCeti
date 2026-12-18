@@ -231,6 +231,27 @@ theorem isCardinalAccessibleCategory_pi {I : Type t} {C : I → Type u}
     ⟨Pi.generator Q, inferInstance, isCardinalFilteredGenerator_piGenerator hI hQ⟩ }
 
 
+universe v₁ v₂ u₁ u₂
+
+namespace Functor
+
+/-- A product of `κ`-accessible functors is `κ`-accessible when the component source categories
+have `κ`-filtered colimits. Preservation is checked on the component cocones. -/
+lemma isCardinalAccessible_pi {I : Type t} {C : I → Type u₁} {D : I → Type u₂}
+    [∀ i, Category.{v₁} (C i)] [∀ i, Category.{v₂} (D i)]
+    (F : ∀ i, C i ⥤ D i) (κ : Cardinal.{w}) [Fact κ.IsRegular]
+    [∀ i, HasCardinalFilteredColimits (C i) κ] [∀ i, (F i).IsCardinalAccessible κ] :
+    (Functor.pi F).IsCardinalAccessible κ := by
+  refine ⟨fun J _ _ => ⟨fun {G} => ⟨fun {c} hc => ?_⟩⟩⟩
+  let _ : ∀ i, HasColimitsOfShape J (C i) := fun i =>
+    HasCardinalFilteredColimits.hasColimitsOfShape (C i) κ J
+  have hc' (i : I) := Pi.isColimitComponentCocone c hc i
+  have (i : I) := Functor.preservesColimitsOfShape_of_isCardinalAccessible (F i) κ J
+  exact ⟨Pi.isColimitCoconeOfComponents (F := G ⋙ Functor.pi F)
+    (fun i => isColimitOfPreserves (F i) (hc' i))⟩
+
+end Functor
+
 namespace TypeExamples
 
 attribute [local instance] TauCeti.fact_isRegular_aleph_one
