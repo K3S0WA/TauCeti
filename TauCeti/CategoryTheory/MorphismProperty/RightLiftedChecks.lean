@@ -5,6 +5,14 @@ public import TauCeti.CategoryTheory.MorphismProperty.Accessible
 
 public section
 
+/-!
+# Checks for right-lifted morphism classes
+
+For the identity adjunction on types, the right-lifted pair associated to all morphisms has
+left class the isomorphisms. The `Bool ⟶ PUnit` map belongs to the right class but not to
+the left class, so it is not in the left lifting class.
+-/
+
 namespace CategoryTheory.MorphismProperty.RightLiftedChecks
 
 open CategoryTheory
