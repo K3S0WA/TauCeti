@@ -1,6 +1,6 @@
 # Submission branches
 
-Updated: 2026-12-18T17:09:48Z
+Updated: 2026-12-18T17:19:46Z
 
 Each listed branch starts from current upstream main and contains only its section's Lean files and necessary
 unmerged helpers. Requirements checked here: TauCeti/-only diff, at most 3000 added lines, at most
@@ -34,4 +34,23 @@ others. Only targets whose statements need nothing outside upstream main are eli
   cache-tauceti (34s), build (35s), test (39s), lint (188s). 52 declarations, 0 axiom violations;
   73,921 module-system declarations. Receipt id
   `54d9c065e322-20261218T170158-khxyl60i`.
+- **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
+
+### `pr/equifiers-inserters`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; AccessibleLimits §1.2.1–§1.2.2 and §5.1.1–§5.1.2.
+- **Upstream base:** `7c1dc625ec854d7320fc94edbe033635cfcdffe3` (newest main at preparation).
+- **Branch head:** `852a2192c1c3d7ebbd23db00aa79c9569c9a051e`.
+- **Files:**
+  - `TauCeti/CategoryTheory/Endofunctor/Pointed.lean`;
+  - `TauCeti/CategoryTheory/Presentable/Equifier.lean`;
+  - `TauCeti/CategoryTheory/Inserter/Algebra.lean`;
+  - `TauCeti/CategoryTheory/Presentable/AlgebraEquifiers.lean`.
+- **Added lines:** 1,584 (165 + 232 + 296 + 891); every new file below 1,250 lines.
+- **Receipt:** [pr-equifiers-inserters-receipt.json](checks/pr-equifiers-inserters-receipt.json),
+  [full log](checks/pr-equifiers-inserters-verify.log).
+- **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: precheck, cache-mathlib (5s),
+  cache-tauceti (35s), build (37s), test (39s), lint (171s). 418 declarations, 0 axiom violations;
+  73,924 module-system declarations. Receipt id
+  `852a2192c1c3-20261218T171209-pluj8k_b`.
 - **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.

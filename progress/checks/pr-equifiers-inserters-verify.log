@@ -1,0 +1,17 @@
+verify 852a2192c1c3 against TauCetiProject/TauCeti main 7c1dc625ec85: 4 changed file(s); toolchain leanprover/lean4:v4.37.0, Mathlib b19a33db3379
+  cache-mathlib: PASS in 5s
+  cache-tauceti: PASS in 35s
+  build: PASS in 37s
+  test: PASS in 39s
+    scope: scoped: against 7c1dc625ec854d7320fc94edbe033635cfcdffe3
+    local-axioms: TauCeti.CategoryTheory.Presentable.AlgebraEquifiers: checked 219 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Presentable.Equifier: checked 18 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Endofunctor.Pointed: checked 118 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Inserter.Algebra: checked 63 compiled declaration(s)
+    local-axioms: checked 4 changed module(s), 418 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 73924 TauCeti module(s) opt into the module system.
+  lint: PASS in 171s
+    scope: scoped: against 7c1dc625ec854d7320fc94edbe033635cfcdffe3
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/852a2192c1c3-20261218T171209-pluj8k_b/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.
