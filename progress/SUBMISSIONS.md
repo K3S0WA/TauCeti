@@ -110,6 +110,23 @@ others. Only targets whose statements need nothing outside upstream main are eli
   `5c43c4b4fe5e-20261218T182452-0g57lsnp`.
 - **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
 
+### `pr/factorization-realization`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §3.1.2.
+- **Upstream base:** `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc`.
+- **Branch head:** `400559246f53128ad86571cbe83d14189a0a0440`.
+- **Files:** `TauCeti/CategoryTheory/MorphismProperty/Realization.lean`,
+  `TauCeti/CategoryTheory/MorphismProperty/Factorization.lean`, and
+  `TauCeti/CategoryTheory/Endofunctor/Pointed.lean`. Both helper modules are included explicitly.
+- **Added lines:** 832; every new file below 1,250 lines.
+- **Receipt:** [pr-factorization-realization-receipt.json](checks/pr-factorization-realization-receipt.json),
+  [full log](checks/pr-factorization-realization-verify.log).
+- **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: cache-mathlib (5s),
+  cache-tauceti (34s), build (39s), test (39s), lint (170s). 220 declarations, 0 axiom violations;
+  74,480 module-system declarations. Receipt id
+  `400559246f53-20261218T184206-3xexbrfw`.
+- **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
+
 ### `pr/solution-set-condition`
 
 - **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §4.2.1.
