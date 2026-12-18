@@ -96,7 +96,8 @@ which is a weak equivalence between cofibrant objects into `W_E`, and `L_E : D �
 theorem CofibrantObject.localizerMorphism_derives_comp
     {H : Type u''} [Category.{v''} H]
     (F : C ⥤ D) (W_E : MorphismProperty D)
-    [W_E.HasTwoOutOfThreeProperty] [W_E.ContainsIdentities]
+    [_hWEtwoOutOfThree : W_E.HasTwoOutOfThreeProperty]
+    [_hWEcontainsIdentities : W_E.ContainsIdentities]
     (L_E : D ⥤ H) [L_E.IsLocalization W_E]
     (hF : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), IsCofibrant X → IsCofibrant Y →
       Cofibration f → WeakEquivalence f → W_E (F.map f)) :
@@ -117,7 +118,8 @@ then `F ⋙ L_E` inverts all weak equivalences between fibrant objects. Equivale
 theorem FibrantObject.localizerMorphism_derives_comp
     {H : Type u''} [Category.{v''} H]
     (F : C ⥤ D) (W_E : MorphismProperty D)
-    [W_E.HasTwoOutOfThreeProperty] [W_E.ContainsIdentities]
+    [_hWEtwoOutOfThree : W_E.HasTwoOutOfThreeProperty]
+    [_hWEcontainsIdentities : W_E.ContainsIdentities]
     (L_E : D ⥤ H) [L_E.IsLocalization W_E]
     (hF : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), IsFibrant X → IsFibrant Y →
       Fibration f → WeakEquivalence f → W_E (F.map f)) :
