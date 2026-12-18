@@ -1329,3 +1329,32 @@ notices were not used as receipts; only this final actual output established suc
 project's matching scoped local verifier, not external upstream CI or reviewer approval.
 Target-specific direct/existential reports, independent replay logs, cache logs and scope notes are
 in `progress/checks/`. Next: audit WFS §3.2.3 and its live claims before selecting that target.
+
+## WFS §3.2.3 started after completed §3.2.2 — 2026-12-18T13:09:12+00:00
+
+The §3.2.2 source and passing receipt are unchanged. Work continued with §3.2.3 rather than
+pausing after that target. Current upstream was fetched and merged as `f8b1ffed43`, moving the
+base to `ee9a02b7a01f6109b956246654c114c3b071e632`; no `IsAccessibleWFS`/product/over/under target
+declaration was found on that upstream. TauCetiRoadmap is at `e96a68dd2a0258a21e6b231e6decdeef9370ed24`.
+Six fresh PR/Intention queries returned zero with `incomplete_results:false`, saved as
+`checks/wfs-3.2.3-start-search.json`.
+
+§3.2.3 is split into three targets. Products requires pointwise family data, a pointwise weak
+factorization system and an accessible middle functor, all with actual Π-category witnesses and the
+small-index constraint. It does not identify `Arrow (∀i,C i)` with a family of arrows by assumption.
+Over and Under separately use the existing `over`/`under` morphism properties and forgetful
+functors, rather than hiding classes in an arbitrarily renamed property. All three must prove the
+full `IsAccessibleWFS` conjunction, not just factorization or WFS. Generic inputs are accessible WFS
+pairs, not merely small-generated systems.
+
+Proof run `smxt082sn` explicitly has **2 members** of `moonshotai/kimi-k3.1-pro`, 200 steps and
+360 minutes. Direction `accessible-products` (m2) handles small products; `accessible-slices` (m1)
+handles Over/Under. Each must give named data, public useful identifications, ordinary-import concrete
+non-vacuity (small Fin-2 product and Type-w slice cases), Q1–Q5 source review, and exact signatures
+and allowed axioms. No candidate has been accepted yet. Canonical integration and full verification
+will use fresh caches and a correctly isolated direct dependency closure, not a whole programme-history
+checkout or a one-file version lacking accepted dependencies.
+
+Per the user's continuation rule, immediately after this target report/judgment the next queue item
+will be selected and started; no completed report is a programme stopping point. Continuation
+reminders are kept active at every checkpoint.

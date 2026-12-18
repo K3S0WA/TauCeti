@@ -1,0 +1,41 @@
+{
+  "upstream_main": "ee9a02b7a01f6109b956246654c114c3b071e632",
+  "results": {
+    "prs_accessible": {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open IsAccessibleWFS",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    "prs_wfs": {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open \"accessible weak factorization\"",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    "prs_products": {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open \"isAccessibleWFS\" (product OR over OR under)",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    "issues_accessible": {
+      "query": "repo:TauCetiProject/TauCetiRoadmap is:issue is:open \"accessible weak factorization\"",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    "issues_products": {
+      "query": "repo:TauCetiProject/TauCetiRoadmap is:issue is:open \"small products\" \"Over X\" \"Under X\"",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    "issues_weak": {
+      "query": "repo:TauCetiProject/TauCetiRoadmap is:issue is:open \"WeakFactorizationSystems\"",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    }
+  }
+}

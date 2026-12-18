@@ -1,6 +1,6 @@
 # Statement and definition checks
 
-Updated: 2026-12-18T11:23:10+00:00
+Updated: 2026-12-18T13:09:12+00:00
 
 Independent interpretation run `smxresaiq` produced the two reports below without access to the
 roadmap text. Both members explained all nine supplied declaration groups in ordinary mathematical
@@ -207,3 +207,12 @@ The [failed full-history precheck](wfs-3.2.2-precheck-failed.log) and its
 receipt or a failed proof: 72 programme files were outside TauCeti/. The final verifier instead has
 exactly the five necessary direct modules because four accepted dependencies were missing upstream.
 No external CI or upstream review result is implied by this local scoped pass.
+
+## WFS §3.2.3 start: products and slices
+
+[Launch checks](wfs-3.2.3-start-search.json): zero current matching open PRs/Intentions, with
+`incomplete_results:false`. Latest upstream is `ee9a02b7a0`, and its merge `f8b1ffed43` into
+`programme` contains no target `IsAccessibleWFS` declaration. Product, Over and Under targets are
+tracked separately in `QUEUE.md`. Run `smxt082sn` explicitly uses 2 Kimi members at 200 steps and
+360 minutes: small products versus Over/Under slices. This launch/check audit is not a proof or
+verification receipt.
