@@ -238,8 +238,8 @@ lemma underFactorizationData_factorizationData {A B : CategoryTheory.Under X} (f
 
 private lemma isCardinalAccessible_mapArrow {D : Type u₂} [Category.{v₂} D]
     (G : C ⥤ D) (κ : Cardinal.{w}) [Fact κ.IsRegular]
-    [IsCardinalAccessibleCategory C κ] [IsCardinalAccessibleCategory D κ]
-    [G.IsCardinalAccessible κ] : G.mapArrow.IsCardinalAccessible κ := by
+    [IsCardinalAccessibleCategory C κ] [G.IsCardinalAccessible κ] :
+    G.mapArrow.IsCardinalAccessible κ := by
   refine ⟨fun J _ _ ↦ ⟨fun {K} ↦ ?_⟩⟩
   have := G.preservesColimitsOfShape_of_isCardinalAccessible κ J
   have := (Arrow.leftFunc : Arrow C ⥤ C).preservesColimitsOfShape_of_isCardinalAccessible κ J
@@ -252,7 +252,6 @@ private lemma isCardinalAccessible_mapArrow {D : Type u₂} [Category.{v₂} D]
 private lemma isCardinalAccessible_overZ (F : FunctorialFactorizationData L R) (X : C)
     (κ : Cardinal.{w}) [Fact κ.IsRegular] [IsCardinalAccessibleCategory C κ]
     [IsCardinalAccessibleCategory (CategoryTheory.Over X) κ]
-    [IsCardinalAccessibleCategory (Arrow C) κ]
     [(CategoryTheory.Over.forget X).IsCardinalAccessible κ] [F.Z.IsCardinalAccessible κ] :
     (F.overZ X).IsCardinalAccessible κ := by
   have := isCardinalAccessible_mapArrow (CategoryTheory.Over.forget X) κ
@@ -270,7 +269,6 @@ private lemma isCardinalAccessible_overZ (F : FunctorialFactorizationData L R) (
 private lemma isCardinalAccessible_underZ (F : FunctorialFactorizationData L R) (X : C)
     (κ : Cardinal.{w}) [Fact κ.IsRegular] [IsCardinalAccessibleCategory C κ]
     [IsCardinalAccessibleCategory (CategoryTheory.Under X) κ]
-    [IsCardinalAccessibleCategory (Arrow C) κ]
     [(CategoryTheory.Under.forget X).IsCardinalAccessible κ] [F.Z.IsCardinalAccessible κ] :
     (F.underZ X).IsCardinalAccessible κ := by
   have := isCardinalAccessible_mapArrow (CategoryTheory.Under.forget X) κ
@@ -298,11 +296,10 @@ lemma overFactorizationData_Z_isAccessible [IsAccessibleCategory.{w} C]
     (F : FunctorialFactorizationData L R) (X : C) [F.Z.IsAccessible.{w}] :
     (F.overFactorizationData X).Z.IsAccessible.{w} := by
   change (F.overZ X).IsAccessible.{w}
-  obtain ⟨κ, _, h₁, h₂, h₃, _, h₄, h₅, _, _⟩ :=
+  obtain ⟨κ, _, h₁, h₂, _, _, h₄, h₅, _, _⟩ :=
     IsCardinalAccessibleCategory.uniformization_pair (CategoryTheory.Over.forget X) F.Z
   let _ : IsCardinalAccessibleCategory (CategoryTheory.Over X) κ := h₁
   let _ : IsCardinalAccessibleCategory C κ := h₂
-  let _ : IsCardinalAccessibleCategory (Arrow C) κ := h₃
   let _ : (CategoryTheory.Over.forget X).IsCardinalAccessible κ := h₄
   let _ : F.Z.IsCardinalAccessible κ := h₅
   exact ⟨κ, inferInstance, isCardinalAccessible_overZ F X κ⟩
@@ -312,11 +309,10 @@ lemma underFactorizationData_Z_isAccessible [IsAccessibleCategory.{w} C]
     (F : FunctorialFactorizationData L R) (X : C) [F.Z.IsAccessible.{w}] :
     (F.underFactorizationData X).Z.IsAccessible.{w} := by
   change (F.underZ X).IsAccessible.{w}
-  obtain ⟨κ, _, h₁, h₂, h₃, _, h₄, h₅, _, _⟩ :=
+  obtain ⟨κ, _, h₁, h₂, _, _, h₄, h₅, _, _⟩ :=
     IsCardinalAccessibleCategory.uniformization_pair (CategoryTheory.Under.forget X) F.Z
   let _ : IsCardinalAccessibleCategory (CategoryTheory.Under X) κ := h₁
   let _ : IsCardinalAccessibleCategory C κ := h₂
-  let _ : IsCardinalAccessibleCategory (Arrow C) κ := h₃
   let _ : (CategoryTheory.Under.forget X).IsCardinalAccessible κ := h₄
   let _ : F.Z.IsCardinalAccessible κ := h₅
   exact ⟨κ, inferInstance, isCardinalAccessible_underZ F X κ⟩
