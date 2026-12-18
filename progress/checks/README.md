@@ -99,3 +99,28 @@ PASS**: precheck, caches, 95-second build, 39-second test, 175-second lint, modu
 local-sources; 418 declarations across four modules have zero axiom violations. A repeated
 `git diff --exit-code` over the four paths established exact source identity. This is PR-sized
 scoped verification, not a whole-programme-cap bypass, external CI or reviewer approval.
+
+## WFS §3.1.2 realization checks
+
+The two independent interpretations are [literal](realization-interpretation-A.md) and
+[adversarial](realization-interpretation-B.md); run `smxs55p56` ended solved. They confirm GKR's
+retract-class WFS iff both exact-object one-law structures, and the corrected arbitrary-class iff
+`IsWFS L R ↔ leftRetracts = L ∧ rightRetracts = R ∧ both conditions`. Class uniqueness follows from
+the retract argument. The broader `IsWFS L R ↔ both conditions` is explicitly rejected: identity-left
+with enclosing `top/top` has identity cloven structures everywhere, but `Empty ⟶ Bool` has no
+self-lift. The separate realized `(isomorphisms, all maps)` example is genuine and non-vacuous.
+
+Compilation is separated from semantic review. The focused three-module
+[build](realization-focused-build.log) succeeds, and seven principal axiom reports use only the
+allowed three axioms. Scoped [lint](realization-lint-pass.log) passes with 0 new dot-notation errors.
+The independent scoped [test log](realization-test-partial.log) checks 220 declarations in these
+three modules with zero axiom violations.
+
+There is **no passing complete verifier receipt**. Current upstream `3777c6a468` lacks valid
+module-system artifacts for unrelated modules, initially 133 and then 163 after further tests.
+Repeated bounded foreground whole-library builds timed out before all those artifacts completed,
+and disk exhaustion interrupted one build-output tool call. Only the main checkout's generated
+`TauCeti` cache was removed (48 GB); all proof sources and the isolated verifier artifacts remain.
+The representative missing upstream module compiled successfully in 114s. Consequently the target
+is proved and statement checked, and these focused checks pass, but the broad build/module-system
+gate still needs an uninterrupted completed run. It is not marked verified or externally reviewed.

@@ -1113,3 +1113,41 @@ and `moonshotai/kimi-k3.1-pro` at maximum reasoning. Direct-arrow and structured
 both attempt the full equivalence, requiring copointed coalgebra structure on each actual first
 factor and pointed algebra structure on each actual second factor. Stronger (co)monad or AWFS laws
 and accessibility premises are explicitly rejected. No candidate has been accepted yet.
+
+## WFS §3.1.2 proved; full-library verification still blocked — 2026-12-18T04:40:15+00:00
+
+Both proof directions were accepted after independently identifying the false broad statement. GKR
+footnote 3 defines the realized classes as retracts of the first and second factors, not arbitrary
+enclosing `L,R`. The structured implementation proves the GKR retract-class equivalence and the
+correct `IsWFS L R ↔ leftRetracts = L ∧ rightRetracts = R ∧ both cloven conditions` for arbitrary
+enclosing classes. The broad unqualified equivalence is disproved by identity-left `top`/`top`
+factorization: identity cloven structures exist everywhere but `Empty ⟶ Bool` has no self-lift.
+The same construction also gives the genuine `(isomorphisms, top)` non-vacuous realized WFS, with
+visible Bool factors. Proof run `smxs3n1qo` ended solved after the direct-arrow and structured
+candidates were checked. Current upstream `3777c6a468` has no realization/support duplicates.
+
+Both independent semantic directions in `smxs55p56` were accepted. They verify all lift endpoints,
+copoint/point component equations, structuredLiftMap triangles, both retract transports, non-circular
+WFS assembly and class uniqueness. One review correctly required documenting bare `change` steps;
+13 component-specific comments were added, with an exact comment-only diff and a fresh build.
+The realization target is committed and pushed as `57c6e220d009106ec54a5d50f4bcdd6e5390849f`.
+
+Focused verification passes: all three necessary source files build together, the canonical consumer/
+counterexample and seven principal allowed-axiom reports succeed, and scoped lint passes without new
+dot-notation errors. Independent local axiom checks report 220 declarations and zero violations.
+However there is **no complete passing verifier receipt**. The latest module-system diagnostic lists
+163 unrelated current-main modules without completed valid artifacts. Repeated foreground
+whole-library calls were killed at their timeout limits before producing test or final receipts.
+They were progressing, not reporting a target compiler error. One missing upstream module then
+compiled successfully in 114s, while the three target modules compile immediately on reuse.
+
+The attempts also reached 24 MB free filesystem space, causing the missing-module build-output call
+to fail. After pushing the realization target, I removed only the main checkout's generated
+`.lake/build/lib/lean/TauCeti` cache (48 GB). Its source tree, pins, dependency checkouts and the
+isolated verification tree/artifacts were left intact, restoring 48 GB free. The reduced build checks
+succeed but the overall module-system gate still needs a completed uninterrupted artifact build.
+Queues records therefore remain `in progress`; the independently proved theorem has not been marked
+fully verified. No next-math target is claimed or started. Exact partial logs, the passing lint log,
+missing-module diagnostics and both accepted interpretations are archived in `progress/checks/` and
+on `wip`. This is an honest verification limitation, not a mathematical counterexample to Lemma 3.1
+or a final ALL LOCAL CHECKS PASS receipt.

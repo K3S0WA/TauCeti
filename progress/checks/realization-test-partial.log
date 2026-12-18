@@ -1,0 +1,333 @@
+scope: scoped: against 3777c6a468d492b6097421881649945511866ae7
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.Realization: checked 70 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.Factorization: checked 32 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Endofunctor.Pointed: checked 118 compiled declaration(s)
+local-axioms: checked 3 changed module(s), 220 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+module-system: no `.olean` for TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.Sporadic.ONan.Tower.Six (did `lake build` run?)
+module-system: no `.olean` for TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.Tits.Order (did `lake build` run?)
+module-system: no `.olean` for TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Janko.One.Orbits (did `lake build` run?)
+module-system: no `.olean` for TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Three.Orbits (did `lake build` run?)
+module-system: no `.olean` for TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Two.Presentation (did `lake build` run?)
+module-system: no `.olean` for TauCeti.GroupTheory.SpecificGroups.Sporadic.Held.Order (did `lake build` run?)
+module-system: no `.olean` for TauCeti.GroupTheory.SpecificGroups.Sporadic.McLaughlin.Orbits (did `lake build` run?)
+module-system: no `.olean` for TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Presentation (did `lake build` run?)
+module-system: no `.olean` for TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Three.Basic (did `lake build` run?)
+module-system: no `.olean` for TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Sylow (did `lake build` run?)
+module-system: no `.olean` for TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Presentation (did `lake build` run?)
+module-system: no `.olean` for TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Order.Graph (did `lake build` run?)
+module-system: no `.olean` for TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic (did `lake build` run?)
+module-system: no `.olean` for TauCeti.RingTheory.MvPolynomial.JetInterpolation.NearException (did `lake build` run?)
+module-system: no `.olean` for TauCeti.AlgebraicGeometry.ProjectiveBundle.QuotientOfMap.ClassifyingMap (did `lake build` run?)
+module-system: no `.olean` for TauCeti.AlgebraicGeometry.LineBundle.CompleteLinearSystem (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Algebra.AlgebraicGroup.GeneralLinear.WeilRestriction (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Algebra.OreExtension.Nilpotent (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Algebra.Polynomial.Laurent.FractionRing (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Algebra.Polynomial.Laurent.Symmetric (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Algebra.Coalgebra.Graded.Primitive (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Algebra.Algebra.Frobenius.DivisionRing (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Algebra.Module.LinearMap.DivisionRing (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Algebra.Quaternion.CentralSimple (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Algebra.Quaternion.Steinberg (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Algebra.Quaternion.Binary (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Algebra.Quaternion.Basis (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Algebra.Group.Subgroup.TwoTorsionClosure (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Algebra.BrauerGroup.BaseChange (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Algebra.BrauerGroup.Division (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Analysis.Normed.Field.ProdOneSubMul (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Analysis.Fourier.Poisson.Remainder (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Analysis.SpecialFunctions.Trigonometric.NonnegCombination (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Analysis.SpecialFunctions.Log.Window (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Analysis.SpecialFunctions.Integrals.ComplexPower (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Analysis.Asymptotics.Integration (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Analysis.MellinTransform.UpperTail (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Analysis.MellinTransform.Decay (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Analysis.MellinTransform.Convolution (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Analysis.InnerProductSpace.Projection.Dimension (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Analysis.Calculus.LogDeriv.Symmetry (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Analysis.SpecificLimits.ReciprocalSeries (did `lake build` run?)
+module-system: no `.olean` for TauCeti.FieldTheory.IntermediateField.Rescale (did `lake build` run?)
+module-system: no `.olean` for TauCeti.FieldTheory.Galois.FiberProduct (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Coordinate.Transition.Limit (did `lake build` run?)
+module-system: no `.olean` for TauCeti.MeasureTheory.Integral.RieszMarkovKakutani.Sequential (did `lake build` run?)
+module-system: no `.olean` for TauCeti.MeasureTheory.Function.Lp.Convolution.L1Approximation (did `lake build` run?)
+module-system: no `.olean` for TauCeti.MeasureTheory.Function.Lp.Convolution.Representation (did `lake build` run?)
+module-system: no `.olean` for TauCeti.QuantumGroups.QuantumInteger.Binomial (did `lake build` run?)
+module-system: no `.olean` for TauCeti.QuantumGroups.HalfAlgebra.Grading (did `lake build` run?)
+module-system: no `.olean` for TauCeti.QuantumGroups.HalfAlgebra.Serre.Integral.Form (did `lake build` run?)
+module-system: no `.olean` for TauCeti.QuantumGroups.HalfAlgebra.Serre.Integral.Comparison (did `lake build` run?)
+module-system: no `.olean` for TauCeti.QuantumGroups.HalfAlgebra.InverseBraiding (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumericalSemigroup.Basic (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumericalSemigroup.DimensionBound (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.IntegralSourceForms (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.LogarithmicWindow (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Scales (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.ShortSourceBudget (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Weight.Bounds (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Level.PrimeBounds (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.Bernoulli.Function (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.Explicit.MultiplicativeFunctions.Moebius.MacLeod (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.Chebyshev.PowerTail (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.Chebyshev.Integrability (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.Chebyshev.LogFactorial (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.Multiquadratic.Quadratic.Subfield (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.Multiquadratic.Prime.Discriminants (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.LSeries.RiemannZeta.Meromorphic (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.LSeries.Twist (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.LSeries.Conjugate (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.LSeries.Term (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.LSeries.Zeta.Mul (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.LSeries.Deriv (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.LSeries.Convergence (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.ArithmeticFunction.Misc (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.ArithmeticFunction.CompletelyAdditive (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.ArithmeticFunction.Sigma.Basic (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.JacobiSum.Basic (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.DirichletCharacter.IntervalSum (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.DirichletCharacter.Conductor (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.DirichletCharacter.PartialSum (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.ModularForms.ThetaLift.RamifiedCodimension (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.Padics.AbsoluteValue (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.Cyclotomic.Basic (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.Cyclotomic.OddLevel (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.Cyclotomic.RootsOfUnity (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.Harmonic.Bounds (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.LegendreSymbol.ZModChar (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.LegendreSymbol.SquareClass (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.RamificationInertia.Splitting (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.RamificationInertia.PrimesAboveOrbits (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.GeometryOfNumbers.Gaussian.Mass (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.GeometryOfNumbers.PlanarTransference (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Ideal.AdicCompletion (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Ideal.LogNorm (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Ideal.DegreeOne (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Ideal.TraceBound (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.InfinitePlace.Tower (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.InfinitePlace.Galois (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.NarrowClassGroup.CoprimeRepresentative (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.NarrowClassGroup.Finite (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.NarrowClassGroup.TotallyComplex (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Units.Signature.Basic (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Index.Exponent (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Cyclotomic.Ramification (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Cyclotomic.Finrank (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Cyclotomic.DifferentSize (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Quadratic.EmbeddingBound (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.CMField.AbsNorm (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.CMField.IntegralNormOne (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.CMField.Inertia (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.CMField.FractionalIdeal (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicModularForm.IntegralForms (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.CMField.GaussianNorm (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.CMField.QuadraticNorm (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.RingOfIntegers.BoundedConjugates (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.PlacesOver.Ramification (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Discriminant.Compositum (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Discriminant.RootDiscr (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Global.Places.Basic (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Global.Places.Rat (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Global.Adeles.Denominator (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Global.Adeles.LocallyCompact (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Global.Adeles.Discrete (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.NumberField.Global.Approximation.SInteger (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.AlgebraicWeight.Hodge (did `lake build` run?)
+module-system: no `.olean` for TauCeti.NumberTheory.SumTwoSquares (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Combinatorics.SimpleGraph.CycleGraph.StrongCube (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Combinatorics.Additive.ModularBehrend (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.QuadraticForm.QuadraticExtension (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Chain.Basic (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.QuadraticForm.Transfer.Witt.Exact (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.QuadraticForm.TensorProduct (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.QuadraticForm.Witt.QuadraticExtension (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.TensorProduct.Balanced.RightDual.Scalar (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.ExteriorAlgebra.RelativeQuadratic (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.CliffordAlgebra.Brauer (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.Matrix.Charpoly.CayleyHamilton (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.Matrix.Control.Reachable (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.Matrix.Control.HankelSingularValues (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Congruence.Kernel (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.LogCard (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Map (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Idempotent (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.Matrix.FormAdjoint (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.SymmetricAlgebra.MultiplicationKernel (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.SymmetricAlgebra.RelativeQuadratic (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.SymmetricAlgebra.Primitive.Basis (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.SymmetricAlgebra.QuadraticDual.Grading (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.SymmetricAlgebra.QuadraticDual.Basic (did `lake build` run?)
+module-system: no `.olean` for TauCeti.LinearAlgebra.ColemanCoordinates (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Topology.ContinuousMap.ZeroAtInfty.SecondCountable (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Topology.ContinuousMap.ZeroAtInfty.OnePoint (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Topology.VectorBundle.SymmetricBilinear (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Topology.Algebra.Module.ContinuousLinearMap.GeneralizedInverse (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Topology.Instances.Matrix.Prod (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Topology.Circle.Degree.Reparametrization (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Topology.MetricSpace.SubgroupGeneration (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Data.ZMod.SignedPowers (did `lake build` run?)
+module-system: no `.olean` for TauCeti.Data.Int.LinearCongruence (did `lake build` run?)
+module-system: 163 of 73796 TauCeti module(s) do not opt into the module system (their compiled `.olean` has isModule = false):
+  TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.Sporadic.ONan.Tower.Six
+  TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.Tits.Order
+  TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Janko.One.Orbits
+  TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Three.Orbits
+  TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Two.Presentation
+  TauCeti.GroupTheory.SpecificGroups.Sporadic.Held.Order
+  TauCeti.GroupTheory.SpecificGroups.Sporadic.McLaughlin.Orbits
+  TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Presentation
+  TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Three.Basic
+  TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Sylow
+  TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Presentation
+  TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Order.Graph
+  TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic
+  TauCeti.RingTheory.MvPolynomial.JetInterpolation.NearException
+  TauCeti.AlgebraicGeometry.ProjectiveBundle.QuotientOfMap.ClassifyingMap
+  TauCeti.AlgebraicGeometry.LineBundle.CompleteLinearSystem
+  TauCeti.Algebra.AlgebraicGroup.GeneralLinear.WeilRestriction
+  TauCeti.Algebra.OreExtension.Nilpotent
+  TauCeti.Algebra.Polynomial.Laurent.FractionRing
+  TauCeti.Algebra.Polynomial.Laurent.Symmetric
+  TauCeti.Algebra.Coalgebra.Graded.Primitive
+  TauCeti.Algebra.Algebra.Frobenius.DivisionRing
+  TauCeti.Algebra.Module.LinearMap.DivisionRing
+  TauCeti.Algebra.Quaternion.CentralSimple
+  TauCeti.Algebra.Quaternion.Steinberg
+  TauCeti.Algebra.Quaternion.Binary
+  TauCeti.Algebra.Quaternion.Basis
+  TauCeti.Algebra.Group.Subgroup.TwoTorsionClosure
+  TauCeti.Algebra.BrauerGroup.BaseChange
+  TauCeti.Algebra.BrauerGroup.Division
+  TauCeti.Analysis.Normed.Field.ProdOneSubMul
+  TauCeti.Analysis.Fourier.Poisson.Remainder
+  TauCeti.Analysis.SpecialFunctions.Trigonometric.NonnegCombination
+  TauCeti.Analysis.SpecialFunctions.Log.Window
+  TauCeti.Analysis.SpecialFunctions.Integrals.ComplexPower
+  TauCeti.Analysis.Asymptotics.Integration
+  TauCeti.Analysis.MellinTransform.UpperTail
+  TauCeti.Analysis.MellinTransform.Decay
+  TauCeti.Analysis.MellinTransform.Convolution
+  TauCeti.Analysis.InnerProductSpace.Projection.Dimension
+  TauCeti.Analysis.Calculus.LogDeriv.Symmetry
+  TauCeti.Analysis.SpecificLimits.ReciprocalSeries
+  TauCeti.FieldTheory.IntermediateField.Rescale
+  TauCeti.FieldTheory.Galois.FiberProduct
+  TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Coordinate.Transition.Limit
+  TauCeti.MeasureTheory.Integral.RieszMarkovKakutani.Sequential
+  TauCeti.MeasureTheory.Function.Lp.Convolution.L1Approximation
+  TauCeti.MeasureTheory.Function.Lp.Convolution.Representation
+  TauCeti.QuantumGroups.QuantumInteger.Binomial
+  TauCeti.QuantumGroups.HalfAlgebra.Grading
+  TauCeti.QuantumGroups.HalfAlgebra.Serre.Integral.Form
+  TauCeti.QuantumGroups.HalfAlgebra.Serre.Integral.Comparison
+  TauCeti.QuantumGroups.HalfAlgebra.InverseBraiding
+  TauCeti.NumberTheory.NumericalSemigroup.Basic
+  TauCeti.NumberTheory.NumericalSemigroup.DimensionBound
+  TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.IntegralSourceForms
+  TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.LogarithmicWindow
+  TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Scales
+  TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.ShortSourceBudget
+  TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Weight.Bounds
+  TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Level.PrimeBounds
+  TauCeti.NumberTheory.Bernoulli.Function
+  TauCeti.NumberTheory.Explicit.MultiplicativeFunctions.Moebius.MacLeod
+  TauCeti.NumberTheory.Chebyshev.PowerTail
+  TauCeti.NumberTheory.Chebyshev.Integrability
+  TauCeti.NumberTheory.Chebyshev.LogFactorial
+  TauCeti.NumberTheory.Multiquadratic.Quadratic.Subfield
+  TauCeti.NumberTheory.Multiquadratic.Prime.Discriminants
+  TauCeti.NumberTheory.LSeries.RiemannZeta.Meromorphic
+  TauCeti.NumberTheory.LSeries.Twist
+  TauCeti.NumberTheory.LSeries.Conjugate
+  TauCeti.NumberTheory.LSeries.Term
+  TauCeti.NumberTheory.LSeries.Zeta.Mul
+  TauCeti.NumberTheory.LSeries.Deriv
+  TauCeti.NumberTheory.LSeries.Convergence
+  TauCeti.NumberTheory.ArithmeticFunction.Misc
+  TauCeti.NumberTheory.ArithmeticFunction.CompletelyAdditive
+  TauCeti.NumberTheory.ArithmeticFunction.Sigma.Basic
+  TauCeti.NumberTheory.JacobiSum.Basic
+  TauCeti.NumberTheory.DirichletCharacter.IntervalSum
+  TauCeti.NumberTheory.DirichletCharacter.Conductor
+  TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
+  TauCeti.NumberTheory.DirichletCharacter.PartialSum
+  TauCeti.NumberTheory.ModularForms.ThetaLift.RamifiedCodimension
+  TauCeti.NumberTheory.Padics.AbsoluteValue
+  TauCeti.NumberTheory.Cyclotomic.Basic
+  TauCeti.NumberTheory.Cyclotomic.OddLevel
+  TauCeti.NumberTheory.Cyclotomic.RootsOfUnity
+  TauCeti.NumberTheory.Harmonic.Bounds
+  TauCeti.NumberTheory.LegendreSymbol.ZModChar
+  TauCeti.NumberTheory.LegendreSymbol.SquareClass
+  TauCeti.NumberTheory.RamificationInertia.Splitting
+  TauCeti.NumberTheory.RamificationInertia.PrimesAboveOrbits
+  TauCeti.NumberTheory.GeometryOfNumbers.Gaussian.Mass
+  TauCeti.NumberTheory.GeometryOfNumbers.PlanarTransference
+  TauCeti.NumberTheory.NumberField.Ideal.AdicCompletion
+  TauCeti.NumberTheory.NumberField.Ideal.LogNorm
+  TauCeti.NumberTheory.NumberField.Ideal.DegreeOne
+  TauCeti.NumberTheory.NumberField.Ideal.TraceBound
+  TauCeti.NumberTheory.NumberField.InfinitePlace.Tower
+  TauCeti.NumberTheory.NumberField.InfinitePlace.Galois
+  TauCeti.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody
+  TauCeti.NumberTheory.NumberField.NarrowClassGroup.CoprimeRepresentative
+  TauCeti.NumberTheory.NumberField.NarrowClassGroup.Finite
+  TauCeti.NumberTheory.NumberField.NarrowClassGroup.TotallyComplex
+  TauCeti.NumberTheory.NumberField.Units.Signature.Basic
+  TauCeti.NumberTheory.NumberField.Index.Exponent
+  TauCeti.NumberTheory.NumberField.Cyclotomic.Ramification
+  TauCeti.NumberTheory.NumberField.Cyclotomic.Finrank
+  TauCeti.NumberTheory.NumberField.Cyclotomic.DifferentSize
+  TauCeti.NumberTheory.NumberField.Quadratic.EmbeddingBound
+  TauCeti.NumberTheory.NumberField.CMField.AbsNorm
+  TauCeti.NumberTheory.NumberField.CMField.IntegralNormOne
+  TauCeti.NumberTheory.NumberField.CMField.Inertia
+  TauCeti.NumberTheory.NumberField.CMField.FractionalIdeal
+  TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicModularForm.IntegralForms
+  TauCeti.NumberTheory.NumberField.CMField.GaussianNorm
+  TauCeti.NumberTheory.NumberField.CMField.QuadraticNorm
+  TauCeti.NumberTheory.NumberField.RingOfIntegers.BoundedConjugates
+  TauCeti.NumberTheory.NumberField.PlacesOver.Ramification
+  TauCeti.NumberTheory.NumberField.Discriminant.Compositum
+  TauCeti.NumberTheory.NumberField.Discriminant.RootDiscr
+  TauCeti.NumberTheory.NumberField.Global.Places.Basic
+  TauCeti.NumberTheory.NumberField.Global.Places.Rat
+  TauCeti.NumberTheory.NumberField.Global.Adeles.Denominator
+  TauCeti.NumberTheory.NumberField.Global.Adeles.LocallyCompact
+  TauCeti.NumberTheory.NumberField.Global.Adeles.Discrete
+  TauCeti.NumberTheory.NumberField.Global.Approximation.SInteger
+  TauCeti.NumberTheory.AlgebraicWeight.Hodge
+  TauCeti.NumberTheory.SumTwoSquares
+  TauCeti.Combinatorics.SimpleGraph.CycleGraph.StrongCube
+  TauCeti.Combinatorics.Additive.ModularBehrend
+  TauCeti.LinearAlgebra.QuadraticForm.QuadraticExtension
+  TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Chain.Basic
+  TauCeti.LinearAlgebra.QuadraticForm.Transfer.Witt.Exact
+  TauCeti.LinearAlgebra.QuadraticForm.TensorProduct
+  TauCeti.LinearAlgebra.QuadraticForm.Witt.QuadraticExtension
+  TauCeti.LinearAlgebra.TensorProduct.Balanced.RightDual.Scalar
+  TauCeti.LinearAlgebra.ExteriorAlgebra.RelativeQuadratic
+  TauCeti.LinearAlgebra.CliffordAlgebra.Brauer
+  TauCeti.LinearAlgebra.Matrix.Charpoly.CayleyHamilton
+  TauCeti.LinearAlgebra.Matrix.Control.Reachable
+  TauCeti.LinearAlgebra.Matrix.Control.HankelSingularValues
+  TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Congruence.Kernel
+  TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.LogCard
+  TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Map
+  TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Idempotent
+  TauCeti.LinearAlgebra.Matrix.FormAdjoint
+  TauCeti.LinearAlgebra.SymmetricAlgebra.MultiplicationKernel
+  TauCeti.LinearAlgebra.SymmetricAlgebra.RelativeQuadratic
+  TauCeti.LinearAlgebra.SymmetricAlgebra.Primitive.Basis
+  TauCeti.LinearAlgebra.SymmetricAlgebra.QuadraticDual.Grading
+  TauCeti.LinearAlgebra.SymmetricAlgebra.QuadraticDual.Basic
+  TauCeti.LinearAlgebra.ColemanCoordinates
+  TauCeti.Topology.ContinuousMap.ZeroAtInfty.SecondCountable
+  TauCeti.Topology.ContinuousMap.ZeroAtInfty.OnePoint
+  TauCeti.Topology.VectorBundle.SymmetricBilinear
+  TauCeti.Topology.Algebra.Module.ContinuousLinearMap.GeneralizedInverse
+  TauCeti.Topology.Instances.Matrix.Prod
+  TauCeti.Topology.Circle.Degree.Reparametrization
+  TauCeti.Topology.MetricSpace.SubgroupGeneration
+  TauCeti.Data.ZMod.SignedPowers
+  TauCeti.Data.Int.LinearCongruence
+Add `module` as the first line of each (after the copyright header), and make imports `public import` where the import's contents appear in this file's public API.

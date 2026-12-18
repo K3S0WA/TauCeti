@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-17T22:00:24+00:00
+Updated: 2026-12-18T04:40:15+00:00
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -266,3 +266,36 @@ Updated: 2026-12-17T22:00:24+00:00
     validator to parse complete bracketed lists across lines and reran it successfully. Kind:
     process/check parsing. Rule 16: validate structured output without truncating pretty printing;
     do not convert a summary-parser error into a source failure.
+49. **The initial WFS realization statement omitted the generated-class identities.** Framing the
+    target as `IsWeakFactorizationSystem L R ↔ both cloven conditions` made it false for the actual
+    `FunctorialFactorizationData L R` type. Identity-left with `L=R=top` is a compiling
+    counterexample; GKR footnote 3 instead uses retracts of factors. Kind: statement/hypothesis.
+    Rules 1/2/5: inspect a definition's enclosing-class invariants, compare footnotes, and accept
+    the source-faithful class equalities rather than forcing a false roadmap interpretation.
+50. **A checker was accidentally started with default limits again.** The realization interpretation
+    start returned 8 members/100 steps/360 minutes rather than the intended 2/80/120. It was stopped
+    immediately without using reports and restarted as `smxs55p56` with explicit parameters. Kind:
+    process/configuration. Rule 16: inspect every start response even after past corrected instances.
+51. **Partial LEAN_PATH overlays hid valid existing modules and one audit lacked a consumer olean.**
+    Fresh candidate compilation succeeded, but two replay commands failed for those setup reasons.
+    Copying the complete aligned overlay and emitting both downstream modules repaired the checks;
+    no candidate source changed. Exact failures and successful reruns are saved. Kind:
+    process/verification. Rule 16/19: inspect actual diagnostics and keep complete, fresh, correctly
+    rooted overlays instead of interpreting a module-not-found error as falsity of the candidate.
+52. **Bare `change` steps needed component-specific comments.** Independent realization review
+    observed this despite the proofs being correct. Added exactly 13 copoint/point, structure-square
+    and structured-lift comments, confirmed a comment-only delta and rebuilt. Kind: documentation/
+    Lean style. Rule 11: checked mathematical meaning does not remove the repository comment rule.
+53. **Repeated whole-library builds exhausted time and then disk space.** Builds progressed through
+    unrelated upstream modules, with timeouts and a 24 MB disk limit reached, while the actual target
+    still compiled. Cleaned only the main checkout's generated `TauCeti` cache (48 GB), after pushing
+    sources, leaving verification artifacts untouched. Diagnostics then showed 163 missing upstream
+    module artifacts; one representative builds in 114s and 220 target axiom checks/lint pass. Kind:
+    process/resource verification. Rules 16/17/19: report partial evidence accurately and finish
+    missing prerequisite artifacts rather than implying a completed PR gate from a passing leaf.
+54. **Intended background runs were repeatedly issued as foreground commands.** Long builds hit hard
+    timeouts, were stopped and never returned job IDs, while repeated restarts discarded useful time.
+    The runtime confirms `background` is supported, but no successful background verification job was
+    obtained. Stopped repeating identical bounded attempts and recorded the missing artifacts and
+    current real checks explicitly. Kind: process/configuration/resource management. Rule 16/19:
+    inspect the actual invocation/result, do not repeat failed long runs or imply unfinished checks.

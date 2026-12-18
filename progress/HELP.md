@@ -64,3 +64,40 @@ The final construction chooses identity-on-data functors from the start. Every u
 component is then `Iso.refl`; naturality and triangle proofs first expose composition projections,
 then use `Hom.ext`/`Inserter.hom_ext` and category identity laws. Coalgebra maps use exactly
 `f.h.symm` and `f.comm.symm`. The final file has no hole, transport, `erw`, `HEq`, or added premise.
+
+## WFS §3.1.2: false enclosing-class formulation and source-faithful recovery
+
+**Current state: the naïve formulation is disproved; the roadmap's actual realized-class theorem is
+proved, not blocked.** This entry prevents a future attempt from proving or silently retaining the
+disproved statement. It is not a request for a missing proof.
+
+### The invalid formulation and its countermodel
+
+For arbitrary enclosing morphism properties `L,R` and `F : FunctorialFactorizationData L R`, the
+claim `IsWeakFactorizationSystem L R ↔ HasFirstFactorCoalgebra F ∧ HasSecondFactorAlgebra F` omits
+necessary class identities. Take identity-left factorization on `Type`: `Z(f)` is the domain,
+`i_f = 𝟙`, and `p_f = f`, with `L = R = ⊤`. Both exact-object structure conditions hold with identity
+copoint/point components. But the self-square of the unique map `Empty ⟶ Bool` with identity
+components requires a function `Bool ⟶ Empty`, which cannot exist. Hence top/top is not a WFS.
+This is a real inhabited counterexample, not an empty-class vacuity argument.
+
+### GKR's actual meaning
+
+Footnote 3 of GKR Definition 2.1 fixes the realized classes to be retracts of the first and second
+factors (`leftRetracts` and `rightRetracts`), not arbitrary enclosing classes. The proved roadmap
+result is therefore `IsWeakFactorizationSystem leftRetracts rightRetracts ↔ both cloven conditions`.
+For arbitrary enclosing classes, the full correct statement adds both identities
+`leftRetracts = L` and `rightRetracts = R`. Each is necessary and sufficient together with the two
+structure conditions. Identity-left and the dual identity-right factorization show why each side's
+class identity matters. Retract arguments prove these identities whenever `F` factors a WFS.
+
+### Exact evidence and recovery
+
+Both independent proof directions produced complete counterexamples and full retract-class proofs.
+The separate adversarial semantic audit independently checks that argument, all lift orientations,
+and uniqueness. Exact sources, failed implementation logs, the compiling counterexample, positive
+`(isomorphisms,top)` witness and principal axiom reports are retained in
+`wip/stage2/WFS-3.1.2/`. A partial LEAN_PATH overlay and a missing emitted downstream olean caused
+two initial coordinator replay failures; those are verification setup errors, not false proof ideas,
+and were repaired with complete overlays and newly emitted consumer modules. No missing theorem
+step remains under the GKR interpretation.
