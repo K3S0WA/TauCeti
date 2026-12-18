@@ -127,6 +127,23 @@ others. Only targets whose statements need nothing outside upstream main are eli
   `400559246f53-20261218T184206-3xexbrfw`.
 - **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
 
+### `pr/accessible-wfs`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §3.2.1.
+- **Upstream base:** `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc`.
+- **Branch head:** `b4a085da7d6217c9e5df7165dd08103fb184bbb2`.
+- **Files:** `TauCeti/CategoryTheory/MorphismProperty/Accessible.lean`,
+  `TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean`, `SmallObjectArgument.lean`,
+  `TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean`, `WeakFactorizationSystem.lean`.
+- **Added lines:** 1,076; every new file below 1,250 lines; all needed helpers included.
+- **Receipt:** [pr-accessible-wfs-receipt.json](checks/pr-accessible-wfs-receipt.json),
+  [full log](checks/pr-accessible-wfs-verify.log).
+- **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: cache-mathlib (5s),
+  cache-tauceti (34s), build (34s), test (38s), lint (186s). 147 declarations, 0 axiom violations;
+  74,482 module-system declarations. Receipt id
+  `b4a085da7d62-20261218T185400-k_fdnuao`.
+- **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
+
 ### `pr/solution-set-condition`
 
 - **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §4.2.1.
