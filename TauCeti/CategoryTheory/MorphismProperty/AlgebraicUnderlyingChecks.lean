@@ -101,11 +101,9 @@ local notation "A₀" => isomorphismsTopAlgebraicWFS (C := Type 0)
 local notation "f₀" => AccessibleWFSChecks.boolUnitArrow
 
 /-- The realized middle object of the concrete nonidentity arrow is `Bool`. -/
-@[simp]
 lemma boolUnit_realizedData_Z_obj : (A₀).realizedData.Z.obj f₀ = Bool := rfl
 
 /-- The realized first factor of the concrete nonidentity arrow is the identity on `Bool`. -/
-@[simp]
 lemma boolUnit_realizedData_i_app : (A₀).realizedData.i.app f₀ = 𝟙 Bool := rfl
 
 /-- The realized second factor of the concrete nonidentity arrow is the original map. -/

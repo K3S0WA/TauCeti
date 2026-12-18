@@ -238,7 +238,6 @@ lemma realizedData_p : (realizedData A).p = A.fact.p := rfl
 @[simp]
 lemma realizedData_fac : (realizedData A).fac = A.fact.fac := rfl
 
-@[simp]
 lemma realizedData_fac_app (f : Arrow C) :
     (realizedData A).i.app f ≫ (realizedData A).p.app f = f.hom := A.fact.fac_app
 
