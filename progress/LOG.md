@@ -1151,3 +1151,33 @@ fully verified. No next-math target is claimed or started. Exact partial logs, t
 missing-module diagnostics and both accepted interpretations are archived in `progress/checks/` and
 on `wip`. This is an honest verification limitation, not a mathematical counterexample to Lemma 3.1
 or a final ALL LOCAL CHECKS PASS receipt.
+
+## User confirmation and WFS §3.2.1 start — 2026-12-18T09:09:14+00:00
+
+The user explicitly authorizes WFS §3.1.2 as **statement checked** on the focused build, scoped lint,
+220 axiom checks and two accepted semantic interpretations. Its broader module-system failures are
+now recorded strictly as a limitation. The proof source and the retract-class correction remain as
+documented; no full passing receipt or unrelated-artifact completion is claimed retroactively.
+
+The next target is WFS §3.2.1, not a repeat of §3.1.2. Its exact suggested definition is
+`IsLocallyPresentable C ∧ IsWeakFactorizationSystem L R ∧ ∃h, h.Z.IsAccessible`: local
+presentability of the ambient category, a WFS, and existence of a factorization whose actual middle
+functor is accessible. The main theorem for the later §3.2.2 is not substituted. Two directions will
+provide the public constructor/projections/witness APIs and genuine non-vacuity checks, not merely
+an existential proposition with no usable data.
+
+Under the user's new verification rules every updated base/full check first refreshes both caches,
+and an unrelated-module rebuild is a cache failure rather than required work. Mathlib cache says all
+9,211 files already present (no downloads). A wrong `lake bash` spelling and a direct system-toolchain
+cache-script call were rejected/recorded separately. The corrected pinned cache script succeeded:
+77 revision lookups, verified incremental artifacts, and free disk unchanged at 48 GB. No new full
+build was started under the earlier failed toolchain configuration. Dependency caches are no longer
+removed under the new resource rule; at least 20 GiB free must always remain.
+
+The initial WFS §3.2.1 launch accidentally returned the default 8 members and was stopped unused.
+The accepted active run is `smxsrnplv`, explicitly 2 members × 200 steps, 360 minutes, running
+`moonshotai/kimi-k3.1-pro`. No candidate has been accepted yet. Continuation reminders are renewed
+for 12 hours, 3 days and 7 days with cache-first, upstream-milestone, disk and limitation-continuation
+instructions. Full verification before any milestone/submission will merge latest upstream main,
+then run both caches followed by `lake build --iofail`, `lake test` and `lake lint`, with outcomes
+recorded exactly rather than assumed from a cache exit status alone.

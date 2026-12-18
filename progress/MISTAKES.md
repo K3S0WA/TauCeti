@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-18T04:40:15+00:00
+Updated: 2026-12-18T09:09:14+00:00
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -299,3 +299,15 @@ Updated: 2026-12-18T04:40:15+00:00
     obtained. Stopped repeating identical bounded attempts and recorded the missing artifacts and
     current real checks explicitly. Kind: process/configuration/resource management. Rule 16/19:
     inspect the actual invocation/result, do not repeat failed long runs or imply unfinished checks.
+55. **Two checker launches again used default membership.** One launch for WFS §3.1.2 review and
+    one for WFS §3.2.1 initially returned 8 members/100 steps instead of the programme's 2 members.
+    Both were stopped immediately, with no report accepted, then restarted explicitly with 2 members.
+    Kind: process/configuration. Rule 16: field presence and returned limits must be checked at each
+    start rather than relying on the intended configuration or previous working examples.
+56. **Cache/tooling invocations initially used the wrong commands and toolchain.** A nonexistent
+    `lake bash` form was tried, then bare `bash` used system Lean and produced a Mathlib lakefile
+    parsing failure with a misleading from-scratch fallback notice. Reissued the documented cache
+    script through pinned `lake env`; it succeeded with 77 revision checks, verified incremental
+    artifacts and no disk increase. Kind: process/toolchain. Rules 16/19: use pinned `lake env`,
+    keep exact cache logs, and diagnose tool invocation/environment failures separately from
+    mathematical validity. Future verification must preserve dependency caches and >=20 GiB free.
