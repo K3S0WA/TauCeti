@@ -1,6 +1,6 @@
 # Submission branches
 
-Updated: 2026-12-18T17:44:06Z
+Updated: 2026-12-18T17:52:00Z
 
 Each listed branch starts from current upstream main and contains only its section's Lean files and necessary
 unmerged helpers. Requirements checked here: TauCeti/-only diff, at most 3000 added lines, at most
@@ -85,4 +85,19 @@ others. Only targets whose statements need nothing outside upstream main are eli
   cache-tauceti (35s), build (47s), test (39s), lint (181s). One declaration, 0 axiom violations;
   73,921 module-system declarations. Receipt id
   `1089a27d47fd-20261218T173253-xzx37fbc`.
+- **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
+
+### `pr/solution-set-condition`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §4.2.1.
+- **Upstream base:** `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc` (main advanced during preparation).
+- **Branch head:** `af582ece7a3b64e4d4c4393f8fffa08d5691ca76`.
+- **Files:** `TauCeti/AlgebraicTopology/ModelCategory/SolutionSetCondition.lean`.
+- **Added lines:** 119; no outside-main helper; no #61541 dependency.
+- **Receipt:** [pr-solution-set-condition-receipt.json](checks/pr-solution-set-condition-receipt.json),
+  [full log](checks/pr-solution-set-condition-verify.log).
+- **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: precheck, cache-mathlib (5s),
+  cache-tauceti (35s), build (148s), test (40s), lint (202s). Six declarations, 0 axiom violations;
+  74,478 module-system declarations. Receipt id
+  `af582ece7a3b-20261218T174551-2o546wq8`.
 - **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
