@@ -48,7 +48,14 @@ hypotheses than your version. Merge it into `programme` now, and again at every 
 
 Two members are enough. The usage limit is what stops this programme, not the number of members.
 
-## 5. Roadmaps A and B
+## 5. Ownership of Issue #7256
+
+TauCetiRoadmap issue **#7256** is this programme's own claim, made by **K3S0WA**. Its targets belong
+ to this programme; do not classify them as taken by others. Claim audit output for this issue is
+ownership confirmation, not a collision. Other people's claims and implementations must still be
+checked normally before selecting a target.
+
+## 6. Roadmaps A and B
 
 Roadmap A is `ModelCategoryTheory` and keeps priority. Roadmap B is `GeometricTopology` at
 https://github.com/TauCetiProject/TauCetiRoadmap, in `TauCetiRoadmap/GeometricTopology`, Layers 1
