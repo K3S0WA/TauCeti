@@ -1,0 +1,78 @@
+.ultramath/smxt8b2qm/m2/.scratch/CompCoherenceAttempt.lean:12:57: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+A : L.AlgebraicWFS R
+X Y Z : C
+f : A.CoalgebraArrow X Y
+g : A.CoalgebraArrow Y Z
+⊢ (CoalgebraArrow.sectionMap A g ≫
+        A.fact.Z.map
+            (Arrow.homMk
+              (CoalgebraArrow.sectionMap A f ≫
+                A.fact.Z.map
+                    (Arrow.homMk (Arrow.Hom.left (A.pointArrow (Arrow.mk (f.hom ≫ g.hom))))
+                      (g.hom ≫ Arrow.Hom.right (A.pointArrow (Arrow.mk (f.hom ≫ g.hom)))) ⋯) ≫
+                  CoalgebraArrow.algebraRetractionMap A (LiftOperation.freeAlgebra A (Arrow.mk (f.hom ≫ g.hom))))
+              (Arrow.Hom.right (A.pointArrow (Arrow.mk (f.hom ≫ g.hom)))) ⋯) ≫
+          CoalgebraArrow.algebraRetractionMap A (LiftOperation.freeAlgebra A (Arrow.mk (f.hom ≫ g.hom)))) ≫
+      A.comultiplicationRight (Arrow.mk (f.hom ≫ g.hom)) =
+    CoalgebraArrow.sectionMap A g ≫
+      A.fact.Z.map
+          (Arrow.homMk
+            (CoalgebraArrow.sectionMap A f ≫
+              A.fact.Z.map
+                  (Arrow.homMk
+                    (Arrow.Hom.left
+                      (Arrow.homMk
+                        (A.fact.i.app (Arrow.mk (f.hom ≫ g.hom)) ≫ A.comultiplicationRight (Arrow.mk (f.hom ≫ g.hom)))
+                        (CoalgebraArrow.sectionMap A g ≫
+                          A.fact.Z.map
+                              (Arrow.homMk
+                                (CoalgebraArrow.sectionMap A f ≫
+                                  A.fact.Z.map
+                                      (Arrow.homMk (Arrow.Hom.left (A.pointArrow (Arrow.mk (f.hom ≫ g.hom))))
+                                        (g.hom ≫ Arrow.Hom.right (A.pointArrow (Arrow.mk (f.hom ≫ g.hom)))) ⋯) ≫
+                                    CoalgebraArrow.algebraRetractionMap A
+                                      (LiftOperation.freeAlgebra A (Arrow.mk (f.hom ≫ g.hom))))
+                                (Arrow.Hom.right (A.pointArrow (Arrow.mk (f.hom ≫ g.hom)))) ⋯) ≫
+                            CoalgebraArrow.algebraRetractionMap A
+                              (LiftOperation.freeAlgebra A (Arrow.mk (f.hom ≫ g.hom))))
+                        ⋯))
+                    (g.hom ≫
+                      Arrow.Hom.right
+                        (Arrow.homMk
+                          (A.fact.i.app (Arrow.mk (f.hom ≫ g.hom)) ≫ A.comultiplicationRight (Arrow.mk (f.hom ≫ g.hom)))
+                          (CoalgebraArrow.sectionMap A g ≫
+                            A.fact.Z.map
+                                (Arrow.homMk
+                                  (CoalgebraArrow.sectionMap A f ≫
+                                    A.fact.Z.map
+                                        (Arrow.homMk (Arrow.Hom.left (A.pointArrow (Arrow.mk (f.hom ≫ g.hom))))
+                                          (g.hom ≫ Arrow.Hom.right (A.pointArrow (Arrow.mk (f.hom ≫ g.hom)))) ⋯) ≫
+                                      CoalgebraArrow.algebraRetractionMap A
+                                        (LiftOperation.freeAlgebra A (Arrow.mk (f.hom ≫ g.hom))))
+                                  (Arrow.Hom.right (A.pointArrow (Arrow.mk (f.hom ≫ g.hom)))) ⋯) ≫
+                              CoalgebraArrow.algebraRetractionMap A
+                                (LiftOperation.freeAlgebra A (Arrow.mk (f.hom ≫ g.hom))))
+                          ⋯))
+                    ⋯) ≫
+                CoalgebraArrow.algebraRetractionMap A
+                  (LiftOperation.freeAlgebra A (A.fact.lFun.obj (Arrow.mk (f.hom ≫ g.hom)))))
+            (Arrow.Hom.right
+              (Arrow.homMk
+                (A.fact.i.app (Arrow.mk (f.hom ≫ g.hom)) ≫ A.comultiplicationRight (Arrow.mk (f.hom ≫ g.hom)))
+                (CoalgebraArrow.sectionMap A g ≫
+                  A.fact.Z.map
+                      (Arrow.homMk
+                        (CoalgebraArrow.sectionMap A f ≫
+                          A.fact.Z.map
+                              (Arrow.homMk (Arrow.Hom.left (A.pointArrow (Arrow.mk (f.hom ≫ g.hom))))
+                                (g.hom ≫ Arrow.Hom.right (A.pointArrow (Arrow.mk (f.hom ≫ g.hom)))) ⋯) ≫
+                            CoalgebraArrow.algebraRetractionMap A
+                              (LiftOperation.freeAlgebra A (Arrow.mk (f.hom ≫ g.hom))))
+                        (Arrow.Hom.right (A.pointArrow (Arrow.mk (f.hom ≫ g.hom)))) ⋯) ≫
+                    CoalgebraArrow.algebraRetractionMap A (LiftOperation.freeAlgebra A (Arrow.mk (f.hom ≫ g.hom))))
+                ⋯))
+            ⋯) ≫
+        CoalgebraArrow.algebraRetractionMap A (LiftOperation.freeAlgebra A (A.fact.lFun.obj (Arrow.mk (f.hom ≫ g.hom))))

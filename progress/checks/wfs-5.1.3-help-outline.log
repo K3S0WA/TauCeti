@@ -1,0 +1,2 @@
+.scratch/wfs-5.1.3-help-outline.lean:580:2: warning: Redundant `[expose]` attribute, it is meaningful on public definitions only
+.scratch/wfs-5.1.3-help-outline.lean:583:0: warning: declaration uses `sorry`

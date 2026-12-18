@@ -1,6 +1,6 @@
 # Submission branches
 
-Updated: 2026-12-18T17:52:00Z
+Updated: 2026-12-18T18:24:38Z
 
 Each listed branch starts from current upstream main and contains only its section's Lean files and necessary
 unmerged helpers. Requirements checked here: TauCeti/-only diff, at most 3000 added lines, at most
@@ -68,8 +68,8 @@ others. Only targets whose statements need nothing outside upstream main are eli
   [full log](checks/pr-accessible-limits-verify.log).
 - **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: precheck, cache-mathlib (5s),
   cache-tauceti (34s), build (37s), test (39s), lint (193s). 43 declarations, 0 axiom violations;
-  73,922 module-system declarations. Receipt id
-  `1c03d2e5afb8-20261218T172039-hbt0vamb`.
+  74,478 module-system declarations. Receipt id
+  `af582ece7a3b-20261218T174551-2o546wq8`.
 - **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
 
 ### `pr/llp-rlp-monotonicity`
@@ -100,4 +100,18 @@ others. Only targets whose statements need nothing outside upstream main are eli
   cache-tauceti (35s), build (148s), test (40s), lint (202s). Six declarations, 0 axiom violations;
   74,478 module-system declarations. Receipt id
   `af582ece7a3b-20261218T174551-2o546wq8`.
+- **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
+### `pr/factorization-endofunctors`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §3.1.1.
+- **Upstream base:** `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc`.
+- **Branch head:** `98c87c9cb9b286c53cd5a2affa54570040a638fb`.
+- **Files:** `TauCeti/CategoryTheory/MorphismProperty/Factorization.lean`.
+- **Added lines:** 145; only Mathlib helpers; no outside-main dependency.
+- **Receipt:** [pr-factorization-endofunctors-receipt.json](checks/pr-factorization-endofunctors-receipt.json),
+  [full log](checks/pr-factorization-endofunctors-verify.log).
+- **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: precheck, cache-mathlib (5s),
+  cache-tauceti (35s), build (35s), test (39s), lint (178s). 32 declarations, 0 axiom violations;
+  74,478 module-system declarations. Receipt id
+  `98c87c9cb9b2-20261218T180044-i9g_p92m`.
 - **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.

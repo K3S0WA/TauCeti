@@ -101,3 +101,71 @@ and uniqueness. Exact sources, failed implementation logs, the compiling counter
 two initial coordinator replay failures; those are verification setup errors, not false proof ideas,
 and were repaired with complete overlays and newly emitted consumer modules. No missing theorem
 step remains under the GKR interpretation.
+
+## WFS §5.1.3: composite lifting-operation coherence is blocked
+
+**Current state: blocked. No solution was submitted, no full double category was integrated, and
+this is not `statement checked`.** Run `smxt8b2qm` exhausted both member budgets. Its remaining
+goal is full higher coherence for the composite lifting operation, in particular
+`(CoalgebraArrow.compOperation A f g).CoherentSelf`, not an ordinary structured lift or a missing
+WFS instance.
+
+### Verified partial implementation and mathematical proof in words
+
+The coalgebra candidate
+`.ultramath/smxt8b2qm/m2/TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDouble.lean`
+contains exact indexed vertical coalgebras with counit/coassoc, compatible-square homs, canonical
+structured lifts and algebra/coalgebra naturality, full reconstruction `LiftOperation.toCoalgebra`,
+its converse for canonical operations, identity operations/coalgebras, cofree first-factor coalgebras,
+and the two-step GKR composite operation with its two triangles and naturality. The ordinary checks
+and external axiom reports passed before the unfinished general-coherence attempts. The algebra
+candidate in member m1 independently proves its general operation coherence at
+`CoalgebraLiftOperation.isCoherent_ofAlgebra`, but that member does not supply the dual composite
+coherence or a completed double category either. Both candidates deliberately fail to claim a final
+vertical `Category`, `StrictDoubleCategory`, or `StrictDoubleFunctor`.
+
+The intended proof is GKR/Bourke–Garner's lifting-operation composition:
+for every right algebra and square, use the first operation against the first factor and then the
+second operation; identity chooses the given source map. To obtain full coassociativity, not only
+pointed section/retraction equations, compare the operation's canonical free square and its
+self-transported square. BG general coherence is needed for the composite operation and for its
+units/associativity. An arbitrary structured lift does not prove this equation.
+
+### Exact failures and compiling outline
+
+1. `checks/wfs-5.1.3-operation-reduction-failed.log` reduces the desired composite coherence but leaves
+   that equation unproved.
+2. `checks/wfs-5.1.3-expanded-failed.log` unfolds canonical sections; it leaves another unresolved
+   goal rather than closing the equation. The report records this as failed formulation two, not as
+   evidence for dropping the higher law.
+3. A subsequent free/cofree transport attempt in
+   `checks/wfs-5.1.3-transport-failed.log` exposes endpoint and calc-step errors. It is a later
+   nonintegrable attempt, not a proof and not a new mathematical counterexample. The latest board
+   facts `d1/f10` (coalgebra) and `d2/f9` (algebra) distinguish general transport/coherence progress
+   from the still-unproved composite equation; do not merge these as if either completed the target.
+
+The intentionally hole-containing, ordinary-prefix outline is `checks/wfs-5.1.3-help-outline.lean`.
+Its direct Lean 4.37 check in `checks/wfs-5.1.3-help-outline.log` succeeds with the intentional
+`declaration uses 'sorry'` warning and one inherited redundant-expose warning. It compiles the prior
+full definitions and operation while leaving exactly:
+
+```lean
+example {X Y Z : C} (f : CoalgebraArrow A X Y) (g : CoalgebraArrow A Y Z) :
+    (compOperation A f g).CoherentSelf := by
+  sorry
+```
+
+This outline keeps the nested namespace open to EOF, as a Lean proof script, not as a deliverable
+library module. The complete partial-report explanation and filenames are in
+`checks/wfs-5.1.3-partial-report.md`. The whole member directories and all errors remain on disk;
+no partial candidate is a target for a `pr/` branch or canonical integration.
+
+### Premises and recovery condition
+
+The source adds no WFS, local-presentability, cardinal, accessibility, or choice-of-diagonal premise;
+none may be introduced to eliminate this goal. The retained `boolUnit_not_leftClass` counterexample
+rejects substituting arbitrary maps or retract-closed classes for vertical coalgebra carriers. Any
+recovery must prove the same higher coherence, then provide vertical units/associativity, compatible
+cell pasting/interchange, the double functors, and the original identity/Bool public computations.
+A future attempt must start from the exact general/coherent transport equations above, not blindly
+re-run the original full task or treat unchanged code versions as independent solutions.

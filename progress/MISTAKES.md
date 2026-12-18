@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-18T16:48:28+00:00
+Updated: 2026-12-18T18:24:38Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -531,3 +531,20 @@ Updated: 2026-12-18T16:48:28+00:00
     were retained; only the three attributes were removed and full verification then passed in 187s.
     Kind: Lean lint/process plus configuration. Rules 16/54/82: parse and preserve the exact scoped
     failure, retain useful public formulas, and inspect scheduling receipts rather than intended ones.
+91. **Two operation formulations did not prove the required composite coherence.** Raw operation-level
+    reduction and full canonical-section expansion left the same fundamental higher equation; a later
+    indexed transport attempt added endpoint/calc failures. Paired triangle/naturality checks and
+    an ordinary copointed lift were at risk of being misread as sufficient. They were not integrated:
+    preserved reports and a compiling intentional-hole outline keep the exact unsolved condition.
+    Kind: Lean formulation/process. Rules 3/9/18/19: use source-faithful full coherence, retain false
+    formulations, and distinguish genuine partial proofs from the unproved double category.
+92. **A dry-run probed the canonical upstream instead of the assigned fork.** It asked for credentials
+    and performed no write before being abandoned. There was no consequence for any branch, but it
+    should not have been attempted at all: the authorized push targets are only the user's connected
+    fork branches. Kind: process/authority. Rules 16/19: do not initiate even dry-run upstream pushes
+    outside the stated scope, and report the failure instead of retrying the same route.
+93. **Live movement invalidated the earlier #59133 interpretation.** The queue had described it as
+    the small-object implementation, while the actual live PR is now an open GeneralizedCohomology
+    Ω-spectra construction. It remains excluded by the explicit mandate, but it is not evidence for
+    that earlier claim. Kind: process/live evidence. Rules 2/17: re-read live PR content at milestones;
+    keep dependency/exclusion claims distinct from target-ownership claims.

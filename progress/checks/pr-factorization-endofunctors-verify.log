@@ -1,0 +1,14 @@
+verify 98c87c9cb9b2 against TauCetiProject/TauCeti main 1d6a8ac64b72: 1 changed file(s); toolchain leanprover/lean4:v4.37.0, Mathlib b19a33db3379
+  cache-mathlib: PASS in 5s
+  cache-tauceti: PASS in 35s
+  build: PASS in 35s
+  test: PASS in 39s
+    scope: scoped: against 1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.Factorization: checked 32 compiled declaration(s)
+    local-axioms: checked 1 changed module(s), 32 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 74478 TauCeti module(s) opt into the module system.
+  lint: PASS in 178s
+    scope: scoped: against 1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/98c87c9cb9b2-20261218T180044-i9g_p92m/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.

@@ -1,0 +1,69 @@
+.ultramath/smxt8b2qm/m2/.scratch/CompCoherenceAttempt.lean:12:57: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+A : L.AlgebraicWFS R
+X Y Z : C
+f : A.CoalgebraArrow X Y
+g : A.CoalgebraArrow Y Z
+⊢ (LiftOperation.ofCoalgebraArrow A g).lift (LiftOperation.freeAlgebra A (Arrow.mk (f.hom ≫ g.hom)))
+        (CoalgebraArrow.compSecondSquare A f g (LiftOperation.freeAlgebra A (Arrow.mk (f.hom ≫ g.hom)))
+          (A.pointArrow (Arrow.mk (f.hom ≫ g.hom)))) ≫
+      A.comultiplicationRight (Arrow.mk (f.hom ≫ g.hom)) =
+    (LiftOperation.ofCoalgebraArrow A g).lift (LiftOperation.freeAlgebra A (A.fact.lFun.obj (Arrow.mk (f.hom ≫ g.hom))))
+      (CoalgebraArrow.compSecondSquare A f g (LiftOperation.freeAlgebra A (A.fact.lFun.obj (Arrow.mk (f.hom ≫ g.hom))))
+        (LiftOperation.coherentSquare A (CoalgebraArrow.compOperation A f g)))
+.ultramath/smxt8b2qm/m2/.scratch/CompCoherenceAttempt.lean:14:48: warning: This simp argument is unused:
+  LiftOperation.coherentSquare_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CoalgebraArrow.compOperation_lift, LiftOperation.coherentSquare_right,
+    CoalgebraArrow.compFirstSquare_left, CoalgebraArrow.compFirstSquare_right, CoalgebraArrow.compSecondSquare_left,
+    CoalgebraArrow.compSecondSquare_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxt8b2qm/m2/.scratch/CompCoherenceAttempt.lean:15:4: warning: This simp argument is unused:
+  LiftOperation.coherentSquare_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CoalgebraArrow.compOperation_lift, LiftOperation.coherentSquare_left,
+    CoalgebraArrow.compFirstSquare_left, CoalgebraArrow.compFirstSquare_right, CoalgebraArrow.compSecondSquare_left,
+    CoalgebraArrow.compSecondSquare_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxt8b2qm/m2/.scratch/CompCoherenceAttempt.lean:15:40: warning: This simp argument is unused:
+  CoalgebraArrow.compFirstSquare_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CoalgebraArrow.compOperation_lift, LiftOperation.coherentSquare_left,
+    LiftOperation.coherentSquare_right, CoalgebraArrow.compFirstSquare_right, CoalgebraArrow.compSecondSquare_left,
+    CoalgebraArrow.compSecondSquare_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxt8b2qm/m2/.scratch/CompCoherenceAttempt.lean:16:4: warning: This simp argument is unused:
+  CoalgebraArrow.compFirstSquare_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CoalgebraArrow.compOperation_lift, LiftOperation.coherentSquare_left,
+    LiftOperation.coherentSquare_right, CoalgebraArrow.compFirstSquare_left, CoalgebraArrow.compSecondSquare_left,
+    CoalgebraArrow.compSecondSquare_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxt8b2qm/m2/.scratch/CompCoherenceAttempt.lean:16:42: warning: This simp argument is unused:
+  CoalgebraArrow.compSecondSquare_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CoalgebraArrow.compOperation_lift, LiftOperation.coherentSquare_left,
+    LiftOperation.coherentSquare_right, CoalgebraArrow.compFirstSquare_left, CoalgebraArrow.compFirstSquare_right,
+    CoalgebraArrow.compSecondSquare_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxt8b2qm/m2/.scratch/CompCoherenceAttempt.lean:17:4: warning: This simp argument is unused:
+  CoalgebraArrow.compSecondSquare_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CoalgebraArrow.compOperation_lift, LiftOperation.coherentSquare_left,
+    LiftOperation.coherentSquare_right, CoalgebraArrow.compFirstSquare_left, CoalgebraArrow.compFirstSquare_right,
+    CoalgebraArrow.compSecondSquare_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
