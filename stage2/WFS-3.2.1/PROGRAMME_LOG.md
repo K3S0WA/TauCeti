@@ -1,0 +1,1183 @@
+# Tau Ceti programme log
+
+Started: 2026-12-17T10:02:10+00:00. Checkpoint: 2026-12-17T10:22:32+00:00.
+
+## New definitions
+
+All definitions added so far are listed here. Their proofs compile and, following the two independent
+interpretation reports, they are marked `statement checked`.
+
+### `HomotopicalAlgebra.IsLeftQuillen` and `HomotopicalAlgebra.IsRightQuillen` (MC §2.1.1)
+
+Roadmap: left Quillen means preservation of cofibrations and trivial cofibrations; right Quillen
+means preservation of fibrations and trivial fibrations.
+
+Lean, with model structures on both categories:
+
+```lean
+class IsLeftQuillen (F : C ⥤ D) : Prop where
+  cofibrations_le : cofibrations C ≤ (cofibrations D).inverseImage F
+  trivialCofibrations_le : trivialCofibrations C ≤ (trivialCofibrations D).inverseImage F
+
+class IsRightQuillen (G : D ⥤ C) : Prop where
+  fibrations_le : fibrations D ≤ (fibrations C).inverseImage G
+  trivialFibrations_le : trivialFibrations D ≤ (trivialFibrations C).inverseImage G
+```
+
+Reason: verbatim `Suggested.lean`; inverse images express exactly pointwise preservation. Searches
+for these classes and preservation formulations in pinned Mathlib and Tau Ceti found no alternative.
+
+### `CategoryTheory.Adjunction.IsQuillen` (MC §2.1.1)
+
+Roadmap: a class on a term `adj : F ⊣ G`, true when its left adjoint is left Quillen.
+
+```lean
+class CategoryTheory.Adjunction.IsQuillen (adj : F ⊣ G) : Prop where
+  isLeftQuillen : HomotopicalAlgebra.IsLeftQuillen F
+```
+
+Reason: the README requires a class on the adjunction term, whereas Suggested.lean omits it. The
+namespace gives `adj.IsQuillen` dot notation and carries no free mathematical data. Its left/right
+projections remain lemmas, not instances: the build demonstrated that Lean cannot infer the other
+functor and adjunction term from the output class alone. Consumers explicitly install the returned
+instance. Both stated equivalent formulations are provided, including the mixed
+cofibration/fibration one.
+
+### `CategoryTheory.MorphismProperty.SolutionSetConditionAt` (MC §4.2.1)
+
+Roadmap and Suggested.lean: for each `i` in `I`, a small `W₀ ≤ W` through which every commutative
+square from `i` to a map of `W` factors.
+
+```lean
+def SolutionSetConditionAt (W I : MorphismProperty C) : Prop :=
+  ∀ ⦃A B : C⦄ (i : A ⟶ B), I i → ∃ W₀ : MorphismProperty C, W₀.IsSmall.{w} ∧ W₀ ≤ W ∧
+    ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f →
+      ∀ sq : Arrow.mk i ⟶ Arrow.mk f,
+        ∃ (X' Y' : C) (f' : X' ⟶ Y') (_ : W₀ f')
+          (a : Arrow.mk i ⟶ Arrow.mk f')
+          (b : Arrow.mk f' ⟶ Arrow.mk f), a ≫ b = sq
+```
+
+Reason: verbatim `Suggested.lean`. Beke Definition 1.5 and Remark 1.6 were read directly and confirm
+that this is Freyd's condition for the inclusion of the full arrow subcategory, not a condition on
+the underlying objects. A proposed generic `toObjectProperty` abbreviation was deliberately removed
+after placement review; the accessible theorem uses Mathlib's `ObjectProperty` directly instead of
+hiding a parallel general API in this special file. Beke Proposition 1.15 is supplied by Mathlib's
+accessible-functor theorem. No smallness assumption on `I` is needed.
+
+## Environment and provenance
+
+- Base: upstream `main` at `065d36b321dbe968ff5cf845f6f55a8cce0ac8b9`.
+- Prior target MC §4.1.4 merged from `model-category-recognition` at
+  `a4d52a4c158ae056db97e26da92439594d2847b6`; not reproved as new Stage 1 work.
+- Pins inherited unchanged. All reported checks use the pinned Lean 4.37.0, never system Lean 4.33.
+- Roadmaps and review rubrics were cloned read-only under `.scratch/`.
+- The connected-fork GitHub reader cannot read upstream-only PR #59133; public read-only metadata
+  and patch metadata were checked instead. No PR, issue, or comment was created.
+
+## Target entries and checks
+
+### WFS §1.1.1
+
+- Declaration: `CategoryTheory.MorphismProperty.llp_rlp_le_llp_rlp`.
+- File: `TauCeti/CategoryTheory/MorphismProperty/Generated.lean`.
+- Statement: if `I ≤ J.rlp.llp`, then `I.rlp.llp ≤ J.rlp.llp` (the roadmap statement verbatim).
+- Proof: antitone `rlp`, antitone `llp`, and `llp_rlp_llp`.
+- Checks: direct elaboration and `lake build TauCeti.CategoryTheory.MorphismProperty.Generated`
+  passed. Axioms: `propext`, `Classical.choice`, `Quot.sound`. No forbidden token.
+- Q1/Q2: no same-content declaration found in pinned sources or open-PR exact-name search. Q3:
+  `Category C` is needed to state the lemma; dropping `h` fails in sets with `J = ∅` and
+  `I = {∅ ⟶ *}`, where the generated left class is injections, not isomorphisms. Q4: no extra
+  section binders. Q5: one-line proof. Nonvacuity: `I = J` always satisfies `le_llp_rlp`, including
+  the roadmap's injection/surjection generators on sets.
+- Independent statement interpretation: **statement checked** — independent reports A and B in
+  `progress/checks/` agree with the roadmap and `Suggested.lean`; no discrepancy found.
+
+### MC §2.1.1
+
+- File: `TauCeti/AlgebraicTopology/ModelCategory/Quillen.lean`.
+- Declarations: the three definitions above; pointwise constructors and map lemmas; two lifting
+  transfer equivalences; `isLeftQuillen_iff_isRightQuillen`;
+  `isLeftQuillen_iff_cofibrations_le_and_fibrations_le`; and the three adjunction equivalences.
+- Statement in words: the left adjoint is left Quillen iff the right adjoint is right Quillen, and
+  iff F preserves cofibrations while G preserves fibrations.
+- Sources: roadmap and Suggested.lean; Cisinski Definition 2.3.7 and Remark 2.3.8 were read directly.
+- Checks: accepted from Ultramath run `smxre905c/m1` only after independent re-elaboration with
+  `warningAsError`, `#check` of central signatures and `#print axioms`. All named declarations
+  reported only the three allowed axioms. The integrated module built successfully.
+- Q1/Q2: no Quillen definition found in pinned sources; public searches for `IsLeftQuillen`,
+  `IsQuillen`, and the mixed-equivalence name returned no open PR. Q3: model structures are needed to
+  supply the four classes and WFSs; no extra hypotheses are present. Q4: central `#check` outputs
+  have only the intended categories/model structures, functors and adjunction. Q5: every proof below
+  50 lines (longest 13). Nonvacuity: identity functor/adjunction example is included.
+- Independent statement interpretation: **statement checked** — independent reports A and B in
+  `progress/checks/` agree with the roadmap and `Suggested.lean`; no discrepancy found.
+
+### WFS §2.1.1 — local, not for submission
+
+- Declaration: `CategoryTheory.MorphismProperty.hasSmallObjectArgument_of_isLocallyPresentable`.
+- File: `TauCeti/CategoryTheory/Presentable/SmallObjectArgument.lean`.
+- Statement: the exact Suggested.lean signature recorded in the definition-independent part of the
+  roadmap. Proof: a common regular cardinal bounds source-presentability cardinals and supplies the
+  preservation field of `IsCardinalForSmallObjectArgument`.
+- Checks: accepted from `smxre905c/m2` after independent pinned elaboration, full signature and
+  axiom checks; integrated module built successfully. Axioms contain only the allowed three.
+- Overlap: open upstream PR #59133 adds `hasSmallObjectArgument_of_isSmall` at this canonical path.
+  This local proof is **not for submission** and must be replaced once upstream lands. It was not
+  copied from that PR. No other general locally-presentable version was found in pinned sources.
+- Q3: `Category C` is needed to state it; `HasSmallObjectArgument` itself contains `IsSmall`, so
+  dropping smallness would make the claim fail for a non-small class in sets. Without local
+  presentability, the empty category with `I = ∅` lacks the initial object/coproducts required by
+  the cardinal-small-object structure. Q4: only the intended binders. Q5: under 25 lines.
+  Nonvacuity: `Type u` with the singleton family `∅ ⟶ *`.
+- Sources: roadmap; Beke Proposition 1.3 and HTT Proposition A.1.2.5 were opened locally.
+- Independent statement interpretation: **statement checked** — independent reports A and B in
+  `progress/checks/` agree with the roadmap and `Suggested.lean`; no discrepancy found.
+
+### WFS §2.1.2
+
+- Declaration: `CategoryTheory.MorphismProperty.isWeakFactorizationSystem_of_hasSmallObjectArgument`.
+- File: `TauCeti/CategoryTheory/SmallObject/WeakFactorizationSystem.lean`.
+- Statement: `HasSmallObjectArgument I` implies `IsWeakFactorizationSystem I.rlp.llp I.rlp`.
+- Reason for generalization: no local presentability is needed after packaging the small object
+  argument; the exact roadmap statement follows immediately using WFS §2.1.1. Mathlib already
+  supplies `llp_rlp_of_hasSmallObjectArgument` and functorial factorizations.
+- Checks: direct elaboration, module build and axiom print passed. No forbidden tokens.
+- Q1/Q2: no general WFS constructor from `HasSmallObjectArgument` found. Q3: `Category C` is needed
+  to state the classes; dropping `HasSmallObjectArgument` is not possible in general—in sets, for
+  the non-small class of all maps the roadmap's own Check still gives `(all maps, bijections)` as a
+  WFS although the small-object hypothesis is unavailable. Q4: no extra binders. Q5: one-line proof.
+  Nonvacuity: any small generating family in `Type u`.
+- Independent statement interpretation: **statement checked** — independent reports A and B in
+  `progress/checks/` agree with the roadmap and `Suggested.lean`; no discrepancy found.
+
+### MC §4.2.1
+
+- File: `TauCeti/AlgebraicTopology/ModelCategory/SolutionSetCondition.lean`.
+- Declarations: the definition above; `SolutionSetConditionAt.anti`;
+  `solutionSetConditionAt_of_isSmall`; `solutionSetConditionAt_of_isAccessible`.
+- Statement in words: the source class can be restricted; a small W is its own solution set; an
+  accessible, accessibly embedded full arrow subcategory satisfies Freyd's condition for every I.
+- Sources: Beke Definition 1.5, Remark 1.6 and Proposition 1.15 read directly. The last theorem is
+  obtained from `SolutionSetCondition.of_isCardinalAccessible` applied to the arrow-subcategory
+  inclusion, with explicit transport through `Arrow.mk_eq` and `eqToHom`.
+- Checks: direct elaboration, integrated module build and axiom prints for the propositions passed
+  with only the allowed axioms. No forbidden tokens and no generic auxiliary definition remains.
+- Q1/Q2: no `SolutionSetConditionAt` found in pinned sources or the public open-PR query; Mathlib's
+  functor condition is reused rather than duplicated. Q3: no smallness assumption on I was kept.
+  The small-class theorem deliberately states a simple sufficient case; a general counterexample to
+  dropping smallness has not yet been constructed, so this point remains `declined` pending the
+  final Q3 review. The three accessibility assumptions correspond exactly to those of the Mathlib
+  theorem being applied. Q4: signatures contain only used binders. Q5: all proofs below 50 lines.
+  Nonvacuity: `solutionSetConditionAt_of_isSmall` gives any small class in a finite category as a
+  concrete witness, and is also a consumer of the new predicate.
+- Independent statement interpretation: **statement checked** — independent reports A and B in
+  `progress/checks/` agree with the roadmap and `Suggested.lean`; no discrepancy found.
+
+### MC §4.2.2
+
+The proof batch is active in `smxrfwxxq`; the suggested final statement remains unchanged. Beke
+Theorem 1.7, Lemmas 1.8–1.9 and HTT Proposition A.2.6.10 were opened and read locally. No completed
+Smith declaration is claimed yet.
+
+## Verification checkpoint — 2026-12-17T10:53:07+00:00
+
+**ALL LOCAL CHECKS PASS** for the complete first batch. The final scoped verifier `jmxrfkj0e` ran in
+`../verify-stage1` at detached `7d2d391bb5d69c8cb54827217ebb12d157ba4580` and compared against
+upstream `065d36b321dbe968ff5cf845f6f55a8cce0ac8b9`. Its `TauCeti/` tree was checked byte-for-byte
+against `programme` at `801e46bcaec6ccbd09ae97864bbb7ca107f8f09a`.
+
+- `precheck`, `cache-mathlib`, `cache-tauceti`, `build`, `test`, and `lint` all passed.
+- Local axiom checks covered 53 declarations in the six changed modules and reported zero violations.
+- Module-system and local-source checks passed. The receipt says `ok: true`, `complete: true`, and
+  finished `2026-12-17T10:51:45Z`.
+- Receipt: `7d2d391bb5d6-20261217T104246-ogci9svw/receipt.json` in the project's Tau Ceti verify
+  cache. This was a scoped local match of PR CI, not a claim of external CI or reviewer approval.
+- Earlier verifier failures were diagnosed setup problems: a mixed-diff precheck and one shared-Lake
+  worktree mismatch. The successful run replaced that setup with independent Lake outputs. No code
+  defect was hidden by this distinction.
+- Follow-ups included in the passing tree: `d4040d3f16` removed roadmap-process text from the WFS
+  §1.1.1 module docstring and `801e46bcae` added the explicit two-identity MC §4.2.1 witness.
+
+All rubrics in `.scratch/TauCetiReview/rubrics` were reviewed. Source fidelity and nonvacuity were
+independently checked; no duplicate declaration was found; WFS §2.1.2 and the accessible MC §4.2.1
+form are intentionally more general; Quillen projections remain explicit lemmas by necessity; files
+use their natural topic homes and documentation no longer contains roadmap-process text. Q1–Q5 are
+recorded per target above. The Q3 smallness point for the elementary MC §4.2.1 convenience theorem
+remains `declined`, as documented; no counterexample or stronger justification is invented.
+
+## MC §4.2.2 — Smith recognition theorem
+
+- State: blocked after run `smxrfwxxq` ended exhausted; no central Smith declaration was accepted.
+- Exact target: the `exists_modelCategory_of_smith` statement in Suggested.lean, plus a direct lemma
+  for the roadmap fibration formula `(I.rlp.llp ⊓ W).rlp`.
+- Directions: direct Beke Lemmas 1.8–1.9 and an independent reuse-first/alternate proof decomposition.
+- Sources actually opened and read: Beke Theorem 1.7, Lemmas 1.8–1.9; HTT Proposition A.2.6.10.
+  Mathlib's presentable, orthogonal-reflection and small-object APIs were searched for an existing
+  dense-generating-set theorem; none was found.
+- No proof, build, axiom result, or blocked status is claimed yet.
+
+## Hourly Smith checkpoint — 2026-12-17T11:07:31+00:00
+
+- The HTT/accessibility-only direction was correctly abandoned: HTT needs accessibility of W, while
+  SolutionSetConditionAt does not imply accessibility in ZFC (Beke Remark 1.16). Adding that
+  hypothesis would violate the target.
+- The alternate direction d3 proves `W ⊓ J.rlp ≤ I.rlp` directly from square density and then uses
+  the recognition lemma's second retract argument. If completed, this bypasses Beke Lemma 1.8's
+  modified transfinite construction. Its shared remaining need is the weak-saturation/coprod closure
+  step. Direct Beke direction d1 continues independently.
+- d1 reports that `SolutionSetConditionAt` is hidden as a definition body under ordinary downstream
+  public imports and works with `import all`. This is a **real API follow-up**, not a statement
+  mismatch: MC §4.2.1 needs a public elimination/factorization lemma so downstream users need neither
+  unfolding nor `import all`. It must be repaired in a new target-named commit after the run before
+  the final Stage 1 report. The earlier passing verifier does not cover this downstream-use issue.
+- Current member files are recovery copies only; no submission or verified helper result is implied.
+
+## Smith conditional-assembly review — 2026-12-17T11:35:01+00:00
+
+Member m2 submitted a BLOCKED report, not a full Smith proof. The coordinator independently ran its
+pinned Lean check and axiom reports for four public helper results; all showed only the standard
+axioms. `exists_isSmall_isDenseBetween` faithfully constructs a small J with `J ≤ I.rlp.llp ⊓ W`
+and per-square density. `exists_smithModelData` then packages M with fibrations J.rlp **but adds**
+`IsStableUnderCoproducts (I.rlp.llp ⊓ W)`. This extra hypothesis is not in the roadmap and was the
+sole verified gap in the submitted assembly. The report was rejected, with m1's newer partial-
+coproduct chain identified as the next concrete route. No full `exists_modelCategory_of_smith` or
+final fibration formula is claimed. d1's coproduct tower remains unfinished and unvalidated.
+
+## Hourly coproduct-chain checkpoint — 2026-12-17T12:07:59+00:00
+
+m2's continuation ended without a solution. Its newer draft compiles the d1 CoproductSaturation
+chain's continuity and bottom/top isomorphisms, after replacing fragile `chainIncl`/eqToIso
+representations with terminal inclusions and `Sigma.mapIso`. The precise remaining work is the
+successor `IsPushout` and identification of the transfinite composite with `Sigma.map`. d3 is
+abandoned after that run; m1 continues independently on the successor pushout square. No theorem
+is accepted or marked blocked as a whole: the target remains in progress with an exact recorded
+obstacle. Current drafts are for recovery, not final code.
+
+## Smith final blocked result — 2026-12-17T12:18:50+00:00
+
+The Smith run lasted 43 minutes 11 seconds (`2026-12-17T10:52:25Z`–`11:35:36Z`) and ended exhausted
+with no report accepted. Final pinned checks of both files find unresolved Lean errors: m1 still fails
+on `singleMap`/`eqToHom` simplification and rewrite steps in `isPushoutChainMapSucc`; m2 fails on
+`chain_step_comm`. Neither file constructs `exists_modelCategory_of_smith` nor discharges the final
+transfinite-composite/coproduct identification. m2's packaged `exists_smithModelData` still depends
+on the explicitly extra `IsStableUnderCoproducts (I.rlp.llp ⊓ W)` hypothesis and is not a proof of
+Smith.
+
+Three materially different attempts were exhausted as required by the programme: (1) HTT
+accessibility/cardinality selection, invalid because SSC does not imply accessibility; (2) direct
+density/lifting/retract assembly, conditional only on coproduct stability; (3) partial-coproduct
+transfinite chains, whose successor-pushout and final composition identification did not elaborate.
+MC §4.2.2 is therefore marked **blocked**, with those exact Lean and mathematical obstacles. Its
+helpers and failing experiments remain only on `wip`, never counted as proved or merged. No further
+identical run will be restarted indefinitely.
+
+## MC §4.2.1 API repair accepted — 2026-12-17T12:23:06+00:00
+
+`SolutionSetConditionAt.of` and `exists_solutionSet` were added in commit
+`9532306a81c1e540c2030ec7d177d245cf2c0d63` and pushed. The original solution-set definition is
+unchanged. `anti` now consumes the public eliminator. The module builds with warnings as errors;
+a separate downstream file compiles with **no `import all`** using both the constructor (to build a
+condition from its factorization property) and the eliminator (to extract the per-source small
+solution set). Both new declarations' axiom reports contain only propext, Classical.choice and
+Quot.sound. Two independent interpretations in run `smxriyozq` confirmed exact quantifier/witness
+scope and are accepted. This resolves the module-system issue found by Smith's m1; it changes no
+Smith hypothesis or conclusion. A fresh final verification is still required before Stage 1 closes.
+
+## Final verification and Stage 1 closure — 2026-12-17T12:33:37+00:00
+
+**ALL LOCAL CHECKS PASS** in final isolated verifier `jmxrj7jeh`, with complete receipt
+`7fa7f5625be3-20261217T122438-q922tue3/receipt.json`. The exact `TauCeti/` tree at `ee5507a78c3f5051a163331251de2d435f843612` was tested
+under detached bookkeeping commit `7fa7f5625be3db436042847d0c5f2738ec80d76e` (only `progress/`
+omitted from that worktree). Precheck, both cache steps, build (120s), test (39s), and lint (284s)
+passed; 55 declarations had zero axiom violations. Receipt fields: `ok: true`, `complete: true`,
+`dirty: false`, finished `2026-12-17T12:32:46Z`. Base `065d36b321db`, Lean 4.37.0 and inherited
+Mathlib unchanged. This final run includes MC §4.2.1's API repair.
+
+Stage 1 outcome: WFS §1.1.1, MC §2.1.1, WFS §2.1.1 (local not for submission), WFS §2.1.2 and
+MC §4.2.1 are built and independently statement checked. MC §4.2.2 is blocked on coproduct closure
+and incomplete successor/transfinite-chain composition after three different routes. No counterexample
+to Smith's statement was identified, no conditional helper was promoted, and no Stage 2 work began.
+The full user-facing report is `progress/REPORT_STAGE_1.md`. It records target statements, all new
+definitions, the complete checks above, examples not formalized, timings, and the exact blocker.
+
+## Stage 2 start and Smith recovery — 2026-12-17T14:11:55+00:00
+
+- `progress/RULES.md` records revised Sections 1–4; `progress/MISTAKES.md` begins with Stage 1 and
+  first-theorem mistakes. Five reminder series are active again.
+- Fetched corrected remote `model-category-recognition` at `ec0f25b7af30c5faf29428e087749b12597e8874`
+  and merged it without editing that branch (merge `0dcfbf8767915a26cbf96eb3f249e912707f7d19`).
+  It replaces small-object instances by ordinary factorization and one-sided cancellation hypotheses.
+- Supplied monotone-step coproduct proof now builds as
+  `TauCeti/CategoryTheory/MorphismProperty/CoproductSaturation.lean`, theorem
+  `isStableUnderCoproducts_of_isStableUnderTransfiniteComposition`. Import placement, long lines,
+  numeric projections and comments for both `change` steps were repaired. No semantic gap was hidden.
+- Run `smxrn12e9` (two members, 400 steps, 12 hours): direction A finalizes the coproduct module;
+  direction B turns the recovery assembly into named model-structure data, class lemmas and exact
+  Smith existence corollary with fibration formula, using corrected recognition and no coproduct
+  assumption. Neither result is accepted yet. Stage 2 ordering continues only after this target.
+
+## Coproduct prerequisite accepted — 2026-12-17T14:24:09+00:00
+
+Member m2 finalized `CoproductSaturation.lean`: public theorem/proof/hypotheses unchanged, two
+public results retained, proof-only chain declarations made private, five helper names clarified,
+lines/proof documentation polished and both `change` steps commented. Independently checked
+warning-clean pinned elaboration, full signatures, allowed axioms, forbidden tokens, and local/
+upstream/open-PR duplication (zero relevant matches). REVIEW.md records its Q1-Q5 review and honest
+declines; a non-vacuous `Type` isomorphisms example is included. Acceptance is for the polished
+prerequisite, not a completed Smith theorem. It goes into a separate target commit after the run.
+Remaining Q3 limitations: global HasCoproducts removal was not certified, and one SSC/accessibility
+alias was not generalized; these do not affect local presentability in Smith.
+
+## Smith candidate integrated — 2026-12-17T14:29:05+00:00
+
+Member m1's full Smith proof was accepted and run `smxrn12e9` ended solved. Exact central
+`exists_modelCategory_of_smith`, named `@[instance_reducible] smithModelCategory`, all five class
+lemmas, fibration formula, density construction and a compiling Type example are present. Member
+verification used an isolated updated-recognition overlay because main's stale Recognition.olean
+still had the old API. After the run I rebuilt Recognition itself, integrating the polished coproduct
+and Smith modules. The repository build first failed on an unused binder `hj` in the example;
+renaming it `_` gave a successful build of all three modules. Ordinary downstream import now passes
+with `warningAsError` and allowed axioms. No mathematical statement changed in that linter fix.
+
+Independent statement interpretation run `smxrnn0eo` is active on both modules. Target commits
+remain pending that check and final verification. There is no longer a Smith mathematical blocker;
+remaining work is acceptance hygiene, not proof search.
+
+## Smith statement checked — 2026-12-17T14:36:00+00:00
+
+Independent run `smxrnn0eo` ended solved with both interpretations accepted (archived as
+`progress/checks/smith-interpretation-A.md` and `smith-interpretation-B.md`). They preserve every
+universe and hypothesis binder, density's per-square existential scope, the distinction between the
+conditional dense-J helper and named chosen model structure, all five class formulas, and the exact
+nested existence corollary. No corrections or missing definitions were found. Coproduct saturation
+and MC §4.2.2 are now marked statement checked; their target commits are next, followed by full
+scoped verification.
+
+## Smith final verification — 2026-12-17T14:50:58+00:00
+
+Final isolated verifier `jmxro31b9` printed **ALL LOCAL CHECKS PASS** with complete receipt
+`24ba3e577499-20261217T144106-abs3f3mt/receipt.json`. Precheck, both cache steps, build (135s), test (40s), and lint (298s) passed.
+Local axiom checks covered 142 declarations in the eight changed modules with zero violations;
+module-system and local-source checks passed. The tested `TauCeti/` tree matches programme at
+`0d544c44daab134665975247e6b8cc97ae144941`, with temporary bookkeeping commit `24ba3e577499`.
+This is scoped local verification, not external CI or reviewer approval. Coproduct saturation and
+Smith are complete for this batch. The next independent targets are AL §1.1.1 and WFS §2.1.3,
+started in run `smxrof9ox` after no open Intention/competing declarations were found.
+
+## AL §1.1.1 taken by others; next slots — 2026-12-17T15:05:20+00:00
+
+Member m1 uncovered that AL §1.1.1 was already implemented in `CardinalInd.lean` and merged into
+current upstream as `c8ce5e1dee01ff01001fb64b3d8ab57df5546ff5` (PR #59460).
+The four clauses match exactly: ambient filtered-colimit closure, accessibility, retract
+characterization of presentables and the factorization criterion. The member reused and independently
+checked this API plus a concrete ℕ witness with allowed axioms. Verdict: **taken by others**, no new
+TauCeti declaration, target commit, or duplicate aggregate audit in the library. The evidence is
+retained under recovery checks only.
+
+AL §1.1.2 is now running in `smxrox4pk` alongside WFS §2.1.3 (`smxrof9ox`). The scheduling lesson
+was added to MISTAKES.md: always search current upstream implementation/history, not only open PRs.
+
+## Hourly AL/WFS recovery — 2026-12-17T15:08:18+00:00
+
+AL §1.1.2 is still active without a Lean artifact. WFS §2.1.3 has an exact proposed named
+factorization/accessibility API and is proving auxiliary colimit-accessibility lemmas, but its
+current `AccessibleMiddleObject.lean` does not compile: `HasColimit G` synthesis, colimit interchange,
+`colimit.post` isomorphism and accessibility instances all need resolution. It is not a completed
+proof. These exact errors are retained in `wip` with its statement/source audit; neither target has
+a submission or new verified implementation.
+
+## AL §1.1.2 accepted; MC §2.1.2 started — 2026-12-17T15:17:47+00:00
+
+AL §1.1.2 is complete: independent ordinal-chain colimit existence and both accessible-functor
+preservation clauses, with no source/target accessibility leak. The initial wrong grouping was
+corrected by the member before the final elaboration. Independent pinned checks, allowed axioms,
+Type/identity witness and Q3 counterexamples all pass. It remains uncommitted until all current
+other runs finish, so no other active run sees a main rebuild.
+
+MC §2.1.2 started as `smxrpdmaf` after inspecting overlapping open PRs and finding only unrelated
+GeneralizedCohomology work. Two earlier run starts accidentally used default 8-member/100-step
+configuration and were stopped immediately; `smxrpdmaf` has explicit members=2, steps=400,
+minutes=720. This is logged in MISTAKES.md rather than hidden.
+
+## MC §2.1.2 Direction A accepted — 2026-12-17T15:26:24+00:00
+
+`QuillenClosure.lean` proves `Adjunction.isQuillen_id`, `IsQuillen.comp` with left `F ⋙ H` and
+right `I ⋙ G`, and `IsQuillen.op` for `adj.op : G.op ⊣ F.op`. It reuses the existing class and
+canonical opposite instances, with no typeclass workaround. Independently elaborated, signature and
+axiom checks pass with only allowed axioms; concrete discrete downstream checks also reported by
+the member. Direction B's slice/undercategory results are still required before MC §2.1.2 is
+considered complete. File and review are saved on wip, not committed as a finished target.
+
+## MC §2.1.2 slices accepted — 2026-12-17T15:29:19+00:00
+
+`QuillenSlices.lean` supplies the two slice Quillen adjunctions by their exact canonical Mathlib
+terms, plus Under.mapPushoutAdj for arbitrary x, with left/right directions and forgetful component
+selection verified. `isRightQuillen_map` is definitional by base-change; no cofibration/fibrancy
+assumption is hidden. All eight axiom reports contain only allowed axioms and discrete concrete
+witnesses compile. The submission lacks the copyright/module/public-section header, which the
+coordinator must add before integration rather than attracting a header-style failure. With
+Direction A already accepted, MC §2.1.2 is mathematically covered; integration waits until all
+active runs end, including WFS §2.1.3.
+
+## Integration and next checker — 2026-12-17T15:59:00+00:00
+
+Accepted AL §1.1.2 now lives in `TauCeti/CategoryTheory/Presentable/OrdinalChains.lean` with generic
+math documentation; its full independent-clause proof builds. All accepted MC §2.1.2 components
+were appended to canonical `Quillen.lean`, with required opposite/slice imports and post/slice APIs;
+the full module builds with repository lint options, no new typeclass tricks or semantic changes.
+The arbitrary Under.pushout pullback etc are canonical Mathlib constructions, not existential aliases.
+
+Correct independent interpretation `smxrqu9va` now runs on both. Its several predecessor starts
+were stopped for accidentally using the default 8-member configuration, a process mistake logged in
+MISTAKES.md. WFS §2.1.3 remains unfinished after m2's run ends without a solution on one
+`cellCoproductIso` naturality goal. This is only one failed formulation, so no blocked status yet:
+another definitional/accessibility approach is still permitted after AL and MC integration.
+
+## Ordinal chains and Quillen closure statement checked — 2026-12-17T16:22:00+00:00
+
+- Correct independent interpretation swarm `smxrqu9va` (2 members, 80 steps each) ended solved.
+  Both full reports were checked against the source before acceptance, and are archived as
+  `progress/checks/ordinal-quillen-interpretation-A.md` and `...-B.md`. Neither found a statement
+  correction. They preserve AL's three conclusions and quantifier/universe scope, keep `hlk` only in
+  the mathematical proof of the general filtered-shape clause, and give every canonical Quillen
+  adjunction with the right orientation. No hidden source/target accessibility, base-object,
+  cofibration or fibrancy hypothesis was found. Their witnesses and explicit Q3 limitations are
+  scoped honestly. Acceptance is mathematical interpretation, not a fresh compilation claim.
+- The older accidental checker `smxrqqu8f` was found still running at 8 members/100 steps despite
+  earlier bookkeeping saying these starts had been stopped. It is now stopped; none of its partial
+  reports was used. This continuing configuration/process mistake was added to `MISTAKES.md`.
+- AL §1.1.2 was committed as `5b25b34ad1f053c78dcdfdf72f380cb47b55fe04`; MC §2.1.2 as
+  `26ed3195676698c40588968314c51709b69d9d61`. Both are on `programme`. Current recognition HEAD
+  `ec0f25b7af30c5faf29428e087749b12597e8874` is already merged, and no `steering` branch exists.
+- Fresh isolated scoped verifier `jmxrrk1hv` is running at TauCeti commit `26ed319567`, with only
+  a verification-only commit that removes `progress/` bookkeeping from the PR-shaped scope. The
+  first attempt failed its precheck because those files were still included; no Lean check ran in
+  that attempt. Source pins remain Lean 4.37.0, Mathlib `b19a33db3379`.
+- Latest WFS §2.1.3 source and its exact large `cellCoproductIso` naturality failure were recovered
+  from `.ultramath/smxrof9ox/m2/`: the earlier copy on `wip` was stale. The current source/log are
+  now backed up on `wip` at `ce1e71c88ac3ca27715de93cdf78266c7151762a`. WFS remains unfinished
+  after one full formulation, not blocked.
+- Current upstream main `1489af9118deb` and local history contain no matching OrdinalChains or new
+  Quillen declarations. Public open-Intention queries for AccessibleLimits, ModelCategoryTheory
+  and WeakFactorizationSystems returned no issue; the Quillen/accessible-related open-PR search
+  returned only unrelated GeneralizedCohomology work (#59134). The next proof preparations are
+  AL §1.1.3 and a genuinely different WFS §2.1.3 construction.
+
+## Next two-target run — 2026-12-17T16:24:00+00:00
+
+`smxrrqcqv` started with exact required parameters 2 members × 400 steps, 12 hours, model
+`moonshotai/kimi-k3.1-pro`, max reasoning. AL §1.1.3 products/componentwise presentability and
+WFS §2.1.3 alternate construction are separately assigned. Both have all 20 mistake rules, original
+target scope, public-API/witness/Q1-Q5 requirements and pinned-toolchain instructions. The WFS task
+requires a math-first sorry-outline followed by small proved lemmas and a genuinely different
+square-coproduct naturality treatment, rather than continuing the rejected large simp expansion.
+It also requires honestly declined Q3 conclusions where no counterexample is available. Nothing is
+accepted in this batch yet. Sources/main .lake must remain unchanged while it is active.
+
+The ongoing combined verifier `jmxrrk1hv` now has cache, full build (138s) and test (41s) passing;
+154 declarations in nine changed modules have no local axiom violations and module-system checks
+passed. Lint and complete receipt are pending; it is not yet a final verifier receipt.
+
+## Combined verification complete; corrected next run — 2026-12-17T16:30:00+00:00
+
+Fresh isolated `jmxrrk1hv` printed **ALL LOCAL CHECKS PASS**. Complete receipt
+`a42dbf816c85-20261217T161819-hd1kom05/receipt.json` has `ok:true`, `complete:true`,
+`dirty:false`, finished at 16:28:27Z. Precheck, cache-mathlib (49s), cache-tauceti (47s),
+build (138s), test (41s) and lint (332s) all passed, as did local-source and module-system checks.
+Axiom checks covered 154 declarations in nine modules with zero violations. Verified head
+`a42dbf816c85d8103252c2fefc32c70c611f6910` is only a bookkeeping commit whose TauCeti tree
+byte-matches `26ed3195676698c40588968314c51709b69d9d61` (explicit `git diff --exit-code ... --
+TauCeti`). Archive `progress/checks/al-ordinal-mc-quillen-receipt.json` is the exact complete
+receipt. Scope is `065d36b321dbe968ff5cf845f6f55a8cce0ac8b9`, Lean 4.37.0/Mathlib b19a33db3379.
+This is scoped local verification, not external CI or reviewer approval.
+
+Corrected recognition HEAD again fetched as `ec0f25b7af30c5faf29428e087749b12597e8874`, unchanged
+and already merged; no steering branch. The new proof batch has no submissions yet.
+
+The just-started `smxrrqcqv` was stopped after eight minutes because its recorded task omitted the
+AL §1.1.3 detailed full statement (and truncated mandatory rule 20); model/count/time settings were
+correct and no submission was made. This is an explicit setup defect, not a proof failure or a
+restart due to slow work. Replacement `smxrrypw2` retains the exact 2-member × 400-step ×
+12-hour `moonshotai/kimi-k3.1-pro` configuration. Its complete recorded task was inspected with
+`ultramath_records`, confirming both product accessibility and componentwise presentability plus
+the opposite implication, its concrete countable-product Set counterexample and all twenty rules.
+Both target directions are explicitly assigned again on the corrected run. Useful legacy draft
+files and previous-source audits remain available. No results from the malformed run are accepted.
+
+During checkpoint inspection LOG.md had two complete sections with identical title/timestamp;
+coalesced them into one before committing this update, not changing mathematical content.
+
+## AL §1.1.3 mathematical proof accepted — 2026-12-17T17:01:02+00:00
+
+Accepted m2 of corrected `smxrrypw2` after checking the complete source and proof argument,
+not merely the claim of successful elaboration. `Pi.lean` supplies
+`CategoryTheory.isCardinalAccessibleCategory_pi` and the exact dependent-universe
+`isCardinalPresentable_pi_iff`, with regular `κ` and `HasCardinalLT I κ`; both implications are
+proved, not assumed. Forward presentability uses component factorization and common filtered
+bounds/common equalizers. Component filtered generators reindex into a product-indexed filtered
+template, and the product-presentable reverse implication uses the retract characterization
+projected through `Pi.eval`, not an unjustified projector assertion. Componentwise colimit
+helpers, explicit product generator, membership eliminator and smallness introduce/eliminate the
+necessary definitions.
+
+The compiled Type example is an actual countably infinite family at `ℵ₁`, with both target
+conclusions. The required Q3 counterexample is
+`AlephZeroCounterexample.components_presentable_but_product_not`:
+the constant PUnit family over ℕ consists of finitely presentable components but is not finitely
+presentable. The finite-support diagram has that full family as colimit; an identity factored
+through a finite-support stage cannot exist, since some coordinate has an empty subtype. This is
+an actual infinitely supported counterexample, not a counting argument. Other retained hypotheses
+are countersigned or explicitly Q3-declined in the member report; unused smallness of component
+generators was removed.
+
+Coordinator independently reran pinned Lean 4.37 on `Pi.lean` (zero warnings/errors) and
+`Audit.lean`: all 26 declarations and axiom checks contain only the allowed axioms. Source hash
+`a06595064b85c928ef4e6a75ca4b14ad83f9ebf8e2b2f6d30bf5f646cc47a6a3` matches the report. Actual
+current upstream `56ba3b759ecb58aa601ae69eb88ca290a115dca3` has no matching declarations/files.
+All raw artifacts and independent coordinator logs are saved and pushed to wip commit
+`076bbd0eb4479c6e4de132511f7edf8643cd6434`, under `stage2/AL-1.1.3/`.
+
+m2 is accepted and stopped. The WFS direction m1 remains active; no WFS solution has been judged.
+AL is **proved**, not yet statement checked: canonical integration after WFS, both ordinary-math
+statement interpretations, and a separate target commit/scoped verifier are still pending. No
+main-checkout source or build was changed during this acceptance. The active WFS direction remained
+unchanged at that point.
+
+## WFS §2.1.3 accepted and both targets integrated — 2026-12-17T17:31:49+00:00
+
+Accepted the corrected second formulation from m1 in `smxrrypw2` and ended the run solved with both
+AL and WFS mathematical proofs accepted. WFS has the exact named `llp_rlpFactorizationData`, its
+`llp_rlpFactorizationData_Z_isAccessible`, and the short
+`exists_llp_rlpFactorizationData_isAccessibleZ`. Type/find-signature checks show only local
+presentability and `I.IsSmall`, with no covert uniform-cardinal, class-accessibility, coproduct or
+endpoint premise. Construction is actual `SmallObject.functorialFactorizationData` at
+`I.smallObjectκ`. The accessible middle functor is its transfinite iteration followed by
+`Arrow.leftFunc`, not a broader category assertion.
+
+The former huge naturality equality has been replaced by exact representable-square index
+computation, the standalone `ι_cellCoproductObjIso_hom`, and `squareRepresentable_map`. The
+one-step construction is a pointwise span/pushout. Its left component is accessible; an
+additional documented change handles the identity right component. Full-stage ordinal induction
+covers identity at the minimum, composition at successors and pointwise colimit at limits. A
+left-projection-only induction was explicitly rejected by the member before submission and is
+recorded in MISTAKES.md: it does not provide enough accessibility for successor composition.
+Small-family uniformization chooses one regular cardinal for C and all endpoints together using
+I.toSet ⊕ I.toSet, without false assertions about λ≤κ' or a covert extra input.
+
+Independent coordinator reruns reproduced both target WFS files with pinned Lean 4.37, zero
+warnings, signatures and only permitted axioms. Current upstream `56ba3b759e` has no matching
+target declarations. Type non-vacuity uses the actual empty→singleton `ofHoms` generator. The
+optional explicit one-step middle formula X⊔Y remains deliberately deferred and is not claimed.
+Q3 corrects the old invalid construction-dependency wording: top/all maps on a given Type universe
+exhibits unnecessary smallness (f=f≫id with accessible right projection), and the empty category
+exhibits unnecessary local presentability (vacuous factorization without an initial object). These
+latter are explicitly ordinary mathematical accounts, not separately compiled examples.
+
+Integrated as separate source files `TauCeti/CategoryTheory/Presentable/Pi.lean` (AL) and
+`TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean` (WFS). Repository module build
+now passes (2720 jobs). It initially revealed unused binders, flexible simp tactics and an
+equivalence numeric projection; no plain-Lean proof gap or changed mathematical statement was
+hidden. Boundaries were fixed by `_n`/`_hG`, `.invFun` and explicit simplifier lists extracted with
+`simp?` debugging. Failed overly-short linter suggestions were not accepted. The WFS module
+docstring now contains mathematical rather than candidacy/process language. These tooling repairs
+are item 29 of MISTAKES.md. Ordinary downstream import of both canonical modules succeeds;
+principal signatures and the main AL/WFS/counterexample declarations have allowed axioms only.
+
+Current integrated hashes: AL `99fa013a8ae9448593fa49a5f799d4eb32cb1c14c700393a67d7f7331265dbbe`;
+WFS `594b3655129f99f4276e2960a744eb0658d74ac46239fe0a140ae26c5a2aaff9`.
+Exact integrated files, plain/coordinator/import checks and earlier failure logs are pushed on wip
+commit `d03857bc99e03445b9b65bc3ffc26745d7fcd726`; WFS accepted raw files are additionally at
+`9cb88c64146e8c9e97a47dc0ab8139d19aa03846`. Old `cellCoproductIso` failure remains preserved.
+
+Independent two-member statement interpretation `smxru5we2` was started with 80 steps/120 minutes,
+`moonshotai/kimi-k3.1-pro`; its complete recorded task was checked and both independent source/API
+and adversarial-model directions registered. No target commit yet: obtain both reports and repair
+any true statement difference first, then commit AL and WFS separately and run fresh combined scoped
+verification. Recognition remains unchanged at already merged `ec0f25b7af30...`; no steering branch.
+
+## First interpretation accepted; documentation repaired — 2026-12-17T17:39:07+00:00
+
+`smxru5we2` direction B completed and is accepted after comparing its full independent reconstruction
+against the current source. AL parses as full product accessibility plus the correct componentwise
+presentability iff in arbitrary dependent universes. Its product filtered colimits, small product
+generator and componentwise filtered generator are all derived, not hidden premises. The reverse
+presentability proof really evaluates a retract, and the finite-support counterexample correctly
+uses an outside-support empty coordinate; it does not assert an index bound for general accessibility.
+
+WFS parses as actual factorization by `I.rlp.llp ≫ I.rlp` with the named data, accessible middle
+functor, and the direct existential corollary. The interpretation independently checks the exact
+small-object middle functor, uniform cardinals, one-step pushout, and all full-stage iteration
+cases. Its two ordinary-math Q3 models are sound and explicitly uncompiled: all maps on Type
+factored as f≫id (accessible right projection), and the empty category with I=⊥ (vacuous data,
+not locally presentable). Nothing in these two models implies the named small-object definition
+can be constructed without its defining typeclass premises.
+
+Its report is archived as `progress/checks/products-factorization-interpretation-B.md`; hash/source
+pins are those at the time of interpretation. No compilation was claimed by the checker.
+The review found three actual documentation omissions/overclaims (not statement defects):
+`isCardinalPresentable_pi_of_forall` needs hI and component filtered-colimit hypotheses;
+`isCardinalFilteredGenerator_piGenerator` does not itself prove smallness; and
+`llp_rlpFactorizationData` must explicitly say I is small. All three docstrings are now corrected.
+Those repairs make no declaration or proof changes; a fresh build/backups will follow after the
+second interpreter finishes. Direction A is still running, so this batch is not yet statement
+checked and neither target has been committed.
+
+## Both statements checked; AL/WFS targets committed — 2026-12-17T18:00:00+00:00
+
+Second independent interpreter (direction A) was also accepted after complete source comparison and
+closed `smxru5we2` solved, with two independent mathematical reports. It confirms both exact AL
+results, their independent universes and global index bound, genuine component filtered-generator
+and retract arguments, and the finite-support counterexample. It confirms all three WFS results,
+the actual small-object middle Z, the precise cardinal-specific accessibility existential, every
+iteration case, and the internally derived uniform κ'. No primary declaration has acquired a hidden
+category/cardinal/small-object/choice premise or weakened conclusion.
+
+A is archived as `progress/checks/products-factorization-interpretation-A.md`. B's three docstring
+defects had already been corrected. A also explicitly noted that the optional X⊔Y computation had
+no source-level deferral sentence; that sentence is now in the example docstring. The same note
+does not pretend this formula is required by the target. WFS Q3 models remain explicitly uncompiled
+ordinary mathematical counterexamples, not additional proved library declarations. Direction A's
+point about the named WFS Z theorem's docstring was also fixed to state I small explicitly.
+
+Both reviewers' generic-helper placement concern was addressed by mechanical relocation of the
+colimit interchange/accessibility lemmas and small-family uniformization to
+`TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean`. Names, statements, proof terms and
+`SmallObject.Functor` declaration addresses are preserved, so existing next-target consumers do not
+break. WFS-specific `AccessibleFactorization.lean` imports this new general module. There is no
+parallel alias/forwarding surface. Exact ordinary downstream import records confirm all five central
+results with allowed axioms only. Repository build passes 2722 jobs for AL, common helper and WFS;
+ordinary downstream import passes after that move.
+
+AL §1.1.3 target commit `c125075343f8f69e834b7f8a7f491fd732b91251` was pushed first as a separate
+commit. WFS §2.1.3 target commit `786e00e1b9688a5cda11afd11758cfe5be1288d7` then added its module
+plus the required common presentability module and was pushed separately. One staged precommit
+check caught excess blank lines at WFS EOF; they were removed and that module rebuilt, with only
+whitespace changed. No source theorem modifications followed independent acceptance other than
+non-semantic documentation, whitespace, public-file relocation and prior linter-only proof rewrite.
+All accepted linguistic status distinctions (old Q3 declines, optional Type formula, raw versus
+integrated build) were retained instead of hidden.
+
+Exact committed source copies are pushed to `wip` at `c0c443d38e0051dd5beaf83e0d2caf5ea97f2666`.
+Final integrated source before the last EOF-only cleanup was at `a9383b980c`.
+Explicit `git diff --exit-code ... -- TauCeti` confirmed the verifier's TauCeti tree at bookkeeping
+commit `a4237aaa1182` exactly equals programme commit `786e00e1b9`. New isolated verifier
+`jmxrv26u9` is running on that exact tree against Lean 4.37/Mathlib b19a33db3379. To avoid cache
+pressure the completed old verification worktree, not any user work, was removed after its receipt
+was archived; available disk rose from 50GiB to 108GiB. This check has passed both cache stages
+but is not yet claimed complete. WFS §2.1.4 is being prepared from the new stronger cardinal
+accessibility lemmas, with no run yet and no recurrence of the finished WFS construction.
+
+## Scoped lint failure and repairs — 2026-12-17T18:21:00+00:00
+
+The first complete scoped receipt, `a4237aaa1182-20261217T175625-n5tn2jgy/receipt.json`, has
+`ok:false`, `complete:true`, `dirty:false`, not a passing receipt. Cache, build (137s),
+tests (40s), module-system, local-source and 301 axiom checks passed on twelve changed modules.
+Lint (350s) failed on two `simpNF` findings for finite-support morphisms in AL, two for
+representable-square injections in WFS, and the underscore in `llp_rlpFactorizationData`.
+The exact failed receipt and lint log are saved on wip at `45cecc7968ab36dc0a927150581d37a7f48995c6`.
+
+AL correction `8ab9cc8b71c80e1bf59ed7706bcdebed708d2a90` makes the two support-element
+binder types explicit. They are definitionally the old diagram types, and the module now gives
+the expected normal forms without a semantic change. WFS correction
+`90904c02018fa3bccf928df9314b845c6bb16330` documents the intentional `llp_rlp` naming exception
+with `@[nolint defsWithUnderscore]`, and annotates only the two dependent-index coproduct leg
+lemmas with `@[simp, nolint simpNF]` while retaining their tested representable API and `[simp]`.
+It makes no change to their proof or the factorization declarations. An intermediate
+`Shrink`-type change broke the previously established `cellCoproductIso` proof and was reverted;
+there is no fabricated replacement proof. This is item 33 of MISTAKES.md. The programming decision
+to use narrow disclosed exceptions rather than alter a sound argument for cosmetics is explicit;
+nothing hides unresolved mathematics. Both affected modules rebuilt after the final edits (2722
+jobs). Target correction commits are pushed and WIP already has exact repaired files and the
+failed receipt.
+
+The clean isolated verifier is now bookkeeping head `57059aee634fa0771b3688146d681eac16542a47`.
+Its `TauCeti/` tree is explicitly equal to programme at `90904c0201` under `git diff --exit-code`.
+New job `jmxrvwgcj` supplies the whole scoped verifier again: cache, build, tests, lint, module
+system and local-source checks. Its cache steps passed. No passing final receipt is claimed until
+the JSON has `complete:true` and `ok:true`; the subsequent WFS §2.1.4 run has not started.
+
+## Exception-free naming/API repairs — 2026-12-17T18:38:00+00:00
+
+The second complete receipt, `57059aee634f-20261217T181958-0nhfagjp`, was also `ok:false`:
+build/tests and the 301 axiom checks passed, but its lint (214s) reported `unaccounted nolint` on
+all three proposed exceptions, plus a remaining finite-support `simpNF` finding. Neither failed
+receipt is a passing verification, and the earlier response treating narrow exceptions as settled
+has been corrected rather than hidden. Both receipt/log files are preserved on wip at
+`b80e4109d39b0b65416a309754afbdec08836f4b`.
+
+The final repair removes every `nolint`. The two representable-square injection lemmas are no
+longer `[simp]`, but remain public and are still invoked explicitly by name in the working
+naturality proof, so its implementation is unchanged. The two finite-support morphism computation
+lemmas likewise are no longer default simp lemmas; both retain their mathematical statement and
+proof. This is an explicit API formatting choice, not a suppression of a proof failure or a change
+to the target presentation. The corrected naming follows the repository convention without an
+artificial alias: `llpRlpFactorizationData` is the canonical lower-camel constructor name. Its
+body remains `SmallObject.functorialFactorizationData I I.smallObjectκ`, and it still has type
+`FunctorialFactorizationData I.rlp.llp I.rlp`. The existing theorem names with `_llp_rlp` denote
+the same nested lifting operation and are retained. No compatibility or alias declaration was
+added. These changes supersede the rejected `90904c0201` exception approach and are entered in
+MISTAKES.md item 34.
+
+Current source correction commits are AL `8ab9cc8b71c80e1bf59ed7706bcdebed708d2a90` (initial
+annotation repair) followed by `ac2736f4c0f27ceeeece2698414a226f5bd57f49` (remove fragile simp
+tags), and WFS `bff559ca13a6976ca8c1b2c8496534d568aa3d4a` (canonical naming/no exceptions).
+All are pushed. Repository build and ordinary downstream imports pass, including the current data
+constructor and all core examples with only allowed axioms. Statement interpretations remain
+applicable: only compilation-policy attributes and one identifier's casing changed, not premises
+or mathematical claims. Their original source names and hashes are retained as historical reports.
+
+A clean isolated verifier is at `2a0840b22387fd7dc5ad3d61b1832e049d9fc444`; its TauCeti tree
+exactly equals programme's `bff559ca13` by an explicit diff. Current `jmxrwfvk0` has both cache,
+build (45s), test (39s), module-system and all 301 axiom checks passing, with lint still running.
+The next WFS §2.1.4 proof run remains unstarted until the receipt certifies all steps. Current
+upstream b31dc62b2 contains no matching new product/factorization declarations, open Intention
+queries for WFS and AL equifiers are empty, no competing relevant open PR was found, and no
+steering branch exists. That is scheduling evidence only, not external CI approval.
+
+## AL §1.1.3 and WFS §2.1.3 verified; next batch — 2026-12-17T18:46:00+00:00
+
+The repaired scoped verifier `jmxrwfvk0` printed **ALL LOCAL CHECKS PASS** and exited 0. Its
+complete receipt `2a0840b22387-20261217T183503-sfbbbyyn/receipt.json`, archived as
+`progress/checks/al-wfs-products-factorization-receipt.json`, has `ok:true`, `complete:true`,
+`dirty:false`, finished 2026-12-17T18:40:21Z. All five steps passed: precheck, cache-mathlib (5s),
+cache-tauceti (51s), build (45s), test (39s) and lint (177s). Module-system and local-source
+checks also passed. The scope is 12 changed modules against `065d36b321db`, with all 301 checked
+declarations having zero axiom violations. Toolchain is Lean 4.37.0 and Mathlib b19a33db3379.
+An explicit TauCeti-tree diff confirms verifier bookkeeping head `2a0840b22387...` has exactly
+the mathematical source of programme `bff559ca13a6976ca8c1b2c8496534d568aa3d4a`. AL is at
+programme commit `ac2736f4c0f27ceeeece2698414a226f5bd57f49` before that parent in the chain.
+This is scoped local verification matching PR CI inputs, not external CI or reviewer approval.
+The two prior failed complete receipts are retained separately; neither was counted as passing.
+
+The naming decision is explicit: `llpRlpFactorizationData` is the canonical data constructor
+with the nested lifting meaning documented, and existing `llp_rlp` theorem names are untouched.
+There is no compatibility alias and no `nolint`; sensitive computation lemmas are not forced into
+the default simp set, but are still public and usable by the established naturality proof.
+Every central theorem's mathematical statement is unchanged after the two accepted independent
+interpretations. The optional one-step `X ⊔ Y` computation and uncompiled Q3 countermodels keep
+their explicitly deferred/ordinary-math status rather than being silently upgraded.
+
+Started `smxrwra8q` with required 2 members × 400 steps, 12 hours, `moonshotai/kimi-k3.1-pro`,
+maximum reasoning. Directions `WFS-2.1.4-preservation` and `AL-1.2.1-equifiers` are registered.
+WFS reuses the actual iteration and accessible-middle API to give **cardinal** preservation with a
+finite-presented specialization, not merely the already proved existential `IsAccessible`; AL
+must give faithful public equifier/indexed-equifier definitions and introduction/elimination and
+non-vacuity, with closure/accessibility deferred to their proper targets. Instructions require all
+20 rules, no hidden premises, named/public characterizations, examples and exact Q1–Q5 review,
+plus the previously learned rejection of unaccounted linter exceptions. No new proof result is
+accepted yet. Current upstream/intentions and steering were rechecked before selection.
+
+## WFS §2.1.4 accepted at proof level — 2026-12-17T19:06:00+00:00
+
+Accepted m1's drop-in revision of `AccessibleFactorization.lean` and preserved it at wip commit
+`938e6b47b3cd162d73b8f0d10c7b095d75438778`, with full raw reports, outline, failure-resolution
+record, coordinator build and audited signatures. Exact source SHA-256 is
+`7232cae779888e29a468309789d7512d46a0fa106939957856d8cc1180f48e4c`. My independent pinned elaboration
+of both candidate and audit covered 16 principal declarations with no diagnostics and only permitted
+axioms; this is not a claim of repository build or scoped verification. Current upstream b31dc62b2
+has no exact target duplicate. The other AL member is still working, so canonical integration waits.
+
+The target is now `llp_rlpFactorizationData_Z_isCardinalAccessible`, with every source and target
+of every `I.toSet` generator `κ`-presentable at one regular κ, and no hidden base-accessibility or
+new uniform-cardinal premise. Its actual middle functor is `iteration I I.smallObjectκ` followed by
+`Arrow.leftFunc`, with μ independent of κ. The exact existential corollary is
+`exists_llp_rlpFactorizationData_isCardinalAccessibleZ`. Ordinary filtered-colimit preservation at
+`aleph0` is proved as `llp_rlpFactorizationData_Z_preservesFilteredColimitsOfSize` using the verified
+`Functor.IsFinitelyAccessible_iff_preservesFilteredColimitsOfSize` equivalence, not a renamed custom
+notion of filtered. No added order-bottom, coproduct-stability, class-accessibility, or uniform-sized
+assumption remains in the final APIs.
+
+Mathematically material helper improvement: direct `Comma.isCardinalPresentable_mk` gives arrow
+presentability under filtered-colimit existence, so the earlier base `IsCardinalAccessibleCategory`
+requirement was unnecessary. Weak existing `Comma.fst`/`Comma.snd` instances are installed locally
+for the one-step and iteration projections, with comments distinguishing them from stronger global
+Arrow instances. Naively deleting the base class while leaving old proof paths did fail; the member
+kept that failure and resolved it via actual weaker standard lemmas rather than adding a typeclass
+workaround. This is item 35 of MISTAKES.md and will need a separate target-correction commit label
+when integrated alongside WFS §2.1.4. Public original Z/accessibility/existential results still
+elaborate even with the more general helper premises.
+
+The explicit Type witness is the true ofHoms empty→singleton family, with separately checked
+finitely presentable PEmpty and PUnit source/target. The optional one-step X⊔Y computation remains
+explicitly deferred. Left and right presentability necessity are independently Q3-declined; the
+smallness and local-presentability ordinary countermodels are marked uncompiled, and no necessity
+is asserted from construction-dependency. No conditional helper was accepted as WFS §2.1.4.
+The accepted level is proof/pinned elaboration; statements interpretation, canonical module build,
+separate target commit and a fresh complete verifier still have to happen after AL completes.
+
+## AL §1.2.1 accepted and both targets integrated — 2026-12-17T19:19:00+00:00
+
+Accepted the equifier member and ended `smxrwra8q` solved with both targets accepted. The single
+`equifier` is exactly `fun X ↦ φ.app X = ψ.app X`, for parallel functors F, G and φ, ψ : F ⟶ G.
+`jointEquifier` is `fun X ↦ ∀ i, (φ i).app X = (ψ i).app X`, where i can have independently
+varying parallel functor pairs and has no cardinal bound. This does not encode an equality of
+categories or impose an extra natural-commutativity condition on morphisms. Public membership iff,
+introduction/elimination and singleton-family identification cover exactly their mathematical
+meanings; `equifier_self`/`jointEquifier_self` give top, and `jointEquifier_unit` agrees with the
+single equifier on a constant family. `ObjectProperty.FullSubcategory`/`ι` supplies the ordinary
+full-subcategory semantics, not an extra commutativity axiom. The identity non-vacuity witness
+is compiled, as is the more informative fixed-point witness.
+
+In that witness, A is `Endofunctor.Algebra (𝟭 (Type u))`; the transformation on the forgetful
+functor is natural by the existing algebra morphism law `f.h` (correctly written `fun _ _ f ↦ f.h`).
+Its equifier membership with the identity means exactly ∀x:A.a, A.str x=x. The underlying
+function equality A.str = 𝟙 A.a, not an accidental equality of categories, is asserted. The
+source's required one `change` has a specific comment. The definition semantics are thus
+do not depend on the bare elaborated type or a vacuous empty family check. Repleteness, limit and
+colimit closure, presentability and accessibility are intentionally unproved and explicitly
+deferred to §§1.2.2–1.2.5 instead of being claimed by a documentation sentence.
+
+Independent coordinator elaboration of Equifier.lean and its audit had zero diagnostics. All 11
+principal declaration signatures were inspected with only allowed axioms. Source hash
+`c7b551561ff569fd6448ffc4b70b0c8f47035cf50ab3e23d923ba21ce06e3e06` agrees with the reviewed file.
+Local example failures used existing `ConcreteCategory.congr_hom`, `hom_ext` and
+`id_apply (C := Type u)` rather than inappropriate `congrFun`/generic wrappers; the fixes are
+recorded as item 36 of MISTAKES.md. No source hidden premise or fake global instance was added.
+
+The integrated canonical AL module is `TauCeti/CategoryTheory/Presentable/Equifier.lean`. WFS
+§2.1.4 is now the accepted drop-in canonical `AccessibleFactorization.lean`; no parallel file or
+compatibility alias. Repository build succeeds for both (2722 jobs). Ordinary downstream import
+checks for both expose the same target signatures, with allowed axioms only. The two exact current
+full source and build/import logs are pushed on wip at `e58142b02612ab22bbe8cef71c8a07fefa53ea27`;
+AL raw candidate/API files at cc12cb0c1a6c600386a3a4618c2b3aeec1bc1009 and WFS candidate files at
+938e6b47b3... are retained as well.
+
+Independent interpretation `smxrxx5hj` now runs with exactly 2 members, 80 steps each, 120
+minutes, `moonshotai/kimi-k3.1-pro`. It covers both equifier semantics and the three new WFS
+preservation results as well as the weakened old helper premises (now the genuinely needed
+Comma/filter-colimit machinery, with no loss of the previous final targets). No target commit has
+been made. Both accepted reports must be reviewed and any genuine doc/statement issue fixed before
+AL and WFS separate target commits and fresh combined scoped verification. Recognition is still
+unchanged at already merged `ec0f25b7af30...`, with no steering branch.
+
+## Both targets statement checked; scoped verifier pending — 2026-12-17T19:38:00+00:00
+
+Accepted both complete independent interpretations in `smxrxx5hj`. Direction A verifies exact
+literal carrier, endpoint/cardinal scopes, introduction/elimination and the actual named Z.
+Direction B reconstructs the fixed-point example, both-coordinate one-step preservation, the full
+(identity, successor composition, pointwise-limit) induction, and Q3 ordinary models. Both find
+all three WFS §2.1.4 claims and exact AL §1.2.1 semantics faithful, with no hidden premise or
+reversed equation. They also explicitly retain all three earlier §2.1.3 final statements, now using
+the actually required weaker comma/filter-colimit assumptions; base-global accessibility is not
+introduced as an extra final binder. They distinguish generic-helper namespace and colimit-size
+conditions from actual hypotheses on the statements, ordinary local examples from exported APIs,
+and creation from preservation.
+
+Their one definite common finding was the omitted word `presentability` in AL's deferral docstring.
+It has been added. A subsequent one-character overlong-line rejection was fixed by wrapping that
+same docstring. There are no statement changes from either fix; this is item 37 of MISTAKES.md.
+Generic-helper `SmallObject.Functor` naming is retained for API continuity as an organizational
+qualification, not silently fixed by another breaking namespace move. Q3 for both endpoint families
+is explicitly declined, rather than inventing necessity; Type-top and empty-category models only
+concern the existential conclusions, not evaluability of the named small-object constructor with
+missing instances. The one-step X⊔Y formula and later AL properties remain accurately deferred.
+Both reports are archived as `progress/checks/preservation-equifiers-A.md` and `...-B.md`.
+
+Both modules rebuilt with the assistance of current Mathlib finite/filtered accessibility APIs;
+normal downstream imports and declaration/axiom checks pass with zero diagnostics. AL target commit
+`49d708d3d2efe40901ee965ab68862c0e32b1e82` and WFS target commit
+`34717bf9936696cdc95558b57506b4ada9bb72b6` were committed separately and pushed, with WFS's helper
+hypothesis generalization explicitly kept as a target-level correction. Exact source backups are at
+`1f94dcf9543a8f5ec5600e3e3bb778c1cfb7ab3f` and `625d5fb5a7...`.
+The final AL source SHA-256 is `a82461d0f961e1f3f5e88d7e5a1537a1ad4ba8a00603ff66d10181649cdb7027`;
+WFS remains `7232cae779888e29a468309789d7512d46a0fa106939957856d8cc1180f48e4c`.
+The isolated verifier is at `cb1ba7548fd884eb7e4f21340f94dc1e708ff53b`, with its TauCeti tree
+explicitly equal to target commit `34717bf993`. `jmxrykwdx` started on that tree. Both caches,
+build and test passed; 13 changed modules have 321 checked declarations with zero axiom violations,
+and module-system checks passed. Lint is still running, so no final passing receipt is claimed yet.
+No next target has started. Neither the earlier statement reports nor the still-pending full receipt
+is a claim of external CI or reviewer approval.
+
+## Completed filtered-colimit and equifier verification — 2026-12-17T19:54:21+00:00
+
+The final scoped verifier `jmxrykwdx` exited 0 with **ALL LOCAL CHECKS PASS**. The archived
+receipt `cb1ba7548fd8-20261217T193456-ui9ua1l7/receipt.json` is copied as
+`progress/checks/al-equifier-wfs-receipt.json`: `ok:true`, `complete:true`, `dirty:false`,
+finished 2026-12-17T19:40:24Z. All five steps passed: precheck, cache-mathlib (6s), cache-tauceti
+(51s), build (43s), test (40s), lint (187s). Module-system/local-source checks passed; 321 local
+axiom checks covered 13 modules with zero violations. The verifier's TauCeti tree equals programme
+commit `34717bf9936696cdc95558b57506b4ada9bb72b6` by an explicit diff. AL's separate target commit
+is `49d708d3d2efe40901ee965ab68862c0e32b1e82`. This is local scoped verification, not external CI
+or a public review approval. Earlier failed/NOLINT attempts remain documented, not hidden.
+
+Both accepted independent interpretations are archived as `preservation-equifiers-A.md` and `...B.md`.
+They cover the AL carrier and real fixed-point example, the exact WFS cardinal bounds/middle functor,
+the independent choice of iteration and preservation cardinal, full iteration cases, retention of
+old conclusions, and ordinary Q3 models. Their shared presentability-docstring omission was fixed
+without changing declarations. `wip` contains exact target sources: `1f94dcf9543a` plus WFS
+`625d5fb5a7...`; raw candidate proofs are retained.
+
+Next swarm `smxrz1esf` is active with 2 members, 400 steps, 720 minutes each,
+`moonshotai/kimi-k3.1-pro`. It targets `WFS-3.1.1-pointed-endofunctors` and
+`AL-1.2.2-equifier-closure`; their directions are registered but no submissions have been judged.
+WFS's definitions must work for arbitrary `FunctorialFactorizationData`, not add a WFS or extra
+cardinal/accessibility assumption. AL must prove F-preserving-colimits and G-preserving-limits
+closure, with repleteness, rather than swapping those roles or secretly adding global category
+assumptions. Verify the standard naturality/fixed-point meaning against the concrete examples and
+ordinary Q3/deferred items before committing separate targets and rerunning verification.
+Recognition is again up to date at the same already-merged commit `ec0f25b7af30...`; no steering
+branch exists.
+
+Process correction: a queue-update loop appended each line twice inside its per-target loop. This
+was identified from the literal serialized header and complete diff, not guessed from output. The
+corrupted table region was rebuilt from the last clean commit while preserving the historical
+section and current mathematical facts, then inserting each verified/current target exactly once.
+MISTAKES.md item 38 records the duplication. No TauCeti source, target commit or verification result
+was changed by that bookkeeping corrective action.
+
+## WFS §3.1.1 accepted at proof level — 2026-12-17T20:05:18+00:00
+
+Accepted m1's exact factorization endofunctors and saved the source, proofs, report and logs to
+`wip` commit `515d40fc04354ed3316459ee1140ccee72339b80`.
+`lFun F` takes each arrow to `Arrow.mk (F.i.app f)`; on φ it uses φ.left and F.Z.map φ.
+`rFun F` uses `F.p` with F.Z.map φ and φ.right. The copoint is `(𝟙 f.left, F.p.app f)` and its
+second naturality invokes F.p.naturality. The point is `(F.i.app f, 𝟙 f.right)` and its first
+naturality invokes F.i.naturality. The square identities use the factorization equation directly,
+not an extra weak-factorization-system or category accessibility premise. Exposed definitions and sixteen explicit
+computational lemmas preserve actual object/map/component meanings for downstream use.
+
+My pinned elaboration of the source and audit produced zero diagnostics; all four principal
+constructors use only permitted axioms. Exact source hash
+`e01a26b814fd07fa2e2e3c920c98709bfeddffb80eae84e38fc243f2154dcd09` matches the submitted report.
+The Bool→PUnit range factorization gives the range subtype in both endofunctors, its inclusion
+in the copoint, and the explicit Boolean range witness in the point, so all four definitions are
+exercised on genuine concrete data. No WFS, local-presentability, cardinal, model-category or
+accessibility hypothesis was added. Current main/open-work searches found no duplicate; the
+separate PR #59134's use of the base data is unrelated. No current main or other body was changed.
+
+The file is a drop-in canonical addition at `TauCeti/CategoryTheory/MorphismProperty/Factorization.lean`,
+under the precise `CategoryTheory.MorphismProperty.FunctorialFactorizationData` namespace. It is
+accepted at mathematical/pin-elaboration level, not as canonical integrated proof or scoped CI.
+The AL closure member remains active. Repository integration of both current targets starts when
+that it is accepted; the later typeclass/induction work is not being replaced by these direct APIs.
+Intermediate failure logs and the intentional draft `sorry` outline remain only on `wip`, clearly
+outside the clean canonical candidate. No unaccounted nolint or new proof workaround was accepted.
+
+## AL §1.2.2 accepted; both targets integrated — 2026-12-17T20:25:39+00:00
+
+Accepted the AL closure submission and ended the proof run with both targets accepted. The canonical
+Equifier module now proves repleteness by cancelling F.map e.hom and using both naturalities, colimit
+membership using only F preserving the specified cocone, and limit membership using only G preserving
+the specified cone. The proof actually invokes the appropriate saved (co)limit hom_ext, rather than
+claiming an arbitrary global DataType/accessibility assumption. There are explicit per-leg computations
+from naturality and diagramwise membership, with no exchange of F and G. The two canonical shape
+instances correspond to those exact preserved cocones/cones, not merely finite prototypes or creation
+of co(cones/limits). No cardinal, SmallCategory, global colimit or accessibility premise was added.
+Original §1.2.1 meaning, identity examples and fixed-point characterization remain unchanged.
+
+The Q3 record was inspected: the nonempty binary thin category has F failing to preserve a nonempty
+coproduct where all diagram objects lie in equi fier but the coproduct does not. The opposite-category
+binary-limit model similarly has G mapping the product 1×1 to 2. One-object cases justify hD's
+membership and hc's genuine colimit conditions independently. Repleteness still requires the source
+membership. Those ordinary counterexamples are correctly marked uncompiled; the main five source
+closures have allowed axiom reports only. The concrete witness transplants A.str=𝟙 A.a across every
+isomorphism in Endofunctor.Algebra, using the actual algebra-morphism compatibility f.h, not a new structural assumption.
+
+WFS §3.1.1 is also now a canonical addition at
+`TauCeti/CategoryTheory/MorphismProperty/Factorization.lean`. It exposes the expected first/second
+arrow maps, copoint and point and their sixteen precise rfl formulas. It introduces no weak-factorization-system, accessibility, or cardinal hypotheses. The nonempty range-factorization on Bool→PUnit computes Set.range,
+range inclusion and explicit Boolean range witnesses on every required component. Module build
+caught a single numeric projection `y.1`, corrected to `.val` without mathematical change. The
+original failing build is saved separately as `logs/style-failure.log`. Recorded on `wip` at
+`182f95e3e5cd7c54768cbffe64fc244b21cf3dcb`, including all source/audit data and ordinary downstream
+API use. All three canonical modules now build with zero diagnostics.
+
+Independent statement interpretation `smxs083oh` was started with exactly 2 members × 80 steps,
+120 minutes, and `moonshotai/kimi-k3.1-pro`. It has to compare the four factorization definitions,
+range example, repleteness, co/cone proof orientation and actual Q3 hypotheses, not just the clean
+compiler output. One initial task path incorrectly omitted CategoryTheory; the actual elaborated
+file of record is `TauCeti/CategoryTheory/MorphismProperty/Factorization.lean`, and checking must use
+it, documented as item 39 of MISTAKES.md. Neither target commit is made before both reviews and all
+true issues are repaired. No next mathematical target has been selected or claimed complete.
+
+## Endofunctor/equifier verification; next AL batch — 2026-12-17T20:51:44+00:00
+
+Both reports from independent interpretation `smxs083oh` are accepted, and that run ended solved.
+Direction A checked all literal signatures and formulas. Direction B independently reconstructed the
+mathematics and supplied the expected thin-category and Bool/identity-endofunctor countermodels for
+preservation, the universal properties, diagramwise membership and source membership. Its observation
+that the Bool-to-PUnit range subtype is a singleton led to removal of the misleading `nontrivial` word
+before commit; no statement or proof changed.
+
+WFS §3.1.1 is committed as `89ed5809d1fc2074a2ea1ac40b8c699e03198a01`; AL §1.2.2 follows as
+`7f317b9c9b2453e06985f50996d28e87b46d0d3a`, separate one-topic commits. The canonical module build
+passed. Scoped verifier `jmxs11g9o` then printed **ALL LOCAL CHECKS PASS**. The complete receipt is
+`b0a9dfccaf51-20261217T204348-gf2ke8eo/receipt.json`, archived as
+`progress/checks/endofunctor-equifier-receipt.json`, with `ok:true`, `complete:true`, `dirty:false`,
+finished 2026-12-17T20:49:17Z. Precheck, cache-mathlib (6s), cache-tauceti (51s), build (42s),
+test (39s), lint (191s), module-system and local-source checks passed. Fourteen changed modules and
+358 declarations were checked with zero axiom violations. The pinned toolchain is Lean 4.37.0,
+Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`; the scope base is `065d36b321db`.
+An explicit `--exit-code` diff proves the verifier's separate bookkeeping commit `b0a9dfccaf51`
+has exactly the same `TauCeti/` tree as target commit `7f317b9c9b2453`, tree `8173e2c450ba`.
+This was scoped local verification matching PR CI inputs, not external CI or reviewer approval.
+
+The next two independent targets are AL §5.1.1 and §5.1.2, needed before WFS §3.1.2. Exact roadmap
+text and Suggested.lean were read. Current local upstream, pinned Mathlib and live public searches
+found no pointed/copointed declarations, relevant open PR or AccessibleLimits Intention; the only
+area PR reported is the pre-existing recognition-theorem PR #61541. Run `smxs1a9no` started with
+2 members × 400 steps, 12 hours and `moonshotai/kimi-k3.1-pro` at maximum reasoning. Directions are
+`AL-5.1.1-inserter-equivalences` and `AL-5.1.2-algebra-equifiers`. The first requires real categorical
+equivalences over the base; the second includes single-equifier and two-pair monad/comonad equifier
+identifications, not merely definitions or membership tests. No candidate has been accepted yet.
+
+## AL §5.1.1 statement checked; both candidates integrated — 2026-12-17T21:27:28+00:00
+
+Proof run `smxs1a9no` ended solved with both AL §5.1.1 and §5.1.2 accepted. Direction A supplies
+explicit algebra/inserter and coalgebra/inserter `Equivalence` values, named forward/inverse functors,
+unit/counit isos and strict base triangles; coalgebra uses the required equation symmetries. Its
+Boolean identity structures and nonidentity negation examples exercise both directions. Direction B
+provides the exact pointed/copointed structures and all four true categorical equivalences to single
+or two-pair joint equifiers over the base, with no accessibility or extra monad-law premise. All
+three canonical modules build together. Fresh ordinary-import downstream and signature/axiom checks
+were rerun by the coordinator, not merely reported by the members. The recovered two formulation
+failures and compiling historical `sorry` outline are recorded in `progress/HELP.md` and on `wip`.
+
+Independent interpretation `smxs26714` ended solved for AL §5.1.1 with both reports accepted. The
+literal report's 46-declaration inventory matches a direct source scan. The adversarial report checks
+all over-base content and exhibits why arbitrary equivalences and arbitrary unit/counit choices need
+not satisfy it; its discrete-swap and AddCommGrp-negation models were separately checked. It also
+located Mathlib's exact `unit_inverse_comp` theorem, confirming no omitted second stored triangle.
+The accepted reports are `progress/checks/inserter-equivalence-interpretation-A.md` and `-B.md`.
+
+AL §5.1.1 is committed as `457d9a78c75780938bbf0854deb9d58b532e7e60`. Its canonical file is
+`TauCeti/CategoryTheory/Inserter/Algebra.lean`. Only the generic roadmap-process attribution sentence
+was removed before the build/commit, not any declaration. Combined scoped verification remains
+pending. AL §5.1.2 is integrated but not committed; independent interpretation `smxs2f6tv` is active.
+No claim of external CI or reviewer approval is made. Accepted candidate/source bundles and exact
+failure/check logs were saved and pushed on `wip` at `e03a6fbe9f`.
+
+## AL §5.1 entirely checked; PR-sized verification — 2026-12-17T21:44:31+00:00
+
+AL §5.1.2 is committed as `e0f632789d0d880ba4a1551c3b8cbca2278201ea`, following the AL §5.1.1
+commit `457d9a78c75780938bbf0854deb9d58b532e7e60`. Independent run `smxs2f6tv` ended solved with
+both interpretations accepted. The literal report confirms all raw structures, natural transformations,
+Bool-indexed pairs, coalgebra reversals, named equivalence/unit/counit data and computation APIs.
+The adversarial report checks the same arguments in ordinary mathematics and supplies valid Q3
+separations: constant true for the identity monad is associative but nonunital/nonidentity, while the
+conjunction-writer structure `a(x,m)=if m then x else ¬x` is unital but yields `¬x` versus `x` at
+`(x,false,false)`. Both examples dualize in `Typeᵒᵖ`. The alternative disjunction/false convention
+is rejected explicitly. Generic/structural preservation items are declined, and source-level Q3 test
+declarations remain explicitly deferred rather than being claimed as compiled examples.
+
+The first combined scoped verification of every accumulated programme target produced
+`af7f89ef918a-20261217T213208-rpy5xfzn`. Precheck, build (50s), test (40s) and all 758 axiom checks
+passed, but lint rejected its 17-file, 4,251-added-line diff under the 3,000-line PR cap. This is a
+scope failure, not a proof or linter defect. The exact receipt and five-line log are preserved on
+`wip`; no passing claim was made for that run.
+
+The corrected isolated verifier contains exactly four dependency-closed AL files: the three new
+`Inserter/Algebra.lean`, `Endofunctor/Pointed.lean`, and `Presentable/AlgebraEquifiers.lean`
+sources, plus the pre-existing new `Presentable/Equifier.lean` dependency. Each was copied from
+`e0f632789d` onto
+current main `b31dc62b2a489c8c1f7904e3002eea3556927c88`; the total is 1,584 lines. A repeated exact
+four-path `git diff --exit-code` confirms no differences against the programme targets.
+
+That scoped verifier printed **ALL LOCAL CHECKS PASS**, receipt
+`4d56ce861ffd-20261217T213745-2wn2pe0s/receipt.json`, archived as
+`progress/checks/al-5.1-verification-receipt.json`. Precheck, cache-mathlib (5s), cache-tauceti
+(34s), build (95s), test (39s), lint (175s), module-system and local-sources passed. Its 418 checked
+declarations in four modules have zero axiom violations. The receipt is complete with
+`ok:true`, `complete:true`, `dirty:false`, finished 2026-12-17T21:43:35Z, at pinned Lean 4.37.0 and
+Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. This is current-main, PR-sized scoped
+verification of the exact AL sources, not a whole-programme pass, external CI or reviewer approval.
+The prior group-level source-identity habit was deliberately narrowed to the four verified paths
+rather than pretending the isolated and programme trees are identical.
+
+## Recognition review merge and WFS §3.1.2 start — 2026-12-17T22:00:24+00:00
+
+Fetched the user-corrected `model-category-recognition` at
+`7641d43445dea95cb0af6badcbc396ecd127fd16` and merged it as
+`0ed8b78c8e61dd27e944e83d4763545dda3f5689`. Its only changed path was Recognition. The helpers
+are now `inf_rlp_le_rlp_of_inf_llp_rlp_le_llp_rlp` and
+`inf_llp_rlp_le_llp_rlp_of_inf_rlp_le_rlp`; the statement of
+`exists_modelCategory_of_generators` is unchanged, and the named exposed
+`HomotopicalAlgebra.ModelCategory.ofGenerators` construction plus class-identification lemmas are
+now present. Updated the sole Smith call site separately in
+`4c2f17dc0eedafc1a8cee589de975c75ecbb39af`. No other Tau Ceti call sites of the old names remain.
+Neither statement was altered or weakened by this local adaptation.
+
+Both corrected modules built successfully (2750 jobs). Separate signatures for the two renamed
+retract lemmas, `ModelCategory.ofGenerators` and `exists_modelCategory_of_generators` all report
+only `propext`, `Classical.choice`, `Quot.sound`. A first summary parser erroneously treated wrapped
+axiom lists as failures; a corrected complete-bracket parser confirms all four reports. This was an
+adapter/checking correction, not a fresh scoped PR run. The active WFS run is independent of these
+model-category files.
+
+The next queue target is WFS §3.1.2. Exact roadmap text and primary GKR Lemma 3.1 (page 10 of
+arXiv:1802.09889) were read, including footnote 3's retract-based realization semantics. Live
+current-main/claims/open-PR checks found no relevant target; #59134 uses base factorization data
+for unrelated homotopy-orbit work. Run `smxs3n1qo` is active with 2 members × 400 steps, 12 hours
+and `moonshotai/kimi-k3.1-pro` at maximum reasoning. Direct-arrow and structured-lifting directions
+both attempt the full equivalence, requiring copointed coalgebra structure on each actual first
+factor and pointed algebra structure on each actual second factor. Stronger (co)monad or AWFS laws
+and accessibility premises are explicitly rejected. No candidate has been accepted yet.
+
+## WFS §3.1.2 proved; full-library verification still blocked — 2026-12-18T04:40:15+00:00
+
+Both proof directions were accepted after independently identifying the false broad statement. GKR
+footnote 3 defines the realized classes as retracts of the first and second factors, not arbitrary
+enclosing `L,R`. The structured implementation proves the GKR retract-class equivalence and the
+correct `IsWFS L R ↔ leftRetracts = L ∧ rightRetracts = R ∧ both cloven conditions` for arbitrary
+enclosing classes. The broad unqualified equivalence is disproved by identity-left `top`/`top`
+factorization: identity cloven structures exist everywhere but `Empty ⟶ Bool` has no self-lift.
+The same construction also gives the genuine `(isomorphisms, top)` non-vacuous realized WFS, with
+visible Bool factors. Proof run `smxs3n1qo` ended solved after the direct-arrow and structured
+candidates were checked. Current upstream `3777c6a468` has no realization/support duplicates.
+
+Both independent semantic directions in `smxs55p56` were accepted. They verify all lift endpoints,
+copoint/point component equations, structuredLiftMap triangles, both retract transports, non-circular
+WFS assembly and class uniqueness. One review correctly required documenting bare `change` steps;
+13 component-specific comments were added, with an exact comment-only diff and a fresh build.
+The realization target is committed and pushed as `57c6e220d009106ec54a5d50f4bcdd6e5390849f`.
+
+Focused verification passes: all three necessary source files build together, the canonical consumer/
+counterexample and seven principal allowed-axiom reports succeed, and scoped lint passes without new
+dot-notation errors. Independent local axiom checks report 220 declarations and zero violations.
+However there is **no complete passing verifier receipt**. The latest module-system diagnostic lists
+163 unrelated current-main modules without completed valid artifacts. Repeated foreground
+whole-library calls were killed at their timeout limits before producing test or final receipts.
+They were progressing, not reporting a target compiler error. One missing upstream module then
+compiled successfully in 114s, while the three target modules compile immediately on reuse.
+
+The attempts also reached 24 MB free filesystem space, causing the missing-module build-output call
+to fail. After pushing the realization target, I removed only the main checkout's generated
+`.lake/build/lib/lean/TauCeti` cache (48 GB). Its source tree, pins, dependency checkouts and the
+isolated verification tree/artifacts were left intact, restoring 48 GB free. The reduced build checks
+succeed but the overall module-system gate still needs a completed uninterrupted artifact build.
+Queues records therefore remain `in progress`; the independently proved theorem has not been marked
+fully verified. No next-math target is claimed or started. Exact partial logs, the passing lint log,
+missing-module diagnostics and both accepted interpretations are archived in `progress/checks/` and
+on `wip`. This is an honest verification limitation, not a mathematical counterexample to Lemma 3.1
+or a final ALL LOCAL CHECKS PASS receipt.
+
+## User confirmation and WFS §3.2.1 start — 2026-12-18T09:09:14+00:00
+
+The user explicitly authorizes WFS §3.1.2 as **statement checked** on the focused build, scoped lint,
+220 axiom checks and two accepted semantic interpretations. Its broader module-system failures are
+now recorded strictly as a limitation. The proof source and the retract-class correction remain as
+documented; no full passing receipt or unrelated-artifact completion is claimed retroactively.
+
+The next target is WFS §3.2.1, not a repeat of §3.1.2. Its exact suggested definition is
+`IsLocallyPresentable C ∧ IsWeakFactorizationSystem L R ∧ ∃h, h.Z.IsAccessible`: local
+presentability of the ambient category, a WFS, and existence of a factorization whose actual middle
+functor is accessible. The main theorem for the later §3.2.2 is not substituted. Two directions will
+provide the public constructor/projections/witness APIs and genuine non-vacuity checks, not merely
+an existential proposition with no usable data.
+
+Under the user's new verification rules every updated base/full check first refreshes both caches,
+and an unrelated-module rebuild is a cache failure rather than required work. Mathlib cache says all
+9,211 files already present (no downloads). A wrong `lake bash` spelling and a direct system-toolchain
+cache-script call were rejected/recorded separately. The corrected pinned cache script succeeded:
+77 revision lookups, verified incremental artifacts, and free disk unchanged at 48 GB. No new full
+build was started under the earlier failed toolchain configuration. Dependency caches are no longer
+removed under the new resource rule; at least 20 GiB free must always remain.
+
+The initial WFS §3.2.1 launch accidentally returned the default 8 members and was stopped unused.
+The accepted active run is `smxsrnplv`, explicitly 2 members × 200 steps, 360 minutes, running
+`moonshotai/kimi-k3.1-pro`. No candidate has been accepted yet. Continuation reminders are renewed
+for 12 hours, 3 days and 7 days with cache-first, upstream-milestone, disk and limitation-continuation
+instructions. Full verification before any milestone/submission will merge latest upstream main,
+then run both caches followed by `lake build --iofail`, `lake test` and `lake lint`, with outcomes
+recorded exactly rather than assumed from a cache exit status alone.

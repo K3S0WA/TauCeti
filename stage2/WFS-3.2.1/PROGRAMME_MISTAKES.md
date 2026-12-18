@@ -1,0 +1,313 @@
+# Mistake ledger
+
+Updated: 2026-12-18T09:09:14+00:00
+
+## Recurring rules (most frequent first; at most 20)
+
+1. Never weaken, add, or hide a hypothesis or relocate the mathematical content into assumptions.
+2. Compare statements and definitions hypothesis-by-hypothesis with the roadmap and source before proving.
+3. When Lean resists, change the formulation so objects agree by construction; do not iterate fragile
+   `eqToHom`, `erw`, HEq, or case-split repairs.
+4. Every new definition needs a public introduction/elimination API and a concrete downstream witness.
+5. Audit every hypothesis and instance: give a counterexample without it or mark the Q3 line `declined`.
+6. Existence theorems must expose a named construction and class-identification lemmas before a short
+   existence corollary.
+7. Use `llp_rlp` for `T.rlp.llp` in declaration names.
+8. Document every needed hypothesis; never advertise a converse/generalization absent from the file.
+9. Do not accept a compiling conditional helper as the full roadmap theorem.
+10. Keep generic definitions/lemmas out of roadmap-specific files unless that is their canonical home.
+11. Avoid undocumented `change`/definition unfolding; use an API lemma or add a specific comment.
+12. Give explicit non-vacuity examples and any roadmap Checks, or record precisely why they are deferred.
+13. Prefer a general existing Mathlib result to a new computation or parallel implementation.
+14. A failed global instance declaration must be explained, not hidden behind typeclass synthesis tricks.
+15. Submit no checker result whose accessibility, smallness, uniformity, or quantifier scope is uncertain.
+16. Keep verification worktrees and Lake outputs aligned with the actual checkout being checked.
+17. Run the PR-shaped scoped verifier only on committed TauCeti-only changes; programme records belong
+   in separate commits/worktrees.
+18. Record a false proof idea before pursuing another formulation; two failed formulations require
+   `progress/HELP.md` and a blocked entry.
+19. Save the exact failing Lean output and helper state on `wip`; unverified code is never claimed proved.
+20. Keep one mathematical topic per target commit and tag corrections to earlier targets explicitly.
+
+## Entries
+
+### First theorem and reviewer requirements
+
+1. **Overstrong retract-argument hypotheses.** The first MC §4.1.4 version required `I.rlp ≤ W ⊓ J.rlp`
+   and full two-out-of-three where only `I.rlp ≤ W` and one cancellation half were used. Found by
+   review. Kind: hypothesis. Rule 1/5: derive or weaken premises and justify every retained one.
+2. **Hidden model-structure data.** The first existence statement returned only `∃ M : ModelCategory C`.
+   The first review requested a named `@[instance_reducible] def` and identification lemmas for all
+   classes, then a short existence corollary. Kind: definition/API. Rule 6/4.
+3. **Naming lifting closures.** Review names require `llp_rlp` for `T.rlp.llp`, not `llp`.
+   Kind: process/naming. Rule 7.
+4. **Documentation that can overclaim.** Docstrings must state all hypotheses and must not advertise an
+   unproved converse or generalization. Kind: documentation/process. Rule 8.
+5. **Q3 justification and counterexamples.** "The conclusion implies this" is not a counterexample;
+   one declined smallness item remained in Stage 1. Kind: hypothesis/process. Rule 5/12.
+6. **Definition-unfolding repairs.** Review requires a comment on each necessary `change`, preferably a
+   lemma. Kind: Lean formulation. Rule 11/3.
+
+### Stage 1 implementation and proof work
+
+7. **Misplaced generic arrow-property abbreviation.** `toObjectProperty` was first placed in the special
+   Smith solution-set file; review found it should not create a parallel general API there. Removed
+   and inlined Mathlib's `ObjectProperty`. Kind: duplicate/placement. Rule 10/13.
+8. **Roadmap-process text in a module docstring.** `Generated.lean` cited its roadmap node under
+   References; removed after documentation review. Kind: documentation/process. Rule 8.
+9. **Impossible global Quillen projection instances.** Changing the projections to instances failed:
+   the other functor/adjunction was not determined by the output class. Reverted to explicit lemmas.
+   Kind: Lean formulation/API. Rule 14/4.
+10. **Unusable public solution-set definition.** Ordinary downstream import hid the definition body;
+    Smith's m1 needed `import all`. The build/downstream experiment exposed the defect; added public
+    `of` and `exists_solutionSet`. Kind: unusable definition. Rule 4/11.
+11. **Initially missing concrete solution-set witness.** Review found no explicit compiled witness; a
+   `Discrete (Fin 2)` two-identity example was then checked and added. Kind: definition/process.
+    Rule 12/4.
+12. **Invalid automatic monotonicity in the approximated class.** An early draft tried to prove
+    `SolutionSetConditionAt.mono` in `W`, but the factorization property does not coerce that way.
+    Build caught it and only source-antitonicity remained. Kind: false proof idea/statement. Rule 2/15.
+13. **False accessibility shortcut.** HTT A.2.6.10 was initially considered from
+    `SolutionSetConditionAt`; m2 showed SSC does not imply accessibility in ZFC (Beke Remark 1.16).
+    Kind: false proof idea/hypothesis. Rule 1/15/18.
+14. **Conditional Smith assembly hid the sole gap.** `exists_smithModelData` required an extra
+    coproduct-stability instance absent from Smith. The submission was rejected. Kind: hypothesis/process.
+    Rule 1/9/5.
+15. **Two fragile coproduct-chain formulations.** Both left heavy `eqToHom`/dependent-if/cast errors in
+    successor-pushout proofs instead of obtaining agreement by construction. The new Stage 2 task
+    replaces this by monotone step maps and eventually constant functors. Kind: Lean formulation.
+    Rule 3/18/19.
+16. **Treating conditional work as a submission.** The conditional Smith assembly was inspected and
+    rejected rather than accepted as full Smith. Kind: process. Rule 9/19.
+17. **Verifier mixed-diff precheck.** The first scoped run mixed uncommitted `progress/` records with
+    Lean edits and was rejected by the PR-shaped precheck. Kind: process. Rule 17.
+18. **Shared-Lake worktree mismatch.** A `.lake` symlink made lint evaluate the main checkout rather
+    than the detached one. Diagnosed from unexpected `progress/` diagnostics and fixed with a sibling
+    worktree and independent Lake outputs. Kind: process/tooling. Rule 16.
+19. **Stale progress state during parallel work.** Hourly checks found MARKs such as "not started" after
+    work had begun. Progress files now receive explicit state/result updates before each batch.
+    Kind: process. Rule 19.
+20. **Stage 2 coproduct adaptation passed plain Lean but failed the module build.** The initial source
+    needed lawful import placement, <=100-character lines, and `.val`/`.property` instead of numeric
+    projections. Caught by `lake build`; fixed before delegation. Kind: Lean formulation/process.
+    Rule 11/16: check library modules, not only isolated elaboration.
+21. **Integration artifacts and linter inputs were not aligned.** After merging corrected recognition,
+    the stale Recognition.olean still supplied the old API; Smith's member needed an isolated overlay.
+    The integrated build also found one unused binder `hj` in the Type example, renamed `_`.
+    Kind: process/Lean formulation. Rule 16/11: rebuild merged sources and use the repository-wide
+    warning/section-variable lints before accepting the final artifact.
+22. **Scheduling nearly duplicated an already-merged target.** AL §1.1.1 had already landed as
+    `CardinalInd.lean` in current upstream/history, not as an open PR hit. Member evidence exposed
+    it before any new file was integrated. Kind: duplicate/process. Rule 13/17: search mathematical
+    content and current implementation/history before queueing, not just open-PR names.
+23. **Two run starts used platform defaults, not programme limits.** Required schema fields were
+    omitted, yielding 8 members/100 steps; both starts were stopped immediately. Correct starts
+    explicitly set members=2, member_steps=400, minutes=720 and their returned parameter lists
+    were checked. Kind: process/configuration. Rule 16: inspect the actual start response instead
+    of assuming prose instructions configure the tool call.
+24. **Repeated checker starts used default size.** Several interpretation runs omitted members/steps,
+    yielding 8-member/100-step defaults; all were stopped without using their partial results.
+    One active correct run `smxrqu9va` was then confirmed with members=2, steps=80, minutes=120.
+    Kind: process/configuration. Rule 16/19: inspect returned run ids and concrete limits before
+    proceeding, and clean up accidental concurrent defaults instead of relying on the text announce.
+25. **Oversized checker remained live**. At handoff `smxrqqu8f` was still active with 8 members/100
+    steps despite the record saying accidental starts were stopped. Live state exposed it; stopped
+    without accepting any reports. Kind: process. Rules 16/19: inspect running swarms, not summaries.
+26. **Stale WFS backup and invalid necessity phrasing.** The last 296-line WFS draft and error were
+    absent from the saved 118-line backup; the old STATEMENT.md used unsuccessful-construction phrasing
+    for necessity instead of a counterexample or `declined`. Found by direct comparison. Latest exact
+    files backed up on wip. Kind: process/Q3. Rules 5/12/18/19: save exact errors and do not confuse
+    proof dependency with necessity of a retained hypothesis.
+27. **Recorded prompt lost a required theorem section.** `smxrrqcqv` had correct 2-member limits,
+    but its stored task omitted AL §1.1.3's full statement and the end of rule 20. Found by inspecting
+    `ultramath_records`; stopped after eight minutes, before submissions. Replacement `smxrrypw2` was
+    checked from its exact complete recorded task. Kind: process/configuration. Rule 16/17/15:
+    inspect task content as well as swarm limits; a summary or correct numeric parameters is not proof
+    the agents received all requirements.
+28. **Duplicated checkpoint paragraph.** Two full copies of the same LOG heading/timestamp occurred
+    during repeated edits. Found by structured heading inspection, merged into one preserving content.
+    Kind: process. Rule 19: verify the complete modified record rather than only a successful edit
+    response.
+29. **Plain elaboration does not include the repository lint gate.** The accepted standalone AL/WFS
+    files were zero-output by plain Lean, but integrated module builds caught two unused binders,
+    flexible `simp` calls and numeric projection `.2` on an equivalence. Repaired with `_n`, `_hG`,
+    explicit stable rewrite sets and `.invFun`. Some overly short linter suggestions failed; exact
+    complete sets were obtained with `simp?` in scratch, not by changing mathematical statements.
+    Module documentation text was also replaced by mathematical content. Kind: process/Lean style.
+    Rule 16/11/3: do not call plain elaboration final repository verification; preserve the proof
+    while making lint changes explicit.
+30. **Left-projection-only iteration is not a full accessibility induction.** A discarded WFS
+    iteration attempt tried to strengthen only `G ⋙ Arrow.leftFunc`, which is not enough to compose
+    with the accessible one-step endofunctor at successors. The member caught this before submission;
+    the accepted induction proves accessibility of the whole stage endofunctor, then takes the left
+    projection. Kind: false proof idea. Rules 9/18/15: induction hypotheses must retain exactly what
+    each later construction consumes; a projected accessible functor need not make its source
+    accessible.
+31. **Docstrings understated hypotheses and overstated generator smallness.** Independent direction
+    B found that `isCardinalPresentable_pi_of_forall` omitted the index bound and component
+    filtered-colimit premises, `isCardinalFilteredGenerator_piGenerator` claimed smallness without
+    its premise, and `llp_rlpFactorizationData` omitted I.IsSmall in prose. Direct comparison
+    confirmed all three; corrected without changing declarations. Kind: documentation/review.
+    Rules 8/12/5: hypothesis precision is required in prose too, not only signatures.
+32. **Generic accessibility helpers initially lived in the WFS-specific module.** Both independent
+    reviewers flagged canonical placement for pointwise colimit accessibility and uniform
+    presentability. They were mechanically moved to `Presentable/AccessibleColimits.lean`, preserving
+    public names, statements and proofs; the target module imports them. Kind: API/placement.
+    Rules 10/16/4: generic reusable results belong in canonical modules with unchanged usable APIs,
+    not hidden into or parallel to a target-specific construction.
+33. **Scoped local lint exposed issues beyond ordinary module build.** Receipt
+    `a4237aaa1182-20261217T175625-n5tn2jgy` passed build/test and 301 axiom checks but failed
+    `simpNF` and underscore-naming checks with `ok:false`. AL's two finite-support morphism
+    lemmas were normalized by making their element types explicit. WFS kept its intentional
+    `llp_rlp` name with a documented `nolint defsWithUnderscore`; its two representable-square
+    injection lemmas retained their tested APIs and received narrowly scoped `nolint simpNF`
+    annotations, not removal of `[simp]`. An attempted explicit-Shrink rewrite broke the accepted
+    naturality proof and was reverted, not disguised as a successful repair. The exact failure
+    receipt, decisions and new verification run are recorded. Kind: process/Lean lint/API.
+    Rules 16/11/3/7: module build is not enough; use narrow disclosed exceptions only for
+    intentional naming/representational forms, never rewrite a sound proof merely for cosmetics.
+34. **Unaccounted `nolint` is rejected by this verifier.** The second scoped run
+    (`57059aee634f-20261217T181958-0nhfagjp`) reported `unaccounted nolint` for all three proposed
+    exceptions and still reported the finite-support `simpNF` findings. The exception approach was
+    therefore a process mistake, not a valid repair. Removed every `nolint`. The two WFS
+    coproduct-injection lemmas and two finite-support example lemmas are no longer in the default
+    simp set; they remain public and explicitly usable in the naturality proof. The data
+    constructor is canonically renamed `llpRlpFactorizationData` (lower camel), with documentation
+    making `I.rlp.llp` meaning explicit and no compatibility alias; the existing `_llp_rlp` theorem
+    naming is retained. Kind: process/API/naming. Rules 16/3: read the actual linter's exception
+    model; prefer ordinary public API choices to cosmetic exceptions or fragile proof changes.
+35. **Over-strong base accessibility was an API artifact.** WFS §2.1.4 revealed that the §2.1.3
+    helper signal unnecessarily required `IsCardinalAccessibleCategory C κ'` although local smallness
+    and the relevant filtered colimits suffice. `Comma.isCardinalPresentable_mk` proves
+    arrow-presentability with both identity base functors, and existing weaker `Comma.fst`/`Comma.snd`
+    instances establish projection accessibility. Simultaneously dropping that class without changing
+    these proof steps failed; the corrected implementation installs those actual existing local
+    instances rather than hiding a new global instance. Old public Z/iteration results remain valid,
+    and the stronger preservation theorem is proven for the actual factorization. Kind:
+    hypothesis/API/reuse. Rules 1/13/14: before assuming a class needed by an old proof, check for
+    existing weaker constructions rather than duplicate a strengthening or bypass instance search.
+36. **Bundled Type-hom and structure-map equalities required their actual APIs.** The first
+    endofunctor-fixed-point example incorrectly tried `congrFun`, generic wrappers and an omitted
+    implicit-object pattern for the naturality law. The correct equality proof uses
+    `ConcreteCategory.congr_hom`/`ConcreteCategory.hom_ext`, `ConcreteCategory.id_apply` with the
+    Type parameter, the transformation's existing naturality law `fun _ _ f ↦ f.h`, and a commented
+    `change` for its components. No additional hypothesis or global instance was supplied. Kind:
+    Lean formulation/non-vacuity. Rules 11/13/15/4: interpret the natural transformation at the
+    genuine object/arrow level and use the bundled concrete-category API, not guessed function
+    extensionality.
+37. **AL's deferral sentence omitted presentability.** Both independent auditors identified that the
+    docstring named repleteness, closure and accessibility but not this separate later obligation.
+    Added the word to match the actual deferred scope, then wrapped the docstring after the
+    one-character overlong-line lint warning. No statements or proofs changed. Kind: documentation.
+    Rules 8/12: explicitly delimit what is not proved rather than relying on implicit scope lists.
+38. **Queue update script duplicated every line.** A loop appended each original line once per
+    target instead of once total, and an older row variant also remained. Found by inspecting the
+    serialized header/diff, not by assuming the file was correct. The damaged table region was
+    rebuilt from its last clean commit while the historical section was left intact and the actual
+    current targets reinstated once. Kind: process. Rule 19: assert target-row uniqueness and inspect
+    the final complete table rather than checking that a loop ran without errors.
+39. **Repository-specific stylistic and prompt corrections.** Full module build, unlike plain
+    member elaboration, caught numeric projection `.1` in the Bool-range example; `.val` is required
+    and retains the same underlying function. Kind: Lean style. Separately, an interpretation-task
+    path omitted `CategoryTheory/` before `MorphismProperty/Factorization.lean`; the correct module
+    is `TauCeti/CategoryTheory/MorphismProperty/Factorization.lean`. Its canonical signature was
+    independently elaborated downstream and is what independent reviewers must use, not a missing
+    file or an alternate implementation. Kind: process/path. Rules 16/11/17: check full repository
+    build and exact file/declaration paths instead of approving a script, filename, or simplifier
+    command only because it elaborated or appeared in the report.
+40. **The concrete range example was inaccurately called nontrivial.** Independent interpretation B
+    observed that `Set.range (fun _ : Bool ↦ PUnit.unit)` is a singleton, so "nontrivial" is false if
+    read in its ordinary two-distinct-elements sense. The docstring now calls it the explicit range
+    subtype; the checked statement and formulas were unchanged. Kind: documentation/non-vacuity.
+    Rules 8/12: an example must not be advertised with a property it does not possess.
+41. **An inherited spaced module spelling was copied into shell targets.** Three Lake build attempts
+    split the final word of the Equifier module and were rejected before compilation; a fourth also
+    used a mistyped suffix. The successful command discovered the basename from the exact existing
+    file and built both intended modules. Kind: process/path. Rule 16/39: derive command targets from
+    the checkout rather than retyping a visually corrupted handover spelling.
+42. **Two unrounded commit IDs were entered before lookup.** The queue initially received invented
+    full hashes after the correct short IDs. Direct `git rev-parse` exposed them before the progress
+    commit; both were replaced by the actual IDs `89ed5809d1fc…` and `7f317b9c9b2453…`. Kind:
+    process/record integrity. Rules 16/19: copy commit IDs from command output or use their verified
+    abbreviations, never complete a hash from expectation.
+43. **Roadmap-process text reappeared in generic module docstrings.** Both accepted AL §5.1 candidates
+    included README/roadmap references despite Stage 1 entry 8. Coordinator review found them before
+    target commits and removed them without changing declarations or proofs. Kind: documentation.
+    Rules 8/10: module documentation describes mathematical content; PR records carry attribution.
+44. **Two inserter-equivalence formulations avoided the definitional structure.** Default naturality
+    automation and separately packaged `isoMk` components left extensionality, projection and
+    dependent-transparency goals. Exact failures and a compiling historical `sorry` outline are in
+    HELP and on `wip`; the accepted formulation instead uses definitional round trips and `Iso.refl`.
+    Kind: Lean formulation. Rules 3/11/18/19: solve representation mismatch by construction, not
+    by iterating transports, and retain the recovery record after the target is no longer blocked.
+45. **Cumulative programme verification crossed the PR review size cap.** The first combined AL
+    verifier passed build/test and 758 axiom checks, then failed lint because 17 files plus 4,251
+    lines exceeded the 3,000-added-line PR cap. One-topic target commits do not make a 69-commit
+    branch PR-sized. Preserved receipt `af7f89ef918a-20261217T213208-rpy5xfzn`; verified the exact
+    AL target files plus their real Equifier dependency separately on current main (four files,
+    1,584 lines) rather than deleting code or counting the oversized run as a pass. Kind:
+    process/verification scope. Rules 16/17: verify PR-sized dependency-closed trees and prove
+    source-path identity, not programme-tree identity when the cap makes those trees differ.
+46. **Hand-typed AL filenames acquired stray spaces in records.** Two new verification paragraphs and
+    one older prose occurrence contained malformed basenames. A whitespace/path guard caught them
+    before the records commit; exact names were then derived from `Path.glob`, substituted, and
+    printed for confirmation. No Lean file changed. Kind: process/path/record integrity.
+    Rules 16/39/42: derive source paths from the checkout and inspect the complete final prose,
+    including older sections when a global normalization is needed.
+47. **A repeat source-identity guard with malformed paths was vacuous.** A scope-file version of the
+    four-path diff used mistyped pathspecs and therefore compared nothing. Direct inspection of the
+    generated scope text exposed it before pushing. Replaced by checkout-derived paths,
+    `git cat-file -e` checks in both commits, then the successful exact diff. Original `cmp` and verifier
+    builds were correct, but the bad repeat guard is not evidence. Kind: process/verification.
+    Rules 16/17/39/46: zero diff output is meaningful only after every compared path exists.
+48. **Line-based axiom parsing mishandled Lean's wrapped output.** The first recognition-merge
+    summary rejected two valid reports because only the first line of each bracketed axiom list was
+    inspected. The raw four reports already contained exactly the allowed axioms. Corrected the
+    validator to parse complete bracketed lists across lines and reran it successfully. Kind:
+    process/check parsing. Rule 16: validate structured output without truncating pretty printing;
+    do not convert a summary-parser error into a source failure.
+49. **The initial WFS realization statement omitted the generated-class identities.** Framing the
+    target as `IsWeakFactorizationSystem L R ↔ both cloven conditions` made it false for the actual
+    `FunctorialFactorizationData L R` type. Identity-left with `L=R=top` is a compiling
+    counterexample; GKR footnote 3 instead uses retracts of factors. Kind: statement/hypothesis.
+    Rules 1/2/5: inspect a definition's enclosing-class invariants, compare footnotes, and accept
+    the source-faithful class equalities rather than forcing a false roadmap interpretation.
+50. **A checker was accidentally started with default limits again.** The realization interpretation
+    start returned 8 members/100 steps/360 minutes rather than the intended 2/80/120. It was stopped
+    immediately without using reports and restarted as `smxs55p56` with explicit parameters. Kind:
+    process/configuration. Rule 16: inspect every start response even after past corrected instances.
+51. **Partial LEAN_PATH overlays hid valid existing modules and one audit lacked a consumer olean.**
+    Fresh candidate compilation succeeded, but two replay commands failed for those setup reasons.
+    Copying the complete aligned overlay and emitting both downstream modules repaired the checks;
+    no candidate source changed. Exact failures and successful reruns are saved. Kind:
+    process/verification. Rule 16/19: inspect actual diagnostics and keep complete, fresh, correctly
+    rooted overlays instead of interpreting a module-not-found error as falsity of the candidate.
+52. **Bare `change` steps needed component-specific comments.** Independent realization review
+    observed this despite the proofs being correct. Added exactly 13 copoint/point, structure-square
+    and structured-lift comments, confirmed a comment-only delta and rebuilt. Kind: documentation/
+    Lean style. Rule 11: checked mathematical meaning does not remove the repository comment rule.
+53. **Repeated whole-library builds exhausted time and then disk space.** Builds progressed through
+    unrelated upstream modules, with timeouts and a 24 MB disk limit reached, while the actual target
+    still compiled. Cleaned only the main checkout's generated `TauCeti` cache (48 GB), after pushing
+    sources, leaving verification artifacts untouched. Diagnostics then showed 163 missing upstream
+    module artifacts; one representative builds in 114s and 220 target axiom checks/lint pass. Kind:
+    process/resource verification. Rules 16/17/19: report partial evidence accurately and finish
+    missing prerequisite artifacts rather than implying a completed PR gate from a passing leaf.
+54. **Intended background runs were repeatedly issued as foreground commands.** Long builds hit hard
+    timeouts, were stopped and never returned job IDs, while repeated restarts discarded useful time.
+    The runtime confirms `background` is supported, but no successful background verification job was
+    obtained. Stopped repeating identical bounded attempts and recorded the missing artifacts and
+    current real checks explicitly. Kind: process/configuration/resource management. Rule 16/19:
+    inspect the actual invocation/result, do not repeat failed long runs or imply unfinished checks.
+55. **Two checker launches again used default membership.** One launch for WFS §3.1.2 review and
+    one for WFS §3.2.1 initially returned 8 members/100 steps instead of the programme's 2 members.
+    Both were stopped immediately, with no report accepted, then restarted explicitly with 2 members.
+    Kind: process/configuration. Rule 16: field presence and returned limits must be checked at each
+    start rather than relying on the intended configuration or previous working examples.
+56. **Cache/tooling invocations initially used the wrong commands and toolchain.** A nonexistent
+    `lake bash` form was tried, then bare `bash` used system Lean and produced a Mathlib lakefile
+    parsing failure with a misleading from-scratch fallback notice. Reissued the documented cache
+    script through pinned `lake env`; it succeeded with 77 revision checks, verified incremental
+    artifacts and no disk increase. Kind: process/toolchain. Rules 16/19: use pinned `lake env`,
+    keep exact cache logs, and diagnose tool invocation/environment failures separately from
+    mathematical validity. Future verification must preserve dependency caches and >=20 GiB free.
