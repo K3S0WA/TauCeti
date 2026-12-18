@@ -55,7 +55,25 @@ TauCetiRoadmap issue **#7256** is this programme's own claim, made by **K3S0WA**
 ownership confirmation, not a collision. Other people's claims and implementations must still be
 checked normally before selecting a target.
 
-## 6. Roadmaps A and B
+## 6. Review lessons from recognition rounds 1 and 2
+
+1. **Never repeat a proof.** If two declarations need the same argument, state it once as a lemma.
+2. **Do not add a public lemma that only rewrites with one Mathlib lemma** (for example
+   `rw [← h, fibrations_llp]`); use the Mathlib lemma at the point of use instead.
+3. **A main or existence theorem states every conclusion promised by its docstring.**
+4. **Do not import what another import already supplies.** Verify an import removal by compiling.
+5. **Naming follows Mathlib:** `llp_rlp` means `T.rlp.llp`, as in `le_llp_rlp : T ≤ T.rlp.llp`.
+   Do not rename these to `rlp_llp`.
+6. **Expose named data, then derive existence.** Docstrings state every required hypothesis and every
+   proved conclusion; explain proof steps and never advertise an unproved converse or generalization.
+
+Check every proposed `pr/` branch against these rules **before** adding it to
+`progress/SUBMISSIONS.md`. Already-listed branches remain immutable, including after this checklist
+is strengthened, unless `claude-notes/NOTES.md` explicitly requests a change. Findings against them
+must be reported, not silently patched. For the generic `T.rlp.llp`/`T.rlp` result, keep exactly one
+proof and call the shared `isWeakFactorizationSystem_llp_rlp`; do not keep duplicate aliases for it.
+
+## 7. Roadmaps A and B
 
 Roadmap A is `ModelCategoryTheory` and keeps priority. Roadmap B is `GeometricTopology` at
 https://github.com/TauCetiProject/TauCetiRoadmap, in `TauCetiRoadmap/GeometricTopology`, Layers 1

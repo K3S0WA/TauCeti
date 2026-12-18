@@ -293,7 +293,8 @@ private theorem exists_smithModelCategory :
       @cofibrations _ _ M.categoryWithCofibrations = I.rlp.llp ∧
       @fibrations _ _ M.categoryWithFibrations = J.rlp ∧
       @trivialCofibrations _ _ M.categoryWithCofibrations M.categoryWithWeakEquivalences =
-        J.rlp.llp := by
+        J.rlp.llp ∧
+      @trivialFibrations _ _ M.categoryWithFibrations M.categoryWithWeakEquivalences = I.rlp := by
   let _ : HasSmallObjectArgument.{w} I := hasSmallObjectArgument_of_isLocallyPresentable I
   let _ : HasSmallObjectArgument.{w} J := hasSmallObjectArgument_of_isLocallyPresentable J
   let _ : IsStableUnderCoproducts.{w} (I.rlp.llp ⊓ W) :=
@@ -341,23 +342,14 @@ lemma trivialCofibrations_smithModelCategory :
       (smithModelCategory W I J hI hJ hd).categoryWithWeakEquivalences =
         I.rlp.llp ⊓ W := by
   let _ : HasSmallObjectArgument.{w} J := hasSmallObjectArgument_of_isLocallyPresentable J
-  exact (exists_smithModelCategory W I J hI hJ hd).choose_spec.2.2.2.trans
+  exact (exists_smithModelCategory W I J hI hJ hd).choose_spec.2.2.2.1.trans
     (llp_rlp_eq_inf_of_isDenseBetween W I J hJ hd)
 
 /-- The trivial fibrations of Smith's model structure are `I.rlp`. -/
 lemma trivialFibrations_smithModelCategory :
     @trivialFibrations _ _ (smithModelCategory W I J hI hJ hd).categoryWithFibrations
-      (smithModelCategory W I J hI hJ hd).categoryWithWeakEquivalences = I.rlp := by
-  have hF := (exists_smithModelCategory W I J hI hJ hd).choose_spec.2.2.1
-  have hW := (exists_smithModelCategory W I J hI hJ hd).choose_spec.1
-  -- Expand the standard intersection defining trivial fibrations for this chosen structure.
-  change @fibrations _ _ (smithModelCategory W I J hI hJ hd).categoryWithFibrations ⊓
-    @weakEquivalences _ _ (smithModelCategory W I J hI hJ hd).categoryWithWeakEquivalences =
-      I.rlp
-  rw [hF, hW, inf_comm]
-  refine le_antisymm (inf_rlp_le_rlp_of_isDenseBetween hd) (le_inf hI ?_)
-  have h := antitone_rlp (hJ.trans inf_le_left)
-  simpa only [rlp_llp_rlp] using (h : I.rlp.llp.rlp ≤ J.rlp)
+      (smithModelCategory W I J hI hJ hd).categoryWithWeakEquivalences = I.rlp :=
+  (exists_smithModelCategory W I J hI hJ hd).choose_spec.2.2.2.2
 
 end SmithModelCategory
 

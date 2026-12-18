@@ -5,7 +5,6 @@ Authors: The Tau Ceti contributors
 -/
 module
 
-public import Mathlib.CategoryTheory.MorphismProperty.WeakFactorizationSystem
 public import Mathlib.CategoryTheory.Presentable.Comma
 public import Mathlib.CategoryTheory.Presentable.Type
 public import TauCeti.CategoryTheory.SmallObject.AccessibleFactorization
@@ -110,7 +109,7 @@ theorem isAccessibleWFS_of_isSmall [IsLocallyPresentable.{w} C] (I : MorphismPro
   let _ : HasSmallObjectArgument.{w} I :=
     hasSmallObjectArgument_of_isLocallyPresentable I
   exact IsAccessibleWFS.mk inferInstance
-    (isWeakFactorizationSystem_of_hasSmallObjectArgument I)
+    (isWeakFactorizationSystem_llp_rlp I)
     (exists_llp_rlpFactorizationData_isAccessibleZ I)
 
 /-- The non-empty singleton family given by the empty-to-singleton map generates an accessible
