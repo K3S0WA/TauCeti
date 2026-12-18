@@ -1,6 +1,6 @@
 # Submission branches
 
-Updated: 2026-12-18T17:19:46Z
+Updated: 2026-12-18T17:31:04Z
 
 Each listed branch starts from current upstream main and contains only its section's Lean files and necessary
 unmerged helpers. Requirements checked here: TauCeti/-only diff, at most 3000 added lines, at most
@@ -53,4 +53,21 @@ others. Only targets whose statements need nothing outside upstream main are eli
   cache-tauceti (35s), build (37s), test (39s), lint (171s). 418 declarations, 0 axiom violations;
   73,924 module-system declarations. Receipt id
   `852a2192c1c3-20261218T171209-pluj8k_b`.
+- **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
+
+### `pr/accessible-limits`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; AccessibleLimits §1.1.2–§1.1.3.
+- **Upstream base:** `7c1dc625ec854d7320fc94edbe033635cfcdffe3` (newest main at preparation).
+- **Branch head:** `1c03d2e5afb871f37a3f1c2c7b86850fe83b92c6`.
+- **Files:**
+  - `TauCeti/CategoryTheory/Presentable/OrdinalChains.lean`;
+  - `TauCeti/CategoryTheory/Presentable/Pi.lean`.
+- **Added lines:** 410 (59 + 351); every new file below 1,250 lines; no #59133 dependency.
+- **Receipt:** [pr-accessible-limits-receipt.json](checks/pr-accessible-limits-receipt.json),
+  [full log](checks/pr-accessible-limits-verify.log).
+- **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: precheck, cache-mathlib (5s),
+  cache-tauceti (34s), build (37s), test (39s), lint (193s). 43 declarations, 0 axiom violations;
+  73,922 module-system declarations. Receipt id
+  `1c03d2e5afb8-20261218T172039-hbt0vamb`.
 - **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
