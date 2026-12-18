@@ -1920,3 +1920,62 @@ still absent. Run `smxtjc31z` has two Kimi members at 200 steps/360 minutes, one
 existence/cofibrant characterization/absolute postcomposition and one for genuine right/fibrant
 duals with correct unit orientation. It consumes the accepted Brown and existing generic
 postcomposition APIs rather than duplicating them. No candidate is accepted yet.
+
+## MC §1.1.2 scoped verification and statement audits — 2026-12-18T22:49:00Z
+
+`smxtjc31z` ended with the corrected right-derived candidate accepted. The left candidate's three
+public statements all compiled, but repeated the Brown-to-Derives construction exactly three times.
+After the rejection its member model budget was spent, so no accepted second left solution is claimed.
+The coordinator extracted one private common left covariance input while preserving the complete
+public signature text and examples. Final left source is 140 lines, SHA256 `eea4ea50...`, commit
+`7a02a0710c6329576d72019154ec13e1d3c121a1`; exact source/build/consumer/signature-axiom replay passed.
+The corrected right has 108 lines, SHA256 `f7f3714e55...` and one private helper; m2 resubmitted and was
+accepted after exact rerun, giving canonical `4c25b118a5a8a0d214b6c50319e401dc3ff0b694`.
+
+The [full receipt](checks/mc-1.1.2-receipt.json), parsed by the actual receipt path in the verify log,
+is `72c3f5662cc7-20261218T222056-nx9yf_04`. The four real dependency modules are Brown, Quillen,
+LeftDerived and RightDerived (generic Derives is already on upstream). Numstat against base
+`1d6a8ac64b...` gives exactly four files/779 additions. Head `72c3f5662cc7f0daf56faa01c7feb336b7a75a40`
+has identical full paths to the final canonical right target HEAD. All six steps pass and 64 compiled
+declarations have zero local axiom violations. There is no omitted Brown/Quillen closure and no cap
+workaround. This is scoped local verification, not upstream CI. Its invocation was foreground despite
+intended background scheduling; the actual result, not a phantom job id, is recorded.
+
+Independent left/right source-fidelity run `smxtk7f5c` was explicitly confirmed as two members at
+80 steps/120 minutes. Correctly trimmed metadata aside, its reports retain exact source hashes and all
+Q2/Q3 qualifications. Both were accepted after coordinator reading and comparing their entire proof
+and test reconstructions. They confirm actual total left/right derived functor existence, objectwise
+iso criteria, real derived pairs and exact composition/unit direction; they also identify the genuine
+TauCeti arbitrary-postcomposition lemmas with no invented adjoint assumption. The left report confirms
+all three Suggested statements by whitespace-normalized direct comparison while preserving independent
+universes; the right explicitly limits its example-check to an external unitor-based identity/Q consumer
+and preserves two failed scratch formulations. These are separate semantics reviews, not extra build
+receipts. See [left](checks/mc-1.1.2-interpretation-left.md) and
+[right](checks/mc-1.1.2-interpretation-right.md) reports. MC §1.1.2 is now statement checked as well
+as fully scoped-verified.
+
+The earlier oversized semantic launch `smxtk65jh` was stopped before use of any results. Exactly three
+subsequent default-sized §1.1.3 proof starts—`smxtkwie4`, `smxtkyx10`, `smxtl29yx`—were likewise
+stopped without candidate evaluation or reuse; correcting prose about their count did not result in a
+fourth target. Only the correctly configured `smxtl5fsq` at 2/200/360 is used for the new target. Both
+history and all repetition-of-proof findings stay documented, not replaced by a blanket pass claim.
+
+## Start of MC §1.1.3 and direct upstream-path check — same checkpoint
+
+Current upstream advanced to `7a603b651c9a479a9839139808a5c656b18f7cfd`. The live totalLeftDerived/
+composition PR searches were complete zero, no area worker lease is present, and #7256 remains own
+claim. A compare endpoint returned 100 commits and exactly 300 files (a cap); its initial lack of
+ModelCategory hits is not used as an exhaustive verdict. Direct API checks find no
+TauCeti/AlgebraicTopology/ModelCategory directory at this head, while generic Derives, lean-toolchain,
+lake-manifest and lakefile blobs exactly match prior validated base. Old receipts remain correctly
+attached to their own base and seed files; this is a future-target scope check, not retroactive CI.
+
+`progress/checks/mc-1.1.3-start-search.json` and `-upstream-path-audit.json` archive the bounded fresh
+searches and exact path/blob checks. Current proof run `smxtl5fsq` uses the self-contained 25-line
+brief `.scratch/mc-1.1.3-proof-brief.md`, created after several numeric-field configuration mistakes.
+The source keeps BOTH cofibrant-object preservation and restricted trivial-cofibration preservation on
+F and F' rather than inserting a stronger Quillen class. It requires a named left component counit
+`LF'.map (α.app X) ≫ α'.app (F.obj X)`, the full derived-pair theorem and a canonical-total specialist;
+the genuine right dual retains the β unit orientation and cannot replace the required left theorem.
+No accepted candidate exists for this new phase yet and no claim is made that §1.2.1, §2.1.3, or blocked
+§5.1.3 has been solved. The older immutable pr/ branches remain untouched.

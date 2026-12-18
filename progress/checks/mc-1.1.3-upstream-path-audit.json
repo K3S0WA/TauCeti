@@ -1,0 +1,44 @@
+{
+  "head": "7a603b651c9a479a9839139808a5c656b18f7cfd",
+  "base": "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+  "compare_status": "ahead",
+  "compare_ahead_by": 100,
+  "returned_files": 300,
+  "file_page_capped_note": "The compare returned 300 files. Its zero model-category hits are not globally exhaustive. Direct path probes supplement it; no error is counted as absence unless precisely diagnosed.",
+  "path_checks": [
+    {
+      "path": "TauCeti/AlgebraicTopology/ModelCategory",
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    {
+      "path": "TauCeti/CategoryTheory/Localization/DerivabilityStructure/Derives.lean",
+      "kind": "file",
+      "sha": "4a30e665b55c18d6b3f2bc00fe2aff6d66ad5da0",
+      "base_sha": "4a30e665b55c18d6b3f2bc00fe2aff6d66ad5da0",
+      "size": 9983,
+      "download_url": "https://raw.githubusercontent.com/TauCetiProject/TauCeti/7a603b651c9a479a9839139808a5c656b18f7cfd/TauCeti/CategoryTheory/Localization/DerivabilityStructure/Derives.lean"
+    },
+    {
+      "path": "lean-toolchain",
+      "kind": "file",
+      "sha": "27eb7cb9b55fe3ff08f63f01d77c471703db8820",
+      "base_sha": "27eb7cb9b55fe3ff08f63f01d77c471703db8820",
+      "size": 25,
+      "contents": "leanprover/lean4:v4.37.0\n"
+    },
+    {
+      "path": "lake-manifest.json",
+      "kind": "file",
+      "sha": "54249203cc73ac1a975f7cf9376cef305c14fe3a",
+      "base_sha": "54249203cc73ac1a975f7cf9376cef305c14fe3a",
+      "size": 3190
+    },
+    {
+      "path": "lakefile.toml",
+      "kind": "file",
+      "sha": "d02d93374b52c5ed7349302d81bf53b48b5a5586",
+      "base_sha": "d02d93374b52c5ed7349302d81bf53b48b5a5586",
+      "size": 5114
+    }
+  ]
+}

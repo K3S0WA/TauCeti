@@ -1,0 +1,59 @@
+=== left-derived canonical build ===
+✔ [2151/2156] Unpacked TauCeti.CategoryTheory.Localization.DerivabilityStructure.Derives
+✔ [2153/2156] Built TauCeti.AlgebraicTopology.ModelCategory.Quillen (549ms)
+✔ [2155/2156] Built TauCeti.AlgebraicTopology.ModelCategory.LeftDerived (424ms)
+Build completed successfully (2156 jobs).
+=== left-derived ordinary-import consumer ===
+=== left-derived signature and axiom audit ===
+@hasLeftDerivedFunctor_of_isLeftQuillen : ∀ {C : Type u_4} [inst : Category.{u_1, u_4} C] [inst_1 : ModelCategory C]
+  {D : Type u_5} [inst_2 : Category.{u_2, u_5} D] [inst_3 : ModelCategory D] (F : C ⥤ D) [IsLeftQuillen F]
+  {H : Type u_6} [inst_5 : Category.{u_3, u_6} H] (L : D ⥤ H) [L.IsLocalization (weakEquivalences D)],
+  (F ⋙ L).HasLeftDerivedFunctor (weakEquivalences C)
+@isLeftDerivedFunctor_iff_isIso_app_of_isCofibrant : ∀ {C : Type u_5} [inst : Category.{u_1, u_5} C]
+  [inst_1 : ModelCategory C] {D : Type u_6} [inst_2 : Category.{u_2, u_6} D] [inst_3 : ModelCategory D] (F : C ⥤ D)
+  [IsLeftQuillen F] {HC : Type u_7} [inst_5 : Category.{u_3, u_7} HC] {HD : Type u_8} [inst_6 : Category.{u_4, u_8} HD]
+  (LC : C ⥤ HC) [inst_7 : LC.IsLocalization (weakEquivalences C)] (LD : D ⥤ HD) [LD.IsLocalization (weakEquivalences D)]
+  (LF : HC ⥤ HD) (α : LC ⋙ LF ⟶ F ⋙ LD),
+  LF.IsLeftDerivedFunctor α (weakEquivalences C) ↔ ∀ (X : C), IsCofibrant X → IsIso (α.app X)
+@isLeftDerivedFunctor_comp_of_isLeftQuillen : ∀ {C : Type u_6} [inst : Category.{u_1, u_6} C] [inst_1 : ModelCategory C]
+  {D : Type u_7} [inst_2 : Category.{u_2, u_7} D] [inst_3 : ModelCategory D] (F : C ⥤ D) [IsLeftQuillen F]
+  {HC : Type u_8} [inst_5 : Category.{u_3, u_8} HC] {HD : Type u_9} [inst_6 : Category.{u_4, u_9} HD] (LC : C ⥤ HC)
+  [inst_7 : LC.IsLocalization (weakEquivalences C)] (LD : D ⥤ HD) [LD.IsLocalization (weakEquivalences D)]
+  (LF : HC ⥤ HD) (α : LC ⋙ LF ⟶ F ⋙ LD) [LF.IsLeftDerivedFunctor α (weakEquivalences C)] {E : Type u_10}
+  [inst_10 : Category.{u_5, u_10} E] (G : HD ⥤ E),
+  (LF ⋙ G).IsLeftDerivedFunctor ((LC.associator LF G).inv ≫ Functor.whiskerRight α G) (weakEquivalences C)
+'HomotopicalAlgebra.hasLeftDerivedFunctor_of_isLeftQuillen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.isLeftDerivedFunctor_iff_isIso_app_of_isCofibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isLeftDerivedFunctor_comp_of_isLeftQuillen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+=== right-derived canonical build ===
+✔ [2155/2156] Built TauCeti.AlgebraicTopology.ModelCategory.RightDerived (383ms)
+Build completed successfully (2156 jobs).
+=== right-derived ordinary-import consumer ===
+=== right-derived signature and axiom audit ===
+HomotopicalAlgebra.hasRightDerivedFunctor_of_isRightQuillen.{v, v', v'', u, u', u''} {C : Type u} [Category.{v, u} C]
+  [ModelCategory C] {D : Type u'} [Category.{v', u'} D] [ModelCategory D] (G : D ⥤ C) [IsRightQuillen G] {HC : Type u''}
+  [Category.{v'', u''} HC] (LC : C ⥤ HC) [LC.IsLocalization (weakEquivalences C)] :
+  (G ⋙ LC).HasRightDerivedFunctor (weakEquivalences D)
+HomotopicalAlgebra.isRightDerivedFunctor_iff_isIso_app_of_isFibrant.{v, v', v'', v''', u, u', u'', u'''} {C : Type u}
+  [Category.{v, u} C] [ModelCategory C] {D : Type u'} [Category.{v', u'} D] [ModelCategory D] (G : D ⥤ C)
+  [IsRightQuillen G] {HD : Type u''} [Category.{v'', u''} HD] {HC : Type u'''} [Category.{v''', u'''} HC] (LD : D ⥤ HD)
+  [LD.IsLocalization (weakEquivalences D)] (LC : C ⥤ HC) [LC.IsLocalization (weakEquivalences C)] (RG : HD ⥤ HC)
+  (β : G ⋙ LC ⟶ LD ⋙ RG) : RG.IsRightDerivedFunctor β (weakEquivalences D) ↔ ∀ (X : D), IsFibrant X → IsIso (β.app X)
+HomotopicalAlgebra.isRightDerivedFunctor_comp_of_isRightQuillen.{v, v', v'', v''', v₄, u, u', u'', u''', u₄}
+  {C : Type u} [Category.{v, u} C] [ModelCategory C] {D : Type u'} [Category.{v', u'} D] [ModelCategory D] (G : D ⥤ C)
+  [IsRightQuillen G] {HD : Type u''} [Category.{v'', u''} HD] {HC : Type u'''} [Category.{v''', u'''} HC] (LD : D ⥤ HD)
+  [LD.IsLocalization (weakEquivalences D)] (LC : C ⥤ HC) [LC.IsLocalization (weakEquivalences C)] (RG : HD ⥤ HC)
+  (β : G ⋙ LC ⟶ LD ⋙ RG) [RG.IsRightDerivedFunctor β (weakEquivalences D)] {E : Type u₄} [Category.{v₄, u₄} E]
+  (H : HC ⥤ E) :
+  (RG ⋙ H).IsRightDerivedFunctor (Functor.whiskerRight β H ≫ (LD.associator RG H).hom) (weakEquivalences D)
+'HomotopicalAlgebra.hasRightDerivedFunctor_of_isRightQuillen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.isRightDerivedFunctor_iff_isIso_app_of_isFibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isRightDerivedFunctor_comp_of_isRightQuillen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -413,3 +413,41 @@ Run `smxtjc31z` has exactly two Kimi/200-step/360-minute members implementing le
 right/fibrant derived existence, objectwise characterization and absolute postcomposition. The
 left source signatures and right unit/composition direction are fixed explicitly. No acceptance,
 statement check or complete receipt has yet been claimed for this new target.
+
+## MC §1.1.2 derived-functor existence, characterization and absoluteness
+
+The [coordinator review](mc-1.1.2-coordinator-review.md) records one repeated-proof repair on each
+side. The right candidate was returned and accepted after consolidation into one private Brown
+derivability helper. The left candidate compiled but exhausted its member budget after the same
+review finding, and the coordinator performed the corresponding proof-preserving consolidation;
+it is not labelled an accepted second swarm solution. All three exact Suggested left results and
+all three genuine right duals are retained, with actual total existence and correct composition
+unitor/counit directions.
+
+Independent fidelity reports are [left](mc-1.1.2-interpretation-left.md) and
+[right](mc-1.1.2-interpretation-right.md), both accepted in correctly configured `smxtk7f5c`.
+They find no semantic discrepancy, explicitly distinguish source review from compilation and
+preserve Q2/Q3 limitations and corrected scratch failures. The earlier default-sized semantic
+launch was stopped before any result was used. Archived reports have only trailing Markdown
+whitespace normalized; original reports remain in the member area.
+
+The [four-file receipt](mc-1.1.2-receipt.json), [verifier log](mc-1.1.2-verify.log) and
+[canonical replay](mc-1.1.2-replay.log) prove the exact Brown/LeftDerived/Quillen/RightDerived
+scope, 779 additions, on upstream `1d6a8ac64b...` at isolated head `72c3f5662cc7...`. All six steps
+pass, with 64 declarations and zero axiom violations. This includes both real dependencies absent
+upstream, not a falsely singled-out leaf module. These are local scoped checks, not external CI.
+
+## MC §1.1.3 total-derived composition proof start
+
+The [launch search](mc-1.1.3-start-search.json) and [direct upstream path audit](mc-1.1.3-upstream-path-audit.json)
+record current upstream `7a603b651c9a...`, no current ModelCategory directory there, unchanged
+relevant dependency/toolchain blobs, own claim #7256, no area worker lease and complete zero
+searches for total-derived-composition work. The raw 300-file-capped compare is retained in analysis
+scratch and explicitly not treated as an exhaustive tree read.
+
+Run `smxtl5fsq` is the sole proof run used for this target: two Kimi members, 200 steps/360 minutes,
+on left and supporting right composite-derived pairs. Each source functor must preserve both
+co/fibrant objects and restricted trivial maps. Public composite natural transformations must have
+correct component computations and canonical-total corollaries. No accepted candidate or scoped
+receipt exists yet for this new target; preserve its exact source hypotheses rather than forcing
+stronger Quillen data to reuse convenient earlier statements.

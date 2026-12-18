@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-18T22:07:08Z
+Updated: 2026-12-18T22:30:52Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -618,3 +618,26 @@ Updated: 2026-12-18T22:07:08Z
     mathematical content; the untouched member original remains in `.ultramath/smxtipvxa/m2/`.
     Kind: process/editorial. Rule 19: inspect archival artifacts with the ordinary diff checks while
     preserving mathematical text and reporting editorial normalization honestly.
+106. **A first right-derived consolidation guard counted docstrings as proof calls.** It caused an
+    unnecessary failed check although the source had exactly one constructor use. Restricting the
+    check to actual code lines produced the correct one-construction/three-use result, then the
+    source/build/consumer/axiom replay passed. Kind: process/check parsing. Rules 16/19: do not count
+    raw name occurrences in documentation when proving construction uniqueness; inspect declaration
+    content and real source replay.
+107. **The complete derived-functor verifier also ran in the foreground.** It produced and validated
+    a genuine complete passing four-module/779-addition receipt, but this again did not implement the
+    intended background-job scheduling. Kind: process/configuration. Rule 16: preserve tool
+    invocation and scheduling accuracy independently of successful checker output.
+108. **A semantic-audit start omitted explicit members/steps/minutes and started eight members.**
+    `smxtk65jh` returned 8/100/360 rather than the specified 2/80/120. All eight were stopped
+    immediately, and none of their partial work was used. Restart `smxtk7f5c` was explicitly checked
+    at 2/80/120 with the selected Kimi model. Kind: process/configuration. Rules 16/19: inspect the
+    actual start response; text inside the task does not configure numeric tool parameters.
+109. **Three §1.1.3 starts repeated the omitted numeric-parameter configuration.**
+    `smxtkwie4`, `smxtkyx10` and `smxtl29yx` returned 8 members/100 steps/360 minutes and were all
+    stopped before any work was used. The successful restart has a short self-contained brief and
+    numeric fields first, `smxtl5fsq` at 2/200/360. The earlier oversized semantic-audit start
+    `smxtk65jh` is recorded separately in entry 108; it is not counted as a fourth §1.1.3 proof start.
+    These are setup errors, not mathematical failures, and none of the aborted starts is candidate
+    evidence. Kind: process/configuration. Rule 16: use numeric parameters before prose and inspect the
+    actual start response every time; an intended correction is not done until returned limits match.
