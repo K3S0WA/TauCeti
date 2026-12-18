@@ -1,6 +1,6 @@
 # Statement and definition checks
 
-Updated: 2026-12-18T10:45:05+00:00
+Updated: 2026-12-18T10:50:58+00:00
 
 Independent interpretation run `smxresaiq` produced the two reports below without access to the
 roadmap text. Both members explained all nine supplied declaration groups in ordinary mathematical
@@ -175,3 +175,11 @@ These are source and programme-planning records only, not Lean build results, pr
 or independent semantic acceptance of all 144 statements. Unique-ID, field, reference and table
 checks pass; every target still needs its own fresh upstream/PR/Intention audit and exact Lean
 statement verification before implementation or submission.
+
+## WFS §3.2.2 proof-start checks
+
+[Search receipt](wfs-3.2.2-start-search.json): current upstream `29f3df25f8` has no target
+`IsAccessibleWFS`/`isAccessibleWFS_of_isSmall`, and all four fresh exact-name/accessible-WFS PR and
+Intention searches returned zero with `incomplete_results:false`. Proof run `smxsvad41` started with
+2 Kimi members at 200 steps/360 minutes after the GeometricTopology programme checkpoint was pushed.
+This is a launch/conflict check only, not a proof or verification receipt.

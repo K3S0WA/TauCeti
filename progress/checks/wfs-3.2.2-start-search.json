@@ -1,0 +1,31 @@
+{
+  "upstream_main": "29f3df25f8ea30b06c34d3f8eeb97136f1b83b55",
+  "upstream_declaration_search": "no IsAccessibleWFS or isAccessibleWFS_of_isSmall on upstream main",
+  "results": {
+    "prs_target": {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open \"isAccessibleWFS_of_isSmall\"",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    "prs_accessible": {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open IsAccessibleWFS",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    "issues_target": {
+      "query": "repo:TauCetiProject/TauCetiRoadmap is:issue is:open \"isAccessibleWFS_of_isSmall\"",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    "issues_accessible": {
+      "query": "repo:TauCetiProject/TauCetiRoadmap is:issue is:open \"accessible weak factorization\"",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    }
+  },
+  "checked_at": "2026-12-18T10:47Z"
+}

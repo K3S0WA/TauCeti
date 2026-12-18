@@ -1263,3 +1263,20 @@ change touches records only; no Lean proof, pin, cache or CI result is claimed. 
 is mechanical so far: two-format inventory parsing, complete required fields, unique IDs, valid full
 references, valid table boundaries, and a clean `git diff --check`. The temporary generator and raw
 API/source snapshots remain outside tracked files.
+
+## WFS §3.2.2 started after Roadmap B checkpoint — 2026-12-18T10:50:58+00:00
+
+The Roadmap B change was committed and pushed as `629ddf8a29bbd9db30ef1f47939957bd4d0fe1ba`.
+Before starting the next Roadmap A proof, upstream was fetched again and remained
+`29f3df25f8ea30b06c34d3f8eeb97136f1b83b55`; no `IsAccessibleWFS` declaration appeared there.
+Fresh exact-name and accessible-WFS searches returned zero open PRs and zero Intentions, recorded in
+`checks/wfs-3.2.2-start-search.json` with `incomplete_results:false`.
+
+Proof run `smxsvad41` is explicitly **2 members** on `moonshotai/kimi-k3.1-pro`, **200 steps** and
+**360 minutes each**. The two directions are direct named-factorization assembly and existential
+assembly/public Type-w/import/axiom review. The exact source statement and retained smallness/local
+presentability premises are preserved. Proofs must use the accepted §2.1.2/§2.1.3 APIs, expose the
+existing named factorization rather than adding hidden choice, and include a public ordinary-import
+empty-to-unit Type-w corollary. No candidate has been accepted yet. Members are restricted to finite
+focused pinned probes and their own directories; canonical integration, both cache refreshes,
+full/scoped verification and milestones remain coordinator tasks.
