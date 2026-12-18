@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-18T09:09:14+00:00
+Updated: 2026-12-18T09:25:08+00:00
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -311,3 +311,21 @@ Updated: 2026-12-18T09:09:14+00:00
     artifacts and no disk increase. Kind: process/toolchain. Rules 16/19: use pinned `lake env`,
     keep exact cache logs, and diagnose tool invocation/environment failures separately from
     mathematical validity. Future verification must preserve dependency caches and >=20 GiB free.
+59. **Exported concrete-data computations need exposed data declarations.** The first named Type 0
+    factorization test used non-exposed concrete values, so its definitional checks did not export
+    correctly with the strict module visibility rules; the reports also exceeded line limits. Rather
+    than weaken tests, exposed `boolUnitArrow` and `boolUnitFactorization`, and proved direct field
+    computations with ordinary-import warning-critical checks. Kind: definition/API/Lean visibility.
+    Rules 4/11/12: expose meaning-carrying concrete data and recheck downstream use, preserving the
+    original mathematical formulation and max line length.
+
+57. **Second accessible-WFS candidate failed unused-binder lint.** Coordinator reproduction with
+    pinned warning-as-error found `hp` unused in its `IsWeakFactorizationSystem.mk'` proof at line
+    108, despite the report's success claim. The submission was rejected for precisely the scoped
+    `_hp` rename and fresh replay, not accepted on a clean-server log alone. Kind: Lean lint/process.
+    Rule 16: rerun the actual final source and correct residuals before acceptance.
+58. **Accepted accessible-WFS candidate had a 101-column line and roadmap-process doc text.** Direct
+    source review found the overlong docstring and roadmap attribution. They were removed/wrapped
+    before canonical compilation without changing Lean definitions or proofs. Kind: documentation/
+    style. Rules 8/11: independently inspect report assertions against source instead of assuming a
+    verified linter caught presentation issues.

@@ -1181,3 +1181,33 @@ for 12 hours, 3 days and 7 days with cache-first, upstream-milestone, disk and l
 instructions. Full verification before any milestone/submission will merge latest upstream main,
 then run both caches followed by `lake build --iofail`, `lake test` and `lake lint`, with outcomes
 recorded exactly rather than assumed from a cache exit status alone.
+
+## WFS §3.2.1 checked at current main — 2026-12-18T09:48:28+00:00
+
+Both implementations were accepted. The exact definition remains local presentability, a WFS, and
+an existential factorization whose actual `Z` is accessible; there is no supplied F, cardinal bound,
+small class, universal accessibility or stronger AWFS. Chosen `F` and ordinary `FactorizationData`
+have direct public elimination. Identity-left `(isomorphisms, top)` gives the non-vacuous WFS, not
+top/top. Source projection `Arrow.leftFunc` is correctly used instead of an identity endofunctor on
+`Arrow C`. The second candidate was rejected once for unused `hp`, corrected to `_hp`, and passed
+full replay. Both semantic directions accepted, with named Type 0 access and a separately
+construction-checked concrete Bool factorization replacing an over-cautious demand for mandatory
+extra declarations. The added `AccessibleWFSChecks` data makes that witness explicit rather than
+relying on existential choice.
+
+Milestone integration `acb70d630f` merged the newest upstream `29f3df25f8ea30b06c34d3f8eeb97136f1b83b55`
+with no competing declaration or pin conflict. WFS §3.2.1 was then committed as
+`38c25f72eb97dbea96bec167904127cbfce38f76`, after adding exposed concrete data and Type 0/bool
+computation fields. The one-file verification tree has the same exact file. Required cache refreshes
+succeeded: Mathlib had 9,211 files already present; Tau Ceti selected the exact current revision
+with 31 artifacts/two lookups and verified incremental artifacts. No unrelated compilation was
+required, and free space stayed at 47 GiB.
+
+The full manual build/test/lint all passed, followed by standard `verify --no-fetch`, which printed
+**ALL LOCAL CHECKS PASS** on the same tree. Receipt `668a9cde9c30-20261218T094234-7bftz29w` is
+archived as `progress/checks/wfs-3.2.1-receipt.json`: `ok:true`, `complete:true`, `dirty:false`,
+base `29f3df25f8ea...`, head `668a9cde9c3058...`, started 09:42:35 and finished 09:47:41. Build took
+42s, test 38s, lint 186s. Twenty-nine reports on the changed module have zero axiom violations.
+The module-system count is 73,802 modules with no opt-outs, and local-sources passes. This is a
+milestone complete scoped result, separate from earlier non-final focused checks and not external CI
+or upstream review. WFS §3.2.2 is next.

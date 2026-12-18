@@ -124,3 +124,31 @@ and disk exhaustion interrupted one build-output tool call. Only the main checko
 The representative missing upstream module compiled successfully in 114s. Consequently the target
 is proved and statement checked, and these focused checks pass, but the broad build/module-system
 gate still needs an uninterrupted completed run. It is not marked verified or externally reviewed.
+
+## WFS §3.2.1 accessible weak factorization systems
+
+The [literal interpretation](accessible-wfs-interpretation-A.md) and
+[adversarial interpretation](accessible-wfs-interpretation-B.md) independently confirm the exact
+`IsLocallyPresentable ∧ WFS ∧ ∃ F, F.Z.IsAccessible` target, all introduction/elimination APIs,
+identity-left factorization, and `(isomorphisms, top)` WFS. They distinguish the actual
+`Arrow.leftFunc` source projection from an identity endofunctor on arrows. The pseudo-generalization
+from WFS/accessibility to local presentability or to universal accessibility is rejected, with the
+discrete two-object counterexample, and top/top is separately not a WFS on types.
+
+Two implementation candidates were accepted. One initially had unused-binder lint; it was returned
+and passed after its `_hp` correction and replay. The first reviewers initially requested named
+non-vacuity data; exposed `AccessibleWFSChecks.boolUnitArrow` and `boolUnitFactorization` now supply
+a named ordinary factorization, with `isomorphismsTopFactorizationData`, `isWeakFactorizationSystem`,
+middle `Bool`, identity first factor, original second factor, both class proofs and `fac`. The named
+Type 0 accessible WFS theorem is checked too. Nine focused example-data axiom reports, all sixteen
+original API reports and the one-file milestone checks use only the permitted axioms. Non-vacuity is
+encoded in the direct explicit data, not by an arbitrary choice witness.
+
+Final target commit: `38c25f72eb97dbea96bec167904127cbfce38f76`. Upstream
+`29f3df25f8ea30b06c34d3f8eeb97136f1b83b55` was merged as `acb70d630f`; pinned Mathlib cache had
+9,211 files already decompressed, while Tau Ceti artifacts required 31 downloads/two lookups and
+were verified incremental. The complete [receipt](wfs-3.2.1-receipt.json) records **ALL LOCAL
+CHECKS PASS**: precheck, both caches, build (42s), test (38s) and lint (186s). One changed module
+has 29 compiled declarations with zero axiom violations; all 73,802 modules opt into the module
+system and scoped local-sources pass. The isolated file equals the target exactly, and 47 GiB
+remains free. This is current-main scoped local verification, not external CI or reviewer approval.
