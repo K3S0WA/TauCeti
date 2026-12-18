@@ -1,0 +1,16 @@
+scope: scoped: against 1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc
+check-imports: all local imports exist and no forbidden imports in 74478 exact-candidate source(s)
+diff size: +142 / -0 across 1 files against 1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc
+local-sources: PASS
+check-expired-mathlib-shims: 55 tracked files, 0 with available replacements (0 blocking)
+header-style: all 1 TauCeti source file(s) have conforming headers.
+lint-dot-notation: checking the 1 changed module(s) only
+lint-dot-notation: parsed context for 0 Mathlib and 1 TauCeti new source contents
+lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+local-lint: checked 1 changed module(s), 4 declarations; 0 documentation checks; 0 docstring terms; 13 environment linters
+unusedArguments HomotopicalAlgebra.CofibrantObject.localizerMorphism_derives_comp: 2 unused arguments:
+  argument 10: [W_E.HasTwoOutOfThreeProperty]
+  argument 11: [W_E.ContainsIdentities]
+unusedArguments HomotopicalAlgebra.FibrantObject.localizerMorphism_derives_comp: 2 unused arguments:
+  argument 10: [W_E.HasTwoOutOfThreeProperty]
+  argument 11: [W_E.ContainsIdentities]

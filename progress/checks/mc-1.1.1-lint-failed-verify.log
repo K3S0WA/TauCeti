@@ -1,0 +1,26 @@
+verify 666ff3057008 against TauCetiProject/TauCeti main 1d6a8ac64b72: 1 changed file(s); toolchain leanprover/lean4:v4.37.0, Mathlib b19a33db3379
+  cache-mathlib: PASS in 5s
+  cache-tauceti: PASS in 34s
+  build: PASS in 39s
+  test: PASS in 40s
+    scope: scoped: against 1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc
+    local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Brown: checked 4 compiled declaration(s)
+    local-axioms: checked 1 changed module(s), 4 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 74478 TauCeti module(s) opt into the module system.
+  lint: FAIL (1) in 189s — /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/666ff3057008-20261218T213823-oettnorv/lint.log
+    scope: scoped: against 1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc
+    local-sources: PASS
+    check-expired-mathlib-shims: 55 tracked files, 0 with available replacements (0 blocking)
+    header-style: all 1 TauCeti source file(s) have conforming headers.
+    lint-dot-notation: checking the 1 changed module(s) only
+    lint-dot-notation: parsed context for 0 Mathlib and 1 TauCeti new source contents
+    lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+    local-lint: checked 1 changed module(s), 4 declarations; 0 documentation checks; 0 docstring terms; 13 environment linters
+    unusedArguments HomotopicalAlgebra.CofibrantObject.localizerMorphism_derives_comp: 2 unused arguments:
+      argument 10: [W_E.HasTwoOutOfThreeProperty]
+      argument 11: [W_E.ContainsIdentities]
+    unusedArguments HomotopicalAlgebra.FibrantObject.localizerMorphism_derives_comp: 2 unused arguments:
+      argument 10: [W_E.HasTwoOutOfThreeProperty]
+      argument 11: [W_E.ContainsIdentities]
+LOCAL CHECKS FAILED — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/666ff3057008-20261218T213823-oettnorv/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.
