@@ -250,7 +250,7 @@ private lemma isCardinalAccessible_mapArrow {D : Type u₂} [Category.{v₂} D]
     · exact isColimitOfPreserves G (isColimitOfPreserves Arrow.rightFunc hc)⟩ }
 
 private lemma isCardinalAccessible_overZ (F : FunctorialFactorizationData L R) (X : C)
-    (κ : Cardinal.{w}) [Fact κ.IsRegular] [IsCardinalAccessibleCategory C κ]
+    (κ : Cardinal.{w}) [Fact κ.IsRegular]
     [IsCardinalAccessibleCategory (CategoryTheory.Over X) κ]
     [(CategoryTheory.Over.forget X).IsCardinalAccessible κ] [F.Z.IsCardinalAccessible κ] :
     (F.overZ X).IsCardinalAccessible κ := by
@@ -267,7 +267,7 @@ private lemma isCardinalAccessible_overZ (F : FunctorialFactorizationData L R) (
     · exact punitCoconeIsColimit⟩ }
 
 private lemma isCardinalAccessible_underZ (F : FunctorialFactorizationData L R) (X : C)
-    (κ : Cardinal.{w}) [Fact κ.IsRegular] [IsCardinalAccessibleCategory C κ]
+    (κ : Cardinal.{w}) [Fact κ.IsRegular]
     [IsCardinalAccessibleCategory (CategoryTheory.Under X) κ]
     [(CategoryTheory.Under.forget X).IsCardinalAccessible κ] [F.Z.IsCardinalAccessible κ] :
     (F.underZ X).IsCardinalAccessible κ := by
@@ -296,10 +296,9 @@ lemma overFactorizationData_Z_isAccessible [IsAccessibleCategory.{w} C]
     (F : FunctorialFactorizationData L R) (X : C) [F.Z.IsAccessible.{w}] :
     (F.overFactorizationData X).Z.IsAccessible.{w} := by
   change (F.overZ X).IsAccessible.{w}
-  obtain ⟨κ, _, h₁, h₂, _, _, h₄, h₅, _, _⟩ :=
+  obtain ⟨κ, _, h₁, _, _, _, h₄, h₅, _, _⟩ :=
     IsCardinalAccessibleCategory.uniformization_pair (CategoryTheory.Over.forget X) F.Z
   let _ : IsCardinalAccessibleCategory (CategoryTheory.Over X) κ := h₁
-  let _ : IsCardinalAccessibleCategory C κ := h₂
   let _ : (CategoryTheory.Over.forget X).IsCardinalAccessible κ := h₄
   let _ : F.Z.IsCardinalAccessible κ := h₅
   exact ⟨κ, inferInstance, isCardinalAccessible_overZ F X κ⟩
@@ -309,10 +308,9 @@ lemma underFactorizationData_Z_isAccessible [IsAccessibleCategory.{w} C]
     (F : FunctorialFactorizationData L R) (X : C) [F.Z.IsAccessible.{w}] :
     (F.underFactorizationData X).Z.IsAccessible.{w} := by
   change (F.underZ X).IsAccessible.{w}
-  obtain ⟨κ, _, h₁, h₂, _, _, h₄, h₅, _, _⟩ :=
+  obtain ⟨κ, _, h₁, _, _, _, h₄, h₅, _, _⟩ :=
     IsCardinalAccessibleCategory.uniformization_pair (CategoryTheory.Under.forget X) F.Z
   let _ : IsCardinalAccessibleCategory (CategoryTheory.Under X) κ := h₁
-  let _ : IsCardinalAccessibleCategory C κ := h₂
   let _ : (CategoryTheory.Under.forget X).IsCardinalAccessible κ := h₄
   let _ : F.Z.IsCardinalAccessible κ := h₅
   exact ⟨κ, inferInstance, isCardinalAccessible_underZ F X κ⟩
