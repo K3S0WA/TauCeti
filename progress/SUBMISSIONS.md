@@ -144,6 +144,26 @@ others. Only targets whose statements need nothing outside upstream main are eli
   `b4a085da7d62-20261218T185400-k_fdnuao`.
 - **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
 
+### `pr/accessible-products-slices`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §3.2.3 (products, Over and Under).
+- **Upstream base:** `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc`.
+- **Branch head:** `7210ccc39b515ba6718db1bf6bf8d28606bdf6cb`.
+- **Files:** `TauCeti/CategoryTheory/Comma/Pi.lean`,
+  `TauCeti/CategoryTheory/MorphismProperty/Accessible.lean`, `Accessible/Comma.lean`,
+  `Accessible/Pi.lean`, `TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean`,
+  `TauCeti/CategoryTheory/Presentable/Pi.lean`, `SmallObjectArgument.lean`,
+  `TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean`, `WeakFactorizationSystem.lean`.
+  All required helpers are included.
+- **Added lines:** 2,337, below the 3,000 cap; every file is below 1,250 lines.
+- **Receipt:** [pr-accessible-products-slices-receipt.json](checks/pr-accessible-products-slices-receipt.json),
+  [full log](checks/pr-accessible-products-slices-verify.log).
+- **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: cache-mathlib (5s),
+  cache-tauceti (34s), build (34s), test (38s), lint (179s). 323 declarations, 0 axiom violations;
+  74,486 module-system declarations. Receipt id
+  `7210ccc39b51-20261218T190558-0o0vf1g4`.
+- **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
+
 ### `pr/solution-set-condition`
 
 - **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §4.2.1.
