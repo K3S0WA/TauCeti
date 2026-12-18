@@ -6,8 +6,6 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.MorphismProperty.Realization
-public import TauCeti.CategoryTheory.Presentable.AlgebraEquifiers
-public import TauCeti.CategoryTheory.Inserter.Algebra
 
 /-!
 # Cloven maps for a functorial factorization
@@ -23,9 +21,7 @@ The public constructors use exactly the cloven-map equations. A left structure i
 laws are construction details, not additional mathematical inputs. The projection laws are the
 corresponding eliminators. No weak-factorization-system or accessibility hypothesis is used.
 
-Both categories are also compared, strictly over `Arrow C`, with the existing endofunctor
-inserters and pointed/copointed equifiers. The canonical structured lift and its two triangle
-laws are exposed for cloven objects.
+The canonical structured lift and its two triangle laws are exposed for cloven objects.
 
 ## Main definitions
 
@@ -121,68 +117,6 @@ lemma forget_obj (F : FunctorialFactorizationData L R) (A : ClovL F) :
 @[simp]
 lemma forget_map (F : FunctorialFactorizationData L R) {A B : ClovL F} (φ : A ⟶ B) :
     (forget F).map φ = φ.f := rfl
-
-/-- Forget the copoint equation, retaining the underlying endofunctor coalgebra. -/
-def toEndofunctorCoalgebra (F : FunctorialFactorizationData L R) :
-    ClovL F ⥤ Endofunctor.Coalgebra F.lFun where
-  obj A := { V := A.obj, str := A.str }
-  map φ := { f := φ.f, h := φ.comm }
-
-/-- Forgetting the copoint equation is strictly compatible with both forgetful functors. -/
-lemma toEndofunctorCoalgebra_comp_forget (F : FunctorialFactorizationData L R) :
-    toEndofunctorCoalgebra F ⋙ Endofunctor.Coalgebra.forget F.lFun = forget F := rfl
-
-/-- View a cloven left map in the inserter of the identity and the first-factor endofunctor. -/
-def toInserter (F : FunctorialFactorizationData L R) :
-    ClovL F ⥤ Inserter (𝟭 (Arrow C)) F.lFun :=
-  toEndofunctorCoalgebra F ⋙ Endofunctor.Coalgebra.toInserter F.lFun
-
-/-- The inserter comparison is strictly over `Arrow C`. -/
-lemma toInserter_comp_proj (F : FunctorialFactorizationData L R) :
-    toInserter F ⋙ Inserter.proj (𝟭 (Arrow C)) F.lFun = forget F := rfl
-
-/-- The existing equivalence with the full subcategory cut out by the counit equifier. -/
-def counitEquifierEquivalence (F : FunctorialFactorizationData L R) :
-    ClovL F ≌
-      (CategoryTheory.CopointedEndofunctor.Coalgebra.counitEquifier
-        F.lFun F.copoint).FullSubcategory :=
-  CategoryTheory.CopointedEndofunctor.Coalgebra.counitEquifierEquivalence F.lFun F.copoint
-
-/-- The inserter and equifier comparisons agree strictly, including on morphisms. -/
-lemma toInserter_eq_counitEquifier (F : FunctorialFactorizationData L R) :
-    toInserter F = (counitEquifierEquivalence F).functor ⋙
-      (CategoryTheory.CopointedEndofunctor.Coalgebra.counitEquifier
-        F.lFun F.copoint).ι := rfl
-
-/-- The counit-equifier equivalence is strictly over `Arrow C`. -/
-lemma counitEquifierEquivalence_forget (F : FunctorialFactorizationData L R) :
-    (counitEquifierEquivalence F).functor ⋙
-      (CategoryTheory.CopointedEndofunctor.Coalgebra.counitEquifier
-        F.lFun F.copoint).ι ⋙ Inserter.proj (𝟭 (Arrow C)) F.lFun = forget F :=
-  CategoryTheory.CopointedEndofunctor.Coalgebra.toCounitEquifier_comp_forget
-    F.lFun F.copoint
-
-/-- The inverse counit-equifier comparison is also strictly over `Arrow C`. -/
-lemma counitEquifierEquivalence_inverse_forget (F : FunctorialFactorizationData L R) :
-    (counitEquifierEquivalence F).inverse ⋙ forget F =
-      (CategoryTheory.CopointedEndofunctor.Coalgebra.counitEquifier
-        F.lFun F.copoint).ι ⋙ Inserter.proj (𝟭 (Arrow C)) F.lFun :=
-  CategoryTheory.CopointedEndofunctor.Coalgebra.ofCounitEquifier_comp_forget
-    F.lFun F.copoint
-
-@[simp]
-lemma counitEquifierEquivalence_unit_app_f (F : FunctorialFactorizationData L R)
-    (A : ClovL F) : ((counitEquifierEquivalence F).unit.app A).f = 𝟙 A.obj :=
-  CategoryTheory.CopointedEndofunctor.Coalgebra.counitEquifierEquivalence_unit_app_f
-    F.lFun F.copoint A
-
-@[simp]
-lemma counitEquifierEquivalence_counit_app_hom (F : FunctorialFactorizationData L R)
-    (X : (CategoryTheory.CopointedEndofunctor.Coalgebra.counitEquifier
-      F.lFun F.copoint).FullSubcategory) :
-    ((counitEquifierEquivalence F).counit.app X).hom.hom = 𝟙 X.obj.obj :=
-  CategoryTheory.CopointedEndofunctor.Coalgebra.counitEquifierEquivalence_counit_app_hom
-    F.lFun F.copoint X
 
 /-- Construct a morphism of left cloven maps from a square compatible with the sections. -/
 def homMk {A B : ClovL F} (φ : A.obj ⟶ B.obj)
@@ -280,65 +214,6 @@ lemma forget_obj (F : FunctorialFactorizationData L R) (A : ClovR F) :
 @[simp]
 lemma forget_map (F : FunctorialFactorizationData L R) {A B : ClovR F} (φ : A ⟶ B) :
     (forget F).map φ = φ.f := rfl
-
-/-- Forget the point equation, retaining the underlying endofunctor algebra. -/
-def toEndofunctorAlgebra (F : FunctorialFactorizationData L R) :
-    ClovR F ⥤ Endofunctor.Algebra F.rFun where
-  obj A := { a := A.obj, str := A.str }
-  map φ := { f := φ.f, h := φ.comm }
-
-/-- Forgetting the point equation is strictly compatible with both forgetful functors. -/
-lemma toEndofunctorAlgebra_comp_forget (F : FunctorialFactorizationData L R) :
-    toEndofunctorAlgebra F ⋙ Endofunctor.Algebra.forget F.rFun = forget F := rfl
-
-/-- View a cloven right map in the inserter of the second-factor endofunctor and identity. -/
-def toInserter (F : FunctorialFactorizationData L R) :
-    ClovR F ⥤ Inserter F.rFun (𝟭 (Arrow C)) :=
-  toEndofunctorAlgebra F ⋙ Endofunctor.Algebra.toInserter F.rFun
-
-/-- The inserter comparison is strictly over `Arrow C`. -/
-lemma toInserter_comp_proj (F : FunctorialFactorizationData L R) :
-    toInserter F ⋙ Inserter.proj F.rFun (𝟭 (Arrow C)) = forget F := rfl
-
-/-- The existing equivalence with the full subcategory cut out by the unit equifier. -/
-def unitEquifierEquivalence (F : FunctorialFactorizationData L R) :
-    ClovR F ≌
-      (CategoryTheory.PointedEndofunctor.Algebra.unitEquifier
-        F.rFun F.point).FullSubcategory :=
-  CategoryTheory.PointedEndofunctor.Algebra.unitEquifierEquivalence F.rFun F.point
-
-/-- The inserter and equifier comparisons agree strictly, including on morphisms. -/
-lemma toInserter_eq_unitEquifier (F : FunctorialFactorizationData L R) :
-    toInserter F = (unitEquifierEquivalence F).functor ⋙
-      (CategoryTheory.PointedEndofunctor.Algebra.unitEquifier F.rFun F.point).ι := rfl
-
-/-- The unit-equifier equivalence is strictly over `Arrow C`. -/
-lemma unitEquifierEquivalence_forget (F : FunctorialFactorizationData L R) :
-    (unitEquifierEquivalence F).functor ⋙
-      (CategoryTheory.PointedEndofunctor.Algebra.unitEquifier F.rFun F.point).ι ⋙
-        Inserter.proj F.rFun (𝟭 (Arrow C)) = forget F :=
-  CategoryTheory.PointedEndofunctor.Algebra.toUnitEquifier_comp_forget F.rFun F.point
-
-/-- The inverse unit-equifier comparison is also strictly over `Arrow C`. -/
-lemma unitEquifierEquivalence_inverse_forget (F : FunctorialFactorizationData L R) :
-    (unitEquifierEquivalence F).inverse ⋙ forget F =
-      (CategoryTheory.PointedEndofunctor.Algebra.unitEquifier F.rFun F.point).ι ⋙
-        Inserter.proj F.rFun (𝟭 (Arrow C)) :=
-  CategoryTheory.PointedEndofunctor.Algebra.ofUnitEquifier_comp_forget F.rFun F.point
-
-@[simp]
-lemma unitEquifierEquivalence_unit_app_f (F : FunctorialFactorizationData L R)
-    (A : ClovR F) : ((unitEquifierEquivalence F).unit.app A).f = 𝟙 A.obj :=
-  CategoryTheory.PointedEndofunctor.Algebra.unitEquifierEquivalence_unit_app_f
-    F.rFun F.point A
-
-@[simp]
-lemma unitEquifierEquivalence_counit_app_hom (F : FunctorialFactorizationData L R)
-    (X : (CategoryTheory.PointedEndofunctor.Algebra.unitEquifier
-      F.rFun F.point).FullSubcategory) :
-    ((unitEquifierEquivalence F).counit.app X).hom.hom = 𝟙 X.obj.obj :=
-  CategoryTheory.PointedEndofunctor.Algebra.unitEquifierEquivalence_counit_app_hom
-    F.rFun F.point X
 
 /-- Construct a morphism of right cloven maps from a square compatible with the retractions. -/
 def homMk {A B : ClovR F} (φ : A.obj ⟶ B.obj)
