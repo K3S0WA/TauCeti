@@ -89,6 +89,29 @@ others. Only targets whose statements need nothing outside upstream main are eli
 
 ### `pr/solution-set-condition`
 
+### `pr/factorization-endofunctors`
+
+### `pr/lifted-classes`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §4.1.1 (both halves).
+- **Upstream base:** `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc`.
+- **Branch head:** `5c43c4b4fe5e935a5c779aa9b8050913d3fb562f`.
+- **Files:** `TauCeti/CategoryTheory/MorphismProperty/Lifted.lean`, `RightLifted.lean`,
+  `LiftedChecks.lean`, `RightLiftedChecks.lean`, `LiftingProperty.lean`, `Accessible.lean`,
+  `TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean`, `SmallObjectArgument.lean`,
+  `TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean`, `WeakFactorizationSystem.lean`.
+  The full needed helper closure is included explicitly; no other PR is referenced as a prerequisite.
+- **Added lines:** 1,503; every new file below 1,250 lines.
+- **Receipt:** [pr-lifted-classes-receipt.json](checks/pr-lifted-classes-receipt.json),
+  [full log](checks/pr-lifted-classes-verify.log).
+- **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: cache-mathlib (5s),
+  cache-tauceti (34s), build (57s), test (39s), lint (193s). 193 declarations, 0 axiom violations;
+  74,486 module-system declarations. Receipt id
+  `5c43c4b4fe5e-20261218T182452-0g57lsnp`.
+- **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
+
+### `pr/solution-set-condition`
+
 - **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §4.2.1.
 - **Upstream base:** `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc` (main advanced during preparation).
 - **Branch head:** `af582ece7a3b64e4d4c4393f8fffa08d5691ca76`.

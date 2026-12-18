@@ -1,0 +1,23 @@
+verify 5c43c4b4fe5e against TauCetiProject/TauCeti main 1d6a8ac64b72: 10 changed file(s); toolchain leanprover/lean4:v4.37.0, Mathlib b19a33db3379
+  cache-mathlib: PASS in 5s
+  cache-tauceti: PASS in 34s
+  build: PASS in 57s
+  test: PASS in 39s
+    scope: scoped: against 1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.LiftingProperty: checked 8 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.RightLifted: checked 8 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.Lifted: checked 6 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.LiftedChecks: checked 13 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.SmallObject.WeakFactorizationSystem: checked 1 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.Accessible: checked 31 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Presentable.SmallObjectArgument: checked 2 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.SmallObject.AccessibleFactorization: checked 89 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.RightLiftedChecks: checked 11 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Presentable.AccessibleColimits: checked 24 compiled declaration(s)
+    local-axioms: checked 10 changed module(s), 193 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 74486 TauCeti module(s) opt into the module system.
+  lint: PASS in 193s
+    scope: scoped: against 1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/5c43c4b4fe5e-20261218T182452-0g57lsnp/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.
