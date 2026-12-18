@@ -60,6 +60,15 @@ lemma rlp_iSup {ι : Sort*} (T : ι → MorphismProperty C) :
     (⨆ i, T i).rlp = ⨅ i, (T i).rlp :=
   gc_llp_rlp.u_iInf
 
+/-- Isomorphism closure of a class does not change its right lifting class. -/
+@[simp]
+lemma rlp_isoClosure (T : MorphismProperty C) : T.isoClosure.rlp = T.rlp := by
+  apply le_antisymm
+  · exact antitone_rlp T.le_isoClosure
+  · intro X Y f hf A B i hi
+    obtain ⟨A', B', i', hi', ⟨e⟩⟩ := hi
+    exact (HasLiftingProperty.iff_of_arrow_iso_left e f).1 (hf i' hi')
+
 /-- The image of a family of morphisms is the family of their images. -/
 lemma strictMap_ofHoms {ι : Type*} {A B : ι → C} (f : ∀ i, A i ⟶ B i) (F : C ⥤ D) :
     (ofHoms f).strictMap F = ofHoms (fun i ↦ F.map (f i)) := by
@@ -98,6 +107,13 @@ lemma rlp_strictMap (T : MorphismProperty C) :
     exact (adj.hasLiftingProperty_iff i p).1 (hp _ ⟨hi⟩)
   · rintro hp _ _ _ ⟨hi⟩
     exact (adj.hasLiftingProperty_iff _ p).2 (hp _ hi)
+
+/-- Right lifting against the mapped family is equivalent, after applying the right adjoint,
+to right lifting against the original family. -/
+lemma rlp_map (T : MorphismProperty C) :
+    (T.map F).rlp = T.rlp.inverseImage G := by
+  rw [MorphismProperty.map_eq_isoClosure, MorphismProperty.rlp_isoClosure,
+    adj.rlp_strictMap]
 
 /-- A left adjoint `F` carries maps with the left lifting property against `P` to maps with the
 left lifting property against every class `W` whose image under the right adjoint lies in `P`. -/
