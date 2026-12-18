@@ -230,11 +230,9 @@ local notation "A₀" => isomorphismsTopAlgebraicWFS (C := Type 0)
 local notation "f₀" => AccessibleWFSChecks.boolUnitArrow
 
 /-- The middle object of the concrete factorization is `Bool`. -/
-@[simp]
 lemma boolUnit_Z_obj : (A₀).fact.Z.obj f₀ = Bool := rfl
 
 /-- The concrete first factor is the identity on `Bool`. -/
-@[simp]
 lemma boolUnit_i_app : (A₀).i.app f₀ = 𝟙 Bool := rfl
 
 /-- The concrete second factor is the original map from `Bool` to `PUnit`. -/
@@ -242,49 +240,38 @@ lemma boolUnit_i_app : (A₀).i.app f₀ = 𝟙 Bool := rfl
 lemma boolUnit_p_app : (A₀).p.app f₀ = (f₀).hom := rfl
 
 /-- On `Bool ⟶ PUnit`, the first-factor object is the identity arrow on `Bool`. -/
-@[simp]
 lemma boolUnit_lFun_obj : (A₀).lFun.obj f₀ = Arrow.mk (𝟙 Bool) := rfl
 
 /-- The source of that first-factor object computes to `Bool`. -/
-@[simp]
 lemma boolUnit_lFun_obj_left : ((A₀).lFun.obj f₀).left = Bool := rfl
 
 /-- The target of that first-factor object also computes to `Bool`. -/
-@[simp]
 lemma boolUnit_lFun_obj_right : ((A₀).lFun.obj f₀).right = Bool := rfl
 
 /-- The second-factor object is the original nonidentity `Bool ⟶ PUnit` arrow. -/
-@[simp]
 lemma boolUnit_rFun_obj : (A₀).rFun.obj f₀ = Arrow.mk (f₀).hom := rfl
 
 /-- The source of the second-factor object computes to `Bool`. -/
-@[simp]
 lemma boolUnit_rFun_obj_left : ((A₀).rFun.obj f₀).left = Bool := rfl
 
 /-- The target of the second-factor object computes to `PUnit`. -/
-@[simp]
 lemma boolUnit_rFun_obj_right : ((A₀).rFun.obj f₀).right = PUnit := rfl
 
 /-- The source object of the concrete comparison is the identity arrow on `Bool`. -/
-@[simp]
 lemma boolUnit_comparison_source :
     ((A₀).rFun ⋙ (A₀).lFun).obj f₀ = Arrow.mk (𝟙 Bool) := rfl
 
 /-- The target object of the concrete comparison is also the identity arrow on `Bool`. -/
-@[simp]
 lemma boolUnit_comparison_target :
     ((A₀).lFun ⋙ (A₀).rFun).obj f₀ = Arrow.mk (𝟙 Bool) := rfl
 
 /-- The concrete second factor sends `false` to the unique element of `PUnit`. -/
-@[simp]
 lemma boolUnit_rFun_obj_hom_false : ((A₀).rFun.obj f₀).hom false = PUnit.unit := rfl
 
 /-- The concrete second factor sends `true` to the unique element of `PUnit`. -/
-@[simp]
 lemma boolUnit_rFun_obj_hom_true : ((A₀).rFun.obj f₀).hom true = PUnit.unit := rfl
 
 /-- The copoint on the concrete arrow has identity source component. -/
-@[simp]
 lemma boolUnit_copoint_left : ((A₀).copoint.app f₀).left = 𝟙 Bool := rfl
 
 /-- The copoint on the concrete arrow has the original map as target component. -/
@@ -292,11 +279,9 @@ lemma boolUnit_copoint_left : ((A₀).copoint.app f₀).left = 𝟙 Bool := rfl
 lemma boolUnit_copoint_right : ((A₀).copoint.app f₀).right = (f₀).hom := rfl
 
 /-- The point on the concrete arrow has identity source component. -/
-@[simp]
 lemma boolUnit_point_left : ((A₀).point.app f₀).left = 𝟙 Bool := rfl
 
 /-- The point on the concrete arrow has identity target component. -/
-@[simp]
 lemma boolUnit_point_right : ((A₀).point.app f₀).right = 𝟙 PUnit := rfl
 
 /-- The concrete comultiplication square has identity source component. -/
