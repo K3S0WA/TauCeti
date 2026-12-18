@@ -1,0 +1,10 @@
+PASS TauCeti/CategoryTheory/MorphismProperty/Factorization
+PASS TauCeti/CategoryTheory/Endofunctor/Pointed
+PASS TauCeti/CategoryTheory/MorphismProperty/Realization
+PASS TauCeti/CategoryTheory/Presentable/SmallObjectArgument
+PASS TauCeti/CategoryTheory/Presentable/AccessibleColimits
+PASS TauCeti/CategoryTheory/SmallObject/WeakFactorizationSystem
+PASS TauCeti/CategoryTheory/SmallObject/AccessibleFactorization
+PASS TauCeti/CategoryTheory/MorphismProperty/Accessible
+PASS TauCeti/CategoryTheory/MorphismProperty/Cloven
+PASS TauCeti/CategoryTheory/MorphismProperty/ClovenChecks

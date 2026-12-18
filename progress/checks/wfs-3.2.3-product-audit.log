@@ -1,0 +1,68 @@
+'CategoryTheory.Arrow.pi' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.Arrow.pi_obj_left' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.Arrow.pi_obj_right' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.Arrow.pi_obj_hom' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.Arrow.pi_map_left' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.Arrow.pi_map_right' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.Arrow.pi_faithful' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.Arrow.pi_full' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.Arrow.pi_essSurj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Arrow.pi_isEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Functor.isCardinalAccessible_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.piFactorizationData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.piFactorizationData_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.piFactorizationData_Z_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.piFactorizationData_Z_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.piFactorizationData_i_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.piFactorizationData_p_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.piFactorizationData_factorizationData_Z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.piFactorizationData_factorizationData_i' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.piFactorizationData_factorizationData_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isWeakFactorizationSystem_pi_of_piFactorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.exists_cardinal_piFactorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.piFactorizationData_Z_isCardinalAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.piFactorizationData_Z_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isAccessibleWFS_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.pi_isomorphisms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.pi_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSProductChecks.typeTwoIsomorphismsTopFactorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSProductChecks.isAccessibleWFS_typeTwo_isomorphisms_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSProductChecks.boolUnitArrowTwo' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSProductChecks.boolUnitTwoFactorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSProductChecks.boolUnitArrowTwo_hom' depends on axioms: [propext,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSProductChecks.boolUnitTwoFactorization_middle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSProductChecks.boolUnitTwoFactorization_i' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSProductChecks.boolUnitTwoFactorization_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSProductChecks.boolUnitTwoFactorization_hi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSProductChecks.boolUnitTwoFactorization_hp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

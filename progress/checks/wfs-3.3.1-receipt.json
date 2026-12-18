@@ -1,0 +1,89 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization",
+ "head": "3e89094435019c910f07e0fcf9aa1e473d513fc7",
+ "dirty": false,
+ "base": "ee9a02b7a01f6109b956246654c114c3b071e632",
+ "files": [
+  "TauCeti/CategoryTheory/Endofunctor/Pointed.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/Accessible.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/Cloven.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/ClovenChecks.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/Factorization.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/Realization.lean",
+  "TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean",
+  "TauCeti/CategoryTheory/Presentable/SmallObjectArgument.lean",
+  "TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean",
+  "TauCeti/CategoryTheory/SmallObject/WeakFactorizationSystem.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.37.0",
+ "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+ "tauceti_tools_main": "e9251d6eff8d3d76290896d74497300e267c25fc",
+ "started": "2026-12-18T14:08:10Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 5,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/3e8909443501-20261218T140809-8sby_lkk/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 35,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/3e8909443501-20261218T140809-8sby_lkk/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": true,
+   "rc": 0,
+   "seconds": 44,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/3e8909443501-20261218T140809-8sby_lkk/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": true,
+   "rc": 0,
+   "seconds": 39,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/3e8909443501-20261218T140809-8sby_lkk/test.log",
+   "notes": [
+    "scope: scoped: against ee9a02b7a01f6109b956246654c114c3b071e632",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.Cloven: checked 43 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.Realization: checked 70 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.ClovenChecks: checked 42 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.Factorization: checked 32 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.SmallObject.WeakFactorizationSystem: checked 1 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.Accessible: checked 31 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.Presentable.SmallObjectArgument: checked 2 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.SmallObject.AccessibleFactorization: checked 89 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.Endofunctor.Pointed: checked 118 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.Presentable.AccessibleColimits: checked 24 compiled declaration(s)",
+    "local-axioms: checked 10 changed module(s), 452 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.",
+    "module-system: all 73931 TauCeti module(s) opt into the module system."
+   ]
+  },
+  {
+   "step": "lint",
+   "ok": true,
+   "rc": 0,
+   "seconds": 184,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/3e8909443501-20261218T140809-8sby_lkk/lint.log",
+   "notes": [
+    "scope: scoped: against ee9a02b7a01f6109b956246654c114c3b071e632",
+    "local-sources: PASS"
+   ]
+  }
+ ],
+ "ok": true,
+ "finished": "2026-12-18T14:13:17Z",
+ "complete": true
+}

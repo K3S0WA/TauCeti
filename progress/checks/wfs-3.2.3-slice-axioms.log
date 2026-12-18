@@ -1,0 +1,146 @@
+'CategoryTheory.MorphismProperty.MapFactorizationData.over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.MapFactorizationData.under' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.MapFactorizationData.over_Z_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.MapFactorizationData.over_Z_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.MapFactorizationData.over_i_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.MapFactorizationData.over_p_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.MapFactorizationData.under_Z_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.MapFactorizationData.under_Z_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.MapFactorizationData.under_i_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.MapFactorizationData.under_p_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.overZ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.underZ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.overFactorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.underFactorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.overZ_obj_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.overZ_obj_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.overZ_map_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.underZ_obj_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.underZ_obj_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.underZ_map_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.overFactorizationData_Z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.underFactorizationData_Z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.overFactorizationData_i_app_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.overFactorizationData_p_app_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.underFactorizationData_i_app_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.underFactorizationData_p_app_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.overFactorizationData_factorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.underFactorizationData_factorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.overFactorizationData_Z_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.underFactorizationData_Z_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.hasFactorization_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.hasFactorization_under' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isWeakFactorizationSystem_over' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isWeakFactorizationSystem_under' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isLocallyPresentable_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isLocallyPresentable_under' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isAccessibleWFS_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isAccessibleWFS_under' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isAccessibleWFS_over_type_punit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isAccessibleWFS_under_type_pempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitOverMorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitOverFactorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitUnderMorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitUnderFactorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitOverFactorization_Z_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitOverFactorization_i_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitOverFactorization_p_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitOverFactorization_eq_map_over' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitOverFactorization_fac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitUnderFactorization_Z_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitUnderFactorization_i_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitUnderFactorization_p_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitUnderFactorization_eq_map_under' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitUnderFactorization_fac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

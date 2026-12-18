@@ -1,0 +1,86 @@
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.ofSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.hom_sectionMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.sectionMap_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.sectionMap_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.toInserter_eq_counitEquifier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.counitEquifierEquivalence_forget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.counitEquifierEquivalence_inverse_forget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.counitEquifierEquivalence_unit_app_f' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.counitEquifierEquivalence_counit_app_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.ofRetraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.i_retractionMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.retractionMap_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.retractionMap_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.toInserter_eq_unitEquifier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.unitEquifierEquivalence_forget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.unitEquifierEquivalence_inverse_forget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.unitEquifierEquivalence_unit_app_f' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.unitEquifierEquivalence_counit_app_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.clovenLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.clovenLift_fac_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.clovenLift_fac_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.hasLiftingProperty_cloven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClovenChecks.boolUnit_no_clovL_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClovenChecks.boolUnitClovR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClovenChecks.boolUnitLift_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.{v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R) : Type (max (max u v) v)
+CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.{v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R) : Type (max (max u v) v)
+CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.ofSection.{v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R) (f : Arrow C) (s : f.right ⟶ F.Z.obj f)
+  (hom_s : f.hom ≫ s = F.i.app f) (s_p : s ≫ F.p.app f = 𝟙 f.right) : F.ClovL
+CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.ofRetraction.{v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R) (g : Arrow C) (r : F.Z.obj g ⟶ g.left)
+  (i_r : F.i.app g ≫ r = 𝟙 g.left) (r_hom : r ≫ g.hom = F.p.app g) : F.ClovR
+CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.forget.{v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R) : F.ClovL ⥤ Arrow C
+CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.forget.{v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R) : F.ClovR ⥤ Arrow C
+CategoryTheory.MorphismProperty.FunctorialFactorizationData.clovenLift.{v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R) (A : F.ClovL) (B : F.ClovR) (φ : A.obj ⟶ B.obj) :
+  Arrow.LiftStruct φ

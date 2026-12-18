@@ -1,0 +1,6 @@
+Independent product replay from source
+cc03f7ab3ca2c96080a0a2445557ec6e983251a56fb43ecba47c03b851be2cce  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/replay-smxt082sn-products/TauCeti/CategoryTheory/Comma/Pi.lean
+abefa0fe559e134b3c4a597a78711013da98ba4264921dd8ec40dae323f8d968  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/replay-smxt082sn-products/TauCeti/CategoryTheory/Presentable/Pi.lean
+cc38c9457e57a0350be5da0a80d9b32da42c110e5be3babbbc81d4b57b63172b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/replay-smxt082sn-products/TauCeti/CategoryTheory/MorphismProperty/Accessible/Pi.lean
+PASS: all four direct source dependencies compiled independently.
+PASS: ordinary-import checks compiled independently.

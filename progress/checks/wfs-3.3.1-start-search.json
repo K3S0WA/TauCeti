@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-18T13:40Z",
+  "upstream": "ee9a02b7a01f6109b956246654c114c3b071e632",
+  "results": [
+    {
+      "query": "\"WeakFactorizationSystems\" state:open",
+      "total_count": 0,
+      "items": []
+    },
+    {
+      "query": "cloven state:open",
+      "total_count": 0,
+      "items": []
+    },
+    {
+      "query": "\"Clov\"",
+      "total_count": 0,
+      "items": []
+    }
+  ]
+}

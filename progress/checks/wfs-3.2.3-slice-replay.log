@@ -1,0 +1,6 @@
+Independent source SHA-256:
+a5565eeeeddd8e199409fa78ffc218b14ebdb6a4da79ff2cd7bf188da31cc522  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/replay-smxt082sn-slices/TauCeti/CategoryTheory/MorphismProperty/Accessible/Comma.lean
+
+PASS: independent candidate source compilation.
+PASS: independent ordinary-import downstream.
+PASS: independent axiom audit.

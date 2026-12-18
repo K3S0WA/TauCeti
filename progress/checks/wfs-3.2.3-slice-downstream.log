@@ -1,0 +1,62 @@
+CategoryTheory.MorphismProperty.MapFactorizationData.over.{v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} {X : C} {A B : Over X} {f : A ⟶ B} (d : L.MapFactorizationData R (Over.Hom.left f)) :
+  L.over.MapFactorizationData R.over f
+CategoryTheory.MorphismProperty.MapFactorizationData.under.{v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} {X : C} {A B : Under X} {f : A ⟶ B} (d : L.MapFactorizationData R (Under.Hom.right f)) :
+  L.under.MapFactorizationData R.under f
+CategoryTheory.MorphismProperty.FunctorialFactorizationData.overFactorizationData.{v, u} {C : Type u}
+  [Category.{v, u} C] {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R) (X : C) :
+  L.over.FunctorialFactorizationData R.over
+CategoryTheory.MorphismProperty.FunctorialFactorizationData.underFactorizationData.{v, u} {C : Type u}
+  [Category.{v, u} C] {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R) (X : C) :
+  L.under.FunctorialFactorizationData R.under
+CategoryTheory.MorphismProperty.FunctorialFactorizationData.overFactorizationData_Z_isAccessible.{w, v, u} {C : Type u}
+  [Category.{v, u} C] {L R : MorphismProperty C} [IsAccessibleCategory.{w, v, u} C]
+  (F : L.FunctorialFactorizationData R) (X : C) [Functor.IsAccessible.{w, v, v, max u v, u} F.Z] :
+  Functor.IsAccessible.{w, v, v, max u v, max u v} (F.overFactorizationData X).Z
+CategoryTheory.MorphismProperty.FunctorialFactorizationData.underFactorizationData_Z_isAccessible.{w, v, u} {C : Type u}
+  [Category.{v, u} C] {L R : MorphismProperty C} [IsAccessibleCategory.{w, v, u} C]
+  (F : L.FunctorialFactorizationData R) (X : C) [Functor.IsAccessible.{w, v, v, max u v, u} F.Z] :
+  Functor.IsAccessible.{w, v, v, max u v, max u v} (F.underFactorizationData X).Z
+CategoryTheory.MorphismProperty.isWeakFactorizationSystem_over.{v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (h : L.IsWeakFactorizationSystem R) (X : C) : L.over.IsWeakFactorizationSystem R.over
+CategoryTheory.MorphismProperty.isWeakFactorizationSystem_under.{v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (h : L.IsWeakFactorizationSystem R) (X : C) : L.under.IsWeakFactorizationSystem R.under
+CategoryTheory.MorphismProperty.isLocallyPresentable_over.{w, v, u} {C : Type u} [Category.{v, u} C]
+  [IsLocallyPresentable.{w, v, u} C] (X : C) : IsLocallyPresentable.{w, v, max u v} (Over X)
+CategoryTheory.MorphismProperty.isLocallyPresentable_under.{w, v, u} {C : Type u} [Category.{v, u} C]
+  [IsLocallyPresentable.{w, v, u} C] (X : C) : IsLocallyPresentable.{w, v, max u v} (Under X)
+CategoryTheory.MorphismProperty.isAccessibleWFS_over.{w, v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (h : L.IsAccessibleWFS R) (X : C) : L.over.IsAccessibleWFS R.over
+CategoryTheory.MorphismProperty.isAccessibleWFS_under.{w, v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (h : L.IsAccessibleWFS R) (X : C) : L.under.IsAccessibleWFS R.under
+CategoryTheory.MorphismProperty.isAccessibleWFS_over_type_punit.{w} :
+  (isomorphisms (Type w)).over.IsAccessibleWFS ⊤.over
+CategoryTheory.MorphismProperty.isAccessibleWFS_under_type_pempty.{w} :
+  (isomorphisms (Type w)).under.IsAccessibleWFS ⊤.under
+CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitOverFactorization_Z_left :
+  AccessibleWFSSliceChecks.boolUnitOverFactorization.Z.left = Bool
+CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitOverFactorization_i_left :
+  Over.Hom.left AccessibleWFSSliceChecks.boolUnitOverFactorization.i = 𝟙 Bool
+CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitOverFactorization_p_left :
+  Over.Hom.left AccessibleWFSSliceChecks.boolUnitOverFactorization.p = AccessibleWFSChecks.boolUnitArrow.hom
+CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitUnderFactorization_Z_right :
+  AccessibleWFSSliceChecks.boolUnitUnderFactorization.Z.right = Bool
+CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitUnderFactorization_i_right :
+  Under.Hom.right AccessibleWFSSliceChecks.boolUnitUnderFactorization.i = 𝟙 Bool
+CategoryTheory.MorphismProperty.AccessibleWFSSliceChecks.boolUnitUnderFactorization_p_right :
+  Under.Hom.right AccessibleWFSSliceChecks.boolUnitUnderFactorization.p = AccessibleWFSChecks.boolUnitArrow.hom
+'CategoryTheory.MorphismProperty.isAccessibleWFS_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isAccessibleWFS_under' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isAccessibleWFS_over_type_punit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isAccessibleWFS_under_type_pempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.overFactorizationData_Z_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.underFactorizationData_Z_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

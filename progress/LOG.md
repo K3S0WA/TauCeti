@@ -1358,3 +1358,162 @@ checkout or a one-file version lacking accepted dependencies.
 Per the user's continuation rule, immediately after this target report/judgment the next queue item
 will be selected and started; no completed report is a programme stopping point. Continuation
 reminders are kept active at every checkpoint.
+
+## WFS §3.2.3 accepted, scoped verification launched, §3.3.1 started — 2026-12-18T13:44:31+00:00
+
+The two pending §3.2.3 submissions were judged from their latest files, not from stale draft logs.
+Products now has a genuine `Arrow.pi` equivalence, named pointwise factorization, component WFS
+and uniform-cardinal accessibility under exactly `[Small.{w} I]` and the component accessible-WFS
+hypotheses. Its final malformed-example issues were resolved before submission; an independent
+four-source replay then compiled `pi_isomorphisms`, `pi_top`, the Fin-2 Type-w theorem, and the
+repeated nonidentity Bool-to-PUnit factorization. The coordinator's extra downstream check also
+proves the exact factor-composition equation at each coordinate. All 37 new/changed product
+declarations print only the permitted three axioms.
+
+Slices have direct Over/Under map and functorial constructions, actual accessible middle functors,
+local presentability and the exact restricted WFS. Over uses `p ≫ B.hom`; Under uses `hom ≫ i` and
+proves the constant-X filtered cocone colimit through connectedness, avoiding hidden presentability
+of `X`. Fresh independent replay compiled both generic theorems, ordinary Type-w consumers, and
+computed middle/factor/composition examples in each slice. All 54 public declarations print only
+`propext`, `Classical.choice`, `Quot.sound`. Both accepted directions in `smxt082sn` are genuinely
+complete candidate solutions; `smxt082sn` ended solved, but it is not itself a repository receipt.
+
+Canonical topic commits are `c25443068d` (arrow/product prerequisite), `3a3fa44785` (products),
+and `eb5193577e` (slices). After a refetch, upstream remains
+`ee9a02b7a01f6109b956246654c114c3b071e632`, and `model-category-recognition` is already contained.
+Both required cache commands completed successfully. The direct import closure was computed against
+actual upstream and isolated at `ee711686461b`: exactly nine files (2,344 lines), including the
+four accepted small-object/colimit dependencies and accepted `Presentable/Pi.lean`, with no
+programme records. Canonical, isolated commit and isolated working bytes all match. The independent
+replay-evidence index is `checks/wfs-3.2.3-coordinator-review.md`, with exact hashes and focused
+logs retained beside it.
+
+Scoped verification `jmxt1dwhb` is running with both pinned caches on that nine-file isolated head.
+The target remains `in progress`: passing sub-stages and successful focused replay do not count as
+a complete receipt. Its real `ok`/`complete`/`dirty` fields, head/base, axiom counts, build/test/lint
+output and any residual limitation must be read before finalizing §3.2.3.
+
+The next target was started without waiting for a reporting pause. Exact searches for
+`WeakFactorizationSystems`, `cloven` and `Clov` returned zero open matching issues/PRs; upstream has
+no Clov declaration. Run `smxt1cf07` has exactly **2 Kimi members**, each with **200 steps/360
+minutes**. One direction develops cloven categories, cloven constructors/elimination and lifting;
+the other develops constructors and strict inserter/equifier comparisons. Both must consume the
+existing first/second-factor pointed APIs and check the nontrivial identity-left examples:
+`ClovL` excludes `Bool ⟶ PUnit` because `f ≫ s = 𝟙 Bool` fails on the two points, whereas
+`ClovR` has its identity retraction for that same map. This is ongoing WFS §3.3.1 work, not an
+accepted declaration set yet. Queue rules and source declarations/claims must be freshly rechecked
+at each later target; every continuation turn keeps an active scheduled reminder.
+
+The first complete §3.2.3 verifier result arrived and was **not** accepted as a passing milestone.
+Build (91s), test (46s), 323 axiom checks (zero violations) and module-system (all 73,930 modules)
+passed, but lint failed at 181s. It reported a redundant `[simp]` on `piFactorizationData_Z_obj`,
+one unused target-accessibility premise in the private slice `mapArrow` lemma, and two unused
+arrow-accessibility premises in the private slice `Z` lemmas. `checks/wfs-3.2.3-lint-failed.log`
+and `...-lint-failed-receipt.json` preserve this completed-but-failed outcome distinctly from any
+successful receipt. The coordinator did not mistake `complete:true` for success.
+
+The product equation was kept verbatim and only that `[simp]` attribute removed (`096efd2236`),
+rather than replacing a useful computation by a reflexive statement. The three genuinely unused
+private instance premises and their discarded uniformization witnesses were removed
+(`23cef5fa17`). Corrected source SHA-256 values are `214642a0…8ae4d9` for `Accessible/Pi.lean` and
+`4103a00b…c625a9` for `Accessible/Comma.lean`; full values are in the coordinator review. Fresh
+public ordinary-import replays again passed all 37 product and 54 slice declarations and all
+calculation witnesses. Both correction commits were copied to the isolated verifier, preserving
+nine-file source identity, and upstream remained `ee9a02b7a0`. Complete retry `jmxt1olkb` is
+running at corrected isolated head `5abffcb13d`. §3.2.3 is not yet marked statement checked, and
+§3.3.1 continues in `smxt1cf07`.
+
+## WFS §3.2.3 passing receipt and §3.3.1 integration — 2026-12-18T14:08:59+00:00
+
+The last §3.2.3 lint correction deleted two unused base-cardinal accessibility premises in the
+private Over/Under middle functors (`80fa17bb75`). Before deleting them, direct replay confirmed
+that the mapArrow/comma arguments really compiled without them; the public main statements never
+changed. Ordinary downstream use and all 54 slice public-axiom checks passed. The isolated head
+for the final retry is `3228a0bca6db391cce6dfd9f1118ff973d1bc8fc`, with all nine files exactly
+matching canonical. Job `jmxt1xpt5` printed **ALL LOCAL CHECKS PASS**: build 42s, test 40s,
+lint 198s, nine modules/2,337 added lines, 323 declarations and zero axiom violations, and all
+73,930 modules opted into the module system. The real receipt
+`3228a0bca6db-20261218T135639-g04pm9_u` has `ok:true`, `complete:true`, `dirty:false`, base
+`ee9a02b7a0` and exactly the nine expected direct-dependency files. It is copied to
+`checks/wfs-3.2.3-receipt.json` and explicitly revalidated against both actual output and
+canonical/isolated bytes. The two earlier failures (`ee71168646`, `5abffcb13d`) remain separate
+failed records; `complete:true` in them means only that the failed processes finished.
+
+All three §3.2.3 parts are now `statement checked`. Their mathematical source commits remain
+`c25443068d`, `3a3fa44785`, `eb5193577e`, followed by the focused `[simp]` and unused-private-
+premise corrections `096efd2236`, `23cef5fa17`, `80fa17bb75`. Upstream later became
+`7c1dc625ec854d7320fc94edbe033635cfcdffe3`; its only commit affects propositional logic and no
+WFS/category dependency. It has been merged into `programme` as `f229309a65`. No external CI or
+review approval is claimed for these local scoped passes.
+
+The first sufficiently complete §3.3.1 candidate was accepted after correction of the module
+documentation and an independent eleven-input replay. It defines the exact integral coalgebra and
+algebra categories and provides the two-equation constructors, all object/structure formulas,
+strict forgetful/inserter/equifier comparisons and cloven lifts. Ordinary imports compiled generic
+inverse/right structures, explicit identity left structure, the evaluated nonidentity Bool-to-
+PUnit obstruction, identity right retraction on that same map and computed identity lift, with 25
+focused axiom reports in the permitted set. The final candidate had no roadmap-process docstring.
+
+The second branch supplied independently useful `homMk` constructors and public identity-left
+checks, but retained a separate section-reference docstring and then exhausted its model budget
+after a documentation rejection. `smxt1cf07` therefore ended solved by the one accepted complete
+candidate, **not two accepted candidates**. The useful extra APIs were not trusted merely via its
+report: the coordinator read the definitions and independently compiled the combined Cloven and
+ClovenChecks sources plus ordinary map/factor/lift computations. The initial integration is
+`2fe94331ff`. Documentation is mathematical only.
+
+The combined candidate's forwarding aliases would have required 13 accepted/new modules and
+3,948 lines (>3,000). Rather than retry a known cap failure or drop accepted-import content by
+artificial one-file isolation, the coordinator kept only the actual cloven source scope. Existing
+AlgebraEquifiers/Inserter equivalences remain available from their own reusable modules; the
+forwarding aliases and their two extra imports were unnecessary for the roadmap's cloven
+categories and were removed (`fbdf21debe`). All `ClovL/R`, four cloven equations,
+`ofSection`/`ofRetraction`, naturality, `homMk`, strict forget and computed clovenLift behavior
+stayed intact. A fresh source build of eight inherited accepted files and these two target files
+passed: exactly ten modules/2,404 lines. The public checks still instantiate generic inverses and
+right structures, compute Bool left/right fields and use the nonidentity left obstruction and
+right computation. The reduced canonical source has SHA-256 `77cf26ca…79b356789`.
+
+Current §3.3.1 scoped verification `jmxt2cihy` is running at isolated `3e89094435`, against actual
+upstream `ee9a02b7a0` as launched; source bytes match all ten canonical files. Current main
+`7c1dc625ec` is merged on the programme branch and makes no target/dependency change, but it will
+be used/refreshed again for the next milestone. The target is not statement checked until that
+actual full receipt passes. The unnecessary larger candidate was never presented as a failing or
+passing repository receipt. Optional coproduct-injection classification from the roadmap Checks
+is still deferred, not claimed by identity-left examples.
+
+The dependency audit for §3.3.2 records its complete Needs set (AccessibleLimits §5.1.3, §6.1.1,
+§7.1.2, §7.1.3), which is not discharged merely by the existing pointed/equifier definition API.
+It is waiting. §3.3.3 instead needs only §3.3.1 and was audited/started immediately after its base
+became available. Fresh exact WFS/cloven/Clov searches returned zero; generic Lemma 2.12 hits are
+unrelated symplectic/probability topics. The refreshed roadmap's §3.3.3 text is unchanged. The
+original paper at `https://arxiv.org/html/1802.09889v1`, Lemma 2.12, was read for the precise square:
+its top edge is `F.Z.map (1,g) ≫ sectionMap f`, not the composite's first factor alone. Its right
+triangle and natural-factor equations give both the cloven structure and `(1,g)` compatibility;
+right composition has dual `(f,1)` orientation and is not a left theorem covertly weakened.
+
+New proof run `smxt2g3g0` is exactly **2 members** of `moonshotai/kimi-k3.1-pro`, each **200 steps
+and 360 minutes**, directions `left-cloven-composition`/`right-cloven-composition`. Both must use
+the reserved WFS lifting helper, expose actual constructions and morphism fields, and supply
+ordinary-import identity/nonidentity checks. §3.3.2 is not incorrectly treated as a prerequisite
+for them. No candidate has yet been accepted. Continuation reminders remain active.
+
+## WFS §3.3.1 statement checked; composition work continues — 2026-12-18T14:14:27+00:00
+
+Cloven verifier `jmxt2cihy` has finished with **ALL LOCAL CHECKS PASS**. All ten exact sources
+compile; build 44s, test 39s and lint 184s pass. The receipt checks 452 compiled declarations in
+ten modules with zero axiom violations and all 73,931 modules opting into the module system. The
+receipt `3e8909443501-20261218T140809-8sby_lkk` has `ok:true`, `complete:true`, `dirty:false`,
+exact head `3e89094435019c910f07e0fcf9aa1e473d513fc7` and base `ee9a02b7a0`. Its JSON, six steps
+and actual output were read, followed by byte-for-byte identity of canonical/receipt-head/isolated
+sources. Files are `checks/wfs-3.3.1-receipt.json` and `...-verify.log`. `QUEUE.md` now marks the
+target statement checked. The coordinator review records one accepted full candidate (not two), the
+checked helper contributions, all required category/morphism/lift APIs and the ten-file genuine
+closure. Dependency cleanup removes only redundant forwarding aliases to existing AL comparisons,
+not any roadmap-required cloven object, equation, morphism or check.
+
+The next target was already started before this receipt arrived: §3.3.3 continues in `smxt2g3g0`
+with two Kimi members, each 200 steps/360 minutes. Both its directions still require acceptance,
+integration, a real scoped verifier receipt and subsequent progress records. §3.3.2 remains waiting
+on its fuller AccessibleLimits dependencies; it is not promoted solely by section ordering.
+The source commits and documentation for the two completed milestones are now being pushed.

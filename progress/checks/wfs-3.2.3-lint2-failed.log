@@ -1,0 +1,34 @@
+verify 5abffcb13d82 against TauCetiProject/TauCeti main ee9a02b7a01f: 9 changed file(s); toolchain leanprover/lean4:v4.37.0, Mathlib b19a33db3379
+  cache-mathlib: PASS in 5s
+  cache-tauceti: PASS in 35s
+  build: PASS in 39s
+  test: PASS in 40s
+    scope: scoped: against ee9a02b7a01f6109b956246654c114c3b071e632
+    local-axioms: TauCeti.CategoryTheory.SmallObject.WeakFactorizationSystem: checked 1 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.Accessible.Pi: checked 32 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.Accessible: checked 31 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Presentable.Pi: checked 42 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Presentable.SmallObjectArgument: checked 2 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.SmallObject.AccessibleFactorization: checked 89 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Comma.Pi: checked 13 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Presentable.AccessibleColimits: checked 24 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.Accessible.Comma: checked 89 compiled declaration(s)
+    local-axioms: checked 9 changed module(s), 323 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 73930 TauCeti module(s) opt into the module system.
+  lint: FAIL (1) in 187s — /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/5abffcb13d82-20261218T134934-3m25rst8/lint.log
+    scope: scoped: against ee9a02b7a01f6109b956246654c114c3b071e632
+    local-sources: PASS
+    diff size: +2339 / -0 across 9 files against ee9a02b7a01f6109b956246654c114c3b071e632
+    local-sources: PASS
+    check-expired-mathlib-shims: 55 tracked files, 0 with available replacements (0 blocking)
+    header-style: all 9 TauCeti source file(s) have conforming headers.
+    lint-dot-notation: checking the 9 changed module(s) only
+    lint-dot-notation: parsed context for 0 Mathlib and 2 TauCeti new source contents
+    lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+    local-lint: checked 9 changed module(s), 323 declarations; 47 documentation checks; 0 docstring terms; 13 environment linters
+    unusedArguments _private.TauCeti.CategoryTheory.MorphismProperty.Accessible.Comma.0.CategoryTheory.MorphismProperty.FunctorialFactorizationData.isCardinalAccessible_overZ: 1 unused argument:
+      argument 9: [CategoryTheory.IsCardinalAccessibleCategory C κ]
+    unusedArguments _private.TauCeti.CategoryTheory.MorphismProperty.Accessible.Comma.0.CategoryTheory.MorphismProperty.FunctorialFactorizationData.isCardinalAccessible_underZ: 1 unused argument:
+      argument 9: [CategoryTheory.IsCardinalAccessibleCategory C κ]
+LOCAL CHECKS FAILED — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/5abffcb13d82-20261218T134934-3m25rst8/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.

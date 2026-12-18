@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-18T11:23:10+00:00
+Updated: 2026-12-18T14:14:27+00:00
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -398,3 +398,53 @@ Updated: 2026-12-18T11:23:10+00:00
     Directory creation and staged/upstream guards were corrected before the actual verifier run.
     Kind: process/verification. Rules 16/17: check the mathematical import closure as well as the
     diff shape; a clean one-file reduction can be uncheckable.
+72. **The first Under accessibility draft inferred accessibility for the constant `X` diagram.**
+    That incorrectly requires presentability of `X`, a hypothesis absent from the slice target.
+    The accepted proof instead uses connectedness of the filtered indexing category and
+    `isColimitConstCocone J X`, followed by comma-colimit reflection. Kind: false proof
+    idea/hypothesis. Rules 1/15: a constant diagram's accessibility is not automatic from base
+    accessibility; prove its actual colimit preservation without adding endpoint presentability.
+73. **The first product concrete examples contained malformed binders and unresolved placeholders.**
+    Consequently `examples-10.log` showed failing definitions for `pi_isomorphisms`, `pi_top` and
+    the explicit Fin-2 data, although the generic theorem had compiled. Empty `main-final.log`
+    alone was not enough: independent replay included those declarations and the final concrete
+    composition check. Kind: Lean formulation/process. Rules 12/19: require public calculation-
+    bearing non-vacuity and compile every final example, rather than inferring that generic success
+    covers broken examples.
+74. **The first independent slice downstream replay exported `LEAN_PATH` too early.** The pinned
+    wrapper deliberately removes inherited Lean paths, so lookup fell back to the root artifacts
+    and reported a missing new `Accessible.Comma` object. Running `lake env env LEAN_PATH=...`
+    after Lake established the pinned path fixed the setup; the theorem itself was unchanged.
+    Kind: process/tooling. Rules 16/19: classify environment errors separately from proof errors
+    and validate the actual import resolution path.
+75. **The first §3.2.3 scoped lint replay exposed three surplus private instances and a bad simp
+    rule.** `mapArrow` did not use target-cardinal accessibility; the two slice `Z` helpers did not
+    use arrow-category accessibility. `piFactorizationData_Z_obj` also had a redundant `[simp]`
+    attribute even though simplicity in the public projection was intended. The complete verifier
+    caught these after build/test passed. The public formula was preserved by removing only the
+    simp attribute, and the three private unused hypotheses and their discarded witnesses were
+    deleted. Both corrected candidates and their generic/concrete axioms replayed successfully.
+    Kind: Lean formulation/process. Rules 11/16/19: unused helper premises must be removed even
+    after mathematical acceptance, and simp repair must not degrade a useful formula into a
+    reflexive tautology.
+76. **The second §3.2.3 lint replay exposed the analogous unused base-accessibility premises.**
+    Removing them reproduced the successful generic slice signatures and all 54 axiom reports. A
+    fourth isolated attempt then passed all six steps, including lint in 198s. Kind: Lean
+    formulation/process. Rules 11/16/19: lint feedback must be replayed transitively through all
+    call sites and uniformization witnesses, not stopped after fixing the first import-helper
+    warning. The previous two failed receipts stay separate from the passing final receipt.
+77. **An initial cloven integration duplicated forwarding imports without measuring its closure.**
+    The candidate plus AlgebraEquifiers/Inserter forwarding aliases required 13 accepted/new
+    modules and 3,948 lines, over the PR cap. This was caught statically before building another
+    known oversized verifier. Removing only redundant aliases (the existing AL equivalences
+    remain available from their own modules) preserved all cloven categories, equations,
+    morphisms, lifts and concrete tests. Ten modules/2,404 lines then compiled with the genuine
+    import closure. Kind: API/process. Rules 10/13/17: inspect dependency cost before integrating
+    convenience APIs; never solve a cap by dropping mathematical content or faking dependencies.
+78. **Both cloven module headers initially included roadmap-section process citations.** Focused
+    compiling source and clean axiom reports did not enforce the mathematical-documentation rule.
+    The constructor/equifier candidate removed its line and was independently replayed before
+    acceptance; the second candidate exhausted its budget after a documentation rejection, so it
+    is not represented as a second accepted solution. Its checked cloven helpers were integrated
+    only after ordinary source replay, with no such process line. Kind: documentation/process.
+    Rules 8/19: audit canonical docstrings as textual design constraints, not just Lean types.

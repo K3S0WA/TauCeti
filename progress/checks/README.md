@@ -1,6 +1,6 @@
 # Statement and definition checks
 
-Updated: 2026-12-18T13:09:12+00:00
+Updated: 2026-12-18T14:14:27+00:00
 
 Independent interpretation run `smxresaiq` produced the two reports below without access to the
 roadmap text. Both members explained all nine supplied declaration groups in ordinary mathematical
@@ -216,3 +216,76 @@ No external CI or upstream review result is implied by this local scoped pass.
 tracked separately in `QUEUE.md`. Run `smxt082sn` explicitly uses 2 Kimi members at 200 steps and
 360 minutes: small products versus Over/Under slices. This launch/check audit is not a proof or
 verification receipt.
+
+## WFS §3.2.3 accepted candidates and passing scoped verification
+
+Both directions of run `smxt082sn` were independently replayed and accepted, ending solved with
+solutions for products and Over/Under. The [coordinator review](wfs-3.2.3-coordinator-review.md)
+checks the exact source scope, all three accessibility clauses, actual middle functors, ordinary
+imports, Fin-2/Type-w and Bool computations, and allowed axiom lists. The product replay verified
+37 new/changed declarations; the slice replay verified 54 public declarations. All use only
+`propext`, `Classical.choice`, `Quot.sound`.
+
+Canonical commits are `c25443068d` (`Arrow.pi`), `3a3fa44785` (accessible products) and
+`eb5193577e` (accessible slices). Product [replay](wfs-3.2.3-product-replay.log) and
+[audit](wfs-3.2.3-product-audit.log), and slice [replay](wfs-3.2.3-slice-replay.log),
+[ordinary-import downstream](wfs-3.2.3-slice-downstream.log) and
+[axioms](wfs-3.2.3-slice-axioms.log) are the coordinator's actual outputs, not copied claims from
+member notices. Initial scoped `jmxt1dwhb` passed build/test but failed lint on one product simp
+attribute and three unused slice private instances; its explicit [failed log](wfs-3.2.3-lint-failed.log)
+and [receipt](wfs-3.2.3-lint-failed-receipt.json) are preserved. Corrections `096efd2236` and
+`23cef5fa17` retained the public mathematical statements and replayed all ordinary examples and
+axiom checks. Retry `jmxt1olkb` also failed lint on two analogous base-C premises; its
+[second failed log](wfs-3.2.3-lint2-failed.log) and
+[receipt](wfs-3.2.3-lint2-failed-receipt.json) are distinct evidence, not successful receipts.
+Final correction `80fa17bb75` was independently replayed, then `jmxt1xpt5` printed
+**ALL LOCAL CHECKS PASS**. The [validated receipt](wfs-3.2.3-receipt.json) records clean
+`ok:true`, `complete:true`, `dirty:false`, head `3228a0bca6`, base `ee9a02b7a0`, nine
+byte-identical direct-dependency files, build 42s, test 40s, lint 198s, 323 declarations and zero
+axiom violations. [Actual output](wfs-3.2.3-verify.log) is retained. Current upstream
+`7c1dc625ec` was merged as `f229309a65` with no relevant mathematical file change. No external
+CI or review approval is claimed.
+
+## WFS §3.3.1 cloven-map proof start
+
+Exact open searches for `WeakFactorizationSystems`, `cloven` and `Clov` returned zero and are saved
+in [the launch record](wfs-3.3.1-start-search.json); source-wide upstream search also has no Clov
+declaration. Run `smxt1cf07` explicitly uses 2 `moonshotai/kimi-k3.1-pro` members, 200 steps and
+360 minutes. Directions are `cloven-coalgebra-api` and `cloven-constructors-equifiers`, consuming
+the existing `Realization`, pointed/co-pointed, inserter and equifier APIs. The required concrete
+checks include an identity left-cloven object, exclusion of the nonidentity Bool-to-PUnit map on
+the left, and right-cloven structure on that same map without incorrectly requiring its section.
+These are source/conflict audit and launched work only, not accepted definitions or proofs.
+
+## WFS §3.3.1 cloven categories: accepted/replayed and verified
+
+The [coordinator review](wfs-3.3.1-coordinator-review.md) compares the exact coalgebra/algebra
+categories, all four cloven formulas, naturality/`homMk`, strict forgetful fields and lift API to
+the original definition. It records the one accepted full candidate, the second direction's
+budget-limited documentation rejection, and independent compilation of its helpers rather than
+counting two accepted candidates. Generic inverses, Bool identity, nonidentity left exclusion,
+right identity retraction and computed lift were genuinely replayed.
+
+Canonical sources are `2fe94331ff` and `fbdf21debe`; the latter removes redundant forwarding
+aliases to the already existing AL equifier/inserter APIs, not cloven content. The scoped
+[receipt](wfs-3.3.1-receipt.json) for `jmxt2cihy` validates `ok:true`, `complete:true`,
+`dirty:false`, head `3e89094435`, base `ee9a02b7a0`, and exactly ten exact-source files
+(2,404 additions). [Actual output](wfs-3.3.1-verify.log) has **ALL LOCAL CHECKS PASS**: build 44s,
+test 39s, lint 184s, 452 declarations and zero axiom violations, module-system all 73,931. Source
+identity was rechecked after the result. The prior 13-module/3,948-line optional forwarding
+closure was inspected but not rerun as a known cap failure; no oversized proof scope was hidden.
+
+## WFS §3.3.3 cloven composition start
+
+WFS §3.3.2 remains waiting on its full AccessibleLimits prerequisites. §3.3.3 needs only §3.3.1.
+The [start audit](wfs-3.3.3-start-search.json) shows zero current WFS/cloven/Clov matches, with
+`incomplete_results:false`; unrelated Lemma 2.12 PR titles were not mistaken for this target.
+Latest upstream `7c1dc625ec` is merged as `f229309a65`, and the refreshed roadmap statement is
+unchanged. The original [GKR Lemma 2.12](https://arxiv.org/html/1802.09889v1) supplies the explicit
+lift square: top map `sectionMap A ≫ F.Z.map φ`, with its right triangle and natural-factor
+identities giving exactly the required ClovL compatibility.
+
+Run `smxt2g3g0` has 2 `moonshotai/kimi-k3.1-pro` members at 200 steps/360 minutes, one proving
+left composition/(1,g) compatibility and the other dual right composition/(f,1) compatibility.
+Both require actual named construction, exact morphism formulas and ordinary-import concrete
+checks. No candidate has yet been accepted, and no passing §3.3.3 receipt is claimed.
