@@ -1,0 +1,210 @@
+scope: scoped: against 7c1dc625ec854d7320fc94edbe033635cfcdffe3
+check-imports: all local imports exist and no forbidden imports in 73928 exact-candidate source(s)
+diff size: +1762 / -0 across 8 files against 7c1dc625ec854d7320fc94edbe033635cfcdffe3
+local-sources: PASS
+check-expired-mathlib-shims: 55 tracked files, 0 with available replacements (0 blocking)
+header-style: all 8 TauCeti source file(s) have conforming headers.
+lint-dot-notation: checking the 8 changed module(s) only
+lint-dot-notation: parsed context for 0 Mathlib and 5 TauCeti new source contents
+lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+local-lint: checked 8 changed module(s), 313 declarations; 47 documentation checks; 0 docstring terms; 13 environment linters
+simpNF CategoryTheory.MorphismProperty.AlgebraicWFSChecks.boolUnit_Z_obj: Left-hand side simplifies from
+  CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.fact.Z.obj
+    CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow
+to
+  CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow.left
+using
+  dsimp only [*,
+   @CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS_fact,
+   @CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData_Z,
+   @CategoryTheory.Arrow.leftFunc_obj]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.MorphismProperty.AlgebraicWFSChecks.boolUnit_rFun_obj_left: Left-hand side simplifies from
+  (CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.rFun.obj
+      CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow).left
+to
+  CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow.left
+using
+  dsimp only [*,
+   @CategoryTheory.MorphismProperty.AlgebraicWFS.rFun_eq,
+   @CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS_fact,
+   @CategoryTheory.MorphismProperty.FunctorialFactorizationData.rFun_obj_left,
+   @CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData_Z,
+   @CategoryTheory.Arrow.leftFunc_obj]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.MorphismProperty.AlgebraicWFSChecks.boolUnit_point_right: Left-hand side simplifies from
+  CategoryTheory.Arrow.Hom.right
+    (CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.point.app
+      CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow)
+to
+  CategoryTheory.CategoryStruct.id CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow.right
+using
+  dsimp only [*,
+   @CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS_fact,
+   @CategoryTheory.Functor.id_obj,
+   @CategoryTheory.MorphismProperty.AlgebraicWFS.point_eq,
+   @CategoryTheory.MorphismProperty.FunctorialFactorizationData.point_app_right]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.MorphismProperty.AlgebraicWFSChecks.boolUnit_rFun_obj_hom_false: Left-hand side simplifies from
+  (CategoryTheory.ConcreteCategory.hom
+      (CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.rFun.obj
+          CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow).hom)
+    false
+to
+  (CategoryTheory.ConcreteCategory.hom CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow.hom) false
+using
+  dsimp only [*,
+   @CategoryTheory.MorphismProperty.AlgebraicWFS.rFun_eq,
+   @CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS_fact,
+   @CategoryTheory.MorphismProperty.FunctorialFactorizationData.rFun_obj_left,
+   @CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData_Z,
+   @CategoryTheory.Arrow.leftFunc_obj,
+   @CategoryTheory.MorphismProperty.FunctorialFactorizationData.rFun_obj_right,
+   @CategoryTheory.MorphismProperty.FunctorialFactorizationData.rFun_obj_hom,
+   @CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData_p_app]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.MorphismProperty.AlgebraicWFSChecks.boolUnit_comparison_source: Left-hand side simplifies from
+  (CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.rFun.comp
+        CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.lFun).obj
+    CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow
+to
+  CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData.lFun.obj
+    (CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData.rFun.obj
+      CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow)
+using
+  dsimp only [*,
+   @CategoryTheory.MorphismProperty.AlgebraicWFS.rFun_eq,
+   @CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS_fact,
+   @CategoryTheory.MorphismProperty.AlgebraicWFS.lFun_eq,
+   @CategoryTheory.Functor.comp_obj]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.MorphismProperty.AlgebraicWFSChecks.boolUnit_i_app: Left-hand side simplifies from
+  CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.i.app
+    CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow
+to
+  CategoryTheory.CategoryStruct.id CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow.left
+using
+  dsimp only [*,
+   @CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS_fact,
+   @CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData_Z,
+   @CategoryTheory.MorphismProperty.AlgebraicWFS.i_eq,
+   @CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData_i_app]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.MorphismProperty.AlgebraicWFSChecks.boolUnit_lFun_obj_right: Left-hand side simplifies from
+  (CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.lFun.obj
+      CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow).right
+to
+  CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow.left
+using
+  dsimp only [*,
+   @CategoryTheory.MorphismProperty.AlgebraicWFS.lFun_eq,
+   @CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS_fact,
+   @CategoryTheory.MorphismProperty.FunctorialFactorizationData.lFun_obj_right,
+   @CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData_Z,
+   @CategoryTheory.Arrow.leftFunc_obj]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.MorphismProperty.AlgebraicWFSChecks.boolUnit_lFun_obj_left: Left-hand side simplifies from
+  (CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.lFun.obj
+      CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow).left
+to
+  CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow.left
+using
+  dsimp only [*,
+   @CategoryTheory.MorphismProperty.AlgebraicWFS.lFun_eq,
+   @CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS_fact,
+   @CategoryTheory.MorphismProperty.FunctorialFactorizationData.lFun_obj_left]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.MorphismProperty.AlgebraicWFSChecks.boolUnit_rFun_obj_hom_true: Left-hand side simplifies from
+  (CategoryTheory.ConcreteCategory.hom
+      (CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.rFun.obj
+          CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow).hom)
+    true
+to
+  (CategoryTheory.ConcreteCategory.hom CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow.hom) true
+using
+  dsimp only [*,
+   @CategoryTheory.MorphismProperty.AlgebraicWFS.rFun_eq,
+   @CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS_fact,
+   @CategoryTheory.MorphismProperty.FunctorialFactorizationData.rFun_obj_left,
+   @CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData_Z,
+   @CategoryTheory.Arrow.leftFunc_obj,
+   @CategoryTheory.MorphismProperty.FunctorialFactorizationData.rFun_obj_right,
+   @CategoryTheory.MorphismProperty.FunctorialFactorizationData.rFun_obj_hom,
+   @CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData_p_app]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.MorphismProperty.AlgebraicWFSChecks.boolUnit_lFun_obj: Left-hand side simplifies from
+  CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.lFun.obj
+    CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow
+to
+  CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData.lFun.obj
+    CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow
+using
+  dsimp only [*,
+   @CategoryTheory.MorphismProperty.AlgebraicWFS.lFun_eq,
+   @CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS_fact]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.MorphismProperty.AlgebraicWFSChecks.boolUnit_copoint_left: Left-hand side simplifies from
+  CategoryTheory.Arrow.Hom.left
+    (CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.copoint.app
+      CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow)
+to
+  CategoryTheory.CategoryStruct.id CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow.left
+using
+  dsimp only [*,
+   @CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS_fact,
+   @CategoryTheory.Functor.id_obj,
+   @CategoryTheory.MorphismProperty.AlgebraicWFS.copoint_eq,
+   @CategoryTheory.MorphismProperty.FunctorialFactorizationData.copoint_app_left]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.MorphismProperty.AlgebraicWFSChecks.boolUnit_rFun_obj_right: Left-hand side simplifies from
+  (CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.rFun.obj
+      CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow).right
+to
+  CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow.right
+using
+  dsimp only [*,
+   @CategoryTheory.MorphismProperty.AlgebraicWFS.rFun_eq,
+   @CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS_fact,
+   @CategoryTheory.MorphismProperty.FunctorialFactorizationData.rFun_obj_right]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.MorphismProperty.AlgebraicWFSChecks.boolUnit_rFun_obj: Left-hand side simplifies from
+  CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.rFun.obj
+    CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow
+to
+  CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData.rFun.obj
+    CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow
+using
+  dsimp only [*,
+   @CategoryTheory.MorphismProperty.AlgebraicWFS.rFun_eq,
+   @CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS_fact]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.MorphismProperty.AlgebraicWFSChecks.boolUnit_comparison_target: Left-hand side simplifies from
+  (CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.lFun.comp
+        CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.rFun).obj
+    CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow
+to
+  CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData.rFun.obj
+    (CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData.lFun.obj
+      CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow)
+using
+  dsimp only [*,
+   @CategoryTheory.MorphismProperty.AlgebraicWFS.lFun_eq,
+   @CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS_fact,
+   @CategoryTheory.MorphismProperty.AlgebraicWFS.rFun_eq,
+   @CategoryTheory.Functor.comp_obj]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.MorphismProperty.AlgebraicWFSChecks.boolUnit_point_left: Left-hand side simplifies from
+  CategoryTheory.Arrow.Hom.left
+    (CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.point.app
+      CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow)
+to
+  CategoryTheory.CategoryStruct.id CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow.left
+using
+  dsimp only [*,
+   @CategoryTheory.Functor.id_obj,
+   @CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS_fact,
+   @CategoryTheory.MorphismProperty.AlgebraicWFS.point_eq,
+   @CategoryTheory.MorphismProperty.FunctorialFactorizationData.point_app_left,
+   @CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData_Z,
+   @CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData_i_app]
+Try to change the left-hand side to the simplified term!

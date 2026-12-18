@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-18T15:54:31+00:00
+Updated: 2026-12-18T16:26:14+00:00
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -497,3 +497,29 @@ Updated: 2026-12-18T15:54:31+00:00
     file headers. The final full scoped verifier then passed. Kind: documentation/process.
     Rules 11/16: canonical modules need the same copyright/module/import/docstring/public-section
     layout even if ordinary Lean accepts a bare proof script.
+86. **Coordinator replay scripts made incorrect path and guard assumptions.** One compile loop
+    appended `.lean` twice; an import parser read `import` as the module token; and an early guard
+    wrote the literal name `BASE` instead of the base SHA (the diagnostic was printed and not
+    mistaken for a pass). Exact errors stopped all affected uses. Final paths were validated against
+    actual files, suffixes stripped once, import syntax parsed explicitly, and the actual changed-file
+    lists compared as nonempty sets. Kind: process/verification. Rules 16/19/39: derive paths from
+    the checkout, read actual diagnostics, and never treat an unvalidated guard as evidence.
+87. **A partial-clone promisor placeholder shadowed the genuine upstream remote.** The wrapper
+    turned its URL-shaped placeholder name into an invalid refspec before the module build. The
+    genuine `tauceti` URL was unchanged; only the unused orphan's URL was detached locally and the
+    normal remote fetch then worked. The platform's connected-fork state remained available through
+    its tool despite a missing optional script fork flag. Kind: process/tooling. Rules 16/19: repair
+    only the identified configuration obstacle, use actual tool connection state, and rerun the
+    intended command without reinstalling dependencies.
+88. **Concrete AWFS computations had fifteen redundant `[simp]` attributes.** Focused elaboration
+    and ordinary import checks missed this; full scoped `simpNF` lint caught it after build/test
+    passed. The failed receipt was preserved. All fifteen declarations and proofs were retained,
+    only their attributes removed, every generic/Bool consumer and all 39 original allowed-axiom
+    reports replayed, and the eight-module complete verifier then passed. Kind: Lean lint/process.
+    Rules 16/82: preserve useful public computation formulas without automatically making all such
+    concrete projections simplification rules.
+89. **A corrected verify was unintentionally invoked in the foreground.** It completed successfully
+    in about six minutes and its real exit and receipt were read; it was not retried or counted
+    before success. This repeated a known command-configuration mistake, without invalidating the
+    actual check. Kind: process/configuration. Rule 16/54: explicitly use background jobs for long
+    verifier runs and read the actual scheduling response plus final receipt.

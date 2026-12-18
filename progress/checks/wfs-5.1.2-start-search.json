@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-18T16:16Z",
+  "upstream_main": "7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+  "target": "WFS README 5.1.2: retracts of comonad-coalgebra and monad-algebra maps realize a WFS",
+  "pr_and_claim_checks": {
+    "TauCeti AlgebraicWFS open": {"total_count": 0, "incomplete_results": false},
+    "TauCeti algebraic weak factorization open": {"total_count": 0, "incomplete_results": false},
+    "worker_claims_ModelCategoryTheory": 0,
+    "other_implementation_claim_found": false
+  },
+  "live_roadmap_data": {
+    "open_draft_PR": 6357,
+    "merged": false,
+    "implementation_work_claimed_in_draft": false,
+    "relevant_review": "F04/R01 says retain the seven original WFS targets to avoid a supplier cycle",
+    "effect": "Current main target remains usable; no repository or GitHub escalation started."
+  },
+  "misaddressed_helper_not_selected": {
+    "name": "isAccessibleWFS_iff_exists_algebraicWFS",
+    "actual_owner": "WFS 5.2.3",
+    "note": "The helper returned this when queried for AlgebraicWFS; do not confuse it with 5.1.2."
+  }
+}

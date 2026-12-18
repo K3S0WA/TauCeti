@@ -1709,3 +1709,42 @@ The source currently does not contain an AlgebraicWFS definition or IsAccessible
 submission exists yet. The broader groups/example and later recognition statements remain separate
 roadmap obligations. Standard helper/copy imports and all pending verification are isolated by
 topic; no tooling, pin or broad-library rebuild was introduced.
+
+## WFS §5.1.1 verified; §5.1.2 classes accepted — 2026-12-18T16:26:14+00:00
+
+Run `smxt5zg93` ended solved with two accepted, distinct directions: the exact 16-field
+AlgebraicWFS structure and the named identity-left AWFS with all twelve raw equations and
+accessibility. The coordinator independently compared each field to Suggested.lean, including
+Δ_point, Δ_copoint, Δ_μ and Δ_δ, and rebuilt both entries rather than accepting server-only
+candidates. Ordinary public imports and 44+39 external axiom reports passed with only the three
+permitted axioms. The identity-left Bool example evaluates source, both factors, both endofunctors,
+point/copoint/δ/μ/Δ and Type-0 accessibility. The exact structure is committed at `7006cc7316`
+and construction at `b3538f4bfe`.
+
+The initial eight-file isolated verifier `jmxt6sbqi` passed caches/build/test/313 declaration
+axiom checks but failed scoped simpNF lint on fifteen excessive concrete [simp] attributes,
+head `8731dec3d457`. Commit `21fc491f55` removes only those attributes, retaining all public
+computation lemmas and proofs. Every ordinary Bool consumer and all 39 original external axiom
+reports replayed after that correction. The [failure receipt](checks/wfs-5.1.1-lint-failed-receipt.json)
+is retained, and exactly fifteen attribute-only deletions were checked.
+
+The [final receipt](checks/wfs-5.1.1-receipt.json) is
+`168e8d0bf2ef-20261218T161918-i9s37ba_`, against base `7c1dc625ec854d7320fc94edbe033635cfcdffe3`,
+head `168e8d0bf2ef237962d09d5b64c6bfb8b09bb87c`: complete, clean, all six steps PASS, eight
+byte-identical TauCeti files, build 51s/test 40s/lint 200s, 313 declarations/0 violations and
+module-system 73,928. These are local scoped checks, not external CI claims. Canonical programme
+HEAD before records is `21fc491f5532161114e1281b3a1a4acdecde81e9`; current upstream was checked
+again through the live public commit endpoint and remains the same pinned base. Free disk is
+46 GiB. The programme's connected-fork branch currently remains at `00f79a95a5` until this record
+commit is pushed; no PR is opened or inferred from the branch.
+
+The next actual proof is WFS §5.1.2, not the §5.2.3 accessible-WFS equivalence. Run `smxt6wc3t`
+has exactly two Kimi/200 steps/360 min and `smxt6zgg8` independently audits semantics with exactly
+two Kimi/80 steps/120 min. The primary class/WFS candidate has been independently replayed and
+accepted at `f41033b46ce4b5ca59fb7c0df4825dc6b158e292aea2a13a3ad10c9c6ac1abc4`: its left/right
+classes retain explicit retract witnesses, realizedData retains A.fact.Z/i/p/fac, both class
+identities and the main WFS use cofree/free structures with no inaccessible additive assumption.
+The parallel concrete computation direction remains active. Current-main TauCeti searches found
+no implementation conflict. Unmerged draft roadmap PR #6357 is not ownership of implementation;
+its read review actually recommends retaining the original WFS targets. No repository/GitHub
+escalation was started.
