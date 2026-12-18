@@ -91,12 +91,14 @@ variable (A : CopointedEndofunctor.Coalgebra F.lFun F.copoint)
 /-- The left component of a coalgebra structure for a first-factor endofunctor is the identity. -/
 lemma str_left : A.str.left = 𝟙 A.obj.left := by
   have h := congrArg Arrow.Hom.left A.counit
+  -- The left copoint component is the identity, so counit reduces to left identity equality.
   change A.str.left ≫ 𝟙 A.obj.left = 𝟙 A.obj.left at h
   exact (Category.comp_id A.str.left).symm.trans h
 
 /-- The right component of a coalgebra structure is a section of the second factor. -/
 lemma str_right_copoint : A.str.right ≫ F.p.app A.obj = 𝟙 A.obj.right := by
   have h := congrArg Arrow.Hom.right A.counit
+  -- The right copoint component is the second factor, exposing the section equation.
   change A.str.right ≫ F.p.app A.obj = 𝟙 A.obj.right at h
   exact h
 
@@ -104,6 +106,7 @@ lemma str_right_copoint : A.str.right ≫ F.p.app A.obj = 𝟙 A.obj.right := by
 @[reassoc]
 lemma hom_str_right : A.obj.hom ≫ A.str.right = F.i.app A.obj := by
   rw [← A.str.w]
+  -- Rewriting by the structure square leaves the left identity supplied by counit.
   change A.str.left ≫ F.i.app A.obj = F.i.app A.obj
   rw [str_left]
   exact Category.id_comp _
@@ -118,12 +121,14 @@ variable (B : PointedEndofunctor.Algebra F.rFun F.point)
 /-- The right component of an algebra structure for a second-factor endofunctor is the identity. -/
 lemma str_right : B.str.right = 𝟙 B.obj.right := by
   have h := congrArg Arrow.Hom.right B.unit
+  -- The right point component is identity, so unit reduces to right identity equality.
   change 𝟙 B.obj.right ≫ B.str.right = 𝟙 B.obj.right at h
   exact (Category.id_comp B.str.right).symm.trans h
 
 /-- The left component of an algebra structure is a retraction of the first factor. -/
 lemma point_str_left : F.i.app B.obj ≫ B.str.left = 𝟙 B.obj.left := by
   have h := congrArg Arrow.Hom.left B.unit
+  -- The left point component is the first factor, exposing the retraction equation.
   change F.i.app B.obj ≫ B.str.left = 𝟙 B.obj.left at h
   exact h
 
@@ -131,6 +136,7 @@ lemma point_str_left : F.i.app B.obj ≫ B.str.left = 𝟙 B.obj.left := by
 @[reassoc]
 lemma str_left_hom : B.str.left ≫ B.obj.hom = F.p.app B.obj := by
   rw [B.str.w]
+  -- Rewriting by the structure square and point right identity leaves the same second factor.
   change F.p.app B.obj ≫ B.str.right = F.p.app B.obj
   rw [str_right]
   exact Category.comp_id _
@@ -149,6 +155,7 @@ def structuredLiftMap (A : CopointedEndofunctor.Coalgebra F.lFun F.copoint)
 lemma structuredLiftMap_fac_left (A : CopointedEndofunctor.Coalgebra F.lFun F.copoint)
     (B : PointedEndofunctor.Algebra F.rFun F.point) (φ : A.obj ⟶ B.obj) :
     A.obj.hom ≫ structuredLiftMap F A B φ = φ.left := by
+  -- Expose structuredLiftMap in order to compute its left triangle using first-factor naturality.
   change A.obj.hom ≫ A.str.right ≫ F.Z.map φ ≫ B.str.left = φ.left
   calc
     A.obj.hom ≫ A.str.right ≫ F.Z.map φ ≫ B.str.left =
@@ -163,6 +170,7 @@ lemma structuredLiftMap_fac_left (A : CopointedEndofunctor.Coalgebra F.lFun F.co
 lemma structuredLiftMap_fac_right (A : CopointedEndofunctor.Coalgebra F.lFun F.copoint)
     (B : PointedEndofunctor.Algebra F.rFun F.point) (φ : A.obj ⟶ B.obj) :
     structuredLiftMap F A B φ ≫ B.obj.hom = φ.right := by
+  -- Expose structuredLiftMap in order to compute its right triangle using second-factor naturality.
   change (A.str.right ≫ F.Z.map φ ≫ B.str.left) ≫ B.obj.hom = φ.right
   calc
     (A.str.right ≫ F.Z.map φ ≫ B.str.left) ≫ B.obj.hom =
@@ -250,6 +258,7 @@ theorem hasLiftingProperty_i_p (hL : HasFirstFactorCoalgebra F)
     HasLiftingProperty (F.i.app f) (F.p.app g) := by
   obtain ⟨A, hA⟩ := hL f
   obtain ⟨B, hB⟩ := hR g
+  -- Compute source and target homs as the first and second factors for exact-object rewriting.
   change HasLiftingProperty (F.lFun.obj f).hom (F.rFun.obj g).hom
   rw [← hA, ← hB]
   exact hasLiftingProperty_of_coalgebra_algebra F A B
@@ -378,8 +387,10 @@ noncomputable def firstFactorCoalgebra [IsWeakFactorizationSystem L R] (f : Arro
     ((Category.id_comp _).trans (i_firstFactorSection F f).symm)
   counit := by
     apply Arrow.hom_ext
+    -- The left copoint component is identity, reducing this counit component to id ≫ id = id.
     · change 𝟙 f.left ≫ 𝟙 f.left = 𝟙 f.left
       exact Category.comp_id _
+    -- The right copoint component is the second factor, leaving the section right triangle.
     · change firstFactorSection F f ≫ F.p.app (F.lFun.obj f) = 𝟙 (F.Z.obj f)
       exact firstFactorSection_p F f
 
@@ -411,8 +422,10 @@ noncomputable def secondFactorAlgebra [IsWeakFactorizationSystem L R] (f : Arrow
     ((secondFactorRetraction_p F f).trans (Category.comp_id _).symm)
   unit := by
     apply Arrow.hom_ext
+    -- The left point component is the first factor, leaving the retraction left triangle.
     · change F.i.app (F.rFun.obj f) ≫ secondFactorRetraction F f = 𝟙 (F.Z.obj f)
       exact i_secondFactorRetraction F f
+    -- The right point component is identity, reducing this unit component to id ≫ id = id.
     · change 𝟙 f.right ≫ 𝟙 f.right = 𝟙 f.right
       exact Category.comp_id _
 

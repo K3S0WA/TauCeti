@@ -1,0 +1,6 @@
+Target: 57c6e220d009106ec54a5d50f4bcdd6e5390849f
+Isolated candidate head: 3947cfca9e23de3d2a1f2cd717ff6ae75d57eb38
+Upstream base: 3777c6a468d492b6097421881649945511866ae7
+No completed passing full-verify receipt exists; the latest module-system diagnostic has 163 unrelated upstream artifacts missing.
+Focused three-module build succeeds; scoped lint passes; 220 target axiom reports have zero violations.
+The main checkout root-generated TauCeti cache alone was removed after disk filled, freeing 48 GB; all sources and verification artifacts were retained.
