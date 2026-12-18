@@ -1,0 +1,71 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization",
+ "head": "1089a27d47fd531bd9053d69206ffd0a1b4ae06c",
+ "dirty": false,
+ "base": "7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+ "files": [
+  "TauCeti/CategoryTheory/MorphismProperty/Generated.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.37.0",
+ "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+ "tauceti_tools_main": "e9251d6eff8d3d76290896d74497300e267c25fc",
+ "started": "2026-12-18T17:32:53Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 6,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/1089a27d47fd-20261218T173253-xzx37fbc/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 35,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/1089a27d47fd-20261218T173253-xzx37fbc/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": true,
+   "rc": 0,
+   "seconds": 47,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/1089a27d47fd-20261218T173253-xzx37fbc/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": true,
+   "rc": 0,
+   "seconds": 39,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/1089a27d47fd-20261218T173253-xzx37fbc/test.log",
+   "notes": [
+    "scope: scoped: against 7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.Generated: checked 1 compiled declaration(s)",
+    "local-axioms: checked 1 changed module(s), 1 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.",
+    "module-system: all 73921 TauCeti module(s) opt into the module system."
+   ]
+  },
+  {
+   "step": "lint",
+   "ok": true,
+   "rc": 0,
+   "seconds": 181,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/1089a27d47fd-20261218T173253-xzx37fbc/lint.log",
+   "notes": [
+    "scope: scoped: against 7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+    "local-sources: PASS"
+   ]
+  }
+ ],
+ "ok": true,
+ "finished": "2026-12-18T17:38:00Z",
+ "complete": true
+}

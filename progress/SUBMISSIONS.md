@@ -1,6 +1,6 @@
 # Submission branches
 
-Updated: 2026-12-18T17:31:04Z
+Updated: 2026-12-18T17:44:06Z
 
 Each listed branch starts from current upstream main and contains only its section's Lean files and necessary
 unmerged helpers. Requirements checked here: TauCeti/-only diff, at most 3000 added lines, at most
@@ -70,4 +70,19 @@ others. Only targets whose statements need nothing outside upstream main are eli
   cache-tauceti (34s), build (37s), test (39s), lint (193s). 43 declarations, 0 axiom violations;
   73,922 module-system declarations. Receipt id
   `1c03d2e5afb8-20261218T172039-hbt0vamb`.
+- **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
+
+### `pr/llp-rlp-monotonicity`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §1.1.1.
+- **Upstream base:** `7c1dc625ec854d7320fc94edbe033635cfcdffe3` (newest main at preparation).
+- **Branch head:** `1089a27d47fd531bd9053d69206ffd0a1b4ae06c`.
+- **Files:** `TauCeti/CategoryTheory/MorphismProperty/Generated.lean`.
+- **Added lines:** 30; no outside-main helper; neither #61541 nor #59133 is a dependency.
+- **Receipt:** [pr-llp-rlp-monotonicity-receipt.json](checks/pr-llp-rlp-monotonicity-receipt.json),
+  [full log](checks/pr-llp-rlp-monotonicity-verify.log).
+- **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: precheck, cache-mathlib (6s),
+  cache-tauceti (35s), build (47s), test (39s), lint (181s). One declaration, 0 axiom violations;
+  73,921 module-system declarations. Receipt id
+  `1089a27d47fd-20261218T173253-xzx37fbc`.
 - **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
