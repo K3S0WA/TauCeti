@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-18T18:24:38Z
+Updated: 2026-12-18T20:34:16Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -548,3 +548,25 @@ Updated: 2026-12-18T18:24:38Z
     Ω-spectra construction. It remains excluded by the explicit mandate, but it is not evidence for
     that earlier claim. Kind: process/live evidence. Rules 2/17: re-read live PR content at milestones;
     keep dependency/exclusion claims distinct from target-ownership claims.
+94. **A pre-listing branch guard counted only the new staged files.** The Cloven branch already had
+    four committed modules, so treating its six additional helpers as the whole closure failed the
+    size check. No content was missing: comparing the full diff against upstream gave the intended
+    ten modules/2,404 additions. Kind: process/verification. Rules 16/19/48: scope guards apply to the
+    complete base-to-head change, not one incremental staging batch or an upper-level line total.
+95. **The joint Cloven-composition scope exceeded the cap at 3,035 lines.** It was caught by numstat
+    before any acceptance or oversized verifier call. Left/right branches have 2,744/2,695 additions,
+    each twelve modules, with every helper and computation retained and independent full receipts.
+    Kind: process/verification scope. Rules 16/17: split genuinely separate dual claims; never satisfy
+    a cap by silently removing examples or required helper declarations.
+96. **Two push calls timed out and one readback was inconsistent.** The reported clone status revealed
+    both intended heads already present. `github_status` then listed them, while
+    `github_fetch` initially said branch_not_found. No force-push or blind retry was used; exact remote
+    head data was checked and the inconsistency retained rather than hidden. Kind: process/tooling.
+    Rules 16/19: on uncertain writes check the connected fork before deciding to retry.
+97. **Submission records acquired two empty duplicate branch headers.** Substring-based append/reorder
+    edits left the populated solution-set and factorization entries at the end, while their empty
+    headings remained in the ordered sequence. The receipt/heading audit caught this rather than
+    counting headings. Reordering only populated, receipt-identified sections produced exactly fifteen
+    unique entries without deleting verified data or changing any proof branch. Kind: process/record
+    integrity. Rule 16/19/38/48: serialize structured records position×clause and validate unique
+    entries, exact head/base, linked receipt, files and roadmap labels, not arbitrary substring edits.

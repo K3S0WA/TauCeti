@@ -1788,3 +1788,45 @@ TauCetiRoadmap draft #6357 remains the sole roadmap hit and not a competing impl
 strict-double-category infrastructure exists; the exact vertical composition/design is being checked
 against the source, rather than guessed from either name or from a standard Eilenberg–Moore category.
 No record or branch should be read as evidence that §5.1.3 has already been implemented.
+
+## Submission branches prepared — 2026-12-18T20:35:00Z
+
+Issue #7256 is explicitly recorded in RULES as K3S0WA's own programme claim, not as taken by
+others. The delivery index is `progress/SUBMISSIONS.md`, with independently audited metadata in
+`progress/checks/submissions-audit.json`.
+
+Fifteen independent branches are verified and present on the connected fork at exact recorded heads:
+quillen-adjunctions; equifiers-inserters; accessible-limits; llp-rlp-monotonicity;
+solution-set-condition; factorization-endofunctors; lifted-classes; factorization-realization;
+accessible-wfs; accessible-products-slices; cloven-maps; cloven-composition-left/right; algebraic-wfs;
+and algebraic-underlying-wfs. Each branch starts from the current upstream base used at its creation
+(`7c1dc625ec` for the first four, `1d6a8ac64b` thereafter), only changes TauCeti/, includes its real
+helper closure, and stays below 3,000 additions and 1,250 lines per new file. Every complete scoped
+local verifier reports both caches, build, test and lint passing with zero axiom violations, on a clean
+exact head. The oldest Quillen branch has 387 additions; the largest permitted new scope is 2,859 for
+algebraic-underlying-wfs. A combined cloven-composition bundle of 3,035 was split rather than deleting
+content, yielding left/right heads at 2,744 and 2,695 additions respectively. The initial narrower
+Cloven-map four-file core receipt is archived separately; only the completed ten-file 2,404-line
+cloven-map scope is published in the index.
+
+The mechanical audit checked all fifteen head/base pairs, every receipt's ok/complete/dirty flags and
+six steps, every changed source against the current programme file bytes, all file lists and roadmap
+labels. It found and corrected only documentation mis-serialization (two empty duplicate branch
+headers), with the populated entries preserved and reordered. No pull request was created, no merge
+queue result assumed, no external CI claim made. The fork branch claude-notes was absent at all
+readings; NOTES.md therefore supplied no requested modifications and was not invented. Listed pr/
+branches are immutable unless such a file explicitly requests a change.
+
+Still excluded: the user-specified #59133/small-object chain, and the directly imported open
+recognition work #61541 for MC §4.2.2. The live #59133 page is open Omega-spectra work, not a current
+WFS core cover as the old queue wording suggested. Its live status was rechecked, but excluded targets
+were not reclassified as available. §3.3.2 remains not statement checked. §5.1.3 is explicitly blocked
+on the full composite coherence proof, with both run directions exhausted and no accepted solution.
+The indexed coalgebra/lift-operation fragment, operation reconstruction/converse and algebra general
+coherence are genuine partial logs, not full double categories or functors. Two formulation failures,
+a subsequent transport failure, the partial report and a compiling intentional-hole outline are in
+progress/HELP.md and progress/checks/wfs-5.1.3-*. No recovery-by-assumption and no blind restart.
+
+The incoming recognition branch advanced to 7fc0717 and was merged under the existing programme rule.
+Its model-category source change did not broaden usage of claim ownership, and its focused targeted
+module build passed. This is not represented as a complete scoped verification receipt or external CI.

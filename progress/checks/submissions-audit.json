@@ -1,0 +1,523 @@
+{
+  "checked_at": "2026-12-18T20:34:16Z",
+  "ok": true,
+  "branch_count": 15,
+  "all_receipts_ok_complete_clean": true,
+  "scope": "TauCeti/-only; added lines <=3000; new files <=1250 lines; bytes identical to programme; exact heads and merge bases; both cache fetches; full local verifier passed",
+  "branches": [
+    {
+      "branch": "pr/quillen-adjunctions",
+      "head": "54d9c065e3226fc4cc60248571f1b9e342a422e4",
+      "base": "7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+      "files": [
+        {
+          "path": "TauCeti/AlgebraicTopology/ModelCategory/Quillen.lean",
+          "sha256": "8876ad6b37317c2d13fb8f01b1102119d05ff110071c8be006a8801d50ec342c"
+        }
+      ],
+      "added_lines": 387,
+      "receipt": "progress/checks/pr-quillen-adjunctions-receipt.json",
+      "ok": true
+    },
+    {
+      "branch": "pr/equifiers-inserters",
+      "head": "852a2192c1c3d7ebbd23db00aa79c9569c9a051e",
+      "base": "7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+      "files": [
+        {
+          "path": "TauCeti/CategoryTheory/Endofunctor/Pointed.lean",
+          "sha256": "60e4ac664eb961bb7d320e4fbfba4d035f79590f06abfda1e9609e70dac2693b"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Inserter/Algebra.lean",
+          "sha256": "54cfc6b8b055063cc97529c64eb82b780dafe7ca19f8f65d4047aa74b19c4dd6"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/AlgebraEquifiers.lean",
+          "sha256": "60c487c028c73b029a8e656a69561d17c2d26f50d1ec6c6874c0efddb76ecd4f"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/Equifier.lean",
+          "sha256": "6861fa6373c2ac8ad942b0b0fba1a7333f8d2838a00f3610f469e5d96681e91a"
+        }
+      ],
+      "added_lines": 1584,
+      "receipt": "progress/checks/pr-equifiers-inserters-receipt.json",
+      "ok": true
+    },
+    {
+      "branch": "pr/accessible-limits",
+      "head": "1c03d2e5afb871f37a3f1c2c7b86850fe83b92c6",
+      "base": "7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+      "files": [
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/OrdinalChains.lean",
+          "sha256": "776e58d3b1d5df045f5cb45bb7983bc3d409b61834c5576732a72075e7062ea5"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/Pi.lean",
+          "sha256": "abefa0fe559e134b3c4a597a78711013da98ba4264921dd8ec40dae323f8d968"
+        }
+      ],
+      "added_lines": 410,
+      "receipt": "progress/checks/pr-accessible-limits-receipt.json",
+      "ok": true
+    },
+    {
+      "branch": "pr/llp-rlp-monotonicity",
+      "head": "1089a27d47fd531bd9053d69206ffd0a1b4ae06c",
+      "base": "7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+      "files": [
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Generated.lean",
+          "sha256": "495eb5bc39a6b47ec5f4c0801c089c2550c8a0a64d6fe9c0f1231fd3ea612244"
+        }
+      ],
+      "added_lines": 30,
+      "receipt": "progress/checks/pr-llp-rlp-monotonicity-receipt.json",
+      "ok": true
+    },
+    {
+      "branch": "pr/solution-set-condition",
+      "head": "af582ece7a3b64e4d4c4393f8fffa08d5691ca76",
+      "base": "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+      "files": [
+        {
+          "path": "TauCeti/AlgebraicTopology/ModelCategory/SolutionSetCondition.lean",
+          "sha256": "aef50af7e9acc643300f1acd30cd6655af5569b55464c76514c83b918b687f86"
+        }
+      ],
+      "added_lines": 119,
+      "receipt": "progress/checks/pr-solution-set-condition-receipt.json",
+      "ok": true
+    },
+    {
+      "branch": "pr/factorization-endofunctors",
+      "head": "98c87c9cb9b286c53cd5a2affa54570040a638fb",
+      "base": "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+      "files": [
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Factorization.lean",
+          "sha256": "01163e445dfc983da90022b8604a59fd4ac974bb1e12bd66ae18a986ad1a4228"
+        }
+      ],
+      "added_lines": 145,
+      "receipt": "progress/checks/pr-factorization-endofunctors-receipt.json",
+      "ok": true
+    },
+    {
+      "branch": "pr/lifted-classes",
+      "head": "5c43c4b4fe5e935a5c779aa9b8050913d3fb562f",
+      "base": "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+      "files": [
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Accessible.lean",
+          "sha256": "bffeb6c3fc2531143f76baad212d6655f52bd48f747551c27169ac32661bf25a"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Lifted.lean",
+          "sha256": "b8a1cc7244b82c4b4eb294a72c33aa9c87c3fd7ecac6b22d9ea2b9cec2774146"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/LiftedChecks.lean",
+          "sha256": "bd16fcac6db9d7dbe5ec1d2cf10989d4a32f0fab47e7e8663a93e968fb075cb4"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/LiftingProperty.lean",
+          "sha256": "83b188fa0adb0eadddf93c94883b418d1ef7281ef5b4a3e96d5210f35c838e89"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/RightLifted.lean",
+          "sha256": "2b3aa8c30a7f1c9fd95e38838d22ea2960e2830ceb3a4296a7b611c3ced2b502"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/RightLiftedChecks.lean",
+          "sha256": "1d1e26048bf9cd2d9d5c2a2cb204dce6dd59ff6d24616c2f6db53496db060f3c"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean",
+          "sha256": "4c1c37ffb2cde1189855204b873b3ec04c4fc0f717ce724183e6621b62824e04"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/SmallObjectArgument.lean",
+          "sha256": "fe91d07207d4f28d6985a2ec41c67b5c6d8fa85ddb7ed1e34d8be5a228817b42"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean",
+          "sha256": "7232cae779888e29a468309789d7512d46a0fa106939957856d8cc1180f48e4c"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/SmallObject/WeakFactorizationSystem.lean",
+          "sha256": "00c2d6d8ce54c321bf7e6b3d7753c9953ddeea5b9b8a0be1229cd4cfdf80e651"
+        }
+      ],
+      "added_lines": 1503,
+      "receipt": "progress/checks/pr-lifted-classes-receipt.json",
+      "ok": true
+    },
+    {
+      "branch": "pr/factorization-realization",
+      "head": "400559246f53128ad86571cbe83d14189a0a0440",
+      "base": "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+      "files": [
+        {
+          "path": "TauCeti/CategoryTheory/Endofunctor/Pointed.lean",
+          "sha256": "60e4ac664eb961bb7d320e4fbfba4d035f79590f06abfda1e9609e70dac2693b"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Factorization.lean",
+          "sha256": "01163e445dfc983da90022b8604a59fd4ac974bb1e12bd66ae18a986ad1a4228"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Realization.lean",
+          "sha256": "45cc190fd367e66e9aaf742368ed9162bd6c1bdc69f117a5d566a71a8c039d26"
+        }
+      ],
+      "added_lines": 832,
+      "receipt": "progress/checks/pr-factorization-realization-receipt.json",
+      "ok": true
+    },
+    {
+      "branch": "pr/accessible-wfs",
+      "head": "b4a085da7d6217c9e5df7165dd08103fb184bbb2",
+      "base": "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+      "files": [
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Accessible.lean",
+          "sha256": "bffeb6c3fc2531143f76baad212d6655f52bd48f747551c27169ac32661bf25a"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean",
+          "sha256": "4c1c37ffb2cde1189855204b873b3ec04c4fc0f717ce724183e6621b62824e04"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/SmallObjectArgument.lean",
+          "sha256": "fe91d07207d4f28d6985a2ec41c67b5c6d8fa85ddb7ed1e34d8be5a228817b42"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean",
+          "sha256": "7232cae779888e29a468309789d7512d46a0fa106939957856d8cc1180f48e4c"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/SmallObject/WeakFactorizationSystem.lean",
+          "sha256": "00c2d6d8ce54c321bf7e6b3d7753c9953ddeea5b9b8a0be1229cd4cfdf80e651"
+        }
+      ],
+      "added_lines": 1076,
+      "receipt": "progress/checks/pr-accessible-wfs-receipt.json",
+      "ok": true
+    },
+    {
+      "branch": "pr/accessible-products-slices",
+      "head": "7210ccc39b515ba6718db1bf6bf8d28606bdf6cb",
+      "base": "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+      "files": [
+        {
+          "path": "TauCeti/CategoryTheory/Comma/Pi.lean",
+          "sha256": "cc03f7ab3ca2c96080a0a2445557ec6e983251a56fb43ecba47c03b851be2cce"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Accessible.lean",
+          "sha256": "bffeb6c3fc2531143f76baad212d6655f52bd48f747551c27169ac32661bf25a"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Accessible/Comma.lean",
+          "sha256": "cba4499f56d619e9080e3312cebd07b00584610ca960103e94bee76e94073dc2"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Accessible/Pi.lean",
+          "sha256": "214642a0f9dc1e6b2547ba06dbc14c909a680dea4d784221f989186e808ae4d9"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean",
+          "sha256": "4c1c37ffb2cde1189855204b873b3ec04c4fc0f717ce724183e6621b62824e04"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/Pi.lean",
+          "sha256": "abefa0fe559e134b3c4a597a78711013da98ba4264921dd8ec40dae323f8d968"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/SmallObjectArgument.lean",
+          "sha256": "fe91d07207d4f28d6985a2ec41c67b5c6d8fa85ddb7ed1e34d8be5a228817b42"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean",
+          "sha256": "7232cae779888e29a468309789d7512d46a0fa106939957856d8cc1180f48e4c"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/SmallObject/WeakFactorizationSystem.lean",
+          "sha256": "00c2d6d8ce54c321bf7e6b3d7753c9953ddeea5b9b8a0be1229cd4cfdf80e651"
+        }
+      ],
+      "added_lines": 2337,
+      "receipt": "progress/checks/pr-accessible-products-slices-receipt.json",
+      "ok": true
+    },
+    {
+      "branch": "pr/cloven-maps",
+      "head": "4efdd443dce6d7b4a72d1645758fd8043065ad29",
+      "base": "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+      "files": [
+        {
+          "path": "TauCeti/CategoryTheory/Endofunctor/Pointed.lean",
+          "sha256": "60e4ac664eb961bb7d320e4fbfba4d035f79590f06abfda1e9609e70dac2693b"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Accessible.lean",
+          "sha256": "bffeb6c3fc2531143f76baad212d6655f52bd48f747551c27169ac32661bf25a"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Cloven.lean",
+          "sha256": "77cf26ca7138cb53df61a20bae9625437cc654146c6af5f649a73ba79b356789"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/ClovenChecks.lean",
+          "sha256": "55474838ef58a48373dc9283eba4858a1fe349ff7ae344fa8f0edcb592a07e3e"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Factorization.lean",
+          "sha256": "01163e445dfc983da90022b8604a59fd4ac974bb1e12bd66ae18a986ad1a4228"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Realization.lean",
+          "sha256": "45cc190fd367e66e9aaf742368ed9162bd6c1bdc69f117a5d566a71a8c039d26"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean",
+          "sha256": "4c1c37ffb2cde1189855204b873b3ec04c4fc0f717ce724183e6621b62824e04"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/SmallObjectArgument.lean",
+          "sha256": "fe91d07207d4f28d6985a2ec41c67b5c6d8fa85ddb7ed1e34d8be5a228817b42"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean",
+          "sha256": "7232cae779888e29a468309789d7512d46a0fa106939957856d8cc1180f48e4c"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/SmallObject/WeakFactorizationSystem.lean",
+          "sha256": "00c2d6d8ce54c321bf7e6b3d7753c9953ddeea5b9b8a0be1229cd4cfdf80e651"
+        }
+      ],
+      "added_lines": 2404,
+      "receipt": "progress/checks/pr-cloven-maps-receipt.json",
+      "ok": true
+    },
+    {
+      "branch": "pr/cloven-composition-left",
+      "head": "53c710bfaf993803badd615e6fc5c05e3a8cbf58",
+      "base": "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+      "files": [
+        {
+          "path": "TauCeti/CategoryTheory/Endofunctor/Pointed.lean",
+          "sha256": "60e4ac664eb961bb7d320e4fbfba4d035f79590f06abfda1e9609e70dac2693b"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Accessible.lean",
+          "sha256": "bffeb6c3fc2531143f76baad212d6655f52bd48f747551c27169ac32661bf25a"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Cloven.lean",
+          "sha256": "77cf26ca7138cb53df61a20bae9625437cc654146c6af5f649a73ba79b356789"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/ClovenChecks.lean",
+          "sha256": "55474838ef58a48373dc9283eba4858a1fe349ff7ae344fa8f0edcb592a07e3e"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/ClovenComposition.lean",
+          "sha256": "79506ada487bef2e94c9c17b91b49050bdd41aad025ae7344bcd1be9fab33baa"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean",
+          "sha256": "69a610b306b88cca44c7eac74b2206fe7284cfab3fe0ba7855394f1c3f37986b"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Factorization.lean",
+          "sha256": "01163e445dfc983da90022b8604a59fd4ac974bb1e12bd66ae18a986ad1a4228"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Realization.lean",
+          "sha256": "45cc190fd367e66e9aaf742368ed9162bd6c1bdc69f117a5d566a71a8c039d26"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean",
+          "sha256": "4c1c37ffb2cde1189855204b873b3ec04c4fc0f717ce724183e6621b62824e04"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/SmallObjectArgument.lean",
+          "sha256": "fe91d07207d4f28d6985a2ec41c67b5c6d8fa85ddb7ed1e34d8be5a228817b42"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean",
+          "sha256": "7232cae779888e29a468309789d7512d46a0fa106939957856d8cc1180f48e4c"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/SmallObject/WeakFactorizationSystem.lean",
+          "sha256": "00c2d6d8ce54c321bf7e6b3d7753c9953ddeea5b9b8a0be1229cd4cfdf80e651"
+        }
+      ],
+      "added_lines": 2744,
+      "receipt": "progress/checks/pr-cloven-composition-left-receipt.json",
+      "ok": true
+    },
+    {
+      "branch": "pr/cloven-composition-right",
+      "head": "e009ce55c0302ec9221d13bd35de2eb4d5cc5389",
+      "base": "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+      "files": [
+        {
+          "path": "TauCeti/CategoryTheory/Endofunctor/Pointed.lean",
+          "sha256": "60e4ac664eb961bb7d320e4fbfba4d035f79590f06abfda1e9609e70dac2693b"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Accessible.lean",
+          "sha256": "bffeb6c3fc2531143f76baad212d6655f52bd48f747551c27169ac32661bf25a"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Cloven.lean",
+          "sha256": "77cf26ca7138cb53df61a20bae9625437cc654146c6af5f649a73ba79b356789"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/ClovenChecks.lean",
+          "sha256": "55474838ef58a48373dc9283eba4858a1fe349ff7ae344fa8f0edcb592a07e3e"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/ClovenRightComposition.lean",
+          "sha256": "0fee873a2db9f745ad5fa7eea01247edf63d4fc16cf4ea11aa1d5430fbdc7d47"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/ClovenRightCompositionChecks.lean",
+          "sha256": "77ba13713758af01b2cc91f1779660351c8803a0be33c7c60af927b68800f6a2"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Factorization.lean",
+          "sha256": "01163e445dfc983da90022b8604a59fd4ac974bb1e12bd66ae18a986ad1a4228"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Realization.lean",
+          "sha256": "45cc190fd367e66e9aaf742368ed9162bd6c1bdc69f117a5d566a71a8c039d26"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean",
+          "sha256": "4c1c37ffb2cde1189855204b873b3ec04c4fc0f717ce724183e6621b62824e04"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/SmallObjectArgument.lean",
+          "sha256": "fe91d07207d4f28d6985a2ec41c67b5c6d8fa85ddb7ed1e34d8be5a228817b42"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean",
+          "sha256": "7232cae779888e29a468309789d7512d46a0fa106939957856d8cc1180f48e4c"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/SmallObject/WeakFactorizationSystem.lean",
+          "sha256": "00c2d6d8ce54c321bf7e6b3d7753c9953ddeea5b9b8a0be1229cd4cfdf80e651"
+        }
+      ],
+      "added_lines": 2695,
+      "receipt": "progress/checks/pr-cloven-composition-right-receipt.json",
+      "ok": true
+    },
+    {
+      "branch": "pr/algebraic-wfs",
+      "head": "aa61b329b47b6dd9a144c5c829824cbde134b0ae",
+      "base": "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+      "files": [
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Accessible.lean",
+          "sha256": "bffeb6c3fc2531143f76baad212d6655f52bd48f747551c27169ac32661bf25a"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Algebraic.lean",
+          "sha256": "8457f04a9eaaecad8f8c52b922dd513e0bc065390a715e3a1da3019c07cfb262"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/AlgebraicIdentity.lean",
+          "sha256": "1763a65c89c45d9ebbc2a736aa97f24bb36af58f14e3a02b2352733fc2cf3721"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Factorization.lean",
+          "sha256": "01163e445dfc983da90022b8604a59fd4ac974bb1e12bd66ae18a986ad1a4228"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean",
+          "sha256": "4c1c37ffb2cde1189855204b873b3ec04c4fc0f717ce724183e6621b62824e04"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/SmallObjectArgument.lean",
+          "sha256": "fe91d07207d4f28d6985a2ec41c67b5c6d8fa85ddb7ed1e34d8be5a228817b42"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean",
+          "sha256": "7232cae779888e29a468309789d7512d46a0fa106939957856d8cc1180f48e4c"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/SmallObject/WeakFactorizationSystem.lean",
+          "sha256": "00c2d6d8ce54c321bf7e6b3d7753c9953ddeea5b9b8a0be1229cd4cfdf80e651"
+        }
+      ],
+      "added_lines": 1747,
+      "receipt": "progress/checks/pr-algebraic-wfs-receipt.json",
+      "ok": true
+    },
+    {
+      "branch": "pr/algebraic-underlying-wfs",
+      "head": "51ce32b526c025368c88e05477b2fd2439c0e916",
+      "base": "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+      "files": [
+        {
+          "path": "TauCeti/CategoryTheory/Endofunctor/Pointed.lean",
+          "sha256": "60e4ac664eb961bb7d320e4fbfba4d035f79590f06abfda1e9609e70dac2693b"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Accessible.lean",
+          "sha256": "bffeb6c3fc2531143f76baad212d6655f52bd48f747551c27169ac32661bf25a"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Algebraic.lean",
+          "sha256": "8457f04a9eaaecad8f8c52b922dd513e0bc065390a715e3a1da3019c07cfb262"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/AlgebraicIdentity.lean",
+          "sha256": "1763a65c89c45d9ebbc2a736aa97f24bb36af58f14e3a02b2352733fc2cf3721"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/AlgebraicUnderlying.lean",
+          "sha256": "512747c0538da0a177d979cb9047439fbdb956306de1bce7bc7851a3dc29d5ca"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/AlgebraicUnderlyingChecks.lean",
+          "sha256": "7a46b146c3ff55ad3b03722268845242f890e91504532a55b2dc1a34908e2245"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Factorization.lean",
+          "sha256": "01163e445dfc983da90022b8604a59fd4ac974bb1e12bd66ae18a986ad1a4228"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/MorphismProperty/Realization.lean",
+          "sha256": "45cc190fd367e66e9aaf742368ed9162bd6c1bdc69f117a5d566a71a8c039d26"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean",
+          "sha256": "4c1c37ffb2cde1189855204b873b3ec04c4fc0f717ce724183e6621b62824e04"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/Presentable/SmallObjectArgument.lean",
+          "sha256": "fe91d07207d4f28d6985a2ec41c67b5c6d8fa85ddb7ed1e34d8be5a228817b42"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean",
+          "sha256": "7232cae779888e29a468309789d7512d46a0fa106939957856d8cc1180f48e4c"
+        },
+        {
+          "path": "TauCeti/CategoryTheory/SmallObject/WeakFactorizationSystem.lean",
+          "sha256": "00c2d6d8ce54c321bf7e6b3d7753c9953ddeea5b9b8a0be1229cd4cfdf80e651"
+        }
+      ],
+      "added_lines": 2859,
+      "receipt": "progress/checks/pr-algebraic-underlying-wfs-receipt.json",
+      "ok": true
+    }
+  ]
+}

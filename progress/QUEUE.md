@@ -1,6 +1,6 @@
 # Tau Ceti programme queue
 
-Updated: 2026-12-18T18:24:38Z
+Updated: 2026-12-18T20:34:16Z
 
 Stage 2 continues; Smith final verification passed at 2026-12-17T14:50:58+00:00. Rules are in progress/RULES.md and the mistake
 ledger is in progress/MISTAKES.md. States use the programme vocabulary. `in progress` includes
@@ -10,7 +10,7 @@ code-complete items awaiting independent statement interpretation or final repos
 |---|---|---|
 | WFS §1.1.1 | statement checked | `llp_rlp_le_llp_rlp`; direct elaboration and module build passed; ALL LOCAL CHECKS PASS (isolated verify 7d2d391bb5). |
 | MC §2.1.1 | statement checked | Both functor classes, adjunction class and all equivalences accepted after referee checks; build passed; ALL LOCAL CHECKS PASS (isolated verify 7d2d391bb5). |
-| WFS §2.1.1 | statement checked | Local proof only, **not for submission**: upstream PR #59133 covers this as `hasSmallObjectArgument_of_isSmall`. Build passed; replace by upstream after it lands. |
+| WFS §2.1.1 | statement checked | Local proof only, **not for submission**: the explicit #59133/small-object exclusion remains. The live PR is open and is now an Omega-spectra construction under GeneralizedCohomology, not the older WFS result. Its changed page is not a current duplicate of `hasSmallObjectArgument_of_isSmall`; the historical queue claim must not be used for dependency or ownership decisions. No `pr/` branch was created for this or its small-object dependents. |
 | WFS §2.1.2 | statement checked | General theorem from `HasSmallObjectArgument`; roadmap form follows from WFS §2.1.1. Build passed; ALL LOCAL CHECKS PASS (isolated verify 7d2d391bb5). |
 | MC §4.2.1 | statement checked | Definition/basic lemmas/accessibility theorem and public constructor/eliminator are all statement checked; API commit `9532306a81`; downstream regression and allowed axioms passed. |
 | Prerequisite: coproduct saturation | statement checked | Both independent interpretations accepted; separate target commit `ce35e5ec7b88`; scoped verification included in `24ba3e577499-20261217T144106-abs3f3mt`. |

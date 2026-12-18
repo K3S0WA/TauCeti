@@ -1,6 +1,6 @@
 # Submission branches
 
-Updated: 2026-12-18T18:24:38Z
+Updated: 2026-12-18T20:34:16Z
 
 Each listed branch starts from current upstream main and contains only its section's Lean files and necessary
 unmerged helpers. Requirements checked here: TauCeti/-only diff, at most 3000 added lines, at most
@@ -89,7 +89,33 @@ others. Only targets whose statements need nothing outside upstream main are eli
 
 ### `pr/solution-set-condition`
 
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §4.2.1.
+- **Upstream base:** `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc` (main advanced during preparation).
+- **Branch head:** `af582ece7a3b64e4d4c4393f8fffa08d5691ca76`.
+- **Files:** `TauCeti/AlgebraicTopology/ModelCategory/SolutionSetCondition.lean`.
+- **Added lines:** 119; no outside-main helper; no #61541 dependency.
+- **Receipt:** [pr-solution-set-condition-receipt.json](checks/pr-solution-set-condition-receipt.json),
+  [full log](checks/pr-solution-set-condition-verify.log).
+- **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: precheck, cache-mathlib (5s),
+  cache-tauceti (35s), build (148s), test (40s), lint (202s). Six declarations, 0 axiom violations;
+  74,478 module-system declarations. Receipt id
+  `af582ece7a3b-20261218T174551-2o546wq8`.
+- **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
+
 ### `pr/factorization-endofunctors`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §3.1.1.
+- **Upstream base:** `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc`.
+- **Branch head:** `98c87c9cb9b286c53cd5a2affa54570040a638fb`.
+- **Files:** `TauCeti/CategoryTheory/MorphismProperty/Factorization.lean`.
+- **Added lines:** 145; only Mathlib helpers; no outside-main dependency.
+- **Receipt:** [pr-factorization-endofunctors-receipt.json](checks/pr-factorization-endofunctors-receipt.json),
+  [full log](checks/pr-factorization-endofunctors-verify.log).
+- **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: precheck, cache-mathlib (5s),
+  cache-tauceti (35s), build (35s), test (39s), lint (178s). 32 declarations, 0 axiom violations;
+  74,478 module-system declarations. Receipt id
+  `98c87c9cb9b2-20261218T180044-i9g_p92m`.
+- **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
 
 ### `pr/lifted-classes`
 
@@ -222,31 +248,81 @@ others. Only targets whose statements need nothing outside upstream main are eli
   `e009ce55c030-20261218T195755-s314y7vs`.
 - **Fork:** exists at that exact head. Not opened as a PR by this programme and not altered after listing.
 
-### `pr/solution-set-condition`
+### `pr/algebraic-wfs`
 
-- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §4.2.1.
-- **Upstream base:** `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc` (main advanced during preparation).
-- **Branch head:** `af582ece7a3b64e4d4c4393f8fffa08d5691ca76`.
-- **Files:** `TauCeti/AlgebraicTopology/ModelCategory/SolutionSetCondition.lean`.
-- **Added lines:** 119; no outside-main helper; no #61541 dependency.
-- **Receipt:** [pr-solution-set-condition-receipt.json](checks/pr-solution-set-condition-receipt.json),
-  [full log](checks/pr-solution-set-condition-verify.log).
-- **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: precheck, cache-mathlib (5s),
-  cache-tauceti (35s), build (148s), test (40s), lint (202s). Six declarations, 0 axiom violations;
-  74,478 module-system declarations. Receipt id
-  `af582ece7a3b-20261218T174551-2o546wq8`.
-- **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
-### `pr/factorization-endofunctors`
-
-- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §3.1.1.
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §5.1.1 and the supplied
+  §5.2.1 accessibility definition (not the later accessibility equivalence).
 - **Upstream base:** `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc`.
-- **Branch head:** `98c87c9cb9b286c53cd5a2affa54570040a638fb`.
-- **Files:** `TauCeti/CategoryTheory/MorphismProperty/Factorization.lean`.
-- **Added lines:** 145; only Mathlib helpers; no outside-main dependency.
-- **Receipt:** [pr-factorization-endofunctors-receipt.json](checks/pr-factorization-endofunctors-receipt.json),
-  [full log](checks/pr-factorization-endofunctors-verify.log).
-- **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: precheck, cache-mathlib (5s),
-  cache-tauceti (35s), build (35s), test (39s), lint (178s). 32 declarations, 0 axiom violations;
-  74,478 module-system declarations. Receipt id
-  `98c87c9cb9b2-20261218T180044-i9g_p92m`.
-- **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
+- **Branch head:** `aa61b329b47b6dd9a144c5c829824cbde134b0ae`.
+- **Files:** `TauCeti/CategoryTheory/MorphismProperty/{Accessible,Algebraic,AlgebraicIdentity,Factorization}.lean`;
+  `TauCeti/CategoryTheory/Presentable/{AccessibleColimits,SmallObjectArgument}.lean`;
+  `TauCeti/CategoryTheory/SmallObject/{AccessibleFactorization,WeakFactorizationSystem}.lean`.
+  Includes all 16 raw AWFS fields and the named identity-left construction/accessibility, not only projections.
+- **Added lines:** 1,747; every file below 1,250 lines.
+- **Receipt:** [pr-algebraic-wfs-receipt.json](checks/pr-algebraic-wfs-receipt.json),
+  [full log](checks/pr-algebraic-wfs-verify.log).
+- **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: cache-mathlib (5s),
+  cache-tauceti (35s), build (38s), test (38s), lint (174s). 313 declarations, 0 axiom violations;
+  74,485 module-system declarations. Receipt id
+  `aa61b329b47b-20261218T200535-qzdivd3m`.
+- **Fork:** exists at that exact head. Not opened as a PR by this programme and not altered after listing.
+
+### `pr/algebraic-underlying-wfs`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §5.1.2.
+- **Upstream base:** `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc`.
+- **Branch head:** `51ce32b526c025368c88e05477b2fd2439c0e916`.
+- **Files:** `TauCeti/CategoryTheory/Endofunctor/Pointed.lean`;
+  `TauCeti/CategoryTheory/MorphismProperty/{Accessible,Algebraic,AlgebraicIdentity,AlgebraicUnderlying,AlgebraicUnderlyingChecks,Factorization,Realization}.lean`;
+  `TauCeti/CategoryTheory/Presentable/{AccessibleColimits,SmallObjectArgument}.lean`;
+  `TauCeti/CategoryTheory/SmallObject/{AccessibleFactorization,WeakFactorizationSystem}.lean`.
+  Includes both retract-class definitions, exact class identities, named realized factorization and
+  concrete identity/Bool positive and negative membership witnesses.
+- **Added lines:** 2,859 (only 141 below the cap); every file below 1,250 lines.
+- **Receipt:** [pr-algebraic-underlying-wfs-receipt.json](checks/pr-algebraic-underlying-wfs-receipt.json),
+  [full log](checks/pr-algebraic-underlying-wfs-verify.log).
+- **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: cache-mathlib (5s),
+  cache-tauceti (35s), build (34s), test (38s), lint (183s). 568 declarations, 0 axiom violations;
+  74,489 module-system declarations. Receipt id
+  `51ce32b526c0-20261218T201218-wdfta8tx`.
+- **Fork:** exists at that exact head. Not opened as a PR by this programme and not altered after listing.
+
+## Explicit exclusions and blocked targets
+
+The fifteen branches above cover the statement-checked targets that met the submission criterion at
+preparation. These are **not** additional unverified compensations:
+
+- WFS §2.1.* is not submitted. The user specifically excluded #59133 and its dependent small-object
+  chain; WFS §2.1.2–2.1.4 and therefore §3.2.2 and §4.2.4 are also excluded by those prerequisites.
+  The live #59133 is still open and now concerns GeneralizedCohomology Ω-spectra, so its previous
+  description in this programme must not be mistaken for a current cover of WFS §2.1.1.
+- MC §4.2.2 is not submitted: its direct TauCeti import is the still-open recognition work #61541,
+  independently of any other small-object prerequisites. This was confirmed against current source,
+  not inferred merely from its title.
+- §3.3.2 is not statement checked, and §5.1.3 is **blocked**, not verified: the two full-run directions
+  ended without solutions. Composite lifting-operation coherence remains unproved, so there is no
+  double-category implementation to package. The precise failure records and compiling intentional-
+  hole outline are in `HELP.md` and `checks/wfs-5.1.3-*`, not silently named a complete result.
+- Targets subsequent to those blockers and targets already supplied on upstream main are not given
+  duplicate PRs. In particular AL §1.1.1 already exists upstream. Any remaining `waiting` rows lack
+  their required statement, proof or dependency at submission time.
+
+## Explicit exclusions and blocked targets
+
+The fifteen branches above cover the statement-checked targets that met the submission criterion at
+preparation. These are **not** additional unverified compensations:
+
+- WFS §2.1.* is not submitted. The user specifically excluded #59133 and its dependent small-object
+  chain; WFS §2.1.2–2.1.4 and therefore §3.2.2 and §4.2.4 are also excluded by those prerequisites.
+  The live #59133 is still open and now concerns GeneralizedCohomology Ω-spectra, so its previous
+  description in this programme must not be mistaken for a current cover of WFS §2.1.1.
+- MC §4.2.2 is not submitted: its direct TauCeti import is the still-open recognition work #61541,
+  independently of any other small-object prerequisites. This was confirmed against current source,
+  not inferred merely from its title.
+- §3.3.2 is not statement checked, and §5.1.3 is **blocked**, not verified: the two full-run directions
+  ended without solutions. Composite lifting-operation coherence remains unproved, so there is no
+  double-category implementation to package. The precise failure records and compiling intentional-
+  hole outline are in `HELP.md` and `checks/wfs-5.1.3-*`, not silently named a complete result.
+- Targets subsequent to those blockers and targets already supplied on upstream main are not given
+  duplicate PRs. In particular AL §1.1.1 already exists upstream. Any remaining `waiting` rows lack
+  their required statement, proof or dependency at submission time.
