@@ -164,6 +164,25 @@ others. Only targets whose statements need nothing outside upstream main are eli
   `7210ccc39b51-20261218T190558-0o0vf1g4`.
 - **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
 
+### `pr/cloven-maps`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §3.1.2 helpers and §3.3.1 (not §3.3.2).
+- **Upstream base:** `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc`.
+- **Branch head:** `4efdd443dce6d7b4a72d1645758fd8043065ad29`.
+- **Files:** `TauCeti/CategoryTheory/Endofunctor/Pointed.lean`,
+  `TauCeti/CategoryTheory/MorphismProperty/Cloven.lean`, `ClovenChecks.lean`, `Accessible.lean`,
+  `Factorization.lean`, `Realization.lean`, `TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean`,
+  `SmallObjectArgument.lean`, `TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean`,
+  `WeakFactorizationSystem.lean`. The companion Bool/nonidentity checks and every needed helper are included.
+- **Added lines:** 2,404; all files below 1,250 lines.
+- **Receipt:** [pr-cloven-maps-receipt.json](checks/pr-cloven-maps-receipt.json),
+  [full log](checks/pr-cloven-maps-verify.log).
+- **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: cache-mathlib (5s),
+  cache-tauceti (34s), build (34s), test (38s), lint (181s). 452 declarations, 0 axiom violations;
+  74,487 module-system declarations. Receipt id
+  `4efdd443dce6-20261218T193233-uihi3hc7`.
+- **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
+
 ### `pr/solution-set-condition`
 
 - **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §4.2.1.

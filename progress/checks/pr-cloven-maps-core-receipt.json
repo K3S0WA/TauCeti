@@ -1,0 +1,77 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization",
+ "head": "7de6531cb98beed604ef276fc94e81ccc78cd620",
+ "dirty": false,
+ "base": "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+ "files": [
+  "TauCeti/CategoryTheory/Endofunctor/Pointed.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/Cloven.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/Factorization.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/Realization.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.37.0",
+ "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+ "tauceti_tools_main": "e9251d6eff8d3d76290896d74497300e267c25fc",
+ "started": "2026-12-18T19:23:48Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 5,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/7de6531cb98b-20261218T192347-uuyuuocp/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 33,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/7de6531cb98b-20261218T192347-uuyuuocp/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": true,
+   "rc": 0,
+   "seconds": 33,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/7de6531cb98b-20261218T192347-uuyuuocp/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": true,
+   "rc": 0,
+   "seconds": 39,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/7de6531cb98b-20261218T192347-uuyuuocp/test.log",
+   "notes": [
+    "scope: scoped: against 1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.Cloven: checked 43 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.Realization: checked 70 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.Factorization: checked 32 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.Endofunctor.Pointed: checked 118 compiled declaration(s)",
+    "local-axioms: checked 4 changed module(s), 263 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.",
+    "module-system: all 74481 TauCeti module(s) opt into the module system."
+   ]
+  },
+  {
+   "step": "lint",
+   "ok": true,
+   "rc": 0,
+   "seconds": 168,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/7de6531cb98b-20261218T192347-uuyuuocp/lint.log",
+   "notes": [
+    "scope: scoped: against 1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+    "local-sources: PASS"
+   ]
+  }
+ ],
+ "ok": true,
+ "finished": "2026-12-18T19:28:27Z",
+ "complete": true
+}
