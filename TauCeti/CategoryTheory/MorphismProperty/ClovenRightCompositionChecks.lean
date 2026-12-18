@@ -55,7 +55,6 @@ lemma boolUnitComposite_str_right : boolUnitComposite.str.right = 𝟙 PUnit :=
   rfl
 
 /-- The identity first factor forces the chosen retraction in this example to be the identity. -/
-@[simp]
 lemma boolUnitComposite_retractionMap : ClovR.retractionMap boolUnitComposite = 𝟙 Bool := by
   -- The identity first factor identifies the cloven equation with this two-step calculation.
   exact (Category.id_comp (ClovR.retractionMap boolUnitComposite)).symm.trans
@@ -74,7 +73,6 @@ lemma boolUnitCompositeHom_left : boolUnitCompositeHom.f.left = 𝟙 Bool :=
 lemma boolUnitCompositeHom_right : boolUnitCompositeHom.f.right = 𝟙 PUnit :=
   rfl
 
-@[simp]
 lemma boolUnitCompositeHom_forget : (ClovR.forget typeFactorization).map boolUnitCompositeHom =
     ClovR.compSquare typeFactorization boolUnitClovR (𝟙 Bool) :=
   rfl
