@@ -54,7 +54,6 @@ lemma piFactorizationData_Z (F : ∀ i, FunctorialFactorizationData (L i) (R i))
     (piFactorizationData F).Z = Arrow.pi ⋙ Functor.pi (fun i => (F i).Z) :=
   rfl
 
-@[simp]
 lemma piFactorizationData_Z_obj (F : ∀ i, FunctorialFactorizationData (L i) (R i))
     (f : Arrow (∀ i, C i)) (i : I) :
     ((piFactorizationData F).Z.obj f) i = (F i).Z.obj (Arrow.mk (f.hom i)) :=
