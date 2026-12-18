@@ -1,0 +1,9 @@
+=== canonical module build ===
+Build completed successfully (1900 jobs).
+=== ordinary generic and concrete Type consumer ===
+=== full signature and axiom audit ===
+@HomotopicalAlgebra.weakEquivalence_iff_isIso_map : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_1, u_3} C]
+  [inst_1 : HomotopicalAlgebra.ModelCategory C] {H : Type u_4} [inst_2 : CategoryTheory.Category.{u_2, u_4} H]
+  (L : CategoryTheory.Functor C H) [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)] {X Y : C} (f : X ⟶ Y),
+  HomotopicalAlgebra.WeakEquivalence f ↔ CategoryTheory.IsIso (L.map f)
+'HomotopicalAlgebra.weakEquivalence_iff_isIso_map' depends on axioms: [propext, Classical.choice, Quot.sound]

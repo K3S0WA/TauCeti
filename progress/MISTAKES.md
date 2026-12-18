@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-18T21:16:00Z
+Updated: 2026-12-18T22:07:08Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -582,3 +582,39 @@ Updated: 2026-12-18T21:16:00Z
     successfully and its real receipt was read, but it again violated the long-job scheduling rule.
     Kind: process/configuration. Rule 16 and entries 54/89/90: use the background-job flag at the
     invocation and inspect its returned scheduling record; a successful outcome does not correct it.
+100. **Brown's scoped lint caught unused source-required structural instances.** Focused member and
+    coordinator builds had no diagnostics, but receipt `666ff3057008...` failed
+    `unusedArguments` on both derivability theorems' `W_E` two-out-of-three/identity classes.
+    Kept both source predicates as explicit underscore-named instances rather than dropping them,
+    faking uses, or suppressing the linter; replayed all signatures/axioms and reran every scoped
+    step. Kind: Lean lint/hypothesis/process. Rules 1/8/16/83: preserve source-required data without
+    manufacturing an artificial dependency; full scoped lint checks more than focused elaboration.
+101. **Verifier preparation and a receipt path repeated avoidable mechanical errors.** An isolated
+    copy failed before Lean because the base lacked the new module's parent directory and `install`
+    lacked `-D`; the later archived localization receipt directory was also mistyped before any file
+    was copied. Each failed guard stopped processing explicitly, and corrected copies were verified
+    against the real source/receipt metadata rather than called passes. Kind: process/path. Rules
+    16/17/39: create missing dirs intentionally and derive receipt paths directly from observed cache
+    directories or actual receipt data, full included prefix characters, not memory.
+102. **Further full verifiers were run in the foreground despite intended background scheduling.**
+    The failed and corrected Brown full checks and localization full check all returned real
+    receipts, but the foreground invocations again repeated known entry 54/89/90/99 instead of
+    returning a background job id. Kind: process/configuration. Rule 16: inspect the actual tool
+    invocation and returned scheduling result; do not infer that the long job was backgrounded.
+103. **A coordinator record required an editorial correction and an edit addressed a nonexistent
+    path.** An awkward garbled phrase about derivability scope was replaced by the precise §1.1.1/
+    §1.1.2 distinction; the invalid-path edit failed with no file change. This was caught before
+    staging, not executed as a source change. Kind: process/record integrity. Rules 16/19/39: inspect
+    the actual generated record and every edit's target instead of relying on intended prose or tool
+    invocation success.
+104. **A record check mixed the two separate one-file verifier scopes.** It incorrectly required
+    every canonical source to differ from the currently reused worktree. The failed assertion was the
+    correct identical Localization bytes, not a receipt/source mismatch or Lean failure. Replaced it
+    with explicit source-identity checks for each target's own commit and receipt head. Kind:
+    process/verification. Rules 16/17/47: do not use a zero/nonzero diff comparison over a differently
+    scoped snapshot as evidence; bind every scope and path before checking identity.
+105. **The imported semantic report had trailing whitespace in its metadata lines.** The whitespace
+    guard stopped staging. Removed the two forced-break double spaces without changing any reviewed
+    mathematical content; the untouched member original remains in `.ultramath/smxtipvxa/m2/`.
+    Kind: process/editorial. Rule 19: inspect archival artifacts with the ordinary diff checks while
+    preserving mathematical text and reporting editorial normalization honestly.

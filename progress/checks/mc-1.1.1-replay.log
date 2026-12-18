@@ -1,0 +1,57 @@
+=== canonical module build ===
+✔ [1935/1936] Built TauCeti.AlgebraicTopology.ModelCategory.Brown (393ms)
+Build completed successfully (1936 jobs).
+=== ordinary imported Brown consumer ===
+=== full signature and axiom audit ===
+@HomotopicalAlgebra.map_mem_of_weakEquivalence_of_isCofibrant : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_1, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C] {D : Type u_4}
+  [inst_2 : CategoryTheory.Category.{u_2, u_4} D] (F : CategoryTheory.Functor C D)
+  (W : CategoryTheory.MorphismProperty D) [W.HasTwoOutOfThreeProperty] [W.ContainsIdentities],
+  (∀ ⦃X Y : C⦄ (f : X ⟶ Y),
+      HomotopicalAlgebra.IsCofibrant X →
+        HomotopicalAlgebra.IsCofibrant Y →
+          HomotopicalAlgebra.Cofibration f → HomotopicalAlgebra.WeakEquivalence f → W (F.map f)) →
+    ∀ ⦃X Y : C⦄ (f : X ⟶ Y) [HomotopicalAlgebra.IsCofibrant X] [HomotopicalAlgebra.IsCofibrant Y]
+      [HomotopicalAlgebra.WeakEquivalence f], W (F.map f)
+@HomotopicalAlgebra.map_mem_of_weakEquivalence_of_isFibrant : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_1, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C] {D : Type u_4}
+  [inst_2 : CategoryTheory.Category.{u_2, u_4} D] (F : CategoryTheory.Functor C D)
+  (W : CategoryTheory.MorphismProperty D) [W.HasTwoOutOfThreeProperty] [W.ContainsIdentities],
+  (∀ ⦃X Y : C⦄ (f : X ⟶ Y),
+      HomotopicalAlgebra.IsFibrant X →
+        HomotopicalAlgebra.IsFibrant Y →
+          HomotopicalAlgebra.Fibration f → HomotopicalAlgebra.WeakEquivalence f → W (F.map f)) →
+    ∀ ⦃X Y : C⦄ (f : X ⟶ Y) [HomotopicalAlgebra.IsFibrant X] [HomotopicalAlgebra.IsFibrant Y]
+      [HomotopicalAlgebra.WeakEquivalence f], W (F.map f)
+@HomotopicalAlgebra.CofibrantObject.localizerMorphism_derives_comp : ∀ {C : Type u_4}
+  [inst : CategoryTheory.Category.{u_1, u_4} C] [inst_1 : HomotopicalAlgebra.ModelCategory C] {D : Type u_5}
+  [inst_2 : CategoryTheory.Category.{u_2, u_5} D] {H : Type u_6} [inst_3 : CategoryTheory.Category.{u_3, u_6} H]
+  (F : CategoryTheory.Functor C D) (W_E : CategoryTheory.MorphismProperty D)
+  [_hWEtwoOutOfThree : W_E.HasTwoOutOfThreeProperty] [_hWEcontainsIdentities : W_E.ContainsIdentities]
+  (L_E : CategoryTheory.Functor D H) [L_E.IsLocalization W_E],
+  (∀ ⦃X Y : C⦄ (f : X ⟶ Y),
+      HomotopicalAlgebra.IsCofibrant X →
+        HomotopicalAlgebra.IsCofibrant Y →
+          HomotopicalAlgebra.Cofibration f → HomotopicalAlgebra.WeakEquivalence f → W_E (F.map f)) →
+    (HomotopicalAlgebra.CofibrantObject.localizerMorphism C).Derives (F.comp L_E)
+@HomotopicalAlgebra.FibrantObject.localizerMorphism_derives_comp : ∀ {C : Type u_4}
+  [inst : CategoryTheory.Category.{u_1, u_4} C] [inst_1 : HomotopicalAlgebra.ModelCategory C] {D : Type u_5}
+  [inst_2 : CategoryTheory.Category.{u_2, u_5} D] {H : Type u_6} [inst_3 : CategoryTheory.Category.{u_3, u_6} H]
+  (F : CategoryTheory.Functor C D) (W_E : CategoryTheory.MorphismProperty D)
+  [_hWEtwoOutOfThree : W_E.HasTwoOutOfThreeProperty] [_hWEcontainsIdentities : W_E.ContainsIdentities]
+  (L_E : CategoryTheory.Functor D H) [L_E.IsLocalization W_E],
+  (∀ ⦃X Y : C⦄ (f : X ⟶ Y),
+      HomotopicalAlgebra.IsFibrant X →
+        HomotopicalAlgebra.IsFibrant Y →
+          HomotopicalAlgebra.Fibration f → HomotopicalAlgebra.WeakEquivalence f → W_E (F.map f)) →
+    (HomotopicalAlgebra.FibrantObject.localizerMorphism C).Derives (F.comp L_E)
+'HomotopicalAlgebra.map_mem_of_weakEquivalence_of_isCofibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.map_mem_of_weakEquivalence_of_isFibrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.CofibrantObject.localizerMorphism_derives_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.FibrantObject.localizerMorphism_derives_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,39 @@
+{
+  "kind": "live audit before MC1.1.2",
+  "observations": [
+    {
+      "name": "upstream main",
+      "sha": "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+      "html_url": "https://github.com/TauCetiProject/TauCeti/commit/1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc"
+    },
+    {
+      "name": "own Intention",
+      "number": 7256,
+      "assignees": [
+        "K3S0WA"
+      ],
+      "updated_at": "2026-12-18T14:24:29Z",
+      "title": "[Intention]: ModelCategoryTheory — Quillen adjunctions, Smith's theorem, accessible weak factorization systems, equifiers and inserters, derived functors (Layer 1)"
+    },
+    {
+      "name": "hasLeftDerivedFunctor_of_isLeftQuillen",
+      "incomplete_results": false,
+      "total_count": 0,
+      "items": []
+    },
+    {
+      "name": "isLeftDerivedFunctor_iff_isIso_app_of_isCofibrant",
+      "incomplete_results": false,
+      "total_count": 0,
+      "items": []
+    },
+    {
+      "name": "isLeftDerivedFunctor_comp_of_isLeftQuillen",
+      "incomplete_results": false,
+      "total_count": 0,
+      "items": []
+    }
+  ],
+  "live_worker_claims": [],
+  "scope_limitation": "Additional same-content searches over local main and review of any returned PR are required; no rate-limit error is an empty result."
+}

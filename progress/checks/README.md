@@ -381,3 +381,35 @@ Run `smxthn80f` has exactly two `moonshotai/kimi-k3.1-pro` members at 200 steps/
 §1.1.1 Brown factorization plus both derivability clauses, and §1.1.4 unrestricted localization
 saturation. Both directions are registered. This is a start record only: no candidate, statement
 check, accepted proof or verifier receipt exists for these two new targets yet.
+
+## MC §1.1.1 Brown and §1.1.4 localization saturation
+
+The two new targets were both accepted in `smxthn80f` after coordinator proof replay and exact
+source/signature/axiom checks, and independently audited in `smxtipvxa`. Their mathematical
+interpretations are [Brown](mc-1.1.1-interpretation.md) and
+[localization](mc-1.1.4-interpretation.md). Coordinator reviews are
+[Brown](mc-1.1.1-coordinator-review.md) and [localization](mc-1.1.4-coordinator-review.md).
+
+Brown's [complete receipt](mc-1.1.1-receipt.json) records one direct module/144 additions,
+all six stages passing and four declarations with zero axiom violations at isolated head
+`4c66091853b2` against base `1d6a8ac64b`. Its first singleton-source scoped lint failure over the
+retained `W_E` assumptions is preserved in the three `mc-1.1.1-lint-failed-*` artifacts. The corrected
+Brown derivability lemmas retain the original binder types under underscore-prefixed instances,
+rather than erasing data or disabling lint. Semantic review finds all four source statements and
+both Derives clauses faithful and flags the exact identity/source-structural `declined` analysis.
+
+Localization's [complete receipt](mc-1.1.4-receipt.json) records one direct module/169 additions,
+all six stages and nine compiled declarations with zero violations at `91af3e77aa8f` against the
+same base. Its theorem is for arbitrary f and arbitrary localizer, with no final bifibrancy premise.
+The independent semantic review finds no mathematical gap, but leaves Q5 **declined** for the 54-line
+main proof and deliberately keeps rate-limit uncertainty separate from empty search results.
+Neither the semantic run nor these two separate one-file receipts constitutes external CI.
+
+## MC §1.1.2 proof start
+
+The [fresh launch audit](mc-1.1.2-start-search.json) records unchanged upstream, own Intention
+#7256, no live model-category worker lease, and three completed exact-name open-PR zero searches.
+Run `smxtjc31z` has exactly two Kimi/200-step/360-minute members implementing left/cofibrant and
+right/fibrant derived existence, objectwise characterization and absolute postcomposition. The
+left source signatures and right unit/composition direction are fixed explicitly. No acceptance,
+statement check or complete receipt has yet been claimed for this new target.

@@ -1873,3 +1873,50 @@ actual replacements and bifibrant homotopy localization. They stay in member dir
 canonical changes or PR actions. No result is accepted until exact source replay, ordinary
 imports, statements and axiom checks. The old §5.1.3 exhaustion and the #61541/#59133 exclusions
 remain exact; this is a new, genuinely ready target pair rather than a rerun of a failed task.
+
+## MC §1.1.1 and §1.1.4 complete; §1.1.2 underway — 2026-12-18T22:06:00Z
+
+Run `smxthn80f` ended solved after independent coordinator replay and acceptance of both targets.
+`Brown.lean`, originally committed at `15edc81977be`, proves the arbitrary-W Brown preservation
+lemma, the genuine fibrant dual, and both inclusion-localizer Derives clauses. The exact canonical
+source and all four signatures/allowed axiom reports were rerun, including a genuine ordinary
+public-import consumer. The independent Brown interpretation in `smxtipvxa/m1` is accepted and
+archived. Its own correction of an invalid empty-W identity counterexample is retained: the source
+premises are retained without a fabricated minimality assertion.
+
+Full Brown verification initially succeeded at build/test/all four axioms but failed scoped
+unusedArgument lint at head `666ff3057008...`: two source-required `W_E` instance classes were not
+consumed in the derivability proof. The intended unchanged source hypotheses are kept under the
+explicit names `_hWEtwoOutOfThree` and `_hWEcontainsIdentities`, with no proof or conclusion change
+and no linter exception. Canonical correction `1c91698f5b` and isolated retry `4c66091853b2...`
+then passed every step. The receipt is `4c66091853b2-20261218T214644-n3xosc5m`: one file/144
+additions, 4 declarations/zero violations, base `1d6a8ac64b`; failed lint materials stay separate.
+
+`Localization.lean`, committed at `0bcecff8b0f`, proves the full arbitrary-f saturation theorem
+using correctly oriented cofibrant/fibrant resolutions, genuine localized homotopy inverses and a
+Hovey covering-homotopy/retract argument. Its public signature has no final object-level premise.
+The ordinary Type model is a real explicit model structure and generic consumers repeat across
+universes correctly. Full receipt `91af3e77aa8f-20261218T215302-kz8xz6mi` passes all six steps for
+one file/169 additions at the same base; 9 compiled declarations have zero violations. The accepted
+independent localization audit from `smxtipvxa/m2` finds no mathematical discrepancy. Its Q5
+`declined` status for the 54-line main proof and its separate limited downstream check remain
+explicit. Semantic interpretation is not conflated with full compilation.
+
+An initial isolated-copy setup stopped because a target directory was absent, before any Lean
+verification. Correcting it with `install -D` produced the actual detached Brown candidate. Earlier
+verified detached objects remain known by their exact hashes/receipts; no listed `pr/` branch was
+created or touched by worktree reuse. No external CI or merge-queue result is inferred.
+
+Both new source-level statements are now checked with complete scoped Python-script receipts.
+See the two coordinator reviews and files `mc-1.1.1-*`/`mc-1.1.4-*` in progress/checks for all
+source identities, logs, failed evidence and do-not-overclaim Q3/Q5 qualifications. Programme
+source commits before this records update are `1c91698f5b64eb77cfb55bf49e54e6824e62c188` and
+`0bcecff8b0ffa9936bec51b457e1a6d1711077b3`.
+
+The next target is ready: MC §1.1.2. Fresh completion-flagged exact-name public PR searches for its
+three Suggested left declarations all returned zero, no ModelCategoryTheory worker lease is
+live, upstream remains `1d6a8ac64b...`, and #7256 remains assigned K3S0WA. `claude-notes` is
+still absent. Run `smxtjc31z` has two Kimi members at 200 steps/360 minutes, one for left derived
+existence/cofibrant characterization/absolute postcomposition and one for genuine right/fibrant
+duals with correct unit orientation. It consumes the accepted Brown and existing generic
+postcomposition APIs rather than duplicating them. No candidate is accepted yet.
