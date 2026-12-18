@@ -1,0 +1,25 @@
+@isAccessibleWFS_of_isSmall : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C] [IsLocallyPresentable.{u_1, u_2, u_3} C]
+  (I : MorphismProperty C) [IsSmall.{u_1, u_2, u_3} I], I.rlp.llp.IsAccessibleWFS I.rlp
+isAccessibleWFS_emptyToUnitMorphismProperty : emptyToUnitMorphismProperty.rlp.llp.IsAccessibleWFS
+  emptyToUnitMorphismProperty.rlp
+@llpRlpFactorizationData : {C : Type u_3} →
+  [inst : Category.{u_2, u_3} C] →
+    (I : MorphismProperty C) →
+      [IsLocallyPresentable.{u_1, u_2, u_3} C] →
+        [IsSmall.{u_1, u_2, u_3} I] → I.rlp.llp.FunctorialFactorizationData I.rlp
+@llp_rlpFactorizationData_Z_isAccessible : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C] (I : MorphismProperty C)
+  [inst_1 : IsLocallyPresentable.{u_1, u_2, u_3} C] [inst_2 : IsSmall.{u_1, u_2, u_3} I],
+  Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} I.llpRlpFactorizationData.Z
+@exists_llp_rlpFactorizationData_isAccessibleZ : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  (I : MorphismProperty C) [IsLocallyPresentable.{u_1, u_2, u_3} C] [IsSmall.{u_1, u_2, u_3} I],
+  ∃ F, Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} F.Z
+theorem CategoryTheory.MorphismProperty.isAccessibleWFS_of_isSmall.{w, v, u} : ∀ {C : Type u} [inst : Category.{v, u} C]
+  [IsLocallyPresentable.{w, v, u} C] (I : MorphismProperty C) [IsSmall.{w, v, u} I], I.rlp.llp.IsAccessibleWFS I.rlp :=
+<not imported>
+theorem CategoryTheory.MorphismProperty.isAccessibleWFS_emptyToUnitMorphismProperty.{w} : emptyToUnitMorphismProperty.rlp.llp.IsAccessibleWFS
+  emptyToUnitMorphismProperty.rlp :=
+<not imported>
+'CategoryTheory.MorphismProperty.isAccessibleWFS_of_isSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isAccessibleWFS_emptyToUnitMorphismProperty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1280,3 +1280,52 @@ existing named factorization rather than adding hidden choice, and include a pub
 empty-to-unit Type-w corollary. No candidate has been accepted yet. Members are restricted to finite
 focused pinned probes and their own directories; canonical integration, both cache refreshes,
 full/scoped verification and milestones remain coordinator tasks.
+
+## WFS §3.2.2 statement checked at current main — 2026-12-18T11:23:10+00:00
+
+Both implementations were accepted after independent replay by the coordinator. The generic theorem
+`isAccessibleWFS_of_isSmall` retains exactly `[IsLocallyPresentable.{w} C]`, `[I.IsSmall.{w}]` and
+conclusion `IsAccessibleWFS.{w} I.rlp.llp I.rlp`. A local `HasSmallObjectArgument` is derived from
+those existing premises. Neither a regular-cardinal equality, endpoint-presentability premise,
+factorization parameter, AWFS structure, nor equality of the llp/rlp endofunctors enters the
+statement. The disconnected-type Q3 discussion and the declined arbitrary-non-small counterexample
+remain honest; local presentability is separately required by the first conjunct.
+
+The direct candidate uses `IsAccessibleWFS.of` with `llpRlpFactorizationData I` and its actual
+`Z.IsAccessible` proof. The accepted canonical candidate uses `IsAccessibleWFS.mk` with the already
+existing explicit pair from `exists_llp_rlpFactorizationData_isAccessibleZ`. Both therefore expose
+the same construction and its actual middle functor before the short corollary, and depend only on
+`propext`, `Classical.choice`, and `Quot.sound` in focused replay.
+
+The named public `isAccessibleWFS_emptyToUnitMorphismProperty` is proved on `Type w` with the
+existing `ofHoms` singleton generator. It explicitly annotates the `w` in each generator occurrence,
+avoiding a second unconstrained category universe. Its local smallness proof reuses the publicly
+named declaration whose instance registration is source-local; no global instance or opaque
+unfolding trick is used. An ordinary import without `import all` checks that corollary. This is a
+non-empty generator, not an empty-class trick.
+
+The source commit is `8f44e190c0f9faadd9671750092aea361e933cc4`. Its canonical file matches both
+the accepted existential `.lean` candidate and the five-file verification tree byte for byte.
+Two replay-discovery/setup notes are preserved: an initial pinned/system-path mismatch and later a
+missing scratch copy, which were corrected without changing candidate source. The first verifier
+then rejected the full programme history for its 72 record files instead of compiling the proof.
+`wfs-3.2.2-precheck-failed-receipt.json` preserves that distinct failure.
+
+Verification was correctly isolated at upstream `29f3df25f8ea`. It needs exactly five direct
+modules because four accepted small-object/accessible-colimit dependencies are absent upstream;
+the initial one-file isolation was therefore insufficient. Final isolated head is
+`89e0ec11fbd16bb2d4f4ed300de0c34d296f0412`, with 1,076 lines in the five sources and no other
+changed files. Those sources exactly match the accepted programme versions. Required caches were
+refreshed: no Mathlib downloads/9,211 present files, Tau Ceti zero downloads/two revision lookups,
+and verified incremental artifacts. Free disk remained 47 GiB.
+
+Verifier job `jmxsw8rau` printed **ALL LOCAL CHECKS PASS**. The complete
+`89e0ec11fbd1-20261218T111716-i5ng8lk0` receipt is copied as
+`progress/checks/wfs-3.2.2-receipt.json` and has `ok:true`, `complete:true`, `dirty:false`, correct
+base/head and correct five-file scope. Verification ran at pins Lean 4.37.0 and Mathlib
+`b19a33db3379`, from 11:17:17 to 11:22:35: build 49s, test 39s, lint 195s, local-sources pass,
+module-system all 73,806 modules, and 147 declarations with zero axiom violations. The earlier
+notices were not used as receipts; only this final actual output established success. This is the
+project's matching scoped local verifier, not external upstream CI or reviewer approval.
+Target-specific direct/existential reports, independent replay logs, cache logs and scope notes are
+in `progress/checks/`. Next: audit WFS §3.2.3 and its live claims before selecting that target.

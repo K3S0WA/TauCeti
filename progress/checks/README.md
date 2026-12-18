@@ -1,6 +1,6 @@
 # Statement and definition checks
 
-Updated: 2026-12-18T10:50:58+00:00
+Updated: 2026-12-18T11:23:10+00:00
 
 Independent interpretation run `smxresaiq` produced the two reports below without access to the
 roadmap text. Both members explained all nine supplied declaration groups in ordinary mathematical
@@ -183,3 +183,27 @@ statement verification before implementation or submission.
 Intention searches returned zero with `incomplete_results:false`. Proof run `smxsvad41` started with
 2 Kimi members at 200 steps/360 minutes after the GeometricTopology programme checkpoint was pushed.
 This is a launch/conflict check only, not a proof or verification receipt.
+
+## WFS §3.2.2 accessible small weak factorization systems
+
+The [receipt](wfs-3.2.2-receipt.json) records a complete, clean scoped verifier result:
+`ok:true`, `complete:true`, `dirty:false`, upstream base `29f3df25f8` and five-file isolated head
+`89e0ec11fbd1`. The final output printed **ALL LOCAL CHECKS PASS** in job `jmxsw8rau`: build 49s,
+test 39s, lint 195s, 147 declarations with zero axiom violations, all 73,806 modules opted into the
+module system and local-sources passing. Both caches were refreshed. The exact
+[verify log](wfs-3.2.2-verify.log) is retained, not just the process exit status.
+
+The [coordinator review](wfs-3.2.2-coordinator-review.md) documents replay, source identity and
+verification scope. The direct [named-factorization proof review](wfs-3.2.2-direct-proof.md) and
+[existential proof review](wfs-3.2.2-existential-proof.md) were both independently checked. Their
+ordinary downstream results are [direct](wfs-3.2.2-direct-downstream.log) and
+[existential](wfs-3.2.2-existential-checks.log), with the full target signature and only
+`propext`, `Classical.choice`, `Quot.sound`. The accepted canonical source is commit
+`8f44e190c0f9faadd9671750092aea361e933cc4`, and its ordinary-import public
+empty-to-singleton Type-w corollary is checked.
+
+The [failed full-history precheck](wfs-3.2.2-precheck-failed.log) and its
+[receipt](wfs-3.2.2-precheck-failed-receipt.json) remain recorded separately. It is not a passing
+receipt or a failed proof: 72 programme files were outside TauCeti/. The final verifier instead has
+exactly the five necessary direct modules because four accepted dependencies were missing upstream.
+No external CI or upstream review result is implied by this local scoped pass.

@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-18T10:45:05+00:00
+Updated: 2026-12-18T11:23:10+00:00
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -378,3 +378,23 @@ Updated: 2026-12-18T10:45:05+00:00
     two-format parsing, heading/separator boundaries, unique-ID and reference checks, table-boundary
     validation, and mandatory previews before writing. Kind: process/tooling. Rules 16/19: exercise
     the real inputs and preserve the failing behavior instead of inferring validation from intent.
+69. **The first independent proof replay mixed the system and pinned Lean paths.** It failed on
+    an incompatible `Init.olean` header before checking the theorem. After correcting that path
+    through the pinned `lake env printenv LEAN_PATH`, a subsequent call also exposed a missing
+    scratch `Downstream.lean` copy, which was supplied before rerunning. Both rebuilt candidates
+    then compiled and printed the allowed axioms. Kind: process/tooling. Rules 16/19: obtain the
+    complete path from the pinned environment, stage the actual downstream source, and do not
+    misclassify setup omissions as proof errors.
+70. **The first full verification reused the programme history rather than a PR-shaped tree.**
+    It counted 72 progress files and stopped at precheck, before compiling the candidate. The failed
+    receipt was preserved. Created detached verification commits at actual upstream main containing
+    only the accepted Lean modules, and guard later scope checks against upstream rather than only
+    the `HEAD` or in-process staging states. Kind: process/verification. Rule 17: a worktree is not
+    automatically an isolated PR if it carries the full programme record history.
+71. **An initial one-file verification tree omitted real accepted dependencies.** Four required
+    small-object/accessible-colimit modules are absent on upstream main, so counting only changed
+    files was insufficient. Static import inspection and the earlier successful overlays identified
+    exactly five modules in the target closure (1,076 lines), which were copied byte-identically.
+    Directory creation and staged/upstream guards were corrected before the actual verifier run.
+    Kind: process/verification. Rules 16/17: check the mathematical import closure as well as the
+    diff shape; a clean one-file reduction can be uncheckable.

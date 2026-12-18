@@ -1,0 +1,4 @@
+Lake cache: downloaded artifacts=0, revision lookups=2, last revision lookup=efc05a1b330d1ed7a83830193c5999680657e2c3
+Lake cache attempt 1 (walk): exit=0, elapsed=32s
+Lake cache: fetched outputs found by walking up to 100 revisions from HEAD
+Lake cache: verified artifacts available; incremental build enabled
