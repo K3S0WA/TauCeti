@@ -166,4 +166,50 @@ lemma isAccessibleWFS_isomorphisms_top [IsLocallyPresentable.{w} C] :
 example : IsAccessibleWFS.{0} (isomorphisms (Type 0)) ⊤ :=
   isAccessibleWFS_isomorphisms_top
 
+namespace AccessibleWFSChecks
+
+open CategoryTheory
+
+/-- An explicit nonidentity arrow in `Type 0`, used as a computable non-vacuity witness. -/
+@[expose]
+def boolUnitArrow : Arrow (Type 0) :=
+  Arrow.mk (↾fun _ : Bool ↦ PUnit.unit)
+
+/-- The ordinary factorization of `boolUnitArrow` given by `𝟙 ≫ boolUnitArrow`. -/
+@[expose]
+def boolUnitFactorization :=
+  (isomorphismsTopFactorizationData (C := Type 0)).factorizationData boolUnitArrow.hom
+
+/-- The identity-left construction gives an accessible WFS on `Type 0`. -/
+theorem isAccessibleWFS_type_zero : IsAccessibleWFS.{0} (isomorphisms (Type 0)) ⊤ :=
+  isAccessibleWFS_isomorphisms_top
+
+/-- The concrete factorization has middle object `Bool`. -/
+@[simp]
+lemma boolUnitArrow_factorization_middle : boolUnitFactorization.Z = Bool := rfl
+
+/-- The concrete factorization has first factor `𝟙 Bool`. -/
+@[simp]
+lemma boolUnitArrow_factorization_i : boolUnitFactorization.i = 𝟙 Bool := rfl
+
+/-- The concrete factorization has second factor the original `Bool ⟶ PUnit` map. -/
+lemma boolUnitArrow_factorization_p : boolUnitFactorization.p = boolUnitArrow.hom := rfl
+
+/-- The concrete first factor is the identity, hence an isomorphism. -/
+lemma boolUnitArrow_factorization_hi :
+    (isomorphisms (Type 0)) boolUnitFactorization.i :=
+  boolUnitFactorization.hi
+
+/-- The concrete second factor belongs to the class of all morphisms. -/
+lemma boolUnitArrow_factorization_hp :
+    (⊤ : MorphismProperty (Type 0)) boolUnitFactorization.p :=
+  boolUnitFactorization.hp
+
+/-- The concrete factors compose to the original `Bool ⟶ PUnit` map. -/
+lemma boolUnitArrow_factorization_fac :
+    boolUnitFactorization.i ≫ boolUnitFactorization.p = boolUnitArrow.hom :=
+  boolUnitFactorization.fac
+
+end AccessibleWFSChecks
+
 end CategoryTheory.MorphismProperty

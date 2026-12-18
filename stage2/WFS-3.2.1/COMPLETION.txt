@@ -1,0 +1,6 @@
+Target commit: 38c25f72eb97dbea96bec167904127cbfce38f76
+Records commit: 224654fd193e0f1e0fd82fab730d02ff0398947d
+Upstream merged: 29f3df25f8ea30b06c34d3f8eeb97136f1b83b55
+Verifier head: 668a9cde9c30589295d2e559c6e7f390d34108d5
+Result: ALL LOCAL CHECKS PASS; one module, 29 declarations, 0 axiom violations; 47 GiB free.
+"_hp" repair replayed and accepted; both independent semantic reviews accepted after concrete witness/API corrections.

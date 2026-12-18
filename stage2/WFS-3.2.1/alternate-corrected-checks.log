@@ -1,0 +1,8 @@
+Judge correction: unused hp renamed _hp; candidate and downstream checks
+time: 2026-12-18T09:24:59+00:00
+checkout: 114a52225e2a9e277d3aa97110e3f10218fa42d9
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  199G   47G  81% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+judge-correction checks exit: 0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  199G   47G  81% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -1,0 +1,22 @@
+import TauCeti.CategoryTheory.MorphismProperty.Accessible
+
+open CategoryTheory CategoryTheory.MorphismProperty.AccessibleWFSChecks
+
+#check boolUnitArrow
+#check boolUnitFactorization
+#check isAccessibleWFS_type_zero
+#check boolUnitArrow_factorization_middle
+#check boolUnitArrow_factorization_i
+#check boolUnitArrow_factorization_p
+#check boolUnitArrow_factorization_hi
+#check boolUnitArrow_factorization_hp
+#check boolUnitArrow_factorization_fac
+#print axioms boolUnitArrow
+#print axioms boolUnitFactorization
+#print axioms isAccessibleWFS_type_zero
+#print axioms boolUnitArrow_factorization_middle
+#print axioms boolUnitArrow_factorization_i
+#print axioms boolUnitArrow_factorization_p
+#print axioms boolUnitArrow_factorization_hi
+#print axioms boolUnitArrow_factorization_hp
+#print axioms boolUnitArrow_factorization_fac

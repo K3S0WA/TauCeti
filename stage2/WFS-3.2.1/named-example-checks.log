@@ -1,0 +1,39 @@
+CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow : Arrow Type
+CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitFactorization :
+  (MorphismProperty.isomorphisms Type).MapFactorizationData ⊤ boolUnitArrow.hom
+CategoryTheory.MorphismProperty.AccessibleWFSChecks.isAccessibleWFS_type_zero :
+  (MorphismProperty.isomorphisms Type).IsAccessibleWFS ⊤
+CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow_factorization_middle : boolUnitFactorization.Z = Bool
+CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow_factorization_i : boolUnitFactorization.i = 𝟙 Bool
+CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow_factorization_p :
+  boolUnitFactorization.p = boolUnitArrow.hom
+CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow_factorization_hi :
+  MorphismProperty.isomorphisms Type boolUnitFactorization.i
+CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow_factorization_hp : ⊤ boolUnitFactorization.p
+CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow_factorization_fac :
+  boolUnitFactorization.i ≫ boolUnitFactorization.p = boolUnitArrow.hom
+'CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitFactorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSChecks.isAccessibleWFS_type_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow_factorization_middle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow_factorization_i' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow_factorization_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow_factorization_hi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow_factorization_hp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow_factorization_fac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
