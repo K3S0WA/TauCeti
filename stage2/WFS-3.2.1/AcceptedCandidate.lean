@@ -1,0 +1,170 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+module
+
+public import Mathlib.CategoryTheory.MorphismProperty.WeakFactorizationSystem
+public import Mathlib.CategoryTheory.Presentable.Comma
+public import Mathlib.CategoryTheory.Presentable.Type
+
+/-!
+# Accessible weak factorization systems
+
+A weak factorization system on a locally presentable category is accessible when some functorial
+factorization has an accessible middle-object functor. This is a property of the two morphism
+classes, not additional structure attached to a regular cardinal or a generating set.
+
+The identity-left factorization realizes `(isomorphisms C, ⊤)`. Its middle-object functor is the
+source projection `Arrow.leftFunc`, which is accessible on every locally presentable category.
+
+## Main definitions and results
+
+* `CategoryTheory.MorphismProperty.IsAccessibleWFS`: accessibility of a pair of morphism classes.
+* `CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData`: the factorization
+  `f = 𝟙 _ ≫ f` of a morphism.
+* `CategoryTheory.MorphismProperty.isAccessibleWFS_isomorphisms_top`: the accessible weak
+  factorization system whose left class is the isomorphisms and whose right class is all morphisms.
+
+Roadmap: ModelCategoryTheory, WeakFactorizationSystems §3.2.1; GKR, Definition 2.4.
+-/
+
+public section
+
+namespace CategoryTheory.MorphismProperty
+
+open CategoryTheory
+
+universe w v u
+
+variable {C : Type u} [Category.{v} C]
+
+/-- A weak factorization system on a locally presentable category is accessible when it has a
+functorial factorization whose middle-object functor is accessible. -/
+@[expose]
+def IsAccessibleWFS (L R : MorphismProperty C) : Prop :=
+  IsLocallyPresentable.{w} C ∧ IsWeakFactorizationSystem L R ∧
+    ∃ h : FunctorialFactorizationData L R, h.Z.IsAccessible.{w}
+
+namespace IsAccessibleWFS
+
+variable {L R : MorphismProperty C}
+
+/-- Introduce accessibility from its two class-level premises and an accessible functorial
+factorization, packaged exactly as in the definition. -/
+lemma mk (hC : IsLocallyPresentable.{w} C) (hWFS : IsWeakFactorizationSystem L R)
+    (h : ∃ F : FunctorialFactorizationData L R, F.Z.IsAccessible.{w}) :
+    IsAccessibleWFS.{w} L R :=
+  ⟨hC, hWFS, h⟩
+
+/-- Introduce accessibility from an explicit functorial factorization whose actual middle-object
+functor `F.Z` is accessible. -/
+lemma of (hC : IsLocallyPresentable.{w} C) (hWFS : IsWeakFactorizationSystem L R)
+    (F : FunctorialFactorizationData L R) (hF : F.Z.IsAccessible.{w}) :
+    IsAccessibleWFS.{w} L R :=
+  mk hC hWFS ⟨F, hF⟩
+
+/-- Local presentability of the underlying category. -/
+lemma isLocallyPresentable (h : IsAccessibleWFS.{w} L R) : IsLocallyPresentable.{w} C :=
+  h.1
+
+/-- The underlying weak factorization system. -/
+lemma isWeakFactorizationSystem (h : IsAccessibleWFS.{w} L R) :
+    IsWeakFactorizationSystem L R :=
+  h.2.1
+
+/-- Eliminate to the original existential assertion about a middle-object functor. -/
+lemma exists_functorialFactorizationData (h : IsAccessibleWFS.{w} L R) :
+    ∃ F : FunctorialFactorizationData L R, F.Z.IsAccessible.{w} :=
+  h.2.2
+
+/-- A chosen functorial factorization witnessing accessibility. Exposing this construction makes
+the factorization available to downstream definitions, rather than only to existential proofs. -/
+@[expose]
+noncomputable def functorialFactorizationData (h : IsAccessibleWFS.{w} L R) :
+    FunctorialFactorizationData L R :=
+  h.2.2.choose
+
+/-- The actual middle-object functor of the chosen factorization is accessible. -/
+lemma functorialFactorizationData_Z_isAccessible (h : IsAccessibleWFS.{w} L R) :
+    h.functorialFactorizationData.Z.IsAccessible.{w} :=
+  h.2.2.choose_spec
+
+/-- The chosen functorial factorization gives ordinary factorization data for every morphism. -/
+@[expose]
+noncomputable def factorizationData (h : IsAccessibleWFS.{w} L R) : FactorizationData L R :=
+  h.functorialFactorizationData.factorizationData
+
+end IsAccessibleWFS
+
+/-- The identity-left functorial factorization `f = 𝟙 _ ≫ f`. Its middle object is the source of
+`f`; its first factor is the identity and its second factor is `f`. -/
+@[expose]
+def isomorphismsTopFactorizationData :
+    FunctorialFactorizationData (isomorphisms C) ⊤ where
+  Z := Arrow.leftFunc
+  i := 𝟙 _
+  p := Arrow.leftToRight
+  fac := by simp
+  hi _ := inferInstance
+  hp _ := top_apply _
+
+@[simp]
+lemma isomorphismsTopFactorizationData_Z :
+    (isomorphismsTopFactorizationData (C := C)).Z = Arrow.leftFunc :=
+  rfl
+
+@[simp]
+lemma isomorphismsTopFactorizationData_i_app (f : Arrow C) :
+    (isomorphismsTopFactorizationData.i.app f) = 𝟙 f.left :=
+  rfl
+
+@[simp]
+lemma isomorphismsTopFactorizationData_p_app (f : Arrow C) :
+    (isomorphismsTopFactorizationData.p.app f) = f.hom :=
+  rfl
+
+/-- Isomorphisms and arbitrary morphisms form a weak factorization system. If `f` lifts against
+every morphism, its diagonal in the square with both vertical maps `f` is a two-sided inverse. -/
+lemma isWeakFactorizationSystem_isomorphisms_top :
+    IsWeakFactorizationSystem (isomorphisms C) ⊤ where
+  rlp := by
+    ext A B p
+    constructor
+    · intro _
+      exact top_apply p
+    · intro _ X Y i hi
+      let _ : IsIso i := hi
+      infer_instance
+  llp := by
+    ext A B f
+    constructor
+    · intro hf
+      let _ : HasLiftingProperty f f := hf f (top_apply f)
+      let sq : CommSq (𝟙 A) f f (𝟙 B) := ⟨by simp⟩
+      exact ⟨⟨sq.lift, sq.fac_left, sq.fac_right⟩⟩
+    · intro hf
+      let _ : IsIso f := hf
+      exact (⊤ : MorphismProperty C).llp_of_isIso f
+  hasFactorization := ⟨fun f => ⟨isomorphismsTopFactorizationData.factorizationData f⟩⟩
+
+/-- The source-projection middle functor of the identity-left factorization is accessible. -/
+lemma isomorphismsTopFactorizationData_Z_isAccessible [IsLocallyPresentable.{w} C] :
+    (isomorphismsTopFactorizationData (C := C)).Z.IsAccessible.{w} := by
+  -- This is the actual `Z` field, definitionally `Arrow.leftFunc`, not either factor endofunctor.
+  change (Arrow.leftFunc : Arrow C ⥤ C).IsAccessible.{w}
+  infer_instance
+
+/-- The weak factorization system `(isomorphisms C, ⊤)` is accessible on every locally presentable
+category. -/
+lemma isAccessibleWFS_isomorphisms_top [IsLocallyPresentable.{w} C] :
+    IsAccessibleWFS.{w} (isomorphisms C) ⊤ :=
+  IsAccessibleWFS.of inferInstance isWeakFactorizationSystem_isomorphisms_top
+    isomorphismsTopFactorizationData isomorphismsTopFactorizationData_Z_isAccessible
+
+/-- The concrete category of types supplies a non-vacuous instance of the preceding construction. -/
+example : IsAccessibleWFS.{0} (isomorphisms (Type 0)) ⊤ :=
+  isAccessibleWFS_isomorphisms_top
+
+end CategoryTheory.MorphismProperty

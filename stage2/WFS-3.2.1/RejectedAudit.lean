@@ -1,0 +1,31 @@
+import TauCeti.CategoryTheory.MorphismProperty.AccessibleWFS
+
+open CategoryTheory CategoryTheory.MorphismProperty
+
+#print CategoryTheory.MorphismProperty.IsAccessibleWFS
+#check @CategoryTheory.MorphismProperty.IsAccessibleWFS
+#check @CategoryTheory.MorphismProperty.IsAccessibleWFS.of
+#check @CategoryTheory.MorphismProperty.IsAccessibleWFS.of_factorizationData
+#check @CategoryTheory.MorphismProperty.IsAccessibleWFS.factorizationData
+#check @CategoryTheory.MorphismProperty.IsAccessibleWFS.factorizationData_Z_isAccessible
+#check @CategoryTheory.MorphismProperty.IsAccessibleWFS.ordinaryFactorizationData
+#check @CategoryTheory.MorphismProperty.identityLeftFactorizationData
+#check @CategoryTheory.MorphismProperty.isWeakFactorizationSystem_isomorphisms_top
+#check @CategoryTheory.MorphismProperty.isAccessibleWFS_isomorphisms_top
+
+#print axioms CategoryTheory.MorphismProperty.IsAccessibleWFS
+#print axioms CategoryTheory.MorphismProperty.IsAccessibleWFS.of
+#print axioms CategoryTheory.MorphismProperty.IsAccessibleWFS.of_factorizationData
+#print axioms CategoryTheory.MorphismProperty.IsAccessibleWFS.isLocallyPresentable
+#print axioms CategoryTheory.MorphismProperty.IsAccessibleWFS.isWeakFactorizationSystem
+#print axioms CategoryTheory.MorphismProperty.IsAccessibleWFS.exists_factorizationData
+#print axioms CategoryTheory.MorphismProperty.IsAccessibleWFS.factorizationData
+#print axioms CategoryTheory.MorphismProperty.IsAccessibleWFS.factorizationData_Z_isAccessible
+#print axioms CategoryTheory.MorphismProperty.IsAccessibleWFS.ordinaryFactorizationData
+#print axioms CategoryTheory.MorphismProperty.IsAccessibleWFS.hasFactorization
+#print axioms CategoryTheory.MorphismProperty.identityLeftFactorizationData
+#print axioms CategoryTheory.MorphismProperty.isWeakFactorizationSystem_isomorphisms_top
+#print axioms CategoryTheory.MorphismProperty.isAccessibleWFS_isomorphisms_top
+#print axioms CategoryTheory.MorphismProperty.identityLeftFactorizationData_Z_obj
+#print axioms CategoryTheory.MorphismProperty.identityLeftFactorizationData_i_app
+#print axioms CategoryTheory.MorphismProperty.identityLeftFactorizationData_p_app

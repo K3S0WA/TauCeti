@@ -1,0 +1,67 @@
+@IsAccessibleWFS : {C : Type u_3} → [inst : Category.{u_2, u_3} C] → MorphismProperty C → MorphismProperty C → Prop
+def CategoryTheory.MorphismProperty.IsAccessibleWFS.{w, v, u} : {C : Type u} →
+  [inst : Category.{v, u} C] → MorphismProperty C → MorphismProperty C → Prop :=
+fun {C} [Category.{v, u} C] L R =>
+  IsLocallyPresentable.{w, v, u} C ∧ L.IsWeakFactorizationSystem R ∧ ∃ h, Functor.IsAccessible.{w, v, v, max u v, u} h.Z
+CategoryTheory.MorphismProperty.IsAccessibleWFS.mk.{w, v, u} {C : Type u} [Category.{v, u} C] {L R : MorphismProperty C}
+  (hC : IsLocallyPresentable.{w, v, u} C) (hWFS : L.IsWeakFactorizationSystem R)
+  (h : ∃ F, Functor.IsAccessible.{w, v, v, max u v, u} F.Z) : L.IsAccessibleWFS R
+CategoryTheory.MorphismProperty.IsAccessibleWFS.of.{w, v, u} {C : Type u} [Category.{v, u} C] {L R : MorphismProperty C}
+  (hC : IsLocallyPresentable.{w, v, u} C) (hWFS : L.IsWeakFactorizationSystem R) (F : L.FunctorialFactorizationData R)
+  (hF : Functor.IsAccessible.{w, v, v, max u v, u} F.Z) : L.IsAccessibleWFS R
+CategoryTheory.MorphismProperty.IsAccessibleWFS.isLocallyPresentable.{w, v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (h : L.IsAccessibleWFS R) : IsLocallyPresentable.{w, v, u} C
+CategoryTheory.MorphismProperty.IsAccessibleWFS.isWeakFactorizationSystem.{w, v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (h : L.IsAccessibleWFS R) : L.IsWeakFactorizationSystem R
+CategoryTheory.MorphismProperty.IsAccessibleWFS.exists_functorialFactorizationData.{w, v, u} {C : Type u}
+  [Category.{v, u} C] {L R : MorphismProperty C} (h : L.IsAccessibleWFS R) :
+  ∃ F, Functor.IsAccessible.{w, v, v, max u v, u} F.Z
+CategoryTheory.MorphismProperty.IsAccessibleWFS.functorialFactorizationData.{w, v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (h : L.IsAccessibleWFS R) : L.FunctorialFactorizationData R
+CategoryTheory.MorphismProperty.IsAccessibleWFS.functorialFactorizationData_Z_isAccessible.{w, v, u} {C : Type u}
+  [Category.{v, u} C] {L R : MorphismProperty C} (h : L.IsAccessibleWFS R) :
+  Functor.IsAccessible.{w, v, v, max u v, u} h.functorialFactorizationData.Z
+CategoryTheory.MorphismProperty.IsAccessibleWFS.factorizationData.{w, v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (h : L.IsAccessibleWFS R) : L.FactorizationData R
+'CategoryTheory.MorphismProperty.IsAccessibleWFS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.IsAccessibleWFS.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.IsAccessibleWFS.of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.IsAccessibleWFS.isLocallyPresentable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.IsAccessibleWFS.isWeakFactorizationSystem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.IsAccessibleWFS.exists_functorialFactorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.IsAccessibleWFS.functorialFactorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.IsAccessibleWFS.functorialFactorizationData_Z_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.IsAccessibleWFS.factorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData_Z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData_i_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData_p_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isWeakFactorizationSystem_isomorphisms_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isomorphismsTopFactorizationData_Z_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isAccessibleWFS_isomorphisms_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

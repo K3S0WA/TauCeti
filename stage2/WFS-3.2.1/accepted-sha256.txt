@@ -1,0 +1,1 @@
+b8880d7dc63b45ad1467793fc445a0486785a0238017fdd69b0a5a740a413488  ../repo-wip/stage2/WFS-3.2.1/Canonical.lean
