@@ -99,7 +99,6 @@ lemma boolIdentityCompClovL_sectionMap : ClovL.sectionMap boolIdentityCompClovL 
   exact (Category.comp_id (ClovL.compSection typeFactorization boolIdentityClovL (𝟙 Bool)
     boolIdentity_isomorphisms : Bool ⟶ Bool)).symm.trans h
 
-@[simp]
 lemma boolIdentityCompClovL_str_right : boolIdentityCompClovL.str.right = 𝟙 Bool :=
   boolIdentityCompClovL_sectionMap
 
@@ -113,11 +112,9 @@ lemma boolIdentityCompClovLMor_f : boolIdentityCompClovLMor.f =
     ClovL.compSquare boolIdentityClovL (𝟙 Bool) :=
   rfl
 
-@[simp]
 lemma boolIdentityCompClovLMor_left : boolIdentityCompClovLMor.f.left = 𝟙 Bool :=
   rfl
 
-@[simp]
 lemma boolIdentityCompClovLMor_right : boolIdentityCompClovLMor.f.right = 𝟙 Bool :=
   rfl
 
