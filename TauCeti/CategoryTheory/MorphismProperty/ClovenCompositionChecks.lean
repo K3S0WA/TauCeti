@@ -141,3 +141,5 @@ example : ClovL.sectionMap boolIdentityClovL ≫
     typeFactorization.Z.map boolIdentityCompClovLMor.f =
       boolIdentityCompClovLMor.f.right ≫ ClovL.sectionMap boolIdentityCompClovL :=
   ClovL.sectionMap_naturality boolIdentityCompClovLMor
+
+end CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks
