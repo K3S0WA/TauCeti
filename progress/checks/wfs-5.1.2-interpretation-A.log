@@ -1,0 +1,19 @@
+'CategoryTheory.MorphismProperty.AlgebraicWFS.leftClass_eq_leftRetracts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.rightClass_eq_rightRetracts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.hasFirstFactorCoalgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.hasSecondFactorAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.realizedData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.isWeakFactorizationSystem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.hasFactorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

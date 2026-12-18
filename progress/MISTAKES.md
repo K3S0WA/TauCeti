@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-18T16:26:14+00:00
+Updated: 2026-12-18T16:48:28+00:00
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -523,3 +523,11 @@ Updated: 2026-12-18T16:26:14+00:00
     before success. This repeated a known command-configuration mistake, without invalidating the
     actual check. Kind: process/configuration. Rule 16/54: explicitly use background jobs for long
     verifier runs and read the actual scheduling response plus final receipt.
+90. **Underlying-class lint had exactly three redundant `[simp]` rules.** The §5.1.2 scoped verifier
+    rejected one generic realization-fac_app attribute and two concrete middle/first-factor
+    attributes, after successful build/test and 568 clean axiom checks. While intended background
+    scheduling again did not occur on this and the corrected invocation, both real run outcomes were
+    read rather than claimed in advance. All declarations and 20+13 original external axiom reports
+    were retained; only the three attributes were removed and full verification then passed in 187s.
+    Kind: Lean lint/process plus configuration. Rules 16/54/82: parse and preserve the exact scoped
+    failure, retain useful public formulas, and inspect scheduling receipts rather than intended ones.

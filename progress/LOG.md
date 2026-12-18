@@ -1748,3 +1748,43 @@ The parallel concrete computation direction remains active. Current-main TauCeti
 no implementation conflict. Unmerged draft roadmap PR #6357 is not ownership of implementation;
 its read review actually recommends retaining the original WFS targets. No repository/GitHub
 escalation was started.
+
+## WFS §5.1.2 fully verified; double-category source audit — 2026-12-18T16:48:28+00:00
+
+The full construction run `smxt6wc3t` ended solved with two accepted directions. The common
+`AlgebraicWFS.leftClass/rightClass` definitions retain precisely the source's coalgebra/algebra
+carriers and retractions of their underlying arrows. The direct counit/unit retractions, cofree/free
+factor structures, both class/retract equalities, named original factorization fields and the
+unconditional underlying WFS were independently rebuilt, not inferred from an enclosing L/R pair.
+The arbitrary-universe ordinary consumers and 20+13 allowed-axiom reports passed both before and
+after scoped lint packaging changes. Canonical source/build commits are `16e28d0f3c` and
+`2afb30b6cb`.
+
+The concrete witnesses identify the identity-left derived classes as isomorphisms and all maps.
+Identity Bool is a left member. Bool→PUnit is a right member from the actual factorization, while
+its failure of left membership follows by reducing the positive left-class identification to
+isomorphisms, assuming bijectivity, evaluating at false/true and contradicting Bool.false_ne_true.
+The negative result is an actual formal typed counterexample, not an omission or unchecked
+heuristic. Two independent semantics directions in `smxt6zgg8` also ended solved. The second's
+mislabelledIdentityAWFS retypes the same factorization with top as its stored left class but proves
+the actual derived left class stays isomorphisms, refuting unconditional leftClass=L. Both accepted
+independent reports are archived in checks/wfs-5.1.2-interpretation-{A,B}.md.
+
+Full verification first found exactly three redundant simp attributes after all other checks passed.
+The failed isolated head `6010fb598fe6` and its log stay archived. Commit `d014712a04` removes only
+these attributes; final exact underlying/checks sources have hashes 512747c0/7a46b146, and both
+ordinary consumers plus all 20+13 axiom reports replayed again. The final isolated head
+`00adaae8d9f8239a423ea5671964d86125dd8b24`, base `7c1dc625ec`, is byte-equal to canonical source
+commit `d014712a04` over exactly twelve files and 2,859 added lines (<3000). Receipt
+`00adaae8d9f8-20261218T163904-cg7kuz1t` has ok/complete/dirty=false: caches/build/test/lint all
+PASS, 568 declaration axiom checks and zero violations, module-system 73,932, build 49s/test 38s/
+lint 187s. This is a local receipt, not upstream CI or an inferable PR.
+
+The following actual roadmap target is §5.1.3's double categories of coalgebras/algebras with
+vertical composition. Before selecting its precise definitions, the coordinator inspected TauCeti's
+strict-double-category and `commutativeSquares` APIs and is reading GKR p.12 directly. A fresh
+TauCeti open implementation search returned zero with complete_results=false. The unresolved
+TauCetiRoadmap draft #6357 remains the sole roadmap hit and not a competing implementation. Required
+strict-double-category infrastructure exists; the exact vertical composition/design is being checked
+against the source, rather than guessed from either name or from a standard Eilenberg–Moore category.
+No record or branch should be read as evidence that §5.1.3 has already been implemented.

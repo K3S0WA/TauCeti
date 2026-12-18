@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-18T16:50:03Z",
+  "upstream_main": "7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+  "target": "WFS 5.1.3: double categories of coalgebras and algebras with vertical composition",
+  "model_category_claims": [],
+  "TauCeti_double_coalgebra_open": {
+    "total_count": 0,
+    "incomplete_results": false
+  },
+  "roadmap_draft_PR": 6357,
+  "draft_is_implementation": false,
+  "draft_state": "unresolved",
+  "primary_source": "https://arxiv.org/html/1802.09889v1"
+}

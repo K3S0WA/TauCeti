@@ -1,0 +1,93 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization",
+ "head": "6010fb598fe6ec3d95850f73bf6371bb85524c89",
+ "dirty": false,
+ "base": "7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+ "files": [
+  "TauCeti/CategoryTheory/Endofunctor/Pointed.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/Accessible.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/Algebraic.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/AlgebraicIdentity.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/AlgebraicUnderlying.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/AlgebraicUnderlyingChecks.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/Factorization.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/Realization.lean",
+  "TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean",
+  "TauCeti/CategoryTheory/Presentable/SmallObjectArgument.lean",
+  "TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean",
+  "TauCeti/CategoryTheory/SmallObject/WeakFactorizationSystem.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.37.0",
+ "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+ "tauceti_tools_main": "e9251d6eff8d3d76290896d74497300e267c25fc",
+ "started": "2026-12-18T16:32:20Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 5,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/6010fb598fe6-20261218T163219-4b4nmof6/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 34,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/6010fb598fe6-20261218T163219-4b4nmof6/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": true,
+   "rc": 0,
+   "seconds": 34,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/6010fb598fe6-20261218T163219-4b4nmof6/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": true,
+   "rc": 0,
+   "seconds": 39,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/6010fb598fe6-20261218T163219-4b4nmof6/test.log",
+   "notes": [
+    "scope: scoped: against 7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicUnderlying: checked 48 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.Algebraic: checked 57 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.Realization: checked 70 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicUnderlyingChecks: checked 19 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.Factorization: checked 32 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.SmallObject.WeakFactorizationSystem: checked 1 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.Accessible: checked 31 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.Presentable.SmallObjectArgument: checked 2 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.SmallObject.AccessibleFactorization: checked 89 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.Endofunctor.Pointed: checked 118 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicIdentity: checked 77 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.Presentable.AccessibleColimits: checked 24 compiled declaration(s)",
+    "local-axioms: checked 12 changed module(s), 568 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.",
+    "module-system: all 73932 TauCeti module(s) opt into the module system."
+   ]
+  },
+  {
+   "step": "lint",
+   "ok": false,
+   "rc": 1,
+   "seconds": 194,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/6010fb598fe6-20261218T163219-4b4nmof6/lint.log",
+   "notes": [
+    "scope: scoped: against 7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+    "local-sources: PASS"
+   ]
+  }
+ ],
+ "ok": false,
+ "finished": "2026-12-18T16:37:26Z",
+ "complete": true
+}
