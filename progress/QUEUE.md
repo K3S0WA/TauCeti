@@ -1,6 +1,6 @@
 # Tau Ceti programme queue
 
-Updated: 2026-12-18T20:34:16Z
+Updated: 2026-12-18T21:16:00Z
 
 Stage 2 continues; Smith final verification passed at 2026-12-17T14:50:58+00:00. Rules are in progress/RULES.md and the mistake
 ledger is in progress/MISTAKES.md. States use the programme vocabulary. `in progress` includes
@@ -11,7 +11,10 @@ code-complete items awaiting independent statement interpretation or final repos
 | WFS §1.1.1 | statement checked | `llp_rlp_le_llp_rlp`; direct elaboration and module build passed; ALL LOCAL CHECKS PASS (isolated verify 7d2d391bb5). |
 | MC §2.1.1 | statement checked | Both functor classes, adjunction class and all equivalences accepted after referee checks; build passed; ALL LOCAL CHECKS PASS (isolated verify 7d2d391bb5). |
 | WFS §2.1.1 | statement checked | Local proof only, **not for submission**: the explicit #59133/small-object exclusion remains. The live PR is open and is now an Omega-spectra construction under GeneralizedCohomology, not the older WFS result. Its changed page is not a current duplicate of `hasSmallObjectArgument_of_isSmall`; the historical queue claim must not be used for dependency or ownership decisions. No `pr/` branch was created for this or its small-object dependents. |
-| WFS §2.1.2 | statement checked | General theorem from `HasSmallObjectArgument`; roadmap form follows from WFS §2.1.1. Build passed; ALL LOCAL CHECKS PASS (isolated verify 7d2d391bb5). |
+| MC §1.1.1 | in progress | `smxthn80f/m1` (`mc-brown-derivability`): exact arbitrary-W Brown preservation theorem, both genuine cofibrant/fibrant `Derives` clauses, using pinned Brown factorization. Claim #7256 is ours. No implementation collision found in exact/open-PR checks. No accepted source yet. |
+| MC §1.1.2 | waiting | Needs the §1.1.1 preservation and `Derives` API now in progress; may then apply Mathlib pointwise/characterization and Tau Ceti postcomposition APIs. Do not mark it available before §1.1.1 is accepted. |
+| MC §1.1.4 | in progress | `smxthn80f/m2` (`mc-localization-saturation`): exact `WeakEquivalence f ↔ IsIso (L.map f)` for every map, without a bifibrant restriction on f. No accepted source yet. |
+| WFS §2.1.2 | statement checked | Current canonical review repair uses the general `[HasFactorization T.rlp.llp T.rlp]` constructor `isWeakFactorizationSystem_llp_rlp`, not a duplicate `HasSmallObjectArgument` proof. The original #59133/small-object dependency remains excluded from submission packaging. Latest source commit `d1c2aaf52b9`; revised scoped receipt `f62b7ea33356-20261218T210626-efkpqkgh` passes all six steps on nine actual dependency modules/1,974 additions, 248 declarations/zero violations. |
 | MC §4.2.1 | statement checked | Definition/basic lemmas/accessibility theorem and public constructor/eliminator are all statement checked; API commit `9532306a81`; downstream regression and allowed axioms passed. |
 | Prerequisite: coproduct saturation | statement checked | Both independent interpretations accepted; separate target commit `ce35e5ec7b88`; scoped verification included in `24ba3e577499-20261217T144106-abs3f3mt`. |
 | AL §1.1.1 | taken by others | Exact implementation already in `TauCeti/CategoryTheory/ObjectProperty/CardinalInd.lean`, upstream historical c8ce5e1dee (PR #59460). Existing APIs and witness checked; no new target commit. |
@@ -43,7 +46,7 @@ code-complete items awaiting independent statement interpretation or final repos
 | AL §5.1.1 | statement checked | Target `457d9a78c75780938bbf0854deb9d58b532e7e60`. Two explicit categorical equivalences over the base with named functors, unit/counit data, full computation API and Boolean-negation witnesses; coalgebra symmetries exact. Both independent interpretations accepted in `smxs26714`. Isolated four-file current-main verifier: ALL LOCAL CHECKS PASS, receipt `4d56ce861ffd-20261217T213745-2wn2pe0s`, 418 declarations, zero axiom violations. |
 | AL §5.1.2 | statement checked | Target `e0f632789d0d880ba4a1551c3b8cbca2278201ea`. Exact pointed/copointed structures and four categorical single/two-pair-equifier equivalences over the base with identity and integer-negation witnesses. Both independent interpretations accepted in `smxs2f6tv`; Q3 writer/dual models checked, source-level Q3 declarations explicitly deferred. Same passing four-file receipt `4d56ce861ffd-20261217T213745-2wn2pe0s`: 418 declarations, zero axiom violations. |
 | MC §2.1.2 | statement checked | Commit `26ed3195676698c40588968314c51709b69d9d61`; two accepted interpretations; ALL LOCAL CHECKS PASS in receipt `a42dbf816c85-20261217T161819-hd1kom05`; 52 Quillen declarations axiom checked. |
-| MC §4.2.2 | statement checked | Both independent interpretations accepted; named structure, all class lemmas and exact corollary build and pass downstream checks. Final scoped verification passed (`24ba3e577499-20261217T144106-abs3f3mt`). |
+| MC §4.2.2 | statement checked | Both independent interpretations accepted; named structure, all class lemmas and exact corollary build and pass downstream checks. Canonical review repair at `d1c2aaf52b9` includes the private existence theorem's fifth trivial-fibration conclusion and consumes it directly. Latest complete revised receipt `f62b7ea33356-20261218T210626-efkpqkgh` passes all six steps at base `1d6a8ac64b`, nine real dependency modules/1,974 additions, 248 declarations/zero violations. Earlier receipt `24ba3e577499-20261217T144106-abs3f3mt` is retained as historical evidence for its exact original tree. |
 
 ## Roadmap B: GeometricTopology, Layers 1 and 3 only
 
@@ -64,6 +67,12 @@ Tau Ceti or this branch. `Waiting` is not a claim that mathematics is false or i
 the missing dependency. `Taken by others` includes both results on current `main` and specific open
 work that must not be duplicated. Before actually starting any row, search upstream and check open
 PRs and `[Intention]` issues again, even if an earlier source audit is quoted here.
+
+**Live hold at 2026-12-18:** Intention #285 carries the binding `administrative-hold` label for its
+collar-specific and full-boundary-gluing track. Rows in that scope remain source-level planning rows,
+not eligible work while the hold applies, even if their older inventory state says `ready`. Its comment
+history and the current hold must be rechecked before reconsidering that track; mere expiry of an old
+lease is not release of the administrative hold.
 
 Every row below preserves the source statement and its complete `Needs:` line. The
 companion inventories [Layer 1](checks/geometrictopology-layer1-inventory.md) and

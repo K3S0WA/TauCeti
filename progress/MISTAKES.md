@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-18T20:34:16Z
+Updated: 2026-12-18T21:16:00Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -570,3 +570,15 @@ Updated: 2026-12-18T20:34:16Z
     unique entries without deleting verified data or changing any proof branch. Kind: process/record
     integrity. Rule 16/19/38/48: serialize structured records position×clause and validate unique
     entries, exact head/base, linked receipt, files and roadmap labels, not arbitrary substring edits.
+98. **The generic recognition proof and Smith existence conclusion had review defects.** Round 2 found
+    the small-object-specific WFS proof replacing a reusable result already introduced by the incoming
+    recognition update, a redundant transitively supplied WFS import, and an undocumented omission of
+    the trivial-fibration conjunct from Smith's private existence theorem. Consolidated on
+    `isWeakFactorizationSystem_llp_rlp` and exact conjunct projections. Eight listed older branches
+    retain their original source under the immutable-branch rule; no compliance claim is inferred.
+    Kind: duplicate/API/documentation/process. Rules 6/8/9/13: use the review checklist on actual
+    candidate sources, including shared helpers and old branches, before future listings.
+99. **The corrected verifier was issued in the foreground again.** The complete run did finish
+    successfully and its real receipt was read, but it again violated the long-job scheduling rule.
+    Kind: process/configuration. Rule 16 and entries 54/89/90: use the background-job flag at the
+    invocation and inspect its returned scheduling record; a successful outcome does not correct it.

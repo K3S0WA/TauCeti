@@ -352,3 +352,32 @@ data and projections; the other supplies the identity-left named AWFS and access
 computations on Bool→PUnit. No arbitrary-F identity-transform shortcut or placeholder field is
 admitted. No candidate has been submitted yet; this is only the proof-start audit and limits
 record, not a theorem or verification pass.
+
+## Recognition round 2 repair and verification
+
+The [review record](recognition-round2-review.md) distinguishes the canonical proof/import/existence
+repairs from eight legacy findings against immutable listed branches. The current generic WFS
+constructor assumes exactly `HasFactorization T.rlp.llp T.rlp`; the earlier Stage 1 statement audit
+above referred to its older `HasSmallObjectArgument` form and is retained as a historical record,
+not the current declaration's hypothesis. Smith's private existence statement now carries its
+promised trivial-fibration conclusion. No separate independent mathematical interpretation was
+run for these changes, so this is not an additional claim of independent statement checking.
+
+The complete [receipt](recognition-round2-verify-receipt.json) and
+[verifier log](recognition-round2-verify.log) certify the isolated source
+`f62b7ea33356b7c3ace8ce84f9d10fed72ab8c8c` against `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc`.
+All nine actual dependency modules, totalling 1,974 additions, match programme source commit
+`d1c2aaf52b9ba9ee5063c2a9afe0e5001f330b6c` by full-path equality. All six steps pass; 248
+declarations have zero axiom violations. These are local scoped checks, not external CI or review.
+
+## Model Categories §1.1.1 and §1.1.4 proof start
+
+The [live launch audit](mc-layer1-start-search.json) records own-claim #7256, the unchanged upstream
+head, exact-name/open-PR queries, and two subsequent API rate-limit errors separately. It does not
+turn those errors into zero matches. Intention #285's administrative hold excludes its collar and
+boundary-gluing track from target selection despite the old inventory's `ready` labels.
+
+Run `smxthn80f` has exactly two `moonshotai/kimi-k3.1-pro` members at 200 steps/360 minutes:
+§1.1.1 Brown factorization plus both derivability clauses, and §1.1.4 unrestricted localization
+saturation. Both directions are registered. This is a start record only: no candidate, statement
+check, accepted proof or verifier receipt exists for these two new targets yet.

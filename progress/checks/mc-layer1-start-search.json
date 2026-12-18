@@ -1,0 +1,64 @@
+{
+  "kind": "target-launch audit, not proof or verification",
+  "roadmap": "ModelCategoryTheory",
+  "targets": [
+    "ModelCategories §1.1.1",
+    "ModelCategories §1.1.4"
+  ],
+  "swarm": "smxthn80f",
+  "canonical_head": "d1c2aaf52b9ba9ee5063c2a9afe0e5001f330b6c",
+  "upstream_main": {
+    "sha": "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+    "url": "https://api.github.com/repos/TauCetiProject/TauCeti/commits/main",
+    "observed_before_start": true
+  },
+  "ownership": "TauCetiRoadmap #7256, assigned K3S0WA and directly read; names both targets as next work",
+  "live_worker_claims_for_ModelCategoryTheory": [],
+  "search_results": [
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open \"map_mem_of_weakEquivalence_of_isCofibrant\"",
+      "incomplete_results": false,
+      "total_count": 0,
+      "items": []
+    },
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open \"weakEquivalence_iff_isIso_map\"",
+      "incomplete_results": false,
+      "total_count": 0,
+      "items": []
+    },
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open \"Brown lemma derived functor\"",
+      "incomplete_results": false,
+      "total_count": 0,
+      "items": []
+    },
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open \"localization detects weak equivalences\"",
+      "incomplete_results": false,
+      "total_count": 0,
+      "items": []
+    },
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open \"CofibrantBrownFactorization\"",
+      "incomplete_results": false,
+      "total_count": 0,
+      "items": []
+    },
+    {
+      "query": "repo:TauCetiProject/TauCetiRoadmap is:issue is:open label:intention \"Brown\"",
+      "error": "<HTTPError 403: 'rate limit exceeded'>"
+    },
+    {
+      "query": "repo:TauCetiProject/TauCetiRoadmap is:issue is:open label:intention \"weak equivalences\"",
+      "error": "<HTTPError 403: 'rate limit exceeded'>"
+    }
+  ],
+  "errors_are_not_zero_matches": true,
+  "geometric_hold": {
+    "issue": "https://github.com/TauCetiProject/TauCetiRoadmap/issues/285",
+    "label": "administrative-hold",
+    "meaning": "do not select its collar-specific or full-boundary gluing track during the hold"
+  },
+  "github_read_note": "Plain upstream fetch failed by asking for credentials; it was not retried. Live public API read supplied the current main SHA."
+}

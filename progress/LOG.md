@@ -1830,3 +1830,46 @@ progress/HELP.md and progress/checks/wfs-5.1.3-*. No recovery-by-assumption and 
 The incoming recognition branch advanced to 7fc0717 and was merged under the existing programme rule.
 Its model-category source change did not broaden usage of claim ownership, and its focused targeted
 module build passed. This is not represented as a complete scoped verification receipt or external CI.
+
+## Recognition round 2 verified and next Layer 1 targets — 2026-12-18T21:16:00Z
+
+The canonical repair was frozen as programme source commit
+`d1c2aaf52b9ba9ee5063c2a9afe0e5001f330b6c`. Its four changed modules and `RULES.md` section 6
+remove the duplicate small-object WFS proof, use the single factorization-based
+`isWeakFactorizationSystem_llp_rlp`, remove two redundant imports, and extend Smith's private
+existence statement with the promised trivial-fibration conclusion. The Smith class-identification
+lemmas now use the actual corresponding projections rather than another retract argument.
+
+The clean detached verification head is `f62b7ea33356b7c3ace8ce84f9d10fed72ab8c8c` against base
+`1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc`. All nine scoped source files were compared byte-for-byte
+with the reviewed working sources and are also exactly identical at the full paths between the
+source commit and verifier head. Their complete scope has **1,974 additions**. The
+[archived receipt](checks/recognition-round2-verify-receipt.json) and
+[full log](checks/recognition-round2-verify.log) have `ok:true`, `complete:true`, `dirty:false`,
+Lean v4.37.0 and Mathlib `b19a33db3379...`. Precheck, both caches, build (36s), test (37s) and lint
+(168s) pass; 248 declarations have zero scoped axiom violations; module-system and local-source
+checks pass. These are local scoped checks, not external CI or approval.
+
+The [review audit](checks/recognition-round2-review.md) preserves the finding that eight already
+listed branches carry the old generic duplicate and redundant Accessible WFS import. They are not
+silently changed: `claude-notes` was checked again on both the connected fork and public roadmap
+and is absent; all listed `pr/` branches stay immutable. No pull request or other external branch
+change was made during this repair. The report distinguishes this legacy-review finding from the
+original, separately verified source results.
+
+For the next target audit, the upstream Tau Ceti commit read from the live public API remains
+`1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc`. A plain remote fetch asked for credentials; this was a
+read attempt only and was not retried. Collar Intention #285 carries an explicit **administrative
+hold**, so its collar/gluing track was not made an eligible target despite older `ready` rows.
+Public exact-name/open-PR checks found no implementation collisions for Model Categories §§1.1.1
+and 1.1.4; the broad model-category PR result did not supply either target. The worker-claim list
+has no ModelCategoryTheory claim; #7256 is K3S0WA's own claim and explicitly covers both targets.
+Two latter word-search API queries returned 403 rate limits, which are not represented as empty.
+
+Ultramath `smxthn80f` now has exactly two Kimi K3.1 Pro members at maximum reasoning, **200 steps**
+and **360 minutes**. Direction `mc-brown-derivability` implements §1.1.1 from actual Brown
+factorization data and both Derives clauses; `mc-localization-saturation` implements §1.1.4 through
+actual replacements and bifibrant homotopy localization. They stay in member directories; no
+canonical changes or PR actions. No result is accepted until exact source replay, ordinary
+imports, statements and axiom checks. The old §5.1.3 exhaustion and the #61541/#59133 exclusions
+remain exact; this is a new, genuinely ready target pair rather than a rerun of a failed task.
