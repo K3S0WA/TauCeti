@@ -1,0 +1,12 @@
+scope: scoped: against 7c1dc625ec854d7320fc94edbe033635cfcdffe3
+check-imports: all local imports exist and no forbidden imports in 73926 exact-candidate source(s)
+diff size: +1204 / -0 across 7 files against 7c1dc625ec854d7320fc94edbe033635cfcdffe3
+local-sources: PASS
+check-expired-mathlib-shims: 55 tracked files, 0 with available replacements (0 blocking)
+header-style: all 7 TauCeti source file(s) have conforming headers.
+lint-dot-notation: checking the 7 changed module(s) only
+lint-dot-notation: parsed context for 0 Mathlib and 3 TauCeti new source contents
+lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+local-lint: checked 7 changed module(s), 163 declarations; 25 documentation checks; 0 docstring terms; 13 environment linters
+unusedArguments CategoryTheory.MorphismProperty.rightGeneratedFactorizationData: 1 unused argument:
+  argument 5: [CategoryTheory.IsLocallyPresentable.{w, vM, uM} M]

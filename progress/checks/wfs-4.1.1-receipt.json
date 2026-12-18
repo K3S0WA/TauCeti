@@ -1,0 +1,87 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization",
+ "head": "12eb15a75e7e020a1227216e837823a9616f4ed7",
+ "dirty": false,
+ "base": "7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+ "files": [
+  "TauCeti/CategoryTheory/MorphismProperty/Accessible.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/Lifted.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/LiftedChecks.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/RightLifted.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/RightLiftedChecks.lean",
+  "TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean",
+  "TauCeti/CategoryTheory/Presentable/SmallObjectArgument.lean",
+  "TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean",
+  "TauCeti/CategoryTheory/SmallObject/WeakFactorizationSystem.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.37.0",
+ "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+ "tauceti_tools_main": "e9251d6eff8d3d76290896d74497300e267c25fc",
+ "started": "2026-12-18T15:06:01Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 3,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/12eb15a75e7e-20261218T150600-y10vopyk/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 35,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/12eb15a75e7e-20261218T150600-y10vopyk/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": true,
+   "rc": 0,
+   "seconds": 50,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/12eb15a75e7e-20261218T150600-y10vopyk/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": true,
+   "rc": 0,
+   "seconds": 41,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/12eb15a75e7e-20261218T150600-y10vopyk/test.log",
+   "notes": [
+    "scope: scoped: against 7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.RightLifted: checked 8 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.Lifted: checked 6 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.LiftedChecks: checked 13 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.SmallObject.WeakFactorizationSystem: checked 1 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.Accessible: checked 31 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.Presentable.SmallObjectArgument: checked 2 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.SmallObject.AccessibleFactorization: checked 89 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.RightLiftedChecks: checked 11 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.Presentable.AccessibleColimits: checked 24 compiled declaration(s)",
+    "local-axioms: checked 9 changed module(s), 185 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.",
+    "module-system: all 73929 TauCeti module(s) opt into the module system."
+   ]
+  },
+  {
+   "step": "lint",
+   "ok": true,
+   "rc": 0,
+   "seconds": 191,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/12eb15a75e7e-20261218T150600-y10vopyk/lint.log",
+   "notes": [
+    "scope: scoped: against 7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+    "local-sources: PASS"
+   ]
+  }
+ ],
+ "ok": true,
+ "finished": "2026-12-18T15:11:20Z",
+ "complete": true
+}

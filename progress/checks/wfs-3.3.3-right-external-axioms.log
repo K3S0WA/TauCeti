@@ -1,0 +1,111 @@
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.compSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.compSquare_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.compSquare_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.compLiftSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.hasLiftingProperty_i_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.compLiftStruct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.compRetraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.compLiftStruct_l' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.i_compRetraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.compRetraction_f' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.compRetraction_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.compHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.compHom_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.comp_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.comp_str_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.comp_str_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.comp_retractionMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.forget_comp_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.compHom_f' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.compHom_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.compHom_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.forget_compHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitComposite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitComposite_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitComposite_obj_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitComposite_str_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitComposite_str_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitComposite_forget_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitCompositeHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitComposite_retractionMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitCompositeHom_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitCompositeHom_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitCompositeHom_forget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitComposite_i_retractionMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitComposite_retractionMap_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitCompositeHom_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

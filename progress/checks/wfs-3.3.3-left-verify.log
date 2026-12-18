@@ -1,0 +1,25 @@
+verify b10300b109b6 against TauCetiProject/TauCeti main 7c1dc625ec85: 12 changed file(s); toolchain leanprover/lean4:v4.37.0, Mathlib b19a33db3379
+  cache-mathlib: PASS in 5s
+  cache-tauceti: PASS in 36s
+  build: PASS in 51s
+  test: PASS in 39s
+    scope: scoped: against 7c1dc625ec854d7320fc94edbe033635cfcdffe3
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.ClovenCompositionChecks: checked 13 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.Cloven: checked 43 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.Realization: checked 70 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.ClovenChecks: checked 42 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.Factorization: checked 32 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.SmallObject.WeakFactorizationSystem: checked 1 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.Accessible: checked 31 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Presentable.SmallObjectArgument: checked 2 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.SmallObject.AccessibleFactorization: checked 89 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Endofunctor.Pointed: checked 118 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.ClovenComposition: checked 24 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Presentable.AccessibleColimits: checked 24 compiled declaration(s)
+    local-axioms: checked 12 changed module(s), 489 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 73932 TauCeti module(s) opt into the module system.
+  lint: PASS in 190s
+    scope: scoped: against 7c1dc625ec854d7320fc94edbe033635cfcdffe3
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/b10300b109b6-20261218T143818-2dc02b8p/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.

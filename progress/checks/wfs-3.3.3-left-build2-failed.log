@@ -1,0 +1,16 @@
+✖ [114967/118701] Building TauCeti.CategoryTheory.MorphismProperty.ClovenCompositionChecks (594ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.37.0/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/build/lib/lean/TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/build/lib/lean/TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/build/ir/TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/build/ir/TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.setup.json --json
+error: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:144:0: unclosed sections or namespaces; expected: '
+
+end ClovenChecks
+
+end FunctorialFactorizationData
+
+end MorphismProperty
+
+end CategoryTheory'
+
+Note: This linter can be disabled with `set_option linter.style.missingEnd false`
+Some required targets logged failures:
+- TauCeti.CategoryTheory.MorphismProperty.ClovenCompositionChecks
+error: build failed

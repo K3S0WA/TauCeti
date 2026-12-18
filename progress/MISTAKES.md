@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-18T14:14:27+00:00
+Updated: 2026-12-18T15:54:31+00:00
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -448,3 +448,52 @@ Updated: 2026-12-18T14:14:27+00:00
     is not represented as a second accepted solution. Its checked cloven helpers were integrated
     only after ordinary source replay, with no such process line. Kind: documentation/process.
     Rules 8/19: audit canonical docstrings as textual design constraints, not just Lean types.
+79. **The coordinator initially stated the wrong source/target for the dual right-cloven map.**
+    An early task supplement said `(f,𝟙)` went from a cloven structure on the first factor to the
+    composite. Reversing the left theorem in `Cᵒᵖ` instead yields the mathematically correct
+    `compHom : comp F B f hf ⟶ B`, from the composite to the given right-cloven map, with left
+    component `f` and right identity. The explicit first-factor lift and retraction calculations
+    confirm it. The candidate was assessed against the primary dual statement, not the erroneous
+    auxiliary wording. Kind: statement/coordinator review. Rules 1/2/18: derive the dual arrow
+    orientation explicitly in the opposite category before specifying an API; never force a
+    correct candidate to conform to a guessed dual corollary.
+80. **`#print axioms` in canonical checks passed plain elaboration but failed the module build.**
+    The left composition verifier emitted `linter.hashCommand`: such commands are not allowed in
+    `Mathlib`. The failed `dc2c658359` receipt is preserved. All 33 audit commands were moved to a
+    separately compiled scratch audit file, leaving every mathematical example in canonical code;
+    both corrected files compiled and all 33 allowed axiom lists remained. Kind: Lean
+    formulation/process. Rules 16/19: public computational checks are declarations, not proof audit
+    commands embedded in the library; never hide this with `set_option` or a linter override.
+81. **Removing an external audit block also removed the namespace terminator.** Plain Lean accepted
+    the end-of-file namespace closure, but the module build failed as expected with an unclosed
+    section/namespace. Restoring the explicit `end ...ClovenChecks` and independently replaying
+    the file and all 33 axiom reports fixed the packaging before retry. The sibling right check
+    already preserves its terminator; both were counted in the final audit. Kind: Lean
+    formulation/process. Rules 16/19: moving predicates to a scratch audit requires preserving
+    structural endings as well as declarations, and full builds catch what elaboration permits.
+82. **Concrete cloven composition simp rules were stronger than useful simplification.** Scoped
+    lint flagged `boolIdentityCompClovL_str_right` as already provable by simp and found that the
+    two concrete morphism projection rules simplified to different forms. The three `[simp]`
+    attributes were removed without removing declarations or changing proofs; all mathematical
+    examples and the complete 33-report external axiom audit still compile. The lint failure is
+    saved independently of the previous two build failures. Kind: Lean formulation/process.
+    Rules 11/16: do not weaken a useful equation merely to silence simpNF; remove only a
+    counterproductive attribute and replay the API.
+83. **The source-required local-presentability premise on `M` was unused by SOA.**
+    `rightGeneratedFactorizationData` needs local presentability of both `M` and `C` by the source,
+    while that particular proof only consumes the copy on `C`, causing an unused-argument failure.
+    Naming the implicit instance `_hM` and documenting its retention satisfies the source without
+    deleting it, inventing a use, or suppressing the linter. All generic and concrete checks replay
+    after this correction. Kind: hypothesis/process. Rules 1/2/5: audit construction-unused but
+    source-required premises explicitly rather than removing or hiding them.
+84. **Two right-lifted check header attempts did not satisfy module-docstring placement.**
+    The first file lacked the docstring; the next put it after `public section`. Both module builds
+    failed even though ordinary elaboration passed. The correct order is imports, mathematical
+    module docstring, then `public section`. The two failed receipts are preserved separately.
+    Kind: documentation/process. Rules 8/11/16: verify header position in the full module pipeline,
+    not merely by proving declarations.
+85. **The external right-lifted check lacked the standard copyright header.** Integration review
+    found the header before the final complete run; adding it did not change any content besides
+    file headers. The final full scoped verifier then passed. Kind: documentation/process.
+    Rules 11/16: canonical modules need the same copyright/module/import/docstring/public-section
+    layout even if ordinary Lean accepts a bare proof script.

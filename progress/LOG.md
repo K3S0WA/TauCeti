@@ -1517,3 +1517,195 @@ with two Kimi members, each 200 steps/360 minutes. Both its directions still req
 integration, a real scoped verifier receipt and subsequent progress records. §3.3.2 remains waiting
 on its fuller AccessibleLimits dependencies; it is not promoted solely by section ordering.
 The source commits and documentation for the two completed milestones are now being pushed.
+
+## Verified milestones pushed; §3.3.3 left accepted — 2026-12-18T14:22:50+00:00
+
+Both passing receipts and all mathematical/source/progress records through
+`2a0b22afebe9a27f55c237b4fe711ec812961c00` were pushed to the connected fork's `programme`
+branch, a normal fast-forward outcome. No pending `TauCeti/` edits from those milestones remained;
+temporary verifier overlays, scripts and scratch files were not included. These are local pinned
+verification results, not upstream CI or review approval.
+
+The left §3.3.3 candidate then compiled independently from its exact source: `compSquare` uses
+`(𝟙,g)`, `compLiftSquare` has top `sectionMap A ≫ F.Z.map (compSquare A g)`, left g, right the
+second factor of the composite and bottom identity. Its chosen lift gives the two required section
+equations; naturality of the factors supplies the remaining first-factor equation. `compClovLMor`
+is an actual morphism `A ⟶ compClovL F A g hg`, with `.f = compSquare`, left identity, right g and
+strict forgetful computation. Only the supplied WFS and hg:L g are used. All ten inherited cloven
+sources were checked byte-identical to canonical, all twelve focused sources compiled, and all 33
+reports have only the three permitted axioms. The explicit Bool identity identity-composition
+computes section `𝟙 Bool` and both morphism components. The submission was accepted after the
+current source hashes matched exactly, and integrated as commit `b2b60f1b2b`.
+
+A separate left scoped verifier `jmxt2v0yn` is running at isolated `dc2c658359` against refreshed
+upstream `7c1dc625ec`, with twelve modules/2,781 lines. There is no running combinatorial
+batching trick to hide the accepted dependencies. The right composition candidate separately has
+28 permitted ordinary-import axiom reports and a working Bool nonidentity example but is not
+accepted until its final report is received and checked.
+
+**Coordinator correction: dual orientation.** An early launch supplement had `(f,𝟙)` directed from
+a cloven structure on the first factor into the composite. Direct reversal of the left theorem in
+`Cᵒᵖ` instead gives `ClovR.compHom : comp F B f hf ⟶ B`, from the composite to the supplied
+right-cloven map, with left f and right identity. Its retraction is a lift of the composite's first
+factor against f∈R, with the stated bottom map involving F.Z and the original right retraction.
+The current right candidate's public formulas, compatibility and nonidentity checks implement this
+true dual. I judge the primary roadmap's dual statement rather than my mistaken auxiliary wording,
+and have recorded this as MISTAKES entry 79. The two future left/right verifier scopes are kept
+separate for genuine distinct source closures, not to conceal a joint oversized dependency set.
+
+The broader coproduct-injection/split-surjection Checks remain explicitly deferred, distinct from
+the exact left/right composition theorems just proved. §3.3.2 remains waiting on its AccessibleLimits
+needs. No next target is marked available without its own fresh claim/dependency audit; composition
+remains the only live proof direction pending an accepted right submission.
+
+The first left verifier build then failed before axiom/lint scope: `linter.hashCommand` rejects the
+33 `#print axioms` commands in canonical ClovenCompositionChecks. The focused plain-Lean checks
+had allowed them, so the full module build caught a repository-level mistake not visible earlier.
+The raw failed build log and `dc2c65835916-20261218T142233-6b2c2fp4` receipt are preserved in
+`checks/wfs-3.3.3-left-build-failed.*`. No `set_option` or linter suppression is used and the
+mathematical examples were not deleted to avoid the error. The commands were moved verbatim to an
+external scratch audit, leaving full public examples in the canonical check module. Corrected
+canonical checks compile, with new SHA-256 `e66608a8…b385db5afcaf`, and that separate audit still
+gives 33 allowed axiom lists (`checks/wfs-3.3.3-left-external-axioms.log`). Source packaging fix is
+`8487b6b95f`. Retry `jmxt2zpvw` starts at source-exact isolated `91a9f564e5`, against unchanged
+upstream `7c1dc625ec`, with twelve modules/2,745 lines. There is no passing receipt until its
+actual run passes. This mistake is MISTAKES entry 80.
+
+The namespace-repaired module and separate left audit both passed, but the repository module build
+then caught an unclosed outer namespace from moving the audit block. `4882c35bd3` restores that
+terminator; MISTAKES entry 81 records the distinction between plain end-of-file behavior and the
+module build. The next full attempt (`jmxt36bvo`) passed build/test and 489 axiom checks, but failed
+lint on two concrete morphism projection simp rules and the redundant `str_right` simp rule. These
+warnings were not repaired by changing the equations or examples. `68dac4ac0f` removes only those
+three `[simp]` attributes; all 33 external axiom reports and concrete checks still pass, with current
+hash `69a610b3…f1c3f37986b`. Its failed receipt is saved as `checks/wfs-3.3.3-left-lint-failed.*`,
+and the mistake is entry 82. Latest retry `jmxt3fa35` runs at source-exact `b10300b109` against
+`7c1dc625ec`; no receipt is claimed until that actual run finishes cleanly.
+
+The right direction has since been accepted only after the final projection revision was replayed.
+The 28-report old hash was not enough for the added `compLiftStruct_l`: the final core hash is
+`0fee873a2…c7eab2ad35`. The canonical ordinary public check wrapper also compiles and preserves the
+nonidentity retraction and `(f,𝟙)` formulas. Separate audits cover 37 allowed cloven/identity axiom
+lists and all seven Q3 counterexample declarations. The exact lifting square has bottom
+`F.Z.map φ ≫ retractionMap B`, and its top identity. The formal examples show that dropping hf or
+WFS loses the general conclusion, not merely that one lacks an identity witness. Right source is
+committed as `f379e36196`; right check SHA-256 is `649958cf…4996896803b4`.
+
+`smxt2g3g0` therefore ended solved with two accepted mathematical directions. The left has not yet
+gotten a receipt, and the right verifier is queued serially in the same worktree once the left
+completes. Neither direction's successful source replay is incorrectly represented as a finished
+full §3.3.3 verification receipt. The two scopes are independent through the accepted cloven core,
+not an artificial omission of their actual dependencies.
+
+The next readiness audit selected WFS §4.1.1, which needs only §1.1.2, not §3.3.2. Fresh exact
+`4.1.1`/left/right lifted checks found unrelated title hits only. The two inverse-image hits were
+checked directly: spectra-level factorization and homotopy-orbit specialized results, not the
+generic closure identities or the factorization-to-WFS consequence. Upstream and local TauCeti have
+no existing leftLifted/rightLifted or such lifted-class identity. This conflict record is
+`checks/wfs-4.1.1-start-search.json`. Run `smxt3a8fx` explicitly has **2 Kimi members**, each
+**200 steps/360 minutes**. The left direction proves `L.inverseImage V.rlp.llp = L.inverseImage V`,
+with its WFS consequence from the identical pair's HasFactorization; the right proves
+`R.inverseImage U.llp.rlp = R.inverseImage U` with the exact dual pair. They are separate
+statements, not one symmetric name hiding an rlp reordering or extra accessibility parameters. Both
+are actively working; no candidate has been accepted yet.
+
+## Composition, lifted classes and generated WFS verified; §5.1.1 started — 2026-12-18T15:54:31+00:00
+
+### Completed compositional work
+
+WFS §3.3.3 is now statement checked in both directions. Left composition `(1,g)` uses the exact
+published lifting square with top `sectionMap A ≫ F.Z.map (𝟙,g)`, producing the actual cloven
+section and the required morphism, not just an object. Right composition has the mathematically
+correct dual `(f,𝟙)` **from the composite to the original** right-cloven map, obtained by first
+factor lifting against f∈R. The coordinator's earlier internally reversed auxiliary orientation
+was explicitly corrected (MISTAKES 79); the primary dual statement guided acceptance. Both the
+generic equations and named public structure/morphism projections compile. The Bool identity
+section, nonidentity Bool-to-PUnit retraction, exact factor functionality and both compatibility
+orientations were independently replayed.
+
+Source lineage: left `b2b60f1b2b`, audit packaging `8487b6b95f`, namespace repair
+`4882c35bd3`, and three-attribute correction `68dac4ac0f`; right `f379e36196` and its two
+attribute-only style corrections `94cec42dba`. Full proof checkers were not copied: audit commands
+were moved outside canonical library checks and all public math was rebuilt. Internal state and
+canonical/verified bytes are byte-identical at the recorded isolated heads.
+
+* Left [receipt](checks/wfs-3.3.3-left-receipt.json): `b10300b109b6-20261218T143818-2dc02b8p`,
+  head `b10300b109b69de1bbdf0371f881b5cbc398efd8`, base `7c1dc625ec`; build 51s, test 39s,
+  lint 190s; twelve exact modules, 489 declarations, zero axiom violations, 73,932 module-system
+  declarations. Three earlier failures (two build-stage header/closure problems and one lint
+  failure) remain separately archived.
+* Right [receipt](checks/wfs-3.3.3-right-receipt.json): `2226cd73c6b1-20261218T145247-_7_474mb`,
+  head `2226cd73c6b1708c2225c54029eb1ddeebd5a107`, same base; build 47s, test 39s, lint 188s;
+  twelve exact modules, 494 declarations, zero axiom violations, same module-system pass. Its
+  earlier two-attribute lint failure remains separately recorded. Both solve their full source
+  equations with permitted axioms only; no external CI or upstream review is asserted.
+
+### Adjunction-lifted classes
+
+Both directions of §4.1.1 are complete, with the exact left identity
+`L.inverseImage V.rlp.llp = L.inverseImage V` and right identity
+`R.inverseImage U.llp.rlp = R.inverseImage U`. `Adjunction.llp_map` transfers the left map class
+using direct transposition and arrow-isomorphism compatibility, whereas the right proof uses the
+current right-adjoint lifting identity and `rlp_llp_rlp`. The associated HasFactorization and WFS
+conclusions are for precisely the same ordered pairs, not stricter or reordered properties.
+Public left/right membership/projections and factorization-based ordinary examples check identity
+adjunctions, Bool non-isomorphism, factor components, and proper left/right membership contrasts.
+Candidate `a8b57903c8` is followed only by header corrections `dd702d8fd3`, `a7cd89e046`, and
+`67274c04ab`. The parent `LiftingProperty` was unchanged; the helper lives in `Lifted.lean`.
+
+The [validated adjunction receipt](checks/wfs-4.1.1-receipt.json) has
+`12eb15a75e7e020a1227216e837823a9616f4ed7` as head against base `7c1dc625ec`, nine real direct
+dependency modules/1,487 additions, build 50s, test 41s, lint 191s, 185 declarations with zero
+violations and module-system 73,929. Two docstring-position failures were retained separately; a
+complete standard copyright/docstring layout was then replayed. Its source bytes exactly match
+canonical and receipt-head working input. These are matched scoped local checks, not upstream CI.
+
+### Generated right-lifted weak factorization
+
+§4.2.4 proves the right-lifting adjunction's small-generation result with the exact source classes:
+`(I.rlp).inverseImage U = (I.map F).rlp`, with ordered pair equivalence as well. New standard
+`rlp_isoClosure` handles arrow-isomorphism transport, and `Adjunction.rlp_map` composes the
+isomorphism-closure identity with `rlp_strictMap`. The named `rightGeneratedFactorizationData`
+uses genuine small-object data for the strict image and `ofLE` to obtain exact mapped classes;
+its `Z/i/p` are unchanged, and `fac/hi/hp` remain part of the public construction. Strict-image
+smallness is derived from `I.IsSmall`, without manufacturing `IsSmall (I.map F)` or confusing
+strictMap with map. The generated pair and the inverse-image pair both get matching
+HasFactorization and WFS results.
+
+The accepted concrete example uses an exposed empty-to-singleton family on `Type 0`, right-class
+lifts including the selection of `false`, a proof that the nonidentity map is not in the left
+class, and a computation of the strict-image small-object middle and factors with membership.
+The richer group example is explicitly deferred, not silently replaced by a weaker claim. Both
+class-identities and adversarial integration/factorization reports were accepted after independent
+source and hash replay; the latter is not presented as an independent second algorithm.
+
+The source commits are `8648d538f3` and `163e484554`. The latter names `_hM` rather than deleting
+the locally presentable assumption on `M`, which SOA does not use although the source retains it.
+No minimality or added-cardinal claim is made. The initial M-unused linter failure is preserved
+in `checks/wfs-4.2.4-lint-failed-receipt.json` and its log. The final seven-file
+[receipt](checks/wfs-4.2.4-receipt.json) at
+`8e77c468ecae965f8e133f4e343b336cbad4f13d` records **ALL LOCAL CHECKS PASS**: all six steps,
+build 43s, test 39s, lint 200s, 163 declarations and zero violations, module-system 73,926.
+Final byte identity and standard line/namespace checks were repeated. Full generator-factorization
+work therefore passed with both source local-presentability requirements, not a reduced variant.
+Upstream at these milestones was `7c1dc625ec`, merged as `f229309a65`; no independent CI claim.
+
+### Next target WFS §5.1.1
+
+The next available A proof was audited and started rather than stopping after the completed
+reports. Exact fresh searches for AlgebraicWFS, algebraic weak factorization and `Lfun` plus
+distributive law returned zero with `incomplete_results:false`; upstream has no such structure.
+The receipts above are complete local scoped verification of the earlier targets, not a licence to
+assume a ready definition already exists. The primary source's full 16-field data bundle is
+requested, including fact, comultiplication/multiplication, all co/unit and associativity laws,
+Δ and its six exact component compatibility equations. Its accessibility remains the separate
+conjunction of local presentability of C and accessibility of the actual A.fact.Z.
+
+Run `smxt5zg93` explicitly uses **2 members** of `moonshotai/kimi-k3.1-pro`, each **200 steps** and
+**360 minutes**. `awfs-structure` develops the canonical bundle and projection/introduction API;
+`awfs-identity-and-accessibility` constructs the actual identity-left example, proves every law
+(not a generic identity-natural-transformation handwave) and checks public Boolean computations.
+The source currently does not contain an AlgebraicWFS definition or IsAccessible predicate, and no
+submission exists yet. The broader groups/example and later recognition statements remain separate
+roadmap obligations. Standard helper/copy imports and all pending verification are isolated by
+topic; no tooling, pin or broad-library rebuild was introduced.

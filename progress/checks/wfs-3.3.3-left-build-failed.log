@@ -1,0 +1,172 @@
+✔ [61525/62797] Built TauCeti.Logic.Propositional.Clause (1.7s)
+✔ [62792/64041] Built TauCeti.Logic.Propositional.TwoSat (854ms)
+✔ [62922/64211] Built TauCeti.Examples.Logic.Propositional.Clause (979ms)
+✔ [63175/64247] Built TauCeti.Logic.Propositional.Resolution.Basic (1.1s)
+✔ [64427/64895] Built TauCeti.Examples.Logic.Propositional.TwoSat (534ms)
+✔ [65558/66167] Built TauCeti.Examples.Logic.Propositional.Resolution (676ms)
+✔ [87290/88999] Built TauCeti.Logic.Propositional.UnitResolution (630ms)
+✔ [87296/89175] Built TauCeti.Logic.Propositional.DavisPutnam (758ms)
+✔ [87374/89175] Built TauCeti.Logic.Propositional.ConflictGraph.Literal (786ms)
+✔ [87377/89175] Built TauCeti.Logic.Propositional.Restriction (1.2s)
+✔ [87378/89175] Built TauCeti.Logic.Propositional.Propagation.Basic (1.1s)
+✔ [87379/89175] Built TauCeti.Logic.Propositional.Blocked (2.1s)
+✔ [87410/89269] Built TauCeti.Logic.Propositional.ThreeCNF (1.3s)
+✔ [87597/89271] Built TauCeti.Logic.Propositional.Compactness (1.5s)
+✔ [87712/89271] Built TauCeti.Logic.Propositional.ReverseUnitPropagation (611ms)
+✔ [87715/89271] Built TauCeti.Logic.Propositional.CNF (1.1s)
+✔ [87781/89669] Built TauCeti.Logic.Propositional.ConflictGraph.Basic (736ms)
+✔ [87898/89669] Built TauCeti.Logic.Propositional.Tseitin (4.8s)
+✔ [87899/89669] Built TauCeti.Logic.Propositional.Propagation.Resolution (703ms)
+✔ [88109/89961] Built TauCeti.Logic.Propositional.Pigeonhole (1.0s)
+✔ [88111/89961] Built TauCeti.Logic.Propositional.Resolution.Completeness (682ms)
+✔ [88295/90067] Built TauCeti.Logic.Propositional.ConflictGraph.Duality (679ms)
+✔ [88297/90067] Built TauCeti.Logic.Propositional.Resolution.AsymmetricTautology (699ms)
+✔ [88540/90649] Built TauCeti.Logic.Propositional.PlaistedGreenbaum (508ms)
+✔ [90864/92297] Built TauCeti.Logic.Propositional.DRAT (782ms)
+✔ [94249/96425] Built TauCeti.Logic.Propositional.LocalLemma (2.1s)
+✔ [115339/120493] Built TauCeti.CategoryTheory.MorphismProperty.ClovenComposition (728ms)
+ℹ [119587/123217] Building TauCeti.CategoryTheory.MorphismProperty.ClovenCompositionChecks (700ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.37.0/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/build/lib/lean/TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/build/lib/lean/TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/build/ir/TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization/.lake/build/ir/TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.setup.json --json
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:145:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:145:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:146:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compSquare_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:146:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:147:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compSquare_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:147:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:148:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compLiftSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:148:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:149:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compLiftStruct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:149:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:150:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:150:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:151:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compLiftStruct_l' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:151:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:152:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.g_compSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:152:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:153:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compSection_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:153:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:154:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.hom_compSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:154:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:155:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:155:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:156:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovL_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:156:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:157:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovL_str_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:157:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:158:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovL_str_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:158:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:159:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovL_sectionMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:159:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:160:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovL_forget_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:160:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:161:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovLMor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:161:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:162:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovLMor_f' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:162:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:163:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovLMor_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:163:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:164:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovLMor_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:164:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:165:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovLMor_forget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:165:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:166:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentity_isomorphisms' depends on axioms: [propext]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:166:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:167:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:167:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:168:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovL_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:168:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:169:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovL_str_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:169:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:170:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovL_sectionMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:170:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:171:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovL_str_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:171:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:172:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovL_forget_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:172:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:173:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovLMor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:173:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:174:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovLMor_f' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:174:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:175:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovLMor_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:175:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:176:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovLMor_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:176:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:177:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovLMor_forget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/CategoryTheory/MorphismProperty/ClovenCompositionChecks.lean:177:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+✔ [149151/152201] Built TauCeti.Computability.SAT.Encoding (714ms)
+✔ [151553/154023] Built TauCeti.Computability.SAT.Language (540ms)
+✔ [153210/156011] Built TauCeti.Computability.SAT.WitnessSearch (1.1s)
+✔ [154199/156349] Built TauCeti.Computability.SAT.ThreeSAT.Encoding (1.3s)
+✔ [155702/158235] Built TauCeti.Computability.SAT.ThreeSAT (898ms)
+✔ [155758/158619] Built TauCeti.Computability.SAT.Verifier (1.4s)
+✔ [157134/158891] Built TauCeti.Computability.SAT.ComputationTableau (1.0s)
+✔ [158454/159465] Built TauCeti.Computability.SAT.Certificate (544ms)
+✔ [159945/161167] Built TauCeti.Computability.SAT.TableauReduction (716ms)
+✔ [163203/164162] Built TauCeti.Computability.SAT.CookLevin (554ms)
+Some required targets logged failures:
+- TauCeti.CategoryTheory.MorphismProperty.ClovenCompositionChecks
+error: build failed

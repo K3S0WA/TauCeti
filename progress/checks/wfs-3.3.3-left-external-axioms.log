@@ -1,0 +1,97 @@
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compSquare_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compSquare_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compLiftSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compLiftStruct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compLiftStruct_l' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.g_compSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compSection_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.hom_compSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovL_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovL_str_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovL_str_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovL_sectionMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovL_forget_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovLMor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovLMor_f' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovLMor_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovLMor_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovL.compClovLMor_forget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentity_isomorphisms' depends on axioms: [propext]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovL_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovL_str_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovL_sectionMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovL_str_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovL_forget_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovLMor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovLMor_f' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovLMor_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovLMor_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolIdentityCompClovLMor_forget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

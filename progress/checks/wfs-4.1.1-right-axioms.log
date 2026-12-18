@@ -1,0 +1,51 @@
+@rightLifted : {C : Type u_3} →
+  [inst : Category.{u_1, u_3} C] →
+    {K : Type u_4} → [inst_1 : Category.{u_2, u_4} K] → MorphismProperty C → K ⥤ C → MorphismProperty K
+@rightLiftedPair : {C : Type u_3} →
+  [inst : Category.{u_1, u_3} C] →
+    {K : Type u_4} →
+      [inst_1 : Category.{u_2, u_4} K] → MorphismProperty C → K ⥤ C → MorphismProperty K × MorphismProperty K
+@mem_rightLifted_iff : ∀ {C : Type u_3} [inst : Category.{u_1, u_3} C] {K : Type u_4} [inst_1 : Category.{u_2, u_4} K]
+  (R : MorphismProperty C) (U : K ⥤ C) {X Y : K} (f : X ⟶ Y), R.rightLifted U f ↔ R (U.map f)
+@rightLifted_llp_rlp_of_adjunction : ∀ {C : Type u_3} [inst : Category.{u_1, u_3} C] {K : Type u_4}
+  [inst_1 : Category.{u_2, u_4} K] (L R : MorphismProperty C) [L.IsWeakFactorizationSystem R] {V : C ⥤ K} {U : K ⥤ C}
+  (adj : V ⊣ U), (R.inverseImage U).llp.rlp = R.inverseImage U
+@rightLifted_llp_rlp : ∀ {C : Type u_3} [inst : Category.{u_1, u_3} C] {K : Type u_4} [inst_1 : Category.{u_2, u_4} K]
+  (L R : MorphismProperty C) [L.IsWeakFactorizationSystem R] (U : K ⥤ C) [U.IsRightAdjoint],
+  (R.inverseImage U).llp.rlp = R.inverseImage U
+@isWeakFactorizationSystem_rightLifted : ∀ {C : Type u_3} [inst : Category.{u_1, u_3} C] {K : Type u_4}
+  [inst_1 : Category.{u_2, u_4} K] (L R : MorphismProperty C) [L.IsWeakFactorizationSystem R] (U : K ⥤ C)
+  [U.IsRightAdjoint] [(R.inverseImage U).llp.HasFactorization (R.inverseImage U)],
+  (R.inverseImage U).llp.IsWeakFactorizationSystem (R.inverseImage U)
+RightLiftedChecks.type_rightLifted_llp_rlp : (⊤.inverseImage (𝟭 Type)).llp.rlp = ⊤.inverseImage (𝟭 Type)
+RightLiftedChecks.type_isWeakFactorizationSystem_rightLifted : (⊤.inverseImage (𝟭 Type)).llp.IsWeakFactorizationSystem
+  (⊤.inverseImage (𝟭 Type))
+RightLiftedChecks.typePair_fst : RightLiftedChecks.typePair.1 = ⊤.llp
+RightLiftedChecks.typePair_snd : RightLiftedChecks.typePair.2 = ⊤
+RightLiftedChecks.boolUnit_mem_right : ⊤.rightLifted (𝟭 Type) RightLiftedChecks.boolUnit
+RightLiftedChecks.boolUnit_not_mem_left : ¬RightLiftedChecks.typePair.1 RightLiftedChecks.boolUnit
+'CategoryTheory.MorphismProperty.rightLifted_llp_rlp_of_adjunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.rightLifted_llp_rlp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isWeakFactorizationSystem_rightLifted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightLiftedChecks.type_rightLifted_llp_rlp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightLiftedChecks.type_isWeakFactorizationSystem_rightLifted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightLiftedChecks.typePair_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightLiftedChecks.typePair_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightLiftedChecks.boolUnit_mem_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightLiftedChecks.boolUnit_not_mem_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

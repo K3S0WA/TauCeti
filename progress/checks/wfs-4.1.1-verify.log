@@ -1,0 +1,22 @@
+verify 12eb15a75e7e against TauCetiProject/TauCeti main 7c1dc625ec85: 9 changed file(s); toolchain leanprover/lean4:v4.37.0, Mathlib b19a33db3379
+  cache-mathlib: PASS in 3s
+  cache-tauceti: PASS in 35s
+  build: PASS in 50s
+  test: PASS in 41s
+    scope: scoped: against 7c1dc625ec854d7320fc94edbe033635cfcdffe3
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.RightLifted: checked 8 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.Lifted: checked 6 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.LiftedChecks: checked 13 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.SmallObject.WeakFactorizationSystem: checked 1 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.Accessible: checked 31 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Presentable.SmallObjectArgument: checked 2 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.SmallObject.AccessibleFactorization: checked 89 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.RightLiftedChecks: checked 11 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Presentable.AccessibleColimits: checked 24 compiled declaration(s)
+    local-axioms: checked 9 changed module(s), 185 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 73929 TauCeti module(s) opt into the module system.
+  lint: PASS in 191s
+    scope: scoped: against 7c1dc625ec854d7320fc94edbe033635cfcdffe3
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/12eb15a75e7e-20261218T150600-y10vopyk/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.

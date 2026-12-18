@@ -1,0 +1,60 @@
+CategoryTheory.Adjunction.llp_map.{vK, vM, uK, uM} {K : Type uK} [Category.{vK, uK} K] {M : Type uM}
+  [Category.{vM, uM} M] {V : K ⥤ M} {G : M ⥤ K} (adj : V ⊣ G) (T : MorphismProperty M) :
+  (T.map G).llp = T.llp.inverseImage V
+CategoryTheory.MorphismProperty.leftLifted.{vK, vM, uK, uM} {K : Type uK} [Category.{vK, uK} K] {M : Type uM}
+  [Category.{vM, uM} M] (L : MorphismProperty M) (V : K ⥤ M) : MorphismProperty K
+CategoryTheory.MorphismProperty.leftLifted_iff.{vK, vM, uK, uM} {K : Type uK} [Category.{vK, uK} K] {M : Type uM}
+  [Category.{vM, uM} M] (L : MorphismProperty M) (V : K ⥤ M) {X Y : K} (f : X ⟶ Y) : L.leftLifted V f ↔ L (V.map f)
+CategoryTheory.MorphismProperty.leftLifted_llp_rlp.{vK, vM, uK, uM} {K : Type uK} [Category.{vK, uK} K] {M : Type uM}
+  [Category.{vM, uM} M] (L R : MorphismProperty M) [L.IsWeakFactorizationSystem R] (V : K ⥤ M) [V.IsLeftAdjoint] :
+  (L.inverseImage V).rlp.llp = L.inverseImage V
+CategoryTheory.MorphismProperty.isWeakFactorizationSystem_leftLifted.{vK, vM, uK, uM} {K : Type uK}
+  [Category.{vK, uK} K] {M : Type uM} [Category.{vM, uM} M] (L R : MorphismProperty M) [L.IsWeakFactorizationSystem R]
+  (V : K ⥤ M) [V.IsLeftAdjoint] [(L.inverseImage V).HasFactorization (L.inverseImage V).rlp] :
+  (L.inverseImage V).IsWeakFactorizationSystem (L.inverseImage V).rlp
+CategoryTheory.MorphismProperty.boolUnit_not_leftLifted :
+  ¬(isomorphisms Type).leftLifted (𝟭 Type) AccessibleWFSChecks.boolUnitArrow.hom
+CategoryTheory.MorphismProperty.boolIdentity_leftLifted : (isomorphisms Type).leftLifted (𝟭 Type) (𝟙 Bool)
+CategoryTheory.MorphismProperty.typeIdentity_llp_map (T : MorphismProperty Type) :
+  (T.map (𝟭 Type)).llp = T.llp.inverseImage (𝟭 Type)
+CategoryTheory.MorphismProperty.typeIdentity_leftLifted_llp_rlp :
+  ((isomorphisms Type).inverseImage (𝟭 Type)).rlp.llp = (isomorphisms Type).inverseImage (𝟭 Type)
+CategoryTheory.MorphismProperty.typeIdentityLeftLiftedFactorizationData :
+  ((isomorphisms Type).inverseImage (𝟭 Type)).FactorizationData ((isomorphisms Type).inverseImage (𝟭 Type)).rlp
+CategoryTheory.MorphismProperty.typeIdentityLeftLiftedFactorizationData_i :
+  (typeIdentityLeftLiftedFactorizationData AccessibleWFSChecks.boolUnitArrow.hom).i = 𝟙 Bool
+CategoryTheory.MorphismProperty.typeIdentityLeftLiftedFactorizationData_p :
+  (typeIdentityLeftLiftedFactorizationData AccessibleWFSChecks.boolUnitArrow.hom).p =
+    AccessibleWFSChecks.boolUnitArrow.hom
+CategoryTheory.MorphismProperty.typeIdentityLeftLiftedHasFactorization :
+  ((isomorphisms Type).inverseImage (𝟭 Type)).HasFactorization ((isomorphisms Type).inverseImage (𝟭 Type)).rlp
+CategoryTheory.MorphismProperty.isWeakFactorizationSystem_typeIdentity_leftLifted :
+  ((isomorphisms Type).inverseImage (𝟭 Type)).IsWeakFactorizationSystem ((isomorphisms Type).inverseImage (𝟭 Type)).rlp
+'CategoryTheory.Adjunction.llp_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.leftLifted' does not depend on any axioms
+'CategoryTheory.MorphismProperty.leftLifted_iff' does not depend on any axioms
+'CategoryTheory.MorphismProperty.leftLifted_llp_rlp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isWeakFactorizationSystem_leftLifted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.boolUnit_not_leftLifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.boolIdentity_leftLifted' depends on axioms: [propext]
+'CategoryTheory.MorphismProperty.typeIdentity_llp_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.typeIdentity_leftLifted_llp_rlp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.typeIdentityLeftLiftedFactorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.typeIdentityLeftLiftedFactorizationData_i' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.typeIdentityLeftLiftedFactorizationData_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.typeIdentityLeftLiftedHasFactorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isWeakFactorizationSystem_typeIdentity_leftLifted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,75 @@
+'CategoryTheory.MorphismProperty.rlp_isoClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.rlp_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.rightGenerated_rlp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.rightGeneratedPair_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.rightGeneratedFactorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.rightGeneratedFactorizationData_Z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.rightGeneratedFactorizationData_i' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.rightGeneratedFactorizationData_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.hasFactorization_rightGenerated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isWeakFactorizationSystem_rightGenerated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isWeakFactorizationSystem_rightLifted_of_isSmall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.typeGenerator' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.boolUnit' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.boolUnit_apply' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.type_rightGenerated_rlp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.type_rightGeneratedPair_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.type_map_eq_isoClosure_strictMap' depends on axioms: [propext,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.type_strictMap_isSmall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.type_isWeakFactorizationSystem_rightGenerated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.type_isWeakFactorizationSystem_rightLifted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.boolUnit_mem_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.boolUnit_not_mem_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.typeRightGeneratedFactorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.boolUnitFactorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.boolUnitFactorization_Z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.boolUnitFactorization_i' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.boolUnitFactorization_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.boolUnitFactorization_fac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.boolUnitFactorization_hi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.RightGeneratedChecks.boolUnitFactorization_hp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

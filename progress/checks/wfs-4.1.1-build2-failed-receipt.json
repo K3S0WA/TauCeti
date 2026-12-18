@@ -1,0 +1,65 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization",
+ "head": "32f523150bb3bfa4b38ccf26e49db86112ec6b9e",
+ "dirty": false,
+ "base": "7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+ "files": [
+  "TauCeti/CategoryTheory/MorphismProperty/Accessible.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/Lifted.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/LiftedChecks.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/RightLifted.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/RightLiftedChecks.lean",
+  "TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean",
+  "TauCeti/CategoryTheory/Presentable/SmallObjectArgument.lean",
+  "TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean",
+  "TauCeti/CategoryTheory/SmallObject/WeakFactorizationSystem.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.37.0",
+ "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+ "tauceti_tools_main": "e9251d6eff8d3d76290896d74497300e267c25fc",
+ "started": "2026-12-18T15:02:52Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 5,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/32f523150bb3-20261218T150252-132b34lr/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 34,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/32f523150bb3-20261218T150252-132b34lr/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": false,
+   "rc": 1,
+   "seconds": 46,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/32f523150bb3-20261218T150252-132b34lr/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": null,
+   "skipped": true
+  },
+  {
+   "step": "lint",
+   "ok": null,
+   "skipped": true
+  }
+ ],
+ "ok": false,
+ "finished": "2026-12-18T15:04:18Z",
+ "complete": true
+}

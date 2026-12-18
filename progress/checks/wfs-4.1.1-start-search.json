@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-12-18T14:32:22.881305+00:00",
+  "upstream": "7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+  "target": "WFS 4.1.1 lifted pairs/llp-rlp identities and WFS given HasFactorization",
+  "results": [
+    {
+      "query": "\"4.1.1\" state:open",
+      "total_count": 2,
+      "incomplete_results": false,
+      "items": [
+        {
+          "number": 61982,
+          "title": "feat: unit-pure pseudo double categories",
+          "state": "open",
+          "html_url": "https://github.com/TauCetiProject/TauCeti/pull/61982"
+        },
+        {
+          "number": 59180,
+          "title": "feat(LogarithmicPotential): add extended-real potential, principle of descent, and equilibrium measure existence",
+          "state": "open",
+          "html_url": "https://github.com/TauCetiProject/TauCeti/pull/59180"
+        }
+      ]
+    },
+    {
+      "query": "\"left-lifted\" state:open",
+      "total_count": 1,
+      "incomplete_results": false,
+      "items": [
+        {
+          "number": 61941,
+          "title": "feat: rapid decay of pair theta kernels for data modulo an ideal",
+          "state": "open",
+          "html_url": "https://github.com/TauCetiProject/TauCeti/pull/61941"
+        }
+      ]
+    },
+    {
+      "query": "\"right-lifted\" state:open",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    {
+      "query": "\"inverseImage\" \"rlp\" state:open",
+      "total_count": 2,
+      "incomplete_results": false,
+      "items": [
+        {
+          "number": 59127,
+          "title": "feat: compute projective cell levels and compare level fibrant replacements of spectra",
+          "state": "open",
+          "html_url": "https://github.com/TauCetiProject/TauCeti/pull/59127"
+        },
+        {
+          "number": 59134,
+          "title": "feat: compute homotopy orbits of simplicial principal actions",
+          "state": "open",
+          "html_url": "https://github.com/TauCetiProject/TauCeti/pull/59134"
+        }
+      ]
+    }
+  ]
+}

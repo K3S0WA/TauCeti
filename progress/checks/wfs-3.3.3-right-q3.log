@@ -1,0 +1,27 @@
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightCounterexamples.topIsomorphismsFactorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightCounterexamples.isWeakFactorizationSystem_top_isomorphisms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightCounterexamples.punitIdentityClovR' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightCounterexamples.boolUnit_not_isomorphisms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightCounterexamples.boolUnit_not_clovenR_topIsomorphisms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightCounterexamples.topTopFactorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightCounterexamples.punitIdentityClovR_topTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightCounterexamples.not_isWeakFactorizationSystem_top_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightCounterexamples.boolUnit_not_clovenR_topTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

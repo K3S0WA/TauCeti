@@ -1,6 +1,6 @@
 # Statement and definition checks
 
-Updated: 2026-12-18T14:14:27+00:00
+Updated: 2026-12-18T15:54:31+00:00
 
 Independent interpretation run `smxresaiq` produced the two reports below without access to the
 roadmap text. Both members explained all nine supplied declaration groups in ordinary mathematical
@@ -289,3 +289,66 @@ Run `smxt2g3g0` has 2 `moonshotai/kimi-k3.1-pro` members at 200 steps/360 minute
 left composition/(1,g) compatibility and the other dual right composition/(f,1) compatibility.
 Both require actual named construction, exact morphism formulas and ordinary-import concrete
 checks. No candidate has yet been accepted, and no passing §3.3.3 receipt is claimed.
+
+## WFS §3.3.3 both cloven composition halves verified
+
+The [coordinator review](wfs-3.3.3-coordinator-review.md) records independently compiled proofs
+and classifications of (1,g) and the correct dual (f,1), including initial prompt-orientation
+correction rather than forcing the candidate to a guessed dual theorem. The left receipt
+`b10300b109b6-20261218T143818-2dc02b8p` has 489 declarations/0 violations (build 51s/test
+39s/lint 190s); the right receipt `2226cd73c6b1-20261218T145247-_7_474mb` has 494 (47/39/188).
+Both reports independently confirm `ok:true`, `complete:true`, `dirty:false`, source identity,
+and all six steps passing. The target's two genuine dependent-source scopes remain separately
+verified. Earlier hash-command, namespace and three-left/two-right concrete simp failures are
+preserved in the respective failed logs, not promoted as passing checks.
+
+## WFS §4.1.1 both lifted-class directions verified
+
+The [coordinator review](wfs-4.1.1-coordinator-review.md) checks the exact left
+`L.inverseImage V.rlp.llp = L.inverseImage V` and right
+`R.inverseImage U.llp.rlp = R.inverseImage U` identities and exact-pair WFS consequences.
+`Adjunction.llp_map` and `rlp_strictMap` are genuinely consumed. Independent ordinary examples
+reproduce exposed factorization, positive/negative membership and the corresponding WFS at
+identity adjunctions instead of inferring class statements through an enclosing class. No
+accessibility or cardinal premise was moved into these results.
+
+The [passing receipt](wfs-4.1.1-receipt.json) covers nine exact modules/1,487 added lines with
+185 declarations/0 violations, build 50s/test 41s/lint 191s and module-system 73,929. Actual
+head `12eb15a75e` and base `7c1dc625ec` are validated, with all six passing stages. The two
+failed docstring-position build receipts are retained separately; the complete standard header
+was replayed before success. No external CI or review result is claimed.
+
+## WFS §4.2.4 mapped-generator right-lifted WFS verified
+
+The [coordinator review](wfs-4.2.4-coordinator-review.md) checks the exact identity
+`I.rlp.inverseImage U = (I.map F).rlp`, ordered pair equality, named SOA factorization, and
+both mapped-generated and right-lifted WFS statements. `rlp_isoClosure` and `Adjunction.rlp_map`
+use actual strictImage/isoClosure helper proofs. SOA consumes smallness of strictMap under
+`I.IsSmall`; `ofLE` changes only membership while computed middle/functors remain the named
+small-object ones. No unjustified `IsSmall (I.map F)` or alternate enclosing property is used.
+
+The source-required M local-presentability premise is retained despite SOA using C. The verifier
+initially failed on the corresponding unused-argument lint, preserved in
+`wfs-4.2.4-lint-failed-receipt.json`; the correction names `_hM` and documents that retention,
+rather than deleting or fabricating a use. The final
+[passing receipt](wfs-4.2.4-receipt.json) at `8e77c468ec` has seven exact files with build 43s,
+test 39s, lint 200s, 163 declarations with zero violations, all six steps clean and module-system
+73,926. Actual output and byte identity after success are archived. The wider sets-to-groups check
+remains deliberately deferred.
+
+## WFS §5.1.1 AlgebraicWFS start
+
+The fresh [claim audit](wfs-5.1.1-start-search.json) finds no open `AlgebraicWFS`, algebraic
+weak factorization or `Lfun`-distributive-law match. Current upstream lacks these declarations.
+Run `smxt5zg93` explicitly uses two `moonshotai/kimi-k3.1-pro` members at 200 steps/360 minutes:
+`awfs-structure` and `awfs-identity-and-accessibility`.
+
+The work must supply the complete structure with the sixteen fields from Suggested.lean:
+actual fact, δ, μ, comultiplication/multiplication and all three unit/associativity laws on each
+side plus Δ and its six left/right/point/copoint/multiplication/comultiplication compatibility
+laws. `AlgebraicWFS.IsAccessible` is separately exactly local presentability of C and accessible
+actual A.fact.Z, with no hidden cardinal or endpoint premise. One member handles the raw structure
+data and projections; the other supplies the identity-left named AWFS and accessibility with real
+computations on Bool→PUnit. No arbitrary-F identity-transform shortcut or placeholder field is
+admitted. No candidate has been submitted yet; this is only the proof-start audit and limits
+record, not a theorem or verification pass.

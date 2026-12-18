@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-18T15:47:48.510961+00:00",
+  "upstream": "7c1dc625ec854d7320fc94edbe033635cfcdffe3",
+  "target": "WFS 5.1.1 AlgebraicWFS full structure and IsAccessible",
+  "results": [
+    {
+      "query": "\"AlgebraicWFS\" state:open",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    {
+      "query": "\"algebraic weak factorization\" state:open",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    {
+      "query": "\"Lfun\" \"distributive law\" state:open",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    }
+  ]
+}

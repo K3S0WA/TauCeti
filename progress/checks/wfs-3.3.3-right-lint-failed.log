@@ -1,0 +1,30 @@
+scope: scoped: against 7c1dc625ec854d7320fc94edbe033635cfcdffe3
+check-imports: all local imports exist and no forbidden imports in 73932 exact-candidate source(s)
+diff size: +2697 / -0 across 12 files against 7c1dc625ec854d7320fc94edbe033635cfcdffe3
+local-sources: PASS
+check-expired-mathlib-shims: 55 tracked files, 0 with available replacements (0 blocking)
+header-style: all 12 TauCeti source file(s) have conforming headers.
+lint-dot-notation: checking the 12 changed module(s) only
+lint-dot-notation: parsed context for 0 Mathlib and 2 TauCeti new source contents
+lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+local-lint: checked 12 changed module(s), 494 declarations; 84 documentation checks; 0 docstring terms; 13 environment linters
+simpNF CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitComposite_retractionMap: Left-hand side simplifies from
+  CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitComposite.retractionMap
+to
+  CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.compRetraction
+    CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.typeFactorization
+    CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.boolUnitClovR
+    (CategoryTheory.CategoryStruct.id Bool) ⋯
+using
+  simp only [*,
+   CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitComposite_str_left]
+Try to change the left-hand side to the simplified term!
+simpNF CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitCompositeHom_forget: Left-hand side simplifies from
+  (CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.forget
+        CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenChecks.typeFactorization).map
+    CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitCompositeHom
+to
+  CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovenRightChecks.boolUnitCompositeHom.f
+using
+  dsimp only [*, @CategoryTheory.MorphismProperty.FunctorialFactorizationData.ClovR.forget_map]
+Try to change the left-hand side to the simplified term!
