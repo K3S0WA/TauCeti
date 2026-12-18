@@ -183,6 +183,25 @@ others. Only targets whose statements need nothing outside upstream main are eli
   `4efdd443dce6-20261218T193233-uihi3hc7`.
 - **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
 
+### `pr/cloven-composition-left`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §3.3.3 (left half).
+- **Upstream base:** `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc`.
+- **Branch head:** `53c710bfaf993803badd615e6fc5c05e3a8cbf58`.
+- **Files:** `TauCeti/CategoryTheory/Endofunctor/Pointed.lean`;
+  `TauCeti/CategoryTheory/MorphismProperty/{Cloven,ClovenChecks,ClovenComposition,ClovenCompositionChecks,Accessible,Factorization,Realization}.lean`;
+  `TauCeti/CategoryTheory/Presentable/{AccessibleColimits,SmallObjectArgument}.lean`;
+  `TauCeti/CategoryTheory/SmallObject/{AccessibleFactorization,WeakFactorizationSystem}.lean`.
+  The cloven-map and concrete-check helpers are all included, as is the left-composition argument.
+- **Added lines:** 2,744. The joint left+right bundle would be 3,035 lines, so it was split rather than weakened.
+- **Receipt:** [pr-cloven-composition-left-receipt.json](checks/pr-cloven-composition-left-receipt.json),
+  [full log](checks/pr-cloven-composition-left-verify.log).
+- **Result:** ALL LOCAL CHECKS PASS on exact head, base and clean worktree: cache-mathlib (5s),
+  cache-tauceti (34s), build (40s), test (34s), lint (175s). 489 declarations, 0 axiom violations;
+  74,489 module-system declarations. Receipt id
+  `53c710bfaf99-20261218T194500-efr_728d`.
+- **Fork:** pushed at that exact head. Not opened as a PR and not altered after listing.
+
 ### `pr/solution-set-condition`
 
 - **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §4.2.1.
