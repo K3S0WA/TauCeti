@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-18T09:25:08+00:00
+Updated: 2026-12-18T10:45:05+00:00
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -329,3 +329,52 @@ Updated: 2026-12-18T09:25:08+00:00
     before canonical compilation without changing Lean definitions or proofs. Kind: documentation/
     style. Rules 8/11: independently inspect report assertions against source instead of assuming a
     verified linter caught presentation issues.
+60. **The Roadmap B rules draft initially contained a garbled numbered-list marker.** Readback
+    caught it before commit; an intervening malformed edit call was rejected without changing the
+    file, and the exact marker was then corrected. Kind: documentation/process. Rule 2: read edited
+    programme rules before staging them rather than relying on an intended replacement.
+61. **A Layer 3 planning draft called `PreconnectedSpace` a stronger hypothesis than connectedness.**
+    Direct checking of `Mathlib/Topology/Connected/Basic.lean` showed `ConnectedSpace` extends
+    `PreconnectedSpace` and adds `Nonempty`; preconnectedness alone is more general and admits the
+    empty space. The existing degree API still covers the target, but the hypothesis comparison
+    needs correction before accepting the inventory. Kind: hypothesis/documentation. Rule 2:
+    inspect class parents rather than comparing topology class names from memory.
+62. **A planning draft marked the disconnected-degree counterexample as solved with the connected
+    theorem.** `degreeAtRegularValue_eq_degreeHom` proves independence for connected/preconnected
+    manifolds, not existence of a disconnected orientation/count example. Split the positive theorem
+    from its counterexample so the latter's proof status remains independently visible. Kind:
+    statement/process. Rules 2/12: never let an existing positive result absorb its required negative
+    non-vacuity check.
+63. **The `Diff_c(M)` planning stub silently imported compactness of `M`.** The cited topology/group
+    APIs use `[CompactSpace M]`, whereas source 3.3 requires compact `N` but only boundaryless `M`.
+    The compactly supported topology must be formulated without that extra premise or marked not
+    ready. Kind: hypothesis/definition. Rules 1/2/4: check every topology instance on the actual
+    source, not merely on a familiar compact special case.
+64. **Some `ready` planning rows listed other open rows as prerequisites.** Examples are the
+    zero-dimensional embedding and the nonsmooth-family counterexample. Either prove them directly
+    from existing declarations without that dependency, or mark them waiting until those targets
+    land; do not count open same-lane rows as already available. Kind: process/dependency. Rule 2:
+    a readiness label must satisfy the exact `Needs` line under the state in which it is written.
+65. **The Layer 1 readiness scan found further open-to-open dependencies marked ready.** In
+    particular, finite-regularity collars use the pending smooth patch/compact-collar rows, and
+    several ball-complement properties require the pending source-domain/collar constructions.
+    The claim at the end that no open row depends on another open row was therefore inconsistent
+    with its own table. Kind: process/dependency. Rule 2: check every reference, including ranges
+    such as `GT1.1.04–05`, before assigning `ready`.
+66. **The dimension-one connected-sum computations were bundled into associativity as evidence.**
+    Source README 494–495 makes three distinct claims for `ℝ#ℝ`, `ℝ#S¹` and `S¹#S¹`; they are not
+    merely downstream checks of orientation-preserving associativity. Kind: statement/process.
+    Rule 2/12: split each independently checkable claim and give its own Needs/status and witness.
+67. **A readiness scan mistook `already` for `ready`.** Searching for the substring `ready` in
+    status prose falsely flagged rows labeled `waiting` but containing `already supplied` or
+    `already subsumed`. Reparse only the exact `**ready` prefix. The corrected full-prefix scan
+    found no ready row with a pending full-ID prerequisite, so these particular false positives
+    did not become a rejection reason. Kind: process/check parsing. Rule 2: parse state markers
+    exactly instead of relying on an informative substring.
+68. **The queue generator needed explicit format and invocation guards.** Its first preview call
+    was wrongly rejected by the argument-count check, and mixed inventory labels plus section
+    separators initially leaked prose into the final target of a section. One accidental edit against
+    a missing scratch path returned an error without modifying a file. Replaced these with explicit
+    two-format parsing, heading/separator boundaries, unique-ID and reference checks, table-boundary
+    validation, and mandatory previews before writing. Kind: process/tooling. Rules 16/19: exercise
+    the real inputs and preserve the failing behavior instead of inferring validation from intent.

@@ -48,3 +48,37 @@ hypotheses than your version. Merge it into `programme` now, and again at every 
 
 Two members are enough. The usage limit is what stops this programme, not the number of members.
 
+## 5. Roadmaps A and B
+
+Roadmap A is `ModelCategoryTheory` and keeps priority. Roadmap B is `GeometricTopology` at
+https://github.com/TauCetiProject/TauCetiRoadmap, in `TauCetiRoadmap/GeometricTopology`, Layers 1
+and 3 only; it replaces `CohomologyOfGroups`. Use B when fewer A targets are ready than can be
+worked on at once, and as the main work once A is finished or blocked.
+
+Follow these sections in the stated order as far as dependencies permit:
+
+1. Layer 1: §1.1 smooth collars; §1.3 gluing along the boundary and handle attachment,
+   including §1.3.1; §1.2 complements of embedded balls; §1.5 tubular neighbourhoods; §1.4
+   connected sum.
+2. Layer 3: §3.1 the topological group `Diff(M)`; §3.2 smooth families and the reference inclusion;
+   §3.3 isotopy extension.
+
+Leave out §1.6, §1.7, §3.4, §3.12 and §3.13. Section numbers label paragraphs, not single
+statements: split each included section into separate statements, one target per bullet or per claim
+when a bullet contains several claims, and record that split in `progress/QUEUE.md` before starting
+proof work.
+
+Read `GeometricTopology/STATUS.md` and search upstream `main` before using a target. Collars, gluing
+along the whole boundary, connected sum and tubular neighbourhoods already have substantial Tau
+Ceti APIs: consume them rather than proving them again. Check open pull requests and `[Intention]`
+issues again before every target, not just once per section; a target claimed or implemented by
+someone else is not available.
+
+A statement is ready only when every item on its `Needs` line is already in Mathlib, in Tau Ceti, or
+on this branch. Do not prove another roadmap's targets to make a statement ready. The sole exception
+is Rule 1's separate target for a standard fact missing from Mathlib.
+
+For smooth manifolds with boundary, apply Rule 1 as soon as the mathematics is clear but charts,
+coercions or model-with-corners goals resist. Change the formulation and look for the existing Tau
+Ceti API, for example `TauCeti.IsProductCollarChart`, instead of continuing to repair tactics.
+

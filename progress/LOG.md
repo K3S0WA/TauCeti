@@ -1211,3 +1211,55 @@ base `29f3df25f8ea...`, head `668a9cde9c3058...`, started 09:42:35 and finished 
 The module-system count is 73,802 modules with no opt-outs, and local-sources passes. This is a
 milestone complete scoped result, separate from earlier non-final focused checks and not external CI
 or upstream review. WFS §3.2.2 is next.
+
+## Roadmap B changed to GeometricTopology; WFS §3.2.2 next — 2026-12-18T10:45:05+00:00
+
+The user replaced Roadmap B's former `CohomologyOfGroups` assignment with GeometricTopology Layers 1
+and 3. Roadmap A remains ModelCategoryTheory and takes priority; B fills fewer-than-capacity ready
+lanes and becomes main work when A finishes or blocks. `RULES.md` records the exact order, omissions,
+source-level readiness rule, fresh PR/Intention check before every target, and early reformulation rule
+for charts/coercions/model corners. The selected section order is 1.1, 1.3 including 1.3.1, 1.2, 1.5,
+1.4, then 3.1, 3.2 and 3.3; 1.6, 1.7, 3.4, 3.12 and 3.13 are excluded.
+
+The complete statement split is now in `QUEUE.md`: **144 targets, 64 taken by others, 39 ready and
+41 waiting**. Each row retains the exact README source, mathematical statement, complete `Needs:`
+line and current disposition. The two source inventories and the live initial overlap audit are in
+`progress/checks/geometrictopology-layer1-inventory.md`, `...layer3-inventory.md`, and
+`roadmap-b-change.md`. Taken-by-others is not independent semantic acceptance or proof verification;
+ordinary downstream uses and fresh availability checks are still target-specific obligations.
+
+Planning run `smxsts8vs` used the programme's **2 members** of `moonshotai/kimi-k3.1-pro`, 200 steps
+and 360 minutes, not a default oversized run. The Layer 3 draft was rejected once for calling
+`PreconnectedSpace` stronger than `ConnectedSpace`, hiding the disconnected count example under the
+connected theorem, and importing `[CompactSpace M]` into `Diff_c(M)` when only `N` is compact. Its
+revision fixed all three: 63 rows are accepted. The full disconnected point-dependence and actual
+`degreeAtRegularValue_eq_add_of_isCompl_range` route are now separate, and the general-M topology is
+explicitly waiting rather than silently specialized.
+
+The Layer 1 draft had 78 rows. It was rejected because the three dimension-one connected-sum claims
+were attached to associativity instead of split. Its model budget then ended before revision; no
+second run was launched. The coordinator completed that split directly. New GT1.4.03 proves `ℝ#ℝ`
+has exactly two components each diffeomorphic to `ℝ`. GT1.4.04 and GT1.4.05 identify `ℝ#S¹` and
+`S¹#S¹` using the already present `ConnectedSum.nonempty_diffeomorph_sphere`, rather than new work.
+Old connected-sum IDs were renamed in one pass to keep references unique; the corrected Layer 1
+inventory has 81 rows (27 taken, 23 ready, 31 waiting). Exact checks found all full IDs resolved and
+no ready row depending on a pending full-ID prerequisite. The old direct/open dependency mistakes,
+topological classifier error involving `PreconnectedSpace`, general-M topology omission, and the
+coordinator's own `already`/`ready` substring false positive are preserved in `MISTAKES.md`.
+
+Current source pins are TauCetiRoadmap `c41578b4ba04` and upstream Tau Ceti
+`29f3df25f8ea30b06c34d3f8eeb97136f1b83b55` plus this branch. The older GeometricTopology STATUS was
+checked against current declarations and scoped history rather than copied blindly. Live API checks
+confirm draft PR #55888 is open and `on-hold`; it covers the full noncompact collar-interior
+homotopy equivalence, so GT1.1.13 is `taken by others` despite being source-ready. Intention #285 is
+still open with `intention` and `administrative-hold`, covering its collar/full-boundary-gluing
+scope. PR #59019 is separately noted for future handle-cap checks and does not prove collar
+independence. Every future target still requires its own live check.
+
+WFS §3.2.2 is queued ready and remains next. Exact searches at 2026-12-18T10:10Z found no open
+matching PR or Intention, upstream has no `IsAccessibleWFS`, and the definition and all prerequisites
+are already on this branch. No theorem/proof was launched before the B split was complete. This programme
+change touches records only; no Lean proof, pin, cache or CI result is claimed. Validation
+is mechanical so far: two-format inventory parsing, complete required fields, unique IDs, valid full
+references, valid table boundaries, and a clean `git diff --check`. The temporary generator and raw
+API/source snapshots remain outside tracked files.

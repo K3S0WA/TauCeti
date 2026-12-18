@@ -1,6 +1,6 @@
 # Statement and definition checks
 
-Updated: 2026-12-17T10:26:46+00:00
+Updated: 2026-12-18T10:45:05+00:00
 
 Independent interpretation run `smxresaiq` produced the two reports below without access to the
 roadmap text. Both members explained all nine supplied declaration groups in ordinary mathematical
@@ -152,3 +152,26 @@ CHECKS PASS**: precheck, both caches, build (42s), test (38s) and lint (186s). O
 has 29 compiled declarations with zero axiom violations; all 73,802 modules opt into the module
 system and scoped local-sources pass. The isolated file equals the target exactly, and 47 GiB
 remains free. This is current-main scoped local verification, not external CI or reviewer approval.
+
+## GeometricTopology Roadmap B source and ownership audit
+
+The [source/overlap audit](roadmap-b-change.md) records the refreshed roadmap and upstream pins,
+initial live PR/Intention searches, report corrections and final 144-row queue reconciliation.
+The [Layer 1 inventory](geometrictopology-layer1-inventory.md) and
+[Layer 3 inventory](geometrictopology-layer3-inventory.md) preserve every statement, source line,
+complete `Needs:` line, implementation location and dependency/readiness state in the requested
+section order. `QUEUE.md` carries the same split with live-owner status rather than requiring a
+section-level "one statement per section" interpretation.
+
+The Layer 3 planning report was accepted after a correction: it has 63 source-audited rows. The
+Layer 1 report was rejected for bundling the three dimension-one cases and could not be revised
+because its model budget was spent. The coordinator added those three rows and checked the two
+existing sphere identities directly, giving 81 Layer 1 rows. It is not presented as an accepted
+second independent interpretation. Final queue totals are 64 taken, 39 source-ready and 41 waiting;
+draft PR #55888's refreshed `on-hold` status changes the collar-interior row from source-ready to
+`taken by others`. Intention #285's administrative hold remains binding within its scope.
+
+These are source and programme-planning records only, not Lean build results, proof certificates,
+or independent semantic acceptance of all 144 statements. Unique-ID, field, reference and table
+checks pass; every target still needs its own fresh upstream/PR/Intention audit and exact Lean
+statement verification before implementation or submission.
