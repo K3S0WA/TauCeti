@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-19T21:42:17Z
+Updated: 2026-12-19T22:42:17Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -929,3 +929,31 @@ Updated: 2026-12-19T21:42:17Z
     `git diff --check` caught it before commit. Normalized only the evidence log's presentation;
     coalgebra source bytes and corrected replay are unchanged. Kind: process/evidence logging.
     Rules 16/19: inspect stage cleanliness of copied diff/log artifacts as well as proof sources.
+
+156. **A custom coalgebra replay harness needed several setup repairs before its first valid run.**
+    Dot-free indexing used `[1]` rather than `[-1]` (with a wrong occurrence guard), target parent
+    directories and idempotent mkdir handling were missing, traversal ignored `Coalgebra…` imports,
+    and the custom audit missed the `noncomputable section` terminator. Preserved diagnostics and
+    fixed only the harness. Final independent graph: 40 sources/10,050 lines, all warning-fatal with
+    ten permitted axiom reports. Kind: process/verification. Rules 16/19/39: derive dependency
+    closure generically, stage complete paths, inspect consumer terminators, and do not confuse
+    resolver failures with proof failures.
+
+157. **The first joint replay staging mixed the support and comparison member directories.** The
+    copied support root omitted the actual accepted carrier, presentation, and factorization files.
+    Caught this from the explicit path presence check and principal hashes before any joint compile.
+    Replaced only fresh scratch staging with correct source copies and rewrote the staged script's
+    two source roots; the real replay's manifest matched all 50 readings. Kind: process/path.
+    Rules 16/19/39: named support roles and explicit file-presence guards must precede compilation,
+    not just a timestamped directory with plausible worksheets.
+
+158. **A source-identity guard initially rejected expected verifier-path-only rewrites.** It compared
+    the whole review-path-edited verifier byte-for-byte instead of distinguishing its two intended
+    path assignments from proof sources. Confined those differences and separately compared every
+    actual candidate file. Kind: process/verification. Rules 16/19: verifier edits need scoped delta
+    checks, not a misleading failure against all changed bytes.
+
+159. **The exact-remaining paragraph still used an open-recognition phrasing after completion.** A
+    final readback identified the apparent contradiction. It now says all strict recognition results
+    are established and treats Prop5/carrier/monadic helpers only as scoped support, with actual
+    remaining packaging and target eligibility work. Kind: documentation/process. Rules 8/19.

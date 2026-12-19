@@ -178,7 +178,8 @@ accepted after independent coordinator replay. They prove the unchanged `precomp
 exact-carrier `compositeAlgebra` described below. The earlier failed formulations and intentional
 one-hole outline remain as historical recovery evidence. Normalized Prop4 composition, its AWFS,
 and original algebra strict-double recognition are now separately accepted. Original coalgebra
-strict-double comparison remains open; there is no canonical receipt or full-target completion.
+strict-double recognition is also accepted, so WFS §5.1.4 has a complete proof bundle. Independent
+packaging and a canonical receipt/PR remain unfinished.
 
 ### What is proved, in mathematical terms
 
@@ -260,11 +261,11 @@ The primary 181-line source (`a0523c77…`) and alternative 186-line source (`88
 Cells/Factorization modules and ordinary consumers are archived under
 [accepted/wfs-5.1.4](accepted/wfs-5.1.4/COORDINATOR_REVIEW.md). Independent fresh-copy replays gave
 identical before/after hashes, 14 and 13 warning-fatal permitted axiom reports respectively. The
-archive's 70-source manifest checks cleanly. `smxuuzpfi/m1` has now proved the remaining raw
+archive's 92-source manifest checks cleanly. `smxuuzpfi/m1` has now proved the remaining raw
 comparisons and final algebra recognition; that final result is not inferred from the carrier step.
-`smxuuzpfi/m2` supplies only checked source-connected/raw-comonad support, not coalgebra
-recognition. `smxuxxars` continues full coalgebra vertical composition and the original double
-comparison.
+`smxuxxars/m2` has now completed full original coalgebra recognition with genuine vertical
+composition, both raw comparisons and the final strict double comparison. Both halves of WFS 5.1.4
+are therefore proof-checked; the next work is independent packaging, not a remaining strict gap.
 
 
 ## Publication-only block: the algebra half of WFS §5.1.3

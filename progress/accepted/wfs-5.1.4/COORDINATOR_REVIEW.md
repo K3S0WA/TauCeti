@@ -1,12 +1,12 @@
 # WFS 5.1.4 scoped reconstruction review
 
-2026-12-19T21:42:17Z
+2026-12-19T22:42:17Z
 
 ## Scope, not recognition
 
-**Original algebra recognition is accepted in this archive; original coalgebra recognition remains
-open.** No canonical recognition file, PR-scoped receipt, PR, CI or upstream approval follows from
-this archive. The existing §5.1.3 branches and receipts are untouched.
+**Original algebra and original coalgebra strict-double recognition are both accepted in this
+archive.** This is a checked proof bundle, not a canonical recognition file, PR-scoped receipt, PR,
+CI result, or upstream approval. The existing §5.1.3 branches and receipts are untouched.
 
 `smxudbpjw` ended after two independently reviewed scoped acceptances. Its m1 proves a backward AWFS
 extension; m2 proves the coalgebra second-factor monad core. Neither individually proves recognition.
@@ -348,16 +348,64 @@ open. The optional failed raw-recovery source is retained only as excluded `.txt
 no theorem from it is used. `smxuxxars` continues with two Kimi/max members on vertical composition/
 AWFS and the original strict coalgebra double comparison. No PR-sized package or CI is claimed.
 
+## Accepted original coalgebra recognition (smxuxxars/m2)
+
+The final `P.topStrictDoubleIso H V U` is a genuine
+`StrictDoubleIso D (CoalgebraArrow.doubleCategory (P.topSourceAWFS H V U))` for the original
+`ComonadicPresentation`. It has no auxiliary vertical-composition, AWFS, `hid`, `hcomp`, comparison,
+lifting, accessibility, cardinal, or presentability premise. Its two raw equations go directly
+through the original `Q.idArrow` and `Q.compArrow`. Both strict inverse functor laws, actual `PLift`
+cells, both pastings, original object/horizontal equations and boundary transports are retained.
+
+The genuine full `topSourceVerticalComposition` is built first from original vertical identities
+and composites. The reconstructed `topSourceAWFS` afterwards recovers the normalized factorization,
+raw first-factor comonad, vertical-composition second-factor monad, and complete induced vertical
+composition. `originalComonadIsoTopSourceComonad` and `originalComonadIsoTopSourceAWFS` establish
+genuine recovery from the original adjunction comonad, including its map, counit and
+comultiplication, rather than specializing a generic AWFS. The final ordinary consumer explicitly
+checks the strict inverse laws, the original raw identity/composition equations, `hom.comp
+forgetful = U`, `hom.obj a = a`, `inv.obj a = a`, and all those AWFS/comonad/monad recovery laws.
+
+Coalgebra transport, strict co-EM inverse object laws, boundary-cast strictness and actual source
+cells drive the raw binary proof. The comparison bridge transports all original source cells and
+uses full vertical reindexing and strict co-EM faithfulness to obtain the two strict double functors,
+both inverse equalities and all cell laws. Direction 1's vertical composition, recovery, AWFS and
+raw comparison modules are used inside that final checked result; they are not separate claims.
+
+The ordinary `AlgebraicCoalgebraProp4` implementation is compiled once and exposed by a canonical
+ordinary-import adapter, so the support and round-trip branches do not duplicate its declarations.
+This resolves the joined module owner explicitly without hiding a hypothesis or deleting content.
+No opposite-category substitution or `StrictDoubleFunctor.vFunctor` replacement is made.
+
+Independent coordinator replay used fresh hash-pinned copies of the actual accepted joint graph:
+all 50 sources (11,993 lines) built dependency-first with pinned Lean 4.37, warning-fatal checks,
+required `.olean.server` artifacts and the ordinary final consumer. Before/after manifests match.
+All 17 reports contain exactly propext, Classical.choice and Quot.sound. The complete closure is
+over the PR cap, so this is not a PR-sized package, canonical receipt, CI result or merge claim.
+
+```text
+ce35d8fe15e77f07e33fbc79f0a83af665a9eeab15212c63093775972c86c3a5  coalgebra-double-comparison/src/CoalgebraConcreteRecognition.lean
+c0397c20ee4699114864495bc89bf8961a088da845cc30df518b23dc184cf903  coalgebra-recognition/src/ComonadicComparison.lean
+ead8926b0f9d29a9466691cc456bfe2b5fe23537bce7c0f6fbdaa7771c991a1a  coalgebra-recognition/src/ComonadicVerticalComposition.lean
+5056c3453cb19d445a61c9c7d027475ea9c24e6744faf2292d2f5950c3a23cb1  coalgebra-recognition/src/ComonadicAWFS.lean
+7df4eddf4cb0185c8a0868e184f0a7075824a93e0b3e7b3b2f31659e2a364a6f  coalgebra-double-comparison/src/FinalCoalgebraRecognitionConsumer.lean
+```
+
+The final 22 new source/consumer/adapter files bring the archive to 92 checked Lean sources. This
+completes both original algebra and coalgebra recognition proofs. The remaining work is packaging
+into independent TauCeti-only contributions within the 3,000-line cap, plus auditing the next
+eligible roadmap target; it is not an unproved mathematical gap in either strict recognition.
+
 ## Exact remaining work and delivery constraints
 
-Both induced algebra and coalgebra compositions, exact strict composite carrier, normalized
-composition/AWFS, and original algebra strict-double recognition are now established. The remaining
-recognition work is full `FactorizationComonad.VerticalComposition K` and the corresponding original
-strict-comonadic/coalgebra comparison. The source-connected raw first-factor comonad is now proved;
-generic coalgebra AWFS and induced-composition results alone still do not supply that comparison. Prop5
-normalization, the new carrier isomorphism, or a generic monadic equivalence does not discharge those
-interfaces. `smxukvdvg` and `smxupf4l4` have ended with the scoped results documented here; they must
-not be cited as full-recognition runs.
+Both induced algebra and coalgebra compositions, normalized composition/AWFS transport, original
+algebra strict-double recognition, full source-connected coalgebra vertical composition, and
+original coalgebra strict-double recognition are now established. WFS 5.1.4 therefore has a complete
+proof bundle. The remaining work is independent packaging, then selection of the next target whose
+roadmap prerequisites are actually available; no remaining strict-recognition obligation is hidden.
+The earlier Prop5 normalization, carrier isomorphism and monadic equivalence results were used only
+as scoped support, not as substitutes for either complete recognition theorem. `smxukvdvg` and
+`smxupf4l4` have ended with those scoped results; only the later runs discharge full recognition.
 
 Every new reconstruction/transport source is under 1,250 lines and each line ≤100 characters; the
 algebra main now leaves 38 lines of headroom, so future comparison proofs need separate modules. The

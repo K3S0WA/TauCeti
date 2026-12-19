@@ -2451,3 +2451,30 @@ FactorizationComonad.VerticalComposition K, original identity/composite comparis
 associativity/source-cell fields, then accepted V.toAlgebraicWFS and the actual strict double iso
 back to the original coalgebra presentation. Full WFS 5.1.4 is not marked complete or packaged.
 No PR/issue/comment was opened.
+
+## Full original coalgebra recognition accepted — 2026-12-19T22:42:17Z
+
+`smxuxxars/m2` is accepted for full original coalgebra recognition. Its final topStrictDoubleIso
+consumes the genuine topSourceVerticalComposition and both raw identity/binary comparisons, not
+those as premises. Both strict inverse functors' laws, full source cells/pasting, PLift cells,
+forgetful recovery and hom/inv object identities are proved. topSourceAWFS also recovers raw first
+comonad, second monad and induced vertical composition, while originalComonadIsoTopSourceComonad
+and originalComonadIsoTopSourceAWFS prove genuine original recovery. Direction 1's construction is
+integrated into this result, so no later AWFS or comparison premise remains hidden.
+
+The independent joint replay used hash-pinned copies of the actual support, direction-1, and
+comparison sources. Every one of the 50 modules (11,993 lines) compiled warning-fatally in
+dependency order with the pinned tools and required server facets. The plain Prop4 source is
+compiled once and its canonical adapter merely imports it, enforcing a single declaration owner.
+The final ordinary consumer checks raw comparisons, both strict inverse laws, U/object recovery,
+and the complete AWFS/comonad/monad/roundtrip equations. All 17 axiom reports contain exactly
+propext, Classical.choice and Quot.sound; before/after source hashes match. Main ce35d8fe15e7,
+raw comparisons c0397c20ee46, vertical composition ead8926b0f9, AWFS 5056c3453cb1, consumer
+7df4eddf4c. Fresh staging initially confused the support/comparison owners but was corrected and
+rehashed before any successful joint replay; only the verifier paths were rewritten intentionally.
+
+These 22 final sources make 92 checked Lean files. Together with accepted original algebra
+recognition, WFS 5.1.4 now has a complete checked proof bundle and is marked statement checked /
+packaging pending in QUEUE, not as an upstream PR or canonical receipt. The remaining work is an
+independent TauCeti-only delivery plan within 3,000 lines per package and no stacked PRs, plus an
+audit of which target is now eligible. No PR/issue/comment was opened.

@@ -1,0 +1,51 @@
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.comparisonVertical_top_id_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.comparisonVertical_top_comp_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.topStrictDoubleIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.topStrictDoubleIso_hom_comp_forgetful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.topStrictDoubleIso_hom_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.topStrictDoubleIso_inv_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.topSourceVerticalComposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.topSourceAWFS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.topSourceAWFS_toComonad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.topSourceAWFS_toMonad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.originalComonadIsoTopSourceAWFS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.topSourceAWFS_inducedVerticalComposition_eq_input' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.strictDoubleIsoOfVerticalLaws' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.forwardOfVerticalLaws' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.inverseOfVerticalLaws' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.forwardCell_inverseCell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.cell_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
