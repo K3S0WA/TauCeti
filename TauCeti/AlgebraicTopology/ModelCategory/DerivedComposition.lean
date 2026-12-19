@@ -58,7 +58,6 @@ def leftDerivedCompCounit
     (Functor.associator F L₂ LF').hom ≫ Functor.whiskerLeft F α' ≫
     (Functor.associator F F' L₃).inv
 
-@[reassoc (attr := simp)]
 lemma leftDerivedCompCounit_app
     (L₁ : C₁ ⥤ H₁) (F : C₁ ⥤ C₂) (F' : C₂ ⥤ C₃)
     (L₂ : C₂ ⥤ H₂) (L₃ : C₃ ⥤ H₃)
