@@ -171,6 +171,81 @@ A future attempt must start from the exact general/coherent transport equations 
 re-run the original full task or treat unchanged code versions as independent solutions.
 
 
+## WFS §5.1.4: strict precomposite carrier transport is blocked
+
+**Current state: blocked at `precompositeIso`; focused recovery is active.** The Prop4 AWFS
+extensions and both induced-composition round trips are separately accepted, but there is no full
+recognition theorem, no final comparison with the original strict double category, and no canonical
+recognition receipt. Run `smxupf4l4` is attempting two new formulations of the precise hole below.
+This entry does not turn their partial work into a proof.
+
+### What is proved, in mathematical terms
+
+For the actual `Presentation`, the strict Eilenberg–Moore inverse gives an equality between each
+ordinary-arrow carrier and the total-arrow image of its inverse. The partial development derives
+the original target-connected cells and `IdentityConnectedData`, normalizes the factorization, and
+constructs the raw Prop4 `RightMonad` together with an explicit monad isomorphism to the normalized
+monad. Given composable structured arrows `a` and `b`, `precomposite` is their original vertical
+pasting, with equality transports between the three midpoint incarnations. `precomposite_left` and
+`precomposite_right` identify both ordinary endpoints with the endpoints of `compositeArrow`.
+
+The only remaining isomorphism obligation in this outline is the middle square:
+
+```text
+((eqToHom hL ≫ Arrow.hom a.A) ≫ eqToHom hab) ≫ Arrow.hom b.A =
+  ((((((eqToHom ⋯ ≫ Arrow.hom a.A) ≫ eqToHom ⋯) ≫ eqToHom ⋯)
+      ≫ eqToHom ⋯) ≫ Arrow.hom b.A) ≫ eqToHom ⋯) ≫ eqToHom hR
+```
+
+Thus the missing step is to cancel the two midpoint inverse pairs and the right-endpoint inverse
+pair before the actual types obscure those pairs. Once that `CIso` is available,
+`Algebra.ofCarrierIso` already packages the corresponding full `compositeAlgebra`; composition must
+then be transported through the actual monad isomorphism, Prop4 supplies the AWFS, and a separate
+argument must recover the original identity-on-objects strict double category. None of those later
+steps is discharged by the normalized factorization or by an ordinary EM equivalence.
+
+### Compiling outline with exactly one intentional hole
+
+The [recovery outline](checks/wfs-5.1.4-strict-precomposite-outline.lean) preserves the actual
+`precomposite`, `compositeArrow`, both proved endpoint lemmas, `identityAlgebra`, and the downstream
+`compositeAlgebra`; only `precompositeIso` is `sorry`. Its exact declaration is:
+
+```lean
+def precompositeIso (a b : P.adj.toMonad.Algebra) (hab : a.A.right = b.A.left) :
+    CIso H ((totalArrowFunctor (D := D) H V U).obj
+      (@precomposite C H V D U F P a b hab))
+      (@compositeArrow C H V D U F P a b hab) := by
+  sorry
+```
+
+Pinned Lean 4.37 elaborated this 127-line file with exit status zero and exactly one warning,
+`declaration uses 'sorry'`, at its line 108; the [output](checks/wfs-5.1.4-strict-precomposite-outline.log)
+and SHA-256 `1f5cd84e74204e7354570773b1a0a25c31ae912653e222d5a5cab53cf8f806d6`
+are retained. This is intentional HELP evidence only. It is not accepted under the warning-fatal
+proof checks and must not enter canonical `TauCeti/`.
+
+Independently, `smxukvdvg/m1/verify-final.sh` was rerun by the coordinator. Cells, Factorization,
+Composition and the ordinary-import consumer all passed warning-fatal compilation, with unchanged
+before/after hashes and eleven permitted axiom reports. The [replay log](checks/wfs-5.1.4-strict-replay.log)
+certifies only those exact partial helpers, not full recognition.
+
+### Why the two carrier-transport formulations failed
+
+1. **Direct equality transport and cancellation.** Generic `cat_disch`, nested `eqToHom` transport
+   and whole-object rewriting did not expose the midpoint/right endpoint inverse pairs at their
+   actual dependent types. Inverting explicitly named isomorphisms after those types had been
+   transported reached the same obscured middle equation.
+2. **Reassociation, explicit transports and dependent elimination.** Both associativity
+   normalizations with `eqToHom_trans`, `eqToHom_trans_assoc`, `eqToHom_refl` and unit laws left the
+   same equation, with some rewrites unused. Attempts to eliminate carrier equalities instead failed
+   because those equalities' proof types contain the inverse object. Further identical simp or `erw`
+   repair is not a new strategy; modify the structured pasting/carrier formulation instead.
+
+The complete raw error is preserved in the [failure log](checks/wfs-5.1.4-strict-precomposite-failed.log).
+This is a Lean/formulation obstruction, **not a demonstrated counterexample to Bourke–Garner's
+recognition theorem** and not a reason to weaken its premises or conclusions.
+
+
 ## Publication-only block: the algebra half of WFS §5.1.3
 
 This is **not** a remaining proof block. The coalgebra and algebra sources independently prove the

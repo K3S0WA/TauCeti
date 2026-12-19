@@ -1,0 +1,11 @@
+Independent replay from .ultramath/smxukvdvg/m1, exact source hashes before/after identical.
+PASS AlgebraicStrictRecognitionCells
+PASS AlgebraicStrictRecognitionFactorization
+PASS AlgebraicStrictRecognitionComposition
+PASS line caps, no forbidden constructs, 11 allowed axiom reports
+
+Source manifest:
+7712ed61281ed2603bdb94777f1090cf7679f67b59bb429813f270b17ddf3c04  src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionCells.lean
+bea4056fdfafd764772bec462d6e6bbb372e6943d8552ea46238c99a82acc324  src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionFactorization.lean
+b2654d58decb8eb945d6d535891494206a7266020df4336f8f3ee359a83c8507  src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionComposition.lean
+7aa3d9c83d5fe3c9c69621282e71eb306f1641c35b5e711e1649379fec3901ce  src/StrictRecognitionConsumer.lean

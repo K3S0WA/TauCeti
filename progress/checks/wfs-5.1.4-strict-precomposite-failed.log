@@ -1,0 +1,86 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxukvdvg/m1/src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionComposition.lean:93:49: error: unsolved goals
+C : Type u
+H : Category.{v, u} C
+V : Category.{w, u} C
+D : StrictDoubleCategory C H V
+U : StrictDoubleFunctor D (commutativeSquares C)
+F : CArrow H ⥤ D.VerticalArrow
+P : Presentation H V U F
+a b : P.adj.toMonad.Algebra
+hab : Arrow.right a.A = Arrow.left b.A
+hca : (totalArrowFunctor H V U).obj (P.inverse.inverse.obj a) = a.A := inverseCarrier H V U P a
+hcb : (totalArrowFunctor H V U).obj (P.inverse.inverse.obj b) = b.A := inverseCarrier H V U P b
+hx : U.vMap (P.inverse.inverse.obj a).hom = Hcomp H (Hcast H ⋯) (Hcomp H (Arrow.hom a.A) (Hcast H ⋯))
+hy : U.vMap (P.inverse.inverse.obj b).hom = Hcomp H (Hcast H ⋯) (Hcomp H (Arrow.hom b.A) (Hcast H ⋯))
+hm : ⋯ = ⋯
+hmid : U.vMap (Vcast V ⋯) = eqToHom ⋯
+testL : Arrow.left ((totalArrowFunctor H V U).obj (P.inverse.inverse.obj a)) = Arrow.left a.A
+testR : Arrow.right ((totalArrowFunctor H V U).obj (P.inverse.inverse.obj b)) = Arrow.right b.A
+hL :
+  Arrow.left ((totalArrowFunctor H V U).obj (precomposite H V U P a b hab)) =
+    Arrow.left (compositeArrow H V U P a b hab)
+hR :
+  Arrow.right ((totalArrowFunctor H V U).obj (precomposite H V U P a b hab)) =
+    Arrow.right (compositeArrow H V U P a b hab)
+el : Arrow.left ((totalArrowFunctor H V U).obj (precomposite H V U P a b hab)) ≅
+  Arrow.left (compositeArrow H V U P a b hab) :=
+  eqToIso hL
+er : Arrow.right ((totalArrowFunctor H V U).obj (precomposite H V U P a b hab)) ≅
+  Arrow.right (compositeArrow H V U P a b hab) :=
+  eqToIso hR
+ear : U.obj (P.inverse.inverse.obj a).tgt ≅ Arrow.right a.A := eqToIso ⋯
+ebl : U.obj (P.inverse.inverse.obj b).src ≅ Arrow.left b.A := eqToIso ⋯
+⊢ ((eqToHom hL ≫ Arrow.hom a.A) ≫ eqToHom hab) ≫ Arrow.hom b.A =
+    ((((((eqToHom ⋯ ≫ Arrow.hom a.A) ≫ eqToHom ⋯) ≫ eqToHom ⋯) ≫ eqToHom ⋯) ≫ Arrow.hom b.A) ≫ eqToHom ⋯) ≫ eqToHom hR
+C : Type u
+H : Category.{v, u} C
+V : Category.{w, u} C
+D : StrictDoubleCategory C H V
+U : StrictDoubleFunctor D (commutativeSquares C)
+F : CArrow H ⥤ D.VerticalArrow
+P : Presentation H V U F
+a b : P.adj.toMonad.Algebra
+hab : Arrow.right a.A = Arrow.left b.A
+hca : (totalArrowFunctor H V U).obj (P.inverse.inverse.obj a) = a.A := inverseCarrier H V U P a
+hcb : (totalArrowFunctor H V U).obj (P.inverse.inverse.obj b) = b.A := inverseCarrier H V U P b
+hx :
+  Arrow.hom ((totalArrowFunctor H V U).obj (P.inverse.inverse.obj a)) =
+    Hcomp H (Hcast H ⋯) (Hcomp H (Arrow.hom a.A) (Hcast H ⋯))
+hy :
+  Arrow.hom ((totalArrowFunctor H V U).obj (P.inverse.inverse.obj b)) =
+    Hcomp H (Hcast H ⋯) (Hcomp H (Arrow.hom b.A) (Hcast H ⋯))
+hm : ⋯ = ⋯
+hmid : U.vMap (Vcast V ⋯) = eqToHom ⋯
+testL : Arrow.left ((totalArrowFunctor H V U).obj (P.inverse.inverse.obj a)) = Arrow.left a.A
+testR : Arrow.right ((totalArrowFunctor H V U).obj (P.inverse.inverse.obj b)) = Arrow.right b.A
+⊢ CIso H ((totalArrowFunctor H V U).obj (precomposite H V U P a b hab)) (compositeArrow H V U P a b hab)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxukvdvg/m1/src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionComposition.lean:151:43: error: This simp argument is unused:
+  eqToHom_trans
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Category.assoc (self := H), eqToHom_refl, Category.id_comp (self := H),
+    Category.comp_id (self := H)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxukvdvg/m1/src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionComposition.lean:151:58: error: This simp argument is unused:
+  eqToHom_refl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Category.assoc (self := H), eqToHom_trans, Category.id_comp (self := H),
+    Category.comp_id (self := H)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxukvdvg/m1/src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionComposition.lean:152:4: error: This simp argument is unused:
+  Category.id_comp (self := H)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Category.assoc (self := H), eqToHom_trans, eqToHom_refl, Category.comp_id (self := H)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxukvdvg/m1/src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionComposition.lean:152:34: error: This simp argument is unused:
+  Category.comp_id (self := H)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Category.assoc (self := H), eqToHom_trans, eqToHom_refl, Category.id_comp (self := H)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

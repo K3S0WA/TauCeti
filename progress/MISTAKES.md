@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-19T01:13:14Z
+Updated: 2026-12-19T17:45:31Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -829,3 +829,18 @@ Updated: 2026-12-19T01:13:14Z
     process/transport. Rules 16/19/96: inspect authoritative branch state after an uncertain write;
     do not blindly repeat or force a target, and distinguish stale/conflicting branch listings from
     a completed publication.
+
+140. **The first strict HELP-outline assembly used the obsolete failed source.** It omitted the
+    later standalone endpoint lemmas, and a guard also expected two occurrences of `sorry` although no
+    documentation occurrence was present. Token guards rejected the draft before compilation. Rebuilt from
+    the accepted 128-line Composition source, inserted only the `precompositeIso` hole and the exact
+    downstream `compositeAlgebra`, then compiled the 127-line outline with one intentional warning.
+    Kind: proof harness/process. Rules 16/19: assemble recovery evidence from current accepted bytes,
+    guard required declarations and count actual tactic holes, not expected prose strings.
+
+141. **Readback caught two recovery-record edit errors before commit.** The insertion replaced rather
+    than retained the existing algebra publication heading, and the queue's relative HELP link pointed
+    outside `progress/`. The full diff and link check exposed both. Restored the publication heading and
+    changed the link to `HELP.md`; no Lean source was affected. Kind: record integrity/process. Rule 19:
+    insertion boundaries must retain replaced headings and every relative link must be resolved from the
+    edited file, with a whole-record diff before staging.

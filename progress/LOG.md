@@ -2300,3 +2300,26 @@ composition round trip, while `smxukvdvg/m1` currently has only the normalized f
 (`logs/AlgebraicStrictRecognitionFactorization.log`). It has not established the original concrete
 horizontal/source cells or the actual composition on full normalized algebras, nor supplied the
 resulting double-category comparison. Full WFS 5.1.4 recognition remains open.
+
+
+## Strict precomposite recovery — 2026-12-19T17:45:31Z
+
+The coordinator reran `.ultramath/smxukvdvg/m1/verify-final.sh` with the pinned Lean 4.37 wrapper.
+All three strict helper modules and the ordinary-import consumer compiled warning-fatal; before/after
+SHA-256 manifests matched and all eleven axiom reports contained exactly propext, Classical.choice
+and Quot.sound. This validates the concrete cells, normalized factorization, original vertical
+precomposite, exact ordinary composite arrow and both endpoints. It does **not** prove full recognition.
+
+The exact obstruction is `precompositeIso`: the middle square still contains two midpoint and one
+right-endpoint inverse pairs. Direct transport/cancellation and reassociation/explicit-transport
+formulations failed as recorded in HELP and the raw error log. A 127-line outline retaining the
+accepted definitions, both endpoint lemmas and downstream `compositeAlgebra` compiled with exactly
+one intentional `sorry` at that isomorphism; its source hash is
+`1f5cd84e74204e7354570773b1a0a25c31ae912653e222d5a5cab53cf8f806d6`. It is recovery evidence,
+not an accepted candidate or canonical Lean change.
+
+Focused run `smxupf4l4` now has exactly two `moonshotai/kimi-k3.1-pro` members at maximum reasoning,
+400 steps and 720 minutes. Directions are structured-arrow/CIso cancellation and midpoint agreement
+by construction, both on the original strict interface. No result has been accepted. The target is
+queue-marked blocked at this hole with focused recovery active; the next independent eligible target
+is being audited separately. No PR/issue/comment or change to a published pr branch was made.
