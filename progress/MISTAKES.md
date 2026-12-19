@@ -697,3 +697,16 @@ Updated: 2026-12-19T01:13:14Z
     workflow instruction required that stopping point. Kind: process/continuity. Rule 1 and the new
     opening RULES line: accepted mathematical results and receipts are a milestone, not a stop;
     commit/push, then select the next eligible queue item in the same turn.
+
+120. **A scoped verifier was started while preparing the sibling branch in the same worktree.**
+    The run explicitly reported `checkout changed while verify ran`; unrelated dependent algebra
+    modules then appeared missing. Kind: process/verification. Rules 1/16/17: after a lean commit
+    and before verifier start, freeze that checkout or create a fixed-head receipt worktree. Never
+    prepare a sibling or edit staged sources until that run finishes.
+121. **Packaging arithmetic and broad attribute-name matching were unreliable.** An early coalgebra
+    prune omitted needed closure terms and mis-estimated the cap; an overly broad theorem-prefix edit
+    touched the general reconstruction `ofAlgebra_compAlgebra` rather than the indexed
+    `ofAlgebra_comp` lint target. Kind: process/source integrity. Rule 4/6/16: compute the actual
+    current base-to-candidate numstat after each edit, match full declaration lines rather than
+    prefixes, replay every consumer, and preserve unrelated projection correctness before judging
+    further simplifier warnings.

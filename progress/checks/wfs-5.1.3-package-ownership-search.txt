@@ -1,0 +1,18 @@
+TauCetiProject/TauCetiRoadmap | AlgebraicCoalgebraDouble | total=0 incomplete=False |
+TauCetiProject/TauCetiRoadmap | AlgebraicAlgebraDouble | total=0 incomplete=False |
+TauCetiProject/TauCetiRoadmap | CoalgebraLiftOperation | total=0 incomplete=False |
+TauCetiProject/TauCetiRoadmap | CoherentSelf | total=0 incomplete=False |
+TauCetiProject/TauCetiRoadmap | "StrictDoubleFunctor.ofUnderlyingSquares" | total=0 incomplete=False |
+TauCetiProject/TauCetiRoadmap | AlgebraicWFS verticalCategory | total=0 incomplete=False |
+TauCetiProject/TauCetiRoadmap | AlgebraicWFS doubleCategory | total=0 incomplete=False |
+TauCetiProject/TauCetiRoadmap | AlgebraicWFS | total=1 incomplete=False | #4659 robin-carlier Roadmap: ModelCategoryTheory/WeakFactorizationSystems (weak factorization systems and the small object argument)
+TauCetiProject/TauCetiRoadmap | WeakFactorizationSystems | total=15 incomplete=False | #7256 K3S0WA [Intention]: ModelCategoryTheory — Quillen adjunctions, Smith's theorem, accessible weak factorization systems, equifiers and inserters, derived functors (Layer 1), #6357 emilyriehl Roadmap: AlgebraicWeakFactorizationSystems (Bourke–Garner, AWFS I), #4660 robin-carlier Roadmap: ModelCategoryTheory/ModelCategories (model categories, derived functors and existence theorems), #4661 robin-carlier Roadmap: ModelCategoryTheory/ReedyCategories (Reedy categories and Reedy model structures), #4659 robin-carlier Roadmap: ModelCategoryTheory/WeakFactorizationSystems (weak factorization systems and the small object argument), #4662 robin-carlier Roadmap: ModelCategoryTheory/CylinderModelStructures (model structures from cylinders and anodyne extensions), #4665 robin-carlier Roadmap: ModelCategoryTheory/MonoidalModelCategories (monoidal and enriched model categories), #4667 robin-carlier Roadmap: ModelCategoryTheory/BousfieldLocalization (left Bousfield localization and presentations), #7260 joshsmith Roadmap: tractable model categories and enriched left Bousfield localization, #4658 robin-carlier Roadmap: ModelCategoryTheory/AccessibleLimits (limits of accessible categories), #4664 robin-carlier Roadmap: EnrichedCategories (enriched categories), #4666 robin-carlier Roadmap: ModelCategoryTheory/EnrichedHomotopyTheory (homotopy theory of enriched categories and enriched diagrams), #5440 robin-carlier Roadmap: Model Category Theory, combining #4661 through #4667, #4663 robin-carlier Roadmap: ModelCategoryTheory/KanQuillen (the Kan–Quillen model structure), #5273 robin-carlier Roadmap: foundations of ∞-category theory
+TauCetiProject/TauCeti | AlgebraicCoalgebraDouble | total=0 incomplete=False |
+TauCetiProject/TauCeti | AlgebraicAlgebraDouble | total=0 incomplete=False |
+TauCetiProject/TauCeti | CoalgebraLiftOperation | total=0 incomplete=False |
+TauCetiProject/TauCeti | CoherentSelf | total=0 incomplete=False |
+TauCetiProject/TauCeti | "StrictDoubleFunctor.ofUnderlyingSquares" | total=0 incomplete=False |
+TauCetiProject/TauCeti | AlgebraicWFS verticalCategory | total=0 incomplete=False |
+TauCetiProject/TauCeti | AlgebraicWFS doubleCategory | total=0 incomplete=False |
+TauCetiProject/TauCeti | AlgebraicWFS | total=0 incomplete=False |
+TauCetiProject/TauCeti | WeakFactorizationSystems | total=0 incomplete=False |

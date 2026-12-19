@@ -1,0 +1,26 @@
+verify e59d31ca6e2d against TauCetiProject/TauCeti main 9c8134debbbd: 13 changed file(s); toolchain leanprover/lean4:v4.37.0, Mathlib b19a33db3379
+  cache-mathlib: PASS in 40s
+  cache-tauceti: PASS in 69s
+  build: PASS in 65s
+  test: PASS in 50s
+    scope: scoped: against 9c8134debbbd9deaa4c9e0b0bf056a122a438d8a
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleCells: checked 65 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleCategory: checked 29 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.Algebraic: checked 57 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleForgetful: checked 4 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.Realization: checked 70 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.Factorization: checked 32 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraLaws: checked 12 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicClovenRight: checked 19 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraComposition: checked 30 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleForgetfulChecks: checked 0 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.DoubleCategory.UnderlyingSquares: checked 21 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Endofunctor.Pointed: checked 118 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDouble: checked 191 compiled declaration(s)
+    local-axioms: checked 13 changed module(s), 648 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 75370 TauCeti module(s) opt into the module system.
+  lint: PASS in 201s
+    scope: scoped: against 9c8134debbbd9deaa4c9e0b0bf056a122a438d8a
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/e59d31ca6e2d-20261219T094731-1549r9si/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.

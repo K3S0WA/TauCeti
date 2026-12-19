@@ -1,0 +1,95 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-wfs-double-package",
+ "head": "e59d31ca6e2d6210c79f7c9636df84de68dc8d05",
+ "dirty": false,
+ "base": "9c8134debbbd9deaa4c9e0b0bf056a122a438d8a",
+ "files": [
+  "TauCeti/CategoryTheory/DoubleCategory/UnderlyingSquares.lean",
+  "TauCeti/CategoryTheory/Endofunctor/Pointed.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/Algebraic.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraComposition.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraDouble.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraDoubleCategory.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraDoubleCells.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraDoubleForgetful.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraDoubleForgetfulChecks.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraLaws.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/AlgebraicClovenRight.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/Factorization.lean",
+  "TauCeti/CategoryTheory/MorphismProperty/Realization.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.37.0",
+ "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+ "tauceti_tools_main": "6c2f3bb6c651fa309ecb6ba5abd07f9488dff4ae",
+ "started": "2026-12-19T09:47:32Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 40,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/e59d31ca6e2d-20261219T094731-1549r9si/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 69,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/e59d31ca6e2d-20261219T094731-1549r9si/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": true,
+   "rc": 0,
+   "seconds": 65,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/e59d31ca6e2d-20261219T094731-1549r9si/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": true,
+   "rc": 0,
+   "seconds": 50,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/e59d31ca6e2d-20261219T094731-1549r9si/test.log",
+   "notes": [
+    "scope: scoped: against 9c8134debbbd9deaa4c9e0b0bf056a122a438d8a",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleCells: checked 65 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleCategory: checked 29 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.Algebraic: checked 57 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleForgetful: checked 4 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.Realization: checked 70 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.Factorization: checked 32 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraLaws: checked 12 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicClovenRight: checked 19 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraComposition: checked 30 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleForgetfulChecks: checked 0 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.DoubleCategory.UnderlyingSquares: checked 21 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.Endofunctor.Pointed: checked 118 compiled declaration(s)",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDouble: checked 191 compiled declaration(s)",
+    "local-axioms: checked 13 changed module(s), 648 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.",
+    "module-system: all 75370 TauCeti module(s) opt into the module system."
+   ]
+  },
+  {
+   "step": "lint",
+   "ok": true,
+   "rc": 0,
+   "seconds": 201,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/e59d31ca6e2d-20261219T094731-1549r9si/lint.log",
+   "notes": [
+    "scope: scoped: against 9c8134debbbd9deaa4c9e0b0bf056a122a438d8a",
+    "local-sources: PASS"
+   ]
+  }
+ ],
+ "ok": true,
+ "finished": "2026-12-19T09:54:37Z",
+ "complete": true
+}

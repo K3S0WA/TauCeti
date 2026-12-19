@@ -2112,3 +2112,20 @@ Existing fifteen listed pr/ branches remain immutable. The queue record is advan
 recovery/partial status to statement-checked proof bundle with packaging pending. The corrected
 RULES opening requires immediate continuation, with a scheduled reminder before any unavoidable
 turn end. The old continuation failure is now Mistakes entry 119.
+
+
+## WFS §5.1.3 sibling packaging: coalgebra published; algebra verified, transport pending
+
+Two independent current-main branches were produced, not stacked on one another or on any old pr
+branch. `pr/algebraic-coalgebra-double` at `7361a565660c` (receipt `7361a565660c-20261219T091913-i0fava4_`) is fully verified
+(602 declarations, zero axiom violations, 14 files/2,945 additions) and publicly confirmed on the
+fork. It is now listed as immutable. `pr/algebraic-algebra-double e59d31ca6e2d` is fully verified
+(648 declarations, zero violations, 13 files/2,999 additions) after linter corrections and an
+`of_lift` to `ofLift` API-name correction. Three `github_push` attempts returned a platform/git
+timeout; public fork branch lookup still returns 404. It is therefore NOT yet a listed submission
+or claimed as published. Exact complete receipt and full log are archived prepublish;
+`checks/wfs-5.1.3-package-checkpoint.md` records branch parents, per-line ceilings, helpers and
+all failures. A documented new-branch lease is the only further creation attempt considered, with
+an absence recheck first. This transport block does not reopen the completed mathematics. Next
+eligible Roadmap A proof target is §5.1.4, starting with fresh confirmation and source analysis,
+not blind identical proof iteration. Mistakes 120-121 record the worktree and prefix-match failures.

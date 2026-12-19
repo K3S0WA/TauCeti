@@ -1,6 +1,6 @@
 # Submission branches
 
-Updated: 2026-12-18T20:34:16Z
+Updated: 2026-12-19T10:07:31Z
 
 Each listed branch starts from current upstream main and contains only its section's Lean files and necessary
 unmerged helpers. Requirements checked here: TauCeti/-only diff, at most 3000 added lines, at most
@@ -287,9 +287,35 @@ others. Only targets whose statements need nothing outside upstream main are eli
   `51ce32b526c0-20261218T201218-wdfta8tx`.
 - **Fork:** exists at that exact head. Not opened as a PR by this programme and not altered after listing.
 
-## Explicit exclusions and blocked targets
+### `pr/algebraic-coalgebra-double`
 
-The fifteen branches above cover the statement-checked targets that met the submission criterion at
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §5.1.3, coalgebra.
+- **Upstream base:** `9c8134debbbd9deaa4c9e0b0bf056a122a438d8a` (fresh primary check during preparation).
+- **Branch head:** `7361a565660c1af0b7843e0ebd1cf6154bc1f148`.
+- **Files:** `TauCeti/CategoryTheory/DoubleCategory/UnderlyingSquares.lean`;
+  `TauCeti/CategoryTheory/Endofunctor/Pointed.lean`;
+  `TauCeti/CategoryTheory/MorphismProperty/{Algebraic,Realization,Factorization}.lean`;
+  `TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDouble{,Composition,Reconstruction,Cells,Pasting,Assembly,Category,CategoryChecks,Forgetful}.lean`.
+- **Added lines:** 2,945; every file below 1,250 and every line at most 100 chars. The full retract-class
+  `AlgebraicUnderlying` module is not a prerequisite: only the three projection constructors and two
+  computation lemmas actually needed by the double-category proof are retained, with the full EM structure.
+  The branch includes its own generic copointed/structured-lift prerequisites, not a dependency on another pr branch.
+- **Receipt:** [pr-algebraic-coalgebra-double-receipt.json](checks/pr-algebraic-coalgebra-double-receipt.json),
+  [full log](checks/pr-algebraic-coalgebra-double-verify.log).
+- **Result:** ALL LOCAL CHECKS PASS on exact head, base and fixed-head clean worktree: precheck, cache-mathlib (5s),
+  cache-tauceti (36s), build (39s), test (40s), lint (194s). 602 declarations, 0 axiom violations;
+  75,371 module-system declarations. Receipt id `7361a565660c-20261219T091913-i0fava4_`.
+- **Scoped corrections:** f6c0e0453e42 failed four simpNF findings at a fixed head after build/test passed.
+  Four `simp` attributes were removed, without changing the theorem statements. The final `7361a565660c` was
+  rebuilt and passed instead of patching the old receipt. The earlier checkout-changed receipt was a setup
+  failure because another sibling was prepared in the same tree, and is not cited as a pass.
+- **Consumers:** checked by scoped build. The separately compiled forgetful-only consumer also passes;
+  see [log](checks/pr-algebraic-coalgebra-double-forgetful-consumer.log).
+- **Fork:** confirmed via the public fork branch API at exactly head `7361a565660c`. Not opened as a PR and
+  not altered after listing. The companion algebra branch is independently based on the same upstream commit,
+  not an ancestor or descendant of this branch.
+
+The branches above cover the statement-checked targets that met the submission criterion at
 preparation. These are **not** additional unverified compensations:
 
 - WFS §2.1.* is not submitted. The user specifically excluded #59133 and its dependent small-object
@@ -299,17 +325,45 @@ preparation. These are **not** additional unverified compensations:
 - MC §4.2.2 is not submitted: its direct TauCeti import is the still-open recognition work #61541,
   independently of any other small-object prerequisites. This was confirmed against current source,
   not inferred merely from its title.
-- §3.3.2 is not statement checked, and §5.1.3 is **blocked**, not verified: the two full-run directions
-  ended without solutions. Composite lifting-operation coherence remains unproved, so there is no
-  double-category implementation to package. The precise failure records and compiling intentional-
-  hole outline are in `HELP.md` and `checks/wfs-5.1.3-*`, not silently named a complete result.
+- §3.3.2 is not statement checked, but the historical §5.1.3 proof block has now been solved: accepted general/self coherence and both
+  double categories/functors, with independent source and 19-build replay. `pr/algebraic-coalgebra-double`
+  is submitted and immutable; the independent algebra branch is fully locally verified and its receipt
+  preserved at `e59d31ca6e2d`, but is not yet listed because its remote creation timed out repeatedly.
+  Its publication block is a transport issue, not a remaining mathematical gap. The old failure logs
+  and intentional-hole outline remain historical proof-failure records only.
 - Targets subsequent to those blockers and targets already supplied on upstream main are not given
   duplicate PRs. In particular AL §1.1.1 already exists upstream. Any remaining `waiting` rows lack
   their required statement, proof or dependency at submission time.
 
 ## Explicit exclusions and blocked targets
 
-The fifteen branches above cover the statement-checked targets that met the submission criterion at
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §5.1.3, coalgebra.
+- **Upstream base:** `9c8134debbbd9deaa4c9e0b0bf056a122a438d8a` (fresh primary check during preparation).
+- **Branch head:** `7361a565660c1af0b7843e0ebd1cf6154bc1f148`.
+- **Files:** `TauCeti/CategoryTheory/DoubleCategory/UnderlyingSquares.lean`;
+  `TauCeti/CategoryTheory/Endofunctor/Pointed.lean`;
+  `TauCeti/CategoryTheory/MorphismProperty/{Algebraic,Realization,Factorization}.lean`;
+  `TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDouble{,Composition,Reconstruction,Cells,Pasting,Assembly,Category,CategoryChecks,Forgetful}.lean`.
+- **Added lines:** 2,945; every file below 1,250 and every line at most 100 chars. The full retract-class
+  `AlgebraicUnderlying` module is not a prerequisite: only the three projection constructors and two
+  computation lemmas actually needed by the double-category proof are retained, with the full EM structure.
+  The branch includes its own generic copointed/structured-lift prerequisites, not a dependency on another pr branch.
+- **Receipt:** [pr-algebraic-coalgebra-double-receipt.json](checks/pr-algebraic-coalgebra-double-receipt.json),
+  [full log](checks/pr-algebraic-coalgebra-double-verify.log).
+- **Result:** ALL LOCAL CHECKS PASS on exact head, base and fixed-head clean worktree: precheck, cache-mathlib (5s),
+  cache-tauceti (36s), build (39s), test (40s), lint (194s). 602 declarations, 0 axiom violations;
+  75,371 module-system declarations. Receipt id `7361a565660c-20261219T091913-i0fava4_`.
+- **Scoped corrections:** f6c0e0453e42 failed four simpNF findings at a fixed head after build/test passed.
+  Four `simp` attributes were removed, without changing the theorem statements. The final `7361a565660c` was
+  rebuilt and passed instead of patching the old receipt. The earlier checkout-changed receipt was a setup
+  failure because another sibling was prepared in the same tree, and is not cited as a pass.
+- **Consumers:** checked by scoped build. The separately compiled forgetful-only consumer also passes;
+  see [log](checks/pr-algebraic-coalgebra-double-forgetful-consumer.log).
+- **Fork:** confirmed via the public fork branch API at exactly head `7361a565660c`. Not opened as a PR and
+  not altered after listing. The companion algebra branch is independently based on the same upstream commit,
+  not an ancestor or descendant of this branch.
+
+The branches above cover the statement-checked targets that met the submission criterion at
 preparation. These are **not** additional unverified compensations:
 
 - WFS §2.1.* is not submitted. The user specifically excluded #59133 and its dependent small-object
@@ -319,10 +373,12 @@ preparation. These are **not** additional unverified compensations:
 - MC §4.2.2 is not submitted: its direct TauCeti import is the still-open recognition work #61541,
   independently of any other small-object prerequisites. This was confirmed against current source,
   not inferred merely from its title.
-- §3.3.2 is not statement checked, and §5.1.3 is **blocked**, not verified: the two full-run directions
-  ended without solutions. Composite lifting-operation coherence remains unproved, so there is no
-  double-category implementation to package. The precise failure records and compiling intentional-
-  hole outline are in `HELP.md` and `checks/wfs-5.1.3-*`, not silently named a complete result.
+- §3.3.2 is not statement checked, but the historical §5.1.3 proof block has now been solved: accepted general/self coherence and both
+  double categories/functors, with independent source and 19-build replay. `pr/algebraic-coalgebra-double`
+  is submitted and immutable; the independent algebra branch is fully locally verified and its receipt
+  preserved at `e59d31ca6e2d`, but is not yet listed because its remote creation timed out repeatedly.
+  Its publication block is a transport issue, not a remaining mathematical gap. The old failure logs
+  and intentional-hole outline remain historical proof-failure records only.
 - Targets subsequent to those blockers and targets already supplied on upstream main are not given
   duplicate PRs. In particular AL §1.1.1 already exists upstream. Any remaining `waiting` rows lack
   their required statement, proof or dependency at submission time.
