@@ -78,7 +78,7 @@ variable {D : StrictDoubleCategory.{s} C (inferInstance : Category.{v} C) V}
     (ofUnderlyingSquares D vHom vHom_id vHom_comp square).vMap l = vHom l := rfl
 
 /-- The cell supplied to `ofUnderlyingSquares` is unchanged by the public `cellEquiv` API. -/
-@[simp] theorem ofUnderlyingSquares_cellEquiv
+theorem ofUnderlyingSquares_cellEquiv
     {a b c d : C} {p : Edge (inferInstance : Category.{v} C) a b}
     {q : Edge (inferInstance : Category.{v} C) c d} {l : Edge V a c} {r : Edge V b d}
     (α : D.Cell p q l r) :

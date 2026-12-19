@@ -49,7 +49,7 @@ commutative squares. -/
     (forgetful A).vMap f = f.hom := rfl
 
 /-- The image of a compatible coalgebra cell is its original commutative square. -/
-@[simp] theorem forgetful_cellEquiv
+theorem forgetful_cellEquiv
     {a b c d : C} {p : a ⟶ b} {q : c ⟶ d}
     {l : CoalgebraArrow A a c} {r : CoalgebraArrow A b d} (α : Cell A p q l r) :
     commutativeSquares.cellEquiv p q l.hom r.hom

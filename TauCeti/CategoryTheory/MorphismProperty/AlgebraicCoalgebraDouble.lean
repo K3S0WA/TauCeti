@@ -421,7 +421,7 @@ def ofCoalgebraArrow {X Y : C} (c : CoalgebraArrow A X Y) : LiftOperation A c.ar
     (ofCoalgebraArrow A c).lift b φ = c.sectionMap ≫ A.fact.Z.map φ ≫
       CoalgebraArrow.algebraRetractionMap A b := rfl
 
-@[simp] lemma ofCoalgebraArrow_sectionMap {X Y : C} (c : CoalgebraArrow A X Y) :
+lemma ofCoalgebraArrow_sectionMap {X Y : C} (c : CoalgebraArrow A X Y) :
     (ofCoalgebraArrow A c).sectionMap = c.sectionMap := by
   change CoalgebraArrow.liftMap A c (freeAlgebra A c.arrow) (pointArrow A c.arrow) = c.sectionMap
   exact CoalgebraArrow.liftMap_freeSquare A c
@@ -491,7 +491,7 @@ def identityCoalgebra (X : C) : CoalgebraArrow A X X :=
 
 @[simp] lemma identityCoalgebra_hom (X : C) : (identityCoalgebra A X).hom = 𝟙 X := rfl
 
-@[simp] lemma identityCoalgebra_sectionMap (X : C) :
+lemma identityCoalgebra_sectionMap (X : C) :
     (identityCoalgebra A X).sectionMap = A.fact.i.app (Arrow.mk (𝟙 X)) := rfl
 
 /-- The identity compatible square on an indexed coalgebra. -/
