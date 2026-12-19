@@ -1,6 +1,6 @@
 # WFS 5.1.4 scoped reconstruction review
 
-Updated: 2026-12-19T14:19:24Z
+Updated: 2026-12-19T15:16:27Z
 
 ## Scope, not recognition
 
@@ -11,7 +11,7 @@ approval follows from this archive. The existing §5.1.3 branches and receipts a
 extension; m2 proves the coalgebra second-factor monad core. Neither individually proves recognition.
 An accidental oversized continuation `smxuhyh7s` was stopped without using results. Its replacement
 `smxui0kpc` has two Kimi members at 400 steps/720 minutes, on coalgebra distributivity and the induced
-algebra composition round trip. No result of that continuation is accepted here.
+algebra composition round trip. Coalgebra Δ is accepted; induced algebra composition remains active.
 
 ## Algebra reconstruction accepted
 
@@ -41,9 +41,9 @@ second-factor monad by cofree transposition, proving μ's naturality, both units
 `CoalgebraProp4Consumer.lean` adapts the accepted forward coalgebra structure and specializes it to
 Type 0; no arbitrary AWFS supplies the central construction.
 
-The final nonvacuous core is not AWFS assembly or full recognition. Its central δ/distributivity,
-coalgebra comparison and original strict-comonadic transport remain open. The new coalgebra direction
-must prove those outstanding laws rather than report the already accepted monad core again.
+The new `AlgebraicCoalgebraProp4Distributivity.lean` closes the former central-delta gap and extends
+this monad core to a genuine AWFS with all four distributivity equations and both recovery equations.
+Its coalgebra comparison and original strict-comonadic transport remain separate, open work.
 
 The coordinator replay rebuilt the seven byte-identical §5.1.3 prerequisites, main and ordinary
 consumer, then corrected only namespace/line formatting and reran them. Twelve axiom lists are exactly
@@ -76,15 +76,34 @@ c623e2d991d3fc800626300eb6cdaeac5c21179f6a43dff17ba21b8908493b1c  AlgebraCarrier
 404bc7ea32c7c1037c3b23666994ca8542532d45645955ff99bba7972fdcc451  MonadicIdentityConnectedDataConsumer.lean
 ```
 
+## Accepted coalgebra Δ and complete AWFS (smxui0kpc/m1)
+
+`AlgebraicCoalgebraProp4Distributivity.lean` constructs the central δ square and derives
+`Δ_point`, `Δ_copoint`, `Δ_μ` and `Δ_δ` from actual vertical pasting and cofree uniqueness.
+It packages `toAlgebraicWFS`, with `toAlgebraicWFS_toComonad` and `toAlgebraicWFS_toMonad` recovering
+the input comonad and reconstructed second-factor monad by `rfl`. This completes the scoped coalgebra
+AWFS extension without importing an AWFS or lifting operation to supply the desired distributivity.
+It does not supply the concrete recognition presentation or the induced-composition comparison.
+
+The coordinator replay rebuilt all prerequisites, raw core, new module, adapter and Type 0 consumer.
+Eighteen axiom reports contain exactly propext, Classical.choice and Quot.sound. Only one consumer
+line was wrapped after the replay. Final hashes:
+
+```text
+34a0eb3ee951d67f7f8bfcdb0416b919168d25ccbf31e93b5ab8baf650f80d90  AlgebraicCoalgebraProp4Distributivity.lean
+953951a4add0b05bacb0691925e581b325351da1588e84400eb553a8723f3621  DistributivityConsumer.lean
+e76598366972219d8f5ce7077169321c1dc4ba6ec3a208702a1c42fe87090e3d  DistributivityAudit.lean
+```
+
 ## Exact remaining work and delivery constraints
 
 The central remaining algebra result is equality of the induced vertical composition with the original
 input, by the last BG free-extension/universality argument, not just equality of μ. Recognition of the
 original object-identity strict-monadic double category additionally needs strict input transport and
 a double-category comparison. Prop5 normalization or a Mathlib monadic equivalence does not discharge
-those interfaces. Coalgebra central delta/distributivity and composition comparison remain separate
-unproved obligations. `smxui0kpc` works on the first two continuation targets only; strict input
-transport and dual comparison still require explicit evidence.
+those interfaces. Coalgebra Δ is now proved, but coalgebra composition recovery and original strict input transport
+remain separate unproved obligations. `smxui0kpc` still has induced algebra composition in progress;
+strict input transport and dual comparison require subsequent verified evidence.
 
 Every new reconstruction/transport source is under 1,250 lines and each line ≤100 characters; the
 algebra main now leaves 38 lines of headroom, so future comparison proofs need separate modules. The

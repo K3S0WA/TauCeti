@@ -2215,3 +2215,28 @@ under accepted/wfs-5.1.4/logs, not CI evidence.
 The independent §5.1.3 algebra publication attempt logged earlier is still at six failed ordinary
 same-head transports. No new attempt was made during this reconstruction review. Branch head and
 prepublish receipt are unchanged; `SUBMISSIONS.md` was not amended. There is no PR, issue or comment.
+
+
+## Coalgebra Δ completed; strict recognition still open
+
+`smxui0kpc/m1` is accepted after independent replay of the new 342-line
+`AlgebraicCoalgebraProp4Distributivity.lean`, the accepted raw core and adapter, and the Type 0
+consumer. It constructs all of `Δ_point`, `Δ_copoint`, `Δ_μ`, `Δ_δ` through actual vertical pasting
+and cofree uniqueness, assembles the genuine AWFS, and proves `toAlgebraicWFS_toComonad` and
+`toAlgebraicWFS_toMonad` by `rfl`. No AWFS or lifting operation supplies the missing distributivity.
+All 18 axiom reports contain exactly the three permitted axioms. The coordinator wrapped one consumer
+line; the final consumer is 125 lines and every source line is ≤100 characters. Final hashes are
+34a0eb3e (distributivity), 953951a4 (consumer), and e7659836 (audit). See the augmented
+[archive](accepted/wfs-5.1.4/COORDINATOR_REVIEW.md).
+
+This completes the scoped coalgebra AWFS extension. Original strict-comonadic input transport,
+coalgebra comparison and induced algebra composition are still unproved; m2 continues the latter.
+No canonical recognition branch, PR-shaped receipt, PR or external CI follows.
+
+The dependency-size calculation for packaging distinguishes the raw theorem proof from the rich
+forward-adapter witness. Raw core plus distributivity and required factorization imports occupy seven
+modules/2,419 lines; the entire rich consumer graph occupies 23 modules/6,194 lines and cannot be
+one submission. A meaningful small direct witness is therefore preferred for that helper instead of
+bundling the full adapter. This is a current-import scope computation, not an upstream-to-head added
+line numstat or a verifier receipt. Actual package numstat still has to be checked if that standalone
+helper is selected, and any new direct witness must be proved and replayed before publication.

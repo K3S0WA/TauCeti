@@ -86,3 +86,21 @@ rather than accepted. Strict input transport and the double-category comparison 
 unproved; none of these scoped modules makes WFS 5.1.4 statement checked. Actual packaging will be
 planned from the final mathematical result and checked against current upstream, not inferred by
 summing independent helpers under a hypothetical branch.
+
+
+## Scope-size checkpoint for accepted coalgebra reconstruction
+
+Actual import resolution for `smxui0kpc/m1` has now been independently computed using full candidate
+paths under `src/TauCeti/...` and repository paths with only the root `TauCeti` alias removed. Every
+resolved dependency exists at an exact checked path. The rich adapter result is 6,194 source lines in
+23 modules and is over the 3,000-addition cap. By contrast, the raw `AlgebraicCoalgebraProp4`
+(772 lines), `AlgebraicCoalgebraProp4Distributivity` (342 lines), and their required raw imports are
+2,419 lines in seven modules. The latter set excludes the large rich-adapter layer; the complete Distributivity
+consumer/adapter is not being proposed as a self-contained PR-sized package.
+
+The minimal applicable route is therefore a small direct raw witness beneath that theorem, not bundling
+the full forward adapter. That small witness has not yet been written or proven here. Current count is
+an import-source scope calculation, not actual base-to-candidate added-line numstat or a scoped pass.
+Before any packaging, verify that the chosen helper preserves every full coalgebra law and raw input
+class, count its precise final diff and dependencies against upstream, and rerun the scoped verifier.
+Do not shrink the theorem to fit an example, nor use the 6,194-line graph as a recognized target.

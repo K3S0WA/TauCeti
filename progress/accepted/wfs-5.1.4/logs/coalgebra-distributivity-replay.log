@@ -1,0 +1,65 @@
+34a0eb3ee951d67f7f8bfcdb0416b919168d25ccbf31e93b5ab8baf650f80d90  .scratch/coordinator-review-smxui0kpc-m1/src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraProp4Distributivity.lean
+953951a4add0b05bacb0691925e581b325351da1588e84400eb553a8723f3621  .scratch/coordinator-review-smxui0kpc-m1/DistributivityConsumer.lean
+e76598366972219d8f5ce7077169321c1dc4ba6ec3a208702a1c42fe87090e3d  .scratch/coordinator-review-smxui0kpc-m1/DistributivityAudit.lean
+building AlgebraicCoalgebraProp4.lean
+building TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraProp4Distributivity.lean
+building Prop4Consumer.lean
+building DistributivityConsumer.lean
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.comultiplication_app_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.comultiplication_fac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.comultiplicationSquare_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.comultiplicationCell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.distributivityComponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.distributivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.Δ_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.Δ_copoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.distributivityFirstCell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.distributivitySecondCell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.distributivityLeftHom_eq_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.distributivity_middle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.Δ_μ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.Δ_δ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.toAlgebraicWFS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.toAlgebraicWFS_toComonad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.toAlgebraicWFS_toMonad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.ForwardAdapter.typeZeroReconstructedWFS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== hashes after replay ==
+34a0eb3ee951d67f7f8bfcdb0416b919168d25ccbf31e93b5ab8baf650f80d90  .scratch/coordinator-review-smxui0kpc-m1/src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraProp4Distributivity.lean
+953951a4add0b05bacb0691925e581b325351da1588e84400eb553a8723f3621  .scratch/coordinator-review-smxui0kpc-m1/DistributivityConsumer.lean
+e76598366972219d8f5ce7077169321c1dc4ba6ec3a208702a1c42fe87090e3d  .scratch/coordinator-review-smxui0kpc-m1/DistributivityAudit.lean

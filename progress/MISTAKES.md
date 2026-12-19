@@ -770,3 +770,22 @@ Updated: 2026-12-19T01:13:14Z
     all axiom reports, brought every candidate to ≤100 columns without changing declarations/proofs.
     Kind: style/process. Rule 16: measure all final source files and rerun byte-pinned checks after
     formatting; don't infer scoped verification from a zero-output elaboration alone.
+
+
+131. **The new distributivity replay initially omitted the bare-root core predecessor.** Its generated
+    topological order covered only `TauCeti.*` sources, so the new module could not resolve
+    `AlgebraicCoalgebraProp4`. The core and adapter were then explicitly built before it; thereafter
+    all 18 reports and both recovery equations compiled. Kind: process/verification. Rules 16/17:
+    include plain root candidate modules as well as canonical prefixed modules in dependency order.
+132. **The first closure calculators mixed import-name and filesystem roots.** They omitted the new
+    module prefix, dropped an existing root file, and double-prefixed candidate paths before stopping
+    with explicit guards. The corrected resolver uses full candidate paths under `src/TauCeti/...`
+    and strips that prefix only from repository-root paths. It then found the rich witness graph at
+    6,194 lines and the raw-theorem graph at 2,419, rather than an unsupported small-scope estimate.
+    Kind: process/path/scope. Rules 16/17/19: derive mapping from full import identifiers and assert
+    every dependency's actual path before reporting a size result.
+133. **The distributivity consumer also had a 115-column line.** Validation identified it after the
+    successful theorem/audit replay. Wrapping only that application and rerunning all three sources
+    produced a clean 125-line consumer and final hash; no declaration or equation was altered.
+    Kind: style/process. Rule 16: format only after the source check, then repeat the exact guarded
+    replay and integrity metrics instead of claiming the rejected source passed.
