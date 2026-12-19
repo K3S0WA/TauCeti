@@ -178,15 +178,16 @@ complete double-category construction already accepted and archived at `83a575e2
 The algebra branch at `e59d31ca6e2d6210c79f7c9636df84de68dc8d05` has a complete scoped receipt
 (`ALL LOCAL CHECKS PASS`, build 65s, test 50s, lint 201s, 648 declarations, zero axiom violations).
 It starts from upstream `9c8134debbbd`, contains only `TauCeti/`, and has 2,999 additions.
-Three connector `github_push` attempts at that exact new branch/head returned `github_unavailable:
+Four connector `github_push` attempts at that exact new branch/head returned `github_unavailable:
 the platform's git did not finish in time`; subsequent public fork branch API reads still returned
 404, so there is no remote publication or immutable-submission acceptance to claim yet. The precise
 local receipt is `checks/algebra-double-receipt-prepublish.json`, and the log is
 `checks/algebra-double-verify-prepublish.log`. The coalgebra sibling is already remotely confirmed
 and listed at `7361a565660c`, and is independent of this algebra branch. Do not force-push, create
 a differently named branch, change the source to evade a network transport failure, or silently
-edit the branch metadata. If the branch remains absent, try the connector's documented explicit
-new-branch lease (`expected_remote` empty), which cannot rewrite an existing remote branch. If it
+edit the branch metadata. The connector's documented explicit
+new-branch lease (`expected_remote` empty) also timed out; it cannot rewrite existing history, and
+its attempt is counted among the four. Do not keep blindly retrying or escalate to other credentials. If it
 has appeared meanwhile, verify that its exact oid is `e59d31ca6e2d…` and then finalize the receipt
 and SUBMISSIONS record rather than issuing another push. This is a publication/transport checkpoint,
 not a HELP request for a better proof or a statement change. The mathematical target is complete.
