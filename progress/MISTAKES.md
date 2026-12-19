@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-19T21:03:16Z
+Updated: 2026-12-19T21:42:17Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -913,3 +913,19 @@ Updated: 2026-12-19T21:03:16Z
     Whole-record readback caught the contradictory wording before commit. Restricted it to the earlier
     normalized/conditional stages, while retaining the true full-target/coalgebra-open status. Kind:
     documentation/process. Rules 8/19: review old clauses as well as the new acceptance paragraph.
+
+153. **The coalgebra factorization header could imply unproved raw-comonad isomorphisms.** The
+    member report correctly disclaimed a separate original-to-raw-first-factor iso, but the module
+    documentation was ambiguous. Coordinator source review caught it before archiving. Corrected
+    only the header, retained all declarations/proofs, and replayed the complete 19-source closure
+    and 23 permitted axiom reports with a new hash. Kind: documentation. Rules 8/16/19.
+
+154. **The coalgebra verifier retained a stale exact line-count after documentation repair.** All
+    sources compiled warning-fatal, but the validator expected 5124 rather than the corrected
+    docstring's 5125 lines. Updated the count metadata and reran the full script; this was a guard
+    failure, not a proof failure. Kind: process/verification. Rules 16/19/94.
+
+155. **An archival unified diff carried trailing whitespace on blank context lines.** The staged
+    `git diff --check` caught it before commit. Normalized only the evidence log's presentation;
+    coalgebra source bytes and corrected replay are unchanged. Kind: process/evidence logging.
+    Rules 16/19: inspect stage cleanliness of copied diff/log artifacts as well as proof sources.

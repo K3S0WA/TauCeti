@@ -2426,3 +2426,28 @@ The strict coalgebra recognition comparison remains open in `smxuuzpfi/m2`; the 
 AWFS and induced-composition recovery do not prove that original comparison. Full WFS 5.1.4 is
 therefore still in progress, not marked statement checked. `smxuuzpfi` continues under its original
 time/step budget. No PR/issue/comment was opened.
+
+## Coalgebra source-connected/raw-comonad support accepted — 2026-12-19T21:42:17Z
+
+`smxuuzpfi/m2` is accepted only for original coalgebra recognition support. Its direct
+ComonadicPresentation retains object/horizontal identity, right adjunction, strict co-EM inverse
+laws and actual source cells. It constructs sourceConnectedData with genuine carrier
+counit/coassociativity, original-to-normalized comonad iso, and topSourceComonad with exact delta,
+naturality, both counit laws and coassoc. The ordinary consumer checks those equations and a
+concrete identitySourceComonad witness. No separate original-to-raw-first-factor iso is asserted;
+there is no full VerticalComposition, AWFS comparison or strict double recognition here.
+
+Independent staged replay passed all 19 sources with warning-fatal ordinary consumer/audit and 23
+exact permitted axiom reports, matching before/after hashes. Coordinator source review noticed
+that the factorization docstring could imply unproved raw-first-factor isos to normalized/original
+comonads. Corrected only the header, replayed the entire closure, and updated the expected count
+from 5124 to 5125 for the added explanatory line. Final Factorization hash is 15b464fbd528;
+Presentation 771bc63dec and SourceConnectedData 0ee08df501 are unchanged. The excluded optional
+recovery source remains only as non-Lean failure evidence, never a theorem. Archive manifest now
+has 70 checked Lean files.
+
+`smxuxxars` continues with two Kimi/max members at 400 steps/720 minutes. Required work is a full
+FactorizationComonad.VerticalComposition K, original identity/composite comparisons and unit/
+associativity/source-cell fields, then accepted V.toAlgebraicWFS and the actual strict double iso
+back to the original coalgebra presentation. Full WFS 5.1.4 is not marked complete or packaged.
+No PR/issue/comment was opened.

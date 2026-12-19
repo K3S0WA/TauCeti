@@ -1,0 +1,16 @@
+--- .ultramath/smxuuzpfi/m2/ComonadicFactorization.lean	2026-12-19 21:08:18.501530370 +0000
++++ .scratch/coordinator-review-smxuuzpfi/m2/ComonadicFactorization.lean	2026-12-19 21:40:35.173742994 +0000
+@@ -13,9 +13,10 @@
+
+ Source normalization determines a functorial factorization. Its first-factor endofunctor agrees
+ with the normalized comonad on objects and on every square. We expose the resulting raw
+-`FactorizationComonad` together with genuine comonad isomorphisms to the normalized and original
+-comonads. This is the exact input interface of the accepted backward coalgebra reconstruction;
+-vertical composition is still required separately.
++`FactorizationComonad`. Separately, `originalComonadIsoNormalized` relates the original
++adjunction comonad to its normalization; no separate isomorphism is asserted from the raw
++first-factor comonad to the normalized or original comonads. Vertical composition is still
++required separately.
+ -/
+
+ @[expose] public section

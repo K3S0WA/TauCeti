@@ -1,0 +1,124 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+module
+
+public import ComonadicFactorization
+
+/-!
+# Comonad recovery for source-normalized strict recognition
+
+The first-factor copointed endofunctor and the normalized comonad have identity-component object
+isomorphisms. Their maps, counit and comultiplication agree by the raw factorization equations,
+so these assemble into genuine comonad isomorphisms, including recovery of the original comonad.
+-/
+
+@[expose] public section
+
+universe v u
+
+namespace CategoryTheory.Comonad.ArrowSourceConnected
+
+open CategoryTheory
+open CategoryTheory.MorphismProperty
+open CategoryTheory.MorphismProperty.FunctorialFactorizationData
+
+variable {C : Type u} [Category.{v} C] {G : Comonad (Arrow C)}
+  (D : ArrowSourceConnected G) {L R : MorphismProperty C}
+  (hi : ∀ f : Arrow C, L (D.factorizationI.app f))
+  (hp : ∀ f : Arrow C, R (D.factorizationP.app f))
+
+/-- The identity-component isomorphism between a first-factor object and its normalized one. -/
+def factorizationLFunctorObjIso (f : Arrow C) :
+    (D.factorizationData hi hp).lFun.obj f ≅ D.normalizedComonad.obj f :=
+  Arrow.isoMk (Iso.refl _) (Iso.refl _) (by simp)
+
+@[simp] lemma factorizationLFunctorObjIso_hom_left (f : Arrow C) :
+    (D.factorizationLFunctorObjIso hi hp f).hom.left = 𝟙 f.left := rfl
+
+@[simp] lemma factorizationLFunctorObjIso_hom_right (f : Arrow C) :
+    (D.factorizationLFunctorObjIso hi hp f).hom.right = 𝟙 (D.normalizedComonad.obj f).right := rfl
+
+@[simp] lemma factorizationLFunctorObjIso_hom (f : Arrow C) :
+    (D.factorizationLFunctorObjIso hi hp f).hom =
+      𝟙 ((D.factorizationData hi hp).lFun.obj f) := by
+  apply Arrow.hom_ext <;> simp
+
+/-- Naturality of the identity-component object comparison. -/
+def factorizationLFunctorIso :
+    (D.factorizationData hi hp).lFun ≅ D.normalizedComonad.toFunctor :=
+  NatIso.ofComponents (D.factorizationLFunctorObjIso hi hp) (fun φ => by
+    simp only [D.factorizationLFunctorObjIso_hom]
+    rw [D.factorizationMap hi hp]
+    simp only [D.factorizationLFunctorObj hi hp]
+    rw [Category.comp_id, Category.id_comp])
+
+@[simp] lemma factorizationLFunctorIso_hom_app (f : Arrow C) :
+    (D.factorizationLFunctorIso hi hp).hom.app f =
+      (D.factorizationLFunctorObjIso hi hp f).hom := rfl
+
+@[simp] lemma factorizationComonad_obj (f : Arrow C) :
+    (D.factorizationComonad hi hp).toComonad.obj f = D.normalizedComonad.obj f :=
+  D.factorizationLFunctorObj hi hp f
+
+/-- The raw first-factor comonad is isomorphic to the normalized comonad. -/
+def factorizationComonadIsoNormalized :
+    (D.factorizationComonad hi hp).toComonad ≅ D.normalizedComonad :=
+  ComonadIso.mk (D.factorizationLFunctorIso hi hp)
+    (fun f => by
+      change (D.factorizationLFunctorObjIso hi hp f).hom ≫
+        D.normalizedComonad.ε.app f = (D.factorizationData hi hp).copoint.app f
+      rw [D.factorizationLFunctorObjIso_hom, Category.id_comp]
+      exact (D.factorizationCopoint hi hp f).symm)
+    (fun f => by
+      change (D.factorizationLFunctorObjIso hi hp f).hom ≫
+        D.normalizedComonad.δ.app f =
+        D.normalizedComonad.δ.app f ≫
+          (D.factorizationLFunctorObjIso hi hp
+            ((D.factorizationData hi hp).lFun.obj f)).hom ≫
+          D.normalizedComonad.map (D.factorizationLFunctorObjIso hi hp f).hom
+      rw [D.factorizationLFunctorObjIso_hom, Category.id_comp,
+        D.normalizedComonad.map_id]
+      rw [Category.comp_id, Category.comp_id])
+
+/-- The original comonad is recovered up to a genuine comonad isomorphism. -/
+def comonadIsoFactorizationComonad :
+    G ≅ (D.factorizationComonad hi hp).toComonad :=
+  D.normalizationComonadIso.trans (D.factorizationComonadIsoNormalized hi hp).symm
+
+end CategoryTheory.Comonad.ArrowSourceConnected
+
+namespace CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition
+
+open CategoryTheory
+open CategoryTheory.Comonad
+open TauCeti StrictDoubleCategory DoubleCategoryStruct
+
+universe s w
+
+variable {C : Type u} (H : Category.{v} C) (V : Category.{w} C)
+  {D : StrictDoubleCategory.{s} C H V}
+  (U : StrictDoubleFunctor D (@commutativeSquares C H))
+
+local instance : Category.{max v s} (VerticalArrow D) := verticalArrowCategory (D := D)
+
+namespace ComonadicPresentation
+
+variable {F : CArrow H ⥤ VerticalArrow D}
+  (P : ComonadicPresentation (D := D) H V U F)
+
+/-- The concrete raw comonad is isomorphic to the strict source-normalized comonad. -/
+noncomputable def topSourceComonadIsoNormalized :
+    (P.topSourceComonad H V U).toComonad ≅ P.normalizedComonad H V U :=
+  P.sourceConnectedData.factorizationComonadIsoNormalized
+    (fun _ => by trivial) (fun _ => by trivial)
+
+/-- The original adjunction comonad is recovered by a genuine comonad isomorphism. -/
+noncomputable def originalComonadIsoTopSourceComonad :
+    P.adj.toComonad ≅ (P.topSourceComonad H V U).toComonad :=
+  P.normalizedComonadIso H V U |>.trans (P.topSourceComonadIsoNormalized H V U).symm
+
+end ComonadicPresentation
+end CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition

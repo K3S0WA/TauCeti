@@ -260,9 +260,11 @@ The primary 181-line source (`a0523c77…`) and alternative 186-line source (`88
 Cells/Factorization modules and ordinary consumers are archived under
 [accepted/wfs-5.1.4](accepted/wfs-5.1.4/COORDINATOR_REVIEW.md). Independent fresh-copy replays gave
 identical before/after hashes, 14 and 13 warning-fatal permitted axiom reports respectively. The
-archive's 63-source manifest checks cleanly. `smxuuzpfi/m1` has now proved the remaining raw
+archive's 70-source manifest checks cleanly. `smxuuzpfi/m1` has now proved the remaining raw
 comparisons and final algebra recognition; that final result is not inferred from the carrier step.
-`smxuuzpfi/m2` still works on the independent original coalgebra comparison.
+`smxuuzpfi/m2` supplies only checked source-connected/raw-comonad support, not coalgebra
+recognition. `smxuxxars` continues full coalgebra vertical composition and the original double
+comparison.
 
 
 ## Publication-only block: the algebra half of WFS §5.1.3

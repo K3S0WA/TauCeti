@@ -1,6 +1,6 @@
 # WFS 5.1.4 scoped reconstruction review
 
-2026-12-19T21:03:16Z
+2026-12-19T21:42:17Z
 
 ## Scope, not recognition
 
@@ -307,12 +307,54 @@ coalgebra AWFS data and composition recovery remain useful, but the correspondin
 strict-comonadic/double-category comparison is still active in `smxuuzpfi/m2`. The full WFS 5.1.4
 programme is not complete until that independent comparison is established.
 
+## Accepted coalgebra source-connected/raw-comonad support (smxuuzpfi/m2)
+
+The direct `ComonadicPresentation` retains the original object/horizontal identities, right
+adjunction, strict co-EM inverse and comparison-inverse law, and actual source cells. It derives
+`sourceConnectedData : ArrowSourceConnected P.adj.toComonad`, including full carrier counit/
+coassociativity and exact identity/source equations. Source normalization supplies a genuine
+original-to-normalized comonad isomorphism, not an asserted original-to-raw-first-factor iso.
+
+The concrete `P.topSourceComonad H V U : FactorizationComonad (P.topSourceFactorizationData H V U)`
+has exact δ computation, naturality, both counit laws and coassociativity. `CoalgebraCarrierIso`
+provides actual coalgebra carrier transport. The ordinary consumer checks the full source-connected
+and raw-comonad interfaces and constructs a nonvacuous `identitySourceComonad`. No opposite
+categories, AWFS comparison, or generic EM-equivalent recognition substitute is used.
+
+Coordinator independently replayed all 19 exact dependency-closure sources with pinned Lean 4.37,
+warning-fatal checks and audited ordinary consumers. All 23 reports have exactly propext,
+Classical.choice and Quot.sound, with matching before/after hashes. The member's factorization
+module docstring could be read as asserting a separately checked raw-first-factor iso to normalized
+and original comonads. The accepted report explicitly disclaimed that assertion; the coordinator
+then corrected only that header and replayed the complete closure. Final source is `15b464fbd5…`,
+replacing member hash `397d7cb14d…` only in documentation. This adds one line, so the checked
+closure is 5,125 lines after updating the count guard. The declaration and all 23 reports are
+unchanged.
+
+```text
+d6d1c8e7e8deaa535e773bc404b388f0997477878c29a0ebe6e421d5e2608d6b  coalgebra-source-connected/CoalgebraCarrierIso.lean
+1fa084131e3132f6e3c37434197a57137dd9e76a5b44448cb92dbe2466beff83  coalgebra-source-connected/CoalgebraSourceNormalization.lean
+0ee08df501e25382697764418cb440a72edb39412ab338831ec3baa01b68c59a  coalgebra-source-connected/ComonadicSourceConnectedData.lean
+771bc63dec2cddabf23a1aaaa2e1a31e05fc0645e481a3f861186a70b1643cb8  coalgebra-source-connected/ComonadicPresentation.lean
+15b464fbd5284a25677d7c9521044e56bf56826f88ece9abf7df277a7c623b33  coalgebra-source-connected/ComonadicFactorization.lean
+f7a03a298315fdb4b8948880a266abcf0ea0819710b16c6a45cfbec7ffbcb379  coalgebra-source-connected/ComonadicRecognitionConsumer.lean
+6142ac489d6047019705411ae373460ac15dc1361c654d6f54739754f2e03abd  coalgebra-source-connected/ComonadicRecognitionAudit.lean
+```
+
+These seven new files give a 70-source checked archive. This is a scoped input/raw-comonad result,
+not coalgebra recognition. Full `FactorizationComonad.VerticalComposition K`, the original identity/
+composition comparisons, AWFS recovery, and a strict double iso back to the original `D` remain
+open. The optional failed raw-recovery source is retained only as excluded `.txt` failure evidence;
+no theorem from it is used. `smxuxxars` continues with two Kimi/max members on vertical composition/
+AWFS and the original strict coalgebra double comparison. No PR-sized package or CI is claimed.
+
 ## Exact remaining work and delivery constraints
 
 Both induced algebra and coalgebra compositions, exact strict composite carrier, normalized
 composition/AWFS, and original algebra strict-double recognition are now established. The remaining
-recognition work is the corresponding original strict-comonadic/coalgebra comparison; the generic
-coalgebra AWFS and induced-composition results alone do not supply it. Prop5
+recognition work is full `FactorizationComonad.VerticalComposition K` and the corresponding original
+strict-comonadic/coalgebra comparison. The source-connected raw first-factor comonad is now proved;
+generic coalgebra AWFS and induced-composition results alone still do not supply that comparison. Prop5
 normalization, the new carrier isomorphism, or a generic monadic equivalence does not discharge those
 interfaces. `smxukvdvg` and `smxupf4l4` have ended with the scoped results documented here; they must
 not be cited as full-recognition runs.

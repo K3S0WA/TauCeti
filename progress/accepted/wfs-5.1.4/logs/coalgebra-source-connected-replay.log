@@ -1,0 +1,21 @@
+PASS TauCeti/CategoryTheory/MorphismProperty/Factorization
+PASS TauCeti/CategoryTheory/MorphismProperty/Algebraic
+PASS TauCeti/CategoryTheory/Endofunctor/Pointed
+PASS TauCeti/CategoryTheory/MorphismProperty/Realization
+PASS TauCeti/CategoryTheory/MorphismProperty/AlgebraicUnderlying
+PASS TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraProp4
+PASS TauCeti/Combinatorics/Quiver/Prefunctor
+PASS TauCeti/CategoryTheory/DoubleCategory/Basic
+PASS TauCeti/CategoryTheory/DoubleCategory/Transpose
+PASS TauCeti/CategoryTheory/DoubleCategory/Functor
+PASS TauCeti/CategoryTheory/DoubleCategory/CommutativeSquares
+PASS TauCeti/CategoryTheory/DoubleCategory/VerticalArrowCategory
+PASS CoalgebraCarrierIso
+PASS CoalgebraSourceNormalization
+PASS ComonadicSourceConnectedData
+PASS ComonadicPresentation
+PASS ComonadicFactorization
+PASS ComonadicRecognitionConsumer
+PASS ComonadicRecognitionAudit
+PASS exact 19-source import closure, 5125 lines, hashes, limits, no Probes
+PASS exactly 23 allowed axiom reports

@@ -1,0 +1,53 @@
+'CategoryTheory.Comonad.Coalgebra.ofCarrierIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Comonad.Coalgebra.isoOfCarrierIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Comonad.Coalgebra.mapOfCarrierIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Comonad.Coalgebra.mapOfCarrierIso_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Comonad.RawSourceCells.normalizedIdentityMap_f' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Comonad.RawSourceCells.normalizedSource_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Comonad.normalizedSourceViaInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Comonad.normalizedSourceViaInverse_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Comonad.sourceConnectedData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Comonad.ArrowSourceConnected.factorizationMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Comonad.ArrowSourceConnected.factorizationCopoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Comonad.ArrowSourceConnected.factorizationComonad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Comonad.ArrowSourceConnected.factorizationComonad_δ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Comonad.ArrowSourceConnected.factorizationComonad_counit_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Comonad.ArrowSourceConnected.identitySourceComonad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.rawSourceCells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.sourceConnectedData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.normalizedComonadIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.normalizedComonad_counit_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.topSourceFactorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.topSourceComonad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.originalComonadIsoNormalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraStrictRecognition.ComonadicPresentation.topSourceComonad_δ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
