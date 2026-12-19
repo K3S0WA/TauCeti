@@ -196,7 +196,7 @@ theorem isCoherent_compOperation (f : VerticalAlgebra A X Y) (g : VerticalAlgebr
   (compOperation f g).toAlgebra (isCoherent_compOperation f g)
 
 /-- The canonical lifting operation of the reconstructed composite is the composite operation. -/
-theorem ofAlgebra_compAlgebra :
+@[simp] theorem ofAlgebra_compAlgebra :
     ofAlgebra (compAlgebra f g) = compOperation f g := by
   apply ext
   intro q k square
@@ -222,7 +222,7 @@ variable {A} {X Y Z : C}
     (f.comp g).algebra = CoalgebraLiftOperation.compAlgebra f g := rfl
 
 /-- The canonical operation on an indexed composite computes by the two-step formula. -/
-@[simp] lemma ofAlgebra_comp (f : VerticalAlgebra A X Y) (g : VerticalAlgebra A Y Z) :
+lemma ofAlgebra_comp (f : VerticalAlgebra A X Y) (g : VerticalAlgebra A Y Z) :
     CoalgebraLiftOperation.ofAlgebra (f.comp g).algebra =
       CoalgebraLiftOperation.compOperation f g := by
   -- Expose the reconstructed algebra and the underlying composite arrow together.
