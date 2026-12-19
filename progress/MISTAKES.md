@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-19T19:22:26Z
+Updated: 2026-12-19T20:21:35Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -882,3 +882,17 @@ Updated: 2026-12-19T19:22:26Z
     the irrelevant guard, retained only the necessary content replacements, and diffed the results.
     Kind: process/record integrity. Rules 16/19: optional edits must not masquerade as required guards;
     every scripted edit should fail before writing rather than partially applying metadata changes.
+
+148. **Normalized archive mapping repeatedly duplicated plain-root accepted helpers.** The first
+    mapper copied four existing root helpers beneath `src/`; an asserted reuse count exposed it.
+    After deleting exact untracked duplicates, rule order recopied `AlgebraicProp4`; the old/new
+    manifest path diff exposed eleven rather than ten additions. Removed only verified duplicate
+    bytes, retained root originals, and validated nine reused + ten new = 60 sources. Kind: process/
+    path. Rules 16/19/39/132: distinguish plain-root exceptions before canonical `src/TauCeti`
+    mapping, guard duplicate-content equality, and calculate added paths by set difference rather
+    than relying on current directory existence after failed writes.
+
+149. **A multiline queue replacement had a Python string-literal syntax error.** The parser stopped
+    before any record writes. Reissued old and new text as properly quoted one-line strings and
+    checked the complete file diff. Kind: process/record integrity. Rules 16/19/116: rerun syntax and
+    single-occurrence guards before atomic replacement instead of assuming a long literal was parsed.

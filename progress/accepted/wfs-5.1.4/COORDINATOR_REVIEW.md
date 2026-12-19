@@ -1,6 +1,6 @@
 # WFS 5.1.4 scoped reconstruction review
 
-2026-12-19T19:22:26Z
+2026-12-19T20:21:35Z
 
 ## Scope, not recognition
 
@@ -209,7 +209,8 @@ the original comparison vertical arrows. The ordinary consumer checks all of the
 
 Full monad algebra transport, strict vertical round trips, original-cell faithfulness, cell
 reindexing and both inverse laws are proved. This is **conditional comparison infrastructure**, not
-full recognition: direction 1 has not yet supplied the concrete normalized `Q`, `hid`, or `hcomp`.
+full recognition: the concrete normalized `Q` is accepted below, but its raw `hid` and `hcomp`
+remain to be proved before this bridge can be specialized.
 No new comparison premise, AWFS input, cardinal/accessibility assumption or dropped EM law was added.
 
 The coordinator replay used fresh staged copies and built all 24 declared modules in dependency
@@ -229,13 +230,47 @@ db4c185155e19b944dee5cb0e7287a50e3f6a8e1a48740b64d55028cb8150a6c  strict-double-
 Ten of the 24 inputs were already archived; the 14 newly added dependencies and helper/consumer
 sources bring the [manifest](manifest.sha256) to 50 files, all hash-checked. The selected complete
 comparison import closure is **6,416 lines**, so no PR-sized receipt or independent non-stacked
-package is claimed. Direction 1 continues on the concrete normalized composition.
+package is claimed. Direction 1 subsequently supplied `Q`, as recorded next.
+
+## Accepted normalized composition and AWFS (smxuqadle/m1)
+
+`P.topComposition H V U : Prop4.Composition P.identityConnectedData.topRightMonad` is now a complete
+normalized composition from the original accepted `Presentation`. It uses the actual original
+identity and accepted exact-carrier `compositeAlgebra`, transports along the two genuine monad
+isomorphisms, and supplies full `id_comp`, `comp_id`, `assoc`, `vId` and `vCompOn` fields through
+original structured cells, strict-inverse comparisons and complete EM laws. No AWFS, extra
+comparison, presentability, accessibility or cardinal premise is supplied.
+
+`P.topAWFS` applies accepted `Composition.toAlgebraicWFS` only after that composition is built. It
+recovers `topFactorizationData` by `rfl`, recovers the raw right monad exactly, and gives genuine
+monad isomorphisms to the normalized monad and original adjunction monad. The ordinary consumer
+exercises identity and binary operations, both unit laws, associativity, factorization recovery and
+raw monad recovery. Original strict-double recognition and raw `Q.id`/`Q.vcomp` comparisons are not
+claimed from this result alone.
+
+The coordinator independently replayed the exact 19-source closure in dependency order with pinned
+Lean 4.37 and warnings fatal, including all unit and associativity modules, `.olean.server` files and
+an ordinary-import consumer. All 15 axiom reports are exactly propext, Classical.choice and
+Quot.sound; source hashes match before and after. The exact closure is 4,887 lines, and the member's
+new scoped work including consumer is 2,267 lines. Neither subtotal is a PR-sized complete package.
+
+```text
+600b18897e213257152a1f0485ce05f8b6a2d61e38fdaf3043c0d3eb6a5925cd  src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionNormalizedComposition.lean
+6b987a486c113bd15c7f3b3baf344290d32761cf20ecfa3e5a29b52e919eee0b  StrictNormalizedCompositionConsumer.lean
+```
+
+Nine of those 19 sources were already archived; the ten newly archived ones make 60 unique,
+hash-checked Lean files. Independent replay of the separate generic `Prop4.Composition.transport`
+helper also passed with eight permitted axiom reports. `smxuuzpfi` now continues with two Kimi/max
+members on the unconditional final algebra recognition equations and comparable strict coalgebra
+recognition, respectively. No result from that run has been accepted.
 
 ## Exact remaining work and delivery constraints
 
-Both induced algebra and coalgebra compositions are recovered, and the exact strict composite carrier
-is now available. Recognition still needs full normalized Prop4 composition/AWFS transport from the
-original object-identity presentation and the original strict double-category comparison. Prop5
+Both induced algebra and coalgebra compositions are recovered, and exact strict composite carrier
+and normalized composition/AWFS are now available. Recognition still needs the raw forward
+`Q.id`/`Q.vcomp` equations, final algebra strict-double comparison, and the corresponding original
+coalgebra comparison. Prop5
 normalization, the new carrier isomorphism, or a generic monadic equivalence does not discharge those
 interfaces. `smxukvdvg` and `smxupf4l4` have ended with the scoped results documented here; they must
 not be cited as full-recognition runs.

@@ -1,0 +1,24 @@
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.AlgebraOn.transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.AlgebraOn.transport_transport_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.AlgebraOn.transport_symm_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.AlgebraHomOn.transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.VerticalAlgebra.transport_transport_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.VerticalAlgebra.transport_symm_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.CompositionOps.transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.Composition.transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -2375,3 +2375,30 @@ Separately, d1's generic `Prop4.Composition.transport` passed a fresh coordinato
 identity, associativity, source cells and vertical pasting. Its first bare multi-root overlay failed
 to resolve `AlgebraicProp4`; guarded aligned links including `.olean.server` fixed that setup issue.
 The generic bridge is not concrete Q or AWFS recognition. d1 remains active and the full recognition theorem is not claimed.
+
+## Normalized Prop4 composition and AWFS accepted — 2026-12-19T20:21:35Z
+
+`smxuqadle/m1` is accepted for the exact normalized stage. `topComposition` supplies both unit
+laws, associativity, identity/source cells and binary source-cell compatibility from the actual
+original vertical identity/pasting and strict-inverse comparisons, followed by both genuine monad
+isomorphisms. `topAWFS` then applies accepted Prop4 reconstruction. It recovers the normalized
+factorization by `rfl`, raw right monad exactly, and gives genuine isos to the normalized and
+original adjunction monads. No AWFS/comparison-presentability/accessibility premise was added.
+
+Independent replay of the byte-identical staged closure passed all 19 warning-fatal sources,
+`.olean.server` checks and ordinary consumer. All 15 axiom reports contain exactly the three
+permitted foundational axioms; source hashes match before and after. Main SHA is 600b18897e2132,
+consumer 6b987a486c11. Exact closure 4,887 lines; the member's new scoped subtotal 2,267 lines
+including consumer is not a complete PR-sized package. Nine inputs were already archived; ten
+new ones make a checked manifest of 60 unique Lean sources after the path-layout duplicate checks
+recorded in MISTAKES. The separate generic composition transport retains eight permitted reports.
+
+The raw forward comparisons and final original strict double recognition were not supplied by this
+result. `smxuuzpfi` continues with two Kimi/max members: d1 must prove raw Q.id/Q.vcomp equations
+and instantiate strictDoubleIsoOfVerticalLaws, while d2 examines the independent original
+coalgebra strict comparison. No result from that run is accepted yet.
+
+Publication remains a separate transport issue: the accepted comparison checkpoint is still local
+at `4de9e4414c55502a81452da1ecffe6de787be01b`; a third same-head ordinary push attempt, after a
+fresh remote ref check, timed out, and fetch still reports `e53581edad6c`. No force push, renamed
+branch or alternate credentials route was used. No PR/issue/comment was created.
