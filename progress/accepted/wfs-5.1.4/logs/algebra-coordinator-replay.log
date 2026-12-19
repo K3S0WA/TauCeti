@@ -1,0 +1,33 @@
+d23088cd9cbf79f1bb910af866e2207794e887113fcf47167b8e87a1b569b250  .scratch/coordinator-review-smxudbpjw-m1/src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicProp4.lean
+3739e9458b77874c94c5929980f03d7c039ed72ab4e31f3f75bc0161cc2ff2a3  .scratch/coordinator-review-smxudbpjw-m1/src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicProp4Nonvacuity.lean
+d141e6e4623c1ab392860c4ec3c8ed8b629697d81926242edd0ad9dba1fb07f3  .scratch/coordinator-review-smxudbpjw-m1/src/Prop4Consumer.lean
+ae8e10ed2dae139f123cd1c8f1d101f7d8854df0124931d836f66bd335e7f11f  .scratch/coordinator-review-smxudbpjw-m1/src/Prop4Audit.lean
+building TauCeti/CategoryTheory/MorphismProperty/AlgebraicClovenRight.lean
+building TauCeti/CategoryTheory/MorphismProperty/AlgebraicProp4.lean
+building TauCeti/CategoryTheory/MorphismProperty/AlgebraicProp4Nonvacuity.lean
+building Prop4Consumer.lean
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.Composition.toAlgebraicWFS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.Nonvacuity.composition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.Nonvacuity.reconstructed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+building Prop4Audit.lean
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.Composition.comultiplication' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.Composition.distributivity_middle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.Composition.Δ_μ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.Composition.Δ_δ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.Composition.toAlgebraicWFS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

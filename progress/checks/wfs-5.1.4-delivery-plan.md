@@ -55,3 +55,34 @@ does not waive any limit, and generated build products are never included.
 The final independently run PR-shaped verifier must see exactly those committed `TauCeti/` changes,
 not a mixed programme/research tree. Programme records remain separate. A receipt never establishes
 external CI, approval, merge status or compatibility with another unmerged pull request.
+
+
+## Planning update after scoped Prop4 results (2026-12-19T14:19Z)
+
+The two accepted constructions are not one combined recognition branch to be measured naively. They
+must retain separate delivery scopes with their actual dependency closures:
+
+- **algebra backward Prop4 extension:** 1,212-line main plus the independent raw identity-left witness
+  and its required raw factorization/right-cloven interfaces. No supplied AWFS enters as a proof input;
+  further comparison declarations belong in a new module because only 38 lines remain in this file.
+- **coalgebra monad core:** 772-line main and exact raw input interfaces. Its seven §5.1.3 prerequisites
+  are byte-identical to the old full bundle where present in that bundle, but its new main is not an
+  automatically free addition to a 2,945-line §5.1.3 branch. Any core submission needs its actual raw
+  factorization/cloven closure and a suitably small genuine witness, not the maximal combined adapter.
+- **carrier/Prop5 helpers:** 77 + 191 new source lines, independently useful conditional
+  normalization APIs, plus the older conditional `CodomainRecognition` if actually required. Their
+  unresolved concrete-cell presentation/strict-inverse inputs are not hidden assumptions of any broad
+  recognition extension.
+
+Do not combine those scopes with the still-open coalgebra Δ/distributivity, induced-composition or
+strict-monadic transport work into one oversized PR merely because they belong to the same roadmap
+node. Count the full upstream-to-candidate numstat for each candidate before integration, including
+all needed unmerged helpers. A small direct witness may be preferable to importing the entire proof
+bundle used by the richer forward-adapter experiment, provided it really exercises the same theorem.
+
+`smxuhyh7s` was an aborted oversized configuration and is not a contribution. `smxui0kpc` has the
+correct two-member, 400-step/720-minute limits; coalgebra Δ and induced algebra composition are active
+rather than accepted. Strict input transport and the double-category comparison remain separately
+unproved; none of these scoped modules makes WFS 5.1.4 statement checked. Actual packaging will be
+planned from the final mathematical result and checked against current upstream, not inferred by
+summing independent helpers under a hypothetical branch.

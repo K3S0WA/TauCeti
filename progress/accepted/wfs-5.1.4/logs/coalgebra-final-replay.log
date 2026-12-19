@@ -1,0 +1,43 @@
+7e040cd52e737e93241e43ac4b7c4a8cf62b1f88c83daf3d764423dac369b544  .scratch/coordinator-review-smxudbpjw-m2/AlgebraicCoalgebraProp4.lean
+9135a949179425d6ba741bc980c3b4400e793b1b52192fdf523848a53b4545e6  .scratch/coordinator-review-smxudbpjw-m2/Prop4Consumer.lean
+3eb735635ccfb058d3b8a78fd0f1a99ed0ae3ad004674629afbe6cd4b2c4ca16  .scratch/coordinator-review-smxudbpjw-m2/Prop4Audit.lean
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.toComonad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.multiplicationHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.multiplicationHom_counit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.multiplicationHom_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.multiplication' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.left_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.right_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.assocMultiplication' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.toMonad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.ForwardAdapter.vertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.ForwardAdapter.vertical_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.ForwardAdapter.typeZeroMonad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== hashes after full corrected replay ==
+7e040cd52e737e93241e43ac4b7c4a8cf62b1f88c83daf3d764423dac369b544  .scratch/coordinator-review-smxudbpjw-m2/AlgebraicCoalgebraProp4.lean
+9135a949179425d6ba741bc980c3b4400e793b1b52192fdf523848a53b4545e6  .scratch/coordinator-review-smxudbpjw-m2/Prop4Consumer.lean
+3eb735635ccfb058d3b8a78fd0f1a99ed0ae3ad004674629afbe6cd4b2c4ca16  .scratch/coordinator-review-smxudbpjw-m2/Prop4Audit.lean

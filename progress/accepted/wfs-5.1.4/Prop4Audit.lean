@@ -1,0 +1,7 @@
+import TauCeti.CategoryTheory.MorphismProperty.AlgebraicProp4
+
+#print axioms CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.Composition.comultiplication
+#print axioms CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.Composition.distributivity_middle
+#print axioms CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.Composition.Δ_μ
+#print axioms CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.Composition.Δ_δ
+#print axioms CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.Composition.toAlgebraicWFS

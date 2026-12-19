@@ -2173,3 +2173,45 @@ then tried only after those absence checks; it returned a sixth git timeout. The
 404. Thus `pr/algebraic-algebra-double` at `e59d31ca6e2d...` is still prepublish and unlisted despite
 the stale branch listing. Its full passing local receipt and exact head are unchanged. No force push,
 renamed branch, source mutation, extra credentials or PR/comment route was used.
+
+
+## WFS 5.1.4: accepted algebra extension and coalgebra monad core
+
+See [the scoped reconstruction archive](accepted/wfs-5.1.4/COORDINATOR_REVIEW.md) for exact source
+boundaries, hashes and replay logs. `smxudbpjw` ended with two accepted, distinct scopes:
+
+- m1 constructs `Composition.toAlgebraicWFS` from a raw second-factor `RightMonad` and genuine
+  associative/unital/cell-compatible algebra composition over FFD. It derives both comonad laws,
+  Δ and `Δ_point`, `Δ_copoint`, `Δ_μ`, `Δ_δ`, and recovers M.toMonad exactly. It assumes no
+  first-factor comonad or AWFS. The identity-left witness uses only raw factorization/multiplication/
+  composition data. Coordinator replay compiled main/nonvacuity/consumer/audit warning-fatally and
+  all eight axiom lists have exactly propext, Classical.choice and Quot.sound. Final main hash d23088cd.
+- m2 constructs the second-factor monad from `FactorizationComonad` and actual exact-arrow vertical
+  composition/pasting, including μ naturality, both units and associativity. The ordinary forward
+  adapter specializes to Type 0. Independent replay rebuilt all prerequisites plus main/consumer;
+  twelve reports have the same exact allowed axioms. Final main hash 7e040cd.
+
+Coordinator-only namespace and line-width formatting was recompiled and hashed in each case. Final
+main sizes are 1,212 and 772 lines, so new comparison statements must use separate modules and the
+3,000-line total contribution cap must count their real required dependencies. This is not canonical
+source, scoped PR verification, upstream CI, review approval, a PR, or recognition theorem completion.
+
+The remaining algebra obligation is equality of the induced vertical composition with the original
+composition, by the final BG free-extension/uniqueness argument. Strict object-identity monadic input
+transport and double-category comparison remain necessary. Coalgebra still additionally needs its
+central delta/distributivity; its monad core alone is not an AWFS or recognition candidate.
+
+Also coordinator-developed and replayed are the 77-line `AlgebraCarrierIso` and 191-line
+`MonadicIdentityConnectedData` helpers. Their corresponding ordinary consumers print seven and four
+exact allowed-axiom reports. They prove concrete carrier transport and conditional Prop5 cell
+transport, not full recognition; raw-cell and one-sided strict-inverse premises are explicit.
+
+`smxui0kpc` now continues with two Kimi/max members, 400 steps/720 minutes each: coalgebra
+distributivity and induced algebra composition. The accidentally oversized `smxuhyh7s` launch was
+immediately stopped without using its results, then restarted correctly at 2/400/720. These are
+continuations of the same target, not completed target declarations. Relevant receipts are focused
+under accepted/wfs-5.1.4/logs, not CI evidence.
+
+The independent §5.1.3 algebra publication attempt logged earlier is still at six failed ordinary
+same-head transports. No new attempt was made during this reconstruction review. Branch head and
+prepublish receipt are unchanged; `SUBMISSIONS.md` was not amended. There is no PR, issue or comment.

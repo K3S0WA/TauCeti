@@ -1,0 +1,7 @@
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicClovenRight
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicProp4
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicProp4Nonvacuity
+PASS Prop4Consumer
+PASS Prop4Audit
+AXIOM REPORTS OK
+FINAL HASHED REPLAY PASS

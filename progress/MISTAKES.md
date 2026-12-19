@@ -731,3 +731,42 @@ Updated: 2026-12-19T01:13:14Z
     returned zero, and are what is accepted. Kind: process/verification. Rule 16: handle expected diff
     statuses explicitly and check logging variables, while distinguishing a harness defect from both
     candidate failure and evidence that an unchecked command succeeded.
+
+
+125. **Carrier-carrying normalization aliases were initially opaque at the elaboration boundary.**
+    `ofCarrierIso` and its wrappers began as `def`s, leading to carrier projection mismatches and
+    repeated ill-typed transported-arrow goals. Making those carrier-bearing aliases `abbrev`s and
+    keeping actual comparison carriers explicit let the same unit/associativity data reduce by
+    construction. Kind: definition/API. Rules 3/4/16: carrier/computation APIs must be reducible by
+    construction and checked through ordinary downstream imports, not by local unfold-heavy claims.
+126. **Strict-comparison transport via nested equality rewriting was the wrong formulation.**
+    Rewriting whole Algebra objects changed the selected inverse objects too and left HEq/eqToHom
+    obligations. The accepted construction instead takes the EM forgetful image of the strict
+    comparison iso and proves the exact Arrow identity by component inverses/commutativity. Kind:
+    Lean formulation. Rules 3/11/18: isomorphisms of carriers are preferable to fragile dependent
+    elimination; inspect the full target carrier rather than apply another transparent rewrite.
+127. **The first coordinator overlays lost canonical modules and built prerequisites out of order.**
+    Prefixing only a candidate subtree caused namespace resolution to choose missing local output;
+    safe read-only artifacts, including `.olean.server`, and explicit import topological ordering
+    fixed it. Compiler outputs over links were guarded. These were setup failures, not proof failures.
+    Kind: process/verification. Rules 16/17/19: materialize the complete aligned artifact search path
+    and dependency order before evaluating the candidate, and prevent canonical-cache overwrites.
+128. **The focused continuation accidentally used default swarm size again.** `smxuhyh7s` returned
+    eight members/100 steps because explicit numeric limits were omitted. It was immediately stopped
+    without using any work; `smxui0kpc` was checked as exactly two Kimi members, 400 steps, 720 minutes.
+    Kind: process/configuration. Rule 16: inspect every actual start result even after the same mistake
+    has previously been recorded; intended limits in prose do not configure the tool.
+129. **Several replay-only names and harness guards were guessed instead of derived from current inputs.**
+    A namespace formatter used a full namespace not present in the consumer, one output extension was
+    mistyped, an audit applied the wrong namespace qualifier, a repeated `cp -rs` failed on existing
+    links, and one first-pass guard assumed the wrong occurrence count. Attempts stopped without
+    modifying the intended source or being counted as passing replay; the later exact checked copies,
+    logs and fresh coordinator replay supplied actual evidence. Kind: process/path/verification.
+    Rules 16/19/39: derive paths/names and repetition counts from actual current files; read the
+    complete diagnostic and rerun the full guard rather than claim failure or success from intent.
+130. **Submitted reconstruction candidates initially exceeded the 100-column source limit.** Coalgebra
+    namespace lines and several algebra binders/formulas exceeded 100, though focused Lean passed.
+    Coordinator namespace splits or whitespace-only wrapping, followed by full recompile/re-hash and
+    all axiom reports, brought every candidate to ≤100 columns without changing declarations/proofs.
+    Kind: style/process. Rule 16: measure all final source files and rerun byte-pinned checks after
+    formatting; don't infer scoped verification from a zero-output elaboration alone.

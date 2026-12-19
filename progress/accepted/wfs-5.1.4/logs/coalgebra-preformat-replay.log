@@ -1,0 +1,49 @@
+eb1c3dda30fc854c92327670221e45f8dfc2ca7c57f5c2efcd66ca38bfd788ff  .scratch/coordinator-review-smxudbpjw-m2/AlgebraicCoalgebraProp4.lean
+26c4cb0f4a5ba92083684e639ed828eac086a1969d3f0d7e917bb431af136721  .scratch/coordinator-review-smxudbpjw-m2/Prop4Consumer.lean
+b0aa86ee3b4908cb073d5de49274f8624619d47abc48e902d858511d18bc8d37  .scratch/coordinator-review-smxudbpjw-m2/Prop4Audit.lean
+building TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDouble
+building TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoubleCells
+building TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoubleComposition
+building TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoublePasting
+building TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoubleAssembly
+building TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoubleReconstruction
+building TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoubleCategory
+building AlgebraicCoalgebraProp4
+building Prop4Consumer
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.toComonad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.multiplicationHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.multiplicationHom_counit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.multiplicationHom_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.multiplication' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.left_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.right_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.assocMultiplication' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.VerticalComposition.toMonad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.ForwardAdapter.vertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.ForwardAdapter.vertical_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.FactorizationComonad.ForwardAdapter.typeZeroMonad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+completed 9 source/consumer compilations plus axiom audit
