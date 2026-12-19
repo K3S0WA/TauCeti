@@ -1,6 +1,6 @@
 # WFS 5.1.4 scoped reconstruction review
 
-2026-12-19T16:30:10Z
+2026-12-19T18:07:01Z
 
 ## Scope, not recognition
 
@@ -153,17 +153,56 @@ Final hashes:
 39a1111ae4d8b3ed01319fab23747f8683f964c1953e61d2672a14e7dcba88b1  Prop4CoalgebraRoundTripAudit.lean
 ```
 
-This is the coalgebra composition round trip. The strict input transport and recognition comparison
-remains the other active obligation; `smxukvdvg/m1` has so far produced only its normalized
-factorization bridge, not the full concrete-cell/composition transport or full recognition.
+This is the coalgebra composition round trip. The strict concrete-cell, normalized factorization and
+composite carrier development below is a separate result; full normalized composition transport and
+recognition comparison remain open.
+
+## Accepted strict carrier isomorphism and composite algebra (smxupf4l4)
+
+Both independent directions are accepted after coordinator replay. The primary raw-composite
+formulation (`m2`) proves equality of arbitrary raw composites once, applies it to the strict-inverse
+carrier equalities, and identifies the total image of the original vertical pasting by
+`total_precomposite_raw`. Its `precompositeIso` is obtained from the resulting whole-arrow equality.
+Neither its statement nor `precomposite`, `compositeArrow`, their endpoints or any `Presentation`
+premise changed. `compositeAlgebra` uses the accepted `Algebra.ofCarrierIso` and has the exact
+ordinary composite carrier by `rfl`. It uses no `StrictDoubleFunctor.vFunctor` and no elimination of
+inverse-object-dependent equalities.
+
+The alternative structured-arrow proof (`m1`) instead keeps the two strict-inverse `CIso`s, uses
+`Arrow.w` on their components, proves the midpoint pasting equation from `precompose`, and explicitly
+reassociates the three-component equations. It proves the same unchanged `precompositeIso` and
+`compositeAlgebra`, so both are retained as independently checked solutions rather than conflated
+with the earlier abandoned formulation.
+
+Fresh hash-pinned coordinator copies built the accepted carrier helper, Cells, Factorization,
+Composition and each ordinary-import consumer warning-fatal in dependency order. The primary and
+alternative consumers contain respectively 14 and 13 axiom reports, all exactly propext,
+Classical.choice and Quot.sound; the primary checks `total_precomposite_raw` and the exact carrier
+by `rfl`, while the alternative checks the same exact iso/algebra interface. Before/after source
+manifests match. The old HELP outline remains historical evidence and is not part of these sources.
+
+```text
+7712ed61281ed2603bdb94777f1090cf7679f67b59bb429813f270b17ddf3c04  src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionCells.lean
+bea4056fdfafd764772bec462d6e6bbb372e6943d8552ea46238c99a82acc324  src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionFactorization.lean
+a0523c77f4f28f9ef90858900efe022f818c4836fbcb1e457ab32d3f39e3fc2f  src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionComposition.lean
+a4fbd3d70b1e0d99a3cedf684af64380ca11e1ef028795a77d1c73c702656a21  StrictRecognitionConsumer.lean
+8808306a59b4fc2005b6bac006e03eed8d9e205254240334704e4f9c450b53b7  alternatives/structured-arrow/AlgebraicStrictRecognitionComposition.lean
+f0a91ad5d141e23e5e4c4a904e8e7f0a381fb043a76df254e9eca118b2c7a29a  alternatives/structured-arrow/StrictRecognitionConsumer.lean
+```
+
+The [manifest](manifest.sha256) now covers 36 Lean sources and checks cleanly. This scoped recovery
+is not normalized Prop4 composition/AWFS transport or comparison with the original strict double
+category. `smxuqadle` continues with two Kimi/max members at 400 steps/720 minutes on those two
+remaining stages; no result from it has been accepted yet.
+
 ## Exact remaining work and delivery constraints
 
-Both algebra and coalgebra composition are now recovered. Recognition still needs the original
-object-identity strict-monadic input transport and strict double-category comparison. Prop5 normalization or
-a Mathlib monadic equivalence does not discharge those interfaces. `smxuhyh7s` was stopped without
-using results. `smxui0kpc` has ended with its two scoped results. The new continuation `smxukvdvg`
-has two Kimi members at 400 steps/720 minutes on strict recognition transport and
-coalgebra-induced composition; no result from it is accepted yet.
+Both induced algebra and coalgebra compositions are recovered, and the exact strict composite carrier
+is now available. Recognition still needs full normalized Prop4 composition/AWFS transport from the
+original object-identity presentation and the original strict double-category comparison. Prop5
+normalization, the new carrier isomorphism, or a generic monadic equivalence does not discharge those
+interfaces. `smxukvdvg` and `smxupf4l4` have ended with the scoped results documented here; they must
+not be cited as full-recognition runs.
 
 Every new reconstruction/transport source is under 1,250 lines and each line ≤100 characters; the
 algebra main now leaves 38 lines of headroom, so future comparison proofs need separate modules. The

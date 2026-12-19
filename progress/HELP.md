@@ -171,13 +171,14 @@ A future attempt must start from the exact general/coherent transport equations 
 re-run the original full task or treat unchanged code versions as independent solutions.
 
 
-## WFS §5.1.4: strict precomposite carrier transport is blocked
+## WFS §5.1.4: strict precomposite carrier transport — recovered
 
-**Current state: blocked at `precompositeIso`; focused recovery is active.** The Prop4 AWFS
-extensions and both induced-composition round trips are separately accepted, but there is no full
-recognition theorem, no final comparison with the original strict double category, and no canonical
-recognition receipt. Run `smxupf4l4` is attempting two new formulations of the precise hole below.
-This entry does not turn their partial work into a proof.
+**Current state: the carrier-isomorphism block is recovered.** Both `smxupf4l4` solutions were
+accepted after independent coordinator replay. They prove the unchanged `precompositeIso` and the
+exact-carrier `compositeAlgebra` described below. The earlier failed formulations and intentional
+one-hole outline remain as historical recovery evidence. Full normalized Prop4 composition/AWFS
+transport and comparison with the original strict double category are still unproved; there is no
+canonical recognition receipt.
 
 ### What is proved, in mathematical terms
 
@@ -244,6 +245,23 @@ certifies only those exact partial helpers, not full recognition.
 The complete raw error is preserved in the [failure log](checks/wfs-5.1.4-strict-precomposite-failed.log).
 This is a Lean/formulation obstruction, **not a demonstrated counterexample to Bourke–Garner's
 recognition theorem** and not a reason to weaken its premises or conclusions.
+
+### Recovery
+
+The primary accepted solution removes the transported-square obstacle: a generic
+`rawComposite_congr` eliminates equalities only between unrelated ordinary arrows, while
+`total_precomposite_raw` exposes the original vertical pasting using `U.vMap_comp` and `vMap_cast`.
+Applying those results to `inverseCarrier` gives a whole-arrow equality, hence the required `CIso`.
+A second accepted solution retains the two strict-inverse `CIso`s and closes the square with
+`Arrow.w` and explicit midpoint pasting. Both retain the actual original carrier and all strict
+premises, and both construct `compositeAlgebra` using `Algebra.ofCarrierIso`.
+
+The primary 181-line source (`a0523c77…`) and alternative 186-line source (`8808306a…`), their base
+Cells/Factorization modules and ordinary consumers are archived under
+[accepted/wfs-5.1.4](accepted/wfs-5.1.4/COORDINATOR_REVIEW.md). Independent fresh-copy replays gave
+identical before/after hashes, 14 and 13 warning-fatal permitted axiom reports respectively. The
+archive's 36-source manifest checks cleanly. Run `smxuqadle` now targets normalized Prop4 composition
+and final recognition comparison; neither is inferred from this recovery.
 
 
 ## Publication-only block: the algebra half of WFS §5.1.3

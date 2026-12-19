@@ -2323,3 +2323,33 @@ Focused run `smxupf4l4` now has exactly two `moonshotai/kimi-k3.1-pro` members a
 by construction, both on the original strict interface. No result has been accepted. The target is
 queue-marked blocked at this hole with focused recovery active; the next independent eligible target
 is being audited separately. No PR/issue/comment or change to a published pr branch was made.
+
+## Strict composite carrier recovered; next recognition stages — 2026-12-19T18:08:16Z
+
+`smxupf4l4` ended solved for its scoped target after both submissions were coordinator-accepted.
+The primary raw-composite proof uses `rawComposite_congr` only on unrelated ordinary arrows,
+`total_precomposite_raw` on the actual original vertical pasting, and a whole-arrow equality to
+construct the unchanged `precompositeIso`. The alternative structured-arrow proof uses the two
+strict-inverse CIsos, `Arrow.w` and explicit midpoint pasting. Both construct exact-carrier
+`compositeAlgebra` with `Algebra.ofCarrierIso`, without adding a premise or using `vFunctor`.
+
+Independent fresh hash-pinned replay compiled the accepted carrier helper, Cells, Factorization,
+Composition and ordinary consumer warning-fatal for each direction. The primary Composition hash
+is `a0523c77f4f28f9ef90858900efe022f818c4836fbcb1e457ab32d3f39e3fc2f`; the alternative is
+`8808306a59b4fc2005b6bac006e03eed8d9e205254240334704e4f9c450b53b7`. Their ordinary consumers
+contain 14 and 13 reports respectively, each exactly propext, Classical.choice and Quot.sound;
+before/after hashes match. The archive now has 36 Lean sources and its hash manifest passes.
+These are carrier-isomorphism/algebra results, not normalized composition, AWFS formation or full
+recognition.
+
+The follow-on run `smxuqadle` has exactly two Kimi k3.1-pro members at max reasoning, 400 steps
+and 720 minutes, on full normalized Prop4 composition/AWFS transport and original strict
+double-category recognition. They must retain object identity and every full structured law.
+HELP, QUEUE and the accepted coordinator review now distinguish the recovered carrier block from
+those remaining obligations.
+
+Transport is separate. Both ordinary pushes of the preceding blocker-record commit
+`8817ccd72077342b1b95583eb833036ae973ef35` timed out. A connector fetch and public programme ref
+checks still showed `3ba3b1fe256406d67ef59fe960c1a4040c1f60b5`; no force or renamed route was
+used. A fresh public ref check for the algebra branch also returned 404, so that branch remains
+prepublish and unlisted at the same exact local head. No PR/issue/comment was created.

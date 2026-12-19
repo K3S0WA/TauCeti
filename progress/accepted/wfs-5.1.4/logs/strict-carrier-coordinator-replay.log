@@ -1,0 +1,9 @@
+m1 PASS src/StrictRecognitionConsumer.lean
+m1 PASS exact source hashes, warning-fatal builds, 13 permitted axiom reports
+m2 PASS src/AlgebraCarrierIso.lean
+m2 PASS src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionCells.lean
+m2 PASS src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionFactorization.lean
+m2 PASS src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionComposition.lean
+m2 PASS src/StrictRecognitionConsumer.lean
+m2 PASS exact source hashes, warning-fatal builds, 14 permitted axiom reports
+ALL COORDINATOR REPLAYS PASS

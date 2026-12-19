@@ -1,0 +1,31 @@
+'StrictRecognitionConsumer.identityData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictRecognitionConsumer.rawRightMonad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.IdentityConnectedData.rightMonadIsoNormalizedMonad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.rawCodomainCells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Monad.identityConnectedData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.identityConnectedData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Monad.IdentityConnectedData.identityAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.identityAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.precompose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.precomposite_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.precomposite_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.precompositeIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.compositeAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

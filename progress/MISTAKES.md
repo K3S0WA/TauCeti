@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-19T17:45:31Z
+Updated: 2026-12-19T18:08:16Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -844,3 +844,22 @@ Updated: 2026-12-19T17:45:31Z
     changed the link to `HELP.md`; no Lean source was affected. Kind: record integrity/process. Rule 19:
     insertion boundaries must retain replaced headings and every relative link must be resolved from the
     edited file, with a whole-record diff before staging.
+
+142. **The first independent strict-candidate validator rejected intentional axiom output.** All
+    member-1 target modules built warning-fatal, but the harness stopped because the consumer's
+    `#print axioms` output made its log nonempty. Corrected the harness to require empty target-build
+    logs and explicitly parse the consumer's 13/14 reports and completion diagnostics; both candidates
+    then passed with exact hashes and permitted axioms. This was a coordinator guard error, not a
+    candidate failure or an unchecked pass. Kind: process/verification. Rules 16/19: distinguish
+    expected structured output from diagnostics when designing replay predicates.
+
+143. **The record serializer added a blank line after EOF on the next edit.** `git diff --check`
+    caught it in LOG and MISTAKES before staging. Normalized both to exactly one terminal newline.
+    Kind: record integrity/process. Rule 19: use one serializer for record endings and always run the
+    complete whitespace/diff check rather than assuming `rstrip` plus two appended newlines is idempotent.
+
+144. **A draft queue-row replacement encoded the wrong archive path and was rejected by its own guard.**
+    The assertion stopped before any file write. Rebuilt the row using the existing path
+    `progress/accepted/wfs-5.1.4/COORDINATOR_REVIEW.md`, guarded with `Path.is_file`, and verified a
+    single target row. Kind: process/path. Rules 16/19/39: resolve archive paths from existing files
+    rather than literals and do not treat a rejected programmatic edit as an applied update.
