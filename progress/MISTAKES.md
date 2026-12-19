@@ -819,3 +819,13 @@ Updated: 2026-12-19T01:13:14Z
     exact dependency hashes and source integrity checks successfully before the verdict. Kind:
     process/verification. Rules 16/19: diagnose file-oriented guard failures separately from proof
     failures and re-hash the actual final bytes before acceptance.
+
+
+139. **A `programme` push timed out and branch reads initially disagreed.** `github_status` listed the
+    new commit while `github_fetch` and the fork's public ref endpoint still gave the previous head.
+    The public ref was checked before doing anything else. Only then was the same ordinary
+    `programme` push of `86337934481c09694a71b106b6d8d35b20573546` retried without force, a new branch,
+    or a different source head; it succeeded, and a later fetch confirmed that exact oid. Kind:
+    process/transport. Rules 16/19/96: inspect authoritative branch state after an uncertain write;
+    do not blindly repeat or force a target, and distinguish stale/conflicting branch listings from
+    a completed publication.

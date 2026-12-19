@@ -2285,3 +2285,18 @@ This is a genuine coalgebra-composition round trip, not recognition of an arbitr
 comonadic/concrete double category. m1 has currently supplied a normalized factorization bridge only,
 not the original concrete cells or actual composition transport. That is the remaining main theorem
 step. The archive is at accepted/wfs-5.1.4/COORDINATOR_REVIEW.md and now includes 30 source files.
+
+
+## Transport verification for the coalgebra-composition checkpoint
+
+The first push of `86337934481c09694a71b106b6d8d35b20573546` timed out. `github_status` then listed
+that head, but `github_fetch` and the public fork ref endpoint still reported `3bce88d0`. After
+checking that public ref, a normal retry of exactly the same programme branch/commit succeeded; a
+subsequent fetch confirmed `86337934481c09694a71b106b6d8d35b20573546`. No force push, renamed branch,
+changed source or new PR/issue/comment was used. The timeout did not alter any mathematical receipt.
+
+Current strict-recognition status is unchanged: `smxukvdvg/m2` proves the complete coalgebra
+composition round trip, while `smxukvdvg/m1` currently has only the normalized factorization bridge
+(`logs/AlgebraicStrictRecognitionFactorization.log`). It has not established the original concrete
+horizontal/source cells or the actual composition on full normalized algebras, nor supplied the
+resulting double-category comparison. Full WFS 5.1.4 recognition remains open.
