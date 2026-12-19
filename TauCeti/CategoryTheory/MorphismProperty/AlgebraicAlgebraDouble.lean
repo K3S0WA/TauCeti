@@ -421,7 +421,7 @@ variable {A} {g : Arrow C}
       rw [multiplication_right, rFun_map_right, hr]
 
 /-- The algebra constructor recomputes the original coherent lifting operation. -/
-@[simp] theorem toAlgebra_lift (op : CoalgebraLiftOperation A g) (hop : op.IsCoherent)
+theorem toAlgebra_lift (op : CoalgebraLiftOperation A g) (hop : op.IsCoherent)
     {f : Arrow C} (k : CoalgebraOn A f) (square : f ⟶ g) :
     (ofAlgebra (op.toAlgebra hop)).lift k square = op.lift k square := by
   let θ := k.cofreeHom square
@@ -451,7 +451,7 @@ end CoalgebraLiftOperation
     (freeAlgebraHom A a square).square = A.fact.rFun.map square ≫ a.str := rfl
 
 /-- Precomposing the universal free-algebra morphism with the point recovers the input square. -/
-@[simp] lemma freeAlgebraHom_point {f g : Arrow C} (a : AlgebraOn A g) (square : f ⟶ g) :
+lemma freeAlgebraHom_point {f g : Arrow C} (a : AlgebraOn A g) (square : f ⟶ g) :
     A.fact.point.app f ≫ (freeAlgebraHom A a square).square = square := by
   change A.fact.point.app f ≫ (A.fact.rFun.map square ≫ a.str) = square
   rw [← Category.assoc, ← A.fact.point.naturality square, Category.assoc, a.unit]
@@ -476,7 +476,7 @@ lemma ofAlgebra_naturality_right {a : AlgebraOn A g} {b : AlgebraOn A g'}
   rw [← h]
 
 /-- The lift from a first factor to the free algebra on that first factor is comultiplication. -/
-@[simp] lemma freeOn_point_lift (f : Arrow C) :
+lemma freeOn_point_lift (f : Arrow C) :
     (ofAlgebra (freeAlgebraOn A (A.fact.lFun.obj f))).lift (cofreeCoalgebraOn A f)
       (A.fact.point.app (A.fact.lFun.obj f)) = (A.δ.app f).right := by
   let s : A.fact.Z.obj f ⟶ (A.fact.rFun.obj (A.fact.lFun.obj f)).left :=
@@ -517,7 +517,7 @@ lemma freeOn_isCoherent_point (f : Arrow C) :
   exact h
 
 /-- The multiplication square is natural in the universal free-algebra morphism. -/
-@[simp] lemma multiplicationSquare_freeAlgebraHom {f g : Arrow C} (a : AlgebraOn A g)
+lemma multiplicationSquare_freeAlgebraHom {f g : Arrow C} (a : AlgebraOn A g)
     (square : A.fact.lFun.obj f ⟶ g) :
     (ofAlgebra (freeAlgebraOn A (A.fact.lFun.obj f))).multiplicationSquare f
         (A.fact.point.app (A.fact.lFun.obj f)) ≫ (freeAlgebraHom A a square).square =

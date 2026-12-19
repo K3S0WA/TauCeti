@@ -196,7 +196,7 @@ theorem isCoherent_compOperation (f : VerticalAlgebra A X Y) (g : VerticalAlgebr
   (compOperation f g).toAlgebra (isCoherent_compOperation f g)
 
 /-- The canonical lifting operation of the reconstructed composite is the composite operation. -/
-@[simp] theorem ofAlgebra_compAlgebra :
+theorem ofAlgebra_compAlgebra :
     ofAlgebra (compAlgebra f g) = compOperation f g := by
   apply ext
   intro q k square

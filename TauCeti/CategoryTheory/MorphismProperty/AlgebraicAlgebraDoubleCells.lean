@@ -58,7 +58,7 @@ variable {g g' : Arrow C}
 operations. No coherence assumption is needed: canonical operations come from full
 algebras, and compatibility at the canonical self squares recovers the structure
 square equation. -/
-@[expose] def of_lift (a : AlgebraOn A g) (b : AlgebraOn A g') (square : g ⟶ g')
+@[expose] def ofLift (a : AlgebraOn A g) (b : AlgebraOn A g') (square : g ⟶ g')
     (h : ∀ {f : Arrow C} (k : CoalgebraOn A f) (σ : f ⟶ g),
       (CoalgebraLiftOperation.ofAlgebra a).lift k σ ≫ square.left =
         (CoalgebraLiftOperation.ofAlgebra b).lift k (σ ≫ square)) :
@@ -118,10 +118,10 @@ variable {a b c d : C} {p : a ⟶ b} {q : c ⟶ d}
 @[simp] lemma toAlgebraHomOn_square (α : AlgebraCell A p q l r) :
     α.toAlgebraHomOn.square = α.square := rfl
 
-@[simp] lemma toAlgebraHomOn_left (α : AlgebraCell A p q l r) :
+lemma toAlgebraHomOn_left (α : AlgebraCell A p q l r) :
     α.toAlgebraHomOn.square.left = p := α.left
 
-@[simp] lemma toAlgebraHomOn_right (α : AlgebraCell A p q l r) :
+lemma toAlgebraHomOn_right (α : AlgebraCell A p q l r) :
     α.toAlgebraHomOn.square.right = q := α.right
 
 /-- The ordinary commutative-square equation, in top/right = left/bottom order. -/
@@ -134,7 +134,7 @@ lemma w (α : AlgebraCell A p q l r) : p ≫ r.hom = l.hom ≫ q := by
 abbrev toCommSq (α : AlgebraCell A p q l r) : CommSq p l.hom r.hom q where
   w := α.w
 
-@[simp] lemma toCommSq_w (α : AlgebraCell A p q l r) : α.toCommSq.w = α.w := rfl
+lemma toCommSq_w (α : AlgebraCell A p q l r) : α.toCommSq.w = α.w := rfl
 
 /-- Two algebra cells with the same underlying arrow square are equal. -/
 @[ext] theorem ext {α β : AlgebraCell A p q l r} (h : α.square = β.square) : α = β := by
@@ -282,7 +282,7 @@ lemma compFirstSquare_vComp {x : Arrow C} (k : CoalgebraOn A x)
 composite lifting operations and applies canonical-lift naturality in each cell. -/
 @[expose] def vCompAlgebraHom :
     AlgebraHomOn A (l.comp n).algebra (m.comp t).algebra :=
-  AlgebraHomOn.of_lift A (l.comp n).algebra (m.comp t).algebra (vCompSquare A α β) (by
+  AlgebraHomOn.ofLift A (l.comp n).algebra (m.comp t).algebra (vCompSquare A α β) (by
     intro x k square
     rw [vCompSquare_left]
     calc
