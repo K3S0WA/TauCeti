@@ -41,7 +41,7 @@ all four cell-preservation equations, including their strict boundary casts. -/
     (fun α ↦ α.toCommSq)
 
 /-- On an algebra cell, the forgetful functor computes to its original commutative square. -/
-@[simp] theorem forgetful_cellEquiv
+theorem forgetful_cellEquiv
     {a b c d : C} {p : a ⟶ b} {q : c ⟶ d}
     {l : VerticalAlgebra A a c} {r : VerticalAlgebra A b d} (α : AlgebraCell A p q l r) :
     commutativeSquares.cellEquiv p q l.hom r.hom ((forgetful A).map α) = α.toCommSq :=
