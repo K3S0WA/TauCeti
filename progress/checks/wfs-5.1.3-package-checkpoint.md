@@ -14,10 +14,10 @@ listed `pr/` branch is changed or depended on.
 - **Algebra**: `pr/algebraic-algebra-double` locally at `e59d31ca6e2d6210c79f7c9636df84de68dc8d05`,
   13 files, 2,999 additions. Verified `ALL LOCAL CHECKS PASS` at that exact head: build 65s,
   test 50s, lint 201s, 648 declarations, zero axiom violations, 75,370 module-system declarations.
-  FOUR publication attempts, including the connector's explicit new-branch lease, returned `github_unavailable: the platform's git did not finish in time`.
+  FIVE publication attempts, including the connector's explicit new-branch lease and a later normal retry, returned `github_unavailable: the platform's git did not finish in time`.
   The connector and fork public API both reported the branch absent after the first attempt.
   Therefore the branch is **not yet listed in SUBMISSIONS.md**, not claimed published, and its receipt
-  is filed as `checks/algebra-double-{receipt-prepublish.json,verify-prepublish.log}` pending a checked remote result. All four attempts were followed by a public API check and the
+  is filed as `checks/algebra-double-{receipt-prepublish.json,verify-prepublish.log}` pending a checked remote result. All five attempts were followed by a public API check and the
   branch remained absent. A further attempt must use this exact head and must recheck first;
   it may use the connector's explicit new-branch lease only while that absence remains confirmed.
 

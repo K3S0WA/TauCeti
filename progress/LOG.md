@@ -2140,3 +2140,6 @@ the documented new-branch lease also timed out on the fourth attempt, with the f
 returning 404 immediately afterward. No additional force or credentials route is used. The receipt
 is prepublish evidence, not an external result. The next queued recognition proof is nevertheless
 started, and no turn-ending stop follows without a scheduled reminder.
+Checked publication at 54e2cc4af: programme push SUCCEEDED. A normal retry of the exact algebra
+head subsequently returned a fifth platform/git timeout; the fork branch is still absent. The
+proof/receipt is unchanged; this remains transport only, not a mathematical blocker.

@@ -178,7 +178,7 @@ complete double-category construction already accepted and archived at `83a575e2
 The algebra branch at `e59d31ca6e2d6210c79f7c9636df84de68dc8d05` has a complete scoped receipt
 (`ALL LOCAL CHECKS PASS`, build 65s, test 50s, lint 201s, 648 declarations, zero axiom violations).
 It starts from upstream `9c8134debbbd`, contains only `TauCeti/`, and has 2,999 additions.
-Four connector `github_push` attempts at that exact new branch/head returned `github_unavailable:
+Five connector `github_push` attempts at that exact new branch/head returned `github_unavailable:
 the platform's git did not finish in time`; subsequent public fork branch API reads still returned
 404, so there is no remote publication or immutable-submission acceptance to claim yet. The precise
 local receipt is `checks/algebra-double-receipt-prepublish.json`, and the log is
@@ -191,3 +191,5 @@ its attempt is counted among the four. Do not keep blindly retrying or escalate 
 has appeared meanwhile, verify that its exact oid is `e59d31ca6e2d…` and then finalize the receipt
 and SUBMISSIONS record rather than issuing another push. This is a publication/transport checkpoint,
 not a HELP request for a better proof or a statement change. The mathematical target is complete.
+
+A later normal push attempt, after successful programme publication had rechecked the transport, also timed out; public API still reported no branch. Total attempts: five. No source or remote claim was changed.
