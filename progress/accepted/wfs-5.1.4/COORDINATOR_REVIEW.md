@@ -1,6 +1,6 @@
 # WFS 5.1.4 scoped reconstruction review
 
-Updated: 2026-12-19T15:16:27Z
+Updated: 2026-12-19T15:36:02Z
 
 ## Scope, not recognition
 
@@ -11,7 +11,7 @@ approval follows from this archive. The existing §5.1.3 branches and receipts a
 extension; m2 proves the coalgebra second-factor monad core. Neither individually proves recognition.
 An accidental oversized continuation `smxuhyh7s` was stopped without using results. Its replacement
 `smxui0kpc` has two Kimi members at 400 steps/720 minutes, on coalgebra distributivity and the induced
-algebra composition round trip. Coalgebra Δ is accepted; induced algebra composition remains active.
+algebra composition round trip. Coalgebra Δ and induced algebra composition are both accepted; strict recognition transport remains open.
 
 ## Algebra reconstruction accepted
 
@@ -20,7 +20,8 @@ composition over a fixed factorization and constructs `Composition.toAlgebraicWF
 comonad laws, Δ, `Δ_point`, `Δ_copoint`, `Δ_μ`, and `Δ_δ`. It requires no first-factor comonad or AWFS
 input, exposes fact/δ/Δ, and recovers exactly M.toMonad. The identity-left nonvacuity file builds this
 input only from raw factorization, multiplication and actual composition laws, not supplied AWFS data.
-The remaining induced-composition round trip and original strict-monadic input transport are open.
+The induced algebra composition is now accepted below. Original object-identity strict-monadic input
+transport and the coalgebra comparison remain open.
 
 Coordinator replay under pinned Lean 4.37, warnings fatal, compiled `AlgebraicClovenRight`, the
 1,212-line main, nonvacuity and ordinary consumer/audit. Eight axiom lists are exactly propext,
@@ -95,15 +96,43 @@ line was wrapped after the replay. Final hashes:
 e76598366972219d8f5ce7077169321c1dc4ba6ec3a208702a1c42fe87090e3d  DistributivityAudit.lean
 ```
 
+## Accepted induced algebra composition (smxui0kpc/m2)
+
+`AlgebraicAlgebraReconstruction.lean` proves the generic BG (2.11) free-composite square with actual
+coherent lifting. From that lemma, `AlgebraicProp4RoundTrip.lean` proves the final Prop4 comparison:
+`inducedCompAlgebra_eq_input`, `inducedVerticalComposition_eq_input`, actual two-stage lifting equality
+`ofAlgebra_input_comp`, and `inducedCompositionOps_eq_input` with its nullary/binary component lemmas.
+The common comparison square has unit adjunct the identity square, so free-algebra uniqueness gives
+both full algebra structures without erasing unit or associativity.
+
+This is a real composition round trip for arbitrary accepted input `D : Composition M`, not equality
+only of underlying arrows or monads. The consumer exercises generic free-composite maps, both pastings,
+indexed-algebra equality, two-stage selected lifting, identity composition, operation-package equality,
+and explicit Bool-to-PUnit and PUnit-identity algebras. Original strict-monadic transport and the
+resulting double-category comparison remain open; coalgebra composition recovery is separately open.
+
+The coordinator replay compiled precisely the nine required modules: right-cloven implementation,
+algebra data, composition, laws and cells, generic free-composite square, backward Prop4, round trip,
+and its raw nonvacuity input. Every axiom report is exactly propext, Classical.choice and Quot.sound.
+It uses no forbidden placeholders, and each new line is at most 100 characters. A mistaken first replay
+whose input directory included discarded Probe files is not counted; the target-only replay passed.
+
+```text
+f59995e52a3e24756c105bb56c9537ebe374855ea8cc934e8f154ee813050662  AlgebraicProp4RoundTrip.lean
+dfcd6f7249c13ecdeb8f65fd578d89fb7b0bfa7942e9a70279740e1fffe5371d  AlgebraicAlgebraReconstruction.lean
+ae751c5d8d24d39c028729989f9ec791f913aec46b5fc8a71fe4d1bb90afb9c3  Prop4RoundTripConsumer.lean
+efe7aa0b36bd44cf70089f613a37f42b829499577d4183b613564343802f39ca  Prop4RoundTripAudit.lean
+```
+
 ## Exact remaining work and delivery constraints
 
-The central remaining algebra result is equality of the induced vertical composition with the original
-input, by the last BG free-extension/universality argument, not just equality of μ. Recognition of the
-original object-identity strict-monadic double category additionally needs strict input transport and
-a double-category comparison. Prop5 normalization or a Mathlib monadic equivalence does not discharge
-those interfaces. Coalgebra Δ is now proved, but coalgebra composition recovery and original strict input transport
-remain separate unproved obligations. `smxui0kpc` still has induced algebra composition in progress;
-strict input transport and dual comparison require subsequent verified evidence.
+The AWFS extensions and the induced algebra composition do not complete recognition. Remaining are:
+input transport from the original object-identity strict-monadic double category, comparison of its
+strict double category with the reconstruction, and coalgebra composition recovery. Prop5 normalization or
+a Mathlib monadic equivalence does not discharge those interfaces. `smxuhyh7s` was stopped without
+using results. `smxui0kpc` has ended with its two scoped results. The new continuation `smxukvdvg`
+has two Kimi members at 400 steps/720 minutes on strict recognition transport and
+coalgebra-induced composition; no result from it is accepted yet.
 
 Every new reconstruction/transport source is under 1,250 lines and each line ≤100 characters; the
 algebra main now leaves 38 lines of headroom, so future comparison proofs need separate modules. The

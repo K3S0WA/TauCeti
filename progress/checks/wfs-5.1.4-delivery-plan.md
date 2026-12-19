@@ -104,3 +104,23 @@ an import-source scope calculation, not actual base-to-candidate added-line nums
 Before any packaging, verify that the chosen helper preserves every full coalgebra law and raw input
 class, count its precise final diff and dependencies against upstream, and rerun the scoped verifier.
 Do not shrink the theorem to fit an example, nor use the 6,194-line graph as a recognized target.
+
+
+## Additional round-trip modules are separate delivery work
+
+`AlgebraicProp4RoundTrip` (520 lines) and `AlgebraicAlgebraReconstruction` (210 lines) are independently
+compiled new mathematical work, not an incidental extension of the earlier algebra AWFS extension or
+a zero-cost appendage to a stale branch. They give actual induced algebra structure and operation
+comparisons; the concrete Bool-to-PUnit/identity consumers support them. If submitted, their current
+actual base-to-head dependency set must be counted and the proof split must not rely on either pending
+Prop4 branch landing elsewhere.
+
+The seven-module/2,419-line coalgebra raw-theorem scope excludes these round-trip modules; do not infer
+its final package closure by adding 730 lines to that figure. Any joint delivery requires a fresh
+count and a separate direct proof-sized witness. The full 6,194-line rich coalgebra adapter is still
+outside the cap. A small genuine witness for the raw coalgebra result has not been selected yet.
+
+`smxukvdvg` is now focused on strict recognition transport and coalgebra-induced composition with two
+members at 400 steps/720 minutes. The AWFS extensions plus induced algebra comparison are not the
+whole theorem. No recognition receipt or PR should be inferred until the input presentation, its
+strict comparison and the coalgebra round trip are all independently checked.

@@ -1,0 +1,38 @@
+building TauCeti.CategoryTheory.MorphismProperty.AlgebraicClovenRight
+building TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDouble
+building TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraComposition
+building TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraLaws
+building TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleCells
+building TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraReconstruction
+building TauCeti.CategoryTheory.MorphismProperty.AlgebraicProp4
+building TauCeti.CategoryTheory.MorphismProperty.AlgebraicProp4RoundTrip
+building TauCeti.CategoryTheory.MorphismProperty.AlgebraicProp4Nonvacuity
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Reconstruction.freeCompositeDeltaHomOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Reconstruction.freeAlgebraHom_freeComposite_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.RoundTrip.originalComparisonHomOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.RoundTrip.forwardComparisonHomOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.RoundTrip.inducedCompAlgebra_eq_input' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.RoundTrip.inducedVerticalComposition_eq_input' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.RoundTrip.ofAlgebra_input_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.Prop4.RoundTrip.inducedCompositionOps_eq_input' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== final hashes ==
+f59995e52a3e24756c105bb56c9537ebe374855ea8cc934e8f154ee813050662  .scratch/coordinator-review-smxui0kpc-m2/src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicProp4RoundTrip.lean
+dfcd6f7249c13ecdeb8f65fd578d89fb7b0bfa7942e9a70279740e1fffe5371d  .scratch/coordinator-review-smxui0kpc-m2/src/TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraReconstruction.lean
+ae751c5d8d24d39c028729989f9ec791f913aec46b5fc8a71fe4d1bb90afb9c3  .scratch/coordinator-review-smxui0kpc-m2/Prop4RoundTripConsumer.lean
+efe7aa0b36bd44cf70089f613a37f42b829499577d4183b613564343802f39ca  .scratch/coordinator-review-smxui0kpc-m2/Prop4RoundTripAudit.lean

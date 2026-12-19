@@ -2240,3 +2240,27 @@ one submission. A meaningful small direct witness is therefore preferred for tha
 bundling the full adapter. This is a current-import scope computation, not an upstream-to-head added
 line numstat or a verifier receipt. Actual package numstat still has to be checked if that standalone
 helper is selected, and any new direct witness must be proved and replayed before publication.
+
+
+## Induced algebra composition round trip accepted
+
+`smxui0kpc/m2` is accepted after targeted coordinator replay. Its generic 210-line
+`AlgebraicAlgebraReconstruction.lean` proves the BG (2.11) free-composite map from actual coherent
+lifting. The 520-line `AlgebraicProp4RoundTrip.lean` then proves exact-arrow algebra equality,
+indexed `inducedVerticalComposition_eq_input`, actual two-stage lifting equality
+`ofAlgebra_input_comp`, and `inducedCompositionOps_eq_input`, with the corresponding identity/binary
+component lemmas. These are real composition/operation equalities through common-free-square
+universality with identity unit adjunct, not just recovery of the monad.
+
+The replay used precisely nine relevant modules and consumed the concrete Bool-to-PUnit and identity
+algebra witnesses. All eight axiom reports contain exactly propext, Classical.choice and Quot.sound.
+An accidental initial inclusion of discarded Probe inputs is not used; replay was restricted to the
+submitted modules. Every main line is ≤100 characters, and each file is below 1,250 lines.
+Final hashes: f59995e5 (round trip), dfcd6f72 (generic), ae751c5d (consumer), efe7aa0b (audit).
+See [the updated archive](accepted/wfs-5.1.4/COORDINATOR_REVIEW.md), now with 27 hash-checked sources.
+
+Together with accepted coalgebra Δ, this completes substantial backward Prop4 work but not original
+recognition. The remaining obligations are strict object-identity input transport and double-category
+comparison, and coalgebra composition recovery. `smxukvdvg` has two Kimi/max members at
+400 steps/720 minutes for those precise tasks, and no result from it is accepted yet. The old
+`smxuhyh7s` default-size launch was stopped unused, and no PR was opened by this work.

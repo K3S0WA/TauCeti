@@ -789,3 +789,24 @@ Updated: 2026-12-19T01:13:14Z
     produced a clean 125-line consumer and final hash; no declaration or equation was altered.
     Kind: style/process. Rule 16: format only after the source check, then repeat the exact guarded
     replay and integrity metrics instead of claiming the rejected source passed.
+
+
+134. **The first round-trip replay included discarded Probe files.** Copying the entire workspace
+    caused `Probe5.lean` to fail despite the actual candidate being independent. A targeted replay
+    excluded those probes and compiled exactly nine imported modules plus the consumer/audit, with
+    all eight axiom reports clean. Kind: process/verification. Rules 1/16/17/19: derive the input
+    set from the target imports rather than treating every file in a member workspace as proof.
+135. **A harness guard demanded unsupported adjacency of target modules.** It rejected a valid
+    topological order before Lean ran, mistaking a bookkeeping preference for a dependency violation.
+    The traversal's dependency-first rule already guarantees imports precede consumers. Correcting the
+    guard, not the candidate, gave the intended nine-module replay. Kind: process/check parsing.
+    Rules 16/19: validation must encode the actual dependency property, not an arbitrary position.
+136. **The first coalgebra cap note counted eleven modules instead of the actual seven.** The line
+    total 2,419 was independently confirmed from exact dependency resolution; the extra number was a
+    scope-summary error. It was corrected before records were committed. The separate rich consumer
+    remains 6,194 lines and is not being bundled. Kind: process/numerical verification. Rules 16/19/94:
+    independently check both the file set and its sum rather than only one range calculation.
+137. **A prose replacement duplicated "Recognition of the" and removed the `Updated:` prefix.**
+    Readback caught it before commit. The skip-list replacement was replaced by a precise paragraph
+    and the prefix restored. No Lean source changed. Kind: record integrity. Rule 19 (and entry 28):
+    inspect the whole modified record, rather than declare an unvalidated substring edit successful.
