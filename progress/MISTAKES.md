@@ -691,3 +691,9 @@ Updated: 2026-12-19T01:13:14Z
     are safer than repeated hand-written lists for these evidence records. Kind: process/path. Rules
     16/19/39/117: inventory the intended existing audit files, assert required entries and only then stage;
     don't treat a rejected path typo as a source failure or commit indication.
+119. **The coordinator ended its turn after the accepted §5.1.3 integration report.** It treated the
+    solved swarm and report as completion instead of pushing durable evidence, scheduling the next
+    queue target immediately, and leaving a scheduled reminder if a turn nevertheless ended. No
+    workflow instruction required that stopping point. Kind: process/continuity. Rule 1 and the new
+    opening RULES line: accepted mathematical results and receipts are a milestone, not a stop;
+    commit/push, then select the next eligible queue item in the same turn.

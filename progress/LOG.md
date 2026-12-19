@@ -2088,3 +2088,27 @@ badge for MC. Source correspondence remains a coordinator inspection plus formal
 itching cofree source and any newly minted AWFS/algebra conditions must remain free of new WFS,
 accessibility, cardinal, local-presentability or imported global-instantiation assumptions. Fifteen old
 listed `pr/` branches are still unmodified and no pull request was opened.
+
+## WFS §5.1.3 proof bundle complete; durable backup before independent contribution packaging
+
+The recovery run `smxto9tg2` accepted the cofree/component audit, arbitrary composite
+general-and-self coherence with reconstructed full coalgebra, and both reconstruction round trips
+plus vertical law helpers. Integration run `smxtrqfn9` then accepted both indexed structured
+vertical categories, both strict double categories, both unconditional original-CommSq forgetful
+strict double functors, and the final mathematical source-fidelity/joint-consumer audit. The exact
+bundle's coordinator replay passed all 19 target/audit builds with warning-fatal Lean 4.37 and 8+17
+axiom reports, each exactly propext/Classical.choice/Quot.sound. Corrected joint consumer is SHA256
+`2cd90da10d60da6f22385085ef54fff0a3e4818cc375429cc474af4972658649`, with both functors and an
+anonymous negative-control example, not the duplicate public alias or earlier coalgebra omission.
+
+Durable sources, manifests, independent reports, verification script and exact raw logs are now in
+`progress/accepted/wfs-5.1.3/`. That archive itself also replayed 19/19 checks successfully. An
+initial archive-script only failure placed UnderlyingSquares after its coalgebra-forgetful consumer;
+the retained failed log is not counted as a mathematical regression, and the dependency-ordered
+second run succeeded. These are scoped focused local replay receipts, not canonical PR receipts or
+external CI. Next: two independent, non-stacked §5.1.3 coalgebra and algebra submission branches at
+current upstream, each fully verified under usual rules; neither branch may require the other.
+Existing fifteen listed pr/ branches remain immutable. The queue record is advanced from stale
+recovery/partial status to statement-checked proof bundle with packaging pending. The corrected
+RULES opening requires immediate continuation, with a scheduled reminder before any unavoidable
+turn end. The old continuation failure is now Mistakes entry 119.

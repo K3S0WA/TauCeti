@@ -1,0 +1,40 @@
+PASS TauCeti.CategoryTheory.MorphismProperty.Cloven
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDouble
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoubleComposition
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoubleReconstruction
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoubleCells
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoublePasting
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoubleAssembly
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoubleCategory
+PASS TauCeti.CategoryTheory.DoubleCategory.UnderlyingSquares
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoubleForgetful
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDouble
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraComposition
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraLaws
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleCells
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleCategory
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleForgetful
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicDoubleGlobalChecks
+PASS SourceFidelityProjections
+PASS GlobalWitnessAxioms
+PASS 8 axiom reports in SourceFidelityProjections
+PASS 17 axiom reports in GlobalWitnessAxioms
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraComposition.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraDouble.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraDoubleCategory.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraDoubleCells.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraDoubleForgetful.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraLaws.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDouble.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDoubleAssembly.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDoubleCategory.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDoubleCells.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDoubleComposition.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDoubleForgetful.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDoublePasting.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDoubleReconstruction.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicDoubleGlobalChecks.lean: OK
+TauCeti/CategoryTheory/DoubleCategory/UnderlyingSquares.lean: OK
+audit/GlobalWitnessAxioms.lean: OK
+audit/SourceFidelityProjections.lean: OK
+ALL 19 FOCUSED REPLAY CHECKS PASS — local evidence only, not a PR receipt.

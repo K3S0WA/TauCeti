@@ -1,0 +1,65 @@
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDouble.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDoubleComposition.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDoubleReconstruction.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDoubleCells.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDoublePasting.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDoubleAssembly.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDoubleCategory.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraDoubleForgetful.lean: OK
+TauCeti/CategoryTheory/DoubleCategory/UnderlyingSquares.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraDouble.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraComposition.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraLaws.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraDoubleCells.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraDoubleCategory.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraDoubleForgetful.lean: OK
+TauCeti/CategoryTheory/MorphismProperty/AlgebraicDoubleGlobalChecks.lean: OK
+audit/SourceFidelityProjections.lean: OK
+audit/GlobalWitnessAxioms.lean: OK
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/TauCeti/CategoryTheory/MorphismProperty/Cloven.lean: OK
+PASS TauCeti.CategoryTheory.MorphismProperty.Cloven
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDouble
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoubleComposition
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoubleReconstruction
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoubleCells
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoublePasting
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoubleAssembly
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoubleCategory
+PASS TauCeti.CategoryTheory.DoubleCategory.UnderlyingSquares
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraDoubleForgetful
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDouble
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraComposition
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraLaws
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleCells
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleCategory
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleForgetful
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicDoubleGlobalChecks
+PASS SourceFidelityProjections
+PASS GlobalWitnessAxioms
+CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.verticalCategory: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.doubleCategory: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.forgetful: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.Cell.vComp: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.verticalCategory: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.doubleCategory: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.forgetful: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.AlgebraCell.vComp: ['Classical.choice', 'Quot.sound', 'propext']
+VALIDATED 8 reports in SourceFidelityProjections
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebra: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebraComposite: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebra: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraComposite: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebraCell: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebraHorizontalPasting: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolIdentityCoalgebraCell: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebraVerticalPasting: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraCell: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraHorizontalPasting: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolIdentityAlgebraCell: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraVerticalPasting: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebraComposite_hom: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebra_hom: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraComposite_hom: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraComposite_hom_false: ['Classical.choice', 'Quot.sound', 'propext']
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraComposite_hom_true: ['Classical.choice', 'Quot.sound', 'propext']
+VALIDATED 17 reports in GlobalWitnessAxioms

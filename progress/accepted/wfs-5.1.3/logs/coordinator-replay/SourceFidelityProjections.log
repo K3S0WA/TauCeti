@@ -1,0 +1,55 @@
+@[instance_reducible, expose] def CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.verticalCategory.{v, u} : {C :
+    Type u} →
+  [inst : Category.{v, u} C] → {L R : MorphismProperty C} → L.AlgebraicWFS R → Category.{v, u} C :=
+fun {C} [Category.{v, u} C] {L R} A => CoalgebraArrow.verticalCategoryOf A ⋯ ⋯ ⋯ ⋯
+@[expose] def CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.doubleCategory.{v, u} : {C : Type u} →
+  [inst : Category.{v, u} C] →
+    {L R : MorphismProperty C} →
+      (A : L.AlgebraicWFS R) → StrictDoubleCategory C inferInstance (CoalgebraArrow.verticalCategory A) :=
+fun {C} [Category.{v, u} C] {L R} A => CoalgebraArrow.doubleCategoryOf A ⋯ ⋯ ⋯ ⋯ ⋯
+@[expose] def CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.forgetful.{v, u} : {C : Type u} →
+  [inst : Category.{v, u} C] →
+    {L R : MorphismProperty C} →
+      (A : L.AlgebraicWFS R) → StrictDoubleFunctor (CoalgebraArrow.doubleCategory A) (commutativeSquares C) :=
+fun {C} [Category.{v, u} C] {L R} A =>
+  StrictDoubleFunctor.ofUnderlyingSquares (CoalgebraArrow.doubleCategory A) (fun {a b} f => f.hom) ⋯ ⋯ ⋯
+@[instance_reducible, expose] def CategoryTheory.MorphismProperty.AlgebraicWFS.verticalCategory.{v, u} : {C : Type u} →
+  [inst : Category.{v, u} C] → {L R : MorphismProperty C} → L.AlgebraicWFS R → Category.{v, u} C :=
+fun {C} [Category.{v, u} C] {L R} A =>
+  let __CategoryStruct := A.verticalCategoryStruct;
+  { toCategoryStruct := __CategoryStruct, id_comp := ⋯, comp_id := ⋯, assoc := ⋯ }
+@[expose] def CategoryTheory.MorphismProperty.AlgebraicWFS.doubleCategory.{v, u} : {C : Type u} →
+  [inst : Category.{v, u} C] →
+    {L R : MorphismProperty C} → (A : L.AlgebraicWFS R) → StrictDoubleCategory C inferInstance A.verticalCategory :=
+fun {C} [Category.{v, u} C] {L R} A =>
+  { Cell := fun {a b c d} p q l r => A.AlgebraCell p q l r, hId := fun {a b} f => AlgebraCell.hId A f,
+    vId := fun {a b} p => AlgebraCell.vId A p,
+    hComp := fun {a b c d e f} {p} {q} {r} {t} {l} {m} {n} α β => AlgebraCell.hComp A α β,
+    vComp := fun {a b c d e f} {p} {q} {r} {l} {m} {n} {t} α β => AlgebraCell.vComp A α β, hId_hComp := ⋯,
+    hComp_hId := ⋯, vId_vComp := ⋯, vComp_vId := ⋯, hComp_assoc := ⋯, vComp_assoc := ⋯, interchange := ⋯, hId_comp := ⋯,
+    vId_comp := ⋯, hId_id := ⋯ }
+@[expose] def CategoryTheory.MorphismProperty.AlgebraicWFS.forgetful.{v, u} : {C : Type u} →
+  [inst : Category.{v, u} C] →
+    {L R : MorphismProperty C} → (A : L.AlgebraicWFS R) → StrictDoubleFunctor A.doubleCategory (commutativeSquares C) :=
+fun {C} [Category.{v, u} C] {L R} A =>
+  StrictDoubleFunctor.ofUnderlyingSquares A.doubleCategory (fun {a b} f => f.hom) ⋯ ⋯ ⋯
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.verticalCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.doubleCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.forgetful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.Cell.vComp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.verticalCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.doubleCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.forgetful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.AlgebraCell.vComp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

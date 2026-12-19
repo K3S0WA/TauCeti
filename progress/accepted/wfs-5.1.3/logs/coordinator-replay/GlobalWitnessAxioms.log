@@ -1,0 +1,165 @@
+def CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebra : CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.CoalgebraArrow
+  Bool Bool :=
+CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.firstFactorCoalgebra
+  CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS
+  CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow
+def CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebraComposite : CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.CoalgebraArrow
+  Bool Bool :=
+CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.comp
+  CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS
+  CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebra
+  (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.identityCoalgebra
+    CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS Bool)
+def CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebra : CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.VerticalAlgebra
+  Bool PUnit.{1} :=
+CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.freeVerticalAlgebra
+  CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow
+def CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraComposite : CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.VerticalAlgebra
+  Bool PUnit.{1} :=
+CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebra.comp
+  (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraLiftOperation.identityVerticalAlgebra PUnit.{1})
+def CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebraCell : (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.doubleCategory
+      CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS).Cell
+  (TauCeti.StrictDoubleCategory.edgeId inferInstance Bool) (TauCeti.StrictDoubleCategory.edgeId inferInstance Bool)
+  CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebra
+  CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebra :=
+(CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.doubleCategory
+      CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS).hId
+  CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebra
+def CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebraHorizontalPasting : (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.doubleCategory
+      CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS).Cell
+  (TauCeti.StrictDoubleCategory.edgeComp inferInstance (TauCeti.StrictDoubleCategory.edgeId inferInstance Bool)
+    (TauCeti.StrictDoubleCategory.edgeId inferInstance Bool))
+  (TauCeti.StrictDoubleCategory.edgeComp inferInstance (TauCeti.StrictDoubleCategory.edgeId inferInstance Bool)
+    (TauCeti.StrictDoubleCategory.edgeId inferInstance Bool))
+  CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebra
+  CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebra :=
+(CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.doubleCategory
+      CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS).hComp
+  CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebraCell
+  CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebraCell
+def CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolIdentityCoalgebraCell : (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.doubleCategory
+      CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS).Cell
+  (TauCeti.StrictDoubleCategory.edgeId inferInstance Bool) (TauCeti.StrictDoubleCategory.edgeId inferInstance Bool)
+  (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.identityCoalgebra
+    CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS Bool)
+  (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.identityCoalgebra
+    CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS Bool) :=
+(CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.doubleCategory
+      CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS).hId
+  (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.identityCoalgebra
+    CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS Bool)
+def CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebraVerticalPasting : (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.doubleCategory
+      CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS).Cell
+  (CategoryTheory.CategoryStruct.id Bool) (TauCeti.StrictDoubleCategory.edgeId inferInstance Bool)
+  (TauCeti.StrictDoubleCategory.edgeComp
+    (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.verticalCategory
+      CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS)
+    (TauCeti.StrictDoubleCategory.edgeId
+      (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.verticalCategory
+        CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS)
+      Bool)
+    (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.identityCoalgebra
+      CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS Bool))
+  (TauCeti.StrictDoubleCategory.edgeComp
+    (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.verticalCategory
+      CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS)
+    (TauCeti.StrictDoubleCategory.edgeId
+      (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.verticalCategory
+        CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS)
+      Bool)
+    (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.identityCoalgebra
+      CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS Bool)) :=
+(CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.doubleCategory
+      CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS).vComp
+  ((CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraArrow.doubleCategory
+        CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS).vId
+    (CategoryTheory.CategoryStruct.id Bool))
+  CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolIdentityCoalgebraCell
+def CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraCell : CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.doubleCategory.Cell
+  (TauCeti.StrictDoubleCategory.edgeId inferInstance Bool) (TauCeti.StrictDoubleCategory.edgeId inferInstance PUnit.{1})
+  CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebra
+  CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebra :=
+CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.doubleCategory.hId
+  CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebra
+def CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraHorizontalPasting : CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.doubleCategory.Cell
+  (TauCeti.StrictDoubleCategory.edgeComp inferInstance (TauCeti.StrictDoubleCategory.edgeId inferInstance Bool)
+    (TauCeti.StrictDoubleCategory.edgeId inferInstance Bool))
+  (TauCeti.StrictDoubleCategory.edgeComp inferInstance (TauCeti.StrictDoubleCategory.edgeId inferInstance PUnit.{1})
+    (TauCeti.StrictDoubleCategory.edgeId inferInstance PUnit.{1}))
+  CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebra
+  CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebra :=
+CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.doubleCategory.hComp
+  CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraCell
+  CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraCell
+def CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolIdentityAlgebraCell : CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.doubleCategory.Cell
+  (TauCeti.StrictDoubleCategory.edgeId inferInstance Bool) (TauCeti.StrictDoubleCategory.edgeId inferInstance Bool)
+  (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraLiftOperation.identityVerticalAlgebra Bool)
+  (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraLiftOperation.identityVerticalAlgebra Bool) :=
+CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.doubleCategory.hId
+  (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraLiftOperation.identityVerticalAlgebra Bool)
+def CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraVerticalPasting : CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.doubleCategory.Cell
+  (CategoryTheory.CategoryStruct.id Bool) (TauCeti.StrictDoubleCategory.edgeId inferInstance Bool)
+  (TauCeti.StrictDoubleCategory.edgeComp CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.verticalCategory
+    (TauCeti.StrictDoubleCategory.edgeId CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.verticalCategory
+      Bool)
+    (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraLiftOperation.identityVerticalAlgebra Bool))
+  (TauCeti.StrictDoubleCategory.edgeComp CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.verticalCategory
+    (TauCeti.StrictDoubleCategory.edgeId CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.verticalCategory
+      Bool)
+    (CategoryTheory.MorphismProperty.AlgebraicWFS.CoalgebraLiftOperation.identityVerticalAlgebra Bool)) :=
+CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.doubleCategory.vComp
+  (CategoryTheory.MorphismProperty.isomorphismsTopAlgebraicWFS.doubleCategory.vId
+    (CategoryTheory.CategoryStruct.id Bool))
+  CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolIdentityAlgebraCell
+'CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebraComposite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraComposite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebraCell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebraHorizontalPasting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolIdentityCoalgebraCell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebraVerticalPasting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraCell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraHorizontalPasting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolIdentityAlgebraCell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraVerticalPasting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolCoalgebraComposite_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebra_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraComposite_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraComposite_hom_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.GlobalConsumer.boolAlgebraComposite_hom_true' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
