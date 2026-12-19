@@ -1,0 +1,75 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-products-factorization",
+ "head": "b60e4c6e095ab52292ad4140763b16fe57d30c12",
+ "dirty": false,
+ "base": "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+ "files": [
+  "TauCeti/AlgebraicTopology/ModelCategory/Brown.lean",
+  "TauCeti/AlgebraicTopology/ModelCategory/DerivedComposition.lean",
+  "TauCeti/AlgebraicTopology/ModelCategory/DerivedCompositionRight.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.37.0",
+ "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+ "tauceti_tools_main": "e9251d6eff8d3d76290896d74497300e267c25fc",
+ "started": "2026-12-19T00:34:28Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 5,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/b60e4c6e095a-20261219T003427-4fae1_8t/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 34,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/b60e4c6e095a-20261219T003427-4fae1_8t/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": true,
+   "rc": 0,
+   "seconds": 50,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/b60e4c6e095a-20261219T003427-4fae1_8t/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": true,
+   "rc": 0,
+   "seconds": 40,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/b60e4c6e095a-20261219T003427-4fae1_8t/test.log",
+   "notes": [
+    "scope: scoped: against 1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+    "local-axioms: TauCeti.AlgebraicTopology.ModelCategory.DerivedComposition: checked 8 compiled declaration(s)",
+    "local-axioms: TauCeti.AlgebraicTopology.ModelCategory.DerivedCompositionRight: checked 6 compiled declaration(s)",
+    "local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Brown: checked 4 compiled declaration(s)",
+    "local-axioms: checked 3 changed module(s), 18 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.",
+    "module-system: all 74480 TauCeti module(s) opt into the module system."
+   ]
+  },
+  {
+   "step": "lint",
+   "ok": false,
+   "rc": 1,
+   "seconds": 176,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/b60e4c6e095a-20261219T003427-4fae1_8t/lint.log",
+   "notes": [
+    "scope: scoped: against 1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc",
+    "local-sources: PASS"
+   ]
+  }
+ ],
+ "ok": false,
+ "finished": "2026-12-19T00:39:32Z",
+ "complete": true
+}

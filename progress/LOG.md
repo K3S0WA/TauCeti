@@ -1979,3 +1979,112 @@ F and F' rather than inserting a stronger Quillen class. It requires a named lef
 the genuine right dual retains the β unit orientation and cannot replace the required left theorem.
 No accepted candidate exists for this new phase yet and no claim is made that §1.2.1, §2.1.3, or blocked
 §5.1.3 has been solved. The older immutable pr/ branches remain untouched.
+
+## WFS §5.1.3 recovery outline supplied by Claude — 2026-12-18T22:56:00Z
+
+Claude (Luuk's assistant, at the user's direction) supplied a new proof outline for the exact previously
+blocked goal `(CoalgebraArrow.compOperation A f g).CoherentSelf`. This is attributed external guidance,
+not a claim that the old exhausted members already proved the composite theorem and not yet a new
+formal compilation result. The outline strengthens `CoherentSelf` to a general condition at every
+arrow g and every square to `R g`, shows that general coherence specializes at `(f, pointArrow A f)`,
+uses the cofree coalgebra/free algebra/distributive-law route for canonical operations, and proves the
+composite condition using only operation-level square equalities and triangle equations, without
+unfolding section maps. It also gives the intended operation reconstruction for units/associativity,
+naturality for cells and the forgetful double functors.
+
+I read the official [arXiv PDF](https://arxiv.org/pdf/1412.6559), Bourke–Garner *Algebraic weak
+factorisation systems I*, locally in `.scratch/bg-source/`. Its §2.7 states general coherence (2.9)
+and the fully-faithful operation/reconstruction **Lemma 1** there; §2.8 gives lifting composition
+(2.10), associativity/unitality and the algebra double category/forgetful double functor. The supplied
+citation called it Lemma 2, whereas the fetched document labels this particular result Lemma 1; that
+locational difference does not change the cited equations or the proposed dual proof. No Bourke–Garner
+statement is being silently replaced by an extra WFS/accessibility/cardinal hypothesis.
+
+The previously preserved coalgebra draft already has the correct `GeneralCoherent`, `coherentSquareAt`,
+`coherentSelf_of_general`, the full cofree/free lifting naturality, and
+`GeneralCoherent_ofCoalgebraArrow`, with source SHA-256
+`a23f9999d4fcd32783a9365191419751bb97fb4b82905ae6770bf5f52c7a7d62` (744 lines). The new
+work therefore must not recreate those common definitions. Its missing crucial part is exactly
+`GeneralCoherent A (compOperation A f g)`, using the existing global condition, then specialize to
+`CoherentSelf`. The operation-reduction and expanded-section failures already archived are not repeated
+as proof approaches. The right/algebra helper `isCoherent_ofAlgebra` and its corresponding old draft
+remain distinct source material.
+
+Fresh PR/Intention reports for AlgebraicCoalgebraDouble, CoherentSelf, coalgebra lifting and matching
+double-coalgebra Intention text all completed without hits; the only returned "algebraic" live leases
+were unrelated HigherHidaAndColemanTheory/MotivesAndAlgebraicCycles projects, not model-category WFS
+ownership. #7256 remains the user's own programme claim. The completed MC1.1.3 run continues
+independently; this new §5.1.3 recovery does not suspend it, and no immutable pr/ branch was modified.
+
+Status at recording: outline and source/API evidence inspected; no new candidate accepted, no full double
+category claimed complete yet. §5.1.3 remains in progress rather than incorrectly marked statement
+checked merely because a promising outline has arrived. Original task, full coalgebra/coassociativity,
+vertical composition, cell pasting/interchange and both double functors remain required. The exact old
+block must not be replaced by any conditional WFS assumption or by cloven/copointed data alone.
+
+## MC §1.1.3 complete and separate WFS component-audit boundary — 2026-12-19T01:10:00Z
+
+Both MC total-derived-composition halves were accepted after source inspection and independent
+coordinator replay. The left states its cofibrant-object and restricted trivial-cofibration
+preservation for each functor, names a genuine composite counit and specializes to both actual
+`totalLeftDerived` functors and counits. Its app formula is
+`LF'.map (α.app X) ≫ α'.app (F.obj X)`. Its right generalization preserves the explicit fibrant
+objects and restricted trivial fibrations of each functor and uses actual `totalRightDerived` functors
+and units. Neither uses a Quillen/full-preservation strengthening or an extra existence premise.
+Face-value `F'_obj`/`G₂obj` premises are retained with explicit Q3 `declined` dispositions.
+
+Accepted left hash before attribute correction: `fdab4fd7...`; right hash: `4c0d112189...`.
+Canonical left commit `9a3dd4c2173839c5fc9fbf4a6038f1a3dc3c0785`, canonical right commit
+`2a7dcbf1c8cf1c6f214cfd344e0e7d6fbda2d7cf`; all source, focused build (1942 jobs), ordinary-import
+and four-signature/eight-signature axiom replays passed. Brown is the only real additional local
+dependency, not Quillen or newer left/right derived modules.
+
+The first complete verifier at `b60e4c6e095...` passed the real code and 18 axiom checks but failed
+lint on the generated `leftDerivedCompCounit_app_assoc` simp rule; those exact failed receipts/logs
+are preserved. Commit `2583e84ca969675c8fbeda24e57e6fdcaa98459d` removes only the
+`@[reassoc (attr := simp)]` attribute, preserving the public counit formula, its proof, every
+hypothesis, and ordinary uses. The corrected left SHA is `5aadcd661d41fc...`. One subsequent
+stale count expected 536 rather than 535 and failed before any new Lean phase; it is not a further
+proof failure. Final isolated `24ed7de55e427e98476c3ba749bcf00c660d66a9` has **three files and
+535 additions** and 17 declarations/zero violations (one fewer redundant generated simp rule), at
+base `1d6a8ac64b...`. All six stages pass. See [coordinator review](checks/mc-1.1.3-coordinator-review.md)
+and [receipt](checks/mc-1.1.3-receipt.json), with complete local scoped status not upstream CI.
+
+The earlier informal right-unit labels/order in the coordinator brief were erroneous. Actual typed
+pairs are β : G₁⋙L₂→L₁⋙RG and β' : G₂⋙L₃→L₂⋙RG', so its normalized unit is
+`β'.app (G₁.obj X) ≫ RG'.map (β.app X)`. The implementation is judged against these real types and
+Bourke-derived unit composition, not the erroneous schematic wording. No source target was weakened
+to fit it. The left exact roadmapped left result remains necessary; the right is explicitly supporting
+generalization, not a substitute for that theorem. There is no extra HasRightDerived or IsRightQuillen
+premise and no hidden global partial derived instance.
+
+The WFS task supplied by Claude now has an accepted **component-validation** result from m8. Its five
+counit/Δ lemmas plus two applications compile independently and use only the three standard axioms.
+Source/consumer hashes are `0819a9d5c77d...` and `6a525d80b114...`; coordinator reproduction both
+succeeded under the canonical wrapper. It does not prove the old general coherence prefix, composite
+general/self coherence, or the strict double categories/functors. That boundary, the expected `.right`
+projection replacing the coordinator's erroneous `.left`, and fixed-boundary cells (not a bare Hom)
+are recorded in [audit](checks/wfs-5.1.3-source-audit.md), [consumer](checks/wfs-5.1.3-counit-consumer.log)
+and [checkpoint](checks/wfs-5.1.3-recovery-checkpoint.md).
+
+Direct full-prefix replay also exposed that the inherited 744-line coalgebra extension is not verified
+as claimed by older shorter partial reports. Failures at counit lift, comparison projections, cofree
+naturality and general Coherent calc were retained in checks 01–04. No such prefix was integrated.
+The current cofree-repair direction is active in `smxto9tg2/d5`. In parallel, m3 reports a compiling
+alg-side `isCoherent_compOperation` with the full indexed operation and reconstruction, while m6 reports
+fixed-horizontal-boundary cells plus conditional vertical-category/double-category assembly only after
+explicit proof inputs (not new axioms). A reconstruction roundtrip remains necessary for vComp/identities;
+it is not proved by pretending definitionally that `ofLiftOperation` is the identity operation. Both
+remain genuine candidate evidence, not complete coalgebra/composite proof work until independently
+reviewed with all source, premise and computation dependencies. No conditional helper argument is being
+silently mislabelled as a premise-free strict double category.
+
+The explicit eight-direction choice at 100 steps/360 minutes reflects those genuinely separate unfinished
+interfaces (cofree component repair, comp coherence, algebra composition, two double structures, both
+forgetful functors and independent source analysis); shared VM resources mean slower progress. Previous
+misconfigured starts were stopped without using their work. The stopped malformed MC semantic start was
+not counted as an independent semantic audit, so its lack is not hidden by a responding `statement checked`
+badge for MC. Source correspondence remains a coordinator inspection plus formal compilation. The
+itching cofree source and any newly minted AWFS/algebra conditions must remain free of new WFS,
+accessibility, cardinal, local-presentability or imported global-instantiation assumptions. Fifteen old
+listed `pr/` branches are still unmodified and no pull request was opened.

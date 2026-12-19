@@ -451,3 +451,25 @@ co/fibrant objects and restricted trivial maps. Public composite natural transfo
 correct component computations and canonical-total corollaries. No accepted candidate or scoped
 receipt exists yet for this new target; preserve its exact source hypotheses rather than forcing
 stronger Quillen data to reuse convenient earlier statements.
+
+## MC §1.1.3 composition and WFS component audit
+
+For composition see the [coordinator review](mc-1.1.3-coordinator-review.md),
+[receipt](mc-1.1.3-receipt.json), and [canonical replay](mc-1.1.3-replay.log).
+The generic and canonical total-left-derived-composition theorem, right supporting generalization,
+public unit/counit formulas and original generic cofibrant/fibrant object hypotheses were all
+independently replayed. The scoped artifact has three real dependency modules and 535 additions,
+17 checked declarations, zero axiom violations, all six stages passing at `24ed7de55e42...`.
+An earlier generated redundant simplification rule was removed without changing any theorem.
+The [failed receipt](mc-1.1.3-lint-failed-receipt.json) and [failed lint log](mc-1.1.3-lint-failed.log)
+show the distinct initial 18-declaration/536-line lint finding. A stale guard subsequently expected
+536 and was corrected to the actual 535 before any new verification, not reinterpreted as a Lean failure.
+There is currently no full Github CI/PR evidence or new independent semantics audit for this target.
+
+For WFS, see [component audit](wfs-5.1.3-source-audit.md),
+[consumer check](wfs-5.1.3-counit-consumer.log), and [recovery checkpoint](wfs-5.1.3-recovery-checkpoint.md).
+Those prove five elementary counit/delta/mu component facts, not the full double-category theorem. All
+other counit/projection work, general coherence, strict double categories and forgetful strict functors
+remain subject to independent complete proof and validation. The inherited coalgebra postfix failed on
+its current pinned sources, with raw logs `wfs-5.1.3-coordinator-check-01.log` through `-04.log`.
+It was not promoted into canonical `TauCeti/`.

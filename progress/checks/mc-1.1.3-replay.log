@@ -1,0 +1,536 @@
+=== canonical left build ===
+✔ [1941/1942] Built TauCeti.AlgebraicTopology.ModelCategory.DerivedComposition (511ms)
+Build completed successfully (1942 jobs).
+=== canonical left ordinary consumer ===
+=== canonical left signatures and axioms ===
+@leftDerivedCompCounit.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11,
+    u_12} : {C₁ : Type u_7} →
+  [inst : Category.{u_1, u_7} C₁] →
+    {C₂ : Type u_8} →
+      [inst_1 : Category.{u_2, u_8} C₂] →
+        {C₃ : Type u_9} →
+          [inst_2 : Category.{u_3, u_9} C₃] →
+            {H₁ : Type u_10} →
+              [inst_3 : Category.{u_4, u_10} H₁] →
+                {H₂ : Type u_11} →
+                  [inst_4 : Category.{u_5, u_11} H₂] →
+                    {H₃ : Type u_12} →
+                      [inst_5 : Category.{u_6, u_12} H₃] →
+                        (L₁ : @CategoryTheory.Functor.{u_1, u_4, u_7, u_10} C₁ inst H₁ inst_3) →
+                          (F : @CategoryTheory.Functor.{u_1, u_2, u_7, u_8} C₁ inst C₂ inst_1) →
+                            (F' : @CategoryTheory.Functor.{u_2, u_3, u_8, u_9} C₂ inst_1 C₃ inst_2) →
+                              (L₂ : @CategoryTheory.Functor.{u_2, u_5, u_8, u_11} C₂ inst_1 H₂ inst_4) →
+                                (L₃ : @CategoryTheory.Functor.{u_3, u_6, u_9, u_12} C₃ inst_2 H₃ inst_5) →
+                                  (LF : @CategoryTheory.Functor.{u_4, u_5, u_10, u_11} H₁ inst_3 H₂ inst_4) →
+                                    (LF' : @CategoryTheory.Functor.{u_5, u_6, u_11, u_12} H₂ inst_4 H₃ inst_5) →
+                                      @Quiver.Hom.{max u_7 u_5, max (max (max u_11 u_7) u_5) u_1}
+                                          (@CategoryTheory.Functor.{u_1, u_5, u_7, u_11} C₁ inst H₂ inst_4)
+                                          (@CategoryStruct.toQuiver.{max u_7 u_5, max (max (max u_7 u_1) u_5) u_11}
+                                            (@CategoryTheory.Functor.{u_1, u_5, u_7, u_11} C₁ inst H₂ inst_4)
+                                            (@Category.toCategoryStruct.{max u_7 u_5, max (max (max u_7 u_1) u_5) u_11}
+                                              (@CategoryTheory.Functor.{u_1, u_5, u_7, u_11} C₁ inst H₂ inst_4)
+                                              (@Functor.category.{u_1, u_5, u_7, u_11} C₁ inst H₂ inst_4)))
+                                          (@Functor.comp.{u_1, u_4, u_5, u_7, u_10, u_11} C₁ inst H₁ inst_3 H₂ inst_4 L₁
+                                            LF)
+                                          (@Functor.comp.{u_1, u_2, u_5, u_7, u_8, u_11} C₁ inst C₂ inst_1 H₂ inst_4 F
+                                            L₂) →
+                                        @Quiver.Hom.{max u_8 u_6, max (max (max u_12 u_8) u_6) u_2}
+                                            (@CategoryTheory.Functor.{u_2, u_6, u_8, u_12} C₂ inst_1 H₃ inst_5)
+                                            (@CategoryStruct.toQuiver.{max u_8 u_6, max (max (max u_8 u_2) u_6) u_12}
+                                              (@CategoryTheory.Functor.{u_2, u_6, u_8, u_12} C₂ inst_1 H₃ inst_5)
+                                              (@Category.toCategoryStruct.{max u_8 u_6,
+                                                    max (max (max u_8 u_2) u_6) u_12}
+                                                (@CategoryTheory.Functor.{u_2, u_6, u_8, u_12} C₂ inst_1 H₃ inst_5)
+                                                (@Functor.category.{u_2, u_6, u_8, u_12} C₂ inst_1 H₃ inst_5)))
+                                            (@Functor.comp.{u_2, u_5, u_6, u_8, u_11, u_12} C₂ inst_1 H₂ inst_4 H₃
+                                              inst_5 L₂ LF')
+                                            (@Functor.comp.{u_2, u_3, u_6, u_8, u_9, u_12} C₂ inst_1 C₃ inst_2 H₃ inst_5
+                                              F' L₃) →
+                                          @Quiver.Hom.{max u_7 u_6, max (max (max u_12 u_7) u_6) u_1}
+                                            (@CategoryTheory.Functor.{u_1, u_6, u_7, u_12} C₁ inst H₃ inst_5)
+                                            (@CategoryStruct.toQuiver.{max u_7 u_6, max (max (max u_7 u_1) u_6) u_12}
+                                              (@CategoryTheory.Functor.{u_1, u_6, u_7, u_12} C₁ inst H₃ inst_5)
+                                              (@Category.toCategoryStruct.{max u_7 u_6,
+                                                    max (max (max u_7 u_1) u_6) u_12}
+                                                (@CategoryTheory.Functor.{u_1, u_6, u_7, u_12} C₁ inst H₃ inst_5)
+                                                (@Functor.category.{u_1, u_6, u_7, u_12} C₁ inst H₃ inst_5)))
+                                            (@Functor.comp.{u_1, u_4, u_6, u_7, u_10, u_12} C₁ inst H₁ inst_3 H₃ inst_5
+                                              L₁
+                                              (@Functor.comp.{u_4, u_5, u_6, u_10, u_11, u_12} H₁ inst_3 H₂ inst_4 H₃
+                                                inst_5 LF LF'))
+                                            (@Functor.comp.{u_1, u_3, u_6, u_7, u_9, u_12} C₁ inst C₃ inst_2 H₃ inst_5
+                                              (@Functor.comp.{u_1, u_2, u_3, u_7, u_8, u_9} C₁ inst C₂ inst_1 C₃ inst_2
+                                                F F')
+                                              L₃)
+@leftDerivedCompCounit_app.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11,
+    u_12} : ∀ {C₁ : Type u_7} [inst : Category.{u_1, u_7} C₁] {C₂ : Type u_8} [inst_1 : Category.{u_2, u_8} C₂]
+  {C₃ : Type u_9} [inst_2 : Category.{u_3, u_9} C₃] {H₁ : Type u_10} [inst_3 : Category.{u_4, u_10} H₁] {H₂ : Type u_11}
+  [inst_4 : Category.{u_5, u_11} H₂] {H₃ : Type u_12} [inst_5 : Category.{u_6, u_12} H₃]
+  (L₁ : @CategoryTheory.Functor.{u_1, u_4, u_7, u_10} C₁ inst H₁ inst_3)
+  (F : @CategoryTheory.Functor.{u_1, u_2, u_7, u_8} C₁ inst C₂ inst_1)
+  (F' : @CategoryTheory.Functor.{u_2, u_3, u_8, u_9} C₂ inst_1 C₃ inst_2)
+  (L₂ : @CategoryTheory.Functor.{u_2, u_5, u_8, u_11} C₂ inst_1 H₂ inst_4)
+  (L₃ : @CategoryTheory.Functor.{u_3, u_6, u_9, u_12} C₃ inst_2 H₃ inst_5)
+  (LF : @CategoryTheory.Functor.{u_4, u_5, u_10, u_11} H₁ inst_3 H₂ inst_4)
+  (LF' : @CategoryTheory.Functor.{u_5, u_6, u_11, u_12} H₂ inst_4 H₃ inst_5)
+  (α :
+    @Quiver.Hom.{max u_7 u_5, max (max (max u_11 u_7) u_5) u_1}
+      (@CategoryTheory.Functor.{u_1, u_5, u_7, u_11} C₁ inst H₂ inst_4)
+      (@CategoryStruct.toQuiver.{max u_7 u_5, max (max (max u_7 u_1) u_5) u_11}
+        (@CategoryTheory.Functor.{u_1, u_5, u_7, u_11} C₁ inst H₂ inst_4)
+        (@Category.toCategoryStruct.{max u_7 u_5, max (max (max u_7 u_1) u_5) u_11}
+          (@CategoryTheory.Functor.{u_1, u_5, u_7, u_11} C₁ inst H₂ inst_4)
+          (@Functor.category.{u_1, u_5, u_7, u_11} C₁ inst H₂ inst_4)))
+      (@Functor.comp.{u_1, u_4, u_5, u_7, u_10, u_11} C₁ inst H₁ inst_3 H₂ inst_4 L₁ LF)
+      (@Functor.comp.{u_1, u_2, u_5, u_7, u_8, u_11} C₁ inst C₂ inst_1 H₂ inst_4 F L₂))
+  (α' :
+    @Quiver.Hom.{max u_8 u_6, max (max (max u_12 u_8) u_6) u_2}
+      (@CategoryTheory.Functor.{u_2, u_6, u_8, u_12} C₂ inst_1 H₃ inst_5)
+      (@CategoryStruct.toQuiver.{max u_8 u_6, max (max (max u_8 u_2) u_6) u_12}
+        (@CategoryTheory.Functor.{u_2, u_6, u_8, u_12} C₂ inst_1 H₃ inst_5)
+        (@Category.toCategoryStruct.{max u_8 u_6, max (max (max u_8 u_2) u_6) u_12}
+          (@CategoryTheory.Functor.{u_2, u_6, u_8, u_12} C₂ inst_1 H₃ inst_5)
+          (@Functor.category.{u_2, u_6, u_8, u_12} C₂ inst_1 H₃ inst_5)))
+      (@Functor.comp.{u_2, u_5, u_6, u_8, u_11, u_12} C₂ inst_1 H₂ inst_4 H₃ inst_5 L₂ LF')
+      (@Functor.comp.{u_2, u_3, u_6, u_8, u_9, u_12} C₂ inst_1 C₃ inst_2 H₃ inst_5 F' L₃))
+  (X : C₁),
+  @Eq.{u_6 + 1}
+    (@Quiver.Hom.{u_6, u_12} H₃
+      (@CategoryStruct.toQuiver.{u_6, u_12} H₃ (@Category.toCategoryStruct.{u_6, u_12} H₃ inst_5))
+      (@Functor.obj.{u_1, u_6, u_7, u_12} C₁ inst H₃ inst_5
+        (@Functor.comp.{u_1, u_4, u_6, u_7, u_10, u_12} C₁ inst H₁ inst_3 H₃ inst_5 L₁
+          (@Functor.comp.{u_4, u_5, u_6, u_10, u_11, u_12} H₁ inst_3 H₂ inst_4 H₃ inst_5 LF LF'))
+        X)
+      (@Functor.obj.{u_1, u_6, u_7, u_12} C₁ inst H₃ inst_5
+        (@Functor.comp.{u_1, u_3, u_6, u_7, u_9, u_12} C₁ inst C₃ inst_2 H₃ inst_5
+          (@Functor.comp.{u_1, u_2, u_3, u_7, u_8, u_9} C₁ inst C₂ inst_1 C₃ inst_2 F F') L₃)
+        X))
+    (@NatTrans.app.{u_1, u_6, u_7, u_12} C₁ inst H₃ inst_5
+      (@Functor.comp.{u_1, u_4, u_6, u_7, u_10, u_12} C₁ inst H₁ inst_3 H₃ inst_5 L₁
+        (@Functor.comp.{u_4, u_5, u_6, u_10, u_11, u_12} H₁ inst_3 H₂ inst_4 H₃ inst_5 LF LF'))
+      (@Functor.comp.{u_1, u_3, u_6, u_7, u_9, u_12} C₁ inst C₃ inst_2 H₃ inst_5
+        (@Functor.comp.{u_1, u_2, u_3, u_7, u_8, u_9} C₁ inst C₂ inst_1 C₃ inst_2 F F') L₃)
+      (@leftDerivedCompCounit.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11, u_12} C₁ inst C₂ inst_1 C₃
+        inst_2 H₁ inst_3 H₂ inst_4 H₃ inst_5 L₁ F F' L₂ L₃ LF LF' α α')
+      X)
+    (@CategoryStruct.comp.{u_6, u_12} H₃ (@Category.toCategoryStruct.{u_6, u_12} H₃ inst_5)
+      (@Functor.obj.{u_5, u_6, u_11, u_12} H₂ inst_4 H₃ inst_5 LF'
+        (@Functor.obj.{u_1, u_5, u_7, u_11} C₁ inst H₂ inst_4
+          (@Functor.comp.{u_1, u_4, u_5, u_7, u_10, u_11} C₁ inst H₁ inst_3 H₂ inst_4 L₁ LF) X))
+      (@Functor.obj.{u_5, u_6, u_11, u_12} H₂ inst_4 H₃ inst_5 LF'
+        (@Functor.obj.{u_1, u_5, u_7, u_11} C₁ inst H₂ inst_4
+          (@Functor.comp.{u_1, u_2, u_5, u_7, u_8, u_11} C₁ inst C₂ inst_1 H₂ inst_4 F L₂) X))
+      (@Functor.obj.{u_2, u_6, u_8, u_12} C₂ inst_1 H₃ inst_5
+        (@Functor.comp.{u_2, u_3, u_6, u_8, u_9, u_12} C₂ inst_1 C₃ inst_2 H₃ inst_5 F' L₃)
+        (@Functor.obj.{u_1, u_2, u_7, u_8} C₁ inst C₂ inst_1 F X))
+      (@CategoryTheory.Functor.map.{u_5, u_6, u_11, u_12} H₂ inst_4 H₃ inst_5 LF'
+        (@Functor.obj.{u_1, u_5, u_7, u_11} C₁ inst H₂ inst_4
+          (@Functor.comp.{u_1, u_4, u_5, u_7, u_10, u_11} C₁ inst H₁ inst_3 H₂ inst_4 L₁ LF) X)
+        (@Functor.obj.{u_1, u_5, u_7, u_11} C₁ inst H₂ inst_4
+          (@Functor.comp.{u_1, u_2, u_5, u_7, u_8, u_11} C₁ inst C₂ inst_1 H₂ inst_4 F L₂) X)
+        (@NatTrans.app.{u_1, u_5, u_7, u_11} C₁ inst H₂ inst_4
+          (@Functor.comp.{u_1, u_4, u_5, u_7, u_10, u_11} C₁ inst H₁ inst_3 H₂ inst_4 L₁ LF)
+          (@Functor.comp.{u_1, u_2, u_5, u_7, u_8, u_11} C₁ inst C₂ inst_1 H₂ inst_4 F L₂) α X))
+      (@NatTrans.app.{u_2, u_6, u_8, u_12} C₂ inst_1 H₃ inst_5
+        (@Functor.comp.{u_2, u_5, u_6, u_8, u_11, u_12} C₂ inst_1 H₂ inst_4 H₃ inst_5 L₂ LF')
+        (@Functor.comp.{u_2, u_3, u_6, u_8, u_9, u_12} C₂ inst_1 C₃ inst_2 H₃ inst_5 F' L₃) α'
+        (@Functor.obj.{u_1, u_2, u_7, u_8} C₁ inst C₂ inst_1 F X)))
+@isLeftDerivedFunctor_comp_of_preserves.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11,
+    u_12} : ∀ {C₁ : Type u_7} [inst : Category.{u_1, u_7} C₁] [inst_1 : @ModelCategory.{u_1, u_7} C₁ inst]
+  {C₂ : Type u_8} [inst_2 : Category.{u_2, u_8} C₂] [inst_3 : @ModelCategory.{u_2, u_8} C₂ inst_2] {C₃ : Type u_9}
+  [inst_4 : Category.{u_3, u_9} C₃] [inst_5 : @ModelCategory.{u_3, u_9} C₃ inst_4] {H₁ : Type u_10}
+  [inst_6 : Category.{u_4, u_10} H₁] {H₂ : Type u_11} [inst_7 : Category.{u_5, u_11} H₂] {H₃ : Type u_12}
+  [inst_8 : Category.{u_6, u_12} H₃] (F : @CategoryTheory.Functor.{u_1, u_2, u_7, u_8} C₁ inst C₂ inst_2)
+  (F' : @CategoryTheory.Functor.{u_2, u_3, u_8, u_9} C₂ inst_2 C₃ inst_4),
+  (∀ (X : C₁),
+      @IsCofibrant.{u_1, u_7} C₁ inst (@ModelCategory.categoryWithCofibrations.{u_1, u_7} C₁ inst inst_1)
+          (@Limits.hasColimitsOfShape_discrete.{0, u_1, u_7} C₁ inst
+            (@Limits.hasFiniteCoproducts_of_hasFiniteColimits.{u_1, u_7} C₁ inst
+              (@ModelCategory.cm1b.{u_1, u_7} C₁ inst inst_1))
+            PEmpty.{1} (@Finite.of_fintype.{0} PEmpty.{1} Fintype.instPEmpty.{0}))
+          X →
+        @IsCofibrant.{u_2, u_8} C₂ inst_2 (@ModelCategory.categoryWithCofibrations.{u_2, u_8} C₂ inst_2 inst_3)
+          (@Limits.hasColimitsOfShape_discrete.{0, u_2, u_8} C₂ inst_2
+            (@Limits.hasFiniteCoproducts_of_hasFiniteColimits.{u_2, u_8} C₂ inst_2
+              (@ModelCategory.cm1b.{u_2, u_8} C₂ inst_2 inst_3))
+            PEmpty.{1} (@Finite.of_fintype.{0} PEmpty.{1} Fintype.instPEmpty.{0}))
+          (@Functor.obj.{u_1, u_2, u_7, u_8} C₁ inst C₂ inst_2 F X)) →
+    (∀ ⦃X Y : C₁⦄
+        (f :
+          @Quiver.Hom.{u_1, u_7} C₁
+            (@CategoryStruct.toQuiver.{u_1, u_7} C₁ (@Category.toCategoryStruct.{u_1, u_7} C₁ inst)) X Y),
+        @IsCofibrant.{u_1, u_7} C₁ inst (@ModelCategory.categoryWithCofibrations.{u_1, u_7} C₁ inst inst_1)
+            (@Limits.hasColimitsOfShape_discrete.{0, u_1, u_7} C₁ inst
+              (@Limits.hasFiniteCoproducts_of_hasFiniteColimits.{u_1, u_7} C₁ inst
+                (@ModelCategory.cm1b.{u_1, u_7} C₁ inst inst_1))
+              PEmpty.{1} (@Finite.of_fintype.{0} PEmpty.{1} Fintype.instPEmpty.{0}))
+            X →
+          @IsCofibrant.{u_1, u_7} C₁ inst (@ModelCategory.categoryWithCofibrations.{u_1, u_7} C₁ inst inst_1)
+              (@Limits.hasColimitsOfShape_discrete.{0, u_1, u_7} C₁ inst
+                (@Limits.hasFiniteCoproducts_of_hasFiniteColimits.{u_1, u_7} C₁ inst
+                  (@ModelCategory.cm1b.{u_1, u_7} C₁ inst inst_1))
+                PEmpty.{1} (@Finite.of_fintype.{0} PEmpty.{1} Fintype.instPEmpty.{0}))
+              Y →
+            @Cofibration.{u_1, u_7} C₁ inst X Y f (@ModelCategory.categoryWithCofibrations.{u_1, u_7} C₁ inst inst_1) →
+              @WeakEquivalence.{u_1, u_7} C₁ inst X Y f
+                  (@ModelCategory.categoryWithWeakEquivalences.{u_1, u_7} C₁ inst inst_1) →
+                @weakEquivalences.{u_2, u_8} C₂ inst_2
+                  (@ModelCategory.categoryWithWeakEquivalences.{u_2, u_8} C₂ inst_2 inst_3)
+                  (@Functor.obj.{u_1, u_2, u_7, u_8} C₁ inst C₂ inst_2 F X)
+                  (@Functor.obj.{u_1, u_2, u_7, u_8} C₁ inst C₂ inst_2 F Y)
+                  (@CategoryTheory.Functor.map.{u_1, u_2, u_7, u_8} C₁ inst C₂ inst_2 F X Y f)) →
+      (∀ (X : C₂),
+          @IsCofibrant.{u_2, u_8} C₂ inst_2 (@ModelCategory.categoryWithCofibrations.{u_2, u_8} C₂ inst_2 inst_3)
+              (@Limits.hasColimitsOfShape_discrete.{0, u_2, u_8} C₂ inst_2
+                (@Limits.hasFiniteCoproducts_of_hasFiniteColimits.{u_2, u_8} C₂ inst_2
+                  (@ModelCategory.cm1b.{u_2, u_8} C₂ inst_2 inst_3))
+                PEmpty.{1} (@Finite.of_fintype.{0} PEmpty.{1} Fintype.instPEmpty.{0}))
+              X →
+            @IsCofibrant.{u_3, u_9} C₃ inst_4 (@ModelCategory.categoryWithCofibrations.{u_3, u_9} C₃ inst_4 inst_5)
+              (@Limits.hasColimitsOfShape_discrete.{0, u_3, u_9} C₃ inst_4
+                (@Limits.hasFiniteCoproducts_of_hasFiniteColimits.{u_3, u_9} C₃ inst_4
+                  (@ModelCategory.cm1b.{u_3, u_9} C₃ inst_4 inst_5))
+                PEmpty.{1} (@Finite.of_fintype.{0} PEmpty.{1} Fintype.instPEmpty.{0}))
+              (@Functor.obj.{u_2, u_3, u_8, u_9} C₂ inst_2 C₃ inst_4 F' X)) →
+        (∀ ⦃X Y : C₂⦄
+            (f :
+              @Quiver.Hom.{u_2, u_8} C₂
+                (@CategoryStruct.toQuiver.{u_2, u_8} C₂ (@Category.toCategoryStruct.{u_2, u_8} C₂ inst_2)) X Y),
+            @IsCofibrant.{u_2, u_8} C₂ inst_2 (@ModelCategory.categoryWithCofibrations.{u_2, u_8} C₂ inst_2 inst_3)
+                (@Limits.hasColimitsOfShape_discrete.{0, u_2, u_8} C₂ inst_2
+                  (@Limits.hasFiniteCoproducts_of_hasFiniteColimits.{u_2, u_8} C₂ inst_2
+                    (@ModelCategory.cm1b.{u_2, u_8} C₂ inst_2 inst_3))
+                  PEmpty.{1} (@Finite.of_fintype.{0} PEmpty.{1} Fintype.instPEmpty.{0}))
+                X →
+              @IsCofibrant.{u_2, u_8} C₂ inst_2 (@ModelCategory.categoryWithCofibrations.{u_2, u_8} C₂ inst_2 inst_3)
+                  (@Limits.hasColimitsOfShape_discrete.{0, u_2, u_8} C₂ inst_2
+                    (@Limits.hasFiniteCoproducts_of_hasFiniteColimits.{u_2, u_8} C₂ inst_2
+                      (@ModelCategory.cm1b.{u_2, u_8} C₂ inst_2 inst_3))
+                    PEmpty.{1} (@Finite.of_fintype.{0} PEmpty.{1} Fintype.instPEmpty.{0}))
+                  Y →
+                @Cofibration.{u_2, u_8} C₂ inst_2 X Y f
+                    (@ModelCategory.categoryWithCofibrations.{u_2, u_8} C₂ inst_2 inst_3) →
+                  @WeakEquivalence.{u_2, u_8} C₂ inst_2 X Y f
+                      (@ModelCategory.categoryWithWeakEquivalences.{u_2, u_8} C₂ inst_2 inst_3) →
+                    @weakEquivalences.{u_3, u_9} C₃ inst_4
+                      (@ModelCategory.categoryWithWeakEquivalences.{u_3, u_9} C₃ inst_4 inst_5)
+                      (@Functor.obj.{u_2, u_3, u_8, u_9} C₂ inst_2 C₃ inst_4 F' X)
+                      (@Functor.obj.{u_2, u_3, u_8, u_9} C₂ inst_2 C₃ inst_4 F' Y)
+                      (@CategoryTheory.Functor.map.{u_2, u_3, u_8, u_9} C₂ inst_2 C₃ inst_4 F' X Y f)) →
+          ∀ (L₁ : @CategoryTheory.Functor.{u_1, u_4, u_7, u_10} C₁ inst H₁ inst_6)
+            [inst_9 :
+              @Functor.IsLocalization.{u_1, u_7, u_4, u_10} C₁ H₁ inst inst_6 L₁
+                (@weakEquivalences.{u_1, u_7} C₁ inst
+                  (@ModelCategory.categoryWithWeakEquivalences.{u_1, u_7} C₁ inst inst_1))]
+            (L₂ : @CategoryTheory.Functor.{u_2, u_5, u_8, u_11} C₂ inst_2 H₂ inst_7)
+            [inst_10 :
+              @Functor.IsLocalization.{u_2, u_8, u_5, u_11} C₂ H₂ inst_2 inst_7 L₂
+                (@weakEquivalences.{u_2, u_8} C₂ inst_2
+                  (@ModelCategory.categoryWithWeakEquivalences.{u_2, u_8} C₂ inst_2 inst_3))]
+            (L₃ : @CategoryTheory.Functor.{u_3, u_6, u_9, u_12} C₃ inst_4 H₃ inst_8)
+            [@Functor.IsLocalization.{u_3, u_9, u_6, u_12} C₃ H₃ inst_4 inst_8 L₃
+                (@weakEquivalences.{u_3, u_9} C₃ inst_4
+                  (@ModelCategory.categoryWithWeakEquivalences.{u_3, u_9} C₃ inst_4 inst_5))]
+            (LF : @CategoryTheory.Functor.{u_4, u_5, u_10, u_11} H₁ inst_6 H₂ inst_7)
+            (LF' : @CategoryTheory.Functor.{u_5, u_6, u_11, u_12} H₂ inst_7 H₃ inst_8)
+            (α :
+              @Quiver.Hom.{max u_7 u_5, max (max (max u_11 u_7) u_5) u_1}
+                (@CategoryTheory.Functor.{u_1, u_5, u_7, u_11} C₁ inst H₂ inst_7)
+                (@CategoryStruct.toQuiver.{max u_7 u_5, max (max (max u_7 u_1) u_5) u_11}
+                  (@CategoryTheory.Functor.{u_1, u_5, u_7, u_11} C₁ inst H₂ inst_7)
+                  (@Category.toCategoryStruct.{max u_7 u_5, max (max (max u_7 u_1) u_5) u_11}
+                    (@CategoryTheory.Functor.{u_1, u_5, u_7, u_11} C₁ inst H₂ inst_7)
+                    (@Functor.category.{u_1, u_5, u_7, u_11} C₁ inst H₂ inst_7)))
+                (@Functor.comp.{u_1, u_4, u_5, u_7, u_10, u_11} C₁ inst H₁ inst_6 H₂ inst_7 L₁ LF)
+                (@Functor.comp.{u_1, u_2, u_5, u_7, u_8, u_11} C₁ inst C₂ inst_2 H₂ inst_7 F L₂))
+            (α' :
+              @Quiver.Hom.{max u_8 u_6, max (max (max u_12 u_8) u_6) u_2}
+                (@CategoryTheory.Functor.{u_2, u_6, u_8, u_12} C₂ inst_2 H₃ inst_8)
+                (@CategoryStruct.toQuiver.{max u_8 u_6, max (max (max u_8 u_2) u_6) u_12}
+                  (@CategoryTheory.Functor.{u_2, u_6, u_8, u_12} C₂ inst_2 H₃ inst_8)
+                  (@Category.toCategoryStruct.{max u_8 u_6, max (max (max u_8 u_2) u_6) u_12}
+                    (@CategoryTheory.Functor.{u_2, u_6, u_8, u_12} C₂ inst_2 H₃ inst_8)
+                    (@Functor.category.{u_2, u_6, u_8, u_12} C₂ inst_2 H₃ inst_8)))
+                (@Functor.comp.{u_2, u_5, u_6, u_8, u_11, u_12} C₂ inst_2 H₂ inst_7 H₃ inst_8 L₂ LF')
+                (@Functor.comp.{u_2, u_3, u_6, u_8, u_9, u_12} C₂ inst_2 C₃ inst_4 H₃ inst_8 F' L₃))
+            [@Functor.IsLeftDerivedFunctor.{u_1, u_4, u_5, u_7, u_10, u_11} C₁ H₁ H₂ inst inst_6 inst_7 LF
+                (@Functor.comp.{u_1, u_2, u_5, u_7, u_8, u_11} C₁ inst C₂ inst_2 H₂ inst_7 F L₂) L₁ α
+                (@weakEquivalences.{u_1, u_7} C₁ inst
+                  (@ModelCategory.categoryWithWeakEquivalences.{u_1, u_7} C₁ inst inst_1))
+                inst_9]
+            [@Functor.IsLeftDerivedFunctor.{u_2, u_5, u_6, u_8, u_11, u_12} C₂ H₂ H₃ inst_2 inst_7 inst_8 LF'
+                (@Functor.comp.{u_2, u_3, u_6, u_8, u_9, u_12} C₂ inst_2 C₃ inst_4 H₃ inst_8 F' L₃) L₂ α'
+                (@weakEquivalences.{u_2, u_8} C₂ inst_2
+                  (@ModelCategory.categoryWithWeakEquivalences.{u_2, u_8} C₂ inst_2 inst_3))
+                inst_10],
+            @Functor.IsLeftDerivedFunctor.{u_1, u_4, u_6, u_7, u_10, u_12} C₁ H₁ H₃ inst inst_6 inst_8
+              (@Functor.comp.{u_4, u_5, u_6, u_10, u_11, u_12} H₁ inst_6 H₂ inst_7 H₃ inst_8 LF LF')
+              (@Functor.comp.{u_1, u_3, u_6, u_7, u_9, u_12} C₁ inst C₃ inst_4 H₃ inst_8
+                (@Functor.comp.{u_1, u_2, u_3, u_7, u_8, u_9} C₁ inst C₂ inst_2 C₃ inst_4 F F') L₃)
+              L₁
+              (@leftDerivedCompCounit.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11, u_12} C₁ inst C₂ inst_2
+                C₃ inst_4 H₁ inst_6 H₂ inst_7 H₃ inst_8 L₁ F F' L₂ L₃ LF LF' α α')
+              (@weakEquivalences.{u_1, u_7} C₁ inst
+                (@ModelCategory.categoryWithWeakEquivalences.{u_1, u_7} C₁ inst inst_1))
+              inst_9
+@isLeftDerivedFunctor_totalLeftDerived_comp_of_preserves.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11,
+    u_12} : ∀ {C₁ : Type u_7} [inst : Category.{u_1, u_7} C₁] [inst_1 : @ModelCategory.{u_1, u_7} C₁ inst]
+  {C₂ : Type u_8} [inst_2 : Category.{u_2, u_8} C₂] [inst_3 : @ModelCategory.{u_2, u_8} C₂ inst_2] {C₃ : Type u_9}
+  [inst_4 : Category.{u_3, u_9} C₃] [inst_5 : @ModelCategory.{u_3, u_9} C₃ inst_4] {H₁ : Type u_10}
+  [inst_6 : Category.{u_4, u_10} H₁] {H₂ : Type u_11} [inst_7 : Category.{u_5, u_11} H₂] {H₃ : Type u_12}
+  [inst_8 : Category.{u_6, u_12} H₃] (F : @CategoryTheory.Functor.{u_1, u_2, u_7, u_8} C₁ inst C₂ inst_2)
+  (F' : @CategoryTheory.Functor.{u_2, u_3, u_8, u_9} C₂ inst_2 C₃ inst_4),
+  (∀ (X : C₁),
+      @IsCofibrant.{u_1, u_7} C₁ inst (@ModelCategory.categoryWithCofibrations.{u_1, u_7} C₁ inst inst_1)
+          (@Limits.hasColimitsOfShape_discrete.{0, u_1, u_7} C₁ inst
+            (@Limits.hasFiniteCoproducts_of_hasFiniteColimits.{u_1, u_7} C₁ inst
+              (@ModelCategory.cm1b.{u_1, u_7} C₁ inst inst_1))
+            PEmpty.{1} (@Finite.of_fintype.{0} PEmpty.{1} Fintype.instPEmpty.{0}))
+          X →
+        @IsCofibrant.{u_2, u_8} C₂ inst_2 (@ModelCategory.categoryWithCofibrations.{u_2, u_8} C₂ inst_2 inst_3)
+          (@Limits.hasColimitsOfShape_discrete.{0, u_2, u_8} C₂ inst_2
+            (@Limits.hasFiniteCoproducts_of_hasFiniteColimits.{u_2, u_8} C₂ inst_2
+              (@ModelCategory.cm1b.{u_2, u_8} C₂ inst_2 inst_3))
+            PEmpty.{1} (@Finite.of_fintype.{0} PEmpty.{1} Fintype.instPEmpty.{0}))
+          (@Functor.obj.{u_1, u_2, u_7, u_8} C₁ inst C₂ inst_2 F X)) →
+    ∀
+      (hF :
+        ∀ ⦃X Y : C₁⦄
+          (f :
+            @Quiver.Hom.{u_1, u_7} C₁
+              (@CategoryStruct.toQuiver.{u_1, u_7} C₁ (@Category.toCategoryStruct.{u_1, u_7} C₁ inst)) X Y),
+          @IsCofibrant.{u_1, u_7} C₁ inst (@ModelCategory.categoryWithCofibrations.{u_1, u_7} C₁ inst inst_1)
+              (@Limits.hasColimitsOfShape_discrete.{0, u_1, u_7} C₁ inst
+                (@Limits.hasFiniteCoproducts_of_hasFiniteColimits.{u_1, u_7} C₁ inst
+                  (@ModelCategory.cm1b.{u_1, u_7} C₁ inst inst_1))
+                PEmpty.{1} (@Finite.of_fintype.{0} PEmpty.{1} Fintype.instPEmpty.{0}))
+              X →
+            @IsCofibrant.{u_1, u_7} C₁ inst (@ModelCategory.categoryWithCofibrations.{u_1, u_7} C₁ inst inst_1)
+                (@Limits.hasColimitsOfShape_discrete.{0, u_1, u_7} C₁ inst
+                  (@Limits.hasFiniteCoproducts_of_hasFiniteColimits.{u_1, u_7} C₁ inst
+                    (@ModelCategory.cm1b.{u_1, u_7} C₁ inst inst_1))
+                  PEmpty.{1} (@Finite.of_fintype.{0} PEmpty.{1} Fintype.instPEmpty.{0}))
+                Y →
+              @Cofibration.{u_1, u_7} C₁ inst X Y f
+                  (@ModelCategory.categoryWithCofibrations.{u_1, u_7} C₁ inst inst_1) →
+                @WeakEquivalence.{u_1, u_7} C₁ inst X Y f
+                    (@ModelCategory.categoryWithWeakEquivalences.{u_1, u_7} C₁ inst inst_1) →
+                  @weakEquivalences.{u_2, u_8} C₂ inst_2
+                    (@ModelCategory.categoryWithWeakEquivalences.{u_2, u_8} C₂ inst_2 inst_3)
+                    (@Functor.obj.{u_1, u_2, u_7, u_8} C₁ inst C₂ inst_2 F X)
+                    (@Functor.obj.{u_1, u_2, u_7, u_8} C₁ inst C₂ inst_2 F Y)
+                    (@CategoryTheory.Functor.map.{u_1, u_2, u_7, u_8} C₁ inst C₂ inst_2 F X Y f)),
+      (∀ (X : C₂),
+          @IsCofibrant.{u_2, u_8} C₂ inst_2 (@ModelCategory.categoryWithCofibrations.{u_2, u_8} C₂ inst_2 inst_3)
+              (@Limits.hasColimitsOfShape_discrete.{0, u_2, u_8} C₂ inst_2
+                (@Limits.hasFiniteCoproducts_of_hasFiniteColimits.{u_2, u_8} C₂ inst_2
+                  (@ModelCategory.cm1b.{u_2, u_8} C₂ inst_2 inst_3))
+                PEmpty.{1} (@Finite.of_fintype.{0} PEmpty.{1} Fintype.instPEmpty.{0}))
+              X →
+            @IsCofibrant.{u_3, u_9} C₃ inst_4 (@ModelCategory.categoryWithCofibrations.{u_3, u_9} C₃ inst_4 inst_5)
+              (@Limits.hasColimitsOfShape_discrete.{0, u_3, u_9} C₃ inst_4
+                (@Limits.hasFiniteCoproducts_of_hasFiniteColimits.{u_3, u_9} C₃ inst_4
+                  (@ModelCategory.cm1b.{u_3, u_9} C₃ inst_4 inst_5))
+                PEmpty.{1} (@Finite.of_fintype.{0} PEmpty.{1} Fintype.instPEmpty.{0}))
+              (@Functor.obj.{u_2, u_3, u_8, u_9} C₂ inst_2 C₃ inst_4 F' X)) →
+        ∀
+          (hF' :
+            ∀ ⦃X Y : C₂⦄
+              (f :
+                @Quiver.Hom.{u_2, u_8} C₂
+                  (@CategoryStruct.toQuiver.{u_2, u_8} C₂ (@Category.toCategoryStruct.{u_2, u_8} C₂ inst_2)) X Y),
+              @IsCofibrant.{u_2, u_8} C₂ inst_2 (@ModelCategory.categoryWithCofibrations.{u_2, u_8} C₂ inst_2 inst_3)
+                  (@Limits.hasColimitsOfShape_discrete.{0, u_2, u_8} C₂ inst_2
+                    (@Limits.hasFiniteCoproducts_of_hasFiniteColimits.{u_2, u_8} C₂ inst_2
+                      (@ModelCategory.cm1b.{u_2, u_8} C₂ inst_2 inst_3))
+                    PEmpty.{1} (@Finite.of_fintype.{0} PEmpty.{1} Fintype.instPEmpty.{0}))
+                  X →
+                @IsCofibrant.{u_2, u_8} C₂ inst_2 (@ModelCategory.categoryWithCofibrations.{u_2, u_8} C₂ inst_2 inst_3)
+                    (@Limits.hasColimitsOfShape_discrete.{0, u_2, u_8} C₂ inst_2
+                      (@Limits.hasFiniteCoproducts_of_hasFiniteColimits.{u_2, u_8} C₂ inst_2
+                        (@ModelCategory.cm1b.{u_2, u_8} C₂ inst_2 inst_3))
+                      PEmpty.{1} (@Finite.of_fintype.{0} PEmpty.{1} Fintype.instPEmpty.{0}))
+                    Y →
+                  @Cofibration.{u_2, u_8} C₂ inst_2 X Y f
+                      (@ModelCategory.categoryWithCofibrations.{u_2, u_8} C₂ inst_2 inst_3) →
+                    @WeakEquivalence.{u_2, u_8} C₂ inst_2 X Y f
+                        (@ModelCategory.categoryWithWeakEquivalences.{u_2, u_8} C₂ inst_2 inst_3) →
+                      @weakEquivalences.{u_3, u_9} C₃ inst_4
+                        (@ModelCategory.categoryWithWeakEquivalences.{u_3, u_9} C₃ inst_4 inst_5)
+                        (@Functor.obj.{u_2, u_3, u_8, u_9} C₂ inst_2 C₃ inst_4 F' X)
+                        (@Functor.obj.{u_2, u_3, u_8, u_9} C₂ inst_2 C₃ inst_4 F' Y)
+                        (@CategoryTheory.Functor.map.{u_2, u_3, u_8, u_9} C₂ inst_2 C₃ inst_4 F' X Y f))
+          (L₁ : @CategoryTheory.Functor.{u_1, u_4, u_7, u_10} C₁ inst H₁ inst_6)
+          [inst_9 :
+            @Functor.IsLocalization.{u_1, u_7, u_4, u_10} C₁ H₁ inst inst_6 L₁
+              (@weakEquivalences.{u_1, u_7} C₁ inst
+                (@ModelCategory.categoryWithWeakEquivalences.{u_1, u_7} C₁ inst inst_1))]
+          (L₂ : @CategoryTheory.Functor.{u_2, u_5, u_8, u_11} C₂ inst_2 H₂ inst_7)
+          [inst_10 :
+            @Functor.IsLocalization.{u_2, u_8, u_5, u_11} C₂ H₂ inst_2 inst_7 L₂
+              (@weakEquivalences.{u_2, u_8} C₂ inst_2
+                (@ModelCategory.categoryWithWeakEquivalences.{u_2, u_8} C₂ inst_2 inst_3))]
+          (L₃ : @CategoryTheory.Functor.{u_3, u_6, u_9, u_12} C₃ inst_4 H₃ inst_8)
+          [inst_11 :
+            @Functor.IsLocalization.{u_3, u_9, u_6, u_12} C₃ H₃ inst_4 inst_8 L₃
+              (@weakEquivalences.{u_3, u_9} C₃ inst_4
+                (@ModelCategory.categoryWithWeakEquivalences.{u_3, u_9} C₃ inst_4 inst_5))],
+          have x :=
+            @isLeftDerivedFunctor_totalLeftDerived_comp_of_preserves._proof_1.{u_1, u_5, u_7, u_11, u_2, u_8} C₁ inst
+              inst_1 C₂ inst_2 inst_3 H₂ inst_7 F hF L₂ inst_10;
+          have x_1 :=
+            @isLeftDerivedFunctor_totalLeftDerived_comp_of_preserves._proof_1.{u_2, u_6, u_8, u_12, u_3, u_9} C₂ inst_2
+              inst_3 C₃ inst_4 inst_5 H₃ inst_8 F' hF' L₃ inst_11;
+          @Functor.IsLeftDerivedFunctor.{u_1, u_4, u_6, u_7, u_10, u_12} C₁ H₁ H₃ inst inst_6 inst_8
+            (@Functor.comp.{u_4, u_5, u_6, u_10, u_11, u_12} H₁ inst_6 H₂ inst_7 H₃ inst_8
+              (@Functor.totalLeftDerived.{u_1, u_4, u_5, u_7, u_10, u_11} C₁ H₁ H₂ inst inst_6 inst_7
+                (@Functor.comp.{u_1, u_2, u_5, u_7, u_8, u_11} C₁ inst C₂ inst_2 H₂ inst_7 F L₂) L₁
+                (@weakEquivalences.{u_1, u_7} C₁ inst
+                  (@ModelCategory.categoryWithWeakEquivalences.{u_1, u_7} C₁ inst inst_1))
+                inst_9 x)
+              (@Functor.totalLeftDerived.{u_2, u_5, u_6, u_8, u_11, u_12} C₂ H₂ H₃ inst_2 inst_7 inst_8
+                (@Functor.comp.{u_2, u_3, u_6, u_8, u_9, u_12} C₂ inst_2 C₃ inst_4 H₃ inst_8 F' L₃) L₂
+                (@weakEquivalences.{u_2, u_8} C₂ inst_2
+                  (@ModelCategory.categoryWithWeakEquivalences.{u_2, u_8} C₂ inst_2 inst_3))
+                inst_10 x_1))
+            (@Functor.comp.{u_1, u_3, u_6, u_7, u_9, u_12} C₁ inst C₃ inst_4 H₃ inst_8
+              (@Functor.comp.{u_1, u_2, u_3, u_7, u_8, u_9} C₁ inst C₂ inst_2 C₃ inst_4 F F') L₃)
+            L₁
+            (@leftDerivedCompCounit.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11, u_12} C₁ inst C₂ inst_2 C₃
+              inst_4 H₁ inst_6 H₂ inst_7 H₃ inst_8 L₁ F F' L₂ L₃
+              (@Functor.totalLeftDerived.{u_1, u_4, u_5, u_7, u_10, u_11} C₁ H₁ H₂ inst inst_6 inst_7
+                (@Functor.comp.{u_1, u_2, u_5, u_7, u_8, u_11} C₁ inst C₂ inst_2 H₂ inst_7 F L₂) L₁
+                (@weakEquivalences.{u_1, u_7} C₁ inst
+                  (@ModelCategory.categoryWithWeakEquivalences.{u_1, u_7} C₁ inst inst_1))
+                inst_9 x)
+              (@Functor.totalLeftDerived.{u_2, u_5, u_6, u_8, u_11, u_12} C₂ H₂ H₃ inst_2 inst_7 inst_8
+                (@Functor.comp.{u_2, u_3, u_6, u_8, u_9, u_12} C₂ inst_2 C₃ inst_4 H₃ inst_8 F' L₃) L₂
+                (@weakEquivalences.{u_2, u_8} C₂ inst_2
+                  (@ModelCategory.categoryWithWeakEquivalences.{u_2, u_8} C₂ inst_2 inst_3))
+                inst_10 x_1)
+              (@Functor.totalLeftDerivedCounit.{u_1, u_4, u_5, u_7, u_10, u_11} C₁ H₁ H₂ inst inst_6 inst_7
+                (@Functor.comp.{u_1, u_2, u_5, u_7, u_8, u_11} C₁ inst C₂ inst_2 H₂ inst_7 F L₂) L₁
+                (@weakEquivalences.{u_1, u_7} C₁ inst
+                  (@ModelCategory.categoryWithWeakEquivalences.{u_1, u_7} C₁ inst inst_1))
+                inst_9 x)
+              (@Functor.totalLeftDerivedCounit.{u_2, u_5, u_6, u_8, u_11, u_12} C₂ H₂ H₃ inst_2 inst_7 inst_8
+                (@Functor.comp.{u_2, u_3, u_6, u_8, u_9, u_12} C₂ inst_2 C₃ inst_4 H₃ inst_8 F' L₃) L₂
+                (@weakEquivalences.{u_2, u_8} C₂ inst_2
+                  (@ModelCategory.categoryWithWeakEquivalences.{u_2, u_8} C₂ inst_2 inst_3))
+                inst_10 x_1))
+            (@weakEquivalences.{u_1, u_7} C₁ inst
+              (@ModelCategory.categoryWithWeakEquivalences.{u_1, u_7} C₁ inst inst_1))
+            inst_9
+'HomotopicalAlgebra.leftDerivedCompCounit' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'HomotopicalAlgebra.leftDerivedCompCounit_app' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'HomotopicalAlgebra.isLeftDerivedFunctor_comp_of_preserves' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'HomotopicalAlgebra.isLeftDerivedFunctor_totalLeftDerived_comp_of_preserves' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+=== canonical right build ===
+✔ [1941/1942] Built TauCeti.AlgebraicTopology.ModelCategory.DerivedCompositionRight (439ms)
+Build completed successfully (1942 jobs).
+=== canonical right ordinary consumer ===
+=== canonical right signatures and axioms ===
+@HomotopicalAlgebra.rightDerivedCompUnit : {D₁ : Type u_7} →
+  [inst : CategoryTheory.Category.{u_1, u_7} D₁] →
+    {D₂ : Type u_8} →
+      [inst_1 : CategoryTheory.Category.{u_2, u_8} D₂] →
+        {D₃ : Type u_9} →
+          [inst_2 : CategoryTheory.Category.{u_3, u_9} D₃] →
+            {H₁ : Type u_10} →
+              [inst_3 : CategoryTheory.Category.{u_4, u_10} H₁] →
+                {H₂ : Type u_11} →
+                  [inst_4 : CategoryTheory.Category.{u_5, u_11} H₂] →
+                    {H₃ : Type u_12} →
+                      [inst_5 : CategoryTheory.Category.{u_6, u_12} H₃] →
+                        (G₁ : CategoryTheory.Functor D₁ D₂) →
+                          (G₂ : CategoryTheory.Functor D₂ D₃) →
+                            (L₁ : CategoryTheory.Functor D₁ H₁) →
+                              (L₂ : CategoryTheory.Functor D₂ H₂) →
+                                (L₃ : CategoryTheory.Functor D₃ H₃) →
+                                  (RG : CategoryTheory.Functor H₁ H₂) →
+                                    (RG' : CategoryTheory.Functor H₂ H₃) →
+                                      (G₁.comp L₂ ⟶ L₁.comp RG) →
+                                        (G₂.comp L₃ ⟶ L₂.comp RG') → ((G₁.comp G₂).comp L₃ ⟶ L₁.comp (RG.comp RG'))
+@HomotopicalAlgebra.rightDerivedCompUnit_app : ∀ {D₁ : Type u_7} [inst : CategoryTheory.Category.{u_1, u_7} D₁]
+  {D₂ : Type u_8} [inst_1 : CategoryTheory.Category.{u_2, u_8} D₂] {D₃ : Type u_9}
+  [inst_2 : CategoryTheory.Category.{u_3, u_9} D₃] {H₁ : Type u_10} [inst_3 : CategoryTheory.Category.{u_4, u_10} H₁]
+  {H₂ : Type u_11} [inst_4 : CategoryTheory.Category.{u_5, u_11} H₂] {H₃ : Type u_12}
+  [inst_5 : CategoryTheory.Category.{u_6, u_12} H₃] (G₁ : CategoryTheory.Functor D₁ D₂)
+  (G₂ : CategoryTheory.Functor D₂ D₃) (L₁ : CategoryTheory.Functor D₁ H₁) (L₂ : CategoryTheory.Functor D₂ H₂)
+  (L₃ : CategoryTheory.Functor D₃ H₃) (RG : CategoryTheory.Functor H₁ H₂) (RG' : CategoryTheory.Functor H₂ H₃)
+  (β : G₁.comp L₂ ⟶ L₁.comp RG) (β' : G₂.comp L₃ ⟶ L₂.comp RG') (X : D₁),
+  (HomotopicalAlgebra.rightDerivedCompUnit G₁ G₂ L₁ L₂ L₃ RG RG' β β').app X =
+    CategoryTheory.CategoryStruct.comp (β'.app (G₁.obj X)) (RG'.map (β.app X))
+@HomotopicalAlgebra.isRightDerivedFunctor_comp_of_preserves : ∀ {D₁ : Type u_7}
+  [inst : CategoryTheory.Category.{u_1, u_7} D₁] [inst_1 : HomotopicalAlgebra.ModelCategory D₁] {D₂ : Type u_8}
+  [inst_2 : CategoryTheory.Category.{u_2, u_8} D₂] [inst_3 : HomotopicalAlgebra.ModelCategory D₂] {D₃ : Type u_9}
+  [inst_4 : CategoryTheory.Category.{u_3, u_9} D₃] [inst_5 : HomotopicalAlgebra.ModelCategory D₃] {H₁ : Type u_10}
+  [inst_6 : CategoryTheory.Category.{u_4, u_10} H₁] {H₂ : Type u_11} [inst_7 : CategoryTheory.Category.{u_5, u_11} H₂]
+  {H₃ : Type u_12} [inst_8 : CategoryTheory.Category.{u_6, u_12} H₃] (G₁ : CategoryTheory.Functor D₁ D₂)
+  (G₂ : CategoryTheory.Functor D₂ D₃) (L₁ : CategoryTheory.Functor D₁ H₁)
+  [inst_9 : L₁.IsLocalization (HomotopicalAlgebra.weakEquivalences D₁)] (L₂ : CategoryTheory.Functor D₂ H₂)
+  [inst_10 : L₂.IsLocalization (HomotopicalAlgebra.weakEquivalences D₂)] (L₃ : CategoryTheory.Functor D₃ H₃)
+  [L₃.IsLocalization (HomotopicalAlgebra.weakEquivalences D₃)] (RG : CategoryTheory.Functor H₁ H₂)
+  (RG' : CategoryTheory.Functor H₂ H₃) (β : G₁.comp L₂ ⟶ L₁.comp RG) (β' : G₂.comp L₃ ⟶ L₂.comp RG')
+  [RG.IsRightDerivedFunctor β (HomotopicalAlgebra.weakEquivalences D₁)]
+  [RG'.IsRightDerivedFunctor β' (HomotopicalAlgebra.weakEquivalences D₂)],
+  (∀ (X : D₁), HomotopicalAlgebra.IsFibrant X → HomotopicalAlgebra.IsFibrant (G₁.obj X)) →
+    (∀ ⦃X Y : D₁⦄ (f : X ⟶ Y),
+        HomotopicalAlgebra.IsFibrant X →
+          HomotopicalAlgebra.IsFibrant Y →
+            HomotopicalAlgebra.Fibration f →
+              HomotopicalAlgebra.WeakEquivalence f → HomotopicalAlgebra.weakEquivalences D₂ (G₁.map f)) →
+      (∀ (X : D₂), HomotopicalAlgebra.IsFibrant X → HomotopicalAlgebra.IsFibrant (G₂.obj X)) →
+        (∀ ⦃X Y : D₂⦄ (f : X ⟶ Y),
+            HomotopicalAlgebra.IsFibrant X →
+              HomotopicalAlgebra.IsFibrant Y →
+                HomotopicalAlgebra.Fibration f →
+                  HomotopicalAlgebra.WeakEquivalence f → HomotopicalAlgebra.weakEquivalences D₃ (G₂.map f)) →
+          (RG.comp RG').IsRightDerivedFunctor (HomotopicalAlgebra.rightDerivedCompUnit G₁ G₂ L₁ L₂ L₃ RG RG' β β')
+            (HomotopicalAlgebra.weakEquivalences D₁)
+@HomotopicalAlgebra.isRightDerivedFunctor_totalRightDerived_comp_of_preserves : ∀ {D₁ : Type u_7}
+  [inst : CategoryTheory.Category.{u_1, u_7} D₁] [inst_1 : HomotopicalAlgebra.ModelCategory D₁] {D₂ : Type u_8}
+  [inst_2 : CategoryTheory.Category.{u_2, u_8} D₂] [inst_3 : HomotopicalAlgebra.ModelCategory D₂] {D₃ : Type u_9}
+  [inst_4 : CategoryTheory.Category.{u_3, u_9} D₃] [inst_5 : HomotopicalAlgebra.ModelCategory D₃] {H₁ : Type u_10}
+  [inst_6 : CategoryTheory.Category.{u_4, u_10} H₁] {H₂ : Type u_11} [inst_7 : CategoryTheory.Category.{u_5, u_11} H₂]
+  {H₃ : Type u_12} [inst_8 : CategoryTheory.Category.{u_6, u_12} H₃] (G₁ : CategoryTheory.Functor D₁ D₂)
+  (G₂ : CategoryTheory.Functor D₂ D₃) (L₁ : CategoryTheory.Functor D₁ H₁)
+  [inst_9 : L₁.IsLocalization (HomotopicalAlgebra.weakEquivalences D₁)] (L₂ : CategoryTheory.Functor D₂ H₂)
+  [inst_10 : L₂.IsLocalization (HomotopicalAlgebra.weakEquivalences D₂)] (L₃ : CategoryTheory.Functor D₃ H₃)
+  [inst_11 : L₃.IsLocalization (HomotopicalAlgebra.weakEquivalences D₃)],
+  (∀ (X : D₁), HomotopicalAlgebra.IsFibrant X → HomotopicalAlgebra.IsFibrant (G₁.obj X)) →
+    ∀
+      (hG₁restricted :
+        ∀ ⦃X Y : D₁⦄ (f : X ⟶ Y),
+          HomotopicalAlgebra.IsFibrant X →
+            HomotopicalAlgebra.IsFibrant Y →
+              HomotopicalAlgebra.Fibration f →
+                HomotopicalAlgebra.WeakEquivalence f → HomotopicalAlgebra.weakEquivalences D₂ (G₁.map f)),
+      (∀ (X : D₂), HomotopicalAlgebra.IsFibrant X → HomotopicalAlgebra.IsFibrant (G₂.obj X)) →
+        ∀
+          (hG₂restricted :
+            ∀ ⦃X Y : D₂⦄ (f : X ⟶ Y),
+              HomotopicalAlgebra.IsFibrant X →
+                HomotopicalAlgebra.IsFibrant Y →
+                  HomotopicalAlgebra.Fibration f →
+                    HomotopicalAlgebra.WeakEquivalence f → HomotopicalAlgebra.weakEquivalences D₃ (G₂.map f)),
+          have x := ⋯;
+          have x_1 := ⋯;
+          (((G₁.comp L₂).totalRightDerived L₁ (HomotopicalAlgebra.weakEquivalences D₁)).comp
+                ((G₂.comp L₃).totalRightDerived L₂ (HomotopicalAlgebra.weakEquivalences D₂))).IsRightDerivedFunctor
+            (HomotopicalAlgebra.rightDerivedCompUnit G₁ G₂ L₁ L₂ L₃
+              ((G₁.comp L₂).totalRightDerived L₁ (HomotopicalAlgebra.weakEquivalences D₁))
+              ((G₂.comp L₃).totalRightDerived L₂ (HomotopicalAlgebra.weakEquivalences D₂))
+              ((G₁.comp L₂).totalRightDerivedUnit L₁ (HomotopicalAlgebra.weakEquivalences D₁))
+              ((G₂.comp L₃).totalRightDerivedUnit L₂ (HomotopicalAlgebra.weakEquivalences D₂)))
+            (HomotopicalAlgebra.weakEquivalences D₁)
+'HomotopicalAlgebra.rightDerivedCompUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.rightDerivedCompUnit_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.isRightDerivedFunctor_comp_of_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.isRightDerivedFunctor_totalRightDerived_comp_of_preserves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

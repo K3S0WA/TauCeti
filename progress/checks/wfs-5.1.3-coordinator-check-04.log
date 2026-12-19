@@ -1,0 +1,104 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:638:32: error: unsolved goals
+case h₁
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+A : L.AlgebraicWFS R
+g : Arrow C
+⊢ Arrow.Hom.left
+      (Arrow.homMk (𝟙 (A.fact.Z.obj g) ≫ A.comultiplicationRight g)
+        ((LiftOperation.ofCoalgebraArrow A
+              { hom := A.fact.i.app (A.fact.rFun.obj g), str := (A.firstFactorCoalgebra (A.fact.rFun.obj g)).a,
+                counit := ⋯, coassoc := ⋯ }).lift
+          { A := A.fact.rFun.obj g, a := A.μ.app g, unit := ⋯, assoc := ⋯ } (A.fact.copoint.app (A.fact.rFun.obj g)))
+        ⋯) =
+    Arrow.Hom.right (A.δ.app g)
+
+case h₂
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+A : L.AlgebraicWFS R
+g : Arrow C
+⊢ Arrow.Hom.right
+      (Arrow.homMk (𝟙 (A.fact.Z.obj g) ≫ A.comultiplicationRight g)
+        ((LiftOperation.ofCoalgebraArrow A
+              { hom := A.fact.i.app (A.fact.rFun.obj g), str := (A.firstFactorCoalgebra (A.fact.rFun.obj g)).a,
+                counit := ⋯, coassoc := ⋯ }).lift
+          { A := A.fact.rFun.obj g, a := A.μ.app g, unit := ⋯, assoc := ⋯ } (A.fact.copoint.app (A.fact.rFun.obj g)))
+        ⋯) =
+    Arrow.Hom.left (A.μ.app g)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:643:48: warning: This simp argument is unused:
+  firstFactor_copoint_lift
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [copoint_app_left, rFun_obj_left, A.Δ_left, A.Δ_right, Category.id_comp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:644:27: warning: This simp argument is unused:
+  Category.id_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [copoint_app_left, rFun_obj_left, firstFactor_copoint_lift, A.Δ_left, A.Δ_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:706:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Arrow.Hom.left (?f ≫ ?g)
+in the target expression
+  Arrow.Hom.left ((c.str ≫ A.fact.lFun.map σ) ≫ cofreeComparison A g) =
+    Arrow.Hom.left (coherentSquareAt A (LiftOperation.ofCoalgebraArrow A c) g σ)
+
+case h₁
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+A : L.AlgebraicWFS R
+X Y : C
+c : A.CoalgebraArrow X Y
+g : Arrow C
+σ : arrow A c ⟶ (LiftOperation.freeAlgebra A g).A
+⊢ Arrow.Hom.left ((c.str ≫ A.fact.lFun.map σ) ≫ cofreeComparison A g) =
+    Arrow.Hom.left (coherentSquareAt A (LiftOperation.ofCoalgebraArrow A c) g σ)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    c.str ≫ A.fact.lFun.map σ
+  has type
+    Arrow.mk c.hom ⟶ A.fact.lFun.obj (LiftOperation.freeAlgebra A g).A
+  but is expected to have type
+    arrow A c ⟶ arrow A (firstFactorCoalgebra A (A.fact.rFun.obj g))
+  in the application
+    CategoryStruct.comp (c.str ≫ A.fact.lFun.map σ)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:710:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Arrow.Hom.right (?g ≫ ?f)
+in the target expression
+  Arrow.Hom.right ((c.str ≫ A.fact.lFun.map σ) ≫ cofreeComparison A g) =
+    Arrow.Hom.right (coherentSquareAt A (LiftOperation.ofCoalgebraArrow A c) g σ)
+
+case h₂
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+A : L.AlgebraicWFS R
+X Y : C
+c : A.CoalgebraArrow X Y
+g : Arrow C
+σ : arrow A c ⟶ (LiftOperation.freeAlgebra A g).A
+⊢ Arrow.Hom.right ((c.str ≫ A.fact.lFun.map σ) ≫ cofreeComparison A g) =
+    Arrow.Hom.right (coherentSquareAt A (LiftOperation.ofCoalgebraArrow A c) g σ)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    c.str ≫ A.fact.lFun.map σ
+  has type
+    Arrow.mk c.hom ⟶ A.fact.lFun.obj (LiftOperation.freeAlgebra A g).A
+  but is expected to have type
+    arrow A c ⟶ arrow A (firstFactorCoalgebra A (A.fact.rFun.obj g))
+  in the application
+    CategoryStruct.comp (c.str ≫ A.fact.lFun.map σ)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:732:4: error: invalid 'calc' step, failed to synthesize `Trans` instance
+  Trans Eq Eq ?m.317
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.

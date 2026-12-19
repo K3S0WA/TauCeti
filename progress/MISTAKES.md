@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-18T22:30:52Z
+Updated: 2026-12-19T01:13:14Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -641,3 +641,53 @@ Updated: 2026-12-18T22:30:52Z
     These are setup errors, not mathematical failures, and none of the aborted starts is candidate
     evidence. Kind: process/configuration. Rule 16: use numeric parameters before prose and inspect the
     actual start response every time; an intended correction is not done until returned limits match.
+110. **WFS recovery launches repeatedly returned oversized configurations.** Multiple calls omitted
+    members/member_steps and returned 8/100/360 instead of intended 2/200/360; those starts were
+    stopped without reading or using candidate results. Because the old cofree fragment plus composition,
+    reconstruction, both double structures and forgetful functors need genuinely distinct work, later eight
+    directions were explicitly budgeted at 100/360 rather than silently called a two-member run. Kind:
+    process/configuration. Rule 16/19: inspect each actual start response and returned member count; state
+    resource choices explicitly rather than hiding them in task prose or relying on defaults.
+111. **The inherited cofree prefix was treated as compiling common evidence before full replay.** Its
+    old report described the previous 578-line partial, not the 744-line extension. Current pinned checks
+    found failures at counit lift, counit/comparison fields, cofreeHom and generalCoherent. It was never
+    integrated. Whole-part certificates must not be recycled into confidence for changed declarations.
+    Kind: process/Lean formulation. Rules 16/19: compile the exact full current prefix first, preserve
+    exact source/hash/errors, and distinguish repairable local failures from proof of the theorem.
+112. **The coordinator's right-derived-unit schematic labels/formula were not type-correct.** The
+    earlier G₁⋙L₁/G₂⋙L₂ notation and reversed component order do not match the valid
+    β : G₁⋙L₂→L₁⋙RG and β' : G₂⋙L₃→L₂⋙RG'. The implemented unit is
+    β'.app (G₁.obj X) ≫ RG'.map (β.app X). Comparison must follow those actual roles, not a convenient
+    left-derived-looking formula. Kind: statement/coordinator error. Rules 2/8/19: post checked typed
+    signatures and derive component arrows instead of guessing duality from labels.
+113. **A corrected-scope guard kept the old added-line count.** After removing one attribute line, it
+    expected 536 rather than 535 and stopped before Lean. Base-to-head numstat then confirmed exactly
+    535 additions in three files and exact corrected bytes. This is a metadata/precheck failure, distinct
+    from the actual scoped-lint failure. Kind: process/verification. Rules 16/17/94: measure the complete
+    current diff after every edit and print exact totals as the guard's diagnostic; don't equate a stale
+    expected total with a proof failure.
+114. **Other completed full verifiers were still issued in the foreground.** Intentions did not produce
+    background job ids, even though real eventual exits and receipts were read. Kind:
+    process/configuration. Rule 16: do not describe a foreground run as a started background job;
+    invocation and returned job state decide scheduling, not intended efficiency.
+115. **Bad coordinator edits compounded instead of replacing the old proof formulation.** Transparency
+    abbreviations/particular `Δ` rewrites still left cofree and calc errors, including one explicit
+    `.left`-versus-`.right` component typo. Independent audit confirmed right projection `.right` and
+    exact cofree field equations instead of guessed standard forms. Kind: Lean formulation/process.
+    Rules 3/11/19: preserve raw failed iterations but don't repeat them as new proof approaches; correct
+    underlying component data using actual source/API formulas and state unverified boundaries.
+116. **A queue serialization used a string literal containing an unescaped apostrophe.** `F'_obj`
+    prematurely terminated the single-quoted source string, so a syntax error stopped the update
+    before changing the queue. Replaced the literal by an ordinary raw multiline string and required
+    exactly one target row per key. Kind: process/record integrity. Rules 16/19/97: serialize records
+    as structured data and validate the complete generated rows, not intended literal syntax.
+117. **A staging path mismatched the WFS section prefix.** A wrong `wfs-1.1.3/...checkpoint.md`
+    path was rejected before any records commit; the actual file is `wfs-5.1.3/...checkpoint.md`.
+    Corrected the literal and will inspect the complete staged list rather than retrying silently.
+    Kind: process/path. Rules 16/19/39: derive/read exact archive paths and validate the full transaction
+    rather than assume a successful `git add` path guard from a correctly typed prefix.
+118. **A second manual archive path omitted a section segment.** Another literal used `wfs-1.3`
+    rather than `wfs-5.1.3`, and again aborted before commit. Directory-scoped validated inventories
+    are safer than repeated hand-written lists for these evidence records. Kind: process/path. Rules
+    16/19/39/117: inventory the intended existing audit files, assert required entries and only then stage;
+    don't treat a rejected path typo as a source failure or commit indication.

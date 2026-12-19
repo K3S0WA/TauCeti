@@ -1,0 +1,195 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:628:34: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+A : L.AlgebraicWFS R
+g : Arrow C
+h : A.comultiplicationRight (A.fact.rFun.obj g) ≫ A.fact.Z.map (cofreeCounit A g) = 𝟙 (A.fact.Z.obj (A.fact.rFun.obj g))
+⊢ A.comultiplicationRight (A.fact.rFun.obj g) ≫ A.fact.Z.map (cofreeCounit A g) ≫ A.multiplicationLeft g =
+    A.multiplicationLeft g
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:635:13: warning: This simp argument is unused:
+  Category.assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, Category.id_comp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:635:29: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Category.assoc, Category.id_comp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:635:32: warning: This simp argument is unused:
+  Category.id_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Category.assoc, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:645:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Arrow.Hom.left (A.Δ.app ?f)
+in the target expression
+  A.comultiplicationRight g = Arrow.Hom.left (cofreeComparison A g)
+
+case h₁
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+A : L.AlgebraicWFS R
+g : Arrow C
+⊢ A.comultiplicationRight g = Arrow.Hom.left (cofreeComparison A g)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Arrow.Hom.left (cofreeComparison A g)
+  has type
+    (arrow A (firstFactorCoalgebra A (A.fact.rFun.obj g))).left ⟶
+      (LiftOperation.freeAlgebra A (A.fact.lFun.obj g)).A.left
+  but is expected to have type
+    A.fact.Z.obj g ⟶ A.fact.Z.obj (A.fact.lFun.obj g)
+  in the application
+    A.comultiplicationRight g = Arrow.Hom.left (cofreeComparison A g)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:646:58: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Arrow.Hom.right (A.Δ.app ?f)
+in the target expression
+  A.multiplicationLeft g = Arrow.Hom.right (cofreeComparison A g)
+
+case h₂
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+A : L.AlgebraicWFS R
+g : Arrow C
+⊢ A.multiplicationLeft g = Arrow.Hom.right (cofreeComparison A g)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    A.multiplicationLeft g
+  has type
+    A.fact.Z.obj (A.fact.rFun.obj g) ⟶ A.fact.Z.obj g
+  but is expected to have type
+    (arrow A (firstFactorCoalgebra A (A.fact.rFun.obj g))).right ⟶
+      (LiftOperation.freeAlgebra A (A.fact.lFun.obj g)).A.right
+  in the application
+    Eq (A.multiplicationLeft g)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:699:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?f ≫ ?g) ≫ ?h
+in the target expression
+  (c.str ≫ A.fact.lFun.map σ) ≫ cofreeCounit A g = σ
+
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+A : L.AlgebraicWFS R
+X Y : C
+c : A.CoalgebraArrow X Y
+g : Arrow C
+σ : arrow A c ⟶ (LiftOperation.freeAlgebra A g).A
+⊢ (c.str ≫ A.fact.lFun.map σ) ≫ cofreeCounit A g = σ
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    cofreeCounit A g
+  has type
+    arrow A (firstFactorCoalgebra A (A.fact.rFun.obj g)) ⟶ (LiftOperation.freeAlgebra A g).A
+  but is expected to have type
+    A.fact.lFun.obj (LiftOperation.freeAlgebra A g).A ⟶ (LiftOperation.freeAlgebra A g).A
+  in the application
+    (c.str ≫ A.fact.lFun.map σ) ≫ cofreeCounit A g
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:707:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Arrow.Hom.left (?f ≫ ?g)
+in the target expression
+  Arrow.Hom.left ((c.str ≫ A.fact.lFun.map σ) ≫ cofreeComparison A g) =
+    Arrow.Hom.left (coherentSquareAt A (LiftOperation.ofCoalgebraArrow A c) g σ)
+
+case h₁
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+A : L.AlgebraicWFS R
+X Y : C
+c : A.CoalgebraArrow X Y
+g : Arrow C
+σ : arrow A c ⟶ (LiftOperation.freeAlgebra A g).A
+⊢ Arrow.Hom.left ((c.str ≫ A.fact.lFun.map σ) ≫ cofreeComparison A g) =
+    Arrow.Hom.left (coherentSquareAt A (LiftOperation.ofCoalgebraArrow A c) g σ)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    c.str ≫ A.fact.lFun.map σ
+  has type
+    Arrow.mk c.hom ⟶ A.fact.lFun.obj (LiftOperation.freeAlgebra A g).A
+  but is expected to have type
+    arrow A c ⟶ arrow A (firstFactorCoalgebra A (A.fact.rFun.obj g))
+  in the application
+    CategoryStruct.comp (c.str ≫ A.fact.lFun.map σ)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:711:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Arrow.Hom.right (?g ≫ ?f)
+in the target expression
+  Arrow.Hom.right ((c.str ≫ A.fact.lFun.map σ) ≫ cofreeComparison A g) =
+    Arrow.Hom.right (coherentSquareAt A (LiftOperation.ofCoalgebraArrow A c) g σ)
+
+case h₂
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+A : L.AlgebraicWFS R
+X Y : C
+c : A.CoalgebraArrow X Y
+g : Arrow C
+σ : arrow A c ⟶ (LiftOperation.freeAlgebra A g).A
+⊢ Arrow.Hom.right ((c.str ≫ A.fact.lFun.map σ) ≫ cofreeComparison A g) =
+    Arrow.Hom.right (coherentSquareAt A (LiftOperation.ofCoalgebraArrow A c) g σ)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    c.str ≫ A.fact.lFun.map σ
+  has type
+    Arrow.mk c.hom ⟶ A.fact.lFun.obj (LiftOperation.freeAlgebra A g).A
+  but is expected to have type
+    arrow A c ⟶ arrow A (firstFactorCoalgebra A (A.fact.rFun.obj g))
+  in the application
+    CategoryStruct.comp (c.str ≫ A.fact.lFun.map σ)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:733:4: error: invalid 'calc' step, failed to synthesize `Trans` instance
+  Trans Eq Eq ?m.317
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:766:2: error: unsolved goals
+case h₁
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+A : L.AlgebraicWFS R
+X Y Z : C
+f : A.CoalgebraArrow X Y
+g : A.CoalgebraArrow Y Z
+k : Arrow C
+σ : Arrow.mk (f.hom ≫ g.hom) ⟶ (LiftOperation.freeAlgebra A k).A
+⊢ (LiftOperation.ofCoalgebraArrow A f).lift (LiftOperation.freeAlgebra A k)
+        (compFirstSquare A f g (LiftOperation.freeAlgebra A k) σ) ≫
+      A.comultiplicationRight k =
+    Arrow.Hom.left
+      (coherentSquareAt A (LiftOperation.ofCoalgebraArrow A g) k
+        (compSecondSquare A f g (LiftOperation.freeAlgebra A k) σ))
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-recovery-coordinator/AlgebraicCoalgebraDouble.lean:777:47: error: unsolved goals
+C : Type u
+inst✝ : Category.{v, u} C
+L R : MorphismProperty C
+A : L.AlgebraicWFS R
+X Y Z : C
+f : A.CoalgebraArrow X Y
+g : A.CoalgebraArrow Y Z
+k : Arrow C
+σ : Arrow.mk (f.hom ≫ g.hom) ⟶ (LiftOperation.freeAlgebra A k).A
+⊢ (LiftOperation.ofCoalgebraArrow A g).lift (LiftOperation.freeAlgebra A (A.fact.lFun.obj k))
+      (compSecondSquare A f g (LiftOperation.freeAlgebra A (A.fact.lFun.obj k))
+        (coherentSquareAt A (compOperation A f g) k σ)) =
+    (compOperation A f g).lift (LiftOperation.freeAlgebra A (A.fact.lFun.obj k))
+      (coherentSquareAt A (compOperation A f g) k σ)

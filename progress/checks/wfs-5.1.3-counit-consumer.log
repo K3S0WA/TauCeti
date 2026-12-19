@@ -1,0 +1,33 @@
+CategoryTheory.MorphismProperty.AlgebraicWFS.SourceAudit.cofreeCounit_left.{v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (A : L.AlgebraicWFS R) (g : Arrow C) :
+  Arrow.Hom.left (A.fact.copoint.app (A.fact.rFun.obj g)) = 𝟙 (A.fact.Z.obj g)
+CategoryTheory.MorphismProperty.AlgebraicWFS.SourceAudit.coherentCounit_left.{v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (A : L.AlgebraicWFS R) (g : Arrow C) :
+  Arrow.Hom.left (A.fact.copoint.app (A.fact.rFun.obj g)) ≫ Arrow.Hom.right (A.δ.app g) = Arrow.Hom.left (A.Δ.app g)
+CategoryTheory.MorphismProperty.AlgebraicWFS.SourceAudit.coherentCounit_right.{v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (A : L.AlgebraicWFS R) (g : Arrow C) :
+  Arrow.Hom.left (A.μ.app g) = Arrow.Hom.right (A.Δ.app g)
+CategoryTheory.MorphismProperty.AlgebraicWFS.SourceAudit.rightCounit_right.{v, u} {C : Type u} [Category.{v, u} C]
+  {L R : MorphismProperty C} (A : L.AlgebraicWFS R) (g : Arrow C) :
+  Arrow.Hom.right (A.δ.app (A.fact.rFun.obj g)) ≫ A.fact.Z.map (A.fact.copoint.app (A.fact.rFun.obj g)) =
+    𝟙 (A.fact.lFun.obj (A.fact.rFun.obj g)).right
+CategoryTheory.MorphismProperty.AlgebraicWFS.SourceAudit.expandedCofreeCounitLift.{v, u} {C : Type u}
+  [Category.{v, u} C] {L R : MorphismProperty C} (A : L.AlgebraicWFS R) (g : Arrow C) :
+  Arrow.Hom.right (A.δ.app (A.fact.rFun.obj g)) ≫
+      A.fact.Z.map (A.fact.copoint.app (A.fact.rFun.obj g)) ≫ Arrow.Hom.left (A.μ.app g) =
+    Arrow.Hom.left (A.μ.app g)
+'CategoryTheory.MorphismProperty.AlgebraicWFS.SourceAudit.cofreeCounit_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.SourceAudit.coherentCounit_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.SourceAudit.coherentCounit_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.SourceAudit.rightCounit_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.SourceAudit.expandedCofreeCounitLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
