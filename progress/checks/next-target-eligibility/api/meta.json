@@ -1,0 +1,220 @@
+{
+  "retrieved_at": "2026-12-19T22:58:04.876791Z",
+  "endpoints": {
+    "roadmap_open_intentions": {
+      "url": "https://api.github.com/repos/TauCetiProject/TauCetiRoadmap/issues?state=open&labels=intention&per_page=100",
+      "file": ".scratch/api/roadmap_open_intentions.json"
+    },
+    "intention_model_category": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCetiRoadmap%20is%3Aissue%20is%3Aopen%20label%3Aintention%20ModelCategoryTheory&per_page=100",
+      "file": ".scratch/api/intention_model_category.json"
+    },
+    "intention_geometric_topology": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCetiRoadmap%20is%3Aissue%20is%3Aopen%20label%3Aintention%20GeometricTopology&per_page=100",
+      "file": ".scratch/api/intention_geometric_topology.json"
+    },
+    "pr_accessible_limits": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20AccessibleLimits&per_page=100",
+      "file": ".scratch/api/pr_accessible_limits.json"
+    },
+    "pr_inserter": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20inserter&per_page=100",
+      "file": ".scratch/api/pr_inserter.json"
+    },
+    "pr_equifier": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20equifier&per_page=100",
+      "file": ".scratch/api/pr_equifier.json"
+    },
+    "pr_adjoint_functor": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20%22adjoint%20functor%22&per_page=100",
+      "file": ".scratch/api/pr_adjoint_functor.json"
+    },
+    "pr_garner": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20Garner&per_page=100",
+      "file": ".scratch/api/pr_garner.json"
+    },
+    "pr_algebraic_wfs": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20%22algebraic%20weak%20factorization%22&per_page=100",
+      "file": ".scratch/api/pr_algebraic_wfs.json"
+    },
+    "pr_ball_exterior": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20%22ball%20exterior%22&per_page=100",
+      "file": ".scratch/api/pr_ball_exterior.json"
+    },
+    "pr_ball_complement": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20%22ball%20complement%22&per_page=100",
+      "file": ".scratch/api/pr_ball_complement.json"
+    },
+    "pr_embedded_ball": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20%22embedded%20ball%22&per_page=100",
+      "file": ".scratch/api/pr_embedded_ball.json"
+    },
+    "pr_radial_collar": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20%22radial%20collar%22&per_page=100",
+      "file": ".scratch/api/pr_radial_collar.json"
+    },
+    "issue_285_comments": {
+      "url": "https://api.github.com/repos/TauCetiProject/TauCetiRoadmap/issues/285/comments?per_page=100",
+      "file": ".scratch/api/issue_285_comments.json"
+    },
+    "issue_7256": {
+      "url": "https://api.github.com/repos/TauCetiProject/TauCetiRoadmap/issues/7256",
+      "file": ".scratch/api/issue_7256.json"
+    },
+    "pr_55037_files": {
+      "url": "https://api.github.com/repos/TauCetiProject/TauCeti/pulls/55037/files?per_page=100",
+      "file": ".scratch/api/pr_55037_files.json"
+    },
+    "pr_al713_name": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20hasLimitsOfSize_iff_hasColimitsOfSize&per_page=100",
+      "file": ".scratch/api/pr_al713_name.json"
+    },
+    "pr_accessible_cocomplete": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20%22accessible%20category%22%20cocomplete&per_page=100",
+      "file": ".scratch/api/pr_accessible_cocomplete.json"
+    },
+    "pr_al713_section": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20AccessibleLimits%207.1.3&per_page=100",
+      "file": ".scratch/api/pr_al713_section.json"
+    },
+    "pr_ballexterior_exact": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20ballExterior&per_page=100",
+      "file": ".scratch/api/pr_ballexterior_exact.json"
+    },
+    "pr_gt_ball": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20label%3Aroadmap/GeometricTopology%20ball&per_page=100",
+      "file": ".scratch/api/pr_gt_ball.json"
+    },
+    "pr_broad_accessible": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20accessible&per_page=100",
+      "file": ".scratch/api/pr_broad_accessible.json"
+    },
+    "pr_broad_cocomplete": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20cocomplete&per_page=100",
+      "file": ".scratch/api/pr_broad_cocomplete.json"
+    },
+    "issue_285_current": {
+      "url": "https://api.github.com/repos/TauCetiProject/TauCetiRoadmap/issues/285",
+      "file": ".scratch/api/issue_285_current.json"
+    },
+    "pr_55037_current": {
+      "url": "https://api.github.com/repos/TauCetiProject/TauCeti/pulls/55037",
+      "file": ".scratch/api/pr_55037_current.json"
+    },
+    "pr_54055_current": {
+      "url": "https://api.github.com/repos/TauCetiProject/TauCeti/pulls/54055",
+      "file": ".scratch/api/pr_54055_current.json"
+    },
+    "pr_54055_files": {
+      "url": "https://api.github.com/repos/TauCetiProject/TauCeti/pulls/54055/files?per_page=100",
+      "file": ".scratch/api/pr_54055_files.json"
+    },
+    "taucetiproject_main_commit": {
+      "url": "https://api.github.com/repos/TauCetiProject/TauCeti/commits/e9109a66ba2df838d901505ae7f273c617ab1d09",
+      "file": ".scratch/api/taucetiproject_main_commit.json"
+    },
+    "roadmap_main_commit": {
+      "url": "https://api.github.com/repos/TauCetiProject/TauCetiRoadmap/commits/9cc001b0749e0b928ed24bf3681d1c7c3826d76d",
+      "file": ".scratch/api/roadmap_main_commit.json"
+    }
+  },
+  "last_search_retrieved_at": "2026-12-19T23:03:15.302959Z",
+  "core_saved_at": "2026-12-19T23:09:30.810576Z",
+  "revalidated_endpoints": {
+    "intention_model_category": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCetiRoadmap%20is%3Aissue%20is%3Aopen%20label%3Aintention%20ModelCategoryTheory&per_page=100",
+      "file": ".scratch/api/intention_model_category.json",
+      "retrieved_at": "2026-12-19T23:19:43.072536Z"
+    },
+    "intention_geometric_topology": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCetiRoadmap%20is%3Aissue%20is%3Aopen%20label%3Aintention%20GeometricTopology&per_page=100",
+      "file": ".scratch/api/intention_geometric_topology.json",
+      "retrieved_at": "2026-12-19T23:19:50.496834Z"
+    },
+    "pr_accessible_limits": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20AccessibleLimits&per_page=100",
+      "file": ".scratch/api/pr_accessible_limits.json",
+      "retrieved_at": "2026-12-19T23:19:57.745932Z"
+    },
+    "pr_garner": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20Garner&per_page=100",
+      "file": ".scratch/api/pr_garner.json",
+      "retrieved_at": "2026-12-19T23:20:04.989668Z"
+    },
+    "pr_equifier": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20equifier&per_page=100",
+      "file": ".scratch/api/pr_equifier.json",
+      "retrieved_at": "2026-12-19T23:20:12.223453Z"
+    },
+    "pr_inserter": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20inserter&per_page=100",
+      "file": ".scratch/api/pr_inserter.json",
+      "retrieved_at": "2026-12-19T23:20:19.466280Z"
+    },
+    "pr_al713_name": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20hasLimitsOfSize_iff_hasColimitsOfSize&per_page=100",
+      "file": ".scratch/api/pr_al713_name.json",
+      "retrieved_at": "2026-12-19T23:20:26.743193Z"
+    },
+    "pr_al713_section": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20AccessibleLimits%207.1.3&per_page=100",
+      "file": ".scratch/api/pr_al713_section.json",
+      "retrieved_at": "2026-12-19T23:20:33.995043Z"
+    },
+    "pr_accessible_cocomplete": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20%22accessible%20category%22%20cocomplete&per_page=100",
+      "file": ".scratch/api/pr_accessible_cocomplete.json",
+      "retrieved_at": "2026-12-19T23:20:41.283515Z"
+    },
+    "pr_broad_cocomplete": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20cocomplete&per_page=100",
+      "file": ".scratch/api/pr_broad_cocomplete.json",
+      "retrieved_at": "2026-12-19T23:20:48.541291Z"
+    },
+    "pr_broad_accessible": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20accessible&per_page=100",
+      "file": ".scratch/api/pr_broad_accessible.json",
+      "retrieved_at": "2026-12-19T23:20:56.035016Z"
+    },
+    "pr_embedded_ball": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20%22embedded%20ball%22&per_page=100",
+      "file": ".scratch/api/pr_embedded_ball.json",
+      "retrieved_at": "2026-12-19T23:21:03.305277Z"
+    },
+    "pr_radial_collar": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20%22radial%20collar%22&per_page=100",
+      "file": ".scratch/api/pr_radial_collar.json",
+      "retrieved_at": "2026-12-19T23:21:10.565068Z"
+    },
+    "pr_ballexterior_exact": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20ballExterior&per_page=100",
+      "file": ".scratch/api/pr_ballexterior_exact.json",
+      "retrieved_at": "2026-12-19T23:21:17.902819Z"
+    },
+    "pr_gt_ball": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20label%3Aroadmap/GeometricTopology%20ball&per_page=100",
+      "file": ".scratch/api/pr_gt_ball.json",
+      "retrieved_at": "2026-12-19T23:21:25.279952Z"
+    },
+    "pr_ball_complement": {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject/TauCeti%20is%3Apr%20is%3Aopen%20%22ball%20complement%22&per_page=100",
+      "file": ".scratch/api/pr_ball_complement.json",
+      "retrieved_at": "2026-12-19T23:21:32.776623Z"
+    }
+  },
+  "revalidated_at": "2026-12-19T23:21:32.776647Z",
+  "core_revalidated_at": "2026-12-19T23:21:47.945495Z",
+  "source_snapshots": {
+    "taucetiproject_main": {
+      "sha": "4e8db4f9d0f5fe23856161a2fa1151e15d6a6ff1",
+      "fetch_confirmed_at": "2026-12-19T23:17:27Z",
+      "checkout_confirmed_at": "2026-12-19T23:18:33Z"
+    },
+    "roadmap_main": {
+      "sha": "954dba05fdea54166b58b628f16b8546b1668232",
+      "fetch_confirmed_at": "2026-12-19T23:17:27Z",
+      "checkout_confirmed_at": "2026-12-19T23:18:33Z"
+    },
+    "relevant_advance": "no new AL5.1.3/6.1.1, AL7.1.3, or GT1.2.01 implementation; no A or GT1.2 statement change"
+  }
+}

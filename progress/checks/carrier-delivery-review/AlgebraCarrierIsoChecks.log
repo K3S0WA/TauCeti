@@ -1,0 +1,7 @@
+'CategoryTheory.Monad.Algebra.ofCarrierIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.Algebra.ofCarrierIso_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.Algebra.ofCarrierIso_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.Algebra.transportedFreeAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.Algebra.isoOfCarrierIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.Algebra.mapOfCarrierIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.Algebra.transportedFreeMap' depends on axioms: [propext, Classical.choice, Quot.sound]

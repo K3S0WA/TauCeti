@@ -1,0 +1,117 @@
+[
+  {
+    "file": "TauCeti/CategoryTheory/MorphismProperty/Factorization.lean",
+    "programme_sha256": "01163e445dfc983da90022b8604a59fd4ac974bb1e12bd66ae18a986ad1a4228",
+    "pr/algebraic-wfs": {
+      "sha256": "01163e445dfc983da90022b8604a59fd4ac974bb1e12bd66ae18a986ad1a4228",
+      "bytes": 5594,
+      "same_as_programme": true,
+      "lines": 145
+    },
+    "pr/algebraic-underlying-wfs": {
+      "sha256": "01163e445dfc983da90022b8604a59fd4ac974bb1e12bd66ae18a986ad1a4228",
+      "bytes": 5594,
+      "same_as_programme": true,
+      "lines": 145
+    },
+    "pr/algebraic-coalgebra-double": {
+      "sha256": "4d2b4560fa9392f8f4824f50c1c3b7e91171037d2b41be5a65b162f0cda276df",
+      "bytes": 5566,
+      "same_as_programme": false,
+      "lines": 145
+    },
+    "pr/algebraic-algebra-double": {
+      "sha256": "01163e445dfc983da90022b8604a59fd4ac974bb1e12bd66ae18a986ad1a4228",
+      "bytes": 5594,
+      "same_as_programme": true,
+      "lines": 145
+    }
+  },
+  {
+    "file": "TauCeti/CategoryTheory/MorphismProperty/Algebraic.lean",
+    "programme_sha256": "8457f04a9eaaecad8f8c52b922dd513e0bc065390a715e3a1da3019c07cfb262",
+    "pr/algebraic-wfs": {
+      "sha256": "8457f04a9eaaecad8f8c52b922dd513e0bc065390a715e3a1da3019c07cfb262",
+      "bytes": 8217,
+      "same_as_programme": true,
+      "lines": 201
+    },
+    "pr/algebraic-underlying-wfs": {
+      "sha256": "8457f04a9eaaecad8f8c52b922dd513e0bc065390a715e3a1da3019c07cfb262",
+      "bytes": 8217,
+      "same_as_programme": true,
+      "lines": 201
+    },
+    "pr/algebraic-coalgebra-double": {
+      "sha256": "8457f04a9eaaecad8f8c52b922dd513e0bc065390a715e3a1da3019c07cfb262",
+      "bytes": 8217,
+      "same_as_programme": true,
+      "lines": 201
+    },
+    "pr/algebraic-algebra-double": {
+      "sha256": "8457f04a9eaaecad8f8c52b922dd513e0bc065390a715e3a1da3019c07cfb262",
+      "bytes": 8217,
+      "same_as_programme": true,
+      "lines": 201
+    }
+  },
+  {
+    "file": "TauCeti/CategoryTheory/Endofunctor/Pointed.lean",
+    "programme_sha256": "60e4ac664eb961bb7d320e4fbfba4d035f79590f06abfda1e9609e70dac2693b",
+    "pr/algebraic-wfs": "ABSENT",
+    "pr/algebraic-underlying-wfs": {
+      "sha256": "60e4ac664eb961bb7d320e4fbfba4d035f79590f06abfda1e9609e70dac2693b",
+      "bytes": 5475,
+      "same_as_programme": true,
+      "lines": 165
+    },
+    "pr/algebraic-coalgebra-double": {
+      "sha256": "60e4ac664eb961bb7d320e4fbfba4d035f79590f06abfda1e9609e70dac2693b",
+      "bytes": 5475,
+      "same_as_programme": true,
+      "lines": 165
+    },
+    "pr/algebraic-algebra-double": {
+      "sha256": "60e4ac664eb961bb7d320e4fbfba4d035f79590f06abfda1e9609e70dac2693b",
+      "bytes": 5475,
+      "same_as_programme": true,
+      "lines": 165
+    }
+  },
+  {
+    "file": "TauCeti/CategoryTheory/MorphismProperty/Realization.lean",
+    "programme_sha256": "45cc190fd367e66e9aaf742368ed9162bd6c1bdc69f117a5d566a71a8c039d26",
+    "pr/algebraic-wfs": "ABSENT",
+    "pr/algebraic-underlying-wfs": {
+      "sha256": "45cc190fd367e66e9aaf742368ed9162bd6c1bdc69f117a5d566a71a8c039d26",
+      "bytes": 23799,
+      "same_as_programme": true,
+      "lines": 522
+    },
+    "pr/algebraic-coalgebra-double": {
+      "sha256": "45cc190fd367e66e9aaf742368ed9162bd6c1bdc69f117a5d566a71a8c039d26",
+      "bytes": 23799,
+      "same_as_programme": true,
+      "lines": 522
+    },
+    "pr/algebraic-algebra-double": {
+      "sha256": "528e351ad50442871f9591fc68e8e08a57b7ed572eddd97d45ba6de128a678e0",
+      "bytes": 23798,
+      "same_as_programme": false,
+      "lines": 521
+    }
+  },
+  {
+    "file": "TauCeti/CategoryTheory/MorphismProperty/AlgebraicUnderlying.lean",
+    "programme_sha256": "512747c0538da0a177d979cb9047439fbdb956306de1bce7bc7851a3dc29d5ca",
+    "pr/algebraic-wfs": "ABSENT",
+    "pr/algebraic-underlying-wfs": {
+      "sha256": "512747c0538da0a177d979cb9047439fbdb956306de1bce7bc7851a3dc29d5ca",
+      "bytes": 10549,
+      "same_as_programme": true,
+      "lines": 272
+    },
+    "pr/algebraic-coalgebra-double": "ABSENT",
+    "pr/algebraic-algebra-double": "ABSENT"
+  }
+]

@@ -2497,3 +2497,27 @@ complete-to-cocomplete implication before the exact iff. Earlier accidental star
 returned eight members/100 steps because numeric parameters were omitted; it was stopped unused
 and no report from it was read or accepted. Candidate file/import closure <3000 lines is only a
 planned independent bound until actual numstat, not a claim of a receipt or canonical build.
+
+## Delivery and eligibility audits accepted — 2026-12-19T23:38:05Z
+
+`smxv0glqc` is accepted in both directions. Fresh primary work used upstream 4e8db4f9d0f5, not
+programme's older cached ref. Full recognition packaging is rejected on measured scope: 39
+algebraic modules/10206 additions and 45 coalgebraic modules/10398 additions. The older raw
+2,419-line closure is real but its proposed 2,483-line canonical extension still requires explicit
+declaration-owner consolidation and valid consumer treatment; no silent immutable-branch replace
+or alternative owner was authorized. Until sources needed by normalized compositions, strict
+comparisons and final recognitions are upstream, dropping them or filing stacks would be invalid.
+
+Independently verified the small generic carrier helper instead as 77+40 = 117 additions. The
+accepted c623e2d9 main and canonical 3e997a9611 checker both compiled with pinned Lean warning-fatal
+and ordinary import, required `.olean.server` and all seven permitted axiom reports, with identical
+pre/post hashes. It's an option for future canonical packaging only, not a new branch, PR, theorem
+recognition claim or scoped full PR receipt. Report/evidence copied to
+checks/wfs-5.1.4-delivery/ and checks/carrier-delivery-review/.
+
+The target-needs review confirms AL 5.1.3 and 6.1.1 missing in full, so WFS §5.2.2 stays blocked.
+AL 7.1.2 is already upstream in Presentable/AdjointFunctorTheorems.lean. The selected next actual
+priority-A target is AL 7.1.3, matching the active smxv1r5h1 proof run at 2 Kimi/max, 400/720.
+Queue was updated to the freshly confirmed base 4e8db4f9d0f5. GT1.2.01 is documented as a distinct
+eligible B backup wrapper, but Intention #285 remains open with `administrative-hold`, so no collar
+or full-boundary-gluing track is entered. No PR, issue or comment was opened by either audit.

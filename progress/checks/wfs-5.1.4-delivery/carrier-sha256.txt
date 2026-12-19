@@ -1,0 +1,2 @@
+c623e2d991d3fc800626300eb6cdaeac5c21179f6a43dff17ba21b8908493b1c  .scratch/candidate-carrier/TauCeti/CategoryTheory/Monad/AlgebraCarrierIso.lean
+3e997a961118053b06afc8fa42b59adcbb20e9e2070171f611653e6f584198af  .scratch/candidate-carrier/TauCeti/CategoryTheory/Monad/AlgebraCarrierIsoChecks.lean

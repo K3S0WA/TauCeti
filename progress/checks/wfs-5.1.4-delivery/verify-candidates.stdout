@@ -1,0 +1,13 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+PASS carrier TauCeti.CategoryTheory.Monad.AlgebraCarrierIso
+PASS carrier TauCeti.CategoryTheory.Monad.AlgebraCarrierIsoChecks
+PASS raw TauCeti.CategoryTheory.MorphismProperty.Factorization
+PASS raw TauCeti.CategoryTheory.Endofunctor.Pointed
+PASS raw TauCeti.CategoryTheory.MorphismProperty.Realization
+PASS raw TauCeti.CategoryTheory.MorphismProperty.Algebraic
+PASS raw TauCeti.CategoryTheory.MorphismProperty.AlgebraicUnderlying
+PASS raw TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraProp4
+PASS raw TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraProp4Distributivity
+PASS raw TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraProp4DistributivityChecks
+PASS carrier: 7 ordinary-consumer axiom reports, exactly ['Classical.choice', 'Quot.sound', 'propext']
+PASS raw: 8 ordinary-consumer axiom reports, exactly ['Classical.choice', 'Quot.sound', 'propext']

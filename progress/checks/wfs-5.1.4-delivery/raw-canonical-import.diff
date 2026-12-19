@@ -1,0 +1,11 @@
+--- ../../../progress/accepted/wfs-5.1.4/AlgebraicCoalgebraProp4Distributivity.lean	2026-12-19 15:09:31.366657208 +0000
++++ .scratch/candidate-raw/TauCeti/CategoryTheory/MorphismProperty/AlgebraicCoalgebraProp4Distributivity.lean	2026-12-19 23:04:48.475754923 +0000
+@@ -5,7 +5,7 @@
+ -/
+ module
+
+-public import AlgebraicCoalgebraProp4
++public import TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraProp4
+
+ /-!
+ # Central distributivity for backward coalgebra reconstruction

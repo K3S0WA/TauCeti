@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-19T23:27:45Z
+Updated: 2026-12-19T23:38:05Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -967,3 +967,16 @@ Updated: 2026-12-19T23:27:45Z
 161. **The target-selection log misspelled `Yoneda` as `Yonda`.** Found on readback before the
     checkpoint was published and corrected in a follow-on record, without rewriting an earlier commit.
     Kind: documentation/process. Rule 19: proofread mathematical identifiers in the final log.
+
+162. **A direct diagonal-adjunction shortcut hid an inaccessible diagram-category prerequisite.**
+    The alternative route wanted `SolutionSetCondition.of_isCardinalAccessible` on `const J : C ⥤
+    (J ⥤ C)`, which also needs `IsAccessibleCategory (J ⥤ C)`. That theorem/instance was absent,
+    so the member abandoned rather than assume it and switched to the roadmap's genuine
+    restricted-Yoneda/solution-set construction. No diagonal proof was accepted. Kind: false proof
+    idea/hypothesis. Rules 1/9/13: check the adjunction proposition's source accessibility before
+    specializing it; an adjunction suggesting colimits is not an alternative to constructing them.
+
+163. **Two copied canonical-import diffs failed the staged whitespace guard.** Added context blanks
+    and EOF newlines in evidence were caught before commit. Normalized only those diff logs and
+    rechecked their staged bytes; candidate proofs and validation results were untouched. Kind:
+    process/evidence logging. Rules 16/19: include copied imports/diffs in pre-commit normalization.

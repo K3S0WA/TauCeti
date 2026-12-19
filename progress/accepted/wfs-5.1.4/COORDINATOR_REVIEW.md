@@ -1,6 +1,6 @@
 # WFS 5.1.4 scoped reconstruction review
 
-2026-12-19T22:42:17Z
+2026-12-19T23:38:05Z
 
 ## Scope, not recognition
 
@@ -418,3 +418,28 @@ stay within 3,000 additions, include actual required dependencies, contain only 
 not depend on another unmerged candidate. Archive paths, copied artifacts, `.scratch` overlays and
 formatting corrections are not PR packaging or receipts. The repeated `cp -rs` overlay failure is kept
 as `member-repeated-overlay-failure.log`, separate from independent passing replay logs.
+
+## Accepted delivery and target-eligibility audit (smxv0glqc)
+
+Upstream main `4e8db4f9d0f5fe23856161a2fa1151e15d6a6ff1` was freshly audited. A complete
+single-PR WFS 5.1.4 delivery is rejected: algebra needs 39 modules/10,206 fresh additions after
+including five cached prerequisites, while coalgebra needs 45 modules/10,398 after excluding five
+upstream-identical rebuilt modules. This proves no legal current canonical recognition package,
+not a defect in the accepted mathematical proof bundle. Canonical root/declaration ownership and
+pending generic prerequisites must be resolved rather than omitted or stacked.
+
+The generic EM carrier module and canonical checker total 117 additions. Coordinator independently
+compiled both with warnings fatal and ordinary imports, checked their expected source hashes and
+`.olean.server` artifacts, and validated seven exact permitted axiom reports. This is an independently
+verified preparation option, not canonical integration or a PR/branch authorization. The proposed
+2,483-line raw alternative is only conditional consolidation: five base declarations already occur
+in older candidates, and its historical Type-0/consumer dependency is not a valid canonical free
+consumer. No silent replacement, alternate owner, or downstream recognition submission was approved.
+Full targets wait for generic prerequisites upstream and fresh base-to-candidate measurements.
+
+The eligibility audit independently selected AccessibleLimits §7.1.3: exact accessible-category
+complete-if-and-only-if-cocomplete statement and its present §7.1.1/dense/reflection prerequisites.
+WFS 5.2.2 remains blocked on full AccessibleLimits §5.1.3 and §6.1.1, although §7.1.2 is now
+present upstream. This target selection does not put complete WFS 5.1.4 on upstream main or open a
+PR/intention/comment. Primary audit: `progress/checks/next-target-eligibility/` and
+`progress/checks/wfs-5.1.4-delivery/`; carrier replay: `progress/checks/carrier-delivery-review/`.

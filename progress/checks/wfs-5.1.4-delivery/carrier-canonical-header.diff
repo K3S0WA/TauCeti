@@ -1,0 +1,16 @@
+--- ../../../progress/accepted/wfs-5.1.4/AlgebraCarrierIsoConsumer.lean	2026-12-19 14:16:06.974151815 +0000
++++ .scratch/candidate-carrier/TauCeti/CategoryTheory/Monad/AlgebraCarrierIsoChecks.lean	2026-12-19 23:21:43.786477051 +0000
+@@ -1,4 +1,13 @@
+-import AlgebraCarrierIso
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.CategoryTheory.Monad.AlgebraCarrierIso
++
++public section
+
+ namespace CategoryTheory.Monad.Algebra
