@@ -192,4 +192,6 @@ has appeared meanwhile, verify that its exact oid is `e59d31ca6e2d…` and then 
 and SUBMISSIONS record rather than issuing another push. This is a publication/transport checkpoint,
 not a HELP request for a better proof or a statement change. The mathematical target is complete.
 
-A later normal push attempt, after successful programme publication had rechecked the transport, also timed out; public API still reported no branch. Total attempts: five. No source or remote claim was changed.
+A later normal push attempt, after successful programme publication had rechecked the transport, also timed out; public API still reported no branch. Total attempts at that checkpoint: five. No source or remote claim was changed.
+
+Update 2026-12-19T12:05Z: a connector status list showed the exact expected algebra head, but a targeted public ref and authenticated fetch reported absence. One ordinary push of exactly the same head, made after those absence checks, returned a sixth timeout; public ref still returned 404. This is a stale-list/transport inconsistency, not confirmation of publication. The receipt, branch and local proof head are unchanged. See `checks/wfs-5.1.4-progress-checkpoint.md`; no force, source mutation or alternate credentials route was used.

@@ -710,3 +710,24 @@ Updated: 2026-12-19T01:13:14Z
     current base-to-candidate numstat after each edit, match full declaration lines rather than
     prefixes, replay every consumer, and preserve unrelated projection correctness before judging
     further simplifier warnings.
+
+
+122. **A cached connector branch-list entry was not independent publication proof.** The connector
+    status listed the expected algebra branch/head, while a targeted fetch and public branch/ref APIs
+    returned absence. Following an absence recheck, the same-head ordinary push timed out and the public
+    ref remained absent. The stale list and timeout were not used to mark a submission published, the
+    earlier confirmed coalgebra entry was not altered, and no repeat force/create route was attempted.
+    Kind: process/tooling. Rules 16/19: use targeted explicit branch/fetch/ref evidence after uncertain
+    writes, preserve inconsistent evidence accurately, and never use a stale list as remote confirmation.
+123. **The new ordinary adjunction consumer needed noncomputable examples.** The adjunction source and
+    both its axiom reports were valid, but defining noncomputable adjunction values in ordinary
+    `example`s produced `dependsOnNoncomputable`. Marked the two examples `noncomputable`; the source
+    did not need a conversion or mathematical repair. Kind: process/proof harness. Rules 16/19: inspect
+    consumer diagnostics rather than treating a nonempty axiom-print log or raw elaboration as a pass.
+124. **A replay shell script had avoidable early-failure and logging defects.** A diagnostic `git diff`
+    pipeline had the expected nonzero no-index diff status under `errexit`, stopping subsequent reads;
+    a successful identity replay contained one empty logging-variable reference guarded with `|| true`.
+    The actual warning-fatal builds, hash checks, consumer and four axiom reports were complete and
+    returned zero, and are what is accepted. Kind: process/verification. Rule 16: handle expected diff
+    statuses explicitly and check logging variables, while distinguishing a harness defect from both
+    candidate failure and evidence that an unchecked command succeeded.

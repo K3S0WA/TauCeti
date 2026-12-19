@@ -2143,3 +2143,33 @@ started, and no turn-ending stop follows without a scheduled reminder.
 Checked publication at 54e2cc4af: programme push SUCCEEDED. A normal retry of the exact algebra
 head subsequently returned a fifth platform/git timeout; the fork branch is still absent. The
 proof/receipt is unchanged; this remains transport only, not a mathematical blocker.
+
+
+## WFS 5.1.4 focused artifacts checked; Prop4 reconstruction started
+
+Exact receipts and source hashes are in [the 12:05 checkpoint](checks/wfs-5.1.4-progress-checkpoint.md).
+The full `AlgebraicRecognitionMonadic.lean` already compiles against the new strict total comparison
+artifacts; there is no residual adjunction mismatch in those bytes. Its newly written ordinary-import
+consumer passes warning-fatal compilation after marking two examples `noncomputable`, synthesizes both
+forward comparison equivalences, and prints exactly the three allowed axioms for both actual
+adjunctions. The repaired generic artifacts consumer also passes. These are forward helpers, not a
+proof of Prop4 or recognition.
+
+`smxucgh1z` ended solved for its narrowly scoped identity-comonad repair. Independent replay of exact
+source `c6c6a59a...` and consumer `6cf6f726...` compiles both with warnings fatal. It establishes the
+actual `ofIdentity.source_h` by Arrow component extensionality and unit laws; the retained normalized
+identity-comonad factorization is also consumed. All four reports contain only
+propext/Classical.choice/Quot.sound. m1 stopped without a solution. This acceptance has no roadmap
+recognition scope, and no canonical recognition file or PR was produced.
+
+`smxudbpjw` now runs two Kimi/max members, 400 steps/720 minutes each, on algebra Prop4
+comultiplication/distributivity and coalgebra duality. They must consume the true total-arrow category,
+not `StrictDoubleFunctor.vFunctor`, retain object identity exactly, produce a genuine AWFS/comparison,
+and explicitly distinguish verified partial constructions from the unfinished recognition action.
+
+Publication was checked independently of proof work. `github_status` listed the exact algebra branch,
+but targeted fork ref and fetch inspections reported absence. A single ordinary same-head push was
+then tried only after those absence checks; it returned a sixth git timeout. The public ref remains
+404. Thus `pr/algebraic-algebra-double` at `e59d31ca6e2d...` is still prepublish and unlisted despite
+the stale branch listing. Its full passing local receipt and exact head are unchanged. No force push,
+renamed branch, source mutation, extra credentials or PR/comment route was used.
