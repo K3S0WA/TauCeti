@@ -2402,3 +2402,27 @@ Publication remains a separate transport issue: the accepted comparison checkpoi
 at `4de9e4414c55502a81452da1ecffe6de787be01b`; a third same-head ordinary push attempt, after a
 fresh remote ref check, timed out, and fetch still reports `e53581edad6c`. No force push, renamed
 branch or alternate credentials route was used. No PR/issue/comment was created.
+
+## Original algebra strict recognition accepted — 2026-12-19T21:03:16Z
+
+`smxuuzpfi/m1` proves the raw identity and binary comparisons directly and then instantiates the
+accepted comparison bridge. `verticalAlgebra_identity_eq` uses full identity-algebra uniqueness;
+`algebra_eq_of_arrow_iso_boundary_casts` forces strict algebra equality from equality-cast
+boundaries; strict inverse comparison identifies original pasting with actual edgeComp; composite
+monad transport and U.vMap_comp give the exact normalized equation. Consequently
+`topStrictDoubleIso` has no hid/hcomp/new premise and returns a genuine StrictDoubleIso.
+Its hom after forgetful is U, hom.obj is the presentation's pointwise object identity, and inv.obj
+is definitionally identity. The ordinary consumer also checks both strict inverse laws.
+
+The joined comparison adapter removes only three exact duplicate helpers, reused unchanged from
+normalized VerticalCells; no accepted byte was edited and no content was hidden. Independent
+fresh-copy replay passed all 34 dependency-ordered sources (8,901 lines), final source/consumer,
+ordinary-import inverse/forgetful/object tests, all caps and documented `change` guards, and
+eight permitted axiom reports. Main hash a21eb5d0820, joined adapter 59060dcde1, consumer
+245eec6186. The 63-file archive manifest passes. This is unconditional original algebra
+recognition, not a PR-sized package or CI result.
+
+The strict coalgebra recognition comparison remains open in `smxuuzpfi/m2`; the generic coalgebra
+AWFS and induced-composition recovery do not prove that original comparison. Full WFS 5.1.4 is
+therefore still in progress, not marked statement checked. `smxuuzpfi` continues under its original
+time/step budget. No PR/issue/comment was opened.

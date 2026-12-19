@@ -176,9 +176,9 @@ re-run the original full task or treat unchanged code versions as independent so
 **Current state: the carrier-isomorphism block is recovered.** Both `smxupf4l4` solutions were
 accepted after independent coordinator replay. They prove the unchanged `precompositeIso` and the
 exact-carrier `compositeAlgebra` described below. The earlier failed formulations and intentional
-one-hole outline remain as historical recovery evidence. Normalized Prop4 composition and its AWFS are now separately accepted. Raw forward identity/
-composition comparisons and final recognition of the original strict double category remain open;
-there is no canonical recognition receipt.
+one-hole outline remain as historical recovery evidence. Normalized Prop4 composition, its AWFS,
+and original algebra strict-double recognition are now separately accepted. Original coalgebra
+strict-double comparison remains open; there is no canonical receipt or full-target completion.
 
 ### What is proved, in mathematical terms
 
@@ -260,9 +260,9 @@ The primary 181-line source (`a0523c77…`) and alternative 186-line source (`88
 Cells/Factorization modules and ordinary consumers are archived under
 [accepted/wfs-5.1.4](accepted/wfs-5.1.4/COORDINATOR_REVIEW.md). Independent fresh-copy replays gave
 identical before/after hashes, 14 and 13 warning-fatal permitted axiom reports respectively. The
-archive's 36-source manifest checks cleanly. Normalized composition/AWFS is now separately accepted.
-Run `smxuuzpfi` targets the remaining raw comparisons/final algebra recognition and the independent
-coalgebra comparison; those are not inferred from the carrier recovery.
+archive's 63-source manifest checks cleanly. `smxuuzpfi/m1` has now proved the remaining raw
+comparisons and final algebra recognition; that final result is not inferred from the carrier step.
+`smxuuzpfi/m2` still works on the independent original coalgebra comparison.
 
 
 ## Publication-only block: the algebra half of WFS §5.1.3

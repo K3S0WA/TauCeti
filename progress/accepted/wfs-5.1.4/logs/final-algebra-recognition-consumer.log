@@ -1,0 +1,24 @@
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.comparisonVertical_top_id_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.comparisonVertical_top_comp_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.topForwardVertical_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.topForwardVertical_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.topStrictDoubleIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.topStrictDoubleIso_hom_comp_forgetful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.topStrictDoubleIso_hom_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.topStrictDoubleIso_inv_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

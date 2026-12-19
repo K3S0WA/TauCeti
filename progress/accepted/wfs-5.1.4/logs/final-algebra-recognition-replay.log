@@ -1,0 +1,39 @@
+PASS AlgebraCarrierIso
+PASS CodomainRecognition
+PASS MonadicIdentityConnectedData
+PASS TauCeti.CategoryTheory.DoubleCategory.VerticalArrowCategory
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicStrictRecognitionCells
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicClovenRight
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicProp4
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicStrictRecognitionFactorization
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicStrictRecognitionComposition
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDouble
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraComposition
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraLaws
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleCells
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraReconstruction
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicProp4RoundTrip
+PASS TauCeti.CategoryTheory.DoubleCategory.UnderlyingSquares
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleCategory
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicAlgebraDoubleForgetful
+PASS MonadTransport
+PASS VerticalReindex
+PASS ForwardComparison
+PASS InverseComparison
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicProp4IdentityCell
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicStrictRecognitionVerticalCells
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicStrictRecognitionNormalizedOperations
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicStrictRecognitionNormalizedCells
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicStrictRecognitionIdentityCells
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicStrictRecognitionLeftUnit
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicStrictRecognitionRightUnit
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicStrictRecognitionAssociativity
+PASS TauCeti.CategoryTheory.MorphismProperty.AlgebraicStrictRecognitionNormalizedComposition
+PASS StrictIsoComparisonJoined
+PASS FinalStrictRecognition
+PASS FinalStrictRecognitionConsumer
+Exact final source count: 34
+Exact final line sum: 8901
+PASS exact final import closure and dependency order (no Probe)
+PASS hashes, line caps, forbidden constructs, documented changes, and 8 exact axiom reports
+No PR-sized, CI, or receipt claim is made for this full mathematical closure.

@@ -1,11 +1,12 @@
 # WFS 5.1.4 scoped reconstruction review
 
-2026-12-19T20:21:35Z
+2026-12-19T21:03:16Z
 
 ## Scope, not recognition
 
-**WFS 5.1.4 is not proved.** No canonical recognition file, PR-scoped receipt, PR, CI or upstream
-approval follows from this archive. The existing §5.1.3 branches and receipts are untouched.
+**Original algebra recognition is accepted in this archive; original coalgebra recognition remains
+open.** No canonical recognition file, PR-scoped receipt, PR, CI or upstream approval follows from
+this archive. The existing §5.1.3 branches and receipts are untouched.
 
 `smxudbpjw` ended after two independently reviewed scoped acceptances. Its m1 proves a backward AWFS
 extension; m2 proves the coalgebra second-factor monad core. Neither individually proves recognition.
@@ -209,8 +210,8 @@ the original comparison vertical arrows. The ordinary consumer checks all of the
 
 Full monad algebra transport, strict vertical round trips, original-cell faithfulness, cell
 reindexing and both inverse laws are proved. This is **conditional comparison infrastructure**, not
-full recognition: the concrete normalized `Q` is accepted below, but its raw `hid` and `hcomp`
-remain to be proved before this bridge can be specialized.
+full recognition: the concrete normalized `Q` and its raw equations are accepted below, so this
+bridge is specialized to the final algebra strict double iso.
 No new comparison premise, AWFS input, cardinal/accessibility assumption or dropped EM law was added.
 
 The coordinator replay used fresh staged copies and built all 24 declared modules in dependency
@@ -262,15 +263,56 @@ new scoped work including consumer is 2,267 lines. Neither subtotal is a PR-size
 Nine of those 19 sources were already archived; the ten newly archived ones make 60 unique,
 hash-checked Lean files. Independent replay of the separate generic `Prop4.Composition.transport`
 helper also passed with eight permitted axiom reports. `smxuuzpfi` now continues with two Kimi/max
-members on the unconditional final algebra recognition equations and comparable strict coalgebra
-recognition, respectively. No result from that run has been accepted.
+members on those remaining questions. The algebra direction is accepted next; the original
+coalgebra comparison remains active.
+
+## Accepted original algebra recognition (smxuuzpfi/m1)
+
+For `Q := P.topComposition H V U`, `P.topStrictDoubleIso H V U` is a genuine
+`StrictDoubleIso D (AlgebraicWFS.doubleCategory Q.toAlgebraicWFS)` with **no `hid`, `hcomp`, or
+other additional recognition premise**. `comparisonVertical_top_id_raw` and
+`comparisonVertical_top_comp_raw` prove the exact original comparison against `Q.id` and `Q.vcomp`.
+They feed accepted `forwardVertical_id_of_comparison`, `forwardVertical_comp_of_comparison`, and
+`strictDoubleIsoOfVerticalLaws`. The final `hom.comp forgetful` equals the original `U`, `hom.obj a`
+equals `a` by `P.obj_eq`, and `inv.obj a` equals `a` by `rfl`.
+
+The identity equation uses canonicality of full identity-arrow algebras and `U.vMap_id`. For binary
+composition, equality-cast algebra isomorphisms force strict algebra equality,
+`originalCompositeIso` identifies the exact original composite with the comparison of its original
+pasting, and strict inverse laws identify that pasting with `edgeComp V f g`. Composite monad
+transport then gives the full normalized algebra equality; `U.vMap_comp` supplies the exact ordinary
+composite carrier. The ordinary consumer exercises the raw equations, complete normalized algebra
+identities, both strict double inverse laws, final forgetful recovery and both object equations.
+
+`StrictIsoComparisonJoined.lean` makes the accepted normalized and comparison branches import-
+compatible by reusing three statement-and-proof-identical helpers from normalized `VerticalCells`:
+`horizontalTransport_heq`, `hMap_self_heq`, and `inverse_comparison_map_heq`. Its only other changes
+are that import and module documentation; every other declaration is retained from accepted
+`StrictIsoComparison.lean`. No accepted source was modified and no mathematical content was hidden.
+
+The independent staged replay built the exact 34-source/8,901-line dependency closure in order with
+pinned Lean 4.37, warning-fatal checks, required server facets, no Probes, documented `change` steps,
+and identical before/after hashes. All eight axiom reports, including `topStrictDoubleIso`, are
+exactly propext, Classical.choice and Quot.sound. The complete closure exceeds the PR cap, so there
+is no PR-sized/canonical receipt or CI claim.
+
+```text
+a21eb5d0820f79808333bafe23197552d09d689dc02c8703be818d46d0e6979d  final-recognition/src/FinalStrictRecognition.lean
+59060dcde15b7683a33f5885e21d19e5c0e52999fa14b94cd4365b36185a9c09  final-recognition/src/StrictIsoComparisonJoined.lean
+245eec618676f5f328f50ab63ffdd7c5b34f03b219f6a15f9ab5e7448051265e  final-recognition/FinalStrictRecognitionConsumer.lean
+```
+
+These three sources bring the archive to 63 hash-checked Lean files. Original well-scoped raw
+coalgebra AWFS data and composition recovery remain useful, but the corresponding original
+strict-comonadic/double-category comparison is still active in `smxuuzpfi/m2`. The full WFS 5.1.4
+programme is not complete until that independent comparison is established.
 
 ## Exact remaining work and delivery constraints
 
-Both induced algebra and coalgebra compositions are recovered, and exact strict composite carrier
-and normalized composition/AWFS are now available. Recognition still needs the raw forward
-`Q.id`/`Q.vcomp` equations, final algebra strict-double comparison, and the corresponding original
-coalgebra comparison. Prop5
+Both induced algebra and coalgebra compositions, exact strict composite carrier, normalized
+composition/AWFS, and original algebra strict-double recognition are now established. The remaining
+recognition work is the corresponding original strict-comonadic/coalgebra comparison; the generic
+coalgebra AWFS and induced-composition results alone do not supply it. Prop5
 normalization, the new carrier isomorphism, or a generic monadic equivalence does not discharge those
 interfaces. `smxukvdvg` and `smxupf4l4` have ended with the scoped results documented here; they must
 not be cited as full-recognition runs.

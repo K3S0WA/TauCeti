@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-19T20:21:35Z
+Updated: 2026-12-19T21:03:16Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -896,3 +896,20 @@ Updated: 2026-12-19T20:21:35Z
     before any record writes. Reissued old and new text as properly quoted one-line strings and
     checked the complete file diff. Kind: process/record integrity. Rules 16/19/116: rerun syntax and
     single-occurrence guards before atomic replacement instead of assuming a long literal was parsed.
+
+150. **A replay guard assumed an executable final verification script.** `test -x` stopped the
+    staged command before Lean although the supplied report explicitly invoked `bash verify-final.sh`.
+    Used `bash` exactly as documented; the complete 34-source replay then passed. Kind: process/
+    harness. Rules 16/19: follow a script's documented invocation instead of requiring an executable
+    bit, and do not convert a shell-mode guard into a proof failure or an unrun verification claim.
+
+151. **A second long programmatic metadata edit failed to parse.** Mixed one-line and multiline
+    Python string literals caused an unterminated-string error before any file writes. Switched the
+    remaining updates to small exact file edits and here-document appends. Kind: process/record
+    integrity. Rules 16/19/149: after repeated literal-quoting failures, change editing mechanism;
+    keep replacements small and inspect the complete readback instead of iterating large scripts.
+
+152. **The queue retained a stale no-final-recognition clause after accepting the algebra theorem.**
+    Whole-record readback caught the contradictory wording before commit. Restricted it to the earlier
+    normalized/conditional stages, while retaining the true full-target/coalgebra-open status. Kind:
+    documentation/process. Rules 8/19: review old clauses as well as the new acceptance paragraph.
