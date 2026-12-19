@@ -1,0 +1,26 @@
+PASS AlgebraCarrierIso
+PASS CodomainRecognition
+PASS MonadicIdentityConnectedData
+PASS TauCeti/CategoryTheory/DoubleCategory/VerticalArrowCategory
+PASS TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionCells
+PASS TauCeti/CategoryTheory/MorphismProperty/AlgebraicClovenRight
+PASS TauCeti/CategoryTheory/MorphismProperty/AlgebraicProp4
+PASS TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionFactorization
+PASS TauCeti/CategoryTheory/MorphismProperty/AlgebraicStrictRecognitionComposition
+PASS TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraDouble
+PASS TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraComposition
+PASS TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraLaws
+PASS TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraDoubleCells
+PASS TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraReconstruction
+PASS TauCeti/CategoryTheory/MorphismProperty/AlgebraicProp4RoundTrip
+PASS TauCeti/CategoryTheory/DoubleCategory/UnderlyingSquares
+PASS TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraDoubleCategory
+PASS TauCeti/CategoryTheory/MorphismProperty/AlgebraicAlgebraDoubleForgetful
+PASS MonadTransport
+PASS VerticalReindex
+PASS ForwardComparison
+PASS InverseComparison
+PASS StrictIsoComparison
+PASS StrictIsoConsumer
+Selected import-closure source line sum: 6416
+PASS 14 exact axiom reports and before/after hashes

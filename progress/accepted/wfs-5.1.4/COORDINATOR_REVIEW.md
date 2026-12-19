@@ -1,6 +1,6 @@
 # WFS 5.1.4 scoped reconstruction review
 
-2026-12-19T18:07:01Z
+2026-12-19T19:22:26Z
 
 ## Scope, not recognition
 
@@ -190,10 +190,46 @@ a4fbd3d70b1e0d99a3cedf684af64380ca11e1ef028795a77d1c73c702656a21  StrictRecognit
 f0a91ad5d141e23e5e4c4a904e8e7f0a381fb043a76df254e9eca118b2c7a29a  alternatives/structured-arrow/StrictRecognitionConsumer.lean
 ```
 
-The [manifest](manifest.sha256) now covers 36 Lean sources and checks cleanly. This scoped recovery
+The archive gained six strict-carrier Lean sources; the subsequent comparison section gives the current total. This scoped recovery
 is not normalized Prop4 composition/AWFS transport or comparison with the original strict double
-category. `smxuqadle` continues with two Kimi/max members at 400 steps/720 minutes on those two
-remaining stages; no result from it has been accepted yet.
+category. `smxuqadle` continues at the same limits; its conditional comparison acceptance is
+documented below, while the concrete normalized composition remains active.
+
+## Accepted conditional strict-double comparison (smxuqadle/m2)
+
+`strictDoubleIsoOfVerticalLaws` now constructs a genuine
+`StrictDoubleIso D (AlgebraicWFS.doubleCategory Q.toAlgebraicWFS)` from a real
+`Q : Prop4.Composition P.identityConnectedData.topRightMonad` and the two exact forward identity/
+composition comparisons `hid` and `hcomp`. It provides both strict double functors and both inverse
+laws, uses the actual strict EM inverse and both genuine monad isomorphisms, and recovers the
+original concrete `U` after the AWFS forgetful functor. `P.obj_eq` preserves the roadmap's
+identity-on-objects premise. `forwardVertical_id_of_comparison` and
+`forwardVertical_comp_of_comparison` reduce its two inputs to equality with `Q.id` and `Q.vcomp` on
+the original comparison vertical arrows. The ordinary consumer checks all of these interfaces.
+
+Full monad algebra transport, strict vertical round trips, original-cell faithfulness, cell
+reindexing and both inverse laws are proved. This is **conditional comparison infrastructure**, not
+full recognition: direction 1 has not yet supplied the concrete normalized `Q`, `hid`, or `hcomp`.
+No new comparison premise, AWFS input, cardinal/accessibility assumption or dropped EM law was added.
+
+The coordinator replay used fresh staged copies and built all 24 declared modules in dependency
+order with pinned Lean 4.37 and warnings fatal. Every target and the ordinary-import consumer passed;
+all 14 axiom reports contain exactly propext, Classical.choice and Quot.sound. Input manifests match
+before and after. The helper hashes are:
+
+```text
+894ade0a7b6c02b67ce73ddf471f436cecdd281e78b1ec4c35d2ede9a41afad3  strict-double-comparison/src/MonadTransport.lean
+4ca6a7e0349d62529a99582764d4dfdc4102426164e54db4ae872a6dbfb88251  strict-double-comparison/src/VerticalReindex.lean
+db4c185155e19b944dee5cb0e7287a50e3f6a8e1a48740b64d55028cb8150a6c  strict-double-comparison/src/ForwardComparison.lean
+4ef643049f76fdb234d8cf5c679c67efecaa68d59e0341d9991fc4118bcc18dc  strict-double-comparison/src/InverseComparison.lean
+23784cf478958b9243b0fbba7e872553b5dbbc9aeda6b50e58c204993754f6c9  strict-double-comparison/src/StrictIsoComparison.lean
+0ede8b143826b3508626fae9b646d5bdef319ca779a0ad557bddf02701d2a134  strict-double-comparison/StrictIsoConsumer.lean
+```
+
+Ten of the 24 inputs were already archived; the 14 newly added dependencies and helper/consumer
+sources bring the [manifest](manifest.sha256) to 50 files, all hash-checked. The selected complete
+comparison import closure is **6,416 lines**, so no PR-sized receipt or independent non-stacked
+package is claimed. Direction 1 continues on the concrete normalized composition.
 
 ## Exact remaining work and delivery constraints
 

@@ -1,0 +1,42 @@
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.transport_untransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.untransport_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.rightMonadComparisonAlgebra_inverseVertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.forwardVertical_inverseVertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.inverseVerticalArrow_forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.inverseVertical_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.inverseVertical_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.cell_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.forwardCell_inverseCell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.strictDoubleIsoOfVerticalLaws' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.strictDoubleIsoOfVerticalLaws_hom_comp_forgetful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.forwardVertical_id_of_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.forwardVertical_comp_of_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AlgebraicWFS.StrictRecognition.Presentation.strictDoubleIsoOfVerticalLaws_hom_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-19T18:08:16Z
+Updated: 2026-12-19T19:22:26Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -863,3 +863,22 @@ Updated: 2026-12-19T18:08:16Z
     `progress/accepted/wfs-5.1.4/COORDINATOR_REVIEW.md`, guarded with `Path.is_file`, and verified a
     single target row. Kind: process/path. Rules 16/19/39: resolve archive paths from existing files
     rather than literals and do not treat a rejected programmatic edit as an applied update.
+
+145. **A bare accepted-artifact multi-root overlay did not resolve an existing accepted module.**
+    The first independent generic-transport compile lost `AlgebraicProp4` despite the file being present.
+    The raw error was preserved; using the established guarded aligned link overlay, including
+    `.olean.server`, then compiled and axiom-checked the same bytes. Kind: process/verification.
+    Rules 16/19/127: materialize an aligned import environment rather than assuming existence on any
+    colon-separated path is sufficient, and don't relabel module-resolution setup as a proof failure.
+
+146. **The first conditional-comparison archive count was wrong.** Estimating 15 new files stopped at
+    the dependency-set guard before copying. The measured replay set is 24 modules: 10 already archived
+    and 14 new, giving 50 manifest entries, not 51. Kind: process/numerical verification. Rules 16/19/94:
+    compute additions by unique source/destination pairs and existing-file exclusion, not by an
+    informal dependency count; independently verify both the set and the sum.
+
+147. **A no-op capitalization guard blocked an otherwise valid record update.** The assertion demanded
+    one occurrence of optional text that was absent and aborted before the atomic record writes. Removed
+    the irrelevant guard, retained only the necessary content replacements, and diffed the results.
+    Kind: process/record integrity. Rules 16/19: optional edits must not masquerade as required guards;
+    every scripted edit should fail before writing rather than partially applying metadata changes.

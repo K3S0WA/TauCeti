@@ -2353,3 +2353,25 @@ Transport is separate. Both ordinary pushes of the preceding blocker-record comm
 checks still showed `3ba3b1fe256406d67ef59fe960c1a4040c1f60b5`; no force or renamed route was
 used. A fresh public ref check for the algebra branch also returned 404, so that branch remains
 prepublish and unlisted at the same exact local head. No PR/issue/comment was created.
+
+## Conditional strict-double comparison accepted — 2026-12-19T19:22:26Z
+
+`smxuqadle/m2` is accepted only for its conditional comparison infrastructure. Given a genuine
+`Q : Prop4.Composition P.identityConnectedData.topRightMonad` and the exact forward `hid`/`hcomp`,
+it constructs a full `StrictDoubleIso D (doubleCategory Q.toAlgebraicWFS)` with both inverse laws,
+uses the actual strict EM inverse and monad isos, and recovers U after forgetful. The two additional
+lemmas reduce hid/hcomp to the raw `Q.id`/`Q.vcomp` comparisons that m1 must still construct.
+The original `P.obj_eq` object identity and every full cell/structured algebra law are retained.
+
+The independent staged replay built all 24 modules warning-fatal, verified 14 exact permitted axiom
+reports and matching before/after source hashes. The helper hashes are 894ade0a (MonadTransport),
+4ca6a7e0 (VerticalReindex), db4c1851 (ForwardComparison), 4ef64304 (InverseComparison), 23784cf4
+(StrictIsoComparison) and 0ede8b14 (consumer). Ten inputs were already archived; 14 newly archived
+sources give a 50-file checked manifest. The actual selected closure is 6,416 lines, not a PR-sized
+package or a canonical receipt.
+
+Separately, d1's generic `Prop4.Composition.transport` passed a fresh coordinator replay: main
+`581b765c5593`, audit `be9c71690aa0`, with eight permitted axiom reports including transport of
+identity, associativity, source cells and vertical pasting. Its first bare multi-root overlay failed
+to resolve `AlgebraicProp4`; guarded aligned links including `.olean.server` fixed that setup issue.
+The generic bridge is not concrete Q or AWFS recognition. d1 remains active and the full recognition theorem is not claimed.
