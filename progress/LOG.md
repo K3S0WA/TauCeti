@@ -2491,7 +2491,7 @@ This selection does not make WFS 5.2.2 ready and does not open an Intention (pub
 prohibited). MC #7256 belongs to the programme. GT1.1 collar/gluing keeps its administrative hold.
 
 `smxv1r5h1` is checked at exactly two Kimi/max members, 400 steps and 720 minutes. One direction
-constructs the restricted-Yonda reflector by an actual left Kan extension using the input category's
+constructs the restricted-Yoneda reflector by an actual left Kan extension using the input category's
 limits; the other investigates accessible solution-set reflection. Both must prove the hard
 complete-to-cocomplete implication before the exact iff. Earlier accidental start `smxv1q57g`
 returned eight members/100 steps because numeric parameters were omitted; it was stopped unused

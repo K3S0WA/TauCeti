@@ -963,3 +963,7 @@ Updated: 2026-12-19T23:27:45Z
     without using any work. Restarted as `smxv1r5h1` after inspecting the actual parameters at
     2/400/720. Kind: process/configuration. Rules 16/19: set all three numeric parameters in every
     call and inspect the returned limits, even after a correct preceding launch.
+
+161. **The target-selection log misspelled `Yoneda` as `Yonda`.** Found on readback before the
+    checkpoint was published and corrected in a follow-on record, without rewriting an earlier commit.
+    Kind: documentation/process. Rule 19: proofread mathematical identifiers in the final log.
