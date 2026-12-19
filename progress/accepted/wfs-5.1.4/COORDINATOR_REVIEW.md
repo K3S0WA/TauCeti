@@ -1,6 +1,6 @@
 # WFS 5.1.4 scoped reconstruction review
 
-Updated: 2026-12-19T15:36:02Z
+2026-12-19T16:30:10Z
 
 ## Scope, not recognition
 
@@ -124,11 +124,42 @@ ae751c5d8d24d39c028729989f9ec791f913aec46b5fc8a71fe4d1bb90afb9c3  Prop4RoundTrip
 efe7aa0b36bd44cf70089f613a37f42b829499577d4183b613564343802f39ca  Prop4RoundTripAudit.lean
 ```
 
+## Accepted coalgebra composition round trip (smxukvdvg/m2)
+
+`AlgebraicCoalgebraProp4RoundTrip.lean` proves the full coalgebra-composition comparison. The two
+cofree transpose cells are built from coassociativity and counit naturality, their actual vertical
+pasting is followed by reconstructed multiplication, and the resulting comparison has identity counit
+square. Cofree uniqueness therefore identifies it with the input composite's structure map. The
+reconstructed second GKR square is shown to be the universal second square via right unit, matching
+its middle component to the common comparison. Full source-index/cell/control data are retained.
+
+Public equations include full exact-arrow `inducedComp_eq_input`, identity and bundled vertical-arrow
+forms, forward transport forms, canonical and pointwise lifting-operation equations, and
+`inducedVerticalComposition_eq_input` for the entire `VerticalComposition K`, including identities,
+composition, unit/associativity laws, vertical pasting, source cells and identity-map cells. This is
+not reconstruction only of the first comonad or the second monad, and there is no second AWFS.
+
+The ordinary consumer uses arbitrary `VerticalComposition K` and specializes to the accepted identity-
+left Type 0 input, evaluating the complete input-package equality at identities on PUnit. Replay checked
+all ten axiom reports are exactly propext, Classical.choice and Quot.sound. Dependencies named by the
+participant are byte-identical to accepted §5.1.3 sources. The main is 513 lines and its consumer 56,
+with every line <=100 characters. No placeholders or nonstandard axioms were found.
+
+Final hashes:
+
+```text
+7f4dd20038df9f9a9a012e00c2cb7305b8405d2cdb2f9f5b8683b7f65ccedf2d  AlgebraicCoalgebraProp4RoundTrip.lean
+0955b0a4c597ca3dc9cf05a3c42d6239a907bfad5f81c9782b9d0ebc5e95d4e8  Prop4CoalgebraRoundTripConsumer.lean
+39a1111ae4d8b3ed01319fab23747f8683f964c1953e61d2672a14e7dcba88b1  Prop4CoalgebraRoundTripAudit.lean
+```
+
+This is the coalgebra composition round trip. The strict input transport and recognition comparison
+remains the other active obligation; `smxukvdvg/m1` has so far produced only its normalized
+factorization bridge, not the full concrete-cell/composition transport or full recognition.
 ## Exact remaining work and delivery constraints
 
-The AWFS extensions and the induced algebra composition do not complete recognition. Remaining are:
-input transport from the original object-identity strict-monadic double category, comparison of its
-strict double category with the reconstruction, and coalgebra composition recovery. Prop5 normalization or
+Both algebra and coalgebra composition are now recovered. Recognition still needs the original
+object-identity strict-monadic input transport and strict double-category comparison. Prop5 normalization or
 a Mathlib monadic equivalence does not discharge those interfaces. `smxuhyh7s` was stopped without
 using results. `smxui0kpc` has ended with its two scoped results. The new continuation `smxukvdvg`
 has two Kimi members at 400 steps/720 minutes on strict recognition transport and

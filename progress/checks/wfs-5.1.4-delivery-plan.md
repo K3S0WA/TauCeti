@@ -124,3 +124,26 @@ outside the cap. A small genuine witness for the raw coalgebra result has not be
 members at 400 steps/720 minutes. The AWFS extensions plus induced algebra comparison are not the
 whole theorem. No recognition receipt or PR should be inferred until the input presentation, its
 strict comparison and the coalgebra round trip are all independently checked.
+
+
+## Scope after the coalgebra composition round trip
+
+The raw coalgebra AWFS extension still has the separately checked seven-module/2,419-line import scope.
+The composition comparison actively uses `AlgebraicCoalgebraDoubleCategory`, the seven coalgebra-double
+modules (1,641 lines), and `DoubleCategory Basic` (444 lines). Adding that family and the 513-line
+round-trip theorem changes the complete raw comparison scope to 5,017 lines in 16 modules. Adding the
+rich accepted consumer/adapter graph yields 6,707 lines in 23 modules. Both are over the contribution
+cap; the latter must not be bundled.
+
+This does not invalidate the mathematical round trip, and it does not alter the separately available
+raw AWFS extension or its scope. It means packaging must split genuinely independent elementary
+factorization/comonad work, richer structured lifting/composition and recovery/compare work, or general
+support APIs. Do not make that split depend on an unmerged PR. If a later packaged helper uses those
+interfaces and hence that large family, find a legitimate minimal dependency closure and a direct
+witness instead of silently extending the almost-full §5.1.3 coalgebra branch. The current collection
+is not a claim that some allowed 2,000-line delivery has already been found.
+
+The new normalized strict-factorization bridge under `smxukvdvg/m1` is not yet accepted to full
+recognition and has no scored PR. Exact comparison with original concrete cells still needs proof. Scope
+figures here are current actual import-source totals, not upstream-to-head added-line numstat; rerun
+those checks for any eventual clean TauCeti-only candidate. No PR or CI claim follows from them.

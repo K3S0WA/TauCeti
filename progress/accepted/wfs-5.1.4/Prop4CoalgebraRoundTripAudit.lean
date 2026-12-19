@@ -1,0 +1,15 @@
+import TauCeti.CategoryTheory.MorphismProperty.AlgebraicCoalgebraProp4RoundTrip
+
+open CategoryTheory.MorphismProperty.FunctorialFactorizationData
+open FactorizationComonad.VerticalComposition.RoundTrip
+
+#print axioms comparisonHom_eq_structure
+#print axioms forwardSecondSquare_eq
+#print axioms inducedComp_str_eq_input
+#print axioms inducedComp_eq_input
+#print axioms inducedIdentity_eq_input
+#print axioms inducedVerticalArrowComp_eq_input
+#print axioms ofCoalgebraArrow_input_comp
+#print axioms ofCoalgebraArrow_input_comp_lift
+#print axioms inducedVerticalComposition
+#print axioms inducedVerticalComposition_eq_input

@@ -810,3 +810,12 @@ Updated: 2026-12-19T01:13:14Z
     Readback caught it before commit. The skip-list replacement was replaced by a precise paragraph
     and the prefix restored. No Lean source changed. Kind: record integrity. Rule 19 (and entry 28):
     inspect the whole modified record, rather than declare an unvalidated substring edit successful.
+
+
+138. **An integrity-file lookup interrupted an otherwise valid coalgebra-composition replay.** The
+    verifier had already compiled all nine core/round-trip modules and printed ten allowed axiom
+    reports when one file read failed. It was not reported as a theorem failure or as a full pass
+    without inspection. Re-read the specific compiled source and artifact, then repeated all reports,
+    exact dependency hashes and source integrity checks successfully before the verdict. Kind:
+    process/verification. Rules 16/19: diagnose file-oriented guard failures separately from proof
+    failures and re-hash the actual final bytes before acceptance.

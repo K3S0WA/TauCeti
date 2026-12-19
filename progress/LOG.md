@@ -2264,3 +2264,24 @@ recognition. The remaining obligations are strict object-identity input transpor
 comparison, and coalgebra composition recovery. `smxukvdvg` has two Kimi/max members at
 400 steps/720 minutes for those precise tasks, and no result from it is accepted yet. The old
 `smxuhyh7s` default-size launch was stopped unused, and no PR was opened by this work.
+
+
+## Coalgebra composition round trip accepted
+
+`smxukvdvg/m2` is accepted after independent replay. The 513-line target builds two cofree-universal
+cells from full coalgebra coassociativity and counit naturality, pastes them and identifies the common
+comparison by cofree uniqueness. It proves exact-arrow and bundled `inducedComp_eq_input`, identity
+coalgebra equality, forwarding forms, canonical/pointwise lifting-operation equations, and complete
+`inducedVerticalComposition_eq_input` for `VerticalComposition K` including all laws, vertical pasting,
+source cells and identity maps. Both counit and coassociativity are preserved throughout; no second
+AWFS or arbitrary lifting premise is used.
+
+All ten axiom reports contain exactly propext, Classical.choice and Quot.sound. The raw Double-category
+dependencies are byte-identical to accepted §5.1.3 sources. Replay used pinned Lean 4.37, warning-fatal
+compilation and an ordinary-import Type 0 consumer using identities on PUnit. Final main hash is
+`7f4dd200`, consumer `0955b0a4`, audit `39a1111a`; all new source lines are ≤100 characters.
+
+This is a genuine coalgebra-composition round trip, not recognition of an arbitrary original strict
+comonadic/concrete double category. m1 has currently supplied a normalized factorization bridge only,
+not the original concrete cells or actual composition transport. That is the remaining main theorem
+step. The archive is at accepted/wfs-5.1.4/COORDINATOR_REVIEW.md and now includes 30 source files.
