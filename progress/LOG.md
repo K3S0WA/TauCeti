@@ -2478,3 +2478,22 @@ recognition, WFS 5.1.4 now has a complete checked proof bundle and is marked sta
 packaging pending in QUEUE, not as an upstream PR or canonical receipt. The remaining work is an
 independent TauCeti-only delivery plan within 3,000 lines per package and no stacked PRs, plus an
 audit of which target is now eligible. No PR/issue/comment was opened.
+
+## New target AL 7.1.3 selected — 2026-12-19T23:27:45Z
+
+The live eligibility audit reports WFS 5.2.2 is still blocked: AccessibleLimits 5.1.3 and 6.1.1
+lack their full current theorems; 7.1.2 is now supplied by upstream
+`TauCeti/CategoryTheory/Presentable/AdjointFunctorTheorems.lean`. The next priority-A candidate is
+AL 7.1.3, exactly `hasLimitsOfSize_iff_hasColimitsOfSize [IsAccessibleCategory C]`, because its actual
+7.1.1/dense/SolutionSetCondition/reflection prerequisites now exist. Current main e9109a66ba2d was
+inspected by the audit; exact-name/cocomplete PR searches gave no competing implementation.
+This selection does not make WFS 5.2.2 ready and does not open an Intention (public actions remain
+prohibited). MC #7256 belongs to the programme. GT1.1 collar/gluing keeps its administrative hold.
+
+`smxv1r5h1` is checked at exactly two Kimi/max members, 400 steps and 720 minutes. One direction
+constructs the restricted-Yonda reflector by an actual left Kan extension using the input category's
+limits; the other investigates accessible solution-set reflection. Both must prove the hard
+complete-to-cocomplete implication before the exact iff. Earlier accidental start `smxv1q57g`
+returned eight members/100 steps because numeric parameters were omitted; it was stopped unused
+and no report from it was read or accepted. Candidate file/import closure <3000 lines is only a
+planned independent bound until actual numstat, not a claim of a receipt or canonical build.

@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-19T22:42:17Z
+Updated: 2026-12-19T23:27:45Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -957,3 +957,9 @@ Updated: 2026-12-19T22:42:17Z
     final readback identified the apparent contradiction. It now says all strict recognition results
     are established and treats Prop5/carrier/monadic helpers only as scoped support, with actual
     remaining packaging and target eligibility work. Kind: documentation/process. Rules 8/19.
+
+160. **The first AL 7.1.3 start again omitted explicit numeric swarm limits.** Tool response was
+    8 members/100 steps/default time instead of 2/400/720. `smxv1q57g` was immediately stopped
+    without using any work. Restarted as `smxv1r5h1` after inspecting the actual parameters at
+    2/400/720. Kind: process/configuration. Rules 16/19: set all three numeric parameters in every
+    call and inspect the returned limits, even after a correct preceding launch.
