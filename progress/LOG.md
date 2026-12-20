@@ -3606,3 +3606,33 @@ Both directions contain only plans/source development at this checkpoint. No fur
 Intention/PR and no shipment. Disk reading:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  167G   79G  68% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Fork-sync publication retry: four transport failures — 2026-12-20T22:49:05Z
+
+Fetched the synchronized connected fork before the requested retries. The fetch returned 6,365
+bytes and `c56d11703a4ecee25d7a6158511799381da786a6`, matching current `tauceti/main` exactly;
+the premise that old upstream history no longer needs uploading is verified. Then, in the requested
+order, attempted one ordinary push for each of
+`pr/quillen-adjunctions-r1` at `23325fdaa1db8695ed3a283ebbee5bf6301f1c66`,
+`pr/accessibility-completeness` at `2133084d0fb1198ece4d711aef24b274d54258bb`,
+`pr/algebraic-algebra-double` at `e59d31ca6e2d6210c79f7c9636df84de68dc8d05`, and
+`programme` at `e45e4c046c21b23bc319a4dd0309b65ad1ee2f39`.
+All three missing proof refs were checked public-404 before the new-branch-only calls. Programme
+was read at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`, verified an ancestor of the local head,
+and used ordinary non-force fast-forward semantics.
+
+Every call returned exactly:
+`service_error: github_unavailable: the platform's git did not finish in time`.
+Each attempt was followed by an actual direct public API ref read before proceeding. The three
+proof branches remain HTTP 404. Programme remains `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+There is therefore **no confirmed new public publication** and SUBMISSIONS.md stays unchanged.
+No blind retries, alternative transport, history rewriting, force push or candidate-source
+modification was used to get around the timeout, and no PR/issue/comment/CI/review is claimed.
+Fetched refs only: `omm/main` and `tauceti/main` are identical c56d117; `git status` confirms no
+proof-code working-tree change by this operation. All proof receipts and local branches remain
+protected; `repo-wip` untouched. The active AL run `smxwd8rbz` was not interrupted.
+
+Exact attempt evidence is under `checks/publication-fork-sync/` (README plus before/after public-ref
+JSON). Disk after this gateway work, with no new build started for it:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

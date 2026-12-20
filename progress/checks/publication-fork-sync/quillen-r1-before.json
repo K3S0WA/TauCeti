@@ -1,0 +1,11 @@
+{
+  "branch": "pr/quillen-adjunctions-r1",
+  "expected": "23325fdaa1db8695ed3a283ebbee5bf6301f1c66",
+  "checked_at": "2026-12-20T22:23:32.419344+00:00",
+  "http_status": 404,
+  "response": {
+    "message": "Not Found",
+    "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+    "status": "404"
+  }
+}

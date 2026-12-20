@@ -1,0 +1,11 @@
+{
+  "branch": "pr/algebraic-algebra-double",
+  "expected": "e59d31ca6e2d6210c79f7c9636df84de68dc8d05",
+  "checked_at": "2026-12-20T22:35:36.189514+00:00",
+  "http_status": 404,
+  "response": {
+    "message": "Not Found",
+    "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+    "status": "404"
+  }
+}

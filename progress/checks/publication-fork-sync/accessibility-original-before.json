@@ -1,0 +1,11 @@
+{
+  "branch": "pr/accessibility-completeness",
+  "expected": "2133084d0fb1198ece4d711aef24b274d54258bb",
+  "checked_at": "2026-12-20T22:29:34.339051+00:00",
+  "http_status": 404,
+  "response": {
+    "message": "Not Found",
+    "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+    "status": "404"
+  }
+}
