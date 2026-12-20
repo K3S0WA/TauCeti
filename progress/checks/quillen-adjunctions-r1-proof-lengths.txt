@@ -1,0 +1,40 @@
+27	line 304	instance op {F : C ⥤ D} [IsLeftQuillen F] : IsRightQuillen F.op where
+26	line 188	theorem isLeftQuillen_iff_cofibrations_le_and_fibrations_le : IsLeftQuillen F ↔
+23	line 404	instance IsRightQuillen.underPost {G : D ⥤ C} [hG : IsRightQuillen G] (Y : D) :
+20	line 137	lemma le_inverseImage_iff_of_wfs {L R : MorphismProperty C} {L' R' : MorphismProperty D}
+20	line 115	instance map_weakEquivalence [IsRightQuillen G] {X Y : D} (f : X ⟶ Y)
+19	line 270	instance op {G : D ⥤ C} [IsRightQuillen G] : IsLeftQuillen G.op where
+19	line 236	lemma isQuillen_iff_cofibrations_le_and_fibrations_le (adj : F ⊣ G) : adj.IsQuillen ↔
+15	line 346	instance IsQuillen.op {F : C ⥤ D} {G : D ⥤ C} {adj : F ⊣ G} [adj.IsQuillen] :
+14	line 485	instance isQuillen_mapPullbackAdj {X X' : C} (x : X ⟶ X') :
+14	line 457	instance isQuillen_underPostAdjunctionRight (adj : F ⊣ G) [adj.IsQuillen] (Y : D) :
+13	line 390	instance IsRightQuillen.overPost {G : D ⥤ C} [hG : IsRightQuillen G] (Y : D) :
+13	line 376	instance IsLeftQuillen.underPost {F : C ⥤ D} [hF : IsLeftQuillen F] (X : C) :
+13	line 362	instance IsLeftQuillen.overPost {F : C ⥤ D} [hF : IsLeftQuillen F] (X : C) :
+12	line 83	instance map_weakEquivalence [IsLeftQuillen F] {X Y : C} (f : X ⟶ Y)
+11	line 500	instance isRightQuillen_map {X X' : C} (x : X ⟶ X') :
+11	line 472	instance isLeftQuillen_map {X X' : C} (x : X ⟶ X') :
+11	line 176	theorem isLeftQuillen_iff_isRightQuillen :
+10	line 294	instance comp {F : C ⥤ D} {G : D ⥤ E} [IsRightQuillen F] [IsRightQuillen G] :
+10	line 260	instance comp {F : C ⥤ D} {H : D ⥤ E} [IsLeftQuillen F] [IsLeftQuillen H] :
+8	line 337	instance IsQuillen.comp {F : C ⥤ D} {G : D ⥤ C} {H : D ⥤ E} {I : E ⥤ D}
+8	line 167	lemma trivialCofibrations_le_inverseImage_iff_fibrations_le_inverseImage :
+8	line 158	lemma cofibrations_le_inverseImage_iff_trivialFibrations_le_inverseImage :
+7	line 102	instance map_fibration [IsRightQuillen G] {X Y : D} (f : X ⟶ Y) [Fibration f] :
+7	line 95	lemma of (h₁ : ∀ ⦃X Y : D⦄ (f : X ⟶ Y), fibrations D f → fibrations C (G.map f))
+7	line 70	instance map_cofibration [IsLeftQuillen F] {X Y : C} (f : X ⟶ Y) [Cofibration f] :
+7	line 63	lemma of (h₁ : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), cofibrations C f → cofibrations D (F.map f))
+6	line 513	instance isQuillen_mapPushoutAdj {X X' : C} (x : X ⟶ X') :
+6	line 448	instance isQuillen_underPostAdjunctionLeft (adj : F ⊣ G) [adj.IsQuillen] (X : C) :
+6	line 439	instance isQuillen_overPostAdjunctionLeft (adj : F ⊣ G) [adj.IsQuillen] (X : C) :
+6	line 430	instance isQuillen_overPostAdjunctionRight (adj : F ⊣ G) [adj.IsQuillen] (Y : D) :
+5	line 331	instance isQuillen_id (C : Type u) [Category.{v} C] [ModelCategory C] :
+5	line 289	instance id (C : Type u) [Category.{v} C] [ModelCategory C] : IsRightQuillen (𝟭 C) where
+5	line 255	instance id (C : Type u) [Category.{v} C] [ModelCategory C] : IsLeftQuillen (𝟭 C) where
+5	line 230	lemma isQuillen_iff_isRightQuillen (adj : F ⊣ G) : adj.IsQuillen ↔ IsRightQuillen G :=
+5	line 109	lemma map_trivialFibration [IsRightQuillen G] {X Y : D} (f : X ⟶ Y)
+5	line 77	lemma map_trivialCofibration [IsLeftQuillen F] {X Y : C} (f : X ⟶ Y)
+4	line 226	lemma isQuillen_iff_isLeftQuillen (adj : F ⊣ G) : adj.IsQuillen ↔ IsLeftQuillen F :=
+4	line 222	lemma isRightQuillen (adj : F ⊣ G) [adj.IsQuillen] : IsRightQuillen G :=
+4	line 218	lemma isLeftQuillen (adj : F ⊣ G) [adj.IsQuillen] : IsLeftQuillen F :=
+4	line 214	instance instIsQuillen (adj : F ⊣ G) [IsLeftQuillen F] : adj.IsQuillen where

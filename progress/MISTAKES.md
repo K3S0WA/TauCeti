@@ -1025,3 +1025,20 @@ Updated: 2026-12-20T09:57:30Z
     timed out, with the actual public branch checked separately. Kind: process/record integrity.
     Rules 16/19/42: derive and length-check exact refs command-wise rather than concatenating
     abbreviated and full hashes from prior tool output.
+171. **The complete Quillen verifier was accidentally run in the foreground.** It was announced as a
+    background job but omitted the actual `background: true` flag; the tool returned after 608.731s
+    foreground execution with a valid exit 0. The success was read from the real verifier log and
+    receipt. Kind: process/resource management. Rules 16/19: inspect execution mode/job IDs rather
+    than calling a foreground invocation background.
+172. **The Quillen replay initially lacked the final output directory.** Creating its parent only
+    caused `failed to create file` before elaboration. Created the correct directory, preserved the
+    failed log, then obtained warning-fatal `.olean`/`.olean.server` and the ordinary-import checks.
+    Kind: process/verification path. Rules 16/19/86: verify output-directory identity before
+    interpreting an early write failure as a proof result.
+173. **The independent consumer harness inserted an invalid extra assertion.** The library itself
+    typechecked, but the extra `assert!` was not a Lean command; the exit was nonzero. Removed only
+    the unnecessary harness assertion and reran the entire consumer successfully with 31 permitted
+    axiom reports. A prior overrestrictive inherited-environment guard was also removed while
+    retaining the pinned wrapper's actual sanitized LEAN_PATH. Kind: process/verification harness.
+    Rules 16/19/142: inspect the real error output and validate harness commands rather than
+    conflating them with failures of the candidate.

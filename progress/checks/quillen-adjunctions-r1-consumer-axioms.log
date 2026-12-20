@@ -1,0 +1,53 @@
+@Adjunction.le_inverseImage_iff_of_wfs : ∀ {C : Type u_3} [inst : Category.{u_1, u_3} C] {D : Type u_4}
+  [inst_1 : Category.{u_2, u_4} D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) {L R : MorphismProperty C}
+  {L' R' : MorphismProperty D} [L.IsWeakFactorizationSystem R] [L'.IsWeakFactorizationSystem R'],
+  L ≤ L'.inverseImage F ↔ R' ≤ R.inverseImage G
+@Adjunction.isLeftQuillen_iff_isRightQuillen : ∀ {C : Type u_3} [inst : Category.{u_1, u_3} C] {D : Type u_4}
+  [inst_1 : Category.{u_2, u_4} D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [inst_2 : ModelCategory C]
+  [inst_3 : ModelCategory D], IsLeftQuillen F ↔ IsRightQuillen G
+@Adjunction.isLeftQuillen_iff_cofibrations_le_and_fibrations_le : ∀ {C : Type u_3} [inst : Category.{u_1, u_3} C]
+  {D : Type u_4} [inst_1 : Category.{u_2, u_4} D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [inst_2 : ModelCategory C]
+  [inst_3 : ModelCategory D],
+  IsLeftQuillen F ↔ cofibrations C ≤ (cofibrations D).inverseImage F ∧ fibrations D ≤ (fibrations C).inverseImage G
+IsLeftQuillen.id C
+IsRightQuillen.id C
+Adjunction.isQuillen_id C
+'HomotopicalAlgebra.IsLeftQuillen.map_cofibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillen.map_weakEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsRightQuillen.map_fibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsRightQuillen.map_weakEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.le_inverseImage_iff_of_wfs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.cofibrations_le_inverseImage_iff_trivialFibrations_le_inverseImage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.trivialCofibrations_le_inverseImage_iff_fibrations_le_inverseImage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.isLeftQuillen_iff_isRightQuillen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.isLeftQuillen_iff_cofibrations_le_and_fibrations_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillen.id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillen.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillen.op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsRightQuillen.id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsRightQuillen.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsRightQuillen.op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.instIsQuillen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.isQuillen_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.IsQuillen.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.IsQuillen.op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillen.overPost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillen.underPost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsRightQuillen.overPost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsRightQuillen.underPost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.isQuillen_overPostAdjunctionRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.isQuillen_overPostAdjunctionLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.isQuillen_underPostAdjunctionLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.isQuillen_underPostAdjunctionRight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Over.isLeftQuillen_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Over.isQuillen_mapPullbackAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Under.isRightQuillen_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Under.isQuillen_mapPushoutAdj' depends on axioms: [propext, Classical.choice, Quot.sound]

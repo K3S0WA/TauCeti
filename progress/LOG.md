@@ -2677,3 +2677,67 @@ proposed `pr/` branch before listing, not to a silent revision of an immutable a
 branch. Current Quillen member work is not yet accepted; its canonical revision and full quality
 receipt remain under construction on a distinct branch. See
 `checks/claude-notes-2026-12-20-second.md`. No PR, issue or comment was opened.
+[2026-12-20T11:40:53Z] Before coordinator warning-fatal Quillen replay and ordinary-import consumer:
+/dev/vda4       248G  151G   96G  62% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+[2026-12-20T11:41:08Z] Before corrected coordinator warning-fatal Quillen replay; previous failure was only missing output directory:
+/dev/vda4       248G  151G   96G  62% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+[2026-12-20T11:41:26Z] Before ordinary-import Quillen consumer and 31 axiom audits with preprepared overlay:
+/dev/vda4       248G  151G   96G  62% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+[2026-12-20T11:41:53Z] Before independent ordinary-import Quillen audit (fourth command):
+/dev/vda4       248G  151G   96G  62% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+[2026-12-20T11:42:16Z] Before corrected ordinary-import Quillen audit (harness-only assertion removed):
+/dev/vda4       248G  151G   96G  62% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+[2026-12-20T11:46:09Z] Before COMPLETE Quillen r1 scoped verifier at 7969d70ba4da12eca66b55b026689aa13b3967ab, new 60 GiB gate:
+/dev/vda4       248G  150G   96G  62% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Quillen r1 full receipt, Q1/Q2/Q4/Q5, and current disk/publication blockers — 2026-12-20T12:04:15Z
+
+`smxvqw3u7` is ended solved with two accepted members, after independent source/hash review. The
+merged candidate at branch `pr/quillen-adjunctions-r1` is committed as
+`7969d70ba4da12eca66b55b026689aa13b3967ab`, containing just
+`TauCeti/AlgebraicTopology/ModelCategory/Quillen.lean` and the corrected global documentation.
+Its exact SHA-256 is `d14b24213c5e552a77173affe4d4e22d911e495effa2ca08cae26a72566356b5`.
+Coordinator warning-fatal replay emitted all ordinary module artifacts; the ordinary-import
+consumer passed all required class synthesis and all 31 modified declarations use only the three
+permitted axioms.
+
+Full receipt `7969d70ba4da-20261220T114615-7jt998i7` passes precheck and both caches
+(49s/35s), build (141s), test (43s), lint (340s), with 65 declarations and zero axiom violations
+and 73,921 module-system declarations. Receipt and log are archived and explicitly checked for
+head/base `7969d70ba4da`/`7c1dc625ec85`, `ok=true`, `complete=true`, `dirty=false`, all six steps.
+Verifier output contains ALL LOCAL CHECKS PASS. This is the complete local gate at the old review
+pins, not CI/review/merge, and not evidence of a branch on newest main.
+
+The invocation omitted `background: true` and ran 608.731s foreground, while being inaccurately
+called background in a progress note. This is MISTAKES 171; it changes neither the valid actual
+exit/receipt nor that this was a completed command rather than a job which could be resumed. Next
+full verifications must use the real background flag and record its job id.
+
+Q1 pinned-Mathlib and Q2 main/open-PR duplicate checks are completed. Upstream for the latter was
+`cb243b0c74016b297981504d752af9e54cb37fe4`; only original review PR #63040 covers this class/API.
+No new leading generic WFS lemma or competing Quillen implementation was found. The underlying
+mapPullback adjunctions in different PR domains are not a duplicate. Q4's binder review and Q5's
+whole-declaration proof-span check (largest 27 lines, well below 50) passed. These do not
+substitute for Q3: an independent source-only counterexample analysis now runs as `smxvsyum0`,
+two Kimi/max members, 400 steps and 720 minutes, with no compilation while free space is under the
+new gate. Q3 is not yet accepted and the branch is not added to SUBMISSIONS.
+
+After this successful receipt, fresh space is **37 GB**, down from 95.249 GiB before it. This is
+below the second-note threshold. No further build/replay/direct Lean/scoped verify is permitted
+before cleanup reaches 60 GiB, and the subsequent target should again approach 100 GiB. No code
+or caches were deleted to force another run. The published-receipt lifecycle currently provides no
+large eligible worktree for deletion: AL and Quillen receipts are not confirmed public. They and
+shared Mathlib/Tau Ceti caches/toolchain must be preserved pending publication. First push of new
+Quillen head `7969d70ba4da` timed out; public `pr/quillen-adjunctions-r1` is still 404. The actual
+fork `programme` head remains `5b69d065ad82`, while all further local documentation commits are
+checkpoint-only. Candidate AL also remains 404. No force, alternate credential/channel, source
+reset, rebase, amend, branch rename, PR, issue or review comment was used.
+
+GitHub's actual public fork `main` is `8da081f38942`, an exact ancestor 4,106 upstream commits behind
+`cb243b0c740`, so a fast-forward Sync fork is available. The user has been pointed to GitHub's
+official **Sync fork → Update branch** documentation as the intended preparation before another
+ordinary push, with no claim that this has occurred. This may reduce push bundle cost, but no
+transport success is inferred beforehand. Actual public refs will be read before retrying. If
+a receipt is thereby published, remove that run's worktree/staging/build outputs immediately and
+record the next `df -h` before allowed compilation resumes. For both current worktrees, ordinary
+source-clean checks and canonical source hashes remain unchanged.

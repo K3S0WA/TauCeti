@@ -1,0 +1,89 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:305:16: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Over.post_map_left`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:305:4: error: Type mismatch: After simplification, term
+  cofibrations_le (Over.Hom.left f) hf
+ has type
+  (cofibrations D).inverseImage F (Over.Hom.left f)
+but is expected to have type
+  cofibrations D (Over.Hom.left ((Over.post F).map f))
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:308:16: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Over.post_map_left`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:308:4: error: Type mismatch: After simplification, term
+  trivialCofibrations_le (Over.Hom.left f) hf
+ has type
+  (trivialCofibrations D).inverseImage F (Over.Hom.left f)
+but is expected to have type
+  trivialCofibrations D (Over.Hom.left ((Over.post F).map f))
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:317:16: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Under.post_map_right`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:317:4: error: Type mismatch: After simplification, term
+  cofibrations_le (Under.Hom.right f) hf
+ has type
+  (cofibrations D).inverseImage F (Under.Hom.right f)
+but is expected to have type
+  cofibrations D (Under.Hom.right ((Under.post F).map f))
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:320:16: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Under.post_map_right`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:320:4: error: Type mismatch: After simplification, term
+  trivialCofibrations_le (Under.Hom.right f) hf
+ has type
+  (trivialCofibrations D).inverseImage F (Under.Hom.right f)
+but is expected to have type
+  trivialCofibrations D (Under.Hom.right ((Under.post F).map f))
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:329:16: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Over.post_map_left`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:329:4: error: Type mismatch: After simplification, term
+  fibrations_le (Over.Hom.left f) hf
+ has type
+  (fibrations C).inverseImage G (Over.Hom.left f)
+but is expected to have type
+  fibrations C (Over.Hom.left ((Over.post G).map f))
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:332:16: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Over.post_map_left`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:332:4: error: Type mismatch: After simplification, term
+  trivialFibrations_le (Over.Hom.left f) hf
+ has type
+  (trivialFibrations C).inverseImage G (Over.Hom.left f)
+but is expected to have type
+  trivialFibrations C (Over.Hom.left ((Over.post G).map f))
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:341:16: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Under.post_map_right`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:341:4: error: Type mismatch: After simplification, term
+  fibrations_le (Under.Hom.right f) hf
+ has type
+  (fibrations C).inverseImage G (Under.Hom.right f)
+but is expected to have type
+  fibrations C (Under.Hom.right ((Under.post G).map f))
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:344:16: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Under.post_map_right`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:344:4: error: Type mismatch: After simplification, term
+  trivialFibrations_le (Under.Hom.right f) hf
+ has type
+  (trivialFibrations C).inverseImage G (Under.Hom.right f)
+but is expected to have type
+  trivialFibrations C (Under.Hom.right ((Under.post G).map f))
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:362:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:372:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:381:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxvqw3u7/m2/Quillen.slices.candidate.lean:391:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SLICES_V1_EXIT=1

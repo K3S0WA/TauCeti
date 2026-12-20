@@ -1,0 +1,14 @@
+verify 7969d70ba4da against TauCetiProject/TauCeti main 7c1dc625ec85: 1 changed file(s); toolchain leanprover/lean4:v4.37.0, Mathlib b19a33db3379
+  cache-mathlib: PASS in 49s
+  cache-tauceti: PASS in 35s
+  build: PASS in 141s
+  test: PASS in 43s
+    scope: scoped: against 7c1dc625ec854d7320fc94edbe033635cfcdffe3
+    local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Quillen: checked 65 compiled declaration(s)
+    local-axioms: checked 1 changed module(s), 65 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 73921 TauCeti module(s) opt into the module system.
+  lint: PASS in 340s
+    scope: scoped: against 7c1dc625ec854d7320fc94edbe033635cfcdffe3
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/7969d70ba4da-20261220T114615-7jt998i7/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.
