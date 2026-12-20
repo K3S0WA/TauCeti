@@ -214,8 +214,8 @@ end CoproductChain
 
 /-- If `C` has `w`-small coproducts, a class stable under pushouts and transfinite
 composition of `w`-small well-ordered shapes is stable under `w`-small coproducts. -/
-theorem isStableUnderCoproducts_of_isStableUnderTransfiniteComposition [HasCoproducts.{w} C]
-    (K : MorphismProperty C) [K.IsStableUnderCobaseChange]
+instance (priority := low) isStableUnderCoproducts_of_isStableUnderTransfiniteComposition
+    [HasCoproducts.{w} C] (K : MorphismProperty C) [K.IsStableUnderCobaseChange]
     [IsStableUnderTransfiniteComposition.{w} K] : IsStableUnderCoproducts.{w} K where
   isStableUnderCoproductsOfShape α := by
     refine IsStableUnderCoproductsOfShape.mk _ _ fun X₁ X₂ _ _ f hf ↦ ?_
