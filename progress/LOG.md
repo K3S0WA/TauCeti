@@ -3003,3 +3003,26 @@ timed out; no local candidate/history/receipt was changed and neither branch was
 The actual public programme ref remains `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`; fork main remains
 `8da081f38942c3b2b4930ac863f772106d6ef9d8`. Fresh upstream main is still `352ad0f9ef…` and #59133 is
 still open. No Smith workaround, PR, issue, comment, toolchain installation or 4.37-as-4.38 replay was used.
+
+## Coproduct packaging accepted for authorized verification — 2026-12-20T15:24:00Z
+
+`smxvy3uyg/m2` was accepted after inspecting its exact two-line header diff, obligation inventory,
+source-level Quality block, Set countermodels and complete saved live-PR patches. Candidate SHA-256
+is `2620aca2becf214a95ed72d75b3912275855df334128eac46f8534e67313131a`; review
+`6d93754f3dbff57ba812ef91518c16abf620add09a62ba9324f0a6cd2d6988`. Only the final class-valued
+result becomes a named low-priority instance with its HasCoproducts binder wrapped. That lets
+specialized isomorphism/llp routes precede expensive generic inference; private isomorphism helpers
+remain private. The audit found no structural instance cycle, but synthesis/performance and actual
+warning/axiom results remain unrun and are not certified by this source inspection.
+
+The live #59149 patch adds only `isStableUnderCoproducts_isomorphisms`; #63520 assumes rather
+than derives coproduct stability; #63519 is specialized object/triangle work. This preserves the
+generic source package's independence, subject to refresh. A fresh direct query shows upstream main
+at `2dff457a7e804ea7005581a0250ae2bf38c2f644`, with the same 4.38/59eeb892 pins. Any integration
+must refresh to actual main rather than silently retaining the older audit base. #59133 is still
+open and no Smith work was done. Both audit members are now accepted and the swarm is finished.
+
+The local programme checkpoint `00a3a5a727982b004552a789aadc9d6b66c2aaab` remains unpublished:
+its push timed out and the actual public ref still is `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+No repeated candidate retry, PR, issue, comment, hidden transport or candidate-history change was
+made. The next step is the explicitly approved matching toolchain/setup and full scoped verification.
