@@ -1,0 +1,443 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:80:6: error: Application type mismatch: The argument
+  contMDiffOn_iff_contDiffOn.mpr (ContDiff.contDiffOn OpenPartialHomeomorph.contDiff_univBall)
+has type
+  ContMDiffOn 𝓘(ℝ, ?m.121) 𝓘(ℝ, ?m.121) ↑?m.110 ↑(OpenPartialHomeomorph.univBall ?m.114 ?m.115) ?m.124
+of sort `Prop` but is expected to have type
+  OpenPartialHomeomorph ?m.90 ?m.93
+of sort `Type (max ?u.50 ?u.49)` in the application
+  OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn
+    (contMDiffOn_iff_contDiffOn.mpr (ContDiff.contDiffOn OpenPartialHomeomorph.contDiff_univBall))
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:105:8: warning: declaration uses `sorry`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:111:8: warning: declaration uses `sorry`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:118:8: warning: declaration uses `sorry`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:158:4: error: Type mismatch
+  hw
+has type
+  z ∈ Subtype.val ⁻¹' ball 0 1
+but is expected to have type
+  ‖↑z‖ < 1
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instMax ↦ 2
+  Real.instLT ↦ 2
+  Real.instAdd ↦ 20
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:160:14: error: Application type mismatch: The argument
+  hz
+has type
+  ‖↑z‖ < 1
+but is expected to have type
+  z ∈ Subtype.val ⁻¹' ball 0 1
+in the application
+  And.intro hz
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instMax ↦ 2
+  Real.instLT ↦ 2
+  Real.instAdd ↦ 2
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:163:0: warning: automatically included section variable(s) unused in theorem `TauCeti.SmoothEmbedding.boundedBallExterior_sdiff_imageUnitSphere`:
+  [T2Space M]
+  [IsManifold (𝓡 m + 1) ∞ M]
+  [BoundarylessManifold (𝓡 m + 1) M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space M] [IsManifold (𝓡 m + 1) ∞ M] [BoundarylessManifold (𝓡 m + 1) M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:170:0: warning: automatically included section variable(s) unused in theorem `TauCeti.SmoothEmbedding.isOpenEmbedding_bounded`:
+  [T2Space M]
+  [BoundarylessManifold (𝓡 m + 1) M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space M] [BoundarylessManifold (𝓡 m + 1) M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:180:57: error: typeclass instance problem is stuck
+  IsManifold ?m.178 ?m.182 𝔼
+
+Note: Lean will not try to resolve this typeclass instance problem because the first, second, third, fourth, fifth, sixth, seventh, eighth, ninth, and 12th type arguments to `IsManifold` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:188:8: warning: declaration uses `sorry`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:198:6: error: Failed to rewrite using equation theorems for `boundedRadialZeroSlice`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:207:4: error: Type mismatch
+  IsOpenEmbedding.comp (isOpenEmbedding_bounded e)
+    (IsOpenEmbedding.comp (isOpenEmbedding_univBallToOpenBall 0 (LT.lt.trans zero_lt_one hR))
+      (IsOpenEmbedding.isBicollar_sphereBicollar IsOpenEmbedding.id (unitBallParameter_pos hR)).isOpenEmbedding)
+has type
+  IsOpenEmbedding (⇑e ∘ univBallToOpenBall 0 ⋯ ∘ sphereBicollar _root_.id (unitBallParameter R))
+but is expected to have type
+  IsOpenEmbedding (boundedRadialBicollar ⋯ e)
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instZero ↦ 2
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:211:18: error: unsolved goals
+m : ℕ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : ChartedSpace 𝔼 M
+inst✝¹ : IsManifold (𝓡 m + 1) ∞ M
+inst✝ : BoundarylessManifold (𝓡 m + 1) M
+R : ℝ
+hR : 1 < R
+e : SmoothEmbedding (𝓡 m + 1) (𝓡 m + 1) ∞ (↥(openBall 0 R)) M
+u : ↑(sphere 0 1)
+⊢ sorry ⋯ e (u, 0) = e (univBallToOpenBall 0 ⋯ (unitBallParameter R • ↑u))
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:212:10: warning: declaration uses `sorry`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:212:57: warning: This simp argument is unused:
+  TauCeti.sphereBicollar_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [boundedRadialBicollar, boundedRadialZeroSlice]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:221:6: warning: declaration uses `sorry`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:215:8: warning: declaration uses `sorry`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:222:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:222:2: warning: Unused tactic linter: `rfl` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:236:8: warning: declaration uses `sorry`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:262:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(openBall ?c ?r)
+in the target expression
+  ↑x ∈ openBall 0 R
+
+m : ℕ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : ChartedSpace 𝔼 M
+inst✝¹ : IsManifold (𝓡 m + 1) ∞ M
+inst✝ : BoundarylessManifold (𝓡 m + 1) M
+R : ℝ
+hR : 1 < R
+x : ↑(closedBall 0 1)
+⊢ ↑x ∈ openBall 0 R
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:267:6: warning: declaration uses `sorry`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:265:16: warning: declaration uses `sorry`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:271:4: error: don't know how to synthesize implicit argument `Y`
+  @Continuous (↑(closedBall 0 1)) (↥(openBall 0 R)) instTopologicalSpaceSubtype instTopologicalSpaceSubtype
+    (closedUnitBallToOpenBall hR)
+context:
+m : ℕ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+inst✝¹ : IsManifold (𝓡 m + 1) ∞ M
+inst✝ : BoundarylessManifold (𝓡 m + 1) M
+R : ℝ
+hR : 1 < R
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:271:4: error: don't know how to synthesize implicit argument `X`
+  @Continuous (↑(closedBall 0 1)) (↥(openBall 0 R)) instTopologicalSpaceSubtype instTopologicalSpaceSubtype
+    (closedUnitBallToOpenBall hR)
+context:
+m : ℕ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+inst✝¹ : IsManifold (𝓡 m + 1) ∞ M
+inst✝ : BoundarylessManifold (𝓡 m + 1) M
+R : ℝ
+hR : 1 < R
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:271:16: error: don't know how to synthesize implicit argument `m`
+  @closedUnitBallToOpenBall (?m.89 hR) R ⋯
+context:
+m : ℕ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+inst✝¹ : IsManifold (𝓡 m + 1) ∞ M
+inst✝ : BoundarylessManifold (𝓡 m + 1) M
+R : ℝ
+hR : 1 < R
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:276:0: warning: automatically included section variable(s) unused in theorem `TauCeti.SmoothEmbedding.imageClosedUnitBall_eq_range`:
+  [T2Space M]
+  [IsManifold (𝓡 m + 1) ∞ M]
+  [BoundarylessManifold (𝓡 m + 1) M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space M] [IsManifold (𝓡 m + 1) ∞ M] [BoundarylessManifold (𝓡 m + 1) M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:295:8: warning: declaration uses `sorry`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:321:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:332:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:344:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:352:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fact (Module.finrank ℝ 𝔼 = m + 1)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:353:58: error: Application type mismatch: The argument
+  le_top
+has type
+  ?m.467 ≤ ⊤
+but is expected to have type
+  ∞ ≤ ∞
+in the application
+  isLocalDiffeomorph_sphereBicollar (Diffeomorph.isLocalDiffeomorph (Diffeomorph.refl (𝓡 m + 1) 𝔼 ∞)) le_top
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:362:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:368:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fact (Module.finrank ℝ 𝔼 = m + 1)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:421:45: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:421:41: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:421:45: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:433:48: warning: Variable name `hR` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hR
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:455:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(openBall ?c ?r)
+in the target expression
+  x ∈ openBall 0 R
+
+case mpr.refine_1
+m : ℕ
+R : ℝ
+hR : 1 < R
+x : EuclideanSpace ℝ (Fin (m + 1))
+hx : x ∈ ball 0 1
+hxR : x ∈ ball 0 R
+⊢ x ∈ openBall 0 R
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:486:0: error: This instance has 1 argument that cannot be inferred using typeclass synthesis. Specifically
+
+  argument 2: `(hn : 1 ≤ n)`
+
+These arguments are not instance-implicit and appear neither in another instance-implicit argument nor the return type, so they cannot be inferred using typeclass synthesis.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:494:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NeZero n
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:494:74: error: Application type mismatch: The argument
+  e
+has type
+  SmoothEmbedding (𝓡 n) (𝓡 n) ∞ (↥(openBall 0 (1 + δ))) M
+but is expected to have type
+  SmoothEmbedding (𝓡 ?m.89 + 1) (𝓡 ?m.89 + 1) ∞ ↥(openBall 0 (1 + δ)) ?m.90
+in the application
+  e.boundedBallExterior
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:504:47: error: Application type mismatch: The argument
+  hδ
+has type
+  0 < δ
+of sort `Prop` but is expected to have type
+  SmoothEmbedding (𝓡 n) (𝓡 n) ∞ ↥(openBall 0 (1 + ?m.89)) ?m.90
+of sort `Type ?u.107` in the application
+  boundedBallExteriorChartedSpace hn hδ
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instLT ↦ 2
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:505:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NeZero n
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:505:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NeZero n
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:505:58: error: Application type mismatch: The argument
+  e
+has type
+  SmoothEmbedding (𝓡 n) (𝓡 n) ∞ (↥(openBall 0 (1 + δ))) M
+but is expected to have type
+  SmoothEmbedding (𝓡 ?m.111 + 1) (𝓡 ?m.111 + 1) ∞ ↥(openBall 0 (1 + δ)) ?m.112
+in the application
+  e.boundedBallExterior
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:506:65: error(lean.unknownIdentifier): Unknown identifier `hn`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:506:13: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  ?m.152 = m.succ
+
+n : ℕ
+δ : ℝ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : ChartedSpace (EuclideanSpace ℝ (Fin n)) M
+inst✝¹ : IsManifold (𝓡 n) ∞ M
+inst✝ : BoundarylessManifold (𝓡 n) M
+e : SmoothEmbedding (𝓡 n) (𝓡 n) ∞ (↥(openBall 0 (1 + δ))) M
+m : ℕ
+h✝ : ?m.152 = m.succ
+⊢ IsManifold sorry ∞ ↑sorry.boundedBallExterior
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:515:47: error: Application type mismatch: The argument
+  hδ
+has type
+  0 < δ
+of sort `Prop` but is expected to have type
+  SmoothEmbedding (𝓡 n) (𝓡 n) ∞ ↥(openBall 0 (1 + ?m.89)) ?m.90
+of sort `Type ?u.107` in the application
+  boundedBallExteriorChartedSpace hn hδ
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instLT ↦ 2
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:516:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NeZero n
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:516:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NeZero n
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:517:38: error: Application type mismatch: The argument
+  e
+has type
+  SmoothEmbedding (𝓡 n) (𝓡 n) ∞ (↥(openBall 0 (1 + δ))) M
+but is expected to have type
+  SmoothEmbedding (𝓡 ?m.107 + 1) (𝓡 ?m.107 + 1) ∞ ↥(openBall 0 ?m.111) ?m.108
+in the application
+  e.imageUnitSphere
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:518:65: error(lean.unknownIdentifier): Unknown identifier `hn`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:518:13: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  ?m.127 = m.succ
+
+n : ℕ
+δ : ℝ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : ChartedSpace (EuclideanSpace ℝ (Fin n)) M
+inst✝¹ : IsManifold (𝓡 n) ∞ M
+inst✝ : BoundarylessManifold (𝓡 n) M
+e : SmoothEmbedding (𝓡 n) (𝓡 n) ∞ (↥(openBall 0 (1 + δ))) M
+m : ℕ
+h✝ : ?m.127 = m.succ
+⊢ sorry = Subtype.val ⁻¹' sorry.imageUnitSphere
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:527:47: error: Application type mismatch: The argument
+  hδ
+has type
+  0 < δ
+of sort `Prop` but is expected to have type
+  SmoothEmbedding (𝓡 n) (𝓡 n) ∞ ↥(openBall 0 (1 + ?m.89)) ?m.90
+of sort `Type ?u.107` in the application
+  boundedBallExteriorChartedSpace hn hδ
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instLT ↦ 2
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:528:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NeZero n
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:528:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NeZero n
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:529:43: error: Application type mismatch: The argument
+  e
+has type
+  SmoothEmbedding (𝓡 n) (𝓡 n) ∞ (↥(openBall 0 (1 + δ))) M
+but is expected to have type
+  SmoothEmbedding (𝓡 ?m.109 + 1) (𝓡 ?m.109 + 1) ∞ ↥(openBall 0 ?m.113) ?m.110
+in the application
+  e.imageClosedUnitBall
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:530:65: error(lean.unknownIdentifier): Unknown identifier `hn`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:530:13: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  ?m.129 = m.succ
+
+n : ℕ
+δ : ℝ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : ChartedSpace (EuclideanSpace ℝ (Fin n)) M
+inst✝¹ : IsManifold (𝓡 n) ∞ M
+inst✝ : BoundarylessManifold (𝓡 n) M
+e : SmoothEmbedding (𝓡 n) (𝓡 n) ∞ (↥(openBall 0 (1 + δ))) M
+m : ℕ
+h✝ : ?m.129 = m.succ
+⊢ sorry = Subtype.val ⁻¹' sorry.imageClosedUnitBallᶜ
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:539:47: error: Application type mismatch: The argument
+  hδ
+has type
+  0 < δ
+of sort `Prop` but is expected to have type
+  SmoothEmbedding (𝓡 n) (𝓡 n) ∞ ↥(openBall 0 (1 + ?m.89)) ?m.90
+of sort `Type ?u.107` in the application
+  boundedBallExteriorChartedSpace hn hδ
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instLT ↦ 2
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:540:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NeZero n
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:540:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NeZero n
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:540:77: error: Application type mismatch: The argument
+  e
+has type
+  SmoothEmbedding (𝓡 n) (𝓡 n) ∞ (↥(openBall 0 (1 + δ))) M
+but is expected to have type
+  SmoothEmbedding (𝓡 ?m.129 + 1) (𝓡 ?m.129 + 1) ∞ ↥(openBall 0 (1 + δ)) ?m.130
+in the application
+  e.boundedBallExterior
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:540:44: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (EuclideanSpace ℝ (Fin (?m.147 + 1))) M
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:541:65: error(lean.unknownIdentifier): Unknown identifier `hn`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B-v2-direct.draft.lean:541:13: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  ?m.161 = m.succ
+
+n : ℕ
+δ : ℝ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : ChartedSpace (EuclideanSpace ℝ (Fin n)) M
+inst✝¹ : IsManifold (𝓡 n) ∞ M
+inst✝ : BoundarylessManifold (𝓡 n) M
+e : SmoothEmbedding (𝓡 n) (𝓡 n) ∞ (↥(openBall 0 (1 + δ))) M
+m : ℕ
+h✝ : ?m.161 = m.succ
+⊢ ContMDiff sorry (𝓡 n) ∞ Subtype.val

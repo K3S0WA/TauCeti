@@ -1111,3 +1111,12 @@ Updated: 2026-12-20T17:57:35Z
     checker control together. Kind: verification/instrumentation. Rules 16/19: distinguish compiler
     opaque/private presentation from new axioms and check the authoritative artifact before rejecting
     or certifying an axiom result.
+184. **My coordinator synthesis and wrapper edits were not an adequate substitute for replay.**
+    Several broad document-span merges initially retained the very placeholders being replaced and
+    produced namespace/order errors. While A's five statements were ultimately independently verified,
+    derived whole-file and wrapper-generation attempts did not make the full proof ready. The actual
+    v2 submission is preserved and independently rejected on its own direct replay; these experiments
+    must not be conflated with the members' bytes or with a receipt. Work changed to explicitly
+    build-driven attempts rather than more silent span splicing. Kind: process/verification workflow.
+    Rules 1/16/19: merge declaration-scoped inputs with explicit boundaries, check actual full logs,
+    and separate validated helpers, reporter claims and coordinator constructions.

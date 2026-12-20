@@ -3296,3 +3296,72 @@ B's complete inherited skeleton still needs proof, replay and a full scoped rece
 Disk at helper proof milestone:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T18:38:16Z] Before corrected complete bounded-ball v2 replay:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T18:45:54Z] Before declaration-body bounded-ball module replay:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T18:56:15Z] Before wrapper constructor API check:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T18:58:55Z] Before isolated wrapper instance check:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T19:00:23Z] Before explicit NeZero constructor check:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T19:02:49Z] Before declaration-type NeZero proof test:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T19:04:39Z] Before explicit generic NeZero check:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T19:13:20Z] Before repaired bounded-ball full-module replay:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T19:23:07Z] Before explicit model/coercion full-module check:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T19:26:21Z] Before bounded-ball explicit injectivity check:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T19:43:54Z] Before focused bounded bicollar replay:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T19:46:47Z] Before exact B-v2 source-only-status check:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Bounded-ball source-only run exhausted; next workflow is build-driven — 2026-12-20T19:49:54Z
+
+`smxw4e1zx` ended exhausted. B's actual submitted v2 bytes were replayed directly (separate from all
+coordinator-synthesized code) and rejected a second time. Besides the five intentional A sorries,
+the direct exact file still had an explicit OpenPartialHomeomorph argument mismatch, missing target
+conversion from Metric.ball to Θ.target, bounded-image membership coercion errors, and later
+zero-slice/composition failures. `bounded-ball-v2-direct-replay.log` is preserved as primary evidence;
+there is no full geometry proof or receipt.
+
+The independently checked five-A helper is preserved separately. Its earlier positive private-artifact
+check (23 compiled declarations, zero violations) and the two existing bounded-ball modules (105 zero)
+do not authenticate B's whole skeleton. Following budgets and failure evidence rather than repeating
+source-only recipes, the next attempt is deliberately compiler-driven. A first bounded-bicollar worktree
+will receive matching 4.38 caches under the 15/10/25 GB policy and early elaboration. The second route
+will examine canonical bounded image transport without constructing a new full-cache job until the
+coordinator confirms disk capacity and cleans redundant generated outputs from the first completed
+verification. No worktree, branch, receipt, program list or protected commit is deleted by this workflow.
+Disk before switching to build-driven bounded-ball work:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
