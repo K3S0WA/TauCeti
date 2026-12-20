@@ -3588,3 +3588,21 @@ outside `TauCeti/`, with no previous branches or receipts removed. No new Intent
 or will be opened by this run. Disk at launch:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  159G   87G  65% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## AL finality first cache and visibility findings — 2026-12-20T21:54:08Z
+
+`smxwd8rbz` continues; no report is awaiting a coordinator verdict. m1 matching Mathlib/Tau
+cache setup succeeded on base `c56d11703a4e`; initial `.lake` is 8.2G, reported 84G free after
+setup and 79G at the current observation. Its assigned worktree now has an in-progress, untracked
+`TauCeti/CategoryTheory/Inserter/Accessible.lean`; no candidate or receipt is claimed from its
+existence. Importantly, ordinary import did not expose the theorem body of
+`exists_Δ_of_pentagon`, while explicit `import all Mathlib.CategoryTheory.Inserter.Accessible`
+made the existing private body available for proofs. This actual #check experiment permits reuse
+without duplicating the pentagon proof; it is not a new exported axiom or visibility workaround.
+Public-facing API imports remain distinct.
+m2 remains source-only and has `proof-spec.md`: a different independent reduction using canonical
+cone and nonempty+cospan finality, with a separate empty-index treatment and κ-small preparation.
+Both directions contain only plans/source development at this checkpoint. No further B, no new
+Intention/PR and no shipment. Disk reading:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  167G   79G  68% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
