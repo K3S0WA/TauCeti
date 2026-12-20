@@ -1,0 +1,8 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/coproduct-saturation-newpin-checks.lean:27:3: error: invalid use of explicit universe parameters, `IsStableUnderTransfiniteComposition` is a local variable
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/coproduct-saturation-newpin-checks.lean:29:25: error: invalid use of explicit universe parameters, `IsStableUnderCoproducts` is a local variable
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/coproduct-saturation-newpin-checks.lean:31:27: error: invalid use of explicit universe parameters, `IsStableUnderCoproducts` is a local variable
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/coproduct-saturation-newpin-checks.lean:32:2: error(lean.unknownIdentifier): Unknown identifier `isStableUnderCoproducts_of_isStableUnderTransfiniteComposition`
+'CategoryTheory.MorphismProperty.colimMap_mem_of_isIso_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isStableUnderCoproducts_of_isStableUnderTransfiniteComposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

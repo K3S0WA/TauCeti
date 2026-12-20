@@ -3093,3 +3093,67 @@ diff. This is a source commit, not compilation or a submission. The earlier 11-o
 bounded-ball construction remains a source plan and no Smith work was started.
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  144G  102G  59% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T16:30:50Z] Before ordinary Quillen consumer check at 4.38:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  142G  104G  58% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Quillen complete 4.38 receipt and publication timeout — 2026-12-20T16:37:24Z
+
+Receipt `23325fdaa1db-20261220T161901-71j0d4cx` reports `ALL LOCAL CHECKS PASS`, true `ok` and
+`complete`, false `dirty`, exact head 23325fdaa1db8695ed3a283ebbee5bf6301f1c66, base 2dff457a7e…,
+Lean 4.38.0-rc1, Mathlib 59eeb892…. All precheck, both caches, build (156s), test (45s) and lint
+(408s) passed. Local checks covered 65 declarations, zero axiom violations and 77,554 module-system
+declarations. Twelve ordinary-import instance checks passed, with twelve principal axiom reports
+containing exactly propext, Classical.choice and Quot.sound. Source hash remains d14b24213c… and the
+worktree is clean. Original 7969… remains preserved at its safety ref. This is a local receipt, not
+CI, review, merge or publication.
+
+Attempting to create that exact candidate branch at the fork returned:
+`service_error: github_unavailable: the platform's git did not finish in time`.
+The actual post-timeout ref check is stored; absent exact-head confirmation the branch remains
+unlisted in SUBMISSIONS.md. The receipt is retained independently of transport state. Queued
+coproduct verification proceeds without altering candidate source or another branch.
+Disk at receipt timeout milestone:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  142G  104G  58% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T16:37:31Z] Before coproduct matching-pin cache setup:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  142G  104G  58% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T16:38:56Z] Before coproduct warning-fatal targeted build at 4.38:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  150G   96G  62% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T16:39:09Z] Before coproduct generic-instance consumer check:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  150G   96G  62% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T16:39:43Z] Before corrected coproduct consumer check:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  150G   96G  62% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T16:40:07Z] Before coproduct complete scoped verifier:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  150G   96G  62% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Coproduct complete receipt and transport status — 2026-12-20T16:57:54Z
+
+Receipt `9b18476b158c-20261220T164015-9_9z0crv` for the clean exact single-file candidate printed
+`ALL LOCAL CHECKS PASS`: precheck, both caches, 153s build, 44s test and 380s lint. The receipt is
+`ok: true`, `complete: true`, `dirty: false`, with 20 compiled declarations, zero axiom violations and
+77,554 module-system declarations. The ordinary consumer synthesized the intended new low-priority
+instance and also passed its explicit named use. Both public axiom reports are exactly propext,
+Classical.choice and Quot.sound. A first test's unqualified-name errors were kept separately and
+repaired in the test only; candidate bytes and branch head are unchanged at 2620aca2…/9b18476b….
+
+Pushing `pr/coproduct-saturation` at this exact head returned:
+`service_error: github_unavailable: the platform's git did not finish in time`.
+Actual fork-target content after the error is `''`; exact-head publication is therefore
+NOT confirmed. No entry has been added to SUBMISSIONS.md.
+This is local verification only, not public CI, review, merge or a published submission.
+Work on the queue continues as instructed, without deleting either unpublished worktree or branch.
+Disk at coproduct receipt/push milestone:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  204G   42G  84% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

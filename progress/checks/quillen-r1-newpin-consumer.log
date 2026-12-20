@@ -1,0 +1,14 @@
+'HomotopicalAlgebra.IsLeftQuillen.overPost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillen.underPost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsRightQuillen.overPost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsRightQuillen.underPost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.isQuillen_overPostAdjunctionRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.isQuillen_overPostAdjunctionLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.isQuillen_underPostAdjunctionLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.isQuillen_underPostAdjunctionRight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Over.isLeftQuillen_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Over.isQuillen_mapPullbackAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Under.isRightQuillen_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Under.isQuillen_mapPushoutAdj' depends on axioms: [propext, Classical.choice, Quot.sound]

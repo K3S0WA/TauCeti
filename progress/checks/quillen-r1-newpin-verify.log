@@ -1,0 +1,26 @@
+verify 23325fdaa1db against TauCetiProject/TauCeti main 2dff457a7e80: 1 changed file(s); toolchain leanprover/lean4:v4.38.0-rc1, Mathlib 59eeb892afd0
+  cache-mathlib: PASS in 4s
+  cache-tauceti: PASS in 9s
+  build: PASS in 156s
+  test: PASS in 45s
+    scope: scoped: against 2dff457a7e804ea7005581a0250ae2bf38c2f644
+    local-axioms: compiling the small native checker once for this toolchain
+    local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Quillen: checked 65 compiled declaration(s)
+    local-axioms: checked 1 changed module(s), 65 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 77554 TauCeti module(s) opt into the module system.
+  lint: PASS in 408s
+    scope: scoped: against 2dff457a7e804ea7005581a0250ae2bf38c2f644
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/23325fdaa1db-20261220T161901-71j0d4cx/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.
+
+[2026-12-20T16:29:23Z] Full verifier exit: 0
+
+Candidate exact state after verify:
+## pr/quillen-adjunctions-r1
+23325fdaa1db8695ed3a283ebbee5bf6301f1c66
+d14b24213c5e552a77173affe4d4e22d911e495effa2ca08cae26a72566356b5  ../verify-quillen-r1-4.38/TauCeti/AlgebraicTopology/ModelCategory/Quillen.lean
+
+Post verify disk:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  142G  104G  58% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

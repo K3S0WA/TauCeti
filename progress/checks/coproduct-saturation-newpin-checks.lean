@@ -24,12 +24,12 @@ namespace CoproductSaturationNewPinChecks
 
 variable {C : Type u} [Category.{v} C]
 variable (K : MorphismProperty C) [K.IsStableUnderCobaseChange]
-  [IsStableUnderTransfiniteComposition.{w} K] [HasCoproducts.{w} C]
+  [MorphismProperty.IsStableUnderTransfiniteComposition.{w} K] [HasCoproducts.{w} C]
 
-lemma generic_instance : IsStableUnderCoproducts.{w} K := inferInstance
+lemma generic_instance : MorphismProperty.IsStableUnderCoproducts.{w} K := inferInstance
 
-lemma explicit_named_use : IsStableUnderCoproducts.{w} K :=
-  isStableUnderCoproducts_of_isStableUnderTransfiniteComposition K
+lemma explicit_named_use : MorphismProperty.IsStableUnderCoproducts.{w} K :=
+  MorphismProperty.isStableUnderCoproducts_of_isStableUnderTransfiniteComposition K
 
 #print axioms CategoryTheory.MorphismProperty.colimMap_mem_of_isIso_of_ne
 #print axioms CategoryTheory.MorphismProperty.isStableUnderCoproducts_of_isStableUnderTransfiniteComposition

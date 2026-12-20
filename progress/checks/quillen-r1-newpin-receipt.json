@@ -1,0 +1,72 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-r1-4.38",
+ "head": "23325fdaa1db8695ed3a283ebbee5bf6301f1c66",
+ "dirty": false,
+ "base": "2dff457a7e804ea7005581a0250ae2bf38c2f644",
+ "files": [
+  "TauCeti/AlgebraicTopology/ModelCategory/Quillen.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.38.0-rc1",
+ "mathlib": "59eeb892afd065d2c2235b764388c2ea2f47e00b",
+ "tauceti_tools_main": "123129d1b2a6b975405f2b74dc64647e201b2d68",
+ "started": "2026-12-20T16:19:01Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 4,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/23325fdaa1db-20261220T161901-71j0d4cx/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 9,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/23325fdaa1db-20261220T161901-71j0d4cx/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": true,
+   "rc": 0,
+   "seconds": 156,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/23325fdaa1db-20261220T161901-71j0d4cx/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": true,
+   "rc": 0,
+   "seconds": 45,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/23325fdaa1db-20261220T161901-71j0d4cx/test.log",
+   "notes": [
+    "scope: scoped: against 2dff457a7e804ea7005581a0250ae2bf38c2f644",
+    "local-axioms: compiling the small native checker once for this toolchain",
+    "local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Quillen: checked 65 compiled declaration(s)",
+    "local-axioms: checked 1 changed module(s), 65 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.",
+    "module-system: all 77554 TauCeti module(s) opt into the module system."
+   ]
+  },
+  {
+   "step": "lint",
+   "ok": true,
+   "rc": 0,
+   "seconds": 408,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/23325fdaa1db-20261220T161901-71j0d4cx/lint.log",
+   "notes": [
+    "scope: scoped: against 2dff457a7e804ea7005581a0250ae2bf38c2f644",
+    "local-sources: PASS"
+   ]
+  }
+ ],
+ "ok": true,
+ "finished": "2026-12-20T16:29:23Z",
+ "complete": true
+}
