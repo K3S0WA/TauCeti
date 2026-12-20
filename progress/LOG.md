@@ -3546,3 +3546,24 @@ for A. No additional Roadmap B target will be started. Next work returns to the 
 A queue. Before any new proof branch, refresh canonical source/upstream/declarations/PR files and
 claims, then take an actually ready A target in merge order rather than relying only on the older
 live-ownership scan.
+
+## AL §2.1.3 target audit — 2026-12-20T21:35:11Z
+
+After the bounded-ball swarm finished solved with two locally accepted solutions, returned to the
+canonical A queue instead of continuing B. Rechecked current upstream (`c56d11703a4e`) and canonical
+roadmap (`ff0b6189a0e4`). AccessibleLimits README has no source change from inventory snapshot
+`7aa8c96f`. Target §2.1.3 still asks for the κ-filtered presentable-underlying inserter-over object
+category and its final projection. The pinned Mathlib pentagon lemma exists at 1072–1170; finality
+and κ-filteredness remain exact TODOs. No new completeness/accessibility theorem is being assumed.
+
+Fresh public search has zero `inserter finality` PRs and zero Inserter Intentions. Actual changed
+files for both broad matches #63348/#63175 belong to unrelated algebraic geometry/monoidal code.
+Own #7256 is confirmed again. New local branches based on upstream: `pr/inserter-finality` and
+`al/inserter-cofinality`, without any PR/Intention/public claim. Only the first may install
+matching caches currently; second remains source-only until explicit coordinator clearance.
+No source has been proved or accepted by this preflight. Full details:
+`checks/inserter-finality-preflight.md`.
+
+Disk before first cache build permission:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  159G   87G  65% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
