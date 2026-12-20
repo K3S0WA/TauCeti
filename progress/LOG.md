@@ -2867,3 +2867,43 @@ permitted to mask the #59133 blocker. Ordinary push attempts for other fully ver
 `programme` still time out and exact public candidate refs remain 404; no actual publication or
 post-publication cleanup occurred. The next source-only eligibility check is GT1.2.01 under the B
 fallback queue, with fresh hold/open-PR/local-toolchain checks before any implementation.
+
+[2026-12-20T13:24:42Z] Before post-receipt cleanup: 37 GiB available, below new 60 GiB threshold.
+
+[2026-12-20T13:26:10Z] Cleanup completed after exact receipts published on programme c70e5c16: both source-clean retired worktrees removed with their own build artifacts and dedicated staging dirs; shared caches/toolchain and repo-wip untouched.
+/dev/vda4       248G   88G  159G  36% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Published receipts and post-receipt cleanup restored disk space — 2026-12-20T13:27:59Z
+
+An ordinary `github_push` of `programme` finally succeeded and the actual public ref was confirmed
+at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`. Direct raw-GitHub reads verified the exact complete
+Quillen receipt at that commit, its full Q1–Q5 block, and the exact AL receipt. This is publication
+of those *receipt records*, not publication of the candidate branch objects themselves.
+
+Following the second-note lifecycle, both already source-clean, fully receipted worktrees were then
+removed with `git worktree remove --force` after verifying identical canonical heads and no
+shared-output symlink: `verify-quillen-adjunctions-r1` at `7969d70ba4da…`, and
+`verify-accessible-completeness` at `2133084d0fb…`. Dedicated staging directories only
+(`.scratch/quillen-review`, `.scratch/al-7.1.3-cache-probe` and two small AL staging logs) were
+removed. Local branch commits remain at exactly those IDs and can be checked out later without
+rewriting history. Root `.lake`, shared Mathlib caches, shared Tau Ceti build cache and the sole
+installed pinned toolchain are preserved. The separate owner's `repo-wip` was untouched. No swarm
+or build job was active at cleanup.
+
+Measured space rose from **37 GB** to **159 GB** (the exact subsequent verification reports 158.099
+GiB). The new 60 GiB minimum is therefore met with ample room, rather than merely overriding or
+silencing the blocked gate. `progress/checks/post-receipt-cleanup-df.log` is the second df record.
+
+There was an accidental final `Path` guard NameError in the cleanup shell command. That prohibits
+calling the whole command pass without qualification; it did not occur until after the selected
+worktrees were removed. A separate verification pass confirmed both paths absent, both branch IDs,
+all shared caches/toolchain, the separate owner worktree and the free bytes (169,757,220,864 at
+verification thereafter; slight normal filesystem churn is expected). This is MISTAKES 177.
+
+At the independent **13:27:59Z** ref check, `programme` is still public at `c70e5c16b6`, while both
+candidate branches and `pr/smith` are 404. They remain outside SUBMISSIONS because their code
+branches were not confirmed public at the exact target heads. No PR or upstream CI is claimed.
+The external publication-transport issue persists for code branches; successful receipt/document
+publication through programme did not prove those pushes worked. This disk-resource aspect of the
+HELP entry is resolved only after the explicit cleanup verification above. Ownership blocker #59133,
+the missing 4.38.0-rc1 setup, and pending public candidate refs still constrain subsequent work.

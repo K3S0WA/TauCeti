@@ -362,3 +362,24 @@ and ordinary push attempts still time out; free space is only 37 GB and only 4.3
 There is no pr/smith branch to push. Audit references: `checks/smith-rebase-audit.md` and live API
 snapshot `checks/smith-pr59133-files.json`. The independent `smxvtdckd` run has not yet been
 formally accepted as a final package solution, and no workaround is authorized to hide this defect.
+
+## Cleanup outcome after receipt publication — 2026-12-20T13:27:59Z
+
+The disk-generation blocker in the preceding entry is now resolved. The remote `programme` ref is
+**c70e5c16b6c81faefde35dba3325015a8aaf8a3b**; raw actual fetching of that commit confirmed both
+required passing receipts and their source/quality metadata. After exact public-receipt confirmation,
+both clean completed worktrees and dedicated staging outputs were removed. Their local branches at
+`7969d70ba4da…` and `2133084d0fb…`, public receipt history, shared caches/toolchain and other
+people's `repo-wip` were preserved.
+
+Post-cleanup measured free space is **158.1 GiB**, satisfying the new minimum of 60 GiB and the 100
+GiB cleanup target. Separate checks verified both paths absent, branch refs intact and 158.0987319946
+GiB free (some slight filesystem churn between readings). The final irrelevant `Path` guard failed,
+so the overall cleanup command has status 1, but was not used to infer that cleanup failed; the
+independent verification pass is logged separately. No mathematical or CI result is added.
+
+Do not confuse **receipt publication** with **candidate branch publication**: actual code branches for
+AL and Quillen r1 still return 404 and are not listed. Future ordinary pushes must target the same
+preserved commits and confirm their exact refs, and any new worktree/build output must again be cleaned
+as soon as its receipt is published. The Smith #59133 Q2 blocker and explicit 4.38.0-rc1 setup
+requirement remain independently open; these are not cleared by having disk space again.

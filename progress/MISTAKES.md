@@ -1058,3 +1058,13 @@ Updated: 2026-12-20T09:57:30Z
     confirmed all four findings; the preliminary measurement will not become a branch or receipt.
     Kind: process/duplicate/API/review. Rules 2/13/16/17 and §6.7–14: inspect dependency graphs and
     current PR *files*, not only declaration names on main, before calling any candidate packagable.
+177. **The cleanup command's final guard was unrelated to cleanup.** After the selected worktrees
+    were safely removed, an accidental `Path` reference produced NameError and overall status 1.
+    Did not hide that failure or treat it as a rollback: independently verified each removed path,
+    preserved branch refs, root/shared caches and repo-wip, and measured 158.1 GiB free. Kind:
+    process/evidence. Rules 16/19: keep guards narrowly tied to the operation and verify the final
+    state separately rather than chaining irrelevant assertions onto an otherwise complete step.
+178. **A queue-state annotation inserted an extra blank line at EOF.** The whitespace guard caught it
+    before staging. Normalized only the extra newline and re-ran the full staged check; all source
+    hashes and mathematical statuses were unchanged. Kind: process/record integrity. Rules 16/19:
+    inspect final file endings as well as substantive edits before committing a state update.
