@@ -339,3 +339,26 @@ These analyses proceed without Lean or changes to existing verified branches. Th
 still needs explicit appropriate new-pin setup: actual upstream cb243b0c740 pins Lean 4.38.0-rc1
 and Mathlib 59eeb892afd065d2; only 4.37.0 is installed. There is no claim of completed Smith
 compilation or receipt. No PR, issue, comment, or upstream CI result follows from this entry.
+
+## Smith packaging blocked by live SmallObjectArgument ownership — 2026-12-20T12:54:16Z
+
+The old Smith theorem remains proved at its historical old pin, but the proposed fresh-main
+seven-file/1,789-line package is **not authorized for submission**. Live open PR #59133 adds the
+same canonical SmallObjectArgument path/result as the helper it consumes. Keep it, and Q2 duplication
+fails; remove it, and direct Smith factorization/density dependency fails; import that PR, and the
+contribution is stacked. A simple rename, second declaration owner or omitted hypothesis is not a
+solution. Raw PR title (Ω-spectra) does not remove the actual file-level collision.
+
+Required dependency-relief condition: a future actual upstream main containing #59133's canonical
+small-object module (or another explicit owner-approved resolution of that exact API). Then import
+it and remove the 54-line local duplicate. The post-resolution six-file/1,735 measurement is only
+conditional and must still correct six anonymous examples, generic SmallObject.Functor nesting, and
+the redundant accessibility iteration proof. Complete new-pin warning-fatal replay and the full
+scoped verifier at Lean 4.38.0-rc1/Mathlib 59eeb892 are mandatory, followed by ordinary exact branch
+publication before listing. Nothing in this record claims Lean 4.38 eligibility or a new receipt.
+
+This is independent of GENERAL verification blockers: actual fork main awaits its fast-forward Sync
+and ordinary push attempts still time out; free space is only 37 GB and only 4.37.0 is installed.
+There is no pr/smith branch to push. Audit references: `checks/smith-rebase-audit.md` and live API
+snapshot `checks/smith-pr59133-files.json`. The independent `smxvtdckd` run has not yet been
+formally accepted as a final package solution, and no workaround is authorized to hide this defect.

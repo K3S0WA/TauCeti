@@ -1051,3 +1051,10 @@ Updated: 2026-12-20T09:57:30Z
     to flag the superseded staged draft. Inspected both endings, completed the evidence-only cleanup,
     then reran the whitespace check after updating the stage. Kind: process/evidence. Rules 16/19/147:
     compare the actual candidate bytes at the intended verification stage, not an intermediate index.
+176. **The initial Smith numstat baseline was not a contribution-eligibility audit.** Before live PR
+    file-level ownership was checked, seven files/1,789 lines looked acceptable. Independent review
+    found the exact small-object helper duplicated by currently open #59133, six anonymous examples,
+    noncanonical generic namespaces and a duplicated general proof. Coordinator API/source checks
+    confirmed all four findings; the preliminary measurement will not become a branch or receipt.
+    Kind: process/duplicate/API/review. Rules 2/13/16/17 and §6.7–14: inspect dependency graphs and
+    current PR *files*, not only declaration names on main, before calling any candidate packagable.

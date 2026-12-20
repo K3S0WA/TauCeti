@@ -2806,3 +2806,29 @@ User-facing instructions already identify the documented fast-forward **Sync for
 step before ordinary retry. No known publication has occurred since that request. After an exact
 branch/receipt publication, run output cleanup and new df measurements remain mandatory, rather
 than treating mere local acceptance as permission to delete material or claim fork publication.
+
+## Smith ownership/recovery blocker confirmed; no branch created — 2026-12-20T12:54:16Z
+
+The live PR #59133 files API proves the new duplicate `Presentable/SmallObjectArgument.lean` (40
+lines) is currently open and exact same small-object result. Coordinator confirmed the 54-line
+helper's source contains `Local dependency-test duplicate; not for submission.` Smith invokes that
+helper in Beke density/factorization (lines 226, 298, 331, 344, 372), so removing it would hide a
+direct dependency. Open PR ownership isn't optional metadata that can be avoided by renaming.
+
+The six anonymous examples are confirmed at Smith 72,379, SolutionSetCondition 115, Accessible
+192 and AccessibleFactorization 572,576. Current RULES 9 disallows all of them in the new library;
+their named positive-witness content must remain if appropriate, not be deleted to pass a textual
+filter. Generic `SmallObject.Functor` accessibility declarations are noncanonical versus the
+requested CategoryTheory.Functor namespace. AccessibleFactorization also recreates previous uniform
+iteration proof after supplying exactly the general lemma's two endpoint-presentability premises;
+it should specialize instead. The old theorem/proof evidence remains unchanged; this is rebase/pack
+ambiguity plus style/API defects, not a mathematical counterexample.
+
+Previously described seven-file/1,789 baseline is marked NOT submittable. Conditional clean route
+once #59133 lands is six files/1,735 with upstream SmallObjectArgument, Recognition and WFS. New
+pin's inspected direct-Mathlib source diffs appear only Verso/documentation, but no compiler is
+available and no new-pin receipt is inferred. Discipline remains 60 GiB before compilation; actual
+free space is 37 GB and old 4.37.0 is sole installed toolchain. Branch pr/smith is not created and
+nothing is added to SUBMISSIONS. Corrected help/update: `checks/smith-rebase-audit.md` and
+`smith-pr59133-files.json`; process lesson MISTAKES 176. No further code or publication action
+was taken beyond this read-only evidence and independent audit.
