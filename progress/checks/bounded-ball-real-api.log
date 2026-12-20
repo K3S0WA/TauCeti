@@ -1,0 +1,11 @@
+@Real.lt_sqrt : ∀ {x y : ℝ}, 0 ≤ x → (x < √y ↔ x ^ 2 < y)
+@Real.sqrt_lt' : ∀ {x y : ℝ}, 0 < y → (√x < y ↔ x < y ^ 2)
+@sq_lt_sq₀ : ∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] [inst_1 : LinearOrder M₀] [PosMulStrictMono M₀] {a b : M₀}
+  [MulPosMono M₀], 0 ≤ a → 0 ≤ b → (a ^ 2 < b ^ 2 ↔ a < b)
+@sq_eq_sq₀ : ∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] [inst_1 : LinearOrder M₀] [PosMulStrictMono M₀] {a b : M₀}
+  [MulPosMono M₀], 0 ≤ a → 0 ≤ b → (a ^ 2 = b ^ 2 ↔ a = b)
+@Real.sq_sqrt : ∀ {x : ℝ}, 0 ≤ x → √x ^ 2 = x
+Real.norm_eq_abs : ∀ (r : ℝ), ‖r‖ = |r|
+@Real.norm_of_nonneg : ∀ {r : ℝ}, 0 ≤ r → ‖r‖ = r
+@le_mul_iff_one_le_right : ∀ {α : Type u_1} [inst : MulOneClass α] [inst_1 : Zero α] {a b : α} [inst_2 : Preorder α]
+  [PosMulMono α] [PosMulReflectLE α], 0 < a → (a ≤ a * b ↔ 1 ≤ b)

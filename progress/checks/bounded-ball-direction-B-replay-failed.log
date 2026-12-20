@@ -1,0 +1,661 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:33:0: error: Not a definitional equality: the left-hand side
+  ↑(openBall c r)
+is not definitionally equal to the right-hand side
+  ball c r
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:41:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ball c r
+in the target expression
+  ↑(OpenPartialHomeomorph.univBall c r) x ∈ openBall c r
+
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+c : E
+r : ℝ
+hr : 0 < r
+x : E
+⊢ ↑(OpenPartialHomeomorph.univBall c r) x ∈ openBall c r
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:44:0: error: Not a definitional equality: the left-hand side
+  ↑(univBallToOpenBall c hr x)
+is not definitionally equal to the right-hand side
+  ↑(OpenPartialHomeomorph.univBall c r) x
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:70:10: error(lean.unknownIdentifier): Unknown constant `OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:95:8: warning: declaration uses `sorry`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:101:8: warning: declaration uses `sorry`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:108:8: warning: declaration uses `sorry`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:126:27: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:130:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:134:29: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:138:29: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:139:3: error(lean.unknownIdentifier): Unknown identifier `imageOpenUnitBall`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:144:10: error: Function expected at
+  imageOpenUnitBall
+but this term has type
+  ?m.80
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `imageOpenUnitBall` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:154:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:155:4: error: Function expected at
+  boundedBallExterior
+but this term has type
+  ?m.80
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `boundedBallExterior` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:155:28: error: Function expected at
+  imageUnitSphere
+but this term has type
+  ?m.81
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `imageUnitSphere` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:155:49: error: Function expected at
+  imageClosedUnitBall
+but this term has type
+  ?m.82
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `imageClosedUnitBall` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:160:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:163:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace 𝔼 ↥(openBall 0 R)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:163:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace 𝔼 ↥(openBall 0 R)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:163:56: error: Application type mismatch: The argument
+  le_top
+has type
+  ?m.203 ≤ ⊤
+but is expected to have type
+  1 ≤ ∞
+in the application
+  isLocalDiffeomorph e
+    (of_eq_true
+      (Eq.trans
+        (Eq.trans
+          (congr (congrArg Eq (Eq.trans finrank_euclideanSpace (Fintype.card_fin (m + 1))))
+            (Eq.trans finrank_euclideanSpace (Fintype.card_fin (m + 1))))
+          Nat.add_left_cancel_iff._simp_1)
+        (eq_self 1)))
+    le_top
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:168:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:170:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:170:6: error: Application type mismatch: The argument
+  univBallToOpenBall 0 hR
+has type
+  ℕ → ↥(openBall 0 R)
+but is expected to have type
+  𝔼 → ↥(openBall 0 R)
+in the application
+  Function.comp (univBallToOpenBall 0 hR)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:174:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:175:13: error: Application type mismatch: The argument
+  univBallToOpenBall 0 hR (unitBallParameter R • ↑u)
+has type
+  { x : 𝔼 // x ∈ openBall 0 R }
+but is expected to have type
+  { x : ℕ // x ∈ openBall 0 R }
+in the application
+  e (univBallToOpenBall 0 hR (unitBallParameter R • ↑u))
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:178:8: warning: declaration uses `sorry`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:186:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:187:11: error: Function expected at
+  boundedRadialZeroSlice
+but this term has type
+  ?m.80
+
+Note: Expected a function because this term is being applied to the argument
+  (zero_lt_one.trans hR)
+
+Hint: The identifier `boundedRadialZeroSlice` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:187:62: error: Function expected at
+  imageUnitSphere
+but this term has type
+  ?m.81
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `imageUnitSphere` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:193:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:194:16: error: Function expected at
+  boundedRadialZeroSlice
+but this term has type
+  ?m.80
+
+Note: Expected a function because this term is being applied to the argument
+  (zero_lt_one.trans hR)
+
+Hint: The identifier `boundedRadialZeroSlice` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:195:7: error: Function expected at
+  boundedRadialBicollar
+but this term has type
+  ?m.81
+
+Note: Expected a function because this term is being applied to the argument
+  (zero_lt_one.trans hR)
+
+Hint: The identifier `boundedRadialBicollar` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:198:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:199:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:198:7: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:205:8: warning: declaration uses `sorry`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:213:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:214:4: error: Function expected at
+  boundedRadialBicollar
+but this term has type
+  ?m.80
+
+Note: Expected a function because this term is being applied to the argument
+  (zero_lt_one.trans hR)
+
+Hint: The identifier `boundedRadialBicollar` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:214:55: error: Function expected at
+  boundedBallExterior
+but this term has type
+  ?m.81
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `boundedBallExterior` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:218:4: error: Invalid argument: Variable `boundedBallExterior` is not a proposition or let-declaration
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:226:17: error: Type mismatch
+  Iff.symm (radial_time_iff_one_le_radius hR ↑t)
+has type
+  1 ≤ R * (unitBallParameter R * Real.exp ↑t) / √(1 + (unitBallParameter R * Real.exp ↑t) ^ 2) ↔ (0 : ℝ) ≤ ↑t
+but is expected to have type
+  1 ≤ R * (unitBallParameter R * Real.exp ↑t) / √(1 + (unitBallParameter R * Real.exp ↑t) ^ 2) ↔ (0 : ℕ) ≤ t
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:222:10: error(lean.unknownIdentifier): Unknown identifier `boundedRadialBicollar_apply`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:221:62: error: unsolved goals
+m : ℕ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : ChartedSpace 𝔼 M
+inst✝¹ : IsManifold (𝓡 m + 1) ∞ M
+inst✝ : BoundarylessManifold (𝓡 m + 1) M
+R : ℝ
+x✝¹ : Sort u_2
+boundedRadialBicollar : x✝¹
+x✝ : Sort u_3
+boundedBallExterior : x✝
+hR : 1 < R
+e : SmoothEmbedding (𝓡 m + 1) (𝓡 m + 1) ∞ (↥(openBall 0 R)) M
+u : ?m.159 hR e
+t : ℕ
+⊢ sorry (u, t) ∈ sorry ↔ ¬R * (unitBallParameter R * Real.exp ↑t) / √(1 + (unitBallParameter R * Real.exp ↑t) ^ 2) < 1
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:218:25: warning: This simp argument is unused:
+  mem_compl_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_preimage, mem_prod, mem_univ, true_and, mem_Ici, boundedBallExterior]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:230:3: error: Application type mismatch: The argument
+  x
+has type
+  ↑(closedBall 0 1)
+but is expected to have type
+  ℕ
+in the application
+  Subtype.mk x
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:233:4: error: Type mismatch
+  closedUnitBallToOpenBall hR x
+has type
+  ↥(openBall 0 R)
+but is expected to have type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:237:4: error: don't know how to synthesize implicit argument `X`
+  @Continuous (↑(closedBall 0 1)) (↥(openBall 0 R)) instTopologicalSpaceSubtype instTopologicalSpaceSubtype
+    (closedUnitBallToOpenBall hR)
+context:
+m : ℕ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+inst✝¹ : IsManifold (𝓡 m + 1) ∞ M
+inst✝ : BoundarylessManifold (𝓡 m + 1) M
+R : ℝ
+hR : 1 < R
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:237:16: error: don't know how to synthesize implicit argument `m`
+  @closedUnitBallToOpenBall (?m.89 hR) R ⋯
+context:
+m : ℕ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+inst✝¹ : IsManifold (𝓡 m + 1) ∞ M
+inst✝ : BoundarylessManifold (𝓡 m + 1) M
+R : ℝ
+hR : 1 < R
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:238:2: error: Type mismatch
+  Continuous.subtype_mk continuous_subtypeVal ?m.99
+has type
+  Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] fun x => ⟨↑x, ⋯⟩
+but is expected to have type
+  Continuous[instTopologicalSpaceSubtype, _] (closedUnitBallToOpenBall hR)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:242:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:243:4: error: Function expected at
+  imageClosedUnitBall
+but this term has type
+  ?m.80
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `imageClosedUnitBall` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:256:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:257:15: error: Function expected at
+  imageClosedUnitBall
+but this term has type
+  ?m.80
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `imageClosedUnitBall` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:258:6: error(lean.unknownIdentifier): Unknown identifier `imageClosedUnitBall_eq_range`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:257:41: error: unsolved goals
+m : ℕ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : ChartedSpace 𝔼 M
+inst✝¹ : IsManifold (𝓡 m + 1) ∞ M
+inst✝ : BoundarylessManifold (𝓡 m + 1) M
+R : ℝ
+x✝ : Sort u_2
+imageClosedUnitBall : x✝
+hR : 1 < R
+e : SmoothEmbedding (𝓡 m + 1) (𝓡 m + 1) ∞ (↥(openBall 0 R)) M
+⊢ IsCompact sorry
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:263:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:264:12: error: Function expected at
+  boundedBallExterior
+but this term has type
+  ?m.80
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `boundedBallExterior` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:264:43: error: Function expected at
+  boundedRadialZeroSlice
+but this term has type
+  ?m.81
+
+Note: Expected a function because this term is being applied to the argument
+  (zero_lt_one.trans hR)
+
+Hint: The identifier `boundedRadialZeroSlice` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:265:6: error(lean.unknownIdentifier): Unknown identifier `range_boundedRadialZeroSlice`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:264:96: error: unsolved goals
+m : ℕ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : ChartedSpace 𝔼 M
+inst✝¹ : IsManifold (𝓡 m + 1) ∞ M
+inst✝ : BoundarylessManifold (𝓡 m + 1) M
+R : ℝ
+x✝¹ : Sort u_2
+boundedBallExterior : x✝¹
+x✝ : Sort u_3
+boundedRadialZeroSlice : x✝
+hR : 1 < R
+e : SmoothEmbedding (𝓡 m + 1) (𝓡 m + 1) ∞ (↥(openBall 0 R)) M
+⊢ IsOpen[?m.154 hR e] (sorry \ range sorry)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:271:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:272:47: error: Function expected at
+  boundedBallExterior
+but this term has type
+  ?m.80
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `boundedBallExterior` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:273:3: error(lean.unknownIdentifier): Unknown identifier `isBicollar_boundedRadialBicollar`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:278:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:279:12: error: Function expected at
+  boundedBallExteriorSuccChartedSpace
+but this term has type
+  ?m.80
+
+Note: Expected a function because this term is being applied to the argument
+  hR
+
+Hint: The identifier `boundedBallExteriorSuccChartedSpace` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:280:27: error: Function expected at
+  boundedBallExterior
+but this term has type
+  ?m.81
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `boundedBallExterior` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:280:68: error: Function expected at
+  imageUnitSphere
+but this term has type
+  ?m.82
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `imageUnitSphere` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:288:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:289:12: error: Function expected at
+  boundedBallExteriorSuccChartedSpace
+but this term has type
+  ?m.80
+
+Note: Expected a function because this term is being applied to the argument
+  hR
+
+Hint: The identifier `boundedBallExteriorSuccChartedSpace` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:290:27: error: Function expected at
+  boundedBallExterior
+but this term has type
+  ?m.81
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `boundedBallExterior` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:291:23: error: Function expected at
+  imageClosedUnitBall
+but this term has type
+  ?m.82
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `imageClosedUnitBall` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:301:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:302:12: error: Function expected at
+  boundedBallExteriorSuccChartedSpace
+but this term has type
+  ?m.80
+
+Note: Expected a function because this term is being applied to the argument
+  hR
+
+Hint: The identifier `boundedBallExteriorSuccChartedSpace` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:303:31: error: Function expected at
+  boundedBallExterior
+but this term has type
+  ?m.81
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `boundedBallExterior` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:304:10: error: Function expected at
+  boundedBallExteriorSuccChartedSpace
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  hR
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:303:57: error: unsolved goals
+m : ℕ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : ChartedSpace 𝔼 M
+inst✝¹ : IsManifold (𝓡 m + 1) ∞ M
+inst✝ : BoundarylessManifold (𝓡 m + 1) M
+R : ℝ
+x✝¹ : Sort u_2
+boundedBallExteriorSuccChartedSpace : x✝¹
+x✝ : Sort u_3
+boundedBallExterior : x✝
+hR : 1 < R
+e : SmoothEmbedding (𝓡 m + 1) (𝓡 m + 1) ∞ (↥(openBall 0 R)) M
+⊢ IsManifold (𝓡∂ m + 1) ∞ sorry
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:318:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:319:12: error: Function expected at
+  boundedBallExteriorSuccChartedSpace
+but this term has type
+  ?m.80
+
+Note: Expected a function because this term is being applied to the argument
+  hR
+
+Hint: The identifier `boundedBallExteriorSuccChartedSpace` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:321:21: error: Function expected at
+  boundedBallExterior
+but this term has type
+  ?m.81
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `boundedBallExterior` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:334:4: error: Function expected at
+  boundedRadialBicollar
+but this term has type
+  ?m.80
+
+Note: Expected a function because this term is being applied to the argument
+  hR
+
+Hint: The identifier `boundedRadialBicollar` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:352:28: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:353:17: error: Type mismatch
+  z
+has type
+  ↥(openBall 0 R)
+but is expected to have type
+  𝔼
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:357:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:358:2: error(lean.unknownIdentifier): Unknown identifier `boundedRadialBicollar`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:363:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:364:4: error: Function expected at
+  boundedRadialAnnulus
+but this term has type
+  ?m.80
+
+Note: Expected a function because this term is being applied to the argument
+  (zero_lt_one.trans hR)
+
+Hint: The identifier `boundedRadialAnnulus` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:364:52: error: Function expected at
+  imageRadialAnnulus
+but this term has type
+  ?m.81
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `imageRadialAnnulus` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:365:6: error: Function expected at
+  boundedRadialAnnulus
+but this term has type
+  ?m.80
+
+Note: Expected a function because this term is being applied to the argument
+  (zero_lt_one.trans hR)
+
+Hint: The identifier `boundedRadialAnnulus` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:366:8: error: Function expected at
+  boundedBallExterior
+but this term has type
+  ?m.82
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `boundedBallExterior` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:366:39: error: Function expected at
+  boundedRadialBicollar
+but this term has type
+  ?m.83
+
+Note: Expected a function because this term is being applied to the argument
+  (zero_lt_one.trans hR)
+
+Hint: The identifier `boundedRadialBicollar` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:368:11: error: Tactic `unfold` failed: Local variable `boundedRadialAnnulus` has no definition
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:415:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) ↥(openBall 0 R)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:418:2: error: Type mismatch
+  SmoothEmbedding.ofOpens (openBall 0 R)
+has type
+  SmoothEmbedding ?m.59 ?m.59 ?m.63 ↥(openBall 0 R) ℕ
+but is expected to have type
+  SmoothEmbedding (𝓡 m + 1) (𝓡 m + 1) ∞ (↥(openBall 0 R)) (EuclideanSpace ℝ (Fin (m + 1)))
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:422:4: error(lean.unknownIdentifier): Unknown constant `TauCeti.SmoothEmbedding.boundedBallExterior`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:425:16: error(lean.unknownIdentifier): Unknown constant `TauCeti.SmoothEmbedding.imageOpenUnitBall`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:437:6: error: No goals to be solved
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:438:6: error(lean.unknownIdentifier): Unknown constant `TauCeti.SmoothEmbedding.boundedBallExterior`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:424:56: error: unsolved goals
+m : ℕ
+R : ℝ
+hR : 1 < R
+himage : sorry = ball 0 1
+⊢ sorry = (ball 0 1)ᶜ
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:442:5: error(lean.unknownIdentifier): Unknown constant `TauCeti.SmoothEmbedding.boundedBallExterior`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:469:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (EuclideanSpace ℝ (Fin n)) ↑(ball 0 (1 + δ))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:471:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NeZero n
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:471:61: error: Invalid argument name `R` for function
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:472:9: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+n : ℕ
+hn : 1 ≤ n
+δ : ℝ
+hδ : 0 < δ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : ChartedSpace (EuclideanSpace ℝ (Fin n)) M
+inst✝¹ : IsManifold (𝓡 n) ∞ M
+inst✝ : BoundarylessManifold (𝓡 n) M
+x✝¹ : Sort ?u.59
+boundedBallExterior : x✝¹
+e : sorry
+x✝ : ∃ k, n = k.succ
+⊢ sorry
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:477:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (EuclideanSpace ℝ (Fin n)) ↑(ball 0 (1 + δ))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:480:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NeZero n
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-synthesis/B.draft.lean:480:16: error: maximum number of errors (100; from option `maxErrors`) reached, exiting

@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-20T16:20:33Z
+Updated: 2026-12-20T17:57:35Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -1093,3 +1093,11 @@ Updated: 2026-12-20T16:20:33Z
     began only after all corrected checks passed. Kind: process/verification. Rules 16/19 and the
     protection rule: validate machine-readable inventories before using them, and do not let a guard
     substitute for semantic inspection.
+182. **A source-only 'all six replacements complete' report hid independent skeleton obligations.**
+    Coordinator replay of the exact bounded-ball B draft found definition/coercion and missing-helper
+    import errors before much of the new set-grafting code, not just its five deliberate Direction A
+    sorries. The report was rejected and asked to repair the entire module and obtain a fresh replay.
+    Earlier source-plan acceptance was never a receipt or proof claim; this does not refute the radial
+    construction or its exact formulas. Kind: proof formulation/completeness evidence. Rules 1/16/19:
+    replay all non-placeholder terms too; an inventory of sorries and source-checked names alone can
+    miss non-goals broken in an inherited skeleton. Keep the failed replay and hashes beside the result.

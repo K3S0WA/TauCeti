@@ -3219,3 +3219,36 @@ the source proof run continues independently of these transport errors.
 Disk at AL transport followup:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  146G  101G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T17:49:33Z] Before Development-only bounded-ball Direction B replay (A placeholders intentional):
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  101G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T17:54:36Z] Before bounded-ball pinned API replay:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  101G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Bounded-ball Direction B: coordinator replay rejects skeleton — 2026-12-20T17:57:35Z
+
+Direction B's exact original draft 8ce0511617491788821b06918f733048868c6fd4d005ef0d81da11ad66e3a763
+was frozen and replayed by the coordinator only, with five declared A placeholders deliberately allowed.
+This is not a receipt and not a member-authorized compilation. The log is preserved as
+`bounded-ball-direction-B-replay-failed.log`. It exits 1 with more than only five expected sorry warnings:
+raw `coe_openBall` and `coe_univBallToOpenBall` fail exported definitional-equality checks (the Opens
+computation API is needed); the univBall target rewrite lacks its Open coercion; and
+`OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn` is out of scope without the actual
+`TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions` import. The latter declaration was
+independently source-checked at the real current pin, so this is an import/definition issue, not an
+API nonexistence claim. Later subtype, smoothness and wrapper goals also fail, including the error
+limit after cascading failures. The entire inherited skeleton therefore must be repaired, not just
+completed by replacing the five A markers. m2 got this specific feedback and continues once. Its
+explicit polar witnesses and image/image-preimage reasoning are retained as useful mathematics, not
+rejected mathematics or an executed proof. Direction A remains active; no full geometry proof exists.
+
+The separate tiny pinned-API replay checked `Real.lt_sqrt`, square/sqrt comparisons, norm_nonneg and
+`le_mul_iff_one_le_right` at exactly Lean 4.38/Mathlib 59eeb892: the strict lt_sqrt argument in A is
+correctly oriented. This validates only those API names/shapes, not a full proof. Root and all completed
+candidate branches remain untouched, and no new build cache or unpushed source was deleted.
+Disk at Direction B rejection review:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  101G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
