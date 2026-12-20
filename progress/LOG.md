@@ -2763,3 +2763,19 @@ Q3 source-only counterexamples; `smxvtdckd` independently audits Smith dependenc
 new-pin APIs. Both runs use two Kimi/max members, 400 steps/720 minutes, and write no canonical
 source or take public action. Their reports are not yet accepted. HELP.md now records the coupled
 resource/publication blocker, required actual-recovery checks, and post-publication disk cleanup.
+
+## Generic WFS Q3 direction accepted — 2026-12-20T12:21:46Z checkpoint update
+
+`smxvsyum0/m1` supplies a complete proof-by-counterexample analysis for the generic
+`le_inverseImage_iff_of_wfs` and both model-category specializations, with five separate models on
+the walking arrow. Its actual report hash is `96d8c6aaadf44da0ccccfc3500ea7ece0fff9c8b1844d6789141e67652bda280`.
+The source/target WFS removals, absent generic adjoint, and the two differently oriented specialized
+absent-adjoint cases were each checked independently on falsity/truth of both inequalities. The
+construction proves both (Iso,All) and (All,Iso) are WFSs, rejects (Iso,Iso) when a non-isomorphism
+exists, and explicitly validates the three model structures' finite limits/colimits, closure and WFS
+conditions. It distinguishes needed-to-state class structures from the weaker WFS assumptions that
+are sufficient for truth. This is accepted as mathematical Q3 evidence within that scope only. It
+is not a Lean replay, a forbidden added declaration, a second accepted overall-Q3 conclusion, or a
+publication. The mapping/slice hypotheses are under separate review; rebuilt compilation cannot be
+opened while free space is still **37 GB** under the binding RULES gate. The exact ordinary sources
+remain fixed at the complete Quillen receipt head.

@@ -99,11 +99,16 @@ dismissed by headline. No open PR other than the intended review lineage provide
 ## Q3–Q5
 
 Q3 is being independently examined in `smxvsyum0` (two Kimi/max members, 400 steps/720 minutes),
-restricted to read-only mathematical analysis while free space is below the new 60 GiB gate. It is
-**not yet accepted**. Q4 is manual variable/binder review backed by the full repo's warning/lint
-steps. Q5 inspected every declaration/proof block; the longest declaration span, including the
-statement before trimming, is 27 lines. No proof is over 50 lines, and no long construction body
-was hidden via an auxiliary wrapper. Evidence: `quillen-adjunctions-r1-proof-lengths.txt`.
+restricted to read-only mathematical analysis while free space is below the new 60 GiB gate. The
+generic WFS specialization report has been **accepted** at hash `96d8c6aaadf44da0…`, after checking
+the actual nonidentity-arrow class assignments, both WFS assertions, and all three model-category
+structures. It is source-level mathematical evidence, not a Lean replay. The distinct mapping/slice
+hypothesis analysis is still being reviewed, so **full Q3 is not yet marked complete**. Q4 is
+manual variable/binder review backed by the full repo's warning/lint steps. Q5 inspected every
+declaration/proof block; the longest declaration span, including the statement before trimming, is
+27 lines. No proof is over 50 lines, and no long construction body was hidden via an auxiliary
+wrapper. Evidence: `quillen-adjunctions-r1-proof-lengths.txt` and
+`quillen-adjunctions-r1-review/q3-wfs.md`.
 
 Member reports and test sources/failed API attempts are retained in
 `quillen-adjunctions-r1-review/manifest.sha256`. They are test evidence, not library diagnostics
