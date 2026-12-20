@@ -2779,3 +2779,30 @@ is not a Lean replay, a forbidden added declaration, a second accepted overall-Q
 publication. The mapping/slice hypotheses are under separate review; rebuilt compilation cannot be
 opened while free space is still **37 GB** under the binding RULES gate. The exact ordinary sources
 remain fixed at the complete Quillen receipt head.
+
+## Quillen r1 full Q1–Q5 complete; publication/resource blocker remains — 2026-12-20T12:39:15Z
+
+Both `smxvsyum0` directions have been accepted after coordinator mathematical review, and that run
+has ended solved with two accepted solutions. The exact mapping/adjunction/slice report hash is
+`19fa165255bc43cf3dccebdaa56b9ae71b208c58a8e545fbde7ff3ead8a64360`. It independently uses
+three complete model structures on the walking arrow and gives separate weak-equivalence,
+cofibration/fibration, identity/composite/opposite and post/adjunction counterexamples, not
+vacuous discrete-category or swapped-direction arguments. With accepted generic WFS report
+`96d8c6aaadf44da0…`, all 43 explicit source declaration commands are covered. The 65
+compiled declarations separately passed the complete local verifier at the unchanged head.
+
+The full Quality pass is now at `checks/quillen-adjunctions-r1-quality.md`: Q1 pinned-Mathlib
+reuse/no duplicates; Q2 current-main and live-PR duplicates; Q3 all retained substantive premises
+with genuine countermodels, needed-to-state formation/class structures distinguished explicitly;
+Q4 binder/section-variable review; Q5 declaration/proof spans ≤27 lines. This completes all local
+independent review/Q1–Q5 prerequisites to list this candidate after publication. It does not
+change the verified candidate or receipt, is not a Lean replay of the counterexample prose, and
+does not itself open a PR or give external reviewer/CI approval.
+
+The actual remaining blocker is unchanged. At 12:39:15Z there are 37 GB free; `programme` public
+head is still `5b69d065ad82`, fork `main` remains `8da081f38942`, and both completed candidate
+branches remain public 404. No build/replay/cache verification is authorized by the new gate.
+User-facing instructions already identify the documented fast-forward **Sync fork → Update branch**
+step before ordinary retry. No known publication has occurred since that request. After an exact
+branch/receipt publication, run output cleanup and new df measurements remain mandatory, rather
+than treating mere local acceptance as permission to delete material or claim fork publication.
