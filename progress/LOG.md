@@ -3677,3 +3677,30 @@ The current AL run has not been stopped for publication attempts or any other wo
 Disk at this milestone:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## AL §2.1.3 Direction B accepted; swarm solved with two proofs — 2026-12-20T23:38:57Z
+
+The repaired independent cofinality candidate `5ccdc13335c8ad3446d063fed53790c789649f7c`
+(source SHA `68ca387c1110d13c36582f3bb615cfe398d9d4553cc11845778882bc72b5d355`, one 350-line
+`TauCeti/CategoryTheory/Inserter/Cofinality.lean`, clean base `c56d11703a4e`) was independently
+replayed through the matching compiled tree. Warning-fatal exact-file elaboration, named-module
+build (`-R`) and ordinary public consumer all passed; native LocalAxioms passed 20 declarations
+with zero violations. New output hashes equal m2's reported artifacts exactly. m1's finaliy source
+and receipt remain untouched; m2's assigned source/worktree is still clean. `5ccdc133` was the
+final committed revision, not one of the incompletely compiled drafts from earlier authorized
+replays. Initial harness `cp` misuse stopped before compilation and was corrected without changing
+any candidate source. Full evidence: `checks/inserter-cofinality-coordinator-review.md`.
+
+m2 proves the same κ-filtered diagram plus final projection directly through nonempty structured
+lifts and structured cospans, not by assuming all-of-§2.1.4 or by citing the source-filtered result
+of A. This is a substantive independently compiled route, not merely semantic commentary or a
+duplicated helper to concatenate with A. Its lack of an independent full scoped receipt is explicit:
+no such package, fresh verifier receipt or external CI is claimed. The only complete local verifier
+receipt for AL §2.1.3 is A's `f551c70c98bd-20261220T225343-nt2a1ms3`. Ended the swarm solved with
+two accepted local solutions. No PR/push/external action or Roadmap B was started. Future public
+packaging must choose a proper independently verified candidate and recheck ownership plus Q3/Q5,
+not stack the alternative helper modules or inherit A's receipt for B.
+
+Disk at final acceptance:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

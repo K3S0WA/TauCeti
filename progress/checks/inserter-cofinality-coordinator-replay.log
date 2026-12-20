@@ -1,0 +1,8 @@
+Cofinality direct coordinator replay start: 2026-12-20T23:36:13Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+68ca387c1110d13c36582f3bb615cfe398d9d4553cc11845778882bc72b5d355  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-inserter-cofinality/TauCeti/CategoryTheory/Inserter/Cofinality.lean
+68ca387c1110d13c36582f3bb615cfe398d9d4553cc11845778882bc72b5d355  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-inserter-cofinality/TauCeti/CategoryTheory/Inserter/Cofinality.lean
+121aab2516ba5e0e39d75c792f8f0a269ae12f8f5cd6d615c6b7b549f783948b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxwd8rbz/m2/Consumer.lean
+## al/inserter-cofinality...tauceti/main [ahead 1]
+direct source replay: PASS

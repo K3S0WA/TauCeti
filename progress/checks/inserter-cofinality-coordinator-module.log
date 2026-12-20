@@ -1,0 +1,4 @@
+Cofinality named module build start: 2026-12-20T23:36:14Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+named module build: PASS

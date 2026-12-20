@@ -1,0 +1,22 @@
+Cofinality final hash checks: 2026-12-20T23:36:17Z
+68ca387c1110d13c36582f3bb615cfe398d9d4553cc11845778882bc72b5d355  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-inserter-cofinality/TauCeti/CategoryTheory/Inserter/Cofinality.lean
+68ca387c1110d13c36582f3bb615cfe398d9d4553cc11845778882bc72b5d355  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-inserter-cofinality/TauCeti/CategoryTheory/Inserter/Cofinality.lean
+68ca387c1110d13c36582f3bb615cfe398d9d4553cc11845778882bc72b5d355  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/inserter-cofinality.lean
+121aab2516ba5e0e39d75c792f8f0a269ae12f8f5cd6d615c6b7b549f783948b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxwd8rbz/m2/Consumer.lean
+814980c200904a569764fc938fb538fe37d6526cabd89fb3f038f09d31bb3e8f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/inserter-cofinality-artifacts/Cofinality.ir
+b5a0acb162c008bcbe7edac2d43c874c712db94f1046f2202a6cc60fd0578d1f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/inserter-cofinality-artifacts/Cofinality.ir.sig
+bcbf6d325fcd7cf8d5ead1bc03055f828b6c58207c9d457a5e78d8c06d7e192e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/inserter-cofinality-artifacts/Cofinality.olean
+faac2bd94a4ebc4a7782c3e0b411137e355af9c73850f83a5dd808b1c2b76672  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/inserter-cofinality-artifacts/Cofinality.olean.private
+376f282860101819162fc86080c8d8c3fd7379108f92698fdc95dba04fcd789c  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/inserter-cofinality-artifacts/Cofinality.olean.server
+  13024 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/inserter-cofinality-artifacts/Cofinality.ir
+    248 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/inserter-cofinality-artifacts/Cofinality.ir.sig
+ 118968 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/inserter-cofinality-artifacts/Cofinality.olean
+ 861888 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/inserter-cofinality-artifacts/Cofinality.olean.private
+   5984 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/inserter-cofinality-artifacts/Cofinality.olean.server
+1000112 total
+
+Both candidate source statuses:
+## al/inserter-cofinality...tauceti/main [ahead 1]
+## pr/inserter-finality...tauceti/main [ahead 1]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
