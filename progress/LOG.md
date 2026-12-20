@@ -3567,3 +3567,24 @@ No source has been proved or accepted by this preflight. Full details:
 Disk before first cache build permission:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  159G   87G  65% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## AL §2.1.3 proof run launched: smxwd8rbz — 2026-12-20T21:37:35Z
+
+Started **2 Kimi/max members, 400 steps, 720 minutes** on the genuinely ready AccessibleLimits
+finality/filteredness target. m1 in `../verify-inserter-finality` owns the direct pentagon route
+and may initially unpack the matching Tau Ceti cache before incremental warning-fatal builds.
+m2 in `../verify-inserter-cofinality` begins source-only on a distinct canonical-cone/cofinality
+route; its findings about m1 are not coordinator clearance to compile. Reuse the matching built
+cache only after coordinator replay and actual disk/output review. Exact upstream base
+`c56d11703a4e`, fresh canonical roadmap `ff0b6189a0e4`, and new-pin Lean/Mathlib unchanged.
+The public target includes both κ-filteredness and final projection for every inserter object,
+not just finite filteredness or an accessibility shortcut to §2.1.4. The existing presentability
+instance/pentagon lemma are public inputs, not duplicated axioms or circular output.
+No complete proof, receipt, public branch or external submission exists yet.
+
+Current queue moves only AL §2.1.3 from `ready` to `in progress`; exact source/Needs remain in
+place. Canonical inventory/preflight/ownership responses and local worktree/branch evidence are
+outside `TauCeti/`, with no previous branches or receipts removed. No new Intention/PR/issue was
+or will be opened by this run. Disk at launch:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  159G   87G  65% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
