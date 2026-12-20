@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-20T14:58:13Z
+Updated: 2026-12-20T16:20:33Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -1082,3 +1082,14 @@ Updated: 2026-12-20T14:58:13Z
     accepted source/report hashes stable; correct the path in this record rather than silently
     replacing frozen evidence. Kind: process/reference. Rules 16/19: verify complete source paths
     and report corrections separately from mathematical fidelity.
+
+181. **Pre-deletion inventory scripts needed stricter reference selection.** An intermediate machine
+    report exchanged the two tokens from an already space-formatted branch line; bundle assertions
+    also used a ref pattern that admitted remote-tracking refs. The raw live-fork/local inventory
+    and independently verified 22-ref bundle were correct. These checks were repaired to explicit
+    ref/SHA parsing and exact local `refs/heads` selection; the final check matches every and only
+    the 22 local heads exactly. One pre-deletion target-count assertion likewise failed before any
+    delete call. No source, branch or worktree was removed by those preliminary checks, and cleanup
+    began only after all corrected checks passed. Kind: process/verification. Rules 16/19 and the
+    protection rule: validate machine-readable inventories before using them, and do not let a guard
+    substitute for semantic inspection.

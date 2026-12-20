@@ -3045,3 +3045,38 @@ Exact earlier push error, separately for each of `pr/quillen-adjunctions-r1`,
 Actual API/ref inspection found no change to programme `c70e5c16…` and 404 for both candidates.
 No transport substitutes were used. Future pushes will be one branch at a time at later milestones
 while verification work continues.
+
+## Authorized new-pin setup and Quillen build — 2026-12-20T16:09:58Z
+
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G   70G  176G  29% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T16:18:18Z] Before Quillen 4.38 warning-fatal targeted build:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G   86G  160G  36% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T16:18:50Z] Complete scoped verifier precheck space:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G   86G  160G  36% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## New pin caches and Quillen targeted build — 2026-12-20T16:20:06Z
+
+The private Lean 4.38.0-rc1 installer reports commit 4b0b4e960f459d46bcc702df65fcda065cba602f.
+Mathlib source is exactly 59eeb892afd065d2c2235b764388c2ea2f47e00b; `lake exe cache get` downloaded
+and decompressed 9227 files. Tau Ceti cache setup reports 77,554 downloaded artifacts at
+2dff457a7e804ea7005581a0250ae2bf38c2f644 and verified them for incremental builds. The old 4.37
+installation remains absent. These are now the actual recorded toolchain and dependency pins, not
+an old-inventory report. Cache setup log is preserved next to the prepared candidate record.
+
+Quillen candidate source hash remains `d14b24213c5e552a77173affe4d4e22d911e495effa2ca08cae26a72566356b5`.
+Branch `pr/quillen-adjunctions-r1` was rebased at 23325fdaa1db8695ed3a283ebbee5bf6301f1c66, with
+actual merge base exactly 2dff457a7e804ea7005581a0250ae2bf38c2f644 and two same-topic commits covering
+only that file. The original unpublished 7969d70b… is retained as `safety/quillen-r1-old-7969` and
+in the all-local-heads bundle. `lake build --iofail TauCeti.AlgebraicTopology.ModelCategory.Quillen`
+passed 2062 jobs with no warnings. The full scoped verifier is running separately in background.
+
+At this milestone, retrying `programme` at exact progress commit 06505c5b42fd2f29b3999dc26a744b003100bb73
+failed with the same exact error:
+`service_error: github_unavailable: the platform's git did not finish in time`.
+A fresh public ref read remains c70e5c16b6c81faefde35dba3325015a8aaf8a3b, so no programme update
+was claimed. Work continues with verification; candidate source was unchanged to evade transport.

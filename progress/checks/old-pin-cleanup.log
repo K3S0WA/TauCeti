@@ -3,3 +3,24 @@ Deletion authorization/measurement (not yet deleted):
 UTC: 2026-12-20T16:06:29Z
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G   89G  157G  37% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+Authorized deletion began: 2026-12-20T16:07:29Z
+deleting rebuildable old-pin output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/build
+deleting rebuildable old-pin output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build
+deleting rebuildable old-pin output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build
+deleting rebuildable old-pin output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build
+deleting rebuildable old-pin output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build
+deleting rebuildable old-pin output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build
+deleting rebuildable old-pin output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build
+deleting rebuildable old-pin output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build
+deleting rebuildable old-pin output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build
+deleting rebuildable old-pin output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build
+deleting rebuildable old-pin output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.37.0
+deleting rebuildable old-pin output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/mathlib
+deleting rebuildable old-pin output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/tauceti/local-axioms
+deleting rebuildable old-pin output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/tauceti/local-lint
+
+Post cleanup measurements:
+UTC: 2026-12-20T16:07:40Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G   70G  176G  29% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

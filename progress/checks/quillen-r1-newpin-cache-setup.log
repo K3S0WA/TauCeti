@@ -1,0 +1,99 @@
+
+[2026-12-20T16:11:16Z] Before Mathlib cache, 15GB minimum start, 10GB hard floor:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G   75G  171G  31% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+== mathlib
+info: mathlib: materializing new dependency
+info: mathlib: fetching revision '59eeb892afd065d2c2235b764388c2ea2f47e00b' from https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '59eeb892afd065d2c2235b764388c2ea2f47e00b'
+info: plausible: materializing new dependency
+info: plausible: fetching revision 'b6d76426a778d5a133956ce483e1f182583dd974' from https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'b6d76426a778d5a133956ce483e1f182583dd974'
+info: LeanSearchClient: materializing new dependency
+info: LeanSearchClient: fetching revision 'fe9ef9afdd6d2b6ac9d7923d4a9c7f3c217fb830' from https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision 'fe9ef9afdd6d2b6ac9d7923d4a9c7f3c217fb830'
+info: importGraph: materializing new dependency
+info: importGraph: fetching revision '5367cb7fd6fc27cccab7924403700b02f1b04304' from https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '5367cb7fd6fc27cccab7924403700b02f1b04304'
+info: proofwidgets: materializing new dependency
+info: proofwidgets: fetching revision 'a4e31287812b336da4157acba693ada59c2db9f8' from https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision 'a4e31287812b336da4157acba693ada59c2db9f8'
+info: aesop: materializing new dependency
+info: aesop: fetching revision '81b3292c3757f0e7ba906c9ddfd36aa22f6bccd6' from https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '81b3292c3757f0e7ba906c9ddfd36aa22f6bccd6'
+info: Qq: materializing new dependency
+info: Qq: fetching revision '4169ba6aae5abe976d4bebcbc72b1c5172e10cec' from https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '4169ba6aae5abe976d4bebcbc72b1c5172e10cec'
+info: batteries: materializing new dependency
+info: batteries: fetching revision '8002ef06ee5effdaac88429206cffe6a99bd5bfc' from https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '8002ef06ee5effdaac88429206cffe6a99bd5bfc'
+info: Cli: materializing new dependency
+info: Cli: fetching revision '9fa0fa47ad078749f0fb4d8de1ba707bf5bdda01' from https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '9fa0fa47ad078749f0fb4d8de1ba707bf5bdda01'
+✔ [3/8] Built Cache.Cli (154ms)
+✔ [4/8] Built Cache.Lean (153ms)
+✔ [13/67] Built Cache.Env (144ms)
+✔ [15/67] Built Cache.Cli:c.o (75ms)
+✔ [16/67] Built Cache.Lean:c.o (119ms)
+✔ [17/67] Built Cache.Env:c.o (106ms)
+✔ [18/67] Built Cache.Infra (235ms)
+✔ [20/67] Built Cache.Location (203ms)
+✔ [22/67] Built Cache.Infra:c.o (142ms)
+✔ [23/67] Built Cache.IO (756ms)
+✔ [25/67] Built Batteries.Tactic.OpenPrivate:c.o (687ms)
+✔ [26/67] Built Cache.Location:c.o (147ms)
+✔ [27/67] Built Cache.Hashing (276ms)
+✔ [29/67] Built Cache.Hashing:c.o (333ms)
+✔ [30/67] Built Cache.IO:c.o (918ms)
+✔ [31/67] Built Cache.Requests (908ms)
+✔ [33/67] Built Cache.Marker (126ms)
+✔ [35/67] Built Cache.Marker:c.o (84ms)
+✔ [36/67] Built Cache.Upload.Curl (190ms)
+✔ [38/67] Built Cache.Upload.Rclone (193ms)
+✔ [40/67] Built Cache.Upload.Curl:c.o (128ms)
+✔ [41/67] Built Cache.Upload.Azure (138ms)
+✔ [43/67] Built Cache.Query (259ms)
+✔ [45/67] Built Cache.Upload.Azure:c.o (65ms)
+✔ [46/67] Built Cache.Upload.Rclone:c.o (151ms)
+✔ [47/67] Built Cache.Upload.S3 (208ms)
+✔ [49/67] Built Cache.Query:c.o (180ms)
+✔ [50/67] Built Cache.Warning (238ms)
+✔ [52/67] Built Cache.Upload.S3:c.o (183ms)
+✔ [53/67] Built Cache.Upload.Defs (172ms)
+✔ [55/67] Built Cache.Upload (119ms)
+✔ [57/67] Built Cache.Upload.Defs:c.o (94ms)
+✔ [58/67] Built Cache.Warning:c.o (181ms)
+✔ [59/67] Built Cache.Upload:c.o (67ms)
+✔ [60/67] Built Cache.Lake (467ms)
+✔ [62/67] Built Cache.Requests:c.o (1.7s)
+✔ [63/67] Built Cache.Main (382ms)
+✔ [65/67] Built Cache.Lake:c.o (819ms)
+✔ [66/67] Built Cache.Main:c.o (565ms)
+✔ [67/67] Built cache:exe (696ms)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 9227 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/9227 = 0%, 46 KB/s]Downloaded: 146 file(s) [attempted 146/9227 = 1%, 469 KB/s]Downloaded: 349 file(s) [attempted 349/9227 = 3%, 945 KB/s]Downloaded: 531 file(s) [attempted 531/9227 = 5%, 1222 KB/s]Downloaded: 749 file(s) [attempted 749/9227 = 8%, 1329 KB/s]Downloaded: 860 file(s) [attempted 860/9227 = 9%, 1060 KB/s]Downloaded: 1022 file(s) [attempted 1022/9227 = 11%, 1781 KB/s]Downloaded: 1199 file(s) [attempted 1199/9227 = 12%, 438 KB/s]Downloaded: 1379 file(s) [attempted 1379/9227 = 14%, 670 KB/s]Downloaded: 1550 file(s) [attempted 1550/9227 = 16%, 1064 KB/s]Downloaded: 1745 file(s) [attempted 1745/9227 = 18%, 689 KB/s]Downloaded: 1932 file(s) [attempted 1932/9227 = 20%, 8219 KB/s]Downloaded: 2078 file(s) [attempted 2078/9227 = 22%, 138 KB/s]Downloaded: 2222 file(s) [attempted 2222/9227 = 24%, 2139 KB/s]Downloaded: 2406 file(s) [attempted 2406/9227 = 26%, 7891 KB/s]Downloaded: 2615 file(s) [attempted 2615/9227 = 28%, 1556 KB/s]Downloaded: 2795 file(s) [attempted 2795/9227 = 30%, 2547 KB/s]Downloaded: 2995 file(s) [attempted 2995/9227 = 32%, 382 KB/s]Downloaded: 3166 file(s) [attempted 3166/9227 = 34%, 8618 KB/s]Downloaded: 3339 file(s) [attempted 3339/9227 = 36%, 4717 KB/s]Downloaded: 3483 file(s) [attempted 3483/9227 = 37%, 725 KB/s]Downloaded: 3674 file(s) [attempted 3674/9227 = 39%, 1953 KB/s]Downloaded: 3838 file(s) [attempted 3838/9227 = 41%, 378 KB/s]Downloaded: 4023 file(s) [attempted 4023/9227 = 43%, 5416 KB/s]Downloaded: 4208 file(s) [attempted 4208/9227 = 45%, 434 KB/s]Downloaded: 4381 file(s) [attempted 4381/9227 = 47%, 19668 KB/s]Downloaded: 4579 file(s) [attempted 4579/9227 = 49%, 251 KB/s]Downloaded: 4737 file(s) [attempted 4737/9227 = 51%, 436 KB/s]Downloaded: 4896 file(s) [attempted 4896/9227 = 53%, 604 KB/s]Downloaded: 5076 file(s) [attempted 5076/9227 = 55%, 7513 KB/s]Downloaded: 5219 file(s) [attempted 5219/9227 = 56%, 801 KB/s]Downloaded: 5406 file(s) [attempted 5406/9227 = 58%, 2351 KB/s]Downloaded: 5597 file(s) [attempted 5597/9227 = 60%, 319 KB/s]Downloaded: 5775 file(s) [attempted 5775/9227 = 62%, 820 KB/s]Downloaded: 5941 file(s) [attempted 5941/9227 = 64%, 2595 KB/s]Downloaded: 6069 file(s) [attempted 6069/9227 = 65%, 117 KB/s]Downloaded: 6242 file(s) [attempted 6242/9227 = 67%, 4192 KB/s]Downloaded: 6436 file(s) [attempted 6436/9227 = 69%, 776 KB/s]Downloaded: 6604 file(s) [attempted 6604/9227 = 71%, 501 KB/s]Downloaded: 6775 file(s) [attempted 6775/9227 = 73%, 2080 KB/s]Downloaded: 6941 file(s) [attempted 6941/9227 = 75%, 1597 KB/s]Downloaded: 7117 file(s) [attempted 7117/9227 = 77%, 1381 KB/s]Downloaded: 7303 file(s) [attempted 7303/9227 = 79%, 1822 KB/s]Downloaded: 7460 file(s) [attempted 7460/9227 = 80%, 273 KB/s]Downloaded: 7633 file(s) [attempted 7633/9227 = 82%, 1503 KB/s]Downloaded: 7825 file(s) [attempted 7825/9227 = 84%, 461 KB/s]Downloaded: 8036 file(s) [attempted 8036/9227 = 87%, 8928 KB/s]Downloaded: 8211 file(s) [attempted 8211/9227 = 88%, 318 KB/s]Downloaded: 8375 file(s) [attempted 8375/9227 = 90%, 564 KB/s]Downloaded: 8557 file(s) [attempted 8557/9227 = 92%, 4228 KB/s]Downloaded: 8682 file(s) [attempted 8682/9227 = 94%, 1146 KB/s]Downloaded: 8809 file(s) [attempted 8809/9227 = 95%, 2129 KB/s]Downloaded: 9000 file(s) [attempted 9000/9227 = 97%, 790 KB/s]Downloaded: 9150 file(s) [attempted 9150/9227 = 99%, 786 KB/s]Downloaded: 9227 file(s) [attempted 9227/9227 = 100%, 786 KB/s]
+Still decompressing downloaded files...
+Decompressed 9227 file(s)
+Already decompressed 9227 file(s)
+== mathlib done in 51s; 174 GB free
+
+[2026-12-20T16:12:08Z] Before Tau Ceti cache:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G   83G  163G  34% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+== tauceti
+   Building tauceti-tools @ git+https://github.com/TauCetiProject/TauCetiTools@123129d1b2a6b975405f2b74dc64647e201b2d68
+      Built tauceti-tools @ git+https://github.com/TauCetiProject/TauCetiTools@123129d1b2a6b975405f2b74dc64647e201b2d68
+Installed 1 package in 3ms
+Lake cache: downloaded artifacts=77554, revision lookups=3, last revision lookup=2dff457a7e804ea7005581a0250ae2bf38c2f644
+Lake cache attempt 1 (walk): exit=0, elapsed=58s
+Lake cache: fetched outputs found by walking up to 100 revisions from HEAD
+Lake cache: verified artifacts available; incremental build enabled
+== tauceti done in 59s; 171 GB free
+
+[2026-12-20T16:13:07Z] Cache setup exit: 0
+
+[2026-12-20T16:13:07Z] Post cache setup disk:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G   86G  160G  36% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

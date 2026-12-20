@@ -1,17 +1,5 @@
 NEVER END YOUR TURN. A SOLVED TARGET, A FINISHED SWARM, A PUSH, A REPORT OR A CHECKPOINT IS NOT A STOPPING POINT. AFTER EACH ONE, PUSH, THEN START THE NEXT TARGET FROM QUEUE.md IMMEDIATELY, IN THE SAME TURN. STOP ONLY IF LUUK OR CLAUDE SAYS STOP, OR IF EVERY TARGET IN BOTH ROADMAPS IS DONE OR BLOCKED WITH A HELP.md ENTRY. IF A TURN ENDS ANYWAY, A REMINDER MUST ALREADY BE SCHEDULED.
 
-## Submission size limits: plan these while proving
-
-- One pull request may add at most **3,000 lines**.
-- A new file may contain at most **1,250 lines**.
-- Pull request changes are allowed only under `TauCeti/`.
-- Pull requests must not be stacked: a pull request may not depend on another unmerged pull request.
-
-When a target is likely to exceed 3,000 lines, split it into independent pieces **before starting
-proof work**. Plan each piece as its own contribution with its own needed helpers, rather than making
-one planned contribution depend on another unmerged contribution. Track these size and dependency
-bounds during theorem design and integration; they are not merely packaging checks at the end.
-
 ## Disk-space gate before every build, replay and verifier (valid through 2027-01-06)
 
 - **Protect unpublished work before cleanup.** Inventory every local branch, worktree and commit
@@ -32,6 +20,18 @@ bounds during theorem design and integration; they are not merely packaging chec
 - Verify every cleanup with another `df -h`, including after obsolete-toolchain removal and after
   new-pin cache installation. This section replaces the temporary 60/100 GB policy until
   2027-01-06; it does not erase earlier receipts, disk-failure records or branch-preservation rules.
+
+## Submission size limits: plan these while proving
+
+- One pull request may add at most **3,000 lines**.
+- A new file may contain at most **1,250 lines**.
+- Pull request changes are allowed only under `TauCeti/`.
+- Pull requests must not be stacked: a pull request may not depend on another unmerged pull request.
+
+When a target is likely to exceed 3,000 lines, split it into independent pieces **before starting
+proof work**. Plan each piece as its own contribution with its own needed helpers, rather than making
+one planned contribution depend on another unmerged contribution. Track these size and dependency
+bounds during theorem design and integration; they are not merely packaging checks at the end.
 
 # Stage 2 programme rules
 
