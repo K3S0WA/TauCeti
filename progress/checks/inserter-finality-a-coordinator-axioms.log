@@ -1,0 +1,6 @@
+Coordinator artifact check start: 2026-12-20T22:53:32Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+local-axioms: TauCeti.CategoryTheory.Inserter.Accessible: checked 21 compiled declaration(s)
+local-axioms: checked 1 changed module(s), 21 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+private artifact checker: PASS

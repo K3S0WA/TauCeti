@@ -3636,3 +3636,29 @@ Exact attempt evidence is under `checks/publication-fork-sync/` (README plus bef
 JSON). Disk after this gateway work, with no new build started for it:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## AccessibleLimits §2.1.3 Direction A accepted — 2026-12-20T23:02:14Z
+
+m1's exact direct finality/filteredness proof at `f551c70c98bd52131550639f9a3863fa70c86df5`
+(source `f1758140c5550ea0c740df00cc4abb7fd3c051a709cd7926fef09d6a80d4fd73`, one new 306-line
+module, base `c56d11703a4e`) passed independent coordinator warning-fatal direct replay,
+ordinary-import public consumer, and the official private-artifact checker (21 declarations/zero
+violations), with only propext/Classical.choice/Quot.sound in target and consumer reports.
+Coordinator background `jmxwg03df` then exited 0 with the fresh exact receipt
+`f551c70c98bd-20261220T225343-nt2a1ms3`; all six local stages passed, dirty=false, one changed
+file and 77,852 module opt-ins. Accepted m1 locally and kept m2 alive. No push/PR/external CI.
+Earlier generic job-completion notices and first member receipt were inspected but not substituted
+for this exact coordinator receipt; initial member-relative consumer path failure was retained and
+corrected with an absolute path before the run.
+`checks/inserter-finality-a-coordinator-review.md` records the full source/math argument and limits.
+`checks/inserter-finality-a.lean` and its exact receipt verify the byte identity.
+m2 is explicitly cleared to use m1's matching compiled tree for its independent cofinality source,
+with no new full cache or whole-library rebuild and no edit to m1's accepted source. It still needs
+its own exact-byte compile/replay before any acceptance or comparison. No Roadmap B was started.
+Any later public branch needs fresh claims plus an honest full Q1–Q5 block (Q3/Q5 are not
+certified here), and the existing fork-sync four transport failures remain in force regardless of
+connector-local branch listings.
+
+Disk at accepted receipt and cache clearance:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

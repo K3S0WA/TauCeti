@@ -1,0 +1,24 @@
+verify f551c70c98bd against TauCetiProject/TauCeti main c56d11703a4e: 1 changed file(s); toolchain leanprover/lean4:v4.38.0-rc1, Mathlib 59eeb892afd0
+  cache-mathlib: PASS in 5s
+  cache-tauceti: PASS in 9s
+  build: PASS in 43s
+  test: PASS in 41s
+    scope: scoped: against c56d11703a4ecee25d7a6158511799381da786a6
+    local-axioms: TauCeti.CategoryTheory.Inserter.Accessible: checked 21 compiled declaration(s)
+    local-axioms: checked 1 changed module(s), 21 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 77852 TauCeti module(s) opt into the module system.
+  lint: PASS in 201s
+    scope: scoped: against c56d11703a4ecee25d7a6158511799381da786a6
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/f551c70c98bd-20261220T225343-nt2a1ms3/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.
+COORDINATOR VERIFY EXIT: 0
+Coordinator final replay hashes: 2026-12-20T22:58:43Z
+f1758140c5550ea0c740df00cc4abb7fd3c051a709cd7926fef09d6a80d4fd73  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-inserter-finality/TauCeti/CategoryTheory/Inserter/Accessible.lean
+f1758140c5550ea0c740df00cc4abb7fd3c051a709cd7926fef09d6a80d4fd73  progress/checks/inserter-finality-a.lean
+66c772519c1060ce2ebb150fe9628fe6f2d3b24f5fc0a896e77a814c74b34288  progress/checks/inserter-finality-a-consumer.lean
+
+worktree status:
+## pr/inserter-finality...tauceti/main [ahead 1]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

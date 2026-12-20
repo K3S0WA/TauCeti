@@ -1,0 +1,5 @@
+Coordinator direct replay start: 2026-12-20T22:52:14Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+f1758140c5550ea0c740df00cc4abb7fd3c051a709cd7926fef09d6a80d4fd73  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-inserter-finality/TauCeti/CategoryTheory/Inserter/Accessible.lean
+direct replay: PASS

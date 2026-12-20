@@ -211,6 +211,8 @@ Planning state: **taken by others**.
 
 ### AccessibleLimits §2.1.3
 
+**Post-preflight outcome (2026-12-20):** Direct proof accepted locally at `f551c70c98bd…`, source SHA-256 `f1758140c5550ea0c740df00cc4abb7fd3c051a709cd7926fef09d6a80d4fd73`; clean six-stage receipt and independent coordinator replay. Its independent cofinality alternative is still under review. This supersedes only the earlier planning state below, not the canonical statement or dependencies. Receipt and review: `inserter-finality-a-coordinator-review.md` and `inserter-finality-a-coordinator-receipt.json`.
+
 Canonical source: `TauCetiRoadmap/ModelCategoryTheory/AccessibleLimits/README.md:188–193`; raw-source SHA-256 `017ac547431e2112f2b82db0e52123f810f4b1ad16db3c9ef2137e825ba771e4`.
 
 Planning state: **ready**.

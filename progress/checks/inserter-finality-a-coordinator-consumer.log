@@ -1,0 +1,18 @@
+Coordinator public consumer start: 2026-12-20T22:52:15Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+no such file or directory (error code: 2)
+  file: .ultramath/smxwd8rbz/m1/.scratch/Consumer.lean
+Coordinator public consumer absolute-path retry: 2026-12-20T22:53:26Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+66c772519c1060ce2ebb150fe9628fe6f2d3b24f5fc0a896e77a814c74b34288  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxwd8rbz/m1/.scratch/Consumer.lean
+'CategoryTheory.Inserter.Accessible.Consumer.filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Inserter.Accessible.Consumer.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Inserter.Accessible.isCardinalFiltered_costructuredArrow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.Accessible.final_presentableProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ordinary import consumer: PASS
