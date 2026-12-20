@@ -1,0 +1,57 @@
+Before removal of generated AL outputs only: 2026-12-20T20:53:47Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  211G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+57G	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build
+
+Preserved target artifact names:
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimits.ilean
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimits.ilean.hash
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimits.ir
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimits.ir.hash
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimits.ir.sig
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimits.ir.sig.hash
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimits.olean
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimits.olean.hash
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimits.olean.private
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimits.olean.private.hash
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimits.olean.server
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimits.olean.server.hash
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimits.trace
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimitsChecks.ilean
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimitsChecks.ilean.hash
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimitsChecks.ir
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimitsChecks.ir.hash
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimitsChecks.ir.sig
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimitsChecks.ir.sig.hash
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimitsChecks.olean
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimitsChecks.olean.hash
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimitsChecks.olean.private
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimitsChecks.olean.private.hash
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimitsChecks.olean.server
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimitsChecks.olean.server.hash
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/AccessibleLimitsChecks.trace
+
+After removal of remaining generated AL build output:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  157G   89G  64% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+8.5G	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/.lake
+216K	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/al-r1-artifact-parts-20261220
+
+AL source status after cleanup:
+## pr/accessibility-completeness-r1...tauceti/main [ahead 1, behind 177]
+b3af55cc74c366cc39c2238966cff7a0d9bf0b7043a27c5d14929062c83631f6  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/TauCeti/CategoryTheory/Presentable/AccessibleLimits.lean
+3dee0397c80c0ba289dbe2861acec2d56ed1825309ff0ac7a41e776673d62f82  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-completeness-4.38/TauCeti/CategoryTheory/Presentable/AccessibleLimitsChecks.lean
+
+Preserved artifact sizes:
+-rw-r----- 1 np1879048204 projects  17K Dec 20 17:09 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/al-r1-artifact-parts-20261220/AccessibleLimits.olean
+-rw-r----- 1 np1879048204 projects   16 Dec 20 17:09 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/al-r1-artifact-parts-20261220/AccessibleLimits.olean.hash
+-rw-r----- 1 np1879048204 projects  63K Dec 20 17:09 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/al-r1-artifact-parts-20261220/AccessibleLimits.olean.private
+-rw-r----- 1 np1879048204 projects   16 Dec 20 17:09 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/al-r1-artifact-parts-20261220/AccessibleLimits.olean.private.hash
+-rw-r----- 1 np1879048204 projects 3.9K Dec 20 17:09 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/al-r1-artifact-parts-20261220/AccessibleLimits.olean.server
+-rw-r----- 1 np1879048204 projects   16 Dec 20 17:09 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/al-r1-artifact-parts-20261220/AccessibleLimits.olean.server.hash
+-rw-r----- 1 np1879048204 projects  12K Dec 20 17:09 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/al-r1-artifact-parts-20261220/AccessibleLimitsChecks.olean
+-rw-r----- 1 np1879048204 projects   16 Dec 20 17:09 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/al-r1-artifact-parts-20261220/AccessibleLimitsChecks.olean.hash
+-rw-r----- 1 np1879048204 projects 3.9K Dec 20 17:09 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/al-r1-artifact-parts-20261220/AccessibleLimitsChecks.olean.private
+-rw-r----- 1 np1879048204 projects   16 Dec 20 17:09 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/al-r1-artifact-parts-20261220/AccessibleLimitsChecks.olean.private.hash
+-rw-r----- 1 np1879048204 projects 2.9K Dec 20 17:09 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/al-r1-artifact-parts-20261220/AccessibleLimitsChecks.olean.server
+-rw-r----- 1 np1879048204 projects   16 Dec 20 17:09 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/al-r1-artifact-parts-20261220/AccessibleLimitsChecks.olean.server.hash

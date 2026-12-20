@@ -3452,3 +3452,42 @@ be deleted. Preserve the selected AL target artifact parts before removal of rem
 outputs and record before/after disk. M2 may not install a second large tree while it would breach
 the space floor; a smaller explicit compiler path or authorized reused tree is still to be chosen
 only after the cleanup check.
+
+## Disk-safe Direction B cache clearance; AL publication retry remains blocked — 2026-12-20T21:03:10Z
+
+Before considering a second compiler path, confirmed AL-r1 `eb6bc58d0394` local commit, clean
+worktree, preserved original two source hashes, complete receipt and valid 25-branch bundle. The
+new programme checkpoint `321ac5653a6e0f50e529f7cee26fd6dcb4f4a4cf` and accepted GT branch
+`ac9ec349327a` are present and not being removed. No other process uses the AL worktree. Moved the
+two target modules' artifact parts, including all six requested `.olean`, `.olean.private` and
+`.olean.server` files, to `.scratch/al-r1-artifact-parts-20261220/`. Removed exactly
+`../verify-accessible-completeness-4.38/.lake/build`, generated rebuildable output only. Source,
+worktree, branch, commit, source hashes, bundle and receipt were all unchanged. `du` before: 57G
+build output; free disk went from 36G to 89G. `checks/al-r1-generated-output-cleanup.log` preserves
+all guards and readings.
+
+At this meaningful completed-proof milestone, checked public AL-r1 ref (404) and retried only the
+exact already-verified branch once, at `eb6bc58d03943e29d0094434b7c376233f4388e8`, using the
+ordinary destination-new-branch route. It returned exactly:
+`service_error: github_unavailable: the platform's git did not finish in time`.
+Immediate direct public API re-read at 2026-12-20T20:59:52Z still returned HTTP 404, so the
+connector's local object/branch listing is not claimed as publication. No alternative transport,
+source mutation, force/history rewrite or repeated branch retries were used; SUBMISSIONS unchanged.
+
+Direction B then submitted only a source/semantic comparison, explicitly no compiler replay. Its
+exact 861-line hash `4aa0fd0dfbb2f0f828c1881fb79961901311a353f16203889ebcdaf8adf36292` was
+independently replayed through the accepted m1 matching-pin tree with warnings fatal, not through
+an invented second cache. Replay exited **1**: parser and dependent-model errors at 239, image
+rewrites, instance-reducibility, ball-exterior unfolding, dot notation, elaboration timeouts,
+transport conversions and the final n=1/NeZero wrappers. The mathematical comparison is useful
+but cannot count as proof. Rejected the report, retaining `checks/bounded-ball-transport-initial-
+coordinator-replay.log`, and asked for a repaired complete candidate. Explicitly cleared m2 to
+compile and iterate through the already-built `../verify-gt-bounded-bicollar` tree, with no second
+cache or whole-library rebuild now and no change to m1's accepted bytes or coordinator files. This
+addresses the prior board gate: 89G free and only generated AL outputs had been released. m2 is
+continuing, not stopped or restarted. A accepted remains proof evidence; B has no accepted proof
+or receipt at this checkpoint.
+
+Disk after output cleanup and transport replay:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  157G   89G  64% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

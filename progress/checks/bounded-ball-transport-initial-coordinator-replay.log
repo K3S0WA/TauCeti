@@ -1,0 +1,186 @@
+Transport coordinator first replay start: 2026-12-20T21:01:07Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  157G   89G  64% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+4aa0fd0dfbb2f0f828c1881fb79961901311a353f16203889ebcdaf8adf36292  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:239:89: error: unexpected identifier; expected ')', ',' or ':'
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:239:14: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+c : E
+r : ℝ
+hr : 0 < r
+Θ : OpenPartialHomeomorph E E := OpenPartialHomeomorph.univBall c r
+hΘsymm : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (↑Θ.symm) Θ.target
+x : E
+⊢ x ∈ univ
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:230:70: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+c : E
+r : ℝ
+hr : 0 < r
+Θ : OpenPartialHomeomorph E E := OpenPartialHomeomorph.univBall c r
+hΘsymm : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (↑Θ.symm) Θ.target
+hΘ : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ ↑Θ
+⊢ IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (univBallToOpenBall c hr)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:273:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.65 ⁻¹' (?m.66 ∪ ?m.67)
+in the target expression
+  Subtype.val ⁻¹' ball 0 1 ∪ Subtype.val ⁻¹' sphere 0 1 = Subtype.val ⁻¹' closedBall 0 1
+
+m : ℕ
+R : ℝ
+hR : 1 < R
+⊢ Subtype.val ⁻¹' ball 0 1 ∪ Subtype.val ⁻¹' sphere 0 1 = Subtype.val ⁻¹' closedBall 0 1
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:275:0: error: Definition `_private._stdin.0.TauCeti.transportChartedSpace` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:419:9: error: Tactic `unfold` failed to unfold `ballExterior` in
+  ballExterior (boundedBallParametrization ⋯ e) (unitBallParameter R) = e.boundedBallExterior
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:442:74: error: Invalid field notation: Identifier or numeral expected
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:454:2: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:470:2: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:485:2: error: Tactic `apply` failed: could not unify the conclusion of `isManifold_transportChartedSpace
+  (ballExterior_boundedBallParametrization hR e) ?m.231`
+  @IsManifold ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin ?m.220))
+    (PiLp.normedAddCommGroup 2 fun x => ℝ) (PiLp.normedSpace 2 ℝ fun x => ℝ) (EuclideanHalfSpace ?m.220)
+    (instTopologicalSpaceEuclideanHalfSpace ?m.220) (𝓡∂ ?m.220) ?m.232 (↑e.boundedBallExterior)
+    instTopologicalSpaceSubtype (transportChartedSpace ⋯ ?m.231)
+with the goal
+  @IsManifold ℝ DenselyNormedField.toNontriviallyNormedField 𝔼 (PiLp.normedAddCommGroup 2 fun x => ℝ)
+    (PiLp.normedSpace 2 ℝ fun x => ℝ) (EuclideanHalfSpace (m + 1)) (instTopologicalSpaceEuclideanHalfSpace (m + 1))
+    (𝓡∂ m + 1) ∞ (↑e.boundedBallExterior) instTopologicalSpaceSubtype (boundedBallExteriorTransportChartedSpace hR e)
+
+Note: The full type of `isManifold_transportChartedSpace (ballExterior_boundedBallParametrization hR e) ?m.231` is
+  IsManifold (𝓡∂ ?m.220) ?m.232 ↑(ballExterior (boundedBallParametrization ⋯ e) (unitBallParameter R)) →
+    IsManifold (𝓡∂ ?m.220) ?m.232 ↑e.boundedBallExterior
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  ballExterior ↦ 40
+
+m : ℕ
+M : Type u_1
+inst✝³ : TopologicalSpace M
+inst✝² : T2Space M
+inst✝¹ : ChartedSpace 𝔼 M
+inst✝ : IsManifold (𝓡 m + 1) ∞ M
+R : ℝ
+hR : 1 < R
+e : SmoothEmbedding (𝓡 m + 1) (𝓡 m + 1) ∞ (↥(openBall 0 R)) M
+this : ChartedSpace (EuclideanHalfSpace (m + 1)) ↑e.boundedBallExterior := boundedBallExteriorTransportChartedSpace hR e
+x✝ : Fact (Module.finrank ℝ 𝔼 = m + 1) :=
+  {
+    out :=
+      of_eq_true
+        (Eq.trans
+          (Eq.trans (congrFun' (congrArg Eq (Eq.trans finrank_euclideanSpace (Fintype.card_fin (m + 1)))) (m + 1))
+            Nat.add_left_cancel_iff._simp_1)
+          (eq_self 1)) }
+⊢ IsManifold (𝓡∂ m + 1) ∞ ↑e.boundedBallExterior
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:502:2: error: Tactic `apply` failed: could not unify the conclusion of `contMDiff_subtypeVal_transportChartedSpace
+  (ballExterior_boundedBallParametrization hR e) ?m.269`
+  @ContMDiff ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin ?m.257))
+    (PiLp.normedAddCommGroup 2 fun x => ℝ) (PiLp.normedSpace 2 ℝ fun x => ℝ) (EuclideanHalfSpace ?m.257)
+    (instTopologicalSpaceEuclideanHalfSpace ?m.257) (𝓡∂ ?m.257) { x // x ∈ e.boundedBallExterior }
+    instTopologicalSpaceSubtype (transportChartedSpace ⋯ ?m.269) (EuclideanSpace ℝ (Fin ?m.257))
+    (PiLp.normedAddCommGroup 2 fun x => ℝ) (PiLp.normedSpace 2 ℝ fun x => ℝ) (EuclideanSpace ℝ (Fin ?m.257))
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (𝓡 ?m.257) M inst✝³ ?m.261 ?m.270 Subtype.val
+with the goal
+  @ContMDiff ℝ DenselyNormedField.toNontriviallyNormedField 𝔼 (PiLp.normedAddCommGroup 2 fun x => ℝ)
+    (PiLp.normedSpace 2 ℝ fun x => ℝ) (EuclideanHalfSpace (m + 1)) (instTopologicalSpaceEuclideanHalfSpace (m + 1))
+    (𝓡∂ m + 1) { x // x ∈ e.boundedBallExterior } instTopologicalSpaceSubtype
+    (boundedBallExteriorTransportChartedSpace hR e) 𝔼 (PiLp.normedAddCommGroup 2 fun x => ℝ)
+    (PiLp.normedSpace 2 ℝ fun x => ℝ) 𝔼 PseudoMetricSpace.toUniformSpace.toTopologicalSpace (𝓡 m + 1) M inst✝³ inst✝¹ ∞
+    Subtype.val
+
+Note: The full type of `contMDiff_subtypeVal_transportChartedSpace (ballExterior_boundedBallParametrization hR e)
+  ?m.269` is
+  ContMDiff (𝓡∂ ?m.257) (𝓡 ?m.257) ?m.270 Subtype.val → ContMDiff (𝓡∂ ?m.257) (𝓡 ?m.257) ?m.270 Subtype.val
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  ballExterior ↦ 160
+
+m : ℕ
+M : Type u_1
+inst✝³ : TopologicalSpace M
+inst✝² : T2Space M
+inst✝¹ : ChartedSpace 𝔼 M
+inst✝ : IsManifold (𝓡 m + 1) ∞ M
+R : ℝ
+hR : 1 < R
+e : SmoothEmbedding (𝓡 m + 1) (𝓡 m + 1) ∞ (↥(openBall 0 R)) M
+this : ChartedSpace (EuclideanHalfSpace (m + 1)) ↑e.boundedBallExterior := boundedBallExteriorTransportChartedSpace hR e
+x✝ : Fact (Module.finrank ℝ 𝔼 = m + 1) :=
+  {
+    out :=
+      of_eq_true
+        (Eq.trans
+          (Eq.trans (congrFun' (congrArg Eq (Eq.trans finrank_euclideanSpace (Fintype.card_fin (m + 1)))) (m + 1))
+            Nat.add_left_cancel_iff._simp_1)
+          (eq_self 1)) }
+⊢ ContMDiff (𝓡∂ m + 1) (𝓡 m + 1) ∞ Subtype.val
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:543:63: error: unsolved goals
+m : ℕ
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace 𝔼 M
+R : ℝ
+hR : 1 < R
+e : SmoothEmbedding (𝓡 m + 1) (𝓡 m + 1) ∞ (↥(openBall 0 R)) M
+q : ↑(sphere 0 1) × ℝ
+⊢ (⇑e ∘ univBallToOpenBall 0 ⋯) ((unitBallParameter R * Real.exp q.2) • ↑q.1) =
+    e (univBallToOpenBall 0 ⋯ ((unitBallParameter R * Real.exp q.2) • ↑q.1))
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:564:77: error: Invalid field notation: Identifier or numeral expected
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:788:55: error: Application type mismatch: The argument
+  e
+has type
+  SmoothEmbedding (𝓡 n) (𝓡 n) ∞ (↥(openBall 0 (1 + δ))) M
+but is expected to have type
+  SmoothEmbedding (𝓡 ?m.87 + 1) (𝓡 ?m.87 + 1) ∞ ↥(openBall 0 (1 + δ)) ?m.88
+in the application
+  boundedTransportAnnulus ?m.97 e
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:788:78: error: Application type mismatch: The argument
+  e
+has type
+  SmoothEmbedding (𝓡 n) (𝓡 n) ∞ (↥(openBall 0 (1 + δ))) M
+but is expected to have type
+  SmoothEmbedding (𝓡 ?m.98 + 1) (𝓡 ?m.98 + 1) ∞ ↥(openBall 0 ?m.102) ?m.99
+in the application
+  e.imageRadialAnnulus
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:789:57: error: Application type mismatch: The argument
+  e
+has type
+  SmoothEmbedding (𝓡 n) (𝓡 n) ∞ (↥(openBall 0 (1 + δ))) M
+but is expected to have type
+  SmoothEmbedding (𝓡 ?m.104 + 1) (𝓡 ?m.104 + 1) ∞ ↥(openBall 0 (1 + δ)) ?m.105
+in the application
+  boundedTransportAnnulus ?m.114 e
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:790:28: error: Application type mismatch: The argument
+  e
+has type
+  SmoothEmbedding (𝓡 n) (𝓡 n) ∞ (↥(openBall 0 (1 + δ))) M
+but is expected to have type
+  SmoothEmbedding (𝓡 ?m.116 + 1) (𝓡 ?m.116 + 1) ∞ ↥(openBall 0 ?m.120) ?m.117
+in the application
+  e.boundedBallExterior
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:791:69: error: Application type mismatch: The argument
+  e
+has type
+  SmoothEmbedding (𝓡 n) (𝓡 n) ∞ (↥(openBall 0 (1 + δ))) M
+but is expected to have type
+  SmoothEmbedding (𝓡 ?m.123 + 1) (𝓡 ?m.123 + 1) ∞ ↥(openBall 0 (1 + δ)) ?m.124
+in the application
+  boundedTransportBicollar ?m.133 e
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean:793:42: error(lean.unknownIdentifier): Unknown identifier `hn`
+
+Transport coordinator first replay exit: 1
+4aa0fd0dfbb2f0f828c1881fb79961901311a353f16203889ebcdaf8adf36292  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean
