@@ -3365,3 +3365,17 @@ verification. No worktree, branch, receipt, program list or protected commit is 
 Disk before switching to build-driven bounded-ball work:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Build-driven bounded-ball run launched: smxw9il3b — 2026-12-20T19:53:10Z
+
+Launched two Kimi/max members at 400 steps/720 minutes: direct bounded bicollar versus exact
+bounded-image transport. Current verification main is c56d11703a4ecee25d7a6158511799381da786a6,
+with the same actual Lean 4.38.0-rc1/Mathlib 59eeb892 pins. Only the direct-bicollar member may install
+matching caches/initiate builds now. The second member starts source-only under an explicit wait until
+coordinator verifies space and permits the next cache, keeping one large cache tree at a time. Both need
+the literal bounded carrier/sphere/radial annulus and actual compiler proofs—not a re-packaged generic
+ball complement. Earlier branches and all source/protected commits remain untouched. No worktree,
+work, candidate hash, receipt or SUBMISSIONS entry has been deleted or manufactured by this run.
+Disk at first-cache/bounded-proof launch:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  148G   98G  61% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
