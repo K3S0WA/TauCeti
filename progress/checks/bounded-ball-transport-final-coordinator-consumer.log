@@ -1,0 +1,4 @@
+Consumer start: 2026-12-20T21:27:04Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  157G   89G  64% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+ordinary-import n=1 consumer: PASS

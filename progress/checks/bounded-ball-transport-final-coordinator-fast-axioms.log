@@ -1,0 +1,11 @@
+Private artifact check start: 2026-12-20T21:27:05Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  157G   89G  64% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+5987ed6aab4c7128e613f75346f330a9ec81ae9e8266a5e0137fa3535f32b83e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-bounded-transport-review/modules.txt
+local-axioms: failed to open file '/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-gt-bounded-bicollar/.lake/build/lib/lean/TauCeti/Geometry/Manifold/Boundary/TauCeti/Geometry/Manifold/Boundary/BoundedBallExteriorTransport.olean': No such file or directory
+Correct private artifact library root check start: 2026-12-20T21:28:01Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  157G   89G  64% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+local-axioms: TauCeti.Geometry.Manifold.Boundary.BoundedBallExteriorTransport: checked 107 compiled declaration(s)
+local-axioms: checked 1 changed module(s), 107 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+official private artifact check: PASS

@@ -1,0 +1,7 @@
+Transport final coordinator replay start: 2026-12-20T21:26:55Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  157G   89G  64% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+9898cdfed49a289b24e59262b6cd836b3f3a7a17a0018948c0e19c91d1f4d716  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean
+9898cdfed49a289b24e59262b6cd836b3f3a7a17a0018948c0e19c91d1f4d716  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-bounded-transport-review/TauCeti/Geometry/Manifold/Boundary/BoundedBallExteriorTransport.lean
+9898cdfed49a289b24e59262b6cd836b3f3a7a17a0018948c0e19c91d1f4d716  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/bounded-ball-transport-final.lean
+direct warning-fatal replay: PASS

@@ -1,0 +1,21 @@
+Coordinator final hash review: 2026-12-20T21:28:01Z
+9898cdfed49a289b24e59262b6cd836b3f3a7a17a0018948c0e19c91d1f4d716  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallExteriorTransport.draft.lean
+9898cdfed49a289b24e59262b6cd836b3f3a7a17a0018948c0e19c91d1f4d716  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-bounded-transport-review/TauCeti/Geometry/Manifold/Boundary/BoundedBallExteriorTransport.lean
+9898cdfed49a289b24e59262b6cd836b3f3a7a17a0018948c0e19c91d1f4d716  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/bounded-ball-transport-final.lean
+6ae0f0ce7547829b30fd85511e0d1473fb44407762667ad0d57314e43a4b2b3f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m2/BoundedBallTransportConsumer.lean
+2759ccd3221186c52a4bd4bc1ffb42e0d39a7345193b29c28efa273cb25874b1  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/bounded-ball-transport-artifacts/BoundedBallExteriorTransport.ir
+383b5f3fea9644b880e0364ce0be16dc894d0072152230f53095d52e2de1a1d9  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/bounded-ball-transport-artifacts/BoundedBallExteriorTransport.ir.sig
+a7f45c505c04de730334b52b283b9145e1c0529c1dd9aa09b42656d758a033c8  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/bounded-ball-transport-artifacts/BoundedBallExteriorTransport.olean
+80ab5be39b4ae29a89542912e712bbaafc438eb226276217f8270f141b614f20  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/bounded-ball-transport-artifacts/BoundedBallExteriorTransport.olean.private
+696a3175d615c2a508c3e734e7fdd7f82b14e800252a0e56aeb5d5ff496a400d  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/bounded-ball-transport-artifacts/BoundedBallExteriorTransport.olean.server
+  85192 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/bounded-ball-transport-artifacts/BoundedBallExteriorTransport.ir
+    248 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/bounded-ball-transport-artifacts/BoundedBallExteriorTransport.ir.sig
+ 264784 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/bounded-ball-transport-artifacts/BoundedBallExteriorTransport.olean
+1123320 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/bounded-ball-transport-artifacts/BoundedBallExteriorTransport.olean.private
+  26736 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/bounded-ball-transport-artifacts/BoundedBallExteriorTransport.olean.server
+1500280 total
+
+accepted-A tracked source status (not modified by review):
+## gt/bounded-ball-bicollar...tauceti/main [ahead 1]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  157G   89G  64% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -3491,3 +3491,58 @@ or receipt at this checkpoint.
 Disk after output cleanup and transport replay:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  157G   89G  64% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Direction B compile milestones, still no accepted transport receipt — 2026-12-20T21:20:09Z
+
+m2 used the authorized existing m1 tree, without installing a second cache or rebuilding the full
+library. It reports that exact transport source `689218f8963b8504b9b3b4c7f38739107a4a6b064b9aadf7a444186136722423`
+elaborated warning-fatally (empty `transport-repair-2.log`), built a restricted module (10932
+jobs), produced olean/private/server parts, and passed an ordinary-import n=1 consumer covering
+atlas/boundary/interior/annulus/nonempty (`transport-consumer-2.log` empty). Its scoped fast
+artifact checker reports 107 compiled declarations with zero violations. These are useful
+substantive repairs, not an independent coordinator acceptance yet.
+
+The attempted `local_checks.py axioms` invocation failed with `unrecognized arguments: axioms` and
+provides no axiom-pass evidence; the separately reported scoped fast checker is distinct. The
+published-style scoped lint invocation printed `invalid requested module ... BoundedBallExteriorTransport`
+because the transport source was not an admitted tracked candidate module in that exact overlay;
+its scoped diff reports the A module's +758 lines instead. Do not quote it as transport lint success.
+Header/document packaging edits continue and the exact current bytes are not necessarily the
+689218 intermediate compile hash. No report is pending at this check; A remains independently
+accepted, B remains unaccepted until a coherent submission and coordinator replay of those exact
+bytes, an ordinary-import consumer and evidence/artifact checks. No new B target or A proof branch
+has begun; the 122-label canonical queue remains the planning record.
+
+Disk at the transport milestone:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  157G   89G  64% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Direction B accepted; bounded-ball swarm finished solved — 2026-12-20T21:31:46Z
+
+The repaired final 859-line transport source `9898cdfed49a289b24e59262b6cd836b3f3a7a17a0018948c0e19c91d1f4d716`
+was checked independently: member/module/coordinator copies match byte-for-byte. Coordinator direct
+warning-fatal replay passed; named module from a separate hash-pinned source root with `-R` built;
+ordinary n=1 import covered atlas, manifold, two-point sphere, interior, smooth inclusion, annulus
+and nonempty exterior. Official native LocalAxioms on its fresh artifacts reported 107 compiled
+declarations and **zero violations**. New artifact hashes are byte-identical to those in m2's final
+report; `.olean`, private/server, ir/ir.sig are retained beside the review. First invocation had
+used `Boundary` instead of the library root and failed on the doubled module path; the log keeps
+that error, and only the library-root argument was corrected before the passing verdict. No m1
+accepted source or worktree contents changed; no second cache was installed. No generic scoped
+lint result or non-commit artefact is presented as a fresh full verifier receipt. Accepted m2 as a
+distinct compiled transport proof and ended the swarm solved with both routes accepted. This does
+not concatenate the alternative helper namespaces, publish a branch, open a PR, or assert CI.
+`checks/bounded-ball-transport-coordinator-review.md` records exact evidence and limitations.
+The particular earlier attempt to call `local_checks.py axioms` was invalid and remains excluded;
+the successful final official checker is a separate invocation with the appropriate module/root/
+artifact arguments.
+
+Disk afterward (read explicitly):
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  157G   89G  64% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+GT1.2.01 is complete locally through both directions, with the full clean receipt specifically
+for A. No additional Roadmap B target will be started. Next work returns to the populated Roadmap
+A queue. Before any new proof branch, refresh canonical source/upstream/declarations/PR files and
+claims, then take an actually ready A target in merge order rather than relying only on the older
+live-ownership scan.
