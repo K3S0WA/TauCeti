@@ -1,0 +1,25 @@
+verify eb6bc58d0394 against TauCetiProject/TauCeti main f8c5a446a64d: 2 changed file(s); toolchain leanprover/lean4:v4.38.0-rc1, Mathlib 59eeb892afd0
+  cache-mathlib: PASS in 3s
+  cache-tauceti: PASS in 9s
+  build: PASS in 160s
+  test: PASS in 45s
+    scope: scoped: against f8c5a446a64dd7e09b4688a151e74f0b7587e72b
+    local-axioms: TauCeti.CategoryTheory.Presentable.AccessibleLimitsChecks: checked 4 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Presentable.AccessibleLimits: checked 8 compiled declaration(s)
+    local-axioms: checked 2 changed module(s), 12 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 77657 TauCeti module(s) opt into the module system.
+  lint: PASS in 388s
+    scope: scoped: against f8c5a446a64dd7e09b4688a151e74f0b7587e72b
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/eb6bc58d0394-20261220T171106-n8xo0zm7/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.
+
+[2026-12-20T17:21:11Z] AL r1 full verifier exit: 0
+## pr/accessibility-completeness-r1...tauceti/main [ahead 1]
+eb6bc58d03943e29d0094434b7c376233f4388e8
+b3af55cc74c366cc39c2238966cff7a0d9bf0b7043a27c5d14929062c83631f6  ../verify-accessible-completeness-4.38/TauCeti/CategoryTheory/Presentable/AccessibleLimits.lean
+3dee0397c80c0ba289dbe2861acec2d56ed1825309ff0ac7a41e776673d62f82  ../verify-accessible-completeness-4.38/TauCeti/CategoryTheory/Presentable/AccessibleLimitsChecks.lean
+
+Post verifier disk:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  145G  101G  59% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

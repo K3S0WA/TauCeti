@@ -3163,3 +3163,46 @@ Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  204G   42G  84% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G   81G  165G  33% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T17:08:36Z] Before AL r1 matching-pin cache setup/programme timeout record:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G   82G  164G  34% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+
+At the completed-two-receipt/output-cleanup milestone, the `programme` push of exact commit
+4a9c1a5458efca9d85417bd2cbeb6e60f6e86b1f failed with:
+`service_error: github_unavailable: the platform's git did not finish in time`.
+The actual ref remains c70e5c16b6c81faefde35dba3325015a8aaf8a3b. No claim of publication was made;
+work continues one branch at a time, without another branch rewrite or a transport substitute.
+
+[2026-12-20T17:09:48Z] Before AL r1 warning-fatal build at 4.38:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G   91G  155G  37% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T17:11:00Z] Before AL r1 complete scoped verifier:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G   91G  155G  37% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## AL §7.1.3 complete 4.38 receipt — 2026-12-20T17:31:32Z
+
+AL's original branch and exact source remain immutable at 2133084d0fb1198ece4d711aef24b274d54258bb.
+The source files were instead transferred byte-for-byte into a new r1 branch on freshly fetched main
+f8c5a446a64dd7e09b4688a151e74f0b7587e72b. Branch eb6bc58d03943e29d0094434b7c376233f4388e8 has no
+parent except the current upstream base, 173 additions and two direct files. No whole theorem was
+reproved. New-pin ownership searches found neither target path nor any theorem/file-name open-PR hit.
+Both cached Mathlib and Tau Ceti pin checks passed, both modules passed `--iofail` on 2650 jobs, and
+complete receipt `eb6bc58d0394-20261220T171106-n8xo0zm7` passed all six stages: build 160s, test 45s,
+lint 388s; 12 declarations/zero axiom violations, 77,657 module-system declarations, ok=true,
+complete=true, dirty=false. This is a local new-pin receipt, not CI, review or public publication.
+
+Push of exact `pr/accessibility-completeness-r1` returned:
+`service_error: github_unavailable: the platform's git did not finish in time`.
+The actual ref has no returned branch/head entry, so the exact head is not public and is not listed in
+SUBMISSIONS. Required subsequent listing scope is `scope: AL §7.1.3 outside TauCetiRoadmap#7256`.
+The source/receipt remains protected locally. For the next queue target, `smxw4e1zx` runs exactly two
+Kimi/max members, 400 steps/720 minutes, source-only on all eleven bounded-ball obligations. It does
+not execute Lean or create another full cache while ordinary full verification/output bookkeeping is
+underway; source scripts will require coordinator checks rather than self-certification.
+Disk at AL record/queued-source-run milestone:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  145G  101G  59% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -1,0 +1,5 @@
+✔ [2635/2650] Unpacked TauCeti.CategoryTheory.Functor.KanExtension.Dense
+✔ [2637/2650] Unpacked TauCeti.CategoryTheory.Presentable.LocallyPresentable
+✔ [2647/2650] Built TauCeti.CategoryTheory.Presentable.AccessibleLimits (1.0s)
+✔ [2649/2650] Built TauCeti.CategoryTheory.Presentable.AccessibleLimitsChecks (342ms)
+Build completed successfully (2650 jobs).

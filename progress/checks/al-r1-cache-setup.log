@@ -1,0 +1,93 @@
+
+[2026-12-20T17:08:40Z] Before AL r1 Mathlib cache:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G   82G  164G  34% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+== mathlib
+info: mathlib: materializing new dependency
+info: mathlib: fetching revision '59eeb892afd065d2c2235b764388c2ea2f47e00b' from https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '59eeb892afd065d2c2235b764388c2ea2f47e00b'
+info: plausible: materializing new dependency
+info: plausible: fetching revision 'b6d76426a778d5a133956ce483e1f182583dd974' from https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'b6d76426a778d5a133956ce483e1f182583dd974'
+info: LeanSearchClient: materializing new dependency
+info: LeanSearchClient: fetching revision 'fe9ef9afdd6d2b6ac9d7923d4a9c7f3c217fb830' from https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision 'fe9ef9afdd6d2b6ac9d7923d4a9c7f3c217fb830'
+info: importGraph: materializing new dependency
+info: importGraph: fetching revision '5367cb7fd6fc27cccab7924403700b02f1b04304' from https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '5367cb7fd6fc27cccab7924403700b02f1b04304'
+info: proofwidgets: materializing new dependency
+info: proofwidgets: fetching revision 'a4e31287812b336da4157acba693ada59c2db9f8' from https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision 'a4e31287812b336da4157acba693ada59c2db9f8'
+info: aesop: materializing new dependency
+info: aesop: fetching revision '81b3292c3757f0e7ba906c9ddfd36aa22f6bccd6' from https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '81b3292c3757f0e7ba906c9ddfd36aa22f6bccd6'
+info: Qq: materializing new dependency
+info: Qq: fetching revision '4169ba6aae5abe976d4bebcbc72b1c5172e10cec' from https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '4169ba6aae5abe976d4bebcbc72b1c5172e10cec'
+info: batteries: materializing new dependency
+info: batteries: fetching revision '8002ef06ee5effdaac88429206cffe6a99bd5bfc' from https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '8002ef06ee5effdaac88429206cffe6a99bd5bfc'
+info: Cli: materializing new dependency
+info: Cli: fetching revision '9fa0fa47ad078749f0fb4d8de1ba707bf5bdda01' from https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '9fa0fa47ad078749f0fb4d8de1ba707bf5bdda01'
+✔ [3/8] Built Cache.Cli (116ms)
+✔ [4/8] Built Cache.Lean (141ms)
+✔ [13/67] Built Cache.Env (126ms)
+✔ [15/67] Built Cache.Cli:c.o (79ms)
+✔ [16/67] Built Cache.Lean:c.o (117ms)
+✔ [17/67] Built Cache.Env:c.o (135ms)
+✔ [18/67] Built Cache.Infra (171ms)
+✔ [20/67] Built Cache.Infra:c.o (120ms)
+✔ [21/67] Built Cache.Location (185ms)
+✔ [23/67] Built Cache.Location:c.o (154ms)
+✔ [24/67] Built Cache.IO (717ms)
+✔ [26/67] Built Batteries.Tactic.OpenPrivate:c.o (702ms)
+✔ [27/67] Built Cache.Hashing (264ms)
+✔ [29/67] Built Cache.Hashing:c.o (362ms)
+✔ [30/67] Built Cache.IO:c.o (969ms)
+✔ [31/67] Built Cache.Requests (858ms)
+✔ [33/67] Built Cache.Marker (134ms)
+✔ [35/67] Built Cache.Marker:c.o (91ms)
+✔ [36/67] Built Cache.Upload.Rclone (208ms)
+✔ [38/67] Built Cache.Query (245ms)
+✔ [40/67] Built Cache.Upload.Curl (216ms)
+✔ [42/67] Built Cache.Upload.Rclone:c.o (165ms)
+✔ [43/67] Built Cache.Query:c.o (181ms)
+✔ [44/67] Built Cache.Warning (232ms)
+✔ [46/67] Built Cache.Upload.Curl:c.o (137ms)
+✔ [47/67] Built Cache.Upload.Azure (172ms)
+✔ [48/67] Built Cache.Upload.S3 (243ms)
+✔ [51/67] Built Cache.Upload.Azure:c.o (70ms)
+✔ [52/67] Built Cache.Warning:c.o (190ms)
+✔ [53/67] Built Cache.Upload.Defs (151ms)
+✔ [55/67] Built Cache.Upload.S3:c.o (162ms)
+✔ [56/67] Built Cache.Upload.Defs:c.o (93ms)
+✔ [57/67] Built Cache.Upload (124ms)
+✔ [59/67] Built Cache.Upload:c.o (65ms)
+✔ [60/67] Built Cache.Lake (487ms)
+✔ [62/67] Built Cache.Requests:c.o (1.7s)
+✔ [63/67] Built Cache.Main (396ms)
+✔ [65/67] Built Cache.Lake:c.o (843ms)
+✔ [66/67] Built Cache.Main:c.o (591ms)
+✔ [67/67] Built cache:exe (762ms)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Decompressing 9021 already-cached file(s) (206 already decompressed)
+No files to download
+Decompressed 9021 already-cached file(s)
+Completed successfully in 12785 ms!
+== mathlib done in 48s; 167 GB free
+
+[2026-12-20T17:09:29Z] Before AL r1 Tau Ceti cache:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G   91G  156G  37% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+== tauceti
+Lake cache: downloaded artifacts=344, revision lookups=2, last revision lookup=f8c5a446a64dd7e09b4688a151e74f0b7587e72b
+Lake cache attempt 1 (walk): exit=0, elapsed=10s
+Lake cache: fetched outputs found by walking up to 100 revisions from HEAD
+Lake cache: verified artifacts available; incremental build enabled
+== tauceti done in 10s; 166 GB free
+
+[2026-12-20T17:09:40Z] AL r1 cache setup exit: 0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G   91G  155G  37% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

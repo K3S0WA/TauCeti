@@ -1,0 +1,114 @@
+{
+  "bundle_verified": true,
+  "local_branch_count": 25,
+  "critical_refs": {
+    "pr/accessibility-completeness": "2133084d0fb1198ece4d711aef24b274d54258bb",
+    "pr/accessibility-completeness-r1": "eb6bc58d03943e29d0094434b7c376233f4388e8",
+    "pr/quillen-adjunctions-r1": "23325fdaa1db8695ed3a283ebbee5bf6301f1c66",
+    "pr/coproduct-saturation": "9b18476b158c3b6ffc5a809468c5d4767905fb66",
+    "safety/quillen-r1-old-7969": "7969d70ba4da12eca66b55b026689aa13b3967ab"
+  },
+  "branch_refs": [
+    {
+      "ref": "refs/heads/model-category-recognition",
+      "sha": "a4d52a4c158ae056db97e26da92439594d2847b6"
+    },
+    {
+      "ref": "refs/heads/pr/accessibility-completeness",
+      "sha": "2133084d0fb1198ece4d711aef24b274d54258bb"
+    },
+    {
+      "ref": "refs/heads/pr/accessibility-completeness-r1",
+      "sha": "eb6bc58d03943e29d0094434b7c376233f4388e8"
+    },
+    {
+      "ref": "refs/heads/pr/accessible-limits",
+      "sha": "1c03d2e5afb871f37a3f1c2c7b86850fe83b92c6"
+    },
+    {
+      "ref": "refs/heads/pr/accessible-products-slices",
+      "sha": "7210ccc39b515ba6718db1bf6bf8d28606bdf6cb"
+    },
+    {
+      "ref": "refs/heads/pr/accessible-wfs",
+      "sha": "b4a085da7d6217c9e5df7165dd08103fb184bbb2"
+    },
+    {
+      "ref": "refs/heads/pr/algebraic-algebra-double",
+      "sha": "e59d31ca6e2d6210c79f7c9636df84de68dc8d05"
+    },
+    {
+      "ref": "refs/heads/pr/algebraic-coalgebra-double",
+      "sha": "7361a565660c1af0b7843e0ebd1cf6154bc1f148"
+    },
+    {
+      "ref": "refs/heads/pr/algebraic-underlying-wfs",
+      "sha": "51ce32b526c025368c88e05477b2fd2439c0e916"
+    },
+    {
+      "ref": "refs/heads/pr/algebraic-wfs",
+      "sha": "aa61b329b47b6dd9a144c5c829824cbde134b0ae"
+    },
+    {
+      "ref": "refs/heads/pr/cloven-composition-left",
+      "sha": "53c710bfaf993803badd615e6fc5c05e3a8cbf58"
+    },
+    {
+      "ref": "refs/heads/pr/cloven-composition-right",
+      "sha": "e009ce55c0302ec9221d13bd35de2eb4d5cc5389"
+    },
+    {
+      "ref": "refs/heads/pr/cloven-maps",
+      "sha": "4efdd443dce6d7b4a72d1645758fd8043065ad29"
+    },
+    {
+      "ref": "refs/heads/pr/coproduct-saturation",
+      "sha": "9b18476b158c3b6ffc5a809468c5d4767905fb66"
+    },
+    {
+      "ref": "refs/heads/pr/equifiers-inserters",
+      "sha": "852a2192c1c3d7ebbd23db00aa79c9569c9a051e"
+    },
+    {
+      "ref": "refs/heads/pr/factorization-endofunctors",
+      "sha": "98c87c9cb9b286c53cd5a2affa54570040a638fb"
+    },
+    {
+      "ref": "refs/heads/pr/factorization-realization",
+      "sha": "400559246f53128ad86571cbe83d14189a0a0440"
+    },
+    {
+      "ref": "refs/heads/pr/lifted-classes",
+      "sha": "5c43c4b4fe5e935a5c779aa9b8050913d3fb562f"
+    },
+    {
+      "ref": "refs/heads/pr/llp-rlp-monotonicity",
+      "sha": "1089a27d47fd531bd9053d69206ffd0a1b4ae06c"
+    },
+    {
+      "ref": "refs/heads/pr/quillen-adjunctions",
+      "sha": "54d9c065e3226fc4cc60248571f1b9e342a422e4"
+    },
+    {
+      "ref": "refs/heads/pr/quillen-adjunctions-r1",
+      "sha": "23325fdaa1db8695ed3a283ebbee5bf6301f1c66"
+    },
+    {
+      "ref": "refs/heads/pr/solution-set-condition",
+      "sha": "af582ece7a3b64e4d4c4393f8fffa08d5691ca76"
+    },
+    {
+      "ref": "refs/heads/programme",
+      "sha": "4a9c1a5458efca9d85417bd2cbeb6e60f6e86b1f"
+    },
+    {
+      "ref": "refs/heads/safety/quillen-r1-old-7969",
+      "sha": "7969d70ba4da12eca66b55b026689aa13b3967ab"
+    },
+    {
+      "ref": "refs/heads/wip",
+      "sha": "16cbf08811d4f3a4a55985e3f3fac19833839e7f"
+    }
+  ],
+  "bundle_sha256": "edb1721f1dfbfda7c8e45b6c007c87b3dcaba212d6656b88854d2a6b24202ada"
+}
