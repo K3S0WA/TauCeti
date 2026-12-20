@@ -1,0 +1,16 @@
+verify 2133084d0fb1 against TauCetiProject/TauCeti main 4e8db4f9d0f5: 2 changed file(s); toolchain leanprover/lean4:v4.37.0, Mathlib b19a33db3379
+  cache-mathlib: PASS in 13s
+  cache-tauceti: PASS in 36s
+  build: FAIL (1) in 118s — /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/2133084d0fb1-20261220T095058-k1x_zv2g/build.log
+    ✔ [95192/97189] Unpacked TauCeti.Probability.Finance.SimpleStrategy.Error
+    ✔ [153297/156793] Unpacked TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Error
+    ✔ [155072/158401] Unpacked TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Error
+    ✔ [155867/158523] Unpacked TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Error
+    ✔ [155880/158523] Unpacked TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Pregluing.Error
+    ✔ [158245/161019] Unpacked TauCeti.NumberTheory.SelbergSieve.Error
+    ✔ [160097/161883] Unpacked TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.Error
+    ✔ [164689/165249] Unpacked TauCeti.Combinatorics.Words.FailureFunction
+    Some required targets logged failures:
+    error: build failed
+LOCAL CHECKS FAILED — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/2133084d0fb1-20261220T095058-k1x_zv2g/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.

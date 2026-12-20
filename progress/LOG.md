@@ -2521,3 +2521,56 @@ priority-A target is AL 7.1.3, matching the active smxv1r5h1 proof run at 2 Kimi
 Queue was updated to the freshly confirmed base 4e8db4f9d0f5. GT1.2.01 is documented as a distinct
 eligible B backup wrapper, but Intention #285 remains open with `administrative-hold`, so no collar
 or full-boundary-gluing track is entered. No PR, issue or comment was opened by either audit.
+
+## AL 7.1.3 proved; scoped packaging starts — 2026-12-19T23:38:05Z
+
+Both `smxv1r5h1` directions are accepted as exact §7.1.3 constructions. The main solution constructs
+an actual restricted-Yoneda reflection by accessible small-model density and accessible solution
+sets, giving Full/Faithful and a real left adjoint, then hasColimits_of_reflective. The other
+implication uses locally presentable completeness. Exact universes and cardinal extraction are
+preserved; non-results from abandoned Kan/diagonal formulations were not used. Independent replays
+built Dense and LocallyPresentable before each candidate/consumer and printed eight/nine exact
+permitted axiom reports respectively. Coordinator review: checks/al-7.1.3-coordinator-review.md.
+
+The selected namespaced candidate has exact source SHA b3af55cc74c3. Its canonical branch
+`pr/accessibility-completeness` was created at freshly fetched upstream 4e8db4f9d0f5; only two
+new TauCeti files are intended (121-line theorem and a canonical checker with documentation/public-
+section layout). #check/#print commands were removed from canonical files, leaving the external
+axiom validation for later verification. This does not depend on the pending strict-recognition
+branches, so it respects the no-stacking constraint.
+
+A foreground canonical Lake build was killed by its five-minute command timeout while compiling
+dependencies, before reaching the candidate. It was restarted properly in background as `jmxv2wk3n`
+with a 60-minute cap, reusing dependency output and freezing candidate sources. This remains build
+work in progress, not a passing scoped receipt, submission, CI result or upstream review.
+
+## Disk recovery and scoped-verifier diagnosis for AL 7.1.3 — 2026-12-20T09:57:30Z
+
+The scoped verifier on committed `pr/accessibility-completeness` head
+`2133084d0fb1198ece4d711aef24b274d54258bb` first failed with `os error 28` from the pinned
+Leantar path in `2133084d0fb1-20261220T000156-28twhxht/build.log`: **no space left on device**.
+Before cleanup, `df -h` on `/dev/vda4` reported 29 MB free (one call had 28.5 MB in its human
+hand-off). An earlier interrupted foreground verify attempt is not counted as a check.
+
+Removed only completed replay/staging outputs: `.ultramath` 19 GB and `.scratch` 698 MB, and two
+finished WFS receipt worktrees (one 112 GB and the other 1.3 GB). Removed worktree registrations
+for the algebra/coalgebra receipts rather than changing their branches or commits. Programme,
+current candidate SHA and receipts already archived/published remain available. Never deleted
+Mathlib toolchain/source caches or candidate's active Tau Ceti build output. Checked after deletion:
+**131 GB free** (47% free), >10 GiB. The candidate and base `.lake` caches were explicitly retained.
+`git status` for both relevant trees is clean (only previously recorded progress edits in programme).
+
+`progress/RULES.md` now requires `df -h` and ≥10 GiB before every build/direct Lean/scoped verifier
+and a post-cleanup second reading. At 2026-12-20T09:57:30Z another reading before diagnosis shows
+**97 GB free**, also above the new gate. The first scoped retry failed in its build stage after
+successful precheck and both caches, but did NOT report a space error. Its large log and receipt are
+`2133084d0fb1-20261220T095058-k1x_zv2g/`, incompletely represented by the short verifier summary.
+Do not conflate them or call the branch verified: its build failure needs direct-command diagnosis.
+A separate exact `lake build --iofail` is now a real background job `jmxvo9q94` on the fixed commit.
+
+`claude-notes` was fetched at `379411393567bdea7401e78741461d95b57c9a6f`; `NOTES.md` is now read.
+AL 7.1.3 belongs outside TauCetiRoadmap#7256, which the eventual SUBMISSIONS record must explicitly
+state to permit later claim review. The notes give separate work for `pr/quillen-adjunctions-r1`,
+Smith after merged upstream #61541, and `pr/accessible-limits` (duplicates/wrappers make its current
+version not submittable); those must not be collapsed into this AL branch. No listed pr branch is
+being changed under the notes.

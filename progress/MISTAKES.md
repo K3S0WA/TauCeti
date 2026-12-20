@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-19T23:38:05Z
+Updated: 2026-12-20T09:57:30Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -980,3 +980,34 @@ Updated: 2026-12-19T23:38:05Z
     and EOF newlines in evidence were caught before commit. Normalized only those diff logs and
     rechecked their staged bytes; candidate proofs and validation results were untouched. Kind:
     process/evidence logging. Rules 16/19: include copied imports/diffs in pre-commit normalization.
+
+164. **The canonical checker layout conversion initially missed project conventions and guards.**
+    It retained a duplicate import and missed `public section`; a path-based editor could not
+    access its sibling worktree, an import-count guard was ambiguous, and license text normalization
+    used the wrong case before being checked. The intended imports/module doc/public section and
+    exact license text were corrected before compiling. Pure harness/layout issues, not candidate
+    proof failures. Kind: process/packaging. Rules 8/11/16/19: compare canonical file headers,
+    resolve actual worktree path permissions, and validate changes with precise line guards.
+
+165. **A full initial canonical build was launched in the foreground.** Its five-minute timeout
+    killed dependency compilation before checking the candidate. Restarted as background job
+    `jmxv2wk3n` (one hour cap) with the existing partial dependency cache; it is only complete when
+    the actual result and receipt are read. Kind: process/resource management. Rules 16/19/spawn:
+    full repository builds belong in the background, not under a bounded foreground call.
+
+166. **One verdict call was sent to the already stopped accidental swarm ID.** It was rejected
+    without changing any proof or report state. The actual §7.1.3 alternative was then accepted
+    after its own independent 9-report replay at the correct swarm. Kind: process/configuration.
+    Rules 16/19: match every verdict to the live run and its waiting report rather than an earlier
+    similarly named or accidental run.
+
+167. **Disk exhaustion produced the initial scoped-verifier failure.** Unpacking a cache archive
+    failed with os error 28 despite earlier focused compilation. Cleaned only completed replay and
+    staging output plus finished worktrees; measured 29 MB free before and 131 GB after, never
+    deleting Mathlib toolchain or the active Tau Ceti build caches. The new RULES disk gate applies
+    before every build. Kind: process/resource management. Rules 16/19.
+168. **The next verifier failure was initially diagnosed only from its truncated summary.** It has
+    no disk error and follows successful caches but lists replay modules' warnings; do not assert
+    a proof or cache failure without inspecting the full invocation and actual return behavior.
+    Investigating exactly `lake build --iofail`, not repeatedly calling the bounded wrapper.
+    Kind: process/diagnosis. Rules 16/19: separate resource, setup, build and mathematical findings.

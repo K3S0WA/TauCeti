@@ -12,6 +12,14 @@ proof work**. Plan each piece as its own contribution with its own needed helper
 one planned contribution depend on another unmerged contribution. Track these size and dependency
 bounds during theorem design and integration; they are not merely packaging checks at the end.
 
+## Disk-space gate before every build
+
+- Before every build (`lake build`, direct `lean`, `lake env lean`, or the scoped verifier), run
+  `df -h` on the workspace and ensure at least 10 GiB are free. Record the reading in `progress/LOG.md`.
+- If space is short, stop the build before starting it and clean only completed replay/staging
+  outputs and redundant worktrees. Never delete the Mathlib toolchain cache or preserve-needed Tau
+  Ceti build caches merely to free disk space. Verify the cleanup afterward with a second `df -h`.
+
 # Stage 2 programme rules
 
 ## 1. When you are stuck
