@@ -2,6 +2,42 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-20 (second note)
+
+A. **Disk space: raise the threshold.** 10 GB free is too little: the Tau Ceti cache alone once
+   reached 48 GB, and other people will soon work on this machine too. New rule for RULES.md:
+   before every build, replay or verifier run, check free space; if it is below **60 GB**, clean up
+   first and aim for at least **100 GB** free. Right after a receipt or an accepted replay is pushed,
+   delete that run's worktree, staging directory and `.lake/build` outputs (never the shared Mathlib
+   cache or the Tau Ceti build cache). In LOG.md, record when the disk-full stall began (time of
+   the first failing command) and when work resumed.
+
+B. **Review lessons from #63040 round 1 (Quillen adjunctions).** Add these to RULES.md §6 as
+   rules 7–14 and check every future `pr/` branch against them before listing it:
+   7. A result whose conclusion is a class (`IsLeftQuillen F`, `adj.IsQuillen`, `Cofibration f`, …)
+      is an `instance` with instance-implicit hypotheses (`[IsLeftQuillen F]`), not a lemma taking
+      the class as an explicit argument. Watch for loops; keep a lemma only where an instance
+      cannot fire.
+   8. State the general fact once and derive special cases from it: a functor-level fact (identity,
+      composite, opposite) is its own declaration, not proved inline inside an adjunction-level
+      proof. Prove each lemma under the weakest hypotheses it uses (e.g. weak factorization systems,
+      not full model categories).
+   9. No anonymous `example` in library files: reviewers treat it as dead code or a duplicate.
+   10. Namespaces allow dot notation: a lemma whose first explicit argument is `adj : F ⊣ G` lives in
+       `CategoryTheory.Adjunction`; one about a functor `F` in `CategoryTheory.Functor` (unless the
+       roadmap's Suggested.lean fixes the name).
+   11. A theorem's docstring starts with the claim ("If `adj` is Quillen, then … is Quillen"), not
+       with a description of the objects.
+   12. When Mathlib has parallel or dual constructions (`Over`/`Under`, `postAdjunctionLeft`/`Right`,
+       pushout/pullback), cover all of them or explain in the docstring why not.
+   13. Strengthening §3 "Unfolding": do not close goals by bare definitional equality (`exact h`
+       across a definition) when Mathlib has `_def`/`_eq`/`_iff` lemmas for it; rewrite with them.
+       A comment alone was not accepted.
+   14. Every PR needs the full Quality pass block (Q1 Mathlib duplicates, Q2 Tau Ceti duplicates on
+       main and in open PRs, Q3 hypotheses with counterexamples, Q4 section variables, Q5 proofs of at
+       most 50 lines; each line starts `changed`/`checked`/`declined`/`n/a`). Write it into
+       progress/checks/ with the branch's receipt.
+
 ## 2026-12-20
 
 1. **#61541 is merged** (upstream main, 2026-12-20 02:13 UTC). On main now:
