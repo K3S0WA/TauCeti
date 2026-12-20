@@ -1,0 +1,11 @@
+'TauCeti.norm_coe_univBallToOpenBall' depends on axioms: [propext, dist_nonneg'✝, Classical.choice, Quot.sound]
+'TauCeti.norm_univBallToOpenBall_lt_one_iff' depends on axioms: [propext, dist_nonneg'✝, Classical.choice, Quot.sound]
+'TauCeti.norm_univBallToOpenBall_eq_one_iff' depends on axioms: [propext, dist_nonneg'✝, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.univBallToOpenBall_image_sphere' depends on axioms: [propext,
+ dist_nonneg'✝,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.SmoothEmbedding.radial_time_iff_one_le_radius' depends on axioms: [propext,
+ dist_nonneg'✝,
+ Classical.choice,
+ Quot.sound]

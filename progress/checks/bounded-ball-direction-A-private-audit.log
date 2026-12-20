@@ -1,0 +1,2 @@
+local-axioms: TauCeti: checked 23 compiled declaration(s)
+local-axioms: checked 1 changed module(s), 23 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

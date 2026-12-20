@@ -3252,3 +3252,47 @@ candidate branches remain untouched, and no new build cache or unpushed source w
 Disk at Direction B rejection review:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  146G  101G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T18:08:25Z] Before frozen Direction A coordinator replay:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  101G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T18:09:17Z] Before testing exact univBall source-membership repair:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  101G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T18:11:45Z] Before anchored Direction A helper replay: 5aa02fdc0ca680896409e632e6826589900bc3c2df32d9baa6e47976d0b8964d
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  101G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T18:19:04Z] Before scoped existing-module axiom-trust diagnostic:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  101G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T18:26:32Z] Before targeted existing artifact private-data audit:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T18:28:07Z] Before repaired A helper private-artifact check:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Frozen Direction A helper independently checked — 2026-12-20T18:30:49Z
+
+The exact original m1 submission (81e4c806…) was rejected for one missing source-membership rewrite,
+and m1 then exhausted its model budget (not a mathematical refutation). A frozen coordinator copy
+with only `rw [OpenPartialHomeomorph.univBall_source c r]` before `exact mem_univ x` passes the
+entire five-lemma fragment at Lean 4.38.0-rc1/Mathlib 59eeb892, warning-fatal, with hash
+5aa02fdc0ca680896409e632e6826589900bc3c2df32d9baa6e47976d0b8964d before and after replay.
+
+A plain #print opaque-dependency report showed `dist_nonneg'✝` also for the existing bounded-ball
+APIs. This was not misclassified as a new custom axiom: private-artifact checks specifically intended
+to avoid hidden-definition false positives passed for the helper (23 declarations/zero violations)
+and for the two existing bounded-ball modules (105 zero). The private checker documentation explains
+why exported-only reads can show private definitions as axioms. In contrast the stock recursive
+checker was foreground-time-limited at 300s after `audit-import`, with no result. Its short incomplete
+log is preserved separately. The helper is now independently verified for the five stated A goals;
+B's complete inherited skeleton still needs proof, replay and a full scoped receipt.
+Disk at helper proof milestone:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  100G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

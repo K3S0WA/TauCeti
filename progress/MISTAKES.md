@@ -1101,3 +1101,13 @@ Updated: 2026-12-20T17:57:35Z
     construction or its exact formulas. Kind: proof formulation/completeness evidence. Rules 1/16/19:
     replay all non-placeholder terms too; an inventory of sorries and source-checked names alone can
     miss non-goals broken in an inherited skeleton. Keep the failed replay and hashes beside the result.
+183. **Opaque-private API output initially looked like a new foundational axiom.**
+    `#print axioms` on a repaired helper reported `dist_nonneg'✝`. Checking revealed the same output
+    for existing Tau Ceti bounded-ball declarations, not an invented, non-permitted new premise.
+    The pinned fast checker specifically says exported-only data may show hidden definitions as
+    axioms, leading to false positives; private module data must be inspected. Private-artifact
+    checks passed both existing modules and the repaired helper. The slow recursive checker timed out
+    without a verdict and was not substituted by a claimed pass. Keep raw opaque output and the exact
+    checker control together. Kind: verification/instrumentation. Rules 16/19: distinguish compiler
+    opaque/private presentation from new axioms and check the authoritative artifact before rejecting
+    or certifying an axiom result.
