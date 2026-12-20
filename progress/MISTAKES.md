@@ -1120,3 +1120,23 @@ Updated: 2026-12-20T17:57:35Z
     build-driven attempts rather than more silent span splicing. Kind: process/verification workflow.
     Rules 1/16/19: merge declaration-scoped inputs with explicit boundaries, check actual full logs,
     and separate validated helpers, reporter claims and coordinator constructions.
+
+185. **An incomplete A queue was being mistaken for blocked Roadmap A.** Actual canonical label
+    bullets across all three READMEs totalled 122 (31 AL/32 WFS/59 MC), far more than the covered
+    labels and the non-exhaustive `Suggested.lean` inventory. The source extraction was pinned to
+    fresh `origin/main`, all exact target statements/needs/section dependency blocks are now kept,
+    and suffixed/duplicate legacy rows were folded without deleting historical receipts. Kind:
+    scheduling/source inventory. Rule §7 now explicitly requires this comparison before using B.
+186. **The populated `programme` tree and stale library overview nearly produced duplicate work.**
+    Only `tauceti/main` distinguishes upstream declarations from unpublished local proofs, and
+    current Mathlib already supplies AL §2.1.1/§2.1.2 and §7.1.4. Conversely, the inserter file's
+    own TODOs show §2.1.3 and §2.1.4 unfinished, so an overview was not used as coverage evidence.
+    Read the exact theorem bodies and current revision before selecting a target. Kind: ownership/
+    version/source fidelity. Rules 2/13/16/19 and the no-duplicate/no-compatibility-alias checks.
+187. **Initial automated A planning mistook local proofs and a target's own gap for usable inputs.**
+    A draft called §5.2.1 fresh (already supplied by `AlgebraicWFS.IsAccessible`) and simultaneously
+    put AL §2.1.3's finality proof both in its prerequisites and its goal. Validators caught the
+    bookkeeping before final output. Final states separate local verification, current public
+    coverage, no-stacking on unmerged prerequisites, and a genuinely ready independent target.
+    Kind: scheduling/evidence. Rules 2/16/19: check semantic inputs, not empty queues or string
+    matches alone. Preserve the original notes rather than repairing them away in migration.

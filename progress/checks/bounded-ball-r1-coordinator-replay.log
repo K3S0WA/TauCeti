@@ -1,0 +1,10 @@
+Coordinator replay start: 2026-12-20T20:43:40Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  211G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+8c8c4cd45d16f3a6952a18b07dc3cbf4937a41ea9d7a6adc68c70d6a8e900e3b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m1/BoundedBallExterior.lean
+8c8c4cd45d16f3a6952a18b07dc3cbf4937a41ea9d7a6adc68c70d6a8e900e3b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-gt-bounded-bicollar/TauCeti/Geometry/Manifold/Boundary/BoundedBallExterior.lean
+Coordinator replay finished: 2026-12-20T20:43:50Z
+8c8c4cd45d16f3a6952a18b07dc3cbf4937a41ea9d7a6adc68c70d6a8e900e3b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smxw9il3b/m1/BoundedBallExterior.lean
+8c8c4cd45d16f3a6952a18b07dc3cbf4937a41ea9d7a6adc68c70d6a8e900e3b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-gt-bounded-bicollar/TauCeti/Geometry/Manifold/Boundary/BoundedBallExterior.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  211G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -1,0 +1,14 @@
+verify ac9ec349327a against TauCetiProject/TauCeti main c56d11703a4e: 1 changed file(s); toolchain leanprover/lean4:v4.38.0-rc1, Mathlib 59eeb892afd0
+  cache-mathlib: PASS in 6s
+  cache-tauceti: PASS in 9s
+  build: PASS in 46s
+  test: PASS in 40s
+    scope: scoped: against c56d11703a4ecee25d7a6158511799381da786a6
+    local-axioms: TauCeti.Geometry.Manifold.Boundary.BoundedBallExterior: checked 93 compiled declaration(s)
+    local-axioms: checked 1 changed module(s), 93 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 77852 TauCeti module(s) opt into the module system.
+  lint: PASS in 196s
+    scope: scoped: against c56d11703a4ecee25d7a6158511799381da786a6
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/ac9ec349327a-20261220T203923-h9yfaf2w/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.

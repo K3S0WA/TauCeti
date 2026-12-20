@@ -1,0 +1,71 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-gt-bounded-bicollar",
+ "head": "ac9ec349327a44d6553a5fe059b59b4a19ed129b",
+ "dirty": false,
+ "base": "c56d11703a4ecee25d7a6158511799381da786a6",
+ "files": [
+  "TauCeti/Geometry/Manifold/Boundary/BoundedBallExterior.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.38.0-rc1",
+ "mathlib": "59eeb892afd065d2c2235b764388c2ea2f47e00b",
+ "tauceti_tools_main": "123129d1b2a6b975405f2b74dc64647e201b2d68",
+ "started": "2026-12-20T20:39:24Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 6,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/ac9ec349327a-20261220T203923-h9yfaf2w/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 9,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/ac9ec349327a-20261220T203923-h9yfaf2w/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": true,
+   "rc": 0,
+   "seconds": 46,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/ac9ec349327a-20261220T203923-h9yfaf2w/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": true,
+   "rc": 0,
+   "seconds": 40,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/ac9ec349327a-20261220T203923-h9yfaf2w/test.log",
+   "notes": [
+    "scope: scoped: against c56d11703a4ecee25d7a6158511799381da786a6",
+    "local-axioms: TauCeti.Geometry.Manifold.Boundary.BoundedBallExterior: checked 93 compiled declaration(s)",
+    "local-axioms: checked 1 changed module(s), 93 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.",
+    "module-system: all 77852 TauCeti module(s) opt into the module system."
+   ]
+  },
+  {
+   "step": "lint",
+   "ok": true,
+   "rc": 0,
+   "seconds": 196,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/ac9ec349327a-20261220T203923-h9yfaf2w/lint.log",
+   "notes": [
+    "scope: scoped: against c56d11703a4ecee25d7a6158511799381da786a6",
+    "local-sources: PASS"
+   ]
+  }
+ ],
+ "ok": true,
+ "finished": "2026-12-20T20:44:21Z",
+ "complete": true
+}

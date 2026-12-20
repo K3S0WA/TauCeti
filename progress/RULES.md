@@ -167,3 +167,8 @@ For smooth manifolds with boundary, apply Rule 1 as soon as the mathematics is c
 coercions or model-with-corners goals resist. Change the formulation and look for the existing Tau
 Ceti API, for example `TauCeti.IsProductCollarChart`, instead of continuing to repair tactics.
 
+Before switching to Roadmap B, compare the queue against every labelled target in all three
+ModelCategoryTheory READMEs (AccessibleLimits, WeakFactorizationSystems, ModelCategories),
+including their Needs and dependency blocks. An incomplete queue is not evidence that Roadmap A is
+finished or blocked. Roadmap B is allowed only when no honest Roadmap A row is ready.
+

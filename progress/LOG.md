@@ -3379,3 +3379,76 @@ work, candidate hash, receipt or SUBMISSIONS entry has been deleted or manufactu
 Disk at first-cache/bounded-proof launch:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  148G   98G  61% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Full Roadmap A inventory and live audit — 2026-12-20T20:46:17Z
+
+Resumed continuing run `smxw9il3b` without stopping/restarting it and without starting more B.
+Canonical TauCetiRoadmap origin/main `7aa8c96fd2d4e625cdb91f1330aeb7e5a8cebf71` was
+fetched explicitly; main is `c56d11703a4ecee25d7a6158511799381da786a6`, on the new pin.
+Extracted all **122/122** actual `**X.Y.Z.**` targets in merge order AccessibleLimits →
+WeakFactorizationSystems → ModelCategories. Exact source text, joined multiline Needs and section
+Dependencies blocks are checked into `checks/modelcategorytheory-a-inventory.md`. The missing
+fallback bug was removed rather than respected, and the previous full long A table including split
+and duplicate rows is preserved in `checks/modelcategorytheory-a-legacy-extract.md`.
+`QUEUE.md` now has 31 AL + 32 WFS + 59 MC canonical rows; its B and later-history bytes are
+byte-identical. Coproduct package evidence is retained separately. New §7 A-completeness rule is
+now in `RULES.md` exactly as requested: incomplete queue is not evidence A is blocked/finished,
+and B is only for no honest ready A row.
+
+Public read-only audit retrieved 14 pages/1,321 open PR metadata entries, four targeted Intention
+searches (only own #7256), and actual file lists for 10 overlapping/plausible PRs. It is
+not falsely claimed as a manual full review of every open PR diff; fresh checks remain required at
+every start. Live #59133 still adds `Presentable/SmallObjectArgument.lean` despite its title.
+Main-only scans, pinned Mathlib sources and expected declaration names were distinguished from
+unpublished local code on `programme`. New public coverage includes the current Mathlib inserter
+presentability instance and pentagon lemma and the small diagram presentability instances, so AL
+§2.1.1, §2.1.2 and §7.1.4 are not queued as fresh duplicates. That inserter file says WIP and
+leaves finality/accessibility TODOs, so AL §2.1.3 is open on available public inputs and §2.1.4
+waits. Queue counts: 10 independent ready, 70 waiting, 8 already supplied publicly, and 34 local
+statement-checked canonical targets. Ready targets cannot depend on locally checked unmerged
+packages; no stacking was introduced. Smith and all previous exclusions remain in force.
+
+Disk at this milestone (read explicitly as required):
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  211G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+Two simulations/checks needed code correction before final output: the initial source extractor
+had a Python indentation error; a queue-generation assertion caught an incorrect self-dependency
+on AL §2.1.3 and correctly reported eight supplied targets. A retry-time PosixPath file-handle
+error affected only scratch bookkeeping after document writes. The final generator was made
+reread-safe against the pre-migration queue and rerun to **validated output**; no proof source was
+changed by those bookkeeping loops. Separate coordinator replay of the live m1 candidate is
+pending; no acceptance or receipt claim has been made from board reports alone.
+
+## GT1.2.01 Direction A accepted after coordinator replay — 2026-12-20T20:52:20Z
+
+`smxw9il3b/m1` submitted exact clean local commit `ac9ec349327a44d6553a5fe059b59b4a19ed129b`
+on base `c56d11703a4e`: one new 758-line bounded-exterior module at SHA-256
+`8c8c4cd45d16f3a6952a18b07dc3cbf4937a41ea9d7a6adc68c70d6a8e900e3b`.
+Re-read the canonical complement/radial paragraph (README 326–340) and the whole source. Its
+bounded map covers `e`'s existing source and proves the exact sphere/annulus/nonnegative-side data;
+`IsBicollar.sideChartedSpace` gives the literal subtype's atlas and ambient interior charts.
+There are no new premises, `sorry`, custom options, or n=1 exclusions. The n=1 consumer checks the
+actual two-point boundary and nonempty Euclidean exterior.
+
+Coordinator warning-fatal source replay `jmxwbcux2` passed (about ten seconds, source hashes
+unchanged before/after). Independently replayed the ordinary-import consumer warning-fatally and
+it also passed. Exact full receipt `ac9ec349327a-20261220T203923-h9yfaf2w` has ok/complete=true,
+dirty=false, six passing local stages, 93 declarations/zero axiom violations, and scoped lint.
+Accepted m1 under Direction A via `ultramath_verdict`; explicitly did not end m2 or start more B.
+Evidence: `checks/bounded-ball-r1-coordinator-review.md`, exact receipt/log and both coordinator
+replays archived beside it. This is local proof/receipt acceptance only: no push/PR/CI/review or
+SUBMISSIONS entry. The original source-only failed drafts and coordinator discarded syntheses were
+not used as candidates or replay successes.
+
+Disk at acceptance:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  211G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+Before possible Direction B cache clearance, inspect the AL-r1 worktree head, clean source hashes,
+full passing receipt and verified 25-branch bundle. Any cleanup is restricted to generated build
+outputs of that receipted worktree; no source, worktree, branch, receipt or protected commit is to
+be deleted. Preserve the selected AL target artifact parts before removal of remaining generated
+outputs and record before/after disk. M2 may not install a second large tree while it would breach
+the space floor; a smaller explicit compiler path or authorized reused tree is still to be chosen
+only after the cleanup check.
