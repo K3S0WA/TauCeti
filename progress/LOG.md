@@ -3704,3 +3704,27 @@ not stack the alternative helper modules or inherit A's receipt for B.
 Disk at final acceptance:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Next A target pin upgrade requires approval — 2026-12-20T23:46:07Z
+
+Finished and archived both accepted AL §2.1.3 proofs and receipts; that swarm ended solved. Before
+starting §2.1.6 (universal property of inserters), duplicated against current upstream and Mathlib:
+no functor/pair universal-property equivalence was found. Public universal-property PR search is
+zero, inserter Intentions are zero, and the two broad recurrent inserter PRs had already been
+file-inspected as unrelated algebraic-geometry/monoidal work. Canonical target text unchanged.
+Fresh upstream advanced 99 commits from the accepted base `c56d11703a4e` to `234714a1a4`, changing
+the pin to **Lean 4.38.0-rc2 / Mathlib 3b556f815b813d7d43e156c4ffc2c07abb413ce0**.
+Private tier contains only 4.38.0-rc1, so an actual current-pin installation would be needed for
+any new candidate verification. I have not started a new target branch, begun any download, or
+cleaned source/output as camouflage for this mismatch. Old-pin target verification at c56d117
+does not imply current-main verification.
+Disk is about 25 GiB free and the regular Tau Ceti caches need ~50–55 GiB. Source commits, all
+receipts and `repo-wip` remain protected. Before new setup, clean only allowed rebuildable outputs
+while retaining target `.olean` parts and all source/worktrees/branches. **Ask the user for explicit
+approval of the matching private installation and that cleanup scope.** Universal-property code
+remains unstarted and §2.1.6 is marked ready pending this operational approval, not mathematically
+complete. Details: `checks/next-target-toolchain-blocker.md`.
+
+Pin-audit disk reading:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
