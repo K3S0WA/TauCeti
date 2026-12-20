@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-20T14:27:39.936706+00:00",
+  "queries": [
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open CoproductSaturation",
+      "count": 0,
+      "items": []
+    },
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open colimMap_mem_of_isIso_of_ne",
+      "count": 0,
+      "items": []
+    },
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open isStableUnderCoproducts_of_isStableUnderTransfiniteComposition",
+      "count": 0,
+      "items": []
+    }
+  ]
+}

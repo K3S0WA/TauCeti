@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-20T09:57:30Z
+Updated: 2026-12-20T14:58:13Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -1068,3 +1068,17 @@ Updated: 2026-12-20T09:57:30Z
     before staging. Normalized only the extra newline and re-ran the full staged check; all source
     hashes and mathematical statuses were unchanged. Kind: process/record integrity. Rules 16/19:
     inspect final file endings as well as substantive edits before committing a state update.
+179. **Launching the first coproduct audit omitted all three numeric limits.** Despite the explicit
+    2/400/720 requirement, `ultramath_start` returned 8 members/100 steps/default time. Stopped
+    `smxvy2iov` immediately without reading or using results, then started correct `smxvy3uyg` at
+    exactly two Kimi/max members, 400 steps, 720 minutes. Kind: process/configuration. Rules 16/19:
+    supply all three numeric arguments on every swarm call and inspect returned limits before using
+    artifacts; do not confuse a corrected launch with evidence about a rejected proof formulation.
+180. **A roadmap path omitted its `TauCetiRoadmap/` prefix.** The accepted m2 report described the
+    roadmap as `GeometricTopology/README.md`; the source actually retrieved and audited is
+    `TauCetiRoadmap/GeometricTopology/README.md` at the stated commit. An initial coordinator raw
+    fetch and a local clone reproduced that path error before the corrected file was read. The
+    mathematical lines, 11 remaining obligations and source hashes were recorded unchanged. Keep
+    accepted source/report hashes stable; correct the path in this record rather than silently
+    replacing frozen evidence. Kind: process/reference. Rules 16/19: verify complete source paths
+    and report corrections separately from mathematical fidelity.

@@ -2945,3 +2945,61 @@ removed; shared caches/toolchain and all local branch refs remain intact, includ
 owner's repo-wip. This now leaves ample space for any *later authorized* suitable toolchain. No code
 branch has appeared: AL and Quillen candidates still require exact-public-reference confirmation,
 cannot be listed as published and do not imply CI/merge.
+
+## Independent CoproductSaturation audit started — 2026-12-20T14:18:22Z
+
+Fresh implementation work on the bounded-ball audit was not begun until after m1's source-only
+eligibility/atlas report had been read and accepted on its exact hash (0bd5e011…; plan 5cb075d8…).
+The construction glues literal interior minus embedded sphere and shifted-radius annulus using
+`chartedSpaceOfIsOpenEmbedding`, with source radius `1+s`, so `1 ≤ r < 1+δ`, and no invented ambient
+extension of bounded e. It explicitly identifies mixed-overlap positive radius, smooth inverse lift,
+preferred-chart atlas, and manifold-boundary conditions, including the two-point sphere for n=1.
+Both specializations `𝓡 n` and explicit bundled bounded source must be preserved in later code. P6
+and P8 are still outstanding mathematical/engineering obligations, not accepted proof terms. Current
+#285 holds are being kept separate; no general collar, isotopy or full-boundary glue is part of this
+research. #55037/#54055 differ by actual files and topic.
+
+Next independent A work does not reenter that blocked Smith package. Its generic coproduct stability
+helper has direct imports only Mathlib transfinite composition, eventually-constant and cardinal
+order, with no Tau Ceti dependencies, hence no #59133 conflict and no supplied open-PR duplicate.
+Upstream path `TauCeti/CategoryTheory/MorphismProperty/CoproductSaturation.lean` is absent. Current
+live PR queries for its main file/distinguished generator/stability names returned zero. Exactly one
+canonical 227-line historical source exists at f62 (sha bbd7fafd…) and current program's identical
+bytes, not as an upstream copy. The new package must preserve its full arrow/component construction,
+WithTop stage, pushout and endpoint formulas rather than cutting it to a wrapper.
+
+The matching Lean 4.38.0-rc1 setup is still not authorized; a first attempted audit launch omitted
+all numeric fields and returned 8 members/100 steps. `smxvy2iov` was stopped immediately without
+using any output or verdict, and `smxvy3uyg` now correctly runs two Kimi/max members, 400 steps and
+720 minutes. See MISTAKES 179. One member audits proof/API preservation; one audits donor ownership,
+class-instance safety and review rules. Any later canonical branch still needs explicit matching
+setup, a clean TauCeti-only commit, full verifier with allowed axioms, Q1–Q5 and public ref validation.
+No part of that verification/publication is inferred from source presence. Old Quillen r1 and AL
+receipts are already verified at their exact older base, while actual public branch/object 404 blockers
+persist separately. Their retired worktrees are removed after exact public receipt confirmation; 159
+GiB remains free for eventual authorized setup. No further dependent toolchain is installed.
+
+## Bounded-ball plans accepted; branch publication remains unavailable — 2026-12-20T14:58:13Z
+
+The two `smxvwansj` directions are accepted only as source-supported constructions. The preferred m2
+report has SHA-256 `fcdbe3e3b81b7c754c2d840328fbc60e609b5da34d300e1a5fdfbddeeca8ce0b`; its direct
+draft is `ccc0515151d3a821008160d0c49c2980a0a4813cdcc4d636f5d160ec6ea21b12`. The composition
+`e ∘ univBallToOpenBall 0 hR ∘ sphereBicollar id a` with `a=(sqrt(R^2-1))⁻¹` preserves the bounded
+source and gives the literal exterior, sphere zero slice and `1≤r<R` annulus. The side-atlas API
+handles all four overlap cases. The matching radial algebra was independently checked symbolically;
+no Lean 4.38 elaboration occurred. There remain 11 named algebra/set obligations, so this is not a
+proof, receipt or branch. The exact roadmap path is `TauCetiRoadmap/GeometricTopology/README.md`,
+as independently retrieved; its prefix was omitted from the m2 report's text (MISTAKES 180).
+
+`smxvy3uyg/m1` has been accepted for source preservation only. Its exact historical
+CoproductSaturation source remains hash `bbd7fafddaabc904cb3dce9fe1369151e59eb2f9dc5d6262a75cb0b29d5dfce4`,
+227 lines, with its complete distinguished-coordinate/pushout/WithTop/endpoint argument unchanged.
+The separate ownership and safe-instance audit is still active. No canonical candidate or branch was
+created, and matching 4.38 elaboration, axioms and downstream synthesis remain unknown.
+
+Direct public GitHub refs at the tool-timeout follow-ups confirm that `pr/quillen-adjunctions-r1`
+and `pr/accessibility-completeness` both still return 404. The unchanged exact-head publication attempts
+timed out; no local candidate/history/receipt was changed and neither branch was added to SUBMISSIONS.
+The actual public programme ref remains `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`; fork main remains
+`8da081f38942c3b2b4930ac863f772106d6ef9d8`. Fresh upstream main is still `352ad0f9ef…` and #59133 is
+still open. No Smith workaround, PR, issue, comment, toolchain installation or 4.37-as-4.38 replay was used.
