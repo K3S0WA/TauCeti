@@ -12,13 +12,20 @@ proof work**. Plan each piece as its own contribution with its own needed helper
 one planned contribution depend on another unmerged contribution. Track these size and dependency
 bounds during theorem design and integration; they are not merely packaging checks at the end.
 
-## Disk-space gate before every build
+## Disk-space gate before every build, replay and verifier
 
-- Before every build (`lake build`, direct `lean`, `lake env lean`, or the scoped verifier), run
-  `df -h` on the workspace and ensure at least 10 GiB are free. Record the reading in `progress/LOG.md`.
-- If space is short, stop the build before starting it and clean only completed replay/staging
-  outputs and redundant worktrees. Never delete the Mathlib toolchain cache or preserve-needed Tau
-  Ceti build caches merely to free disk space. Verify the cleanup afterward with a second `df -h`.
+- Before every build, replay or verifier run, run `df -h` on the workspace and record the actual
+  reading in `progress/LOG.md`. At least **60 GiB must be free**. If space is below 60 GiB, stop
+  before starting the run, clean up first and aim for **100 GiB free**; if non-destructive cleanup
+  cannot reach 60 GiB, do not build.
+- Clean only completed replay/staging outputs and redundant worktrees. **Never delete the shared
+  Mathlib cache, the shared Tau Ceti build cache, or the pinned toolchain to free space.**
+- Right after a run's receipt or accepted replay is pushed, delete that run's worktree, staging
+  directory and its own `.lake/build` outputs. Preserve the branches, commits, hashes and receipts,
+  but do not retain redundant worktree/workspace data. Do not delete a worktree merely because it
+  is code-complete while its receipt is unpublished, and do not delete live run artifacts.
+- Verify every cleanup afterward with a second `df -h`. Record when a disk-full stall began (the
+  first failing command) and when work resumed in `progress/LOG.md`.
 
 # Stage 2 programme rules
 
@@ -77,7 +84,7 @@ TauCetiRoadmap issue **#7256** is this programme's own claim, made by **K3S0WA**
 ownership confirmation, not a collision. Other people's claims and implementations must still be
 checked normally before selecting a target.
 
-## 6. Review lessons from recognition rounds 1 and 2
+## 6. Review lessons from recognition rounds 1 and 2, and Quillen round 1
 
 1. **Never repeat a proof.** If two declarations need the same argument, state it once as a lemma.
 2. **Do not add a public lemma that only rewrites with one Mathlib lemma** (for example
@@ -88,8 +95,33 @@ checked normally before selecting a target.
    Do not rename these to `rlp_llp`.
 6. **Expose named data, then derive existence.** Docstrings state every required hypothesis and every
    proved conclusion; explain proof steps and never advertise an unproved converse or generalization.
+7. **Class conclusions are instances.** A result whose conclusion is a class (`IsLeftQuillen F`,
+   `adj.IsQuillen`, `Cofibration f`, …) is an `instance` with instance-implicit hypotheses
+   (`[IsLeftQuillen F]`), not a lemma taking the class as an explicit argument. Watch for loops;
+   keep a lemma only where an instance cannot fire.
+8. **State the general fact once and derive special cases.** A functor-level fact (identity,
+   composite, opposite) is its own declaration, not proved inline inside an adjunction-level proof.
+   Prove each lemma under the weakest hypotheses it uses (for example weak factorization systems,
+   not full model categories).
+9. **No anonymous `example` in library files.** Reviewers treat it as dead code or a duplicate.
+10. **Namespaces allow dot notation.** A lemma whose first explicit argument is `adj : F ⊣ G` lives
+    in `CategoryTheory.Adjunction`; one about a functor `F` in `CategoryTheory.Functor` (unless the
+    roadmap's Suggested.lean fixes the name).
+11. **Start docstrings with the claim.** For example, "If `adj` is Quillen, then … is Quillen",
+    rather than starting with a description of the objects.
+12. **Cover parallel and dual constructions.** When Mathlib has `Over`/`Under`,
+    `postAdjunctionLeft`/`Right`, pushout/pullback counterparts, cover all of them or explain in
+    the docstring why a counterpart is not included.
+13. **Use the mathematical API instead of bare definitional unfolding.** This strengthens §3's
+    Unfolding rule: do not close goals by bare definitional equality (`exact h` across a definition)
+    when Mathlib has `_def`/`_eq`/`_iff` lemmas for it; rewrite with them. A comment alone is not
+    accepted for this pattern.
+14. **Every PR needs the complete Quality pass.** Q1 checks Mathlib duplicates; Q2 Tau Ceti
+    duplicates on main and in open PRs; Q3 hypotheses with counterexamples; Q4 section variables;
+    Q5 proofs of at most 50 lines. Each line starts `changed`, `checked`, `declined` or `n/a`.
+    Write the full block into `progress/checks/` next to the branch's receipt.
 
-Check every proposed `pr/` branch against these rules **before** adding it to
+Check every proposed `pr/` branch against all fourteen rules above **before** adding it to
 `progress/SUBMISSIONS.md`. Already-listed branches remain immutable, including after this checklist
 is strengthened, unless `claude-notes/NOTES.md` explicitly requests a change. Findings against them
 must be reported, not silently patched. For the generic `T.rlp.llp`/`T.rlp` result, keep exactly one

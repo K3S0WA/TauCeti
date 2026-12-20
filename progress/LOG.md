@@ -2639,3 +2639,41 @@ newest main's future Smith requirement. `smxvqw3u7` is running two Kimi/max memb
 and 720 minutes: one on identity/composite/opposite and shared WFS lemmas; one on Over/Under
 closures. No member result has been accepted, no canonical edit or receipt exists yet, and no
 public action followed this branch creation.
+
+## Primary second note: disk/review rules and exact recovery interval — 2026-12-20T11:21:19Z
+
+Fetched `claude-notes` exact commit `b27dbc03c80844faff533c2c1387b663514d2723` and applied its
+second-note A/B instructions to `progress/RULES.md`. Every build, replay and verifier now requires a
+logged `df -h` and at least **60 GiB free**. Below that, clean first and aim for **100 GiB**, never
+removing shared caches or live outputs. Published-receipt worktrees/staging/output cleanup follows
+verified publication, not just local proof completion. Current reading before editing: **96 GB**,
+above the new gate; no cleanup was needed and nothing was deleted. A second reading will always
+accompany any subsequent cleanup.
+
+Disk-stall time evidence: the first failed scoped verification command was launched at
+**2026-12-20T00:01:56Z**, the recorded timestamp in its run directory
+`2133084d0fb1-20261220T000156-28twhxht`. That invocation's `lake build --iofail` step repeatedly
+reported `No space left on device (os error 28)` while running the pinned `leantar`; its `build.log`
+was last written at **00:04:20Z**, and `receipt.tmp` is zero bytes, last written at **00:04:21Z**.
+It never produced a valid receipt. This distinguishes the command's recorded start from the
+surviving error-log write time rather than inventing a finer-grained error timestamp. Space was
+then 29 MB free (28.5 MB in the contemporaneous human report).
+
+Work resumed after cleanup at **2026-12-20T09:50:58Z**, the first surviving post-recovery scoped
+verifier run (`2133084d0fb1-20261220T095058-k1x_zv2g`). Space was then 97 GB. Both cache steps
+passed, but its build hit the later distinct trace-replay problem. Direct diagnostic work began
+at **09:57:23.419Z** in job `jmxvo9q94` (its actual log contains 97 GB).
+That distinction—the resumed 09:50:58 verifier versus subsequent 09:57 diagnostic work—is kept
+explicit. Cleanup had already restored 131 GB, with 97 GB at resumed work; no shared cache or
+pinned toolchain had been removed. The successful later refresh and receipt at 10:41:18Z belong
+to the separate mathematical-verification recovery and are not misrecorded as the stall's start.
+
+The eight new Quillen review lessons are now Section 6, rules 7–14 of `RULES.md`, alongside the
+previous six. The new taxonomy is class-valued results as safe instances, general-once/weakest-
+hypothesis proofs, no anonymous examples, namespace/dot-notation placement, claim-first docs,
+dual-cover or documented omission, real `_def`/`_eq`/`_iff` APIs rather than bare definitional
+equality, and a complete Q1–Q5 file next to every PR receipt. These rules apply to every future
+proposed `pr/` branch before listing, not to a silent revision of an immutable already-listed
+branch. Current Quillen member work is not yet accepted; its canonical revision and full quality
+receipt remain under construction on a distinct branch. See
+`checks/claude-notes-2026-12-20-second.md`. No PR, issue or comment was opened.
