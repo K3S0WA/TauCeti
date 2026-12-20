@@ -1,0 +1,27 @@
+# Completed 4.38 build-output cleanup
+
+UTC: 2026-12-20T17:00:57Z
+
+Both source worktrees/branch refs remain checked out and clean. No git worktree, branch or commit was deleted.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-r1-4.38/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-r1-4.38/.lake/packages/Cli/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-r1-4.38/.lake/packages/LeanSearchClient/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-r1-4.38/.lake/packages/Qq/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-r1-4.38/.lake/packages/aesop/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-r1-4.38/.lake/packages/batteries/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-r1-4.38/.lake/packages/importGraph/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-r1-4.38/.lake/packages/mathlib/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-r1-4.38/.lake/packages/plausible/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-r1-4.38/.lake/packages/proofwidgets/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-coproduct-saturation/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-coproduct-saturation/.lake/packages/Cli/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-coproduct-saturation/.lake/packages/LeanSearchClient/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-coproduct-saturation/.lake/packages/Qq/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-coproduct-saturation/.lake/packages/aesop/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-coproduct-saturation/.lake/packages/batteries/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-coproduct-saturation/.lake/packages/importGraph/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-coproduct-saturation/.lake/packages/mathlib/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-coproduct-saturation/.lake/packages/plausible/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-coproduct-saturation/.lake/packages/proofwidgets/.lake/build
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G   81G  165G  33% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

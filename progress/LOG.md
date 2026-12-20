@@ -3157,3 +3157,9 @@ Work on the queue continues as instructed, without deleting either unpublished w
 Disk at coproduct receipt/push milestone:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  204G   42G  84% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+[2026-12-20T16:59:59Z] Before completed-receipt build-output cleanup:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  204G   42G  84% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G   81G  165G  33% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
