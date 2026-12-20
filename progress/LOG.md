@@ -3662,3 +3662,18 @@ connector-local branch listings.
 Disk at accepted receipt and cache clearance:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Cofinality first authorized compile needs repair — 2026-12-20T23:03:38Z
+
+After accepting the direct inserter proof, gave m2 cache clearance explicitly in its verdict-visible
+coordinator record. m2 is still active but its first compile of the independent 244-line draft,
+`0acad09065a085a468108bfe3a272c516a74fe5c6cc6b1791b2f6ed4de34d161`, returned replay_rc=1
+with projection coercions, composition equalities, invocation-order and parser issues. See
+`.ultramath/smxwd8rbz/m2/.scratch/authorized-replay-1.log`. These are real compile failures,
+not an accepted alternate construction and not a counterexample to the direct theorem. No candidate
+is awaiting a new coordinator verdict. m1's `f551c70c98bd…` source and the fresh full receipt
+`f551c70c98bd-20261220T225343-nt2a1ms3` remain clean, and no second cache has been installed.
+The current AL run has not been stopped for publication attempts or any other work.
+Disk at this milestone:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
