@@ -292,3 +292,50 @@ not a HELP request for a better proof or a statement change. The mathematical ta
 A later normal push attempt, after successful programme publication had rechecked the transport, also timed out; public API still reported no branch. Total attempts at that checkpoint: five. No source or remote claim was changed.
 
 Update 2026-12-19T12:05Z: a connector status list showed the exact expected algebra head, but a targeted public ref and authenticated fetch reported absence. One ordinary push of exactly the same head, made after those absence checks, returned a sixth timeout; public ref still returned 404. This is a stale-list/transport inconsistency, not confirmation of publication. The receipt, branch and local proof head are unchanged. See `checks/wfs-5.1.4-progress-checkpoint.md`; no force, source mutation or alternate credentials route was used.
+
+## Resource/publication blocker for AL §7.1.3 and Quillen review r1 — 2026-12-20T12:21:46Z
+
+**This is an operational checkpoint, not a mathematical proof failure.** Both exact scoped candidates
+are locally verified. AL §7.1.3 has complete receipt `2133084d0fb1-20261220T103338-mvssftsj`:
+`2133084d0fb1198ece4d711aef24b274d54258bb`, 12 declarations and zero axiom violations. Quillen r1
+has complete receipt `7969d70ba4da-20261220T114615-7jt998i7`:
+`7969d70ba4da12eca66b55b026689aa13b3967ab`, 65 declarations and zero axiom violations.
+Their 31 affected Quillen declarations' permitted-axiom ordinary-import replay also passes.
+
+Current blocker is **37 GB free**, below the binding 60 GiB minimum from `claude-notes` commit
+`b27dbc03c80844faff533c2c1387b663514d2723`, whose section "2026-12-20 (second note)" is applied in
+`progress/RULES.md`. No direct Lean, focused replay, Lake build or complete verifier is permitted
+before cleanup. These two worktrees are clean at the fixed heads above. Their code receipts were
+attempted through ordinary `github_push` publications but returned `github_unavailable: the
+platform's git did not finish in time`; targeted public branch APIs still return 404. It must not
+be inferred from connector branch lists that they are published. Local `programme` evidence reaches
+`a5d883caed03b6c3e5e8d7a17b15bb58ab3e806b`, but actual public `programme` remains
+`5b69d065ad82b98893c061ed5567f3d437b2d26b`; no local evidence is hidden by this distinction.
+
+The connected fork's public default `main` is `8da081f38942c3b2b4930ac863f772106d6ef9d8`, an
+ancestor **4,106 commits** behind actual upstream `cb243b0c74016b297981504d752af9e54cb37fe4`, so a
+fast-forward update is available without divergent fork commits. The documented recovery action is
+for a person with fork write access to choose **Sync fork → Update branch** on GitHub's web UI:
+https://docs.github.com/en/pull-requests/how-tos/work-with-forks/syncing-a-fork. That updates the
+fork's main fast-forward and is not a rewrite of any `pr/` branch. No force, credential change,
+shell credential fallback, branch rename, source reset or mutation is an approved substitute.
+A successful ordinary branch confirmation is required before subsequent transport is trusted.
+
+Under the new lifecycle, immediately after the run's receipt/accepted replay is publicly pushed,
+remove its redundant worktree, staging directory and own `.lake/build` outputs (preserving exact
+branch commits and receipts). **Never** delete shared Mathlib caches, the shared Tau Ceti build
+cache or the pinned toolchain. Check that no active member uses those artifacts, and record the
+second `df -h`. At 12:21:46Z there is no large eligible such worktree with confirmed publication;
+therefore this blocker cannot honestly be described as resolved by routine post-push cleanup.
+Restoring connector publication or explicit different instructions from Luuk/Claude is required to
+release the redundant completed worktrees if an actual receipt cannot be pushed.
+
+Recovery requires: actual public ref at the intended unchanged head; published matching receipt and
+SUBMISSIONS eligibility including complete Q1–Q5; cleanup of that completed worktree/outputs;
+second disk reading ≥60 GiB (new builds should aim toward 100 GiB after cleanup). Only then may
+compilation resume. Q1/Q2/Q4/Q5 of Quillen r1 are already reviewed. Its Q3 counterexample analysis
+is source-only in `smxvsyum0`; Smith package measurements/API audit is source-only in `smxvtdckd`.
+These analyses proceed without Lean or changes to existing verified branches. The Smith target
+still needs explicit appropriate new-pin setup: actual upstream cb243b0c740 pins Lean 4.38.0-rc1
+and Mathlib 59eeb892afd065d2; only 4.37.0 is installed. There is no claim of completed Smith
+compilation or receipt. No PR, issue, comment, or upstream CI result follows from this entry.

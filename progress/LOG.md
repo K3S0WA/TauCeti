@@ -2741,3 +2741,25 @@ transport success is inferred beforehand. Actual public refs will be read before
 a receipt is thereby published, remove that run's worktree/staging/build outputs immediately and
 record the next `df -h` before allowed compilation resumes. For both current worktrees, ordinary
 source-clean checks and canonical source hashes remain unchanged.
+
+## Smith source-only packaging opened beside the Q3 gate — 2026-12-20T12:21:46Z
+
+At current upstream `cb243b0c74016b297981504d752af9e54cb37fe4`, Recognition #61541 and generic
+MorphismProperty/WeakFactorizationSystem are present at their canonical upstream locations. They
+will be imported by a future Smith branch, never copied. Measured proposed scope: remove upstream
+Recognition (153 lines) and the old duplicate SmallObject helper (32), leaving seven modules for
+1,789 additions total: Smith, SolutionSetCondition, Accessible, CoproductSaturation,
+AccessibleColimits, SmallObjectArgument, AccessibleFactorization. Every source stays <1,250 lines
+and below the 3,000 cap, with no stacked PR. This is a Numstat-based draft, not compilation or a
+new receipt.
+
+Exact live PR searches for `exists_modelCategory_of_smith`, CoproductSaturation and
+SmallObject/WeakFactorizationSystem were zero, and the only open ModelCategoryTheory Intention
+was programme-owned #7256. Actual public fork `pr/smith` is absent. These findings do not establish
+new-pin compatibility. The listed toolchains contain only 4.37.0, whereas this base selects
+4.38.0-rc1 and Mathlib 59eeb892afd065d2; the new-pin setup still needs appropriate authorization.
+The 37 GB reading bars all build/direct Lean/cache work independently of setup. `smxvsyum0` handles
+Q3 source-only counterexamples; `smxvtdckd` independently audits Smith dependency ownership and
+new-pin APIs. Both runs use two Kimi/max members, 400 steps/720 minutes, and write no canonical
+source or take public action. Their reports are not yet accepted. HELP.md now records the coupled
+resource/publication blocker, required actual-recovery checks, and post-publication disk cleanup.

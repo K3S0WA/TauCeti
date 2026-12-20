@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-12-20T12:18:02.936429+00:00",
+  "queries": [
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open exists_modelCategory_of_smith",
+      "count": 0,
+      "items": []
+    },
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open CoproductSaturation",
+      "count": 0,
+      "items": []
+    },
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open \"SmallObject/WeakFactorizationSystem\"",
+      "count": 0,
+      "items": []
+    },
+    {
+      "query": "repo:TauCetiProject/TauCetiRoadmap is:issue is:open label:intention ModelCategoryTheory",
+      "count": 1,
+      "items": [
+        {
+          "number": 7256,
+          "title": "[Intention]: ModelCategoryTheory \u2014 Quillen adjunctions, Smith's theorem, accessible weak factorization systems, equifiers and inserters, derived functors (Layer 1)",
+          "html_url": "https://github.com/TauCetiProject/TauCetiRoadmap/issues/7256",
+          "updated_at": "2026-12-18T14:24:29Z",
+          "body": "### Roadmap area\n\nModelCategoryTheory\n\n### Items in scope\n\n**Already formalized, pull requests to follow** (one per section, as small standalone PRs):\n\n- Part ModelCategories: \u00a72.1.1 (left and right Quillen functors, Quillen adjunctions), \u00a72.1.2 (closure of Quillen adjunctions), \u00a74.2.1 (combinatorial model categories), \u00a74.2.2 (Smith's recognition theorem).\n- Part WeakFactorizationSystems: \u00a71.1.1, \u00a72.1.2, \u00a72.1.3, \u00a72.1.4, \u00a73.1.1, \u00a73.1.2, \u00a73.2.1, \u00a73.2.2.\n- Part AccessibleLimits: \u00a71.1.2, \u00a71.1.3, \u00a71.2.1, \u00a71.2.2, \u00a75.1.1, \u00a75.1.2.\n\n**Next, in progress:**\n\n- Part WeakFactorizationSystems: \u00a73.2.3, \u00a73.3.1, \u00a73.3.2, \u00a73.3.3.\n- Part ModelCategories: \u00a71.1.1, \u00a71.1.2, \u00a71.1.3, \u00a71.1.4, \u00a71.2.1, \u00a71.2.2, \u00a71.3.1.\n\n### Notes\n\n- Part ModelCategories \u00a74.1.4 (recognition of cofibrantly generated model categories) is TauCetiProject/TauCeti#61541. Smith's theorem (\u00a74.2.2) and \u00a74.2.1 depend on it and will be submitted after it lands.\n- WeakFactorizationSystems \u00a72.1.3 onwards use the small object argument for locally presentable categories (\u00a72.1.1), which TauCetiProject/TauCeti#59133 provides. They will be submitted after that PR lands; \u00a72.1.1 itself is not claimed here.\n- Draft work is on the `programme` branch of https://github.com/K3S0WA/TauCeti.\n- Parts of this claim will be released as soon as it turns out we cannot finish them.\n\nWritten by Claude Opus 5.5 at the direction of Luuk Stehouwer.\n"
+        }
+      ]
+    }
+  ]
+}

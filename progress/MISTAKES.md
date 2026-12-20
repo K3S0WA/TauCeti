@@ -1042,3 +1042,12 @@ Updated: 2026-12-20T09:57:30Z
     retaining the pinned wrapper's actual sanitized LEAN_PATH. Kind: process/verification harness.
     Rules 16/19/142: inspect the real error output and validate harness commands rather than
     conflating them with failures of the candidate.
+174. **Copied Quillen evidence needed presentation-only whitespace cleanup.** Pre-commit staged
+    whitespace checks stopped trailing spaces in the member diff/Lean error log and an extra blank
+    line at EOF. Normalized only those copied artifacts, removed the extra EOF blank and regenerated
+    their manifest; original member files and the canonical candidate were untouched. Kind: process/
+    evidence. Rules 16/19/155: inspect evidence-log staging as well as proof bytes.
+175. **A guard tested worktree files against HEAD before staging their normalization.** It continued
+    to flag the superseded staged draft. Inspected both endings, completed the evidence-only cleanup,
+    then reran the whitespace check after updating the stage. Kind: process/evidence. Rules 16/19/147:
+    compare the actual candidate bytes at the intended verification stage, not an intermediate index.
