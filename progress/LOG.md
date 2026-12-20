@@ -2907,3 +2907,41 @@ The external publication-transport issue persists for code branches; successful 
 publication through programme did not prove those pushes worked. This disk-resource aspect of the
 HELP entry is resolved only after the explicit cleanup verification above. Ownership blocker #59133,
 the missing 4.38.0-rc1 setup, and pending public candidate refs still constrain subsequent work.
+
+## GT1.2.01 fallback audit opened only after fresh scope checks — 2026-12-20T13:37:11Z
+
+The latest Smith source-only audit founded no conflict with its theorem, but its proposed bundle is
+blocked by live #59133's exact small-object bridge at the same canonical path. That finding is
+accepted at both report hashes. Future upstream-base choices must use the 747+988 two-package or
+1,735 joint conditional scope only after that bridge is already on main. No pr/smith branch exists.
+
+A fallback B audit was selected only after fetching latest Tau Ceti `352ad0f9ef3c…` and Roadmap
+`499e97f3ed36aa4a…`. The exact bounded-ball source/radial statement still exists at GeometricTopology
+README lines 324–351. #285 is still open with `administrative-hold` for Layer 1 gluing, global
+smooth collars/collar-specific prerequisites and full-boundary gluing. Its claim expiry/reclaim
+comments do not cancel the separate binding label. Do not construct those held results. The bounded
+ball complement with boundary/radial chart is not being recast as a general collar existence theorem,
+full-boundary glue or topological/smooth isotopy.
+
+Current open PR query results returned zero for `ballExterior`, embedded ball and radial collar.
+#55037 changes Homeomorph/Isotopy only and explicitly disavows smooth collar material; #54055 changes
+surgery reparametrization, not this wrapper. On actual upstream, BallExterior is generic
+map-from-full-inner-product-space outer-ball machinery and DiscComplement removes two half discs.
+Neither is a literal wrapper accepting the roadmap's bounded `e` on an open radius-(1+δ) ball and
+providing its image-sphere radial manifold atlas. A source-supported reuse or explicit bounded-cover
+construction will distinguish what genuinely remains. New `contMDiffAt_invFun_comp` could support
+smooth inverse lifts on overlap charts, not replace the target with a set-only assertion.
+
+The current main still pins 4.38.0-rc1 and Mathlib 59eeb892. Only 4.37.0 is installed, so `smxvwansj`
+is strictly source/draft analysis with two Kimi/max members, 400 steps/720m: one restricted
+sphere-bicollar approach, one explicit bounded manifold-cover atlas. No branch, Intention, PR, issue,
+comment, canonical code or Lean command was started by this audit. Cleanup is now complete with 159
+GiB free; that is independent of permission to install the new toolchain.
+
+The ordinary `programme` push of its previous receipts succeeded (`c70e5c16b6`), and exact raw bodies
+there confirm Quillen/AL receipts. The subsequent documentation-only push timed out, while its public
+ref is still c70e5c16. The matching two completed worktrees and dedicated staging data have been
+removed; shared caches/toolchain and all local branch refs remain intact, including the separate
+owner's repo-wip. This now leaves ample space for any *later authorized* suitable toolchain. No code
+branch has appeared: AL and Quillen candidates still require exact-public-reference confirmation,
+cannot be listed as published and do not imply CI/merge.
