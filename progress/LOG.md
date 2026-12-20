@@ -2619,3 +2619,23 @@ Recognition #61541 at `77fb97aa…` but also new pins Lean 4.38.0-rc1 and Mathli
 A future `pr/smith` must preserve the newest base and cannot reuse the 4.37.0 AL receipt. The
 pre-existing Quillen 4.37 review-revision is separate and does not modify this AL branch or its
 receipt. No background computation is active after successful job `jmxvpkcll`.
+
+## Publication checkpoint and separate Quillen revision started — 2026-12-20T11:18:38Z
+
+The AL receipt, diagnostic, queue update and failure evidence are committed locally as
+`e623b720c8f5ff3458d7ecd413a891620a37eefc`. One ordinary attempt to publish that exact
+new checkpoint on `programme` also timed out. The current public `programme` read at this checkpoint
+is `5b69d065ad82b98893c061ed5567f3d437b2d26b`. There is no publication claim for that local checkpoint or for the AL candidate;
+the candidate is deliberately not entered in SUBMISSIONS, and no force or alternate transport
+has been used. An initially mistyped duplicated commit argument was rejected before any push
+operation; the actual full hash was then obtained by `git rev-parse programme`.
+
+Quillen review revision has now started separately. New clean local worktree
+`../verify-quillen-adjunctions-r1`, branch `pr/quillen-adjunctions-r1`, remains exactly at
+`54d9c065e3226fc4cc60248571f1b9e342a422e4` over `7c1dc625ec854d7320fc94edbe033635cfcdffe3`.
+Only `TauCeti/AlgebraicTopology/ModelCategory/Quillen.lean` differs from that review base.
+Old `pr/quillen-adjunctions` is untouched. The new worktree uses Lean 4.37.0, independently of
+newest main's future Smith requirement. `smxvqw3u7` is running two Kimi/max members, 400 steps
+and 720 minutes: one on identity/composite/opposite and shared WFS lemmas; one on Over/Under
+closures. No member result has been accepted, no canonical edit or receipt exists yet, and no
+public action followed this branch creation.

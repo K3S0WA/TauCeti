@@ -1019,3 +1019,9 @@ Updated: 2026-12-20T09:57:30Z
     caches or editing traces; the literal targeted `--iofail` build then passed. Kind: process/cache
     provenance. Rules 16/19: distinguish compiled outputs from their logs, consult exact cache-skip
     code and test the actual strict build after a documented refresh.
+170. **A programme push used a duplicated hand-entered hash.** The connector rejected the
+    non-40-character argument before any push operation. Re-read the actual id with
+    `git rev-parse programme`; the subsequent ordinary push reached the transport attempt and
+    timed out, with the actual public branch checked separately. Kind: process/record integrity.
+    Rules 16/19/42: derive and length-check exact refs command-wise rather than concatenating
+    abbreviated and full hashes from prior tool output.
