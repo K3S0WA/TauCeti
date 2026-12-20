@@ -96,6 +96,12 @@ under the unavailable 4.38.0-rc1 toolchain. All canonical replay/verifier checks
 6. Only after successful public branch/receipt confirmation list `pr/smith` with its receipt; then
    apply the second-note post-push worktree/output cleanup and a second df measurement.
 
-The ownership and API/analysis reports in live `smxvtdckd` are being reviewed separately; this
-record is the coordinator's independently verified assessment of the reported collision and first
-review defects, not acceptance of a completed package or publication.
+The two source-only reports in `smxvtdckd` have been accepted as audits (not as submissions): exact
+measured report hashes are `6ae55861eba2ed78e87a49cd246072038ec448a54feddcbf0776caf6e85dca04` and
+`b2b7790e905c26bb87716942a6bad61724e7bab12e1c982c337a156a8e77f912`. The coordinator directly
+recomputed every baseline SHA-256 listed in them, the git blob hashes, the 747+988 = 1,735 conditional
+additions, the PR-head small-object module, the public constructor/elimination API, all three class
+conclusions of the packaging analysis, and their two counterexamples. They accurately identify the
+lack of a current unstacked route and bound all unexecuted new-pin/final-quality checks. Originals
+are in `smith-review/` with a regenerated manifest. No completed Smith branch or receipt follows from
+this audit.

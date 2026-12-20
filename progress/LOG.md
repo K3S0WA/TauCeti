@@ -2832,3 +2832,38 @@ free space is 37 GB and old 4.37.0 is sole installed toolchain. Branch pr/smith 
 nothing is added to SUBMISSIONS. Corrected help/update: `checks/smith-rebase-audit.md` and
 `smith-pr59133-files.json`; process lesson MISTAKES 176. No further code or publication action
 was taken beyond this read-only evidence and independent audit.
+
+## Both Smith source-only audits accepted; packaging remains blocked — 2026-12-20T12:54:16Z checkpoint update
+
+`smxvtdckd` ended solved with two accepted audits after their full reports, hashes and substantive
+claims were independently checked. Report hashes: `6ae55861eba2ed78e87a49cd246072038ec448a54feddcbf0776caf6e85dca04`
+and `b2b7790e905c26bb87716942a6bad61724e7bab12e1c982c337a156a8e77f912`.
+These are now under `checks/smith-review/` with a manifest. Seven original module SHA-256 hashes and
+main Recognition blob hashes match the reports and the accepted historical f62 source bytes.
+
+The package is blocked, not the mathematics: live #59133 currently adds the exact duplicate
+small-object module. Conditional future split once that PR has landed upstream is a dependency-
+minimal Smith package `Smith`, `SolutionSetCondition`, `CoproductSaturation` at 747 lines, versus an
+independent accessible-WFS package `Accessible`, `AccessibleColimits`, `AccessibleFactorization` at
+988 lines. Both can be independent by sharing the then-upstream small-object module. Joint scope 1,735
+is possible but is not the default Smith proof-minimal description. Upstream Recognition and
+MorphismProperty/WeakFactorizationSystem remain the sole owners, never duplicated by a new PR.
+
+Checklist after that ownership change: retarget Accessible to that WFS path; replace the six anonymous
+examples by named positive witnesses, deleting only Accessible's anonymous duplicate of the existing
+named isAccessibleWFS_type_zero witness; move generic colimit declarations to CategoryTheory.Functor;
+specialize the earlier general accessibility lemma instead of repeating its iteration proof; use
+actual `_def`/`_eq`/`_iff` APIs for construction unfolding; then recompute all line caps and exact
+source choices before full Q1–Q5, instance safety checks, new-pin ordinary consumers and complete
+scoped verification. `SmallObject/AccessibleFactorization` is not imported by Smith; its companion
+status must not be misreported as a required ingredient in Smith itself.
+
+The source/read-only new-pin report explicitly bounds its evidence to the old pin's APIs versus new
+pin source changes (191 transitive closure files differ). It is not a compatibility or elaboration
+claim. Pin 4.38.0-rc1 is not installed, free space remains 37 GB, and no branch/published receipt
+was created. All five Smith class equations, SSC public elimination, named construction and source
+premises remain old-pin accepted content; no new hidden accessibility or coproduct premise is
+permitted to mask the #59133 blocker. Ordinary push attempts for other fully verified branches and
+`programme` still time out and exact public candidate refs remain 404; no actual publication or
+post-publication cleanup occurred. The next source-only eligibility check is GT1.2.01 under the B
+fallback queue, with fresh hold/open-PR/local-toolchain checks before any implementation.
