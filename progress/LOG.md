@@ -2574,3 +2574,48 @@ state to permit later claim review. The notes give separate work for `pr/quillen
 Smith after merged upstream #61541, and `pr/accessible-limits` (duplicates/wrappers make its current
 version not submittable); those must not be collapsed into this AL branch. No listed pr branch is
 being changed under the notes.
+[2026-12-20T10:31:43Z] Cache inspection and planned official unpack, candidate 2133084d0fb1198ece4d711aef24b274d54258bb; df gate: /dev/vda4       248G  149G   97G  61% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+[2026-12-20T10:32:10Z] Before official Mathlib cache unpack! and exact targeted lake build --iofail, df gate:
+/dev/vda4       248G  149G   97G  61% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+[2026-12-20T10:32:28Z] Before exact targeted lake build --iofail, df gate:
+/dev/vda4       248G  149G   97G  61% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+[2026-12-20T10:33:05Z] Before COMPLETE scoped verifier on unchanged candidate 2133084d0fb1198ece4d711aef24b274d54258bb, after successful official unpack and targeted iofail build, df gate:
+/dev/vda4       248G  149G   97G  61% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## AL 7.1.3 complete receipt; Lake replay repaired; publication transport pending — 2026-12-20T11:05:33Z
+
+The official-cache diagnosis is recorded in `checks/al-7.1.3-lake-replay-diagnosis.md`. The exact
+21 warning-bearing traces were the only 21 required modules in the full-build failure. Their
+bibliography warnings result from Mathlib's doc-role checker resolving `docs/references.bib` in
+the process working directory; Tau Ceti's small root bibliography intentionally lacks those
+Mathlib entries. This replaces the cache-only trace when a dependency is compiled locally.
+`--iofail` deliberately fails replayed warnings. Ordinary `cache get` skips because it compares
+only dependency hashes, and `--no-cache` affects downloading rather than trace replay. The
+comparison archives have identical dependency hashes and mathematical output bytes without logs.
+No corrupt proof or `.olean` was found. The documented official `cache unpack!` repair above was run.
+
+The complete verifier then passed on the unchanged `pr/accessibility-completeness` head
+`2133084d0fb1198ece4d711aef24b274d54258bb`, with clean tree and unchanged source hashes. Receipt
+`2133084d0fb1-20261220T103338-mvssftsj`, archived at `checks/al-7.1.3-receipt.json`, was read and
+validated with six successful steps including precheck: 4s cache-mathlib, 35s cache-tauceti,
+50s build, 41s test, 328s lint. `ok=true`, `complete=true`, `dirty=false`; ALL LOCAL CHECKS PASS.
+Two modules/12 declarations have zero axiom violations and the module-system check covered 76,543
+declarations. The old failed replay receipt is retained separately. This is local verification at
+the candidate's original upstream base `4e8db4f9d0f5`, not CI, review, merge or a newer-main claim.
+
+The fresh public branch API returned 404 before attempting `pr/accessibility-completeness` push.
+Two ordinary same-head attempts returned `github_unavailable: the platform's git did not finish
+in time`; after each uncertain result the public ref was checked again. The final 11:05:33Z check
+is still 404, while fork `programme` remains at `5b69d065ad82b98893c061ed5567f3d437b2d26b`.
+The second ordinary retry for `e0dc4dbc54a` likewise timed out. The connector's branch list shows
+these local objects despite actual public nonpublication, and is not evidence of publication. Raw
+final public ref readings are in `checks/al-7.1.3-public-refs.json`. Consequently AL 7.1.3 is
+not entered in SUBMISSIONS. Its eventual entry requires the complete receipt and explicit
+`scope: AL §7.1.3 outside TauCetiRoadmap#7256`. No PR, issue, comment, force-push, credential
+change or source mutation was used to evade transport failure.
+
+Refreshed upstream main after this receipt is `7cff2b99b99fbb8d49a0c1b11c5d2e3389688674`; it has
+Recognition #61541 at `77fb97aa…` but also new pins Lean 4.38.0-rc1 and Mathlib `59eeb892afd065d2`.
+A future `pr/smith` must preserve the newest base and cannot reuse the 4.37.0 AL receipt. The
+pre-existing Quillen 4.37 review-revision is separate and does not modify this AL branch or its
+receipt. No background computation is active after successful job `jmxvpkcll`.

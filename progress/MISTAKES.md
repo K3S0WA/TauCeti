@@ -1011,3 +1011,11 @@ Updated: 2026-12-20T09:57:30Z
     a proof or cache failure without inspecting the full invocation and actual return behavior.
     Investigating exactly `lake build --iofail`, not repeatedly calling the bounded wrapper.
     Kind: process/diagnosis. Rules 16/19: separate resource, setup, build and mathematical findings.
+169. **A local dependency rebuild replaced cache-only traces with warning-bearing logs.** The
+    resulting full `lake build --iofail` failed only while replaying bibliography warnings. Compared
+    the 21 required failing modules against all warning-bearing traces and official archives: matches
+    were exact, dependency hashes and mathematical artifacts matched, and ordinary `cache get` skipped
+    the log mismatch. Restored provenance using documented official `cache unpack!`, never by deleting
+    caches or editing traces; the literal targeted `--iofail` build then passed. Kind: process/cache
+    provenance. Rules 16/19: distinguish compiled outputs from their logs, consult exact cache-skip
+    code and test the actual strict build after a documented refresh.

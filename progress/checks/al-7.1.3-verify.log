@@ -1,0 +1,15 @@
+verify 2133084d0fb1 against TauCetiProject/TauCeti main 4e8db4f9d0f5: 2 changed file(s); toolchain leanprover/lean4:v4.37.0, Mathlib b19a33db3379
+  cache-mathlib: PASS in 4s
+  cache-tauceti: PASS in 35s
+  build: PASS in 50s
+  test: PASS in 41s
+    scope: scoped: against 4e8db4f9d0f5fe23856161a2fa1151e15d6a6ff1
+    local-axioms: TauCeti.CategoryTheory.Presentable.AccessibleLimitsChecks: checked 4 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Presentable.AccessibleLimits: checked 8 compiled declaration(s)
+    local-axioms: checked 2 changed module(s), 12 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 76543 TauCeti module(s) opt into the module system.
+  lint: PASS in 328s
+    scope: scoped: against 4e8db4f9d0f5fe23856161a2fa1151e15d6a6ff1
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/2133084d0fb1-20261220T103338-mvssftsj/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.

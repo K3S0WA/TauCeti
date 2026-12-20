@@ -1,0 +1,58 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessible-completeness",
+ "head": "2133084d0fb1198ece4d711aef24b274d54258bb",
+ "dirty": false,
+ "base": "4e8db4f9d0f5fe23856161a2fa1151e15d6a6ff1",
+ "files": [
+  "TauCeti/CategoryTheory/Presentable/AccessibleLimits.lean",
+  "TauCeti/CategoryTheory/Presentable/AccessibleLimitsChecks.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.37.0",
+ "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+ "tauceti_tools_main": "dafaf372c6bd17be1e02d660f4ee6a12b635cb67",
+ "started": "2026-12-20T09:50:58Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 13,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/2133084d0fb1-20261220T095058-k1x_zv2g/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 36,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/2133084d0fb1-20261220T095058-k1x_zv2g/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": false,
+   "rc": 1,
+   "seconds": 118,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/2133084d0fb1-20261220T095058-k1x_zv2g/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": null,
+   "skipped": true
+  },
+  {
+   "step": "lint",
+   "ok": null,
+   "skipped": true
+  }
+ ],
+ "ok": false,
+ "finished": "2026-12-20T09:53:47Z",
+ "complete": true
+}
