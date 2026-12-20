@@ -3206,3 +3206,16 @@ underway; source scripts will require coordinator checks rather than self-certif
 Disk at AL record/queued-source-run milestone:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  145G  101G  59% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Programme retry at completed AL milestone — 2026-12-20T17:39:33Z
+
+Pushing exact programme checkpoint b8351cccb90083e05c5415e2f3f8eb44d0ef2722, carrying the local
+4.38 receipts and AL r1 record, returned `service_error: github_unavailable: the platform's git did
+not finish in time`. A fresh direct ref read remains c70e5c16b6c81faefde35dba3325015a8aaf8a3b,
+so that programme update remains unpublished. Both new verified source branches, the original AL
+branch, all local worktrees and the 25-head safety bundle are preserved. There is no new SUBMISSIONS
+entry while exact public candidate heads are absent. No further transport workaround was attempted;
+the source proof run continues independently of these transport errors.
+Disk at AL transport followup:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  101G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
