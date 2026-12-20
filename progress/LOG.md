@@ -3080,3 +3080,16 @@ failed with the same exact error:
 `service_error: github_unavailable: the platform's git did not finish in time`.
 A fresh public ref read remains c70e5c16b6c81faefde35dba3325015a8aaf8a3b, so no programme update
 was claimed. Work continues with verification; candidate source was unchanged to evade transport.
+
+## Queued coproduct source branch prepared — 2026-12-20T16:27:14Z
+
+Without starting another concurrent build, the accepted m2 candidate was copied byte-for-byte into
+an independent worktree on actual upstream main and committed as
+`pr/coproduct-saturation` 9b18476b158c3b6ffc5a809468c5d4767905fb66. Its parent is exactly
+2dff457a7e804ea7005581a0250ae2bf38c2f644. Its one-file diff is 227 additions and its exact
+`cmp`/SHA-256 check against m2 passed. There are no Tau Ceti dependencies or stacking claims.
+Its ownership and source/package review files are retained, including Q1–Q5 and the instance-policy
+diff. This is a source commit, not compilation or a submission. The earlier 11-obligation
+bounded-ball construction remains a source plan and no Smith work was started.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  144G  102G  59% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

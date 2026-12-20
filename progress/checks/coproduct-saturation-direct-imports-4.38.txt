@@ -1,0 +1,8 @@
+# Coproduct direct import comparison at old/new pins
+
+Old Mathlib: b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+New Mathlib: 59eeb892afd065d2c2235b764388c2ea2f47e00b
+
+IDENTICAL CategoryTheory/MorphismProperty/TransfiniteComposition.lean 811fe0d7c4e4e6cffe40e57b131eb22215a06e6d397e3e27f970970783dab381
+IDENTICAL CategoryTheory/Limits/Constructions/EventuallyConstant.lean 286a49eed0d2657d61779b397e0d4fcec8452c6d84a705f91a75b11ff9538cae
+IDENTICAL SetTheory/Cardinal/Order.lean 1ef2900972377fdfd56dd103efc127f70cc78f181a1c857977945798aca39a41

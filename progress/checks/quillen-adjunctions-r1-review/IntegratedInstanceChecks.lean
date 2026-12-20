@@ -12,6 +12,8 @@ public import TauCeti.AlgebraicTopology.ModelCategory.Quillen
 
 This verifier-only file checks the actual candidate module, not a duplicate of its declarations.
 -/
+public section
+
 section SliceInstanceChecks
 
 open CategoryTheory MorphismProperty
