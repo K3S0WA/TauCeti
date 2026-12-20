@@ -12,20 +12,26 @@ proof work**. Plan each piece as its own contribution with its own needed helper
 one planned contribution depend on another unmerged contribution. Track these size and dependency
 bounds during theorem design and integration; they are not merely packaging checks at the end.
 
-## Disk-space gate before every build, replay and verifier
+## Disk-space gate before every build, replay and verifier (valid through 2027-01-06)
 
-- Before every build, replay or verifier run, run `df -h` on the workspace and record the actual
-  reading in `progress/LOG.md`. At least **60 GiB must be free**. If space is below 60 GiB, stop
-  before starting the run, clean up first and aim for **100 GiB free**; if non-destructive cleanup
-  cannot reach 60 GiB, do not build.
-- Clean only completed replay/staging outputs and redundant worktrees. **Never delete the shared
-  Mathlib cache, the shared Tau Ceti build cache, or the pinned toolchain to free space.**
-- Right after a run's receipt or accepted replay is pushed, delete that run's worktree, staging
-  directory and its own `.lake/build` outputs. Preserve the branches, commits, hashes and receipts,
-  but do not retain redundant worktree/workspace data. Do not delete a worktree merely because it
-  is code-complete while its receipt is unpublished, and do not delete live run artifacts.
-- Verify every cleanup afterward with a second `df -h`. Record when a disk-full stall began (the
-  first failing command) and when work resumed in `progress/LOG.md`.
+- **Protect unpublished work before cleanup.** Inventory every local branch, worktree and commit
+  not on the fork, including both worktree statuses. Commit any uncommitted changes. Never delete
+  a worktree, branch or commit that is not on the fork. These protections supersede any earlier
+  post-receipt worktree cleanup instruction that conflicts with them.
+- **15 GB to start, 10 GB minimum, clean below 25 GB.** Start a build only with at least **15 GB
+  free**. Never let free space fall below **10 GB**. Run `df -h` before every build and at every
+  milestone, recording the actual reading in `progress/LOG.md`. Below **25 GB**, clean up first:
+  build outputs of pushed or abandoned worktrees, replay outputs and scratch.
+- **A full disk is never a reason to stop or wait: clean up and continue.** Remove only rebuildable
+  outputs within those protection constraints; do not sacrifice unpublished source or refs to free
+  space.
+- The authorized transition removes Lean 4.37.0 and old-pin Mathlib/Tau Ceti build outputs, `.lake/build`
+  and old-pin caches, then installs Lean 4.38.0-rc1 and Mathlib 59eeb892 with the Mathlib cache.
+- Push one branch at a time. If a push times out, record its exact error in `progress/LOG.md`, retry
+  at a later milestone, and keep working meanwhile. Never change candidate source to evade transport.
+- Verify every cleanup with another `df -h`, including after obsolete-toolchain removal and after
+  new-pin cache installation. This section replaces the temporary 60/100 GB policy until
+  2027-01-06; it does not erase earlier receipts, disk-failure records or branch-preservation rules.
 
 # Stage 2 programme rules
 

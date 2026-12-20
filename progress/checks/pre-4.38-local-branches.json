@@ -1,0 +1,180 @@
+{
+  "branches": [
+    {
+      "branch": "model-category-recognition",
+      "local_sha": "a4d52a4c158ae056db97e26da92439594d2847b6",
+      "fork_sha": "023cbc95306dac0fbec2e53b5d66dc6de42a950d",
+      "fork_matches": false,
+      "absent_on_fork": false,
+      "different_fork_head": true
+    },
+    {
+      "branch": "pr/accessibility-completeness",
+      "local_sha": "2133084d0fb1198ece4d711aef24b274d54258bb",
+      "fork_sha": null,
+      "fork_matches": false,
+      "absent_on_fork": true,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/accessible-limits",
+      "local_sha": "1c03d2e5afb871f37a3f1c2c7b86850fe83b92c6",
+      "fork_sha": "1c03d2e5afb871f37a3f1c2c7b86850fe83b92c6",
+      "fork_matches": true,
+      "absent_on_fork": false,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/accessible-products-slices",
+      "local_sha": "7210ccc39b515ba6718db1bf6bf8d28606bdf6cb",
+      "fork_sha": "7210ccc39b515ba6718db1bf6bf8d28606bdf6cb",
+      "fork_matches": true,
+      "absent_on_fork": false,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/accessible-wfs",
+      "local_sha": "b4a085da7d6217c9e5df7165dd08103fb184bbb2",
+      "fork_sha": "b4a085da7d6217c9e5df7165dd08103fb184bbb2",
+      "fork_matches": true,
+      "absent_on_fork": false,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/algebraic-algebra-double",
+      "local_sha": "e59d31ca6e2d6210c79f7c9636df84de68dc8d05",
+      "fork_sha": null,
+      "fork_matches": false,
+      "absent_on_fork": true,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/algebraic-coalgebra-double",
+      "local_sha": "7361a565660c1af0b7843e0ebd1cf6154bc1f148",
+      "fork_sha": "7361a565660c1af0b7843e0ebd1cf6154bc1f148",
+      "fork_matches": true,
+      "absent_on_fork": false,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/algebraic-underlying-wfs",
+      "local_sha": "51ce32b526c025368c88e05477b2fd2439c0e916",
+      "fork_sha": null,
+      "fork_matches": false,
+      "absent_on_fork": true,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/algebraic-wfs",
+      "local_sha": "aa61b329b47b6dd9a144c5c829824cbde134b0ae",
+      "fork_sha": null,
+      "fork_matches": false,
+      "absent_on_fork": true,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/cloven-composition-left",
+      "local_sha": "53c710bfaf993803badd615e6fc5c05e3a8cbf58",
+      "fork_sha": null,
+      "fork_matches": false,
+      "absent_on_fork": true,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/cloven-composition-right",
+      "local_sha": "e009ce55c0302ec9221d13bd35de2eb4d5cc5389",
+      "fork_sha": null,
+      "fork_matches": false,
+      "absent_on_fork": true,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/cloven-maps",
+      "local_sha": "4efdd443dce6d7b4a72d1645758fd8043065ad29",
+      "fork_sha": "4efdd443dce6d7b4a72d1645758fd8043065ad29",
+      "fork_matches": true,
+      "absent_on_fork": false,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/equifiers-inserters",
+      "local_sha": "852a2192c1c3d7ebbd23db00aa79c9569c9a051e",
+      "fork_sha": "852a2192c1c3d7ebbd23db00aa79c9569c9a051e",
+      "fork_matches": true,
+      "absent_on_fork": false,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/factorization-endofunctors",
+      "local_sha": "98c87c9cb9b286c53cd5a2affa54570040a638fb",
+      "fork_sha": "98c87c9cb9b286c53cd5a2affa54570040a638fb",
+      "fork_matches": true,
+      "absent_on_fork": false,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/factorization-realization",
+      "local_sha": "400559246f53128ad86571cbe83d14189a0a0440",
+      "fork_sha": "400559246f53128ad86571cbe83d14189a0a0440",
+      "fork_matches": true,
+      "absent_on_fork": false,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/lifted-classes",
+      "local_sha": "5c43c4b4fe5e935a5c779aa9b8050913d3fb562f",
+      "fork_sha": "5c43c4b4fe5e935a5c779aa9b8050913d3fb562f",
+      "fork_matches": true,
+      "absent_on_fork": false,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/llp-rlp-monotonicity",
+      "local_sha": "1089a27d47fd531bd9053d69206ffd0a1b4ae06c",
+      "fork_sha": "1089a27d47fd531bd9053d69206ffd0a1b4ae06c",
+      "fork_matches": true,
+      "absent_on_fork": false,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/quillen-adjunctions",
+      "local_sha": "54d9c065e3226fc4cc60248571f1b9e342a422e4",
+      "fork_sha": "54d9c065e3226fc4cc60248571f1b9e342a422e4",
+      "fork_matches": true,
+      "absent_on_fork": false,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/quillen-adjunctions-r1",
+      "local_sha": "7969d70ba4da12eca66b55b026689aa13b3967ab",
+      "fork_sha": null,
+      "fork_matches": false,
+      "absent_on_fork": true,
+      "different_fork_head": false
+    },
+    {
+      "branch": "pr/solution-set-condition",
+      "local_sha": "af582ece7a3b64e4d4c4393f8fffa08d5691ca76",
+      "fork_sha": "af582ece7a3b64e4d4c4393f8fffa08d5691ca76",
+      "fork_matches": true,
+      "absent_on_fork": false,
+      "different_fork_head": false
+    },
+    {
+      "branch": "programme",
+      "local_sha": "e5b5121f28ec2e5c1b58202038a9c77115da8ef5",
+      "fork_sha": "c70e5c16b6c81faefde35dba3325015a8aaf8a3b",
+      "fork_matches": false,
+      "absent_on_fork": false,
+      "different_fork_head": true
+    },
+    {
+      "branch": "wip",
+      "local_sha": "16cbf08811d4f3a4a55985e3f3fac19833839e7f",
+      "fork_sha": "16cbf08811d4f3a4a55985e3f3fac19833839e7f",
+      "fork_matches": true,
+      "absent_on_fork": false,
+      "different_fork_head": false
+    }
+  ]
+}

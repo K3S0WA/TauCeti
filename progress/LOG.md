@@ -3026,3 +3026,22 @@ The local programme checkpoint `00a3a5a727982b004552a789aadc9d6b66c2aaab` remain
 its push timed out and the actual public ref still is `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
 No repeated candidate retry, PR, issue, comment, hidden transport or candidate-history change was
 made. The next step is the explicitly approved matching toolchain/setup and full scoped verification.
+
+## Preservation before authorized 4.38 transition — 2026-12-20T16:04:51Z
+
+Luuk's decision through 2027-01-06 replaces the 60 GB policy: protect every unpublished local
+branch/worktree/commit first; 15 GB to start, 10 GB minimum, clean below 25 GB, `df -h` before every
+build and at every milestone. Both the root and repo-wip worktrees are clean; no branches or
+worktrees were deleted. The live fork-query inventory and JSON are in `progress/checks/`.
+In particular local `model-category-recognition` differs from the actual fork head and is protected
+as unpublished. `safety/quillen-r1-old-7969` retains the complete original unpublished Quillen head.
+A Git bundle containing all 22 local branch heads was created and `git bundle verify` says it is a
+complete history; a corrected exact ref/head assertion passed.
+
+Exact earlier push error, separately for each of `pr/quillen-adjunctions-r1`,
+`pr/accessibility-completeness`, and local `programme` head
+`00a3a5a727982b004552a789aadc9d6b66c2aaab`:
+`service_error: github_unavailable: the platform's git did not finish in time`.
+Actual API/ref inspection found no change to programme `c70e5c16…` and 404 for both candidates.
+No transport substitutes were used. Future pushes will be one branch at a time at later milestones
+while verification work continues.
