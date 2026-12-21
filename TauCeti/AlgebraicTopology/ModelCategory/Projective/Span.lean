@@ -173,7 +173,7 @@ lemma hasLiftingProperty_of_spanRelative (I J : MorphismProperty C)
 
 /-- The left factor of `spanFactorization` is relative for the chosen left class. -/
 lemma spanFactorization_relativeLeft (I J : MorphismProperty C) [HasPushouts C]
-    [HasFactorization I J] {S T : WalkingSpan ⥤ C} (φ : S ⟶ T)
+    {S T : WalkingSpan ⥤ C} (φ : S ⟶ T)
     (hf : I.MapFactorizationData J (φ.app WalkingSpan.zero))
     (kL : pushout (S.map WalkingSpan.Hom.fst) hf.i ⟶ T.obj WalkingSpan.left)
     (hkL : I.MapFactorizationData J kL)
@@ -199,7 +199,7 @@ lemma spanFactorization_relativeLeft (I J : MorphismProperty C) [HasPushouts C]
 
 /-- The right factor of `spanFactorization` is relative for the chosen left class. -/
 lemma spanFactorization_relativeRight (I J : MorphismProperty C) [HasPushouts C]
-    [HasFactorization I J] {S T : WalkingSpan ⥤ C} (φ : S ⟶ T)
+    {S T : WalkingSpan ⥤ C} (φ : S ⟶ T)
     (hf : I.MapFactorizationData J (φ.app WalkingSpan.zero))
     (kR : pushout (S.map WalkingSpan.Hom.snd) hf.i ⟶ T.obj WalkingSpan.right)
     (hkR : I.MapFactorizationData J kR)
