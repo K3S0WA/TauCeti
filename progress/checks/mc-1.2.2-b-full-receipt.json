@@ -1,0 +1,71 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-bifibrant-derivability-alt",
+ "head": "16a6b133b39377bd2e63f9dc2c5f7837c784a710",
+ "dirty": false,
+ "base": "08f33bc6416fc0dd0d21d5d737bf199d45341239",
+ "files": [
+  "TauCeti/AlgebraicTopology/ModelCategory/DerivabilityStructureBifibrant.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.38.0-rc2",
+ "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+ "tauceti_tools_main": "123129d1b2a6b975405f2b74dc64647e201b2d68",
+ "started": "2026-12-21T19:43:58Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 7,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/16a6b133b393-20261221T194358-armhhc7r/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 9,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/16a6b133b393-20261221T194358-armhhc7r/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": true,
+   "rc": 0,
+   "seconds": 155,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/16a6b133b393-20261221T194358-armhhc7r/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": true,
+   "rc": 0,
+   "seconds": 49,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/16a6b133b393-20261221T194358-armhhc7r/test.log",
+   "notes": [
+    "scope: scoped: against 08f33bc6416fc0dd0d21d5d737bf199d45341239",
+    "local-axioms: TauCeti.AlgebraicTopology.ModelCategory.DerivabilityStructureBifibrant: checked 27 compiled declaration(s)",
+    "local-axioms: checked 1 changed module(s), 27 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.",
+    "module-system: all 79065 TauCeti module(s) opt into the module system."
+   ]
+  },
+  {
+   "step": "lint",
+   "ok": true,
+   "rc": 0,
+   "seconds": 383,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/16a6b133b393-20261221T194358-armhhc7r/lint.log",
+   "notes": [
+    "scope: scoped: against 08f33bc6416fc0dd0d21d5d737bf199d45341239",
+    "local-sources: PASS"
+   ]
+  }
+ ],
+ "ok": true,
+ "finished": "2026-12-21T19:54:02Z",
+ "complete": true
+}

@@ -1,0 +1,16 @@
+36f100c4ec1b73214746f3ac1a380f838d0d068cf8f9a03eb91b71182f103c49  progress/patches/al-bifibrant-derivability.patch
+base=08f33bc6416fc0dd0d21d5d737bf199d45341239
+reconstructed_tree=0d4c001a9ba22caab544d2a91facb7b792fde3ff
+expected_tree=0d4c001a9ba22caab544d2a91facb7b792fde3ff
+## programme...tauceti/main [ahead 220, behind 444]
+?? progress/checks/mc-1.2.2-b-consumer.lean
+?? progress/checks/mc-1.2.2-b-coordinator-axioms.log
+?? progress/checks/mc-1.2.2-b-coordinator-consumer.log
+?? progress/checks/mc-1.2.2-b-coordinator-hashes.log
+?? progress/checks/mc-1.2.2-b-coordinator-replay.log
+?? progress/checks/mc-1.2.2-b-full-receipt.json
+?? progress/checks/mc-1.2.2-b-full-verify.log
+?? progress/checks/mc-1.2.2-b-isolated-verify-cleanup.log
+?? progress/checks/mc-1.2.2-b-patch-reconstruction.log
+?? progress/checks/mc-1.2.2-b.lean
+?? progress/patches/al-bifibrant-derivability.patch

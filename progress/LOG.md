@@ -4068,3 +4068,40 @@ propext/Classical.choice/Quot.sound in their axiom reports. Official native chec
 coordinator artifacts passed **10 compiled declarations, zero violations**. Evidence:
 `checks/mc-1.2.2-a-coordinator-review.md`. No full verifier or external result is claimed. m2's
 opposite-category route remains active; delivery selection follows later. Disk: 46 GiB free.
+
+## MC §1.2.2 solved with two proofs; B delivered; MC §2.3.1 started — 2026-12-21T19:56:59Z
+
+`smxxnh6l6` ended solved with two independently checked alternatives. B's opposite-transport proof
+`16a6b133b39377bd2e63f9dc2c5f7837c784a710` (154 lines, source SHA-256
+`d289b01a76083037aed38bd44ae98b96e126a2124ae060a7306a52e1aed655bd`) supplies both exact
+class-valued instances with a two-name public surface. Right uses `.mk'`, bifibrant resolutions and
+a terminal-fibration lift; left uses `isLeftDerivabilityStructure_iff_op` and
+`isRightDerivabilityStructure_of_equivalences` through explicit bifibrant and cofibrant/fibrant
+opposite equivalences, with the square `Iso.refl _`. No extra premise or global resolution instance
+was introduced. A remains a local alternative and the same-path candidates are not stacked.
+
+Independent warning-fatal replay, copied main module and public consumer passed at rc2. Selected
+named build passed **1920 jobs**. Both principal axiom reports contain only
+propext/Classical.choice/Quot.sound; official native checking passed **27 declarations, zero
+violations**. The isolated full verifier then passed all six stages: cache-mathlib 7s,
+cache-tauceti 9s, build 155s, test 49s, lint 383s. Valid receipt
+`16a6b133b393-20261221T194358-armhhc7r` is `ok=true`, `complete=true`, `dirty=false`, with the
+exact head/base/file and 79,065 module opt-ins. This is complete local verification, not external CI.
+Review: `checks/mc-1.2.2-b-coordinator-review.md`.
+
+B's patch SHA-256 is `36f100c4ec1b73214746f3ac1a380f838d0d068cf8f9a03eb91b71182f103c49`.
+Index-only reconstruction reproduced tree `0d4c001a9ba22caab544d2a91facb7b792fde3ff`. The
+validated Q1–Q5 PR description is `checks/al-bifibrant-derivability-pr.md`, SHA-256
+`27d2910b51846df231c379b509a701cb46185f0020669f53583bfd0da284d499`. Before the isolated run,
+only the completed §1.2.1 full build was removed after archiving both target artifact sets; its
+source and valid receipt remain. The public fork API returned 404 for B, so no PR, SUBMISSIONS
+entry or publication is claimed. Package: `patches/al-bifibrant-derivability.patch`.
+
+Immediately started **ModelCategories §2.3.1** as `smxxp432g` (two Kimi/max members, 400 steps and
+720 minutes) on newly fetched upstream `02914fb202af6e52004f565026b67287c163bdb3` with the same
+rc2/Mathlib pin. #59134 is unrelated simplicial-action/homotopy-orbit work. Both routes must
+produce ordinary maps in the correct homotopy classes with exact cofibration/fibration equations,
+not merely homotopy-class representatives or extensions up to homotopy. Evidence:
+`checks/next-mc-2.3.1/PREFLIGHT.md`. Disk at launch:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  203G   43G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

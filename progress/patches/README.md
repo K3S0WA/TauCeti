@@ -113,3 +113,30 @@ is added to `SUBMISSIONS.md` merely because this patch exists.
 - The public fork branch API returned 404 when this package was prepared. This is local delivery
   evidence only, not a public branch, PR, CI run, review or merge claim, and no entry is added to
   `SUBMISSIONS.md` merely because the patch and complete receipt exist.
+
+## `al/bifibrant-derivability`
+
+- Patch: [al-bifibrant-derivability.patch](al-bifibrant-derivability.patch).
+- Base commit: `08f33bc6416fc0dd0d21d5d737bf199d45341239`.
+- Head commit: `16a6b133b39377bd2e63f9dc2c5f7837c784a710`.
+- Final tree hash: `0d4c001a9ba22caab544d2a91facb7b792fde3ff`.
+- Patch SHA-256: `36f100c4ec1b73214746f3ac1a380f838d0d068cf8f9a03eb91b71182f103c49`.
+- Source SHA-256: `d289b01a76083037aed38bd44ae98b96e126a2124ae060a7306a52e1aed655bd`.
+- Complete scoped receipt: [mc-1.2.2-b-full-receipt.json](../checks/mc-1.2.2-b-full-receipt.json),
+  id `16a6b133b393-20261221T194358-armhhc7r`, exact head/base/file, clean `dirty=false`,
+  `ok=true` and `complete=true`; all six local stages pass, with 27 declarations and zero axiom
+  violations. Full log: [mc-1.2.2-b-full-verify.log](../checks/mc-1.2.2-b-full-verify.log).
+- PR description and complete Q1–Q5 block:
+  [al-bifibrant-derivability-pr.md](../checks/al-bifibrant-derivability-pr.md), validated
+  `description OK`; SHA-256 `27d2910b51846df231c379b509a701cb46185f0020669f53583bfd0da284d499`.
+- Verified source/worktree: `../verify-bifibrant-derivability-alt`, exact same head and source hash.
+- Patch content: one 154-line module with both named instances. B was selected for its two-name
+  public API and genuine opposite-category transport, with all scaffolding private; the direct A
+  proof remains only a local alternative.
+- Rebuild instruction: apply the patch on the listed base, then check that the resulting tree hash
+  equals the final tree above. Coordinator index-only reconstruction produced exactly
+  `0d4c001a9ba22caab544d2a91facb7b792fde3ff`; see
+  [reconstruction log](../checks/mc-1.2.2-b-patch-reconstruction.log).
+- The public fork branch API returned 404 when this package was prepared. This is local delivery
+  evidence only, not a public branch, PR, CI run, review or merge claim, and no entry is added to
+  `SUBMISSIONS.md` merely because the patch and complete receipt exist.

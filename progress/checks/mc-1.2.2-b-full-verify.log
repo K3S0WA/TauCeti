@@ -1,0 +1,25 @@
+2026-12-21T19:43:57Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  101G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## al/bifibrant-derivability
+d289b01a76083037aed38bd44ae98b96e126a2124ae060a7306a52e1aed655bd  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-bifibrant-derivability-alt/TauCeti/AlgebraicTopology/ModelCategory/DerivabilityStructureBifibrant.lean
+verify 16a6b133b393 against TauCetiProject/TauCeti main 08f33bc6416f: 1 changed file(s); toolchain leanprover/lean4:v4.38.0-rc2, Mathlib 3b556f815b81
+  cache-mathlib: PASS in 7s
+  cache-tauceti: PASS in 9s
+  build: PASS in 155s
+  test: PASS in 49s
+    scope: scoped: against 08f33bc6416fc0dd0d21d5d737bf199d45341239
+    local-axioms: TauCeti.AlgebraicTopology.ModelCategory.DerivabilityStructureBifibrant: checked 27 compiled declaration(s)
+    local-axioms: checked 1 changed module(s), 27 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 79065 TauCeti module(s) opt into the module system.
+  lint: PASS in 383s
+    scope: scoped: against 08f33bc6416fc0dd0d21d5d737bf199d45341239
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/16a6b133b393-20261221T194358-armhhc7r/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.
+FULL VERIFY EXIT: 0
+2026-12-21T19:54:02Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  200G   46G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## al/bifibrant-derivability
+d289b01a76083037aed38bd44ae98b96e126a2124ae060a7306a52e1aed655bd  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-bifibrant-derivability-alt/TauCeti/AlgebraicTopology/ModelCategory/DerivabilityStructureBifibrant.lean

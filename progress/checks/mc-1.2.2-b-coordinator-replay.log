@@ -1,0 +1,5 @@
+# Coordinator direct warning-fatal replay: exit 0
+# Coordinator copied-module compilation: exit 0
+# Coordinator selected named build: exit 0
+✔ [1919/1920] Built TauCeti.AlgebraicTopology.ModelCategory.DerivabilityStructureBifibrant (562ms)
+Build completed successfully (1920 jobs).

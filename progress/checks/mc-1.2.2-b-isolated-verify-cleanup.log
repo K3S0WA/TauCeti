@@ -1,0 +1,20 @@
+2026-12-21T19:43:29Z
+Before removing completed §1.2.1 full build for isolated MC verification:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  200G   46G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+d762c6c13457e58e97d1206eaafe86aa75a8e1d7cc99f6344d4f94ed1ad3364d  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.2.1-b-full-artifacts/main/PushoutProduct.ilean
+0d2e54ae84b5637251a8aa1b33f59295131cdb97f52b27aadd3c8a2dd9ef62ca  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.2.1-b-full-artifacts/main/PushoutProduct.ir
+6063c1982a1bfc26330e58f0efb30ad57d9ae7f7de325f837481295b461ba808  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.2.1-b-full-artifacts/main/PushoutProduct.ir.sig
+1a0249a5071a5a0f70d4a59042a451b4c9f01e1da9442166ce4804431e5458b0  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.2.1-b-full-artifacts/main/PushoutProduct.olean
+540c3c0f36977eb581157cc43eb4db66480f122945c2060f0cdde51edd754ef9  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.2.1-b-full-artifacts/main/PushoutProduct.olean.private
+7beb802bccde3c9c0c0bd733e117f05db356dc93cdf1a223f96aed3b734c2abc  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.2.1-b-full-artifacts/main/PushoutProduct.olean.server
+debdf431ffd1570e0fc40ced5ab2e7426480091d06fdf767b8e09c8eb715ab09  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.2.1-b-full-artifacts/consumer/Consumer.ilean
+cef15bae614662b93a6ceec17a54d18bc2714b83005488adb8d8b80d1fdef2e1  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.2.1-b-full-artifacts/consumer/Consumer.ir
+8693a621cd698089537ef8318a9d71e167caf2540f62558e0c5bbd2a365613a0  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.2.1-b-full-artifacts/consumer/Consumer.ir.sig
+aee8a2db136f6cca060de7c4109175055f1bbe794ba2d4fa157e1ab76a7eca3a  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.2.1-b-full-artifacts/consumer/Consumer.olean
+1b2398159a940aeeb16f69e1667801e6284927693f0e684f55b4dff6495b0b16  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.2.1-b-full-artifacts/consumer/Consumer.olean.private
+25cfb21bb22daa41928347e5462fea1786eb656b83ccb01ad1297f0f92d964b1  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.2.1-b-full-artifacts/consumer/Consumer.olean.server
+After cleanup; source, branch and valid receipt remain:
+## al/wfs-two-variable-calculus
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  146G  101G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
