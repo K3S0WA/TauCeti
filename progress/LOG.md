@@ -3728,3 +3728,29 @@ complete. Details: `checks/next-target-toolchain-blocker.md`.
 Pin-audit disk reading:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Authorized preservation, bounded-output cleanup and rc2 setup — 2026-12-21T08:52:16Z
+
+Luuk's decision through 2027-01-06 authorizes the upstream pin installation and rebuildable old-pin
+outputs cleanup; later pin moves have the same permission. Before deleting anything, bundled all
+29 local branch heads into `.scratch/cleanup-all-local-heads-20261220.bundle` (outside the completed
+bounded-ball tree), verified complete history, and normalized its exact SHA/ref list against
+`git for-each-ref`. The initial manual count of 28 was corrected to 29, and an initial ref/SHA
+normalization error stopped cleanup before any deletion. The corrected bundle and before/after
+branch inventories match. All six target `.ilean`, `.ir`, `.ir.sig`, `.olean`, `.olean.private` and
+`.olean.server` parts were archived in `.scratch/bounded-ball-a-artifacts-20261220/`.
+Only `../verify-gt-bounded-bicollar/.lake/build` was then removed. The branch remains
+`ac9ec349327a44d…`, its exact source hash `8c8c4cd45d16…` and clean worktree remain, and no
+unpublished source, worktree, branch or receipt was deleted. Free space rose from about 24 to
+78 GiB. See `checks/bounded-ball-cleanup-preservation.json` and
+`checks/bounded-ball-cleanup-authorized.log`.
+
+Allocated fresh `pr/inserter-universal-property` and `al/inserter-universal-cones` on new upstream
+`158368fae0`. The authorized wrapper setup `jmxx17h18` finished **exit 0** and
+`lake env lean --version` returns `4.38.0-rc2`; the Mathlib checkout is
+`3b556f815b813d7d43e156c4ffc2c07abb413ce0`. 9,229 Mathlib and 78,534 Tau Ceti artifacts were
+available; `rc2-universal-setup.log` records the actual commands and results. New pin setup will
+not silently use the old rc1 environment. If upstream moves its pin again, Luuk's existing
+permission applies, with a log entry; do not stop to ask. Disk after setup:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  186G   60G  76% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

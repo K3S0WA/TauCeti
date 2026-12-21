@@ -1,0 +1,56 @@
+Pre-cleanup verification: 2026-12-21T08:46:18Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  222G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+57G	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-gt-bounded-bicollar/.lake/build
+
+All local heads matched in bundle:
+1089a27d47fd531bd9053d69206ffd0a1b4ae06c refs/heads/pr/llp-rlp-monotonicity
+16cbf08811d4f3a4a55985e3f3fac19833839e7f refs/heads/wip
+1c03d2e5afb871f37a3f1c2c7b86850fe83b92c6 refs/heads/pr/accessible-limits
+2133084d0fb1198ece4d711aef24b274d54258bb refs/heads/pr/accessibility-completeness
+23325fdaa1db8695ed3a283ebbee5bf6301f1c66 refs/heads/pr/quillen-adjunctions-r1
+400559246f53128ad86571cbe83d14189a0a0440 refs/heads/pr/factorization-realization
+4efdd443dce6d7b4a72d1645758fd8043065ad29 refs/heads/pr/cloven-maps
+51ce32b526c025368c88e05477b2fd2439c0e916 refs/heads/pr/algebraic-underlying-wfs
+53c710bfaf993803badd615e6fc5c05e3a8cbf58 refs/heads/pr/cloven-composition-left
+54d9c065e3226fc4cc60248571f1b9e342a422e4 refs/heads/pr/quillen-adjunctions
+5c43c4b4fe5e935a5c779aa9b8050913d3fb562f refs/heads/pr/lifted-classes
+5ccdc13335c8ad3446d063fed53790c789649f7c refs/heads/al/inserter-cofinality
+7210ccc39b515ba6718db1bf6bf8d28606bdf6cb refs/heads/pr/accessible-products-slices
+7361a565660c1af0b7843e0ebd1cf6154bc1f148 refs/heads/pr/algebraic-coalgebra-double
+7969d70ba4da12eca66b55b026689aa13b3967ab refs/heads/safety/quillen-r1-old-7969
+852a2192c1c3d7ebbd23db00aa79c9569c9a051e refs/heads/pr/equifiers-inserters
+98c87c9cb9b286c53cd5a2affa54570040a638fb refs/heads/pr/factorization-endofunctors
+9b18476b158c3b6ffc5a809468c5d4767905fb66 refs/heads/pr/coproduct-saturation
+a4d52a4c158ae056db97e26da92439594d2847b6 refs/heads/model-category-recognition
+aa61b329b47b6dd9a144c5c829824cbde134b0ae refs/heads/pr/algebraic-wfs
+ac9ec349327a44d6553a5fe059b59b4a19ed129b refs/heads/gt/bounded-ball-bicollar
+af582ece7a3b64e4d4c4393f8fffa08d5691ca76 refs/heads/pr/solution-set-condition
+b4a085da7d6217c9e5df7165dd08103fb184bbb2 refs/heads/pr/accessible-wfs
+c56d11703a4ecee25d7a6158511799381da786a6 refs/heads/gt/bounded-ball-transport
+e009ce55c0302ec9221d13bd35de2eb4d5cc5389 refs/heads/pr/cloven-composition-right
+e59d31ca6e2d6210c79f7c9636df84de68dc8d05 refs/heads/pr/algebraic-algebra-double
+eb6bc58d03943e29d0094434b7c376233f4388e8 refs/heads/pr/accessibility-completeness-r1
+f551c70c98bd52131550639f9a3863fa70c86df5 refs/heads/pr/inserter-finality
+fa6a80646c25e199e97956b9a98a0105a340d375 refs/heads/programme
+
+Archived bounded target artifacts:
+total 1.5M
+-rw-r----- 1 np1879048204 projects  104K Dec 21 08:46 BoundedBallExterior.ilean
+-rw-r----- 1 np1879048204 projects   57K Dec 21 08:46 BoundedBallExterior.ir
+-rw-r----- 1 np1879048204 projects   248 Dec 21 08:46 BoundedBallExterior.ir.sig
+-rw-r----- 1 np1879048204 projects  233K Dec 21 08:46 BoundedBallExterior.olean
+-rw-r----- 1 np1879048204 projects 1023K Dec 21 08:46 BoundedBallExterior.olean.private
+-rw-r----- 1 np1879048204 projects   23K Dec 21 08:46 BoundedBallExterior.olean.server
+
+After deleting only .lake/build output:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  169G   78G  69% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## gt/bounded-ball-bicollar...tauceti/main [ahead 1, behind 98]
+8c8c4cd45d16f3a6952a18b07dc3cbf4937a41ea9d7a6adc68c70d6a8e900e3b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-gt-bounded-bicollar/TauCeti/Geometry/Manifold/Boundary/BoundedBallExterior.lean
+64a6eb7175f4690bedaef8740c1e9ee2be857459bb29ab32f6ead43abe279211  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-a-artifacts-20261220/BoundedBallExterior.ilean
+96398feb829528e676a93c9cf0adada40a349f6047675f3284c70373f8752a24  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-a-artifacts-20261220/BoundedBallExterior.ir
+f6fbe52ff01483cda2cd253977c48b1bf0d5bbd44641dc4b0f4137a3f20c4258  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-a-artifacts-20261220/BoundedBallExterior.ir.sig
+1c2ae3c7c8db945f72ddab7e1bee5287fb633432a0afe2ba42f798c54c255f96  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-a-artifacts-20261220/BoundedBallExterior.olean
+21c892fda7121c3c55d60058167f17daeb7a3b4222ee15b24c4e9eaa9c7756e2  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-a-artifacts-20261220/BoundedBallExterior.olean.private
+704c63ce890ed8c2c5d030b7c439d1bb2da124f184e10cfcc432423a6674d576  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/bounded-ball-a-artifacts-20261220/BoundedBallExterior.olean.server

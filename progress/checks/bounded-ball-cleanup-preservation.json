@@ -1,0 +1,40 @@
+{
+  "bundle": ".scratch/cleanup-all-local-heads-20261220.bundle",
+  "bundle_sha256": "a93501a5ba5047765126ad58ba97d6dd4704250c6a56e2c01f4d19c35af3daa3",
+  "bundle_location": "repo .scratch, outside the completed bounded-ball worktree being cleaned",
+  "local_head_count": 29,
+  "local_heads_match_before_and_after": true,
+  "bundle_verified": true,
+  "deleted_output": "../verify-gt-bounded-bicollar/.lake/build (only)",
+  "preserved_worktree_and_source": true,
+  "preserved_bounded_head": "ac9ec349327a44d6553a5fe059b59b4a19ed129b",
+  "preserved_bounded_source_sha256": "8c8c4cd45d16f3a6952a18b07dc3cbf4937a41ea9d7a6adc68c70d6a8e900e3b",
+  "preserved_artifacts_directory": ".scratch/bounded-ball-a-artifacts-20261220",
+  "preserved_artifacts": {
+    "BoundedBallExterior.ilean": {
+      "bytes": 106298,
+      "sha256": "64a6eb7175f4690bedaef8740c1e9ee2be857459bb29ab32f6ead43abe279211"
+    },
+    "BoundedBallExterior.ir": {
+      "bytes": 58024,
+      "sha256": "96398feb829528e676a93c9cf0adada40a349f6047675f3284c70373f8752a24"
+    },
+    "BoundedBallExterior.ir.sig": {
+      "bytes": 248,
+      "sha256": "f6fbe52ff01483cda2cd253977c48b1bf0d5bbd44641dc4b0f4137a3f20c4258"
+    },
+    "BoundedBallExterior.olean": {
+      "bytes": 237640,
+      "sha256": "1c2ae3c7c8db945f72ddab7e1bee5287fb633432a0afe2ba42f798c54c255f96"
+    },
+    "BoundedBallExterior.olean.private": {
+      "bytes": 1047328,
+      "sha256": "21c892fda7121c3c55d60058167f17daeb7a3b4222ee15b24c4e9eaa9c7756e2"
+    },
+    "BoundedBallExterior.olean.server": {
+      "bytes": 22920,
+      "sha256": "704c63ce890ed8c2c5d030b7c439d1bb2da124f184e10cfcc432423a6674d576"
+    }
+  },
+  "log": "bounded-ball-cleanup-authorized.log"
+}

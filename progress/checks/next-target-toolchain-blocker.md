@@ -48,3 +48,20 @@ are actually addressed.
 The publication issue is separate: all four requested fork-push retries failed with exact
 `github_unavailable` errors after the synchronization check, and public refs remained 404 or
 `c70e5c16…`; see `publication-fork-sync/`. No hidden new publication or CI result is implied here.
+
+## Resolution — 2026-12-21
+
+Luuk explicitly authorized installation of the current upstream pin and the old-pin output cleanup
+through 2027-01-06, including subsequent upstream pin moves. I first verified a complete bundle
+of all **29 local heads** (not 28 as the initial manual count stated) and copied all six target
+`.ilean`, `.ir`, `.ir.sig`, `.olean`, `.olean.private` and `.olean.server` parts. Two guards failed
+before any deletion: the manual head count and then a mistaken ref/SHA sort normalization. Once
+those were corrected, the bundle's complete normalized inventory matched. Only
+`../verify-gt-bounded-bicollar/.lake/build` was removed. Every source branch/worktree remains.
+See `bounded-ball-cleanup-preservation.json` and `bounded-ball-cleanup-authorized.log`.
+
+The authorized setup finished as background job `jmxx17h18`, exit 0. The exact wrapper environment
+reports Lean `4.38.0-rc2` and checkout `3b556f815b813d7d43e156c4ffc2c07abb413ce0`.
+The current new universal-property worktrees are at upstream `158368fae0` on that pin. Disk after
+setup is about 60 GiB. No stale rc1 path is being used. Full log:
+`rc2-universal-setup.log`.
