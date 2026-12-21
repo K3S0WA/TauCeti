@@ -3806,3 +3806,36 @@ uncommitted, unsubmitted 47-line `UniversalProperty.lean` draft with SHA-256
 live work, not a reviewed candidate. m2's assigned worktree is still clean. The coordinator has not
 compiled either route, and there is no §2.1.6 build, axiom check, receipt or source-fidelity approval.
 No PR, issue, comment, push or external CI is claimed. Disk remains about 59 GiB free.
+
+## AccessibleLimits §2.1.6 Direction A accepted locally — 2026-12-21T10:01:32Z
+
+Accepted m1's direct universal-property proof at `2762dcd8dadca3b0a42af6e5da2f30e6a90cb398`
+(base `158368fae077f8a205ba5e719301c313f12b12de`), one new 104-line module with source SHA-256
+`14ac8b32ab48bbb4eab33bccd14d11bb4281a80b749f233580b98dcf5b13c179`. The canonical README's exact
+`functors ≃ Σ H, H ⋙ F ⟶ H ⋙ G` statement is met by a genuine `functorEquiv`: canonical `lift`,
+extraction through `proj`/`τ`, both inverse laws, and arbitrary map reconstruction with the original
+naturality compatibility. No accessibility or finality premise was added.
+
+Independent coordinator replay of the hash-pinned copied source passed warning-fatal whole-file
+elaboration and named-module compilation at Lean 4.38.0-rc2/Mathlib
+`3b556f815b813d7d43e156c4ffc2c07abb413ce0`. The ordinary public consumer imported the fresh
+coordinator artifact first on `LEAN_PATH` and passed both round trips, extraction, arbitrary-map and
+compatibility checks; all four axiom reports contain only propext/Classical.choice/Quot.sound. The
+official native checker on those coordinator artifacts passed **20 declarations, zero violations**.
+The first external `LEAN_PATH` overlay was reset by Lake and stopped before the consumer; the
+corrected overlay ran inside the pinned `lake env bash`, without changing candidate bytes.
+
+m1's exact selected lint receipt is `ok=true`, `complete=false`, `dirty=false`; it is not a full
+verification. Its enclosing unscoped `lake test` is not counted as passing because unrelated
+full-library `.olean` files were absent after the local-axioms phase. No full `verify` was run, and
+no PR, push, external CI or publication is claimed. Full evidence:
+`checks/inserter-universal-a-coordinator-review.md`; the exact one-commit patch is preserved at
+`patches/pr-inserter-universal-property.patch` with SHA-256
+`1be511bd791f36f309ec8e08bfa5b428b03ab26e0867605ffcd46c36079c1b38`.
+
+m1 stopped with the accepted solution. m2 remains active on its independent categorical interface
+and is explicitly cleared to reuse m1's matching compiled rc2 tree under the existing df/hash
+controls, without editing m1's source or installing another full cache. B still requires its own
+exact-byte compilation and coordinator replay. Disk at acceptance:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  188G   58G  77% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

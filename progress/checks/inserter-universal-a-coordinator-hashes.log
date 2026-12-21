@@ -1,0 +1,11 @@
+2026-12-21T10:01:54Z
+14ac8b32ab48bbb4eab33bccd14d11bb4281a80b749f233580b98dcf5b13c179  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/inserter-universal-a.lean
+f1a5a52ef4f0a8eed3b78e766e2a87ff0c57cb9745757fce8cb9443192ca321e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/inserter-universal-a-consumer.lean
+0de23fdcf99971f132b92d24887b77d5e9970db57a839bb5df5aee6982f95a43  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/inserter-universal-a-member-selected-receipt.json
+1be511bd791f36f309ec8e08bfa5b428b03ab26e0867605ffcd46c36079c1b38  progress/patches/pr-inserter-universal-property.patch
+25bd0e6b8374c381df06cc53b9a372b1c11f78f01e7b69127e16856903084948  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxx28ooc-m1/artifacts/TauCeti/CategoryTheory/Inserter/UniversalProperty.olean
+dba8456325d0f052dc22fcf89f9b83b7fb39c6dcc116b7a41ac5fe84987bea62  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxx28ooc-m1/artifacts/TauCeti/CategoryTheory/Inserter/UniversalProperty.olean.private
+2a2e97bec4fc3aa50a81eec39be8f0fcb512b9b5fdd740caf95f798778b54376  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxx28ooc-m1/artifacts/TauCeti/CategoryTheory/Inserter/UniversalProperty.olean.server
+## pr/inserter-universal-property...tauceti/main [ahead 1]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  188G   58G  77% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

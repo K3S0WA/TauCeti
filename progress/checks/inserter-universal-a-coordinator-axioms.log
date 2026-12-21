@@ -1,0 +1,6 @@
+2026-12-21T09:58:54Z
+3e202ca29e586b6c2d676c7c70fb125768d1fbc9cbd0c6b4e3b902eb64c111f7  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../.cache/tauceti/local-axioms/415af1829f155d3599f8b15b6f1f981c66c7cdba769d906fb9d23a35fc04707e
+49c66426a593946c0b0b8aa773b6a34a45aab220bdc688cb9efff642f5b921f0  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxx28ooc-m1/modules.txt
+local-axioms: TauCeti.CategoryTheory.Inserter.UniversalProperty: checked 20 compiled declaration(s)
+local-axioms: checked 1 changed module(s), 20 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+coordinator private-artifact-check exit: 0
