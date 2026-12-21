@@ -3839,3 +3839,34 @@ controls, without editing m1's source or installing another full cache. B still 
 exact-byte compilation and coordinator replay. Disk at acceptance:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  188G   58G  77% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## AL §2.1.6 Direction B accepted; swarm solved with two alternatives — 2026-12-21T10:20:48Z
+
+Accepted m2's independent categorical candidate `b11d14698e2c7fc3fe82a2333349a339873725f3`
+(base `158368fae077f8a205ba5e719301c313f12b12de`), one new 181-line module with source SHA-256
+`37001800e595b027d2bb290ef56c49af0f992149a09988cc2682af2036506186`. Its `Cone F G X` is the
+inserter of the postcomposition functors, with exactly the required `(H, η)` objects and compatible
+natural transformations as morphisms. `universalProperty : Cone F G X ≌ (X ⥤ Inserter F G)` supplies
+canonical lift, `proj`/`τ` extraction, explicit unit/counit and triangle, with actual cone-map and
+arbitrary-map compatibility equations and no accessibility/finality premise.
+
+Independent coordinator replay of the hash-pinned copy passed warning-fatal whole-file elaboration
+and named-module compilation at the rc2 pin. The ordinary public consumer imported the fresh
+coordinator artifact first on `LEAN_PATH` and passed the full equivalence, arbitrary lift/cone-map
+compatibility, unit/counit naturality, identity-component computations, arbitrary-map counit
+naturality and extraction checks. All six axiom reports contain only
+propext/Classical.choice/Quot.sound. The official native checker on those fresh artifacts passed
+**47 declarations, zero violations**.
+
+The exact selected lint receipt is `ok=true`, `complete=false`, `dirty=false`; no full `verify`,
+unscoped `lake test` pass, external CI or publication is claimed. Full evidence:
+`checks/inserter-universal-b-coordinator-review.md`. The one-commit patch is preserved at
+`patches/al-inserter-universal-cones.patch`, SHA-256
+`c27bfeb9a28671530a800eb33d93ecf6408cb120d2568caeb86ca5fc14b8c8a7`.
+
+Accepted B and ended `smxx28ooc` solved with two local alternatives. A and B use the same module path
+and overlapping declaration names, so they must not be concatenated or stacked. Future delivery must
+select one exact candidate, obtain appropriate full verification, refresh ownership/duplicates and
+complete Q1–Q5; neither may inherit the other's receipt. Disk at final acceptance:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  188G   58G  77% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
