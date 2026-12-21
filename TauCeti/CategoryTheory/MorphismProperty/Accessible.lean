@@ -8,7 +8,7 @@ module
 public import Mathlib.CategoryTheory.Presentable.Comma
 public import Mathlib.CategoryTheory.Presentable.Type
 public import TauCeti.CategoryTheory.SmallObject.AccessibleFactorization
-public import TauCeti.CategoryTheory.SmallObject.WeakFactorizationSystem
+public import TauCeti.CategoryTheory.MorphismProperty.WeakFactorizationSystem
 
 /-!
 # Accessible weak factorization systems
