@@ -233,8 +233,8 @@ theorem pushoutProduct_ι_mem_llp_rlp
   apply pushoutProduct_le_iff.1
     (pushoutProduct_le_llp_rlp adjG adjH I₁ I₂ K hF hG hH
       (pushoutProduct_le_iff.2 h))
-  exact hf₁
-  exact hf₂
+  · exact hf₁
+  · exact hf₂
 
 end MorphismProperty
 
