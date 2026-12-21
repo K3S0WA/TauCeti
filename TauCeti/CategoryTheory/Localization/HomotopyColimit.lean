@@ -96,7 +96,7 @@ theorem isHomotopyColimit_iff_exists_unique (c : Cocone F) :
   · intro hc Y
     constructor
     · intro f g hfg
-      obtain ⟨f', hf', hunique⟩ := hc Y (homotopyColimitHom
+      obtain ⟨f', _, hunique⟩ := hc Y (homotopyColimitHom
         (L := L) (W := W) (LJ := LJ) c f)
       rw [hunique f rfl, hunique g hfg.symm]
     · intro α
@@ -116,7 +116,7 @@ theorem isHomotopyLimit_iff_exists_unique (c : Cone F) :
   · intro hc Y
     constructor
     · intro f g hfg
-      obtain ⟨f', hf', hunique⟩ := hc Y (homotopyLimitHom
+      obtain ⟨f', _, hunique⟩ := hc Y (homotopyLimitHom
         (L := L) (W := W) (LJ := LJ) c f)
       rw [hunique f rfl, hunique g hfg.symm]
     · intro α
