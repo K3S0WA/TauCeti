@@ -1,0 +1,28 @@
+2026-12-21T21:14:46Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  150G   96G  62% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## pr/homotopy-colimit
+584e61a795cbcba45a1d3ebbd402a3df079f559a8554fbf2b1426b8609b004f5  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-homotopy-colimit/TauCeti/CategoryTheory/Localization/HomotopyColimits.lean
+c0ce666101e90ab234ed487c898b68b34f79273e7d7bdb5b2bd631a115214204  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-homotopy-colimit/TauCeti/CategoryTheory/Localization/HomotopyColimitsConsumer.lean
+verify fdccdaf03129 against TauCetiProject/TauCeti main c3f54c2e8b4c: 2 changed file(s); toolchain leanprover/lean4:v4.38.0-rc2, Mathlib 3b556f815b81
+  cache-mathlib: PASS in 6s
+  cache-tauceti: PASS in 11s
+  build: PASS in 137s
+  test: PASS in 47s
+    scope: scoped: against c3f54c2e8b4c61f172fb7429e824067a355e3128
+    local-axioms: TauCeti.CategoryTheory.Localization.HomotopyColimits: checked 43 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Localization.HomotopyColimitsConsumer: checked 4 compiled declaration(s)
+    local-axioms: checked 2 changed module(s), 47 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 79231 TauCeti module(s) opt into the module system.
+  lint: PASS in 379s
+    scope: scoped: against c3f54c2e8b4c61f172fb7429e824067a355e3128
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/fdccdaf03129-20261221T211447-fr_bafx1/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.
+FULL VERIFY EXIT: 0
+2026-12-21T21:24:27Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  206G   41G  84% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## pr/homotopy-colimit
+584e61a795cbcba45a1d3ebbd402a3df079f559a8554fbf2b1426b8609b004f5  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-homotopy-colimit/TauCeti/CategoryTheory/Localization/HomotopyColimits.lean
+c0ce666101e90ab234ed487c898b68b34f79273e7d7bdb5b2bd631a115214204  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-homotopy-colimit/TauCeti/CategoryTheory/Localization/HomotopyColimitsConsumer.lean

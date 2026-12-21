@@ -1,0 +1,9 @@
+2026-12-21T21:12:01Z
+18d3bd122da287437811cf494fc3a75a56725258b47790b322318a5a0a2f28b3  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxxqbt57-m2/src/TauCeti/CategoryTheory/Localization/HomotopyColimit.lean
+1aeef433f15007956f7ddf1d815dd62c1ff006f0f5f867f198e5a45e5f4d2434  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxxqbt57-m2/src/TauCeti/CategoryTheory/Localization/HomotopyColimitConsumer.lean
+eb1a1ee138a638fc5238fc8cb5b8845558977645ab5037efbe12788161d290ad  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxxqbt57-m2/artifacts/TauCeti/CategoryTheory/Localization/HomotopyColimit.olean
+7f0870f0631e3f741e3c3ecb5e58f8e5a3ed43a9c5aafe7fe0053706f0a8750f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxxqbt57-m2/artifacts/TauCeti/CategoryTheory/Localization/HomotopyColimit.olean.private
+a0066b9aeb791c7eef1d8a7e6c34132f312b0b7f035a7dfde1e5fb97e462a836  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxxqbt57-m2/artifacts/TauCeti/CategoryTheory/Localization/HomotopyColimit.olean.server
+## al/homotopy-colimit
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  205G   41G  84% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

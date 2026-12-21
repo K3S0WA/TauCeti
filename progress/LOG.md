@@ -4148,3 +4148,45 @@ immediately before any useful direction registration; it is not a proof run. Cor
 `checks/next-mc-3.1.1/PREFLIGHT.md`. Disk at launch:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  205G   41G  84% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## MC §3.1.1 solved with two proofs; A delivered; MC §3.2.1 started — 2026-12-21T21:26:40Z
+
+`smxxqbt57` ended solved with two complete local alternatives. A's direct formalization
+`fdccdaf03129cf462c0f59cd81d43951c346072c` has a 317-line main module and 65-line named consumer,
+source SHA-256 `584e61a795cbcba45a1d3ebbd402a3df079f559a8554fbf2b1426b8609b004f5`, consumer
+`c0ce666101e90ab234ed487c898b68b34f79273e7d7bdb5b2bd631a115214204`. `homotopyConst` is the
+actual `Localization.lift` with its factorization; the exact cocone/cone Hom bijections are defined,
+then canonical localization equivalences transport them through explicit component formulas and
+Hom transport squares. Both invariance theorems are proved, with actual `desc`/`lift` maps and no
+model-category, accessibility, global-(co)limit or extra smallness premise. A was selected for its
+shorter direct definition-and-transport API; B's larger derived/orthogonality alternative remains
+local and is not stacked.
+
+Independent replay and copied main/consumer compilation passed for both routes. Named builds passed
+**1396 jobs for A** and **1384 for B**. A's 16 and B's 18 principal axiom reports contain only
+propext/Classical.choice/Quot.sound. Official native checks passed **47 declarations for A** and
+**41 for B**, all with zero violations. Reviews: `checks/mc-3.1.1-a-coordinator-review.md` and
+`checks/mc-3.1.1-b-coordinator-review.md`. B has no full receipt.
+
+A's isolated full verifier passed all six stages: cache-mathlib 6s, cache-tauceti 11s, build 137s,
+test 47s, lint 379s. Valid receipt `fdccdaf03129-20261221T211447-fr_bafx1` is
+`ok=true`, `complete=true`, `dirty=false`, correctly checking main with 43 declarations and consumer
+with 4, and 79,231 module opt-ins. This is complete local verification, not external CI. Before the
+run, only the completed §2.3.1 full build was removed after archiving both target artifact sets;
+source and valid receipt remain.
+
+A's patch SHA-256 is `396d24dbc7415f4949d1be3ee30e9399166a6d30f53779dff5af1647c0d06fcf`.
+Index-only reconstruction reproduced tree `edf01b9279217e6b5bf15a37173bd816329f8fdb`. The
+validated Q1–Q5 PR description is `checks/pr-homotopy-colimit-pr.md`, SHA-256
+`b43ca06240f8d7ae44f1a8380fd460e5c5711a653afd33f3364e0d261f89b061`. The public fork API
+returned 404, so no PR, SUBMISSIONS entry or publication is claimed. Package:
+`patches/pr-homotopy-colimit.patch`.
+
+Immediately started **ModelCategories §3.2.1** as `smxxsba81` with two Kimi/max members, 400 steps
+and 720 minutes on the same upstream base/pin. The four projective PRs are simplicial/spectrum
+constructions, not this generic result. Both routes must construct all three projective model
+structures and prove the exact arrow pushout-latching cofibration condition and the three-object,
+two-leg span-cofibrancy condition, not merely levelwise weak equivalences and fibrations. Evidence:
+`checks/next-mc-3.2.1/PREFLIGHT.md`. Disk at launch:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  208G   38G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

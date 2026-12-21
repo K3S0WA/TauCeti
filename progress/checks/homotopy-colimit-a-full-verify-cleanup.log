@@ -1,0 +1,20 @@
+2026-12-21T21:14:12Z
+Before removing completed §2.3.1 full build for homotopy-colimit verification:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  205G   41G  84% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+a48dde20af723a397ddc8729017c8a46e5f827a2a14627ff6d0839386d6f57e9  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-2.3.1-a-full-artifacts/main/HomotopyExtension.ilean
+7b2c59e0d97e0a94bec6038660d129147156a4e9c893c946d4e0d054a02196b7  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-2.3.1-a-full-artifacts/main/HomotopyExtension.ir
+10c9196298fb65ab0226e12019968ed78d44f69a3e2699501a588083a5d56182  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-2.3.1-a-full-artifacts/main/HomotopyExtension.ir.sig
+55183d268a1a9648be8cea0c7783994ae7d129505679869f7489fd011ecc9e3e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-2.3.1-a-full-artifacts/main/HomotopyExtension.olean
+b31120f2ee7c4f45417c3180222c4244627f4c43813a01f2cbf1718d62457a54  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-2.3.1-a-full-artifacts/main/HomotopyExtension.olean.private
+b341851ef528f8cf062ff7807d066c421ebfaf2c61b12921f622e1f3fdd80797  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-2.3.1-a-full-artifacts/main/HomotopyExtension.olean.server
+a50700897d3205ee3a738367c9d57bc0ae56df9d30f947726ae33668a5272766  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-2.3.1-a-full-artifacts/consumer/HomotopyExtensionConsumer.ilean
+207164dc7c91c00c2da55acd30e4b1680af58c9dd4110a843583f1b3261573f6  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-2.3.1-a-full-artifacts/consumer/HomotopyExtensionConsumer.ir
+4811853b0b7cd96e3d9bea39d4d0db01108a69aa9a6b460519d1b4d53211823a  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-2.3.1-a-full-artifacts/consumer/HomotopyExtensionConsumer.ir.sig
+6f74ffc9729b7cbc7cef311e67e84a47ba055df191787b78bc0d4199a4a0788c  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-2.3.1-a-full-artifacts/consumer/HomotopyExtensionConsumer.olean
+fbd77db5e09d30c08e22745e1d5a0c188bf9dce9c5191da12bebf9d50f7603d4  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-2.3.1-a-full-artifacts/consumer/HomotopyExtensionConsumer.olean.private
+26fd791693703762f21d1e293308f5dd09709a1cbdf26a22047c3c19f2fa9e79  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-2.3.1-a-full-artifacts/consumer/HomotopyExtensionConsumer.olean.server
+After cleanup; source, branch and valid receipt remain:
+## pr/homotopy-extension
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  150G   96G  62% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

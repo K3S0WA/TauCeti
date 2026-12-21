@@ -1,0 +1,22 @@
+396d24dbc7415f4949d1be3ee30e9399166a6d30f53779dff5af1647c0d06fcf  progress/patches/pr-homotopy-colimit.patch
+base=c3f54c2e8b4c61f172fb7429e824067a355e3128
+reconstructed_tree=edf01b9279217e6b5bf15a37173bd816329f8fdb
+expected_tree=edf01b9279217e6b5bf15a37173bd816329f8fdb
+## programme...tauceti/main [ahead 222, behind 530]
+?? progress/checks/homotopy-colimit-a-full-verify-cleanup.log
+?? progress/checks/mc-3.1.1-a-consumer.lean
+?? progress/checks/mc-3.1.1-a-coordinator-axioms.log
+?? progress/checks/mc-3.1.1-a-coordinator-consumer.log
+?? progress/checks/mc-3.1.1-a-coordinator-hashes.log
+?? progress/checks/mc-3.1.1-a-coordinator-replay.log
+?? progress/checks/mc-3.1.1-a-full-receipt.json
+?? progress/checks/mc-3.1.1-a-full-verify.log
+?? progress/checks/mc-3.1.1-a-patch-reconstruction.log
+?? progress/checks/mc-3.1.1-a.lean
+?? progress/checks/mc-3.1.1-b-consumer.lean
+?? progress/checks/mc-3.1.1-b-coordinator-axioms.log
+?? progress/checks/mc-3.1.1-b-coordinator-consumer.log
+?? progress/checks/mc-3.1.1-b-coordinator-hashes.log
+?? progress/checks/mc-3.1.1-b-coordinator-replay.log
+?? progress/checks/mc-3.1.1-b.lean
+?? progress/patches/pr-homotopy-colimit.patch
