@@ -2,6 +2,31 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-21
+
+1. **Publishing.** New-branch pushes time out on the platform side. Use the patch route from the chat
+   message of today: `progress/patches/<branch>.patch` plus base commit, head commit, tree hash and
+   receipt in `progress/patches/README.md`, one small commit per branch. Order:
+   `pr/quillen-adjunctions-r1` (with quality report and receipt), then
+   `pr/accessibility-completeness`, then `pr/algebraic-algebra-double`, then AL §2.1.3
+   (Direction A, which has the full receipt).
+
+2. **Next submission candidates: two small branches need rework first.** Both were listed before the
+   review rules 7-14 and are on the old pin. Leave the old branches; make new ones from newest main
+   with full receipts and Quality pass blocks:
+   - `pr/solution-set-condition-r1` (MC §4.2.1): remove the anonymous `example` (a named lemma only
+     if it is useful, otherwise nothing). Check that the upstream main version of
+     `Mathlib/CategoryTheory/Presentable/SolutionSetCondition.lean` still has the lemma you use.
+   - `pr/factorization-endofunctors-r1` (WFS §3.1.1): remove the four anonymous `example`s (and the
+     `Concrete` import if nothing else uses it). The module docstring should not mention section
+     numbers of later targets.
+   These come after the Quillen patch and after AL §2.1.6 is started; they are not a reason to
+   interrupt a proof run.
+
+3. Every other listed branch (equifiers-inserters, lifted-classes, factorization-realization,
+   accessible-wfs, ...) needs the same check against rules 7-14 and the new pin before it can be
+   submitted.
+
 ## 2026-12-20 (second note)
 
 A. **Disk space: raise the threshold.** 10 GB free is too little: the Tau Ceti cache alone once
