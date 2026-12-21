@@ -4190,3 +4190,18 @@ two-leg span-cofibrancy condition, not merely levelwise weak equivalences and fi
 `checks/next-mc-3.2.1/PREFLIGHT.md`. Disk at launch:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  208G   38G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## MC §3.2.1 B first candidate rejected pending Q5 repair — 2026-12-21T22:27:15Z
+
+m2's five-module candidate `584c3fb76c9805a55cf09ac781245d295a4fea97` independently passed the
+copied build and selected named build (**2222 jobs**), the official native checker
+(**189 declarations, zero violations**), and all 12 principal axiom reports. The arrow and span
+latching constructions and both WFS constructions are mathematically sound on inspection.
+
+Delivery was nevertheless rejected because `hasLiftingProperty_of_spanRelative` spans **54 lines**
+and `spanFactorization` spans **67 lines**, exceeding the repository's 50-line Q5 limit with no
+unsplittable-proof justification. m2 was asked to extract documented left/right helper lemmas or
+otherwise restructure without changing statements or latching orientations, then rerun the copied
+build, named build, native checks and a span-by-span line-count audit. Details:
+`checks/mc-3.2.1-b-first-q5-rejection.md`. The run remains active and is not accepted or finished.
+Disk: 38 GiB free.
