@@ -3754,3 +3754,32 @@ not silently use the old rc1 environment. If upstream moves its pin again, Luuk'
 permission applies, with a log entry; do not stop to ask. Disk after setup:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  186G   60G  76% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Quillen patch fallback, upstream merge and universal target preflight — 2026-12-21T09:15:03Z
+
+The programme push at `ff1bbdd7989f90639a9d64fac5042521cd8ac081` returned
+`service_error: github_unavailable: the platform's git did not finish in time`. Actual public ref
+still reads `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`; no publication or CI was claimed. Quillen
+patch SHA `bd09b4cf737a0d45926590911f239cc88f32f6e24f7c157af039bf325fa10281` reproduces
+final tree `b71747975a750a8868137eade1d5797966ee4506` in a bare-index reconstruction. The patch
+and the quality report were printed in two code blocks in chat exactly as requested. Format-patch
+payload whitespace was not edited, since changing it would break that tree identity; only metadata
+received generic whitespace checks. Old direct new-branch pushes are not being retried.
+
+Merged upstream `158368fae0` into `programme` at `5413e5e8957418e43842ace37d45be0e20814f18`.
+Resolved the one add/add conflict in `Recognition.lean` by preserving the identical merged theorem
+body and upstream import path, removing only duplicate documentation, and updated the sole old
+`TauCeti.CategoryTheory.SmallObject.WeakFactorizationSystem` import in local `Accessible.lean` to
+`TauCeti.CategoryTheory.MorphismProperty.WeakFactorizationSystem`. No compatibility alias or lost
+proof content was retained. Built a detached exact-merge worktree against the matching cache, not
+the root's old b19 checkout: `jmxx21bqb` exited 0, **2736 jobs passed** for the affected modules.
+The pin is Lean 4.38.0-rc2 / Mathlib 3b556f815b813d7d43e156c4ffc2c07abb413ce0.
+
+Refreshed AL §2.1.6: no universal-property constructor/equivalence exists in current inserter APIs,
+no matching PR/Intention or inserter-path overlap was found, and own #7256 remains confirmed.
+Two exact-upstream local branches are allocated for direct object-level and categorical universal
+property routes. Source ready because the ordinary `Inserter` data suffices, with no hidden
+accessibility or finality premise and no dependency on an unmerged earlier proof package.
+Preflight: `checks/inserter-universal-preflight.md`. Disk at start:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  187G   59G  77% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

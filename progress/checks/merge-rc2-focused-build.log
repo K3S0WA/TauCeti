@@ -1,0 +1,10 @@
+2026-12-21T09:10:32Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  187G   59G  77% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+✔ [2719/2736] Unpacked TauCeti.CategoryTheory.MorphismProperty.WeakFactorizationSystem
+✔ [2727/2736] Unpacked TauCeti.AlgebraicTopology.ModelCategory.Recognition
+✔ [2729/2736] Built TauCeti.CategoryTheory.Presentable.SmallObjectArgument (1.9s)
+✔ [2731/2736] Built TauCeti.CategoryTheory.Presentable.AccessibleColimits (2.1s)
+✔ [2733/2736] Built TauCeti.CategoryTheory.SmallObject.AccessibleFactorization (1.2s)
+✔ [2735/2736] Built TauCeti.CategoryTheory.MorphismProperty.Accessible (464ms)
+Build completed successfully (2736 jobs).
