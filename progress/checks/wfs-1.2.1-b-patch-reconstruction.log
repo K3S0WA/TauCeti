@@ -1,0 +1,18 @@
+80fbf11069c06f2db3fa303888fd809d3486f46e353d22a1949a9c67c07f81a2  progress/patches/al-wfs-two-variable-calculus.patch
+base=08f33bc6416fc0dd0d21d5d737bf199d45341239
+reconstructed_tree=5ff7195f64dd482f6a145e248ff772fc4753b49d
+expected_tree=5ff7195f64dd482f6a145e248ff772fc4753b49d
+## programme...tauceti/main [ahead 218, behind 377]
+?? progress/checks/wfs-1.2.1-b-consumer.lean
+?? progress/checks/wfs-1.2.1-b-coordinator-axioms.log
+?? progress/checks/wfs-1.2.1-b-coordinator-consumer.log
+?? progress/checks/wfs-1.2.1-b-coordinator-hashes.log
+?? progress/checks/wfs-1.2.1-b-coordinator-replay.log
+?? progress/checks/wfs-1.2.1-b-full-receipt.json
+?? progress/checks/wfs-1.2.1-b-full-verify.log
+?? progress/checks/wfs-1.2.1-b-invalid-shared-receipt.json
+?? progress/checks/wfs-1.2.1-b-isolated-build-cleanup.log
+?? progress/checks/wfs-1.2.1-b-patch-reconstruction.log
+?? progress/checks/wfs-1.2.1-b-shared-build-setup.log
+?? progress/checks/wfs-1.2.1-b.lean
+?? progress/patches/al-wfs-two-variable-calculus.patch

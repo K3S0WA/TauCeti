@@ -1,0 +1,19 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean
+Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxxlx1ei-m2-r2/artifacts
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/Cli/.lake/build/lib/lean
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/batteries/.lake/build/lib/lean
+coordinator public-consumer exit: 0
+'CategoryTheory.ParametrizedAdjunction.hasLiftingProperty_corners_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.pushoutProduct_le_llp_rlp_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.pushoutProduct_le_llp_rlp_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.pushoutProduct_le_llp_rlp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.pushoutProduct_ι_mem_llp_rlp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

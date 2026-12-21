@@ -4005,3 +4005,49 @@ becoming one with one goal not operated on. Rejected with the exact command/erro
 focused-goal repair, a fresh commit and full replay. This is a repository style-gate failure, not a
 mathematical counterexample or acceptance. Log: `checks/wfs-1.2.1-b-named-build-failed.log`. A remains
 accepted locally; B continues and the run has not ended. Disk: 48 GiB free.
+
+## WFS §1.2.1 solved; B delivered after scoped verification; MC §1.2.2 started — 2026-12-21T19:23:05Z
+
+`smxxlx1ei` ended solved with two complete local alternatives. B's final repair
+`aeaa61d3e5420825f8e02defb1a3fcdb5b608a21` changes only the two rejected tactics to bullets;
+its theorem and restricted corner hypotheses are unchanged. Main SHA-256 is
+`743a9c1781269f02c8fe026937eb49599f5cf0682eeca5d49b1b46e31e2fcc0c`, consumer
+`934990dde46c59ada9e3bea17af9294c1e7fa51079a1a9f2091c685b714713ff`. The property-level
+proof defines the actual `ofHoms` pushout-product class, uses universal corner transposition and
+both independent closure steps, and concludes exact `K.rlp.llp sq.ι`. It requires only the three
+restricted `Nonempty` corner hypotheses, not global-limit/model/accessibility assumptions or
+#59146. A's direct proof remains a local alternative; B was selected for the reusable statement and
+tighter hypotheses, with no same-path stacking.
+
+Independent coordinator replay of the new bytes passed warning-fatal direct and copied-module
+elaboration, copied consumer, and the previously failing exact two-target named build (**1840 jobs**).
+Five principal axiom reports contain only propext/Classical.choice/Quot.sound. The official native
+checker passed **35 declarations, zero violations**. Evidence:
+`checks/wfs-1.2.1-b-coordinator-review.md`.
+
+A shared-build full verifier was then rejected as a setup/scope failure: its local-axioms phase
+checked old `MorphismProperty.WeakFactorizationSystem` instead of the two `PushoutProduct` modules.
+That receipt is preserved only as `checks/wfs-1.2.1-b-invalid-shared-receipt.json`, never as B's
+verification. Archived the old target artifacts, restored B's direct build, removed only the
+completed shared §1.1.3 build, and reran isolated verification. The correct receipt
+`aeaa61d3e542-20261221T191138-q2tytycf` passed all six stages: cache-mathlib 7s,
+cache-tauceti 9s, build 167s, test 50s, lint 383s. It checks `PushoutProduct` with 35 declarations
+and `Consumer` with 0, has `ok=true`, `complete=true`, `dirty=false`, and 79,066 module opt-ins.
+This is complete local verification, not external CI. Cleanup evidence:
+`checks/wfs-1.2.1-b-isolated-build-cleanup.log`.
+
+B's two-commit patch SHA-256 is `80fbf11069c06f2db3fa303888fd809d3486f46e353d22a1949a9c67c07f81a2`.
+Index-only reconstruction reproduced final tree `5ff7195f64dd482f6a145e248ff772fc4753b49d`.
+The validated Q1–Q5 PR description is `checks/al-wfs-two-variable-calculus-pr.md`, SHA-256
+`bdf75347429fff38b83883df709f569073d1196ec12f03fdfde7604d4e1ed9b3`. The public fork API returned
+404, so no PR, SUBMISSIONS entry or publication is claimed. Package:
+`patches/al-wfs-two-variable-calculus.patch` and `patches/README.md`.
+
+Immediately started the next ready target, **ModelCategories §1.2.2**, as `smxxnh6l6` with two
+Kimi/max members, 400 steps and 720 minutes. #64598 is unrelated K-flat/derived-tensor work; no
+open bifibrant PR or existing derivability instance was found, and own #7256 covers the target.
+Both routes must produce the right derivability structure for bifibrant-to-cofibrant inclusion and
+the left structure for bifibrant-to-fibrant inclusion with exact localizer morphism types.
+Evidence: `checks/next-mc-1.2.2/PREFLIGHT.md`. Disk at launch:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  200G   46G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

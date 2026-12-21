@@ -1,0 +1,10 @@
+2026-12-21T19:01:37Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  198G   48G  81% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+1.4M	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-wfs-two-variable-alt/.lake/build
+58G	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-wfs-op-slices-products-alt/.lake/build
+## al/wfs-two-variable-calculus
+lrwxrwxrwx 1 np1879048204 projects  121 Dec 21 19:01 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-wfs-two-variable-alt/.lake/build -> /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-wfs-op-slices-products-alt/.lake/build
+drwxr-x--- 4 np1879048204 projects 4096 Dec 21 18:52 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.2.1-b-direct-build
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  198G   48G  81% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

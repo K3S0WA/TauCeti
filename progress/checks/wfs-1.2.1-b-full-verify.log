@@ -1,0 +1,28 @@
+2026-12-21T19:11:37Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  145G  101G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## al/wfs-two-variable-calculus
+743a9c1781269f02c8fe026937eb49599f5cf0682eeca5d49b1b46e31e2fcc0c  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-wfs-two-variable-alt/TauCeti/CategoryTheory/LiftingProperties/PushoutProduct.lean
+934990dde46c59ada9e3bea17af9294c1e7fa51079a1a9f2091c685b714713ff  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-wfs-two-variable-alt/TauCeti/CategoryTheory/LiftingProperties/PushoutProduct/Consumer.lean
+verify aeaa61d3e542 against TauCetiProject/TauCeti main 08f33bc6416f: 2 changed file(s); toolchain leanprover/lean4:v4.38.0-rc2, Mathlib 3b556f815b81
+  cache-mathlib: PASS in 7s
+  cache-tauceti: PASS in 9s
+  build: PASS in 167s
+  test: PASS in 50s
+    scope: scoped: against 08f33bc6416fc0dd0d21d5d737bf199d45341239
+    local-axioms: TauCeti.CategoryTheory.LiftingProperties.PushoutProduct: checked 35 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.LiftingProperties.PushoutProduct.Consumer: checked 0 compiled declaration(s)
+    local-axioms: checked 2 changed module(s), 35 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 79066 TauCeti module(s) opt into the module system.
+  lint: PASS in 383s
+    scope: scoped: against 08f33bc6416fc0dd0d21d5d737bf199d45341239
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/aeaa61d3e542-20261221T191138-q2tytycf/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.
+ISOLATED FULL VERIFY EXIT: 0
+2026-12-21T19:21:56Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  200G   46G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## al/wfs-two-variable-calculus
+743a9c1781269f02c8fe026937eb49599f5cf0682eeca5d49b1b46e31e2fcc0c  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-wfs-two-variable-alt/TauCeti/CategoryTheory/LiftingProperties/PushoutProduct.lean
+934990dde46c59ada9e3bea17af9294c1e7fa51079a1a9f2091c685b714713ff  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-wfs-two-variable-alt/TauCeti/CategoryTheory/LiftingProperties/PushoutProduct/Consumer.lean

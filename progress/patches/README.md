@@ -83,3 +83,33 @@ is added to `SUBMISSIONS.md` merely because this patch exists.
 - The public fork branch API returned 404 when this package was prepared. This is local delivery
   evidence only, not a public branch, PR, CI run, review or merge claim, and no entry is added to
   `SUBMISSIONS.md` merely because the patch and complete receipt exist.
+
+## `al/wfs-two-variable-calculus`
+
+- Patch: [al-wfs-two-variable-calculus.patch](al-wfs-two-variable-calculus.patch).
+- Base commit: `08f33bc6416fc0dd0d21d5d737bf199d45341239`.
+- Head commit: `aeaa61d3e5420825f8e02defb1a3fcdb5b608a21`.
+- Final tree hash: `5ff7195f64dd482f6a145e248ff772fc4753b49d`.
+- Patch SHA-256: `80fbf11069c06f2db3fa303888fd809d3486f46e353d22a1949a9c67c07f81a2`.
+- Main source SHA-256: `743a9c1781269f02c8fe026937eb49599f5cf0682eeca5d49b1b46e31e2fcc0c`;
+  consumer SHA-256: `934990dde46c59ada9e3bea17af9294c1e7fa51079a1a9f2091c685b714713ff`.
+- Complete scoped receipt: [wfs-1.2.1-b-full-receipt.json](../checks/wfs-1.2.1-b-full-receipt.json),
+  id `aeaa61d3e542-20261221T191138-q2tytycf`, exact head/base/files, clean `dirty=false`,
+  `ok=true` and `complete=true`; all six local stages pass, with 35 declarations and zero axiom
+  violations. Full log: [wfs-1.2.1-b-full-verify.log](../checks/wfs-1.2.1-b-full-verify.log).
+  An earlier shared-build receipt checked the wrong old module and is explicitly excluded from this
+  package; see [coordinator review](../checks/wfs-1.2.1-b-coordinator-review.md).
+- PR description and complete Q1–Q5 block:
+  [al-wfs-two-variable-calculus-pr.md](../checks/al-wfs-two-variable-calculus-pr.md), validated
+  `description OK`; SHA-256 `bdf75347429fff38b83883df709f569073d1196ec12f03fdfde7604d4e1ed9b3`.
+- Verified source/worktree: `../verify-wfs-two-variable-alt`, exact same head and source hashes.
+- Patch content: the original property-level proof and its two-line style-only repair, adding the
+  241-line main module and 44-line consumer. B was selected for the reusable property-level theorem
+  and restricted corner hypotheses; the shorter direct A proof remains only a local alternative.
+- Rebuild instruction: apply both patches on the listed base, then check that the resulting tree
+  hash equals the final tree above. Coordinator index-only reconstruction produced exactly
+  `5ff7195f64dd482f6a145e248ff772fc4753b49d`; see
+  [reconstruction log](../checks/wfs-1.2.1-b-patch-reconstruction.log).
+- The public fork branch API returned 404 when this package was prepared. This is local delivery
+  evidence only, not a public branch, PR, CI run, review or merge claim, and no entry is added to
+  `SUBMISSIONS.md` merely because the patch and complete receipt exist.

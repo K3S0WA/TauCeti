@@ -1,0 +1,16 @@
+2026-12-21T19:11:09Z
+Shared-build scope failure: receipt checked WeakFactorizationSystem, not the two PushoutProduct modules; not accepted as B full receipt.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  200G   46G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+6034289669caa07fa59aaa98a9fcd5225480c31819fee0d3c7ef0f5603aaeb13  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.1.3-b-full-artifacts/WeakFactorizationSystem.ilean
+8ce27dee56505b55572726414e96174e250fada0c643f5c00bc12097dda55811  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.1.3-b-full-artifacts/WeakFactorizationSystem.ir
+55708af74362d0e9156c79f4c07ce022e68286da1cf0e758c62f2a166c7ba0a9  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.1.3-b-full-artifacts/WeakFactorizationSystem.ir.sig
+18db76f9c4e2e1a17374eebfd676bbd830cf2912eaf3720a005f42f3798b185f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.1.3-b-full-artifacts/WeakFactorizationSystem.olean
+1ec57a846ab206cfadd42deae506e662da3f2c28fa6225879b8a556545c2bec7  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.1.3-b-full-artifacts/WeakFactorizationSystem.olean.private
+03dcf6d0f9a4ffd451fe421b98deb20fa30b9aee4e565a6da0363fa54319ac17  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/wfs-1.1.3-b-full-artifacts/WeakFactorizationSystem.olean.server
+Restored B direct build; removing only completed §1.1.3 shared build for isolated verification.
+drwxr-x--- 4 np1879048204 projects 4096 Dec 21 18:52 /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-wfs-two-variable-alt/.lake/build
+## al/wfs-two-variable-calculus
+## al/wfs-op-slices-products
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  145G  101G  60% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -1,0 +1,72 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-wfs-two-variable-alt",
+ "head": "aeaa61d3e5420825f8e02defb1a3fcdb5b608a21",
+ "dirty": false,
+ "base": "08f33bc6416fc0dd0d21d5d737bf199d45341239",
+ "files": [
+  "TauCeti/CategoryTheory/LiftingProperties/PushoutProduct.lean",
+  "TauCeti/CategoryTheory/LiftingProperties/PushoutProduct/Consumer.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.38.0-rc2",
+ "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+ "tauceti_tools_main": "123129d1b2a6b975405f2b74dc64647e201b2d68",
+ "started": "2026-12-21T19:02:42Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 7,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/aeaa61d3e542-20261221T190242-6ncjzq7e/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 10,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/aeaa61d3e542-20261221T190242-6ncjzq7e/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": true,
+   "rc": 0,
+   "seconds": 58,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/aeaa61d3e542-20261221T190242-6ncjzq7e/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": true,
+   "rc": 0,
+   "seconds": 42,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/aeaa61d3e542-20261221T190242-6ncjzq7e/test.log",
+   "notes": [
+    "scope: scoped: against 08f33bc6416fc0dd0d21d5d737bf199d45341239",
+    "local-axioms: TauCeti.CategoryTheory.MorphismProperty.WeakFactorizationSystem: checked 1 compiled declaration(s)",
+    "local-axioms: checked 1 changed module(s), 1 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.",
+    "module-system: all 79064 TauCeti module(s) opt into the module system."
+   ]
+  },
+  {
+   "step": "lint",
+   "ok": true,
+   "rc": 0,
+   "seconds": 226,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/aeaa61d3e542-20261221T190242-6ncjzq7e/lint.log",
+   "notes": [
+    "scope: scoped: against 08f33bc6416fc0dd0d21d5d737bf199d45341239",
+    "local-sources: PASS"
+   ]
+  }
+ ],
+ "ok": true,
+ "finished": "2026-12-21T19:08:26Z",
+ "complete": true
+}
