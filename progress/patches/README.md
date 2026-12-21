@@ -196,3 +196,35 @@ is added to `SUBMISSIONS.md` merely because this patch exists.
 - The public fork branch API returned 404 when this package was prepared. This is local delivery
   evidence only, not a public branch, PR, CI run, review or merge claim, and no entry is added to
   `SUBMISSIONS.md` merely because the patch and complete receipt exist.
+
+## `al/projective-arrows-spans`
+
+- Patch: [al-projective-arrows-spans.patch](al-projective-arrows-spans.patch).
+- Base commit: `c3f54c2e8b4c61f172fb7429e824067a355e3128`.
+- Head commit: `c2a72713d06bf8be144eace20faf47026b835320`.
+- Final tree hash: `79a058d651a76da1b4e000a5e5befc9d9d3703bc`.
+- Patch SHA-256: `d24be4109c9183785d328c5343742555d1cf4ffdfe8f661b88af305fba2487e9`.
+- Source SHA-256: umbrella `7c0dd2e7403cdc8fd3b780f48ac942381a43a6dd1fa821ae357fd4e748578e1e`;
+  Arrow `3a96c95e53b3728b480ceeada0dd7d12df0f448aaa5095ba9cafb977859e012a`;
+  Span `480f22563e6739fca31f127ce0dc9d938d440682f1a72033bde2c823de0d3b09`;
+  Square `4447e27528edfca647926d8901878e094f538a6049b46d8acb3f6fd70e0a7be9`.
+- Complete scoped receipt: [mc-3.2.1-b-full-receipt.json](../checks/mc-3.2.1-b-full-receipt.json),
+  id `c2a72713d06b-20261221T230422-fdso66ll`, exact head/base/files, clean `dirty=false`,
+  `ok=true` and `complete=true`; all six local stages pass, with 189 declarations and zero axiom
+  violations across exactly the four selected modules. Full log:
+  [mc-3.2.1-b-full-verify.log](../checks/mc-3.2.1-b-full-verify.log).
+- PR description and complete Q1–Q5 block:
+  [al-projective-arrows-spans-pr.md](../checks/al-projective-arrows-spans-pr.md), validated
+  `description OK`; SHA-256 `5e6407f0dfdf8eea2504df0efbbc87781d7f4ace9ece533cbec155967c8a49b0`.
+- Verified source/worktree: `../verify-projective-arrows-alt`, exact same head and source hashes.
+- Patch content: five source commits producing four final modules (1043 lines). The last commit
+  removes only the anonymous-example consumer; its mathematical modules are byte-identical to the
+  accepted repair `ed9d145e5e0a594087ed47813616af27f7909d94`. The ordinary public-import consumer
+  remains coordinator evidence, not a shipped declaration. Direct Direction A was rejected on Q5.
+- Rebuild instruction: apply the five patches in order on the listed base, then check the resulting
+  tree hash. Applying the mailbox in one `git apply` invocation skipped the final add/delete pair;
+  splitting the exact mailbox without editing it and applying its five parts sequentially to a fresh
+  index reproduced `79a058d651a76da1b4e000a5e5befc9d9d3703bc`. See
+  [reconstruction log](../checks/mc-3.2.1-b-patch-reconstruction.log).
+- No push, PR, issue, comment or external CI action was made. This is local delivery evidence only,
+  and no entry is added to `SUBMISSIONS.md` merely because the patch and complete receipt exist.

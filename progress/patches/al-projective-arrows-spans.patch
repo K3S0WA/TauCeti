@@ -1,0 +1,1534 @@
+From 39460c373ffddd0228e0e7168b197a805ec7e489 Mon Sep 17 00:00:00 2001
+From: K3S0WA <40498367+K3S0WA@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 22:08:35 +0000
+Subject: [PATCH 1/5] feat: add projective model structures on finite diagrams
+
+---
+ .../ModelCategory/Projective.lean             |  17 +
+ .../ModelCategory/Projective/Arrow.lean       | 409 +++++++++++++++
+ .../ModelCategory/Projective/Consumers.lean   |  43 ++
+ .../ModelCategory/Projective/Span.lean        | 495 ++++++++++++++++++
+ .../ModelCategory/Projective/Square.lean      |  49 ++
+ 5 files changed, 1013 insertions(+)
+ create mode 100644 TauCeti/AlgebraicTopology/ModelCategory/Projective.lean
+ create mode 100644 TauCeti/AlgebraicTopology/ModelCategory/Projective/Arrow.lean
+ create mode 100644 TauCeti/AlgebraicTopology/ModelCategory/Projective/Consumers.lean
+ create mode 100644 TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean
+ create mode 100644 TauCeti/AlgebraicTopology/ModelCategory/Projective/Square.lean
+
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/Projective.lean b/TauCeti/AlgebraicTopology/ModelCategory/Projective.lean
+new file mode 100644
+index 0000000000..4cfa7b3590
+--- /dev/null
++++ b/TauCeti/AlgebraicTopology/ModelCategory/Projective.lean
+@@ -0,0 +1,17 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.AlgebraicTopology.ModelCategory.Projective.Span
++public import TauCeti.AlgebraicTopology.ModelCategory.Projective.Square
++
++/-!
++# Projective model structures on finite diagrams
++
++This module exports the projective model structures on arrows, spans and commutative squares, the
++relative-latching characterization of cofibrations of arrows, and the characterization of cofibrant
++spans.
++-/
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/Projective/Arrow.lean b/TauCeti/AlgebraicTopology/ModelCategory/Projective/Arrow.lean
+new file mode 100644
+index 0000000000..ff777fa961
+--- /dev/null
++++ b/TauCeti/AlgebraicTopology/ModelCategory/Projective/Arrow.lean
+@@ -0,0 +1,409 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import Mathlib.AlgebraicTopology.ModelCategory.Basic
++public import Mathlib.CategoryTheory.Limits.Comma
++public import Mathlib.CategoryTheory.MorphismProperty.FunctorCategory
++
++/-!
++# The projective model structure on arrows
++
++This file develops the relative-latching characterization of projective cofibrations in an arrow
++category. The construction is organized around the functor sending a morphism of arrows to its
++relative latching map. This makes stability under retracts a formal consequence of functoriality.
++-/
++
++@[expose] public section
++
++open CategoryTheory Limits MorphismProperty
++
++universe v u
++
++namespace HomotopicalAlgebra.Projective
++
++variable {C : Type u} [Category.{v} C]
++
++/-- The relative latching map of a morphism `φ : f ⟶ g` of arrows. Its source is the pushout of
++`f.hom` and `φ.left`, and its two restrictions are `φ.right` and `g.hom`, in that order. -/
++noncomputable def arrowLatchingMap {f g : Arrow C} (φ : f ⟶ g)
++    [HasPushout f.hom φ.left] : pushout f.hom φ.left ⟶ g.right :=
++  pushout.desc φ.right g.hom φ.w.symm
++
++@[simp, reassoc]
++lemma arrowLatchingMap_inl {f g : Arrow C} (φ : f ⟶ g) [HasPushout f.hom φ.left] :
++    pushout.inl f.hom φ.left ≫ arrowLatchingMap φ = φ.right := by
++  simp [arrowLatchingMap]
++
++@[simp, reassoc]
++lemma arrowLatchingMap_inr {f g : Arrow C} (φ : f ⟶ g) [HasPushout f.hom φ.left] :
++    pushout.inr f.hom φ.left ≫ arrowLatchingMap φ = g.hom := by
++  simp [arrowLatchingMap]
++
++/-- A relative latching square, with an arbitrary choice of pushout rather than the chosen one. -/
++structure ArrowLatchingData {f g : Arrow C} (φ : f ⟶ g) where
++  P : C
++  inl : f.right ⟶ P
++  inr : g.left ⟶ P
++  isPushout : IsPushout f.hom φ.left inl inr
++  corner : P ⟶ g.right
++  inl_corner : inl ≫ corner = φ.right
++  inr_corner : inr ≫ corner = g.hom
++
++/-- The chosen pushout supplies relative latching data. -/
++noncomputable def ArrowLatchingData.canonical {f g : Arrow C} (φ : f ⟶ g)
++    [HasPushout f.hom φ.left] : ArrowLatchingData φ where
++  P := pushout f.hom φ.left
++  inl := pushout.inl f.hom φ.left
++  inr := pushout.inr f.hom φ.left
++  isPushout := .of_hasPushout _ _
++  corner := arrowLatchingMap φ
++  inl_corner := by simp
++  inr_corner := by simp
++
++/-- A morphism of arrows is relative for `I` if its source component and a relative latching map
++belong to `I`. The existential pushout presentation is useful in factorization proofs. -/
++def arrowRelative (I : MorphismProperty C) : MorphismProperty (Arrow C) :=
++  fun _ _ φ ↦ I φ.left ∧ ∃ d : ArrowLatchingData φ, I d.corner
++
++lemma arrowRelative_iff (I : MorphismProperty C) [I.RespectsIso]
++    {f g : Arrow C} (φ : f ⟶ g) [HasPushout f.hom φ.left] :
++    arrowRelative I φ ↔ I φ.left ∧ I (arrowLatchingMap φ) := by
++  constructor
++  · rintro ⟨hl, d, hd⟩
++    refine ⟨hl, ?_⟩
++    have eq : d.corner = d.isPushout.isoPushout.hom ≫ arrowLatchingMap φ := by
++      apply d.isPushout.hom_ext
++      · rw [← Category.assoc, d.isPushout.inl_isoPushout_hom, arrowLatchingMap_inl,
++          d.inl_corner]
++      · rw [← Category.assoc, d.isPushout.inr_isoPushout_hom, arrowLatchingMap_inr,
++          d.inr_corner]
++    rw [eq] at hd
++    exact (I.cancel_left_of_respectsIso _ _).1 hd
++  · rintro ⟨hl, hc⟩
++    exact ⟨hl, ArrowLatchingData.canonical φ, hc⟩
++
++lemma ArrowLatchingData.corner_mem_iff (I : MorphismProperty C) [I.RespectsIso]
++    {f g : Arrow C} {φ : f ⟶ g} (d d' : ArrowLatchingData φ) :
++    I d.corner ↔ I d'.corner := by
++  have eq : d.corner =
++      (d.isPushout.isoIsPushout _ _ d'.isPushout).hom ≫ d'.corner := by
++    apply d.isPushout.hom_ext
++    · rw [← Category.assoc, d.isPushout.inl_isoIsPushout_hom, d'.inl_corner, d.inl_corner]
++    · rw [← Category.assoc, d.isPushout.inr_isoIsPushout_hom, d'.inr_corner, d.inr_corner]
++  rw [eq]
++  exact I.cancel_left_of_respectsIso _ _
++
++lemma arrowRelative_iff_data (I : MorphismProperty C) [I.RespectsIso]
++    {f g : Arrow C} {φ : f ⟶ g} (d : ArrowLatchingData φ) :
++    arrowRelative I φ ↔ I φ.left ∧ I d.corner := by
++  constructor
++  · rintro ⟨hl, d', hd'⟩
++    exact ⟨hl, (d'.corner_mem_iff I d).1 hd'⟩
++  · rintro ⟨hl, hd⟩
++    exact ⟨hl, d, hd⟩
++
++/-- Map relative latching objects along a morphism in `Arrow (Arrow C)`. -/
++noncomputable def arrowLatchingObjMap {Φ Ψ : Arrow (Arrow C)} (τ : Φ ⟶ Ψ)
++    [HasPushout Φ.left.hom Φ.hom.left] [HasPushout Ψ.left.hom Ψ.hom.left] :
++    pushout Φ.left.hom Φ.hom.left ⟶ pushout Ψ.left.hom Ψ.hom.left :=
++  pushout.desc
++    (τ.left.right ≫ pushout.inl Ψ.left.hom Ψ.hom.left)
++    (τ.right.left ≫ pushout.inr Ψ.left.hom Ψ.hom.left) (by
++      have hw : τ.left.left ≫ Ψ.hom.left = Φ.hom.left ≫ τ.right.left :=
++        congrArg (fun k ↦ k.left) τ.w
++      rw [← Category.assoc, ← Category.assoc, ← τ.left.w, Category.assoc,
++        pushout.condition, ← Category.assoc, hw])
++
++@[simp, reassoc]
++lemma arrowLatchingObjMap_inl {Φ Ψ : Arrow (Arrow C)} (τ : Φ ⟶ Ψ)
++    [HasPushout Φ.left.hom Φ.hom.left] [HasPushout Ψ.left.hom Ψ.hom.left] :
++    pushout.inl Φ.left.hom Φ.hom.left ≫ arrowLatchingObjMap τ =
++      τ.left.right ≫ pushout.inl Ψ.left.hom Ψ.hom.left := by
++  simp [arrowLatchingObjMap]
++
++@[simp, reassoc]
++lemma arrowLatchingObjMap_inr {Φ Ψ : Arrow (Arrow C)} (τ : Φ ⟶ Ψ)
++    [HasPushout Φ.left.hom Φ.hom.left] [HasPushout Ψ.left.hom Ψ.hom.left] :
++    pushout.inr Φ.left.hom Φ.hom.left ≫ arrowLatchingObjMap τ =
++      τ.right.left ≫ pushout.inr Ψ.left.hom Ψ.hom.left := by
++  simp [arrowLatchingObjMap]
++
++/-- Relative latching maps are functorial in morphisms of arrows. -/
++noncomputable def arrowLatchingFunctor [HasPushouts C] : Arrow (Arrow C) ⥤ Arrow C where
++  obj Φ := Arrow.mk (arrowLatchingMap Φ.hom)
++  map {Φ Ψ} τ := Arrow.homMk (arrowLatchingObjMap τ) τ.right.right (by
++    -- Expose the structural maps of the two arrow objects made by the functor.
++    change arrowLatchingObjMap τ ≫ arrowLatchingMap Ψ.hom =
++      arrowLatchingMap Φ.hom ≫ τ.right.right
++    apply pushout.hom_ext
++    · rw [arrowLatchingObjMap_inl_assoc, arrowLatchingMap_inl,
++        arrowLatchingMap_inl_assoc]
++      exact congrArg (fun k ↦ k.right) τ.w
++    · rw [arrowLatchingObjMap_inr_assoc, arrowLatchingMap_inr,
++        arrowLatchingMap_inr_assoc]
++      exact τ.right.w)
++  map_id Φ := by
++    apply Arrow.hom_ext
++    · apply pushout.hom_ext <;> simp [arrowLatchingObjMap]
++    · rfl
++  map_comp τ υ := by
++    apply Arrow.hom_ext
++    · apply pushout.hom_ext <;> simp [arrowLatchingObjMap]
++    · rfl
++
++instance (I : MorphismProperty C) [HasPushouts C] [I.IsStableUnderRetracts] :
++    (arrowRelative I).IsStableUnderRetracts where
++  of_retract {f g x y} {φ ψ} h hψ := by
++    rw [arrowRelative_iff] at hψ ⊢
++    have hleft : I φ.left := I.of_retract (h.map Arrow.leftFunc) hψ.1
++    have hlat : I (arrowLatchingMap φ) := by
++      apply I.of_retract (g := arrowLatchingMap ψ) _ hψ.2
++      exact Retract.map h arrowLatchingFunctor
++    exact ⟨hleft, hlat⟩
++
++
++/-- Extend a prescribed source lift through a relative latching square. -/
++lemma ArrowLatchingData.exists_lift {f g x y : Arrow C} {φ : f ⟶ g} {π : x ⟶ y}
++    (d : ArrowLatchingData φ) (a : f ⟶ x) (b : g ⟶ y) (sq : CommSq a φ π b)
++    (l : g.left ⟶ x.left) (hl₁ : φ.left ≫ l = a.left) (hl₂ : l ≫ π.left = b.left)
++    (hlift : HasLiftingProperty d.corner π.right) :
++    ∃ r : g.right ⟶ x.right,
++      φ.right ≫ r = a.right ∧ g.hom ≫ r = l ≫ x.hom ∧ r ≫ π.right = b.right := by
++  have := hlift
++  let t : d.P ⟶ x.right := d.isPushout.desc a.right (l ≫ x.hom) (by
++    rw [← a.w]
++    simpa only [Category.assoc] using congrArg (fun q ↦ q ≫ x.hom) hl₁.symm)
++  have sqR : CommSq t d.corner π.right b.right := by
++    constructor
++    apply d.isPushout.hom_ext
++    · simp only [t, ← Category.assoc, d.isPushout.inl_desc, d.inl_corner]
++      simpa only [Arrow.comp_right] using congrArg (fun k ↦ k.right) sq.w
++    · simp only [t, ← Category.assoc, d.isPushout.inr_desc, d.inr_corner]
++      rw [Category.assoc, ← π.w, ← Category.assoc, hl₂, b.w]
++  refine ⟨sqR.lift, ?_, ?_, sqR.fac_right⟩
++  · simp only [← d.inl_corner, Category.assoc, sqR.fac_left, t, d.isPushout.inl_desc]
++  · simp only [← d.inr_corner, Category.assoc, sqR.fac_left, t, d.isPushout.inr_desc]
++
++/-- Lift a relative-latching map against a levelwise map. The source lift is used to define a
++lifting problem for the relative latching map. -/
++lemma hasLiftingProperty_of_arrowRelative (I J : MorphismProperty C)
++    (hlift : ∀ {A B X Y : C} (i : A ⟶ B) (p : X ⟶ Y),
++      I i → J p → HasLiftingProperty i p)
++    {f g x y : Arrow C} (φ : f ⟶ g) (π : x ⟶ y)
++    (hφ : arrowRelative I φ) (hπ : J.arrow π) : HasLiftingProperty φ π := by
++  rcases hφ with ⟨hφl, d, hd⟩
++  rcases hπ with ⟨hπl, hπr⟩
++  refine ⟨fun {a b} sq ↦ ?_⟩
++  let sqL : CommSq a.left φ.left π.left b.left :=
++    ⟨congrArg (fun k ↦ k.left) sq.w⟩
++  have : HasLiftingProperty φ.left π.left := hlift _ _ hφl hπl
++  let t : d.P ⟶ x.right := d.isPushout.desc a.right (sqL.lift ≫ x.hom) (by
++    rw [← a.w]
++    simpa only [Category.assoc] using
++      congrArg (fun q ↦ q ≫ x.hom) sqL.fac_left.symm)
++  have : HasLiftingProperty d.corner π.right := hlift _ _ hd hπr
++  have sqR : CommSq t d.corner π.right b.right := by
++    constructor
++    apply d.isPushout.hom_ext
++    · simp only [t, ← Category.assoc, d.isPushout.inl_desc, d.inl_corner]
++      simpa only [Arrow.comp_right] using congrArg (fun k ↦ k.right) sq.w
++    · simp only [t, ← Category.assoc, d.isPushout.inr_desc, d.inr_corner]
++      rw [Category.assoc, ← π.w, ← Category.assoc, sqL.fac_right, b.w]
++  have hright₁ : φ.right ≫ sqR.lift = a.right := by
++    simp only [← d.inl_corner, Category.assoc, sqR.fac_left, t, d.isPushout.inl_desc]
++  have hright₂ : g.hom ≫ sqR.lift = sqL.lift ≫ x.hom := by
++    simp only [← d.inr_corner, Category.assoc, sqR.fac_left, t, d.isPushout.inr_desc]
++  exact CommSq.HasLift.mk'
++    { l := Arrow.homMk sqL.lift sqR.lift hright₂.symm
++      fac_left := by
++        apply Arrow.hom_ext
++        · exact sqL.fac_left
++        · exact hright₁
++      fac_right := by
++        apply Arrow.hom_ext
++        · exact sqL.fac_right
++        · exact sqR.fac_right }
++
++/-- The projective factorization of a morphism of arrows. First factor the source component, then
++factor the map from the resulting pushout to the target. The first map is levelwise in `I` as well
++as relative for `I`. -/
++noncomputable def arrowFactorization (I J : MorphismProperty C) [HasPushouts C]
++    [HasFactorization I J] [I.IsStableUnderCobaseChange] [I.IsStableUnderComposition]
++    {f g : Arrow C} (φ : f ⟶ g) :
++    MapFactorizationData ((arrowRelative I) ⊓ I.arrow) J.arrow φ := by
++  let hf := factorizationData I J φ.left
++  let k : pushout f.hom hf.i ⟶ g.right :=
++    pushout.desc φ.right (hf.p ≫ g.hom) (by
++      rw [← Category.assoc, hf.fac, φ.w])
++  let hk := factorizationData I J k
++  let h : Arrow C := Arrow.mk (pushout.inr f.hom hf.i ≫ hk.i)
++  let i : f ⟶ h := Arrow.homMk hf.i (pushout.inl f.hom hf.i ≫ hk.i) (by
++    dsimp [h]
++    rw [← Category.assoc, ← Category.assoc, pushout.condition])
++  let p : h ⟶ g := Arrow.homMk hf.p hk.p (by
++    dsimp [h]
++    rw [Category.assoc, hk.fac]
++    simp [k])
++  refine { Z := h, i := i, p := p, fac := ?_, hi := ?_, hp := ⟨hf.hp, hk.hp⟩ }
++  · apply Arrow.hom_ext
++    · exact hf.fac
++    · change (pushout.inl f.hom hf.i ≫ hk.i) ≫ hk.p = φ.right
++      rw [Category.assoc, hk.fac]
++      simp [k]
++  · refine ⟨⟨hf.hi, ?_⟩, hf.hi, ?_⟩
++    · exact ⟨
++        { P := pushout f.hom hf.i
++          inl := pushout.inl f.hom hf.i
++          inr := pushout.inr f.hom hf.i
++          isPushout := .of_hasPushout _ _
++          corner := hk.i
++          inl_corner := by simp [i]
++          inr_corner := by simp [h] }, hk.hi⟩
++    · exact I.comp_mem _ _
++        (MorphismProperty.of_isPushout (.of_hasPushout f.hom hf.i) hf.hi) hk.hi
++
++/-- Forget the additional levelwise conclusion of `arrowFactorization`. -/
++noncomputable def arrowFactorization.relative (I J : MorphismProperty C) [HasPushouts C]
++    [HasFactorization I J] [I.IsStableUnderCobaseChange] [I.IsStableUnderComposition]
++    {f g : Arrow C} (φ : f ⟶ g) : MapFactorizationData (arrowRelative I) J.arrow φ :=
++  let d := arrowFactorization I J φ
++  { Z := d.Z, i := d.i, p := d.p, fac := d.fac, hi := d.hi.1, hp := d.hp }
++
++instance (I J : MorphismProperty C) [HasPushouts C]
++    [HasFactorization I J] [I.IsStableUnderCobaseChange] [I.IsStableUnderComposition] :
++    HasFactorization (arrowRelative I) J.arrow where
++  nonempty_mapFactorizationData φ := ⟨arrowFactorization.relative I J φ⟩
++
++
++instance (W : MorphismProperty C) [W.IsStableUnderComposition] :
++    W.arrow.IsStableUnderComposition where
++  comp_mem f g hf hg := by
++    constructor
++    · simpa only [Arrow.comp_left] using W.comp_mem f.left g.left hf.1 hg.1
++    · simpa only [Arrow.comp_right] using W.comp_mem f.right g.right hf.2 hg.2
++
++instance (W W' : MorphismProperty C) [W.HasOfPostcompProperty W'] :
++    W.arrow.HasOfPostcompProperty W'.arrow where
++  of_postcomp f g hg hfg :=
++    ⟨W.of_postcomp f.left g.left hg.1 hfg.1, W.of_postcomp f.right g.right hg.2 hfg.2⟩
++
++instance (W W' : MorphismProperty C) [W.HasOfPrecompProperty W'] :
++    W.arrow.HasOfPrecompProperty W'.arrow where
++  of_precomp f g hf hfg :=
++    ⟨W.of_precomp f.left g.left hf.1 hfg.1, W.of_precomp f.right g.right hf.2 hfg.2⟩
++
++instance (W : MorphismProperty C) [W.HasTwoOutOfThreeProperty] :
++    W.arrow.HasTwoOutOfThreeProperty where
++
++instance (W : MorphismProperty C) [W.IsStableUnderRetracts] :
++    W.arrow.IsStableUnderRetracts where
++  of_retract h hw :=
++    ⟨W.of_retract (h.map Arrow.leftFunc) hw.1, W.of_retract (h.map Arrow.rightFunc) hw.2⟩
++
++section Model
++
++variable [ModelCategory C]
++
++instance : CategoryWithWeakEquivalences (Arrow C) where
++  weakEquivalences := (weakEquivalences C).arrow
++
++instance : CategoryWithFibrations (Arrow C) where
++  fibrations := (fibrations C).arrow
++
++/-- Projective cofibrations are initially described by their left lifting property against
++levelwise trivial fibrations. They are identified with relative-latching cofibrations below. -/
++instance : CategoryWithCofibrations (Arrow C) where
++  cofibrations := ((trivialFibrations C).arrow).llp
++
++lemma weakEquivalences_arrow_def :
++    weakEquivalences (Arrow C) = (weakEquivalences C).arrow := rfl
++
++lemma fibrations_arrow_def : fibrations (Arrow C) = (fibrations C).arrow := rfl
++
++lemma cofibrations_arrow_def :
++    cofibrations (Arrow C) = ((trivialFibrations C).arrow).llp := rfl
++
++lemma trivialFibrations_arrow_eq :
++    trivialFibrations (Arrow C) = (trivialFibrations C).arrow := by
++  ext X Y φ
++  constructor
++  · rintro ⟨⟨hfX, hfY⟩, hwX, hwY⟩
++    exact ⟨⟨hfX, hwX⟩, hfY, hwY⟩
++  · rintro ⟨⟨hfX, hwX⟩, hfY, hwY⟩
++    exact ⟨⟨hfX, hfY⟩, hwX, hwY⟩
++
++lemma cofibrations_arrow_eq_relative :
++    cofibrations (Arrow C) = arrowRelative (cofibrations C) := by
++  change ((trivialFibrations C).arrow).llp = _
++  apply llp_eq_of_le_llp_of_hasFactorization_of_isStableUnderRetracts
++  intro f g φ hφ x y π hπ
++  exact hasLiftingProperty_of_arrowRelative _ _
++    (fun i p hi hp ↦ hasLiftingProperty_of_wfs i p hi hp) φ π hφ hπ
++
++instance : IsWeakFactorizationSystem (cofibrations (Arrow C))
++    (trivialFibrations (Arrow C)) := by
++  rw [cofibrations_arrow_eq_relative, trivialFibrations_arrow_eq]
++  apply IsWeakFactorizationSystem.mk'
++  intro f g x y φ π hφ hπ
++  exact hasLiftingProperty_of_arrowRelative _ _
++    (fun i p hi hp ↦ hasLiftingProperty_of_wfs i p hi hp) φ π hφ hπ
++
++lemma trivialCofibrations_arrow_eq_relative :
++    trivialCofibrations (Arrow C) = arrowRelative (trivialCofibrations C) := by
++  ext f g φ
++  change cofibrations (Arrow C) φ ∧ (weakEquivalences C).arrow φ ↔ _
++  rw [cofibrations_arrow_eq_relative, arrowRelative_iff, arrowRelative_iff]
++  constructor
++  · rintro ⟨⟨hcl, hcc⟩, hwl, hwr⟩
++    have hinl : trivialCofibrations C (pushout.inl f.hom φ.left) :=
++      MorphismProperty.of_isPushout (.of_hasPushout f.hom φ.left) ⟨hcl, hwl⟩
++    have hcomp : weakEquivalences C (pushout.inl f.hom φ.left ≫ arrowLatchingMap φ) := by
++      rw [arrowLatchingMap_inl]
++      exact hwr
++    exact ⟨⟨hcl, hwl⟩, hcc, (weakEquivalences C).of_precomp _ _ hinl.2 hcomp⟩
++  · rintro ⟨hl, hc⟩
++    have hinl : trivialCofibrations C (pushout.inl f.hom φ.left) :=
++      MorphismProperty.of_isPushout (.of_hasPushout f.hom φ.left) hl
++    have hwr : weakEquivalences C φ.right := by
++      rw [← arrowLatchingMap_inl φ]
++      exact (weakEquivalences C).comp_mem _ _ hinl.2 hc.2
++    exact ⟨⟨hl.1, hc.1⟩, hl.2, hwr⟩
++
++instance : IsWeakFactorizationSystem (trivialCofibrations (Arrow C))
++    (fibrations (Arrow C)) := by
++  rw [trivialCofibrations_arrow_eq_relative, fibrations_arrow_def]
++  apply IsWeakFactorizationSystem.mk'
++  intro f g x y φ π hφ hπ
++  exact hasLiftingProperty_of_arrowRelative _ _
++    (fun i p hi hp ↦ hasLiftingProperty_of_wfs i p hi hp) φ π hφ hπ
++
++instance : (weakEquivalences (Arrow C)).HasTwoOutOfThreeProperty := by
++  rw [weakEquivalences_arrow_def]
++  infer_instance
++
++/-- The projective model structure on the category of arrows. -/
++instance ModelCategory.arrow : ModelCategory (Arrow C) := ModelCategory.mk' (Arrow C)
++
++lemma weakEquivalence_arrow_iff {f g : Arrow C} (φ : f ⟶ g) :
++    WeakEquivalence φ ↔ WeakEquivalence φ.left ∧ WeakEquivalence φ.right := by
++  simp only [weakEquivalence_iff, weakEquivalences_arrow_def]
++  exact Iff.rfl
++
++lemma fibration_arrow_iff {f g : Arrow C} (φ : f ⟶ g) :
++    Fibration φ ↔ Fibration φ.left ∧ Fibration φ.right := by
++  simp only [fibration_iff, fibrations_arrow_def]
++  exact Iff.rfl
++
++/-- A map of arrows is a projective cofibration exactly when its source component and its actual
++relative-latching map are cofibrations. -/
++lemma cofibration_arrow_iff {f g : Arrow C} (φ : f ⟶ g) :
++    Cofibration φ ↔ Cofibration φ.left ∧ Cofibration (arrowLatchingMap φ) := by
++  simp only [cofibration_iff, cofibrations_arrow_eq_relative, arrowRelative_iff]
++
++end Model
++
++end HomotopicalAlgebra.Projective
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/Projective/Consumers.lean b/TauCeti/AlgebraicTopology/ModelCategory/Projective/Consumers.lean
+new file mode 100644
+index 0000000000..f9851156ec
+--- /dev/null
++++ b/TauCeti/AlgebraicTopology/ModelCategory/Projective/Consumers.lean
+@@ -0,0 +1,43 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.AlgebraicTopology.ModelCategory.Projective
++
++/-!
++# Consumers of projective model structures
++
++The examples in this file check that the public API synthesizes all three model structures and that
++the two characterization theorems can be applied using only ordinary public imports.
++-/
++
++@[expose] public section
++
++open CategoryTheory Limits MorphismProperty
++
++universe v u
++
++namespace HomotopicalAlgebra.Projective
++
++variable {C : Type u} [Category.{v} C] [ModelCategory C]
++
++example : ModelCategory (Arrow C) := inferInstance
++example : ModelCategory (WalkingSpan ⥤ C) := inferInstance
++example : ModelCategory (CommutativeSquare C) := ModelCategory.square
++
++example {f g : Arrow C} (φ : f ⟶ g) [Cofibration φ.left]
++    [Cofibration (arrowLatchingMap φ)] : Cofibration φ :=
++  (cofibration_arrow_iff φ).2 ⟨inferInstance, inferInstance⟩
++
++example (S : WalkingSpan ⥤ C)
++    [IsCofibrant (S.obj WalkingSpan.zero)] [IsCofibrant (S.obj WalkingSpan.left)]
++    [IsCofibrant (S.obj WalkingSpan.right)]
++    [Cofibration (S.map WalkingSpan.Hom.fst)] [Cofibration (S.map WalkingSpan.Hom.snd)] :
++    IsCofibrant S :=
++  (isCofibrant_span_iff S).2 ⟨⟨inferInstance, inferInstance, inferInstance⟩,
++    inferInstance, inferInstance⟩
++
++end HomotopicalAlgebra.Projective
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean b/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean
+new file mode 100644
+index 0000000000..133e70fe09
+--- /dev/null
++++ b/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean
+@@ -0,0 +1,495 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.AlgebraicTopology.ModelCategory.Projective.Arrow
++public import Mathlib.AlgebraicTopology.ModelCategory.IsCofibrant
++public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
++public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Terminal
++
++/-!
++# The projective model structure on spans
++
++Spans are diagrams indexed by `WalkingSpan`. Their projective cofibrations have a cofibrant central
++component and a cofibration condition at each of the two outer vertices. Both conditions use the
++actual relative-latching maps developed for arrows.
++-/
++
++@[expose] public section
++
++open CategoryTheory Limits MorphismProperty
++
++universe v u
++
++namespace HomotopicalAlgebra.Projective
++
++variable {C : Type u} [Category.{v} C]
++
++/-- The arrow associated to the left leg of a map of spans. -/
++abbrev spanLeftArrow {S T : WalkingSpan ⥤ C} (φ : S ⟶ T) :
++    Arrow.mk (S.map WalkingSpan.Hom.fst) ⟶ Arrow.mk (T.map WalkingSpan.Hom.fst) :=
++  Arrow.homMk (φ.app WalkingSpan.zero) (φ.app WalkingSpan.left)
++    (φ.naturality WalkingSpan.Hom.fst).symm
++
++/-- The arrow associated to the right leg of a map of spans. -/
++abbrev spanRightArrow {S T : WalkingSpan ⥤ C} (φ : S ⟶ T) :
++    Arrow.mk (S.map WalkingSpan.Hom.snd) ⟶ Arrow.mk (T.map WalkingSpan.Hom.snd) :=
++  Arrow.homMk (φ.app WalkingSpan.zero) (φ.app WalkingSpan.right)
++    (φ.naturality WalkingSpan.Hom.snd).symm
++
++instance {S T : WalkingSpan ⥤ C} (φ : S ⟶ T)
++    [HasPushout (S.map WalkingSpan.Hom.fst) (φ.app WalkingSpan.zero)] :
++    HasPushout (Arrow.mk (S.map WalkingSpan.Hom.fst)).hom (spanLeftArrow φ).left :=
++  inferInstanceAs (HasPushout (S.map WalkingSpan.Hom.fst) (φ.app WalkingSpan.zero))
++
++instance {S T : WalkingSpan ⥤ C} (φ : S ⟶ T)
++    [HasPushout (S.map WalkingSpan.Hom.snd) (φ.app WalkingSpan.zero)] :
++    HasPushout (Arrow.mk (S.map WalkingSpan.Hom.snd)).hom (spanRightArrow φ).left :=
++  inferInstanceAs (HasPushout (S.map WalkingSpan.Hom.snd) (φ.app WalkingSpan.zero))
++
++@[simp, reassoc]
++lemma arrowLatchingMap_spanLeftArrow_inl {S T : WalkingSpan ⥤ C} (φ : S ⟶ T)
++    [HasPushout (S.map WalkingSpan.Hom.fst) (φ.app WalkingSpan.zero)] :
++    pushout.inl (S.map WalkingSpan.Hom.fst) (φ.app WalkingSpan.zero) ≫
++      arrowLatchingMap (spanLeftArrow φ) = φ.app WalkingSpan.left := by
++  exact arrowLatchingMap_inl (spanLeftArrow φ)
++
++@[simp, reassoc]
++lemma arrowLatchingMap_spanRightArrow_inl {S T : WalkingSpan ⥤ C} (φ : S ⟶ T)
++    [HasPushout (S.map WalkingSpan.Hom.snd) (φ.app WalkingSpan.zero)] :
++    pushout.inl (S.map WalkingSpan.Hom.snd) (φ.app WalkingSpan.zero) ≫
++      arrowLatchingMap (spanRightArrow φ) = φ.app WalkingSpan.right := by
++  exact arrowLatchingMap_inl (spanRightArrow φ)
++
++/-- Relative projective maps of spans: one condition at the centre and one at each outer vertex. -/
++def spanRelative (I : MorphismProperty C) : MorphismProperty (WalkingSpan ⥤ C) :=
++  fun _ _ φ ↦ I (φ.app WalkingSpan.zero) ∧
++    arrowRelative I (spanLeftArrow φ) ∧ arrowRelative I (spanRightArrow φ)
++
++lemma spanRelative_iff (I : MorphismProperty C) [HasPushouts C] [I.RespectsIso]
++    {S T : WalkingSpan ⥤ C} (φ : S ⟶ T) :
++    spanRelative I φ ↔ I (φ.app WalkingSpan.zero) ∧
++      I (arrowLatchingMap (spanLeftArrow φ)) ∧ I (arrowLatchingMap (spanRightArrow φ)) := by
++  constructor
++  · rintro ⟨h0, hL, hR⟩
++    rw [arrowRelative_iff] at hL hR
++    exact ⟨h0, hL.2, hR.2⟩
++  · rintro ⟨h0, hL, hR⟩
++    exact ⟨h0, (arrowRelative_iff _ _).2 ⟨h0, hL⟩,
++      (arrowRelative_iff _ _).2 ⟨h0, hR⟩⟩
++
++/-- Lift a relative map of spans against a levelwise map. -/
++lemma hasLiftingProperty_of_spanRelative (I J : MorphismProperty C)
++    (hlift : ∀ {A B X Y : C} (i : A ⟶ B) (p : X ⟶ Y),
++      I i → J p → HasLiftingProperty i p)
++    {S T X Y : WalkingSpan ⥤ C} (φ : S ⟶ T) (π : X ⟶ Y)
++    (hφ : spanRelative I φ) (hπ : J.functorCategory WalkingSpan π) :
++    HasLiftingProperty φ π := by
++  rcases hφ with ⟨h0, ⟨_, dL, hdL⟩, ⟨_, dR, hdR⟩⟩
++  refine ⟨fun {a b} sq ↦ ?_⟩
++  let sq0 : CommSq (a.app WalkingSpan.zero) (φ.app WalkingSpan.zero)
++      (π.app WalkingSpan.zero) (b.app WalkingSpan.zero) :=
++    ⟨congr_app sq.w WalkingSpan.zero⟩
++  have : HasLiftingProperty (φ.app WalkingSpan.zero) (π.app WalkingSpan.zero) :=
++    hlift _ _ h0 (hπ WalkingSpan.zero)
++  let φL := spanLeftArrow φ
++  let πL := spanLeftArrow π
++  let aL := spanLeftArrow a
++  let bL := spanLeftArrow b
++  have sqL : CommSq aL φL πL bL := by
++    constructor
++    apply Arrow.hom_ext
++    · exact congr_app sq.w WalkingSpan.zero
++    · exact congr_app sq.w WalkingSpan.left
++  obtain ⟨lL, hfacL, hcommL, hpL⟩ := dL.exists_lift aL bL sqL sq0.lift
++    sq0.fac_left sq0.fac_right (hlift _ _ hdL (hπ WalkingSpan.left))
++  let φR := spanRightArrow φ
++  let πR := spanRightArrow π
++  let aR := spanRightArrow a
++  let bR := spanRightArrow b
++  have sqR : CommSq aR φR πR bR := by
++    constructor
++    apply Arrow.hom_ext
++    · exact congr_app sq.w WalkingSpan.zero
++    · exact congr_app sq.w WalkingSpan.right
++  obtain ⟨lR, hfacR, hcommR, hpR⟩ := dR.exists_lift aR bR sqR sq0.lift
++    sq0.fac_left sq0.fac_right (hlift _ _ hdR (hπ WalkingSpan.right))
++  let l : T ⟶ X := spanHomMk sq0.lift lL lR hcommL hcommR
++  exact CommSq.HasLift.mk'
++    { l := l
++      fac_left := by
++        apply NatTrans.ext
++        funext j
++        rcases j with (_ | _ | _)
++        · simp [l]
++        · simpa [l, φL, aL, spanLeftArrow] using hfacL
++        · simpa [l, φR, aR, spanRightArrow] using hfacR
++      fac_right := by
++        apply NatTrans.ext
++        funext j
++        rcases j with (_ | _ | _)
++        · simp [l]
++        · simpa [l, πL, bL, spanLeftArrow] using hpL
++        · simpa [l, πR, bR, spanRightArrow] using hpR }
++
++/-- The projective factorization of a map of spans. -/
++noncomputable def spanFactorization (I J : MorphismProperty C) [HasPushouts C]
++    [HasFactorization I J] [I.IsStableUnderCobaseChange] [I.IsStableUnderComposition]
++    {S T : WalkingSpan ⥤ C} (φ : S ⟶ T) :
++    MapFactorizationData ((spanRelative I) ⊓ I.functorCategory WalkingSpan)
++      (J.functorCategory WalkingSpan) φ := by
++  let hf := factorizationData I J (φ.app WalkingSpan.zero)
++  let kL : pushout (S.map WalkingSpan.Hom.fst) hf.i ⟶ T.obj WalkingSpan.left :=
++    pushout.desc (φ.app WalkingSpan.left) (hf.p ≫ T.map WalkingSpan.Hom.fst) (by
++      rw [← Category.assoc, hf.fac, φ.naturality])
++  let hkL := factorizationData I J kL
++  let kR : pushout (S.map WalkingSpan.Hom.snd) hf.i ⟶ T.obj WalkingSpan.right :=
++    pushout.desc (φ.app WalkingSpan.right) (hf.p ≫ T.map WalkingSpan.Hom.snd) (by
++      rw [← Category.assoc, hf.fac, φ.naturality])
++  let hkR := factorizationData I J kR
++  let Z : WalkingSpan ⥤ C :=
++    span (pushout.inr (S.map WalkingSpan.Hom.fst) hf.i ≫ hkL.i)
++      (pushout.inr (S.map WalkingSpan.Hom.snd) hf.i ≫ hkR.i)
++  let i : S ⟶ Z := spanHomMk hf.i
++    (pushout.inl (S.map WalkingSpan.Hom.fst) hf.i ≫ hkL.i)
++    (pushout.inl (S.map WalkingSpan.Hom.snd) hf.i ≫ hkR.i)
++    (by dsimp [Z]; rw [← Category.assoc, ← Category.assoc, pushout.condition])
++    (by dsimp [Z]; rw [← Category.assoc, ← Category.assoc, pushout.condition])
++  let p : Z ⟶ T := spanHomMk hf.p hkL.p hkR.p
++    (by dsimp [Z]; rw [Category.assoc, hkL.fac]; simp [kL])
++    (by dsimp [Z]; rw [Category.assoc, hkR.fac]; simp [kR])
++  refine { Z := Z, i := i, p := p, fac := ?_, hi := ?_, hp := ?_ }
++  · apply NatTrans.ext
++    funext j
++    rcases j with (_ | _ | _)
++    · exact hf.fac
++    · change (pushout.inl (S.map WalkingSpan.Hom.fst) hf.i ≫ hkL.i) ≫ hkL.p =
++        φ.app WalkingSpan.left
++      rw [Category.assoc, hkL.fac]
++      simp [kL]
++    · change (pushout.inl (S.map WalkingSpan.Hom.snd) hf.i ≫ hkR.i) ≫ hkR.p =
++        φ.app WalkingSpan.right
++      rw [Category.assoc, hkR.fac]
++      simp [kR]
++  · refine ⟨⟨hf.hi, ⟨hf.hi, ?_⟩, ⟨hf.hi, ?_⟩⟩, ?_⟩
++    · exact ⟨
++        { P := pushout (S.map WalkingSpan.Hom.fst) hf.i
++          inl := pushout.inl (S.map WalkingSpan.Hom.fst) hf.i
++          inr := pushout.inr (S.map WalkingSpan.Hom.fst) hf.i
++          isPushout := .of_hasPushout _ _
++          corner := hkL.i
++          inl_corner := by simp [i, spanLeftArrow]
++          inr_corner := by simp [Z] }, hkL.hi⟩
++    · exact ⟨
++        { P := pushout (S.map WalkingSpan.Hom.snd) hf.i
++          inl := pushout.inl (S.map WalkingSpan.Hom.snd) hf.i
++          inr := pushout.inr (S.map WalkingSpan.Hom.snd) hf.i
++          isPushout := .of_hasPushout _ _
++          corner := hkR.i
++          inl_corner := by simp [i, spanRightArrow]
++          inr_corner := by simp [Z] }, hkR.hi⟩
++    · rintro (_ | _ | _)
++      · exact hf.hi
++      · exact I.comp_mem _ _
++          (MorphismProperty.of_isPushout (.of_hasPushout _ _) hf.hi) hkL.hi
++      · exact I.comp_mem _ _
++          (MorphismProperty.of_isPushout (.of_hasPushout _ _) hf.hi) hkR.hi
++  · rintro (_ | _ | _)
++    · exact hf.hp
++    · exact hkL.hp
++    · exact hkR.hp
++
++/-- Forget the additional levelwise conclusion of `spanFactorization`. -/
++noncomputable def spanFactorization.relative (I J : MorphismProperty C) [HasPushouts C]
++    [HasFactorization I J] [I.IsStableUnderCobaseChange] [I.IsStableUnderComposition]
++    {S T : WalkingSpan ⥤ C} (φ : S ⟶ T) :
++    MapFactorizationData (spanRelative I) (J.functorCategory WalkingSpan) φ :=
++  let d := spanFactorization I J φ
++  { Z := d.Z, i := d.i, p := d.p, fac := d.fac, hi := d.hi.1, hp := d.hp }
++
++instance (I J : MorphismProperty C) [HasPushouts C]
++    [HasFactorization I J] [I.IsStableUnderCobaseChange] [I.IsStableUnderComposition] :
++    HasFactorization (spanRelative I) (J.functorCategory WalkingSpan) where
++  nonempty_mapFactorizationData φ := ⟨spanFactorization.relative I J φ⟩
++
++
++/-- The left-leg functor on the category of maps of spans. -/
++def spanLeftArrowFunctor : Arrow (WalkingSpan ⥤ C) ⥤ Arrow (Arrow C) where
++  obj Φ := Arrow.mk (spanLeftArrow Φ.hom)
++  map τ := Arrow.homMk (spanLeftArrow τ.left) (spanLeftArrow τ.right) (by
++    apply Arrow.hom_ext
++    · exact congr_app τ.w WalkingSpan.zero
++    · exact congr_app τ.w WalkingSpan.left)
++  map_id Φ := by apply Arrow.hom_ext <;> rfl
++  map_comp τ υ := by apply Arrow.hom_ext <;> rfl
++
++/-- The right-leg functor on the category of maps of spans. -/
++def spanRightArrowFunctor : Arrow (WalkingSpan ⥤ C) ⥤ Arrow (Arrow C) where
++  obj Φ := Arrow.mk (spanRightArrow Φ.hom)
++  map τ := Arrow.homMk (spanRightArrow τ.left) (spanRightArrow τ.right) (by
++    apply Arrow.hom_ext
++    · exact congr_app τ.w WalkingSpan.zero
++    · exact congr_app τ.w WalkingSpan.right)
++  map_id Φ := by apply Arrow.hom_ext <;> rfl
++  map_comp τ υ := by apply Arrow.hom_ext <;> rfl
++
++instance (I : MorphismProperty C) [HasPushouts C] [I.IsStableUnderRetracts] :
++    (spanRelative I).IsStableUnderRetracts where
++  of_retract h hψ := by
++    refine ⟨I.of_retract (h.map ((evaluation WalkingSpan C).obj WalkingSpan.zero)) hψ.1,
++      (arrowRelative I).of_retract ?_ hψ.2.1, (arrowRelative I).of_retract ?_ hψ.2.2⟩
++    · exact Retract.map h spanLeftArrowFunctor
++    · exact Retract.map h spanRightArrowFunctor
++
++instance (W : MorphismProperty C) [W.IsStableUnderComposition] (J : Type*) [Category* J] :
++    (W.functorCategory J).IsStableUnderComposition where
++  comp_mem f g hf hg j := by
++    simpa only [NatTrans.comp_app] using W.comp_mem (f.app j) (g.app j) (hf j) (hg j)
++
++instance (W W' : MorphismProperty C) [W.HasOfPostcompProperty W']
++    (J : Type*) [Category* J] :
++    (W.functorCategory J).HasOfPostcompProperty (W'.functorCategory J) where
++  of_postcomp f g hg hfg j := by
++    simpa only [NatTrans.comp_app] using W.of_postcomp (f.app j) (g.app j) (hg j) (hfg j)
++
++instance (W W' : MorphismProperty C) [W.HasOfPrecompProperty W']
++    (J : Type*) [Category* J] :
++    (W.functorCategory J).HasOfPrecompProperty (W'.functorCategory J) where
++  of_precomp f g hf hfg j := by
++    simpa only [NatTrans.comp_app] using W.of_precomp (f.app j) (g.app j) (hf j) (hfg j)
++
++instance (W : MorphismProperty C) [W.HasTwoOutOfThreeProperty]
++    (J : Type*) [Category* J] : (W.functorCategory J).HasTwoOutOfThreeProperty where
++
++section Model
++
++variable [ModelCategory C]
++
++instance : CategoryWithWeakEquivalences (WalkingSpan ⥤ C) where
++  weakEquivalences := (weakEquivalences C).functorCategory WalkingSpan
++
++instance : CategoryWithFibrations (WalkingSpan ⥤ C) where
++  fibrations := (fibrations C).functorCategory WalkingSpan
++
++instance : CategoryWithCofibrations (WalkingSpan ⥤ C) where
++  cofibrations := ((trivialFibrations C).functorCategory WalkingSpan).llp
++
++lemma weakEquivalences_span_def : weakEquivalences (WalkingSpan ⥤ C) =
++    (weakEquivalences C).functorCategory WalkingSpan := rfl
++
++lemma fibrations_span_def : fibrations (WalkingSpan ⥤ C) =
++    (fibrations C).functorCategory WalkingSpan := rfl
++
++lemma cofibrations_span_def : cofibrations (WalkingSpan ⥤ C) =
++    ((trivialFibrations C).functorCategory WalkingSpan).llp := rfl
++
++lemma trivialFibrations_span_eq : trivialFibrations (WalkingSpan ⥤ C) =
++    (trivialFibrations C).functorCategory WalkingSpan := by
++  ext S T φ
++  constructor
++  · rintro ⟨hf, hw⟩ j
++    exact ⟨hf j, hw j⟩
++  · intro h
++    exact ⟨fun j ↦ (h j).1, fun j ↦ (h j).2⟩
++
++lemma cofibrations_span_eq_relative :
++    cofibrations (WalkingSpan ⥤ C) = spanRelative (cofibrations C) := by
++  change ((trivialFibrations C).functorCategory WalkingSpan).llp = _
++  apply llp_eq_of_le_llp_of_hasFactorization_of_isStableUnderRetracts
++  intro S T φ hφ X Y π hπ
++  exact hasLiftingProperty_of_spanRelative _ _
++    (fun i p hi hp ↦ hasLiftingProperty_of_wfs i p hi hp) φ π hφ hπ
++
++instance : IsWeakFactorizationSystem (cofibrations (WalkingSpan ⥤ C))
++    (trivialFibrations (WalkingSpan ⥤ C)) := by
++  rw [cofibrations_span_eq_relative, trivialFibrations_span_eq]
++  apply IsWeakFactorizationSystem.mk'
++  intro S T X Y φ π hφ hπ
++  exact hasLiftingProperty_of_spanRelative _ _
++    (fun i p hi hp ↦ hasLiftingProperty_of_wfs i p hi hp) φ π hφ hπ
++
++lemma trivialCofibrations_span_eq_relative :
++    trivialCofibrations (WalkingSpan ⥤ C) = spanRelative (trivialCofibrations C) := by
++  ext S T φ
++  change cofibrations (WalkingSpan ⥤ C) φ ∧
++    (weakEquivalences C).functorCategory WalkingSpan φ ↔ _
++  rw [cofibrations_span_eq_relative, spanRelative_iff, spanRelative_iff]
++  constructor
++  · rintro ⟨⟨hc0, hcL, hcR⟩, hw⟩
++    have hinlL : trivialCofibrations C
++        (pushout.inl (S.map WalkingSpan.Hom.fst) (φ.app WalkingSpan.zero)) :=
++      MorphismProperty.of_isPushout (.of_hasPushout _ _) ⟨hc0, hw WalkingSpan.zero⟩
++    have hinlR : trivialCofibrations C
++        (pushout.inl (S.map WalkingSpan.Hom.snd) (φ.app WalkingSpan.zero)) :=
++      MorphismProperty.of_isPushout (.of_hasPushout _ _) ⟨hc0, hw WalkingSpan.zero⟩
++    have hcompL : weakEquivalences C
++        (pushout.inl (S.map WalkingSpan.Hom.fst) (φ.app WalkingSpan.zero) ≫
++          arrowLatchingMap (spanLeftArrow φ)) := by
++      rw [arrowLatchingMap_spanLeftArrow_inl]
++      exact hw WalkingSpan.left
++    have hcompR : weakEquivalences C
++        (pushout.inl (S.map WalkingSpan.Hom.snd) (φ.app WalkingSpan.zero) ≫
++          arrowLatchingMap (spanRightArrow φ)) := by
++      rw [arrowLatchingMap_spanRightArrow_inl]
++      exact hw WalkingSpan.right
++    exact ⟨⟨hc0, hw WalkingSpan.zero⟩,
++      ⟨hcL, (weakEquivalences C).of_precomp _ _ hinlL.2 hcompL⟩,
++      ⟨hcR, (weakEquivalences C).of_precomp _ _ hinlR.2 hcompR⟩⟩
++  · rintro ⟨⟨hc0, hw0⟩, ⟨hcL, hwcL⟩, hcR, hwcR⟩
++    have hinlL : trivialCofibrations C
++        (pushout.inl (S.map WalkingSpan.Hom.fst) (φ.app WalkingSpan.zero)) :=
++      MorphismProperty.of_isPushout (.of_hasPushout _ _) ⟨hc0, hw0⟩
++    have hinlR : trivialCofibrations C
++        (pushout.inl (S.map WalkingSpan.Hom.snd) (φ.app WalkingSpan.zero)) :=
++      MorphismProperty.of_isPushout (.of_hasPushout _ _) ⟨hc0, hw0⟩
++    have hwL : weakEquivalences C (φ.app WalkingSpan.left) := by
++      rw [← arrowLatchingMap_spanLeftArrow_inl (φ := φ)]
++      exact (weakEquivalences C).comp_mem _ _ hinlL.2 hwcL
++    have hwR : weakEquivalences C (φ.app WalkingSpan.right) := by
++      rw [← arrowLatchingMap_spanRightArrow_inl (φ := φ)]
++      exact (weakEquivalences C).comp_mem _ _ hinlR.2 hwcR
++    refine ⟨⟨hc0, hcL, hcR⟩, ?_⟩
++    rintro (_ | _ | _)
++    · exact hw0
++    · exact hwL
++    · exact hwR
++
++instance : IsWeakFactorizationSystem (trivialCofibrations (WalkingSpan ⥤ C))
++    (fibrations (WalkingSpan ⥤ C)) := by
++  rw [trivialCofibrations_span_eq_relative, fibrations_span_def]
++  apply IsWeakFactorizationSystem.mk'
++  intro S T X Y φ π hφ hπ
++  exact hasLiftingProperty_of_spanRelative _ _
++    (fun i p hi hp ↦ hasLiftingProperty_of_wfs i p hi hp) φ π hφ hπ
++
++instance : (weakEquivalences (WalkingSpan ⥤ C)).HasTwoOutOfThreeProperty := by
++  rw [weakEquivalences_span_def]
++  infer_instance
++
++/-- The projective model structure on the category of spans. -/
++instance ModelCategory.span : ModelCategory (WalkingSpan ⥤ C) :=
++  ModelCategory.mk' (WalkingSpan ⥤ C)
++
++lemma weakEquivalence_span_iff {S T : WalkingSpan ⥤ C} (φ : S ⟶ T) :
++    WeakEquivalence φ ↔ ∀ j, WeakEquivalence (φ.app j) := by
++  simp only [weakEquivalence_iff, weakEquivalences_span_def]
++  exact Iff.rfl
++
++lemma fibration_span_iff {S T : WalkingSpan ⥤ C} (φ : S ⟶ T) :
++    Fibration φ ↔ ∀ j, Fibration (φ.app j) := by
++  simp only [fibration_iff, fibrations_span_def]
++  exact Iff.rfl
++
++/-- A map of spans is a projective cofibration exactly when its central component and its two
++actual relative-latching maps are cofibrations. -/
++lemma cofibration_span_iff {S T : WalkingSpan ⥤ C} (φ : S ⟶ T) :
++    Cofibration φ ↔ Cofibration (φ.app WalkingSpan.zero) ∧
++      Cofibration (arrowLatchingMap (spanLeftArrow φ)) ∧
++      Cofibration (arrowLatchingMap (spanRightArrow φ)) := by
++  simp only [cofibration_iff, cofibrations_span_eq_relative, spanRelative_iff]
++
++
++noncomputable def isInitial_initial_span_obj [HasInitial C] (j : WalkingSpan) :
++    IsInitial ((⊥_ (WalkingSpan ⥤ C)).obj j) :=
++  initialIsInitial.isInitialObj ((evaluation WalkingSpan C).obj j) (⊥_ (WalkingSpan ⥤ C))
++
++/-- For the left leg of the map from the initial span, choose the central object as the pushout.
++The corner is then exactly the left leg. -/
++noncomputable def initialSpanLeftData (S : WalkingSpan ⥤ C) :
++    ArrowLatchingData (spanLeftArrow (initial.to S)) where
++  P := S.obj WalkingSpan.zero
++  inl := (isInitial_initial_span_obj WalkingSpan.left).to (S.obj WalkingSpan.zero)
++  inr := 𝟙 _
++  isPushout := by
++    have h0 := isInitial_initial_span_obj (C := C) WalkingSpan.zero
++    have hL := isInitial_initial_span_obj (C := C) WalkingSpan.left
++    let e := h0.uniqueUpToIso hL
++    have he : (⊥_ (WalkingSpan ⥤ C)).map WalkingSpan.Hom.fst = e.hom := h0.hom_ext _ _
++    have : IsIso (Arrow.mk ((⊥_ (WalkingSpan ⥤ C)).map WalkingSpan.Hom.fst)).hom := by
++      change IsIso ((⊥_ (WalkingSpan ⥤ C)).map WalkingSpan.Hom.fst)
++      rw [he]
++      infer_instance
++    exact IsPushout.of_horiz_isIso ⟨h0.hom_ext _ _⟩
++  corner := S.map WalkingSpan.Hom.fst
++  inl_corner := by
++    exact (isInitial_initial_span_obj (C := C) WalkingSpan.left).hom_ext _ _
++  inr_corner := by simp
++
++/-- For the right leg of the map from the initial span, choose the central object as the pushout.
++The corner is then exactly the right leg. -/
++noncomputable def initialSpanRightData (S : WalkingSpan ⥤ C) :
++    ArrowLatchingData (spanRightArrow (initial.to S)) where
++  P := S.obj WalkingSpan.zero
++  inl := (isInitial_initial_span_obj WalkingSpan.right).to (S.obj WalkingSpan.zero)
++  inr := 𝟙 _
++  isPushout := by
++    have h0 := isInitial_initial_span_obj (C := C) WalkingSpan.zero
++    have hR := isInitial_initial_span_obj (C := C) WalkingSpan.right
++    let e := h0.uniqueUpToIso hR
++    have he : (⊥_ (WalkingSpan ⥤ C)).map WalkingSpan.Hom.snd = e.hom := h0.hom_ext _ _
++    have : IsIso (Arrow.mk ((⊥_ (WalkingSpan ⥤ C)).map WalkingSpan.Hom.snd)).hom := by
++      change IsIso ((⊥_ (WalkingSpan ⥤ C)).map WalkingSpan.Hom.snd)
++      rw [he]
++      infer_instance
++    exact IsPushout.of_horiz_isIso ⟨h0.hom_ext _ _⟩
++  corner := S.map WalkingSpan.Hom.snd
++  inl_corner := by
++    exact (isInitial_initial_span_obj (C := C) WalkingSpan.right).hom_ext _ _
++  inr_corner := by simp
++
++lemma arrowRelative_initial_spanLeft_iff (I : MorphismProperty C) [I.RespectsIso]
++    (S : WalkingSpan ⥤ C) :
++    arrowRelative I (spanLeftArrow (initial.to S)) ↔
++      I ((initial.to S).app WalkingSpan.zero) ∧ I (S.map WalkingSpan.Hom.fst) := by
++  simpa only [initialSpanLeftData, spanLeftArrow, Arrow.homMk_left] using
++    (arrowRelative_iff_data I (initialSpanLeftData S))
++
++lemma arrowRelative_initial_spanRight_iff (I : MorphismProperty C) [I.RespectsIso]
++    (S : WalkingSpan ⥤ C) :
++    arrowRelative I (spanRightArrow (initial.to S)) ↔
++      I ((initial.to S).app WalkingSpan.zero) ∧ I (S.map WalkingSpan.Hom.snd) := by
++  simpa only [initialSpanRightData, spanRightArrow, Arrow.homMk_left] using
++    (arrowRelative_iff_data I (initialSpanRightData S))
++
++/-- A span is projectively cofibrant exactly when its three objects are cofibrant and its two legs
++are cofibrations. -/
++lemma isCofibrant_span_iff (S : WalkingSpan ⥤ C) :
++    IsCofibrant S ↔
++      (IsCofibrant (S.obj WalkingSpan.zero) ∧ IsCofibrant (S.obj WalkingSpan.left) ∧
++        IsCofibrant (S.obj WalkingSpan.right)) ∧
++      Cofibration (S.map WalkingSpan.Hom.fst) ∧ Cofibration (S.map WalkingSpan.Hom.snd) := by
++  have h0 := isInitial_initial_span_obj (C := C) WalkingSpan.zero
++  constructor
++  · intro hS
++    have h : spanRelative (cofibrations C) (initial.to S) := by
++      rw [← cofibrations_span_eq_relative, ← cofibration_iff]
++      exact hS
++    rcases h with ⟨hc0, hcL, hcR⟩
++    rw [arrowRelative_initial_spanLeft_iff] at hcL
++    rw [arrowRelative_initial_spanRight_iff] at hcR
++    have hcof0 : IsCofibrant (S.obj WalkingSpan.zero) :=
++      (isCofibrant_iff_of_isInitial ((initial.to S).app WalkingSpan.zero) h0).2
++        ((cofibration_iff _).2 hc0)
++    have : IsCofibrant (S.obj WalkingSpan.zero) := hcof0
++    have : Cofibration (S.map WalkingSpan.Hom.fst) := (cofibration_iff _).2 hcL.2
++    have : Cofibration (S.map WalkingSpan.Hom.snd) := (cofibration_iff _).2 hcR.2
++    exact ⟨⟨hcof0, isCofibrant_of_cofibration (S.map WalkingSpan.Hom.fst),
++      isCofibrant_of_cofibration (S.map WalkingSpan.Hom.snd)⟩, inferInstance, inferInstance⟩
++  · rintro ⟨⟨hcof0, _hcofL, _hcofR⟩, hfst, hsnd⟩
++    change Cofibration (initial.to S)
++    rw [cofibration_iff, cofibrations_span_eq_relative]
++    have hc0 : cofibrations C ((initial.to S).app WalkingSpan.zero) :=
++      (cofibration_iff _).1
++        ((isCofibrant_iff_of_isInitial ((initial.to S).app WalkingSpan.zero) h0).1 hcof0)
++    refine ⟨hc0, ?_, ?_⟩
++    · exact (arrowRelative_initial_spanLeft_iff (cofibrations C) S).2
++        ⟨hc0, (cofibration_iff _).1 hfst⟩
++    · exact (arrowRelative_initial_spanRight_iff (cofibrations C) S).2
++        ⟨hc0, (cofibration_iff _).1 hsnd⟩
++
++end Model
++
++end HomotopicalAlgebra.Projective
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/Projective/Square.lean b/TauCeti/AlgebraicTopology/ModelCategory/Projective/Square.lean
+new file mode 100644
+index 0000000000..83909d72c8
+--- /dev/null
++++ b/TauCeti/AlgebraicTopology/ModelCategory/Projective/Square.lean
+@@ -0,0 +1,49 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.AlgebraicTopology.ModelCategory.Projective.Arrow
++
++/-!
++# The projective model structure on commutative squares
++
++A commutative square is an object of `Arrow (Arrow C)`. Iterating the projective arrow construction
++therefore gives the projective model structure on commutative squares, with levelwise weak
++equivalences and fibrations at all four vertices.
++-/
++
++@[expose] public section
++
++open CategoryTheory Limits MorphismProperty
++
++universe v u
++
++namespace HomotopicalAlgebra.Projective
++
++/-- The category of commutative squares in `C`. -/
++abbrev CommutativeSquare (C : Type u) [Category.{v} C] := Arrow (Arrow C)
++
++variable {C : Type u} [Category.{v} C] [ModelCategory C]
++
++/-- The projective model structure on commutative squares, obtained by iterating the arrow
++construction. -/
++@[instance_reducible]
++def ModelCategory.square : ModelCategory (CommutativeSquare C) := inferInstance
++
++lemma weakEquivalence_square_iff {S T : CommutativeSquare C} (φ : S ⟶ T) :
++    WeakEquivalence φ ↔
++      (WeakEquivalence φ.left.left ∧ WeakEquivalence φ.left.right) ∧
++      (WeakEquivalence φ.right.left ∧ WeakEquivalence φ.right.right) := by
++  rw [weakEquivalence_arrow_iff, weakEquivalence_arrow_iff φ.left,
++    weakEquivalence_arrow_iff φ.right]
++
++lemma fibration_square_iff {S T : CommutativeSquare C} (φ : S ⟶ T) :
++    Fibration φ ↔
++      (Fibration φ.left.left ∧ Fibration φ.left.right) ∧
++      (Fibration φ.right.left ∧ Fibration φ.right.right) := by
++  rw [fibration_arrow_iff, fibration_arrow_iff φ.left, fibration_arrow_iff φ.right]
++
++end HomotopicalAlgebra.Projective
+-- 
+2.53.0
+
+
+From 584c3fb76c9805a55cf09ac781245d295a4fea97 Mon Sep 17 00:00:00 2001
+From: K3S0WA <40498367+K3S0WA@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 22:15:21 +0000
+Subject: [PATCH 2/5] docs: polish projective diagram API
+
+---
+ .../ModelCategory/Projective/Arrow.lean       | 13 ++++++---
+ .../ModelCategory/Projective/Span.lean        | 27 ++++++++++---------
+ 2 files changed, 24 insertions(+), 16 deletions(-)
+
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/Projective/Arrow.lean b/TauCeti/AlgebraicTopology/ModelCategory/Projective/Arrow.lean
+index ff777fa961..0e5416e5b2 100644
+--- a/TauCeti/AlgebraicTopology/ModelCategory/Projective/Arrow.lean
++++ b/TauCeti/AlgebraicTopology/ModelCategory/Projective/Arrow.lean
+@@ -45,12 +45,19 @@ lemma arrowLatchingMap_inr {f g : Arrow C} (φ : f ⟶ g) [HasPushout f.hom φ.l
+ 
+ /-- A relative latching square, with an arbitrary choice of pushout rather than the chosen one. -/
+ structure ArrowLatchingData {f g : Arrow C} (φ : f ⟶ g) where
++  /-- The object completing the pushout square. -/
+   P : C
++  /-- The inclusion of the source arrow's target. -/
+   inl : f.right ⟶ P
++  /-- The inclusion of the target arrow's source. -/
+   inr : g.left ⟶ P
++  /-- The two inclusions form a pushout. -/
+   isPushout : IsPushout f.hom φ.left inl inr
++  /-- The comparison map from the pushout to the target arrow's target. -/
+   corner : P ⟶ g.right
++  /-- The left inclusion followed by the corner is the right component of the map. -/
+   inl_corner : inl ≫ corner = φ.right
++  /-- The right inclusion followed by the corner is the target arrow. -/
+   inr_corner : inr ≫ corner = g.hom
+ 
+ /-- The chosen pushout supplies relative latching data. -/
+@@ -308,15 +315,15 @@ section Model
+ 
+ variable [ModelCategory C]
+ 
+-instance : CategoryWithWeakEquivalences (Arrow C) where
++instance categoryWithWeakEquivalencesArrow : CategoryWithWeakEquivalences (Arrow C) where
+   weakEquivalences := (weakEquivalences C).arrow
+ 
+-instance : CategoryWithFibrations (Arrow C) where
++instance categoryWithFibrationsArrow : CategoryWithFibrations (Arrow C) where
+   fibrations := (fibrations C).arrow
+ 
+ /-- Projective cofibrations are initially described by their left lifting property against
+ levelwise trivial fibrations. They are identified with relative-latching cofibrations below. -/
+-instance : CategoryWithCofibrations (Arrow C) where
++instance categoryWithCofibrationsArrow : CategoryWithCofibrations (Arrow C) where
+   cofibrations := ((trivialFibrations C).arrow).llp
+ 
+ lemma weakEquivalences_arrow_def :
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean b/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean
+index 133e70fe09..d396bedc40 100644
+--- a/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean
++++ b/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean
+@@ -268,13 +268,13 @@ section Model
+ 
+ variable [ModelCategory C]
+ 
+-instance : CategoryWithWeakEquivalences (WalkingSpan ⥤ C) where
++instance categoryWithWeakEquivalencesSpan : CategoryWithWeakEquivalences (WalkingSpan ⥤ C) where
+   weakEquivalences := (weakEquivalences C).functorCategory WalkingSpan
+ 
+-instance : CategoryWithFibrations (WalkingSpan ⥤ C) where
++instance categoryWithFibrationsSpan : CategoryWithFibrations (WalkingSpan ⥤ C) where
+   fibrations := (fibrations C).functorCategory WalkingSpan
+ 
+-instance : CategoryWithCofibrations (WalkingSpan ⥤ C) where
++instance categoryWithCofibrationsSpan : CategoryWithCofibrations (WalkingSpan ⥤ C) where
+   cofibrations := ((trivialFibrations C).functorCategory WalkingSpan).llp
+ 
+ lemma weakEquivalences_span_def : weakEquivalences (WalkingSpan ⥤ C) =
+@@ -392,7 +392,8 @@ lemma cofibration_span_iff {S T : WalkingSpan ⥤ C} (φ : S ⟶ T) :
+   simp only [cofibration_iff, cofibrations_span_eq_relative, spanRelative_iff]
+ 
+ 
+-noncomputable def isInitial_initial_span_obj [HasInitial C] (j : WalkingSpan) :
++/-- Every object of the initial span diagram is initial. -/
++noncomputable def initialSpanObjIsInitial [HasInitial C] (j : WalkingSpan) :
+     IsInitial ((⊥_ (WalkingSpan ⥤ C)).obj j) :=
+   initialIsInitial.isInitialObj ((evaluation WalkingSpan C).obj j) (⊥_ (WalkingSpan ⥤ C))
+ 
+@@ -401,11 +402,11 @@ The corner is then exactly the left leg. -/
+ noncomputable def initialSpanLeftData (S : WalkingSpan ⥤ C) :
+     ArrowLatchingData (spanLeftArrow (initial.to S)) where
+   P := S.obj WalkingSpan.zero
+-  inl := (isInitial_initial_span_obj WalkingSpan.left).to (S.obj WalkingSpan.zero)
++  inl := (initialSpanObjIsInitial WalkingSpan.left).to (S.obj WalkingSpan.zero)
+   inr := 𝟙 _
+   isPushout := by
+-    have h0 := isInitial_initial_span_obj (C := C) WalkingSpan.zero
+-    have hL := isInitial_initial_span_obj (C := C) WalkingSpan.left
++    have h0 := initialSpanObjIsInitial (C := C) WalkingSpan.zero
++    have hL := initialSpanObjIsInitial (C := C) WalkingSpan.left
+     let e := h0.uniqueUpToIso hL
+     have he : (⊥_ (WalkingSpan ⥤ C)).map WalkingSpan.Hom.fst = e.hom := h0.hom_ext _ _
+     have : IsIso (Arrow.mk ((⊥_ (WalkingSpan ⥤ C)).map WalkingSpan.Hom.fst)).hom := by
+@@ -415,7 +416,7 @@ noncomputable def initialSpanLeftData (S : WalkingSpan ⥤ C) :
+     exact IsPushout.of_horiz_isIso ⟨h0.hom_ext _ _⟩
+   corner := S.map WalkingSpan.Hom.fst
+   inl_corner := by
+-    exact (isInitial_initial_span_obj (C := C) WalkingSpan.left).hom_ext _ _
++    exact (initialSpanObjIsInitial (C := C) WalkingSpan.left).hom_ext _ _
+   inr_corner := by simp
+ 
+ /-- For the right leg of the map from the initial span, choose the central object as the pushout.
+@@ -423,11 +424,11 @@ The corner is then exactly the right leg. -/
+ noncomputable def initialSpanRightData (S : WalkingSpan ⥤ C) :
+     ArrowLatchingData (spanRightArrow (initial.to S)) where
+   P := S.obj WalkingSpan.zero
+-  inl := (isInitial_initial_span_obj WalkingSpan.right).to (S.obj WalkingSpan.zero)
++  inl := (initialSpanObjIsInitial WalkingSpan.right).to (S.obj WalkingSpan.zero)
+   inr := 𝟙 _
+   isPushout := by
+-    have h0 := isInitial_initial_span_obj (C := C) WalkingSpan.zero
+-    have hR := isInitial_initial_span_obj (C := C) WalkingSpan.right
++    have h0 := initialSpanObjIsInitial (C := C) WalkingSpan.zero
++    have hR := initialSpanObjIsInitial (C := C) WalkingSpan.right
+     let e := h0.uniqueUpToIso hR
+     have he : (⊥_ (WalkingSpan ⥤ C)).map WalkingSpan.Hom.snd = e.hom := h0.hom_ext _ _
+     have : IsIso (Arrow.mk ((⊥_ (WalkingSpan ⥤ C)).map WalkingSpan.Hom.snd)).hom := by
+@@ -437,7 +438,7 @@ noncomputable def initialSpanRightData (S : WalkingSpan ⥤ C) :
+     exact IsPushout.of_horiz_isIso ⟨h0.hom_ext _ _⟩
+   corner := S.map WalkingSpan.Hom.snd
+   inl_corner := by
+-    exact (isInitial_initial_span_obj (C := C) WalkingSpan.right).hom_ext _ _
++    exact (initialSpanObjIsInitial (C := C) WalkingSpan.right).hom_ext _ _
+   inr_corner := by simp
+ 
+ lemma arrowRelative_initial_spanLeft_iff (I : MorphismProperty C) [I.RespectsIso]
+@@ -461,7 +462,7 @@ lemma isCofibrant_span_iff (S : WalkingSpan ⥤ C) :
+       (IsCofibrant (S.obj WalkingSpan.zero) ∧ IsCofibrant (S.obj WalkingSpan.left) ∧
+         IsCofibrant (S.obj WalkingSpan.right)) ∧
+       Cofibration (S.map WalkingSpan.Hom.fst) ∧ Cofibration (S.map WalkingSpan.Hom.snd) := by
+-  have h0 := isInitial_initial_span_obj (C := C) WalkingSpan.zero
++  have h0 := initialSpanObjIsInitial (C := C) WalkingSpan.zero
+   constructor
+   · intro hS
+     have h : spanRelative (cofibrations C) (initial.to S) := by
+-- 
+2.53.0
+
+
+From 0d8d155f69bdf207503aef6da971fa3d9b730957 Mon Sep 17 00:00:00 2001
+From: K3S0WA <40498367+K3S0WA@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 22:34:24 +0000
+Subject: [PATCH 3/5] refactor: split span lifting and factorization proofs
+
+---
+ .../ModelCategory/Projective/Span.lean        | 161 ++++++++++++------
+ 1 file changed, 113 insertions(+), 48 deletions(-)
+
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean b/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean
+index d396bedc40..a39e8ed5ab 100644
+--- a/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean
++++ b/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean
+@@ -81,20 +81,20 @@ lemma spanRelative_iff (I : MorphismProperty C) [HasPushouts C] [I.RespectsIso]
+     exact ⟨h0, (arrowRelative_iff _ _).2 ⟨h0, hL⟩,
+       (arrowRelative_iff _ _).2 ⟨h0, hR⟩⟩
+ 
+-/-- Lift a relative map of spans against a levelwise map. -/
+-lemma hasLiftingProperty_of_spanRelative (I J : MorphismProperty C)
++/-- Produce the left component of a lift of spans from a prescribed central lift. -/
++lemma exists_lift_spanLeft (I J : MorphismProperty C)
+     (hlift : ∀ {A B X Y : C} (i : A ⟶ B) (p : X ⟶ Y),
+       I i → J p → HasLiftingProperty i p)
+     {S T X Y : WalkingSpan ⥤ C} (φ : S ⟶ T) (π : X ⟶ Y)
+-    (hφ : spanRelative I φ) (hπ : J.functorCategory WalkingSpan π) :
+-    HasLiftingProperty φ π := by
+-  rcases hφ with ⟨h0, ⟨_, dL, hdL⟩, ⟨_, dR, hdR⟩⟩
+-  refine ⟨fun {a b} sq ↦ ?_⟩
+-  let sq0 : CommSq (a.app WalkingSpan.zero) (φ.app WalkingSpan.zero)
+-      (π.app WalkingSpan.zero) (b.app WalkingSpan.zero) :=
+-    ⟨congr_app sq.w WalkingSpan.zero⟩
+-  have : HasLiftingProperty (φ.app WalkingSpan.zero) (π.app WalkingSpan.zero) :=
+-    hlift _ _ h0 (hπ WalkingSpan.zero)
++    (d : ArrowLatchingData (spanLeftArrow φ)) (hd : I d.corner)
++    (hπ : J.functorCategory WalkingSpan π) {a : S ⟶ X} {b : T ⟶ Y}
++    (sq : CommSq a φ π b) (l : T.obj WalkingSpan.zero ⟶ X.obj WalkingSpan.zero)
++    (hl : φ.app WalkingSpan.zero ≫ l = a.app WalkingSpan.zero)
++    (hp : l ≫ π.app WalkingSpan.zero = b.app WalkingSpan.zero) :
++    ∃ lL : T.obj WalkingSpan.left ⟶ X.obj WalkingSpan.left,
++      φ.app WalkingSpan.left ≫ lL = a.app WalkingSpan.left ∧
++      T.map WalkingSpan.Hom.fst ≫ lL = l ≫ X.map WalkingSpan.Hom.fst ∧
++      lL ≫ π.app WalkingSpan.left = b.app WalkingSpan.left := by
+   let φL := spanLeftArrow φ
+   let πL := spanLeftArrow π
+   let aL := spanLeftArrow a
+@@ -104,8 +104,24 @@ lemma hasLiftingProperty_of_spanRelative (I J : MorphismProperty C)
+     apply Arrow.hom_ext
+     · exact congr_app sq.w WalkingSpan.zero
+     · exact congr_app sq.w WalkingSpan.left
+-  obtain ⟨lL, hfacL, hcommL, hpL⟩ := dL.exists_lift aL bL sqL sq0.lift
+-    sq0.fac_left sq0.fac_right (hlift _ _ hdL (hπ WalkingSpan.left))
++  obtain ⟨r, hr₁, hr₂, hr₃⟩ :=
++    d.exists_lift aL bL sqL l hl hp (hlift _ _ hd (hπ WalkingSpan.left))
++  exact ⟨r, hr₁, hr₂, hr₃⟩
++
++/-- Produce the right component of a lift of spans from a prescribed central lift. -/
++lemma exists_lift_spanRight (I J : MorphismProperty C)
++    (hlift : ∀ {A B X Y : C} (i : A ⟶ B) (p : X ⟶ Y),
++      I i → J p → HasLiftingProperty i p)
++    {S T X Y : WalkingSpan ⥤ C} (φ : S ⟶ T) (π : X ⟶ Y)
++    (d : ArrowLatchingData (spanRightArrow φ)) (hd : I d.corner)
++    (hπ : J.functorCategory WalkingSpan π) {a : S ⟶ X} {b : T ⟶ Y}
++    (sq : CommSq a φ π b) (l : T.obj WalkingSpan.zero ⟶ X.obj WalkingSpan.zero)
++    (hl : φ.app WalkingSpan.zero ≫ l = a.app WalkingSpan.zero)
++    (hp : l ≫ π.app WalkingSpan.zero = b.app WalkingSpan.zero) :
++    ∃ lR : T.obj WalkingSpan.right ⟶ X.obj WalkingSpan.right,
++      φ.app WalkingSpan.right ≫ lR = a.app WalkingSpan.right ∧
++      T.map WalkingSpan.Hom.snd ≫ lR = l ≫ X.map WalkingSpan.Hom.snd ∧
++      lR ≫ π.app WalkingSpan.right = b.app WalkingSpan.right := by
+   let φR := spanRightArrow φ
+   let πR := spanRightArrow π
+   let aR := spanRightArrow a
+@@ -115,8 +131,28 @@ lemma hasLiftingProperty_of_spanRelative (I J : MorphismProperty C)
+     apply Arrow.hom_ext
+     · exact congr_app sq.w WalkingSpan.zero
+     · exact congr_app sq.w WalkingSpan.right
+-  obtain ⟨lR, hfacR, hcommR, hpR⟩ := dR.exists_lift aR bR sqR sq0.lift
+-    sq0.fac_left sq0.fac_right (hlift _ _ hdR (hπ WalkingSpan.right))
++  obtain ⟨r, hr₁, hr₂, hr₃⟩ :=
++    d.exists_lift aR bR sqR l hl hp (hlift _ _ hd (hπ WalkingSpan.right))
++  exact ⟨r, hr₁, hr₂, hr₃⟩
++
++/-- Lift a relative map of spans against a levelwise map. -/
++lemma hasLiftingProperty_of_spanRelative (I J : MorphismProperty C)
++    (hlift : ∀ {A B X Y : C} (i : A ⟶ B) (p : X ⟶ Y),
++      I i → J p → HasLiftingProperty i p)
++    {S T X Y : WalkingSpan ⥤ C} (φ : S ⟶ T) (π : X ⟶ Y)
++    (hφ : spanRelative I φ) (hπ : J.functorCategory WalkingSpan π) :
++    HasLiftingProperty φ π := by
++  rcases hφ with ⟨h0, ⟨_, dL, hdL⟩, ⟨_, dR, hdR⟩⟩
++  refine ⟨fun {a b} sq ↦ ?_⟩
++  let sq0 : CommSq (a.app WalkingSpan.zero) (φ.app WalkingSpan.zero)
++      (π.app WalkingSpan.zero) (b.app WalkingSpan.zero) :=
++    ⟨congr_app sq.w WalkingSpan.zero⟩
++  have : HasLiftingProperty (φ.app WalkingSpan.zero) (π.app WalkingSpan.zero) :=
++    hlift _ _ h0 (hπ WalkingSpan.zero)
++  obtain ⟨lL, hfacL, hcommL, hpL⟩ := exists_lift_spanLeft I J hlift φ π dL hdL hπ
++    sq sq0.lift sq0.fac_left sq0.fac_right
++  obtain ⟨lR, hfacR, hcommR, hpR⟩ := exists_lift_spanRight I J hlift φ π dR hdR hπ
++    sq sq0.lift sq0.fac_left sq0.fac_right
+   let l : T ⟶ X := spanHomMk sq0.lift lL lR hcommL hcommR
+   exact CommSq.HasLift.mk'
+     { l := l
+@@ -125,15 +161,67 @@ lemma hasLiftingProperty_of_spanRelative (I J : MorphismProperty C)
+         funext j
+         rcases j with (_ | _ | _)
+         · simp [l]
+-        · simpa [l, φL, aL, spanLeftArrow] using hfacL
+-        · simpa [l, φR, aR, spanRightArrow] using hfacR
++        · simpa [l] using hfacL
++        · simpa [l] using hfacR
+       fac_right := by
+         apply NatTrans.ext
+         funext j
+         rcases j with (_ | _ | _)
+         · simp [l]
+-        · simpa [l, πL, bL, spanLeftArrow] using hpL
+-        · simpa [l, πR, bR, spanRightArrow] using hpR }
++        · simpa [l] using hpL
++        · simpa [l] using hpR }
++
++/-- The left factor of `spanFactorization` is relative for the chosen left class. -/
++lemma spanFactorization_relativeLeft (I J : MorphismProperty C) [HasPushouts C]
++    [HasFactorization I J] {S T : WalkingSpan ⥤ C} (φ : S ⟶ T)
++    (hf : I.MapFactorizationData J (φ.app WalkingSpan.zero))
++    (kL : pushout (S.map WalkingSpan.Hom.fst) hf.i ⟶ T.obj WalkingSpan.left)
++    (hkL : I.MapFactorizationData J kL)
++    (kR : pushout (S.map WalkingSpan.Hom.snd) hf.i ⟶ T.obj WalkingSpan.right)
++    (hkR : I.MapFactorizationData J kR)
++    (i : S ⟶ span (pushout.inr (S.map WalkingSpan.Hom.fst) hf.i ≫ hkL.i)
++      (pushout.inr (S.map WalkingSpan.Hom.snd) hf.i ≫ hkR.i))
++    (hi0 : i.app WalkingSpan.zero = hf.i)
++    (hiL : i.app WalkingSpan.left = pushout.inl (S.map WalkingSpan.Hom.fst) hf.i ≫ hkL.i) :
++    arrowRelative I (spanLeftArrow i) := by
++  refine ⟨?_, ⟨
++    { P := pushout (S.map WalkingSpan.Hom.fst) hf.i
++      inl := pushout.inl (S.map WalkingSpan.Hom.fst) hf.i
++      inr := pushout.inr (S.map WalkingSpan.Hom.fst) hf.i
++      isPushout := by
++        rw [show (spanLeftArrow i).left = hf.i from hi0]
++        exact .of_hasPushout _ _
++      corner := hkL.i
++      inl_corner := hiL.symm
++      inr_corner := rfl }, hkL.hi⟩⟩
++  rw [show (spanLeftArrow i).left = hf.i from hi0]
++  exact hf.hi
++
++/-- The right factor of `spanFactorization` is relative for the chosen left class. -/
++lemma spanFactorization_relativeRight (I J : MorphismProperty C) [HasPushouts C]
++    [HasFactorization I J] {S T : WalkingSpan ⥤ C} (φ : S ⟶ T)
++    (hf : I.MapFactorizationData J (φ.app WalkingSpan.zero))
++    (kR : pushout (S.map WalkingSpan.Hom.snd) hf.i ⟶ T.obj WalkingSpan.right)
++    (hkR : I.MapFactorizationData J kR)
++    (kL : pushout (S.map WalkingSpan.Hom.fst) hf.i ⟶ T.obj WalkingSpan.left)
++    (hkL : I.MapFactorizationData J kL)
++    (i : S ⟶ span (pushout.inr (S.map WalkingSpan.Hom.fst) hf.i ≫ hkL.i)
++      (pushout.inr (S.map WalkingSpan.Hom.snd) hf.i ≫ hkR.i))
++    (hi0 : i.app WalkingSpan.zero = hf.i)
++    (hiR : i.app WalkingSpan.right = pushout.inl (S.map WalkingSpan.Hom.snd) hf.i ≫ hkR.i) :
++    arrowRelative I (spanRightArrow i) := by
++  refine ⟨?_, ⟨
++    { P := pushout (S.map WalkingSpan.Hom.snd) hf.i
++      inl := pushout.inl (S.map WalkingSpan.Hom.snd) hf.i
++      inr := pushout.inr (S.map WalkingSpan.Hom.snd) hf.i
++      isPushout := by
++        rw [show (spanRightArrow i).left = hf.i from hi0]
++        exact .of_hasPushout _ _
++      corner := hkR.i
++      inl_corner := hiR.symm
++      inr_corner := rfl }, hkR.hi⟩⟩
++  rw [show (spanRightArrow i).left = hf.i from hi0]
++  exact hf.hi
+ 
+ /-- The projective factorization of a map of spans. -/
+ noncomputable def spanFactorization (I J : MorphismProperty C) [HasPushouts C]
+@@ -166,41 +254,18 @@ noncomputable def spanFactorization (I J : MorphismProperty C) [HasPushouts C]
+     funext j
+     rcases j with (_ | _ | _)
+     · exact hf.fac
+-    · change (pushout.inl (S.map WalkingSpan.Hom.fst) hf.i ≫ hkL.i) ≫ hkL.p =
+-        φ.app WalkingSpan.left
+-      rw [Category.assoc, hkL.fac]
+-      simp [kL]
+-    · change (pushout.inl (S.map WalkingSpan.Hom.snd) hf.i ≫ hkR.i) ≫ hkR.p =
+-        φ.app WalkingSpan.right
+-      rw [Category.assoc, hkR.fac]
+-      simp [kR]
+-  · refine ⟨⟨hf.hi, ⟨hf.hi, ?_⟩, ⟨hf.hi, ?_⟩⟩, ?_⟩
+-    · exact ⟨
+-        { P := pushout (S.map WalkingSpan.Hom.fst) hf.i
+-          inl := pushout.inl (S.map WalkingSpan.Hom.fst) hf.i
+-          inr := pushout.inr (S.map WalkingSpan.Hom.fst) hf.i
+-          isPushout := .of_hasPushout _ _
+-          corner := hkL.i
+-          inl_corner := by simp [i, spanLeftArrow]
+-          inr_corner := by simp [Z] }, hkL.hi⟩
+-    · exact ⟨
+-        { P := pushout (S.map WalkingSpan.Hom.snd) hf.i
+-          inl := pushout.inl (S.map WalkingSpan.Hom.snd) hf.i
+-          inr := pushout.inr (S.map WalkingSpan.Hom.snd) hf.i
+-          isPushout := .of_hasPushout _ _
+-          corner := hkR.i
+-          inl_corner := by simp [i, spanRightArrow]
+-          inr_corner := by simp [Z] }, hkR.hi⟩
++    · simp [i, p, Category.assoc, hkL.fac, kL]
++    · simp [i, p, Category.assoc, hkR.fac, kR]
++  · refine ⟨⟨hf.hi, ?_, ?_⟩, ?_⟩
++    · exact spanFactorization_relativeLeft I J φ hf kL hkL kR hkR i rfl rfl
++    · exact spanFactorization_relativeRight I J φ hf kR hkR kL hkL i rfl rfl
+     · rintro (_ | _ | _)
+       · exact hf.hi
+       · exact I.comp_mem _ _
+           (MorphismProperty.of_isPushout (.of_hasPushout _ _) hf.hi) hkL.hi
+       · exact I.comp_mem _ _
+           (MorphismProperty.of_isPushout (.of_hasPushout _ _) hf.hi) hkR.hi
+-  · rintro (_ | _ | _)
+-    · exact hf.hp
+-    · exact hkL.hp
+-    · exact hkR.hp
++  · rintro (_ | _ | _); exacts [hf.hp, hkL.hp, hkR.hp]
+ 
+ /-- Forget the additional levelwise conclusion of `spanFactorization`. -/
+ noncomputable def spanFactorization.relative (I J : MorphismProperty C) [HasPushouts C]
+-- 
+2.53.0
+
+
+From ed9d145e5e0a594087ed47813616af27f7909d94 Mon Sep 17 00:00:00 2001
+From: K3S0WA <40498367+K3S0WA@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 22:39:14 +0000
+Subject: [PATCH 4/5] chore: remove unused span helper parameters
+
+---
+ TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean b/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean
+index a39e8ed5ab..7622cd5c58 100644
+--- a/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean
++++ b/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean
+@@ -173,7 +173,7 @@ lemma hasLiftingProperty_of_spanRelative (I J : MorphismProperty C)
+ 
+ /-- The left factor of `spanFactorization` is relative for the chosen left class. -/
+ lemma spanFactorization_relativeLeft (I J : MorphismProperty C) [HasPushouts C]
+-    [HasFactorization I J] {S T : WalkingSpan ⥤ C} (φ : S ⟶ T)
++    {S T : WalkingSpan ⥤ C} (φ : S ⟶ T)
+     (hf : I.MapFactorizationData J (φ.app WalkingSpan.zero))
+     (kL : pushout (S.map WalkingSpan.Hom.fst) hf.i ⟶ T.obj WalkingSpan.left)
+     (hkL : I.MapFactorizationData J kL)
+@@ -199,7 +199,7 @@ lemma spanFactorization_relativeLeft (I J : MorphismProperty C) [HasPushouts C]
+ 
+ /-- The right factor of `spanFactorization` is relative for the chosen left class. -/
+ lemma spanFactorization_relativeRight (I J : MorphismProperty C) [HasPushouts C]
+-    [HasFactorization I J] {S T : WalkingSpan ⥤ C} (φ : S ⟶ T)
++    {S T : WalkingSpan ⥤ C} (φ : S ⟶ T)
+     (hf : I.MapFactorizationData J (φ.app WalkingSpan.zero))
+     (kR : pushout (S.map WalkingSpan.Hom.snd) hf.i ⟶ T.obj WalkingSpan.right)
+     (hkR : I.MapFactorizationData J kR)
+-- 
+2.53.0
+
+
+From c2a72713d06bf8be144eace20faf47026b835320 Mon Sep 17 00:00:00 2001
+From: K3S0WA <40498367+K3S0WA@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 23:02:41 +0000
+Subject: [PATCH 5/5] refactor: remove anonymous projective consumers
+
+---
+ .../ModelCategory/Projective/Consumers.lean   | 43 -------------------
+ 1 file changed, 43 deletions(-)
+ delete mode 100644 TauCeti/AlgebraicTopology/ModelCategory/Projective/Consumers.lean
+
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/Projective/Consumers.lean b/TauCeti/AlgebraicTopology/ModelCategory/Projective/Consumers.lean
+deleted file mode 100644
+index f9851156ec..0000000000
+--- a/TauCeti/AlgebraicTopology/ModelCategory/Projective/Consumers.lean
++++ /dev/null
+@@ -1,43 +0,0 @@
+-/-
+-Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+-Released under Apache 2.0 license as described in the file LICENSE.
+-Authors: The Tau Ceti contributors
+--/
+-module
+-
+-public import TauCeti.AlgebraicTopology.ModelCategory.Projective
+-
+-/-!
+-# Consumers of projective model structures
+-
+-The examples in this file check that the public API synthesizes all three model structures and that
+-the two characterization theorems can be applied using only ordinary public imports.
+--/
+-
+-@[expose] public section
+-
+-open CategoryTheory Limits MorphismProperty
+-
+-universe v u
+-
+-namespace HomotopicalAlgebra.Projective
+-
+-variable {C : Type u} [Category.{v} C] [ModelCategory C]
+-
+-example : ModelCategory (Arrow C) := inferInstance
+-example : ModelCategory (WalkingSpan ⥤ C) := inferInstance
+-example : ModelCategory (CommutativeSquare C) := ModelCategory.square
+-
+-example {f g : Arrow C} (φ : f ⟶ g) [Cofibration φ.left]
+-    [Cofibration (arrowLatchingMap φ)] : Cofibration φ :=
+-  (cofibration_arrow_iff φ).2 ⟨inferInstance, inferInstance⟩
+-
+-example (S : WalkingSpan ⥤ C)
+-    [IsCofibrant (S.obj WalkingSpan.zero)] [IsCofibrant (S.obj WalkingSpan.left)]
+-    [IsCofibrant (S.obj WalkingSpan.right)]
+-    [Cofibration (S.map WalkingSpan.Hom.fst)] [Cofibration (S.map WalkingSpan.Hom.snd)] :
+-    IsCofibrant S :=
+-  (isCofibrant_span_iff S).2 ⟨⟨inferInstance, inferInstance, inferInstance⟩,
+-    inferInstance, inferInstance⟩
+-
+-end HomotopicalAlgebra.Projective
+-- 
+2.53.0
+

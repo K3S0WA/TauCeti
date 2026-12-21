@@ -1,0 +1,77 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-projective-arrows-alt",
+ "head": "c2a72713d06bf8be144eace20faf47026b835320",
+ "dirty": false,
+ "base": "c3f54c2e8b4c61f172fb7429e824067a355e3128",
+ "files": [
+  "TauCeti/AlgebraicTopology/ModelCategory/Projective.lean",
+  "TauCeti/AlgebraicTopology/ModelCategory/Projective/Arrow.lean",
+  "TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean",
+  "TauCeti/AlgebraicTopology/ModelCategory/Projective/Square.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.38.0-rc2",
+ "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+ "tauceti_tools_main": "b46fc0eafb0946677822c06c887e8dc81f5699dd",
+ "started": "2026-12-21T23:04:22Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 7,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/c2a72713d06b-20261221T230422-fdso66ll/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 10,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/c2a72713d06b-20261221T230422-fdso66ll/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": true,
+   "rc": 0,
+   "seconds": 134,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/c2a72713d06b-20261221T230422-fdso66ll/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": true,
+   "rc": 0,
+   "seconds": 47,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/c2a72713d06b-20261221T230422-fdso66ll/test.log",
+   "notes": [
+    "scope: scoped: against c3f54c2e8b4c61f172fb7429e824067a355e3128",
+    "local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Projective.Span: checked 89 compiled declaration(s)",
+    "local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Projective.Arrow: checked 96 compiled declaration(s)",
+    "local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Projective.Square: checked 4 compiled declaration(s)",
+    "local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Projective: checked 0 compiled declaration(s)",
+    "local-axioms: checked 4 changed module(s), 189 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.",
+    "module-system: all 79233 TauCeti module(s) opt into the module system."
+   ]
+  },
+  {
+   "step": "lint",
+   "ok": true,
+   "rc": 0,
+   "seconds": 184,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/c2a72713d06b-20261221T230422-fdso66ll/lint.log",
+   "notes": [
+    "scope: scoped: against c3f54c2e8b4c61f172fb7429e824067a355e3128",
+    "local-sources: PASS"
+   ]
+  }
+ ],
+ "ok": true,
+ "finished": "2026-12-21T23:10:45Z",
+ "complete": true
+}

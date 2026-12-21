@@ -1,0 +1,14 @@
+2026-12-21T23:16:23Z
+base c3f54c2e8b4c61f172fb7429e824067a355e3128
+head c2a72713d06bf8be144eace20faf47026b835320
+expected tree 79a058d651a76da1b4e000a5e5befc9d9d3703bc
+reconstructed tree adb7d345a3787f1f8ca763e123d78a2df7a4c0ce
+Sequential application of the exact mailsplit parts after the single-invocation add/delete limitation:
+applying 0001
+applying 0002
+applying 0003
+applying 0004
+applying 0005
+expected tree 79a058d651a76da1b4e000a5e5befc9d9d3703bc
+reconstructed tree 79a058d651a76da1b4e000a5e5befc9d9d3703bc
+INDEX-ONLY SEQUENTIAL RECONSTRUCTION PASS

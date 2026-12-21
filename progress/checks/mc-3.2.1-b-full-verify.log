@@ -1,0 +1,17 @@
+verify c2a72713d06b against TauCetiProject/TauCeti main c3f54c2e8b4c: 4 changed file(s); toolchain leanprover/lean4:v4.38.0-rc2, Mathlib 3b556f815b81
+  cache-mathlib: PASS in 7s
+  cache-tauceti: PASS in 10s
+  build: PASS in 134s
+  test: PASS in 47s
+    scope: scoped: against c3f54c2e8b4c61f172fb7429e824067a355e3128
+    local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Projective.Span: checked 89 compiled declaration(s)
+    local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Projective.Arrow: checked 96 compiled declaration(s)
+    local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Projective.Square: checked 4 compiled declaration(s)
+    local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Projective: checked 0 compiled declaration(s)
+    local-axioms: checked 4 changed module(s), 189 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 79233 TauCeti module(s) opt into the module system.
+  lint: PASS in 184s
+    scope: scoped: against c3f54c2e8b4c61f172fb7429e824067a355e3128
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/c2a72713d06b-20261221T230422-fdso66ll/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.

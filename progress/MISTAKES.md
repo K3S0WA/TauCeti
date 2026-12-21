@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-20T17:57:35Z
+Updated: 2026-12-21T23:20:00Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -1140,3 +1140,32 @@ Updated: 2026-12-20T17:57:35Z
     coverage, no-stacking on unmerged prerequisites, and a genuinely ready independent target.
     Kind: scheduling/evidence. Rules 2/16/19: check semantic inputs, not empty queues or string
     matches alone. Preserve the original notes rather than repairing them away in migration.
+
+### MC §3.2.1 coordinator and delivery review
+
+188. **Direction A passed compilation with four Q5 overlength declarations.** Independent span audit
+    found 59/59-line span lifting/factorization and 78/124-line square lifting/factorization despite
+    the successful 2222-job build and clean axiom checks. Kind: process/style. Rules 16/19 and Q5:
+    audit every declaration independently before acceptance; a compiling proof is not a delivery.
+189. **The selected consumer was example-only after the no-example rule changed.** Delivery review,
+    not the mathematical replay, caught five anonymous examples. The consumer was removed rather
+    than replaced by duplicate public wrappers or unsafe global instances; the ordinary-import test
+    remains scratch evidence. Kind: process/API. Rule 6.9 and Rules 16/19: recheck current delivery
+    rules after proof acceptance and do not ship dead test declarations.
+190. **A replay shell lost the module argument through nested quoting.** Lean received a path ending
+    `Projective/.lean`; this was a coordinator harness error, not a candidate failure. Passing the
+    scratch root and module as positional arguments fixed all four replays. Kind: tooling. Rule 16:
+    inspect the first failing command literally and avoid implicit variables across nested shells.
+191. **The native checker was initially given `Projective.Basic` as its library root.** It correctly
+    rejected every selected module as outside that root. The documented invocation requires the
+    modules file, `TauCeti`, and artifact directory; rerunning with `TauCeti` passed 261 declarations.
+    Kind: tooling. Rule 16: distinguish the library root from the root import used to build a scope.
+192. **The first declaration-span script took a maximum over an empty umbrella.** The umbrella has
+    imports but no declarations, so the audit stopped before checking the proof files. Handling an
+    empty declaration list explicitly gave the actual maximum of 45 lines. Kind: tooling. Rule 16:
+    make empty scopes visible instead of treating them as proof failures or silently skipping them.
+193. **One-call mailbox application missed an add/delete pair.** `git apply --cached` on all five
+    projective patches reconstructed the fourth commit's tree, retaining the consumer deleted by the
+    fifth. Applying the unmodified `git mailsplit` parts sequentially reproduced the exact final
+    tree. Kind: tooling/reconstruction. Rules 16/19: verify tree identity and replay each commit in
+    a series when files both appear and disappear; never edit patch payload to satisfy the check.

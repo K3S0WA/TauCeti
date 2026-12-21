@@ -4205,3 +4205,49 @@ otherwise restructure without changing statements or latching orientations, then
 build, named build, native checks and a span-by-span line-count audit. Details:
 `checks/mc-3.2.1-b-first-q5-rejection.md`. The run remains active and is not accepted or finished.
 Disk: 38 GiB free.
+
+## MC §3.2.1 solved and B delivered; MC §3.3.1 preflighted — 2026-12-21T23:20:00Z
+
+`smxxsba81` ended solved with B accepted and A rejected. A's direct construction
+`ad482deaad29986a848e4e4f8e7ac47ee0f05987` independently passed four copied modules, the selected
+**2222-job** build, native checking (**261 declarations, zero violations**) and 15 principal axiom
+reports. Source review confirmed its direct four-latching square and exact arrow/span statements.
+It nevertheless failed Q5 at four declarations: span lifting/factorization at 59 lines each and
+square lifting/factorization at 78/124 lines. The member could not repair because the model budget
+was exhausted; this is not accepted evidence. Review: `checks/mc-3.2.1-a-q5-rejection.md`.
+
+B's repaired `ed9d145e5e0a594087ed47813616af27f7909d94` remained the accepted mathematical source.
+Delivery review removed only its anonymous-example consumer, producing
+`c2a72713d06bf8be144eace20faf47026b835320` with four final modules and 1043 lines. The four source
+hashes are unchanged from the accepted repair; an ordinary public-import consumer still compiles as
+coordinator evidence outside `TauCeti/`. Fresh replay, selected **2220-job** build, native checking
+(**189 declarations, zero violations**), all 12 axiom reports and Q5 (maximum 45 lines) passed.
+Review: `checks/mc-3.2.1-b-coordinator-review.md`.
+
+The isolated full verifier passed all six stages: cache-mathlib 7s, cache-tauceti 10s, build 134s,
+test 47s, lint 184s. Receipt `c2a72713d06b-20261221T230422-fdso66ll` is `ok=true`,
+`complete=true`, `dirty=false`, names all four selected modules, and records 79,233 module opt-ins.
+This is complete local verification, not external CI. Before it, all 12 target artifact parts from
+MC §3.1.1 were hashed and preserved, then only its rebuildable 58 GiB build tree was removed;
+source, branch and valid receipt remain. Disk readings: 38 GiB before cleanup, 93 GiB after, 38 GiB
+after verification. Evidence: `checks/mc-3.2.1-b-isolated-verify-cleanup.log`.
+
+Patch SHA-256 is `d24be4109c9183785d328c5343742555d1cf4ffdfe8f661b88af305fba2487e9`.
+A one-call `git apply --cached` reconstruction stopped at the fourth commit's tree because the last
+patch deletes a file added earlier in the same mailbox. Applying the five exact `git mailsplit`
+parts sequentially to a fresh index reproduced final tree
+`79a058d651a76da1b4e000a5e5befc9d9d3703bc`; both attempts are preserved in
+`checks/mc-3.2.1-b-patch-reconstruction.log`. The validated Q1–Q5 PR description SHA-256 is
+`5e6407f0dfdf8eea2504df0efbbc87781d7f4ace9ece533cbec155967c8a49b0`. Package:
+`patches/al-projective-arrows-spans.patch` and `patches/README.md`. No push, PR, SUBMISSIONS entry
+or publication is claimed.
+
+Immediately preflighted the next ready target, **ModelCategories §3.3.1**, on fresh upstream
+`24869322a9108e15c50b3b1279c6d286145f1907` with the same rc2/Mathlib pin. Exact open-PR searches
+for the properness declarations returned zero and only own #7256 matched the Intention search.
+`ModelCategory.over`, `.under` and the opposite structure are available. Allocated clean worktrees
+`../verify-properness` (`pr/properness-over-under`) and `../verify-properness-alt`
+(`al/properness-over-under`) at that base. Later exact projective-name API refreshes were rate
+limited; no workaround was used and the recorded projective preflight remains the PR evidence.
+Details: `checks/next-mc-3.3.1/PREFLIGHT.md`. Disk at allocation: 35 GiB free. Launch follows in
+this same turn.

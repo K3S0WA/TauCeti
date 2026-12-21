@@ -1,0 +1,18 @@
+This PR constructs the projective model structures on arrows, spans and commutative squares in an arbitrary model category. Advance `ModelCategoryTheory/ModelCategories/README.md`, §3.2.1.
+
+Weak equivalences and fibrations are levelwise. The arrow construction proves the exact source-component and pushout-latching characterization of cofibrations; the span construction proves that cofibrant spans are precisely those with three cofibrant objects and two cofibration legs. Commutative squares are represented by iterated arrows, so their structure follows from two applications of the arrow construction. The four-file package also exposes the defining class equations and levelwise characterizations. No accessibility, smallness, cofibrant-generation or additional finite-(co)limit hypothesis is introduced.
+
+The exact head `c2a72713d06bf8be144eace20faf47026b835320`, based on `c3f54c2e8b4c61f172fb7429e824067a355e3128`, adds 1043 lines. Full local verifier receipt `c2a72713d06b-20261221T230422-fdso66ll` is complete and clean: all six stages pass, with 189 compiled declarations and zero axiom violations across the four selected modules. An ordinary public-import consumer separately checks all three instances and both requested characterizations. These are local checks at Lean 4.38.0-rc2/Mathlib `3b556f815b813d7d43e156c4ffc2c07abb413ce0`, not external CI.
+
+Roadmap: ModelCategoryTheory
+
+<!--tauceti-target:v1 {"focus":"ModelCategoryTheory","id":"model-categories-3.2.1"}-->
+
+Quality pass:
+- Q1 Mathlib duplicates: checked — inspected the model-category, arrow/functor-category, lifting and Reedy APIs. They supply the WFS, levelwise and finite-(co)limit machinery used here, but no generic projective model structure on these three shapes, no `arrowRelative`/`spanRelative` construction, and neither requested cofibration/cofibrancy characterization.
+- Q2 Tau Ceti duplicates, on main and in open PRs: checked — current main has no declarations with these names or defining formulas, and no ModelCategory files changed between the reviewed base and current upstream. The preflight file/statement audit found #59157, #59133, #59134 and #59127 specialized to simplicial sets or spectra rather than this generic result. The direct four-latching alternative is excluded from this package.
+- Q3 Hypotheses: checked — category/model-structure data is required to state the final classes; the model structure supplies the finite colimits and two WFSs. Generic helpers retain only the pushout existence needed to form their corners, isomorphism/retract/composition closure needed for the asserted closure, and WFS/factorization hypotheses needed for lifting and factorization. For example, a free span-shaped category without its pushout cannot state the chosen corner, and an arbitrary predicate can distinguish isomorphic corners without `RespectsIso`. No smallness, accessibility or generation premise was added.
+- Q4 Section variables: checked — inspected the declaration signatures and section scopes. Every category, diagram, morphism-property and compatibility binder is used in its statement or required typeclass inference; the final model structures use only the ambient model-category assumption. Warning-fatal replay and the complete scoped lint pass on the exact source.
+- Q5 Proofs of at most 50 lines: checked — independently audited every declaration span in all four modules. The maximum is 45 lines (`trivialCofibrations_span_eq_relative`); shared arrow lifting/factorization and the left/right span stages are separate documented lemmas, with no example-only consumer shipped.
+
+🤖 Prepared with moonshotai/kimi-k3.1-pro in Open Math OS
