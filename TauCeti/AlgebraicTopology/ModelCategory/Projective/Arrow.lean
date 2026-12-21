@@ -45,12 +45,19 @@ lemma arrowLatchingMap_inr {f g : Arrow C} (φ : f ⟶ g) [HasPushout f.hom φ.l
 
 /-- A relative latching square, with an arbitrary choice of pushout rather than the chosen one. -/
 structure ArrowLatchingData {f g : Arrow C} (φ : f ⟶ g) where
+  /-- The object completing the pushout square. -/
   P : C
+  /-- The inclusion of the source arrow's target. -/
   inl : f.right ⟶ P
+  /-- The inclusion of the target arrow's source. -/
   inr : g.left ⟶ P
+  /-- The two inclusions form a pushout. -/
   isPushout : IsPushout f.hom φ.left inl inr
+  /-- The comparison map from the pushout to the target arrow's target. -/
   corner : P ⟶ g.right
+  /-- The left inclusion followed by the corner is the right component of the map. -/
   inl_corner : inl ≫ corner = φ.right
+  /-- The right inclusion followed by the corner is the target arrow. -/
   inr_corner : inr ≫ corner = g.hom
 
 /-- The chosen pushout supplies relative latching data. -/
@@ -308,15 +315,15 @@ section Model
 
 variable [ModelCategory C]
 
-instance : CategoryWithWeakEquivalences (Arrow C) where
+instance categoryWithWeakEquivalencesArrow : CategoryWithWeakEquivalences (Arrow C) where
   weakEquivalences := (weakEquivalences C).arrow
 
-instance : CategoryWithFibrations (Arrow C) where
+instance categoryWithFibrationsArrow : CategoryWithFibrations (Arrow C) where
   fibrations := (fibrations C).arrow
 
 /-- Projective cofibrations are initially described by their left lifting property against
 levelwise trivial fibrations. They are identified with relative-latching cofibrations below. -/
-instance : CategoryWithCofibrations (Arrow C) where
+instance categoryWithCofibrationsArrow : CategoryWithCofibrations (Arrow C) where
   cofibrations := ((trivialFibrations C).arrow).llp
 
 lemma weakEquivalences_arrow_def :
