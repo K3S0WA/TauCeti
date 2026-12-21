@@ -4251,3 +4251,19 @@ for the properness declarations returned zero and only own #7256 matched the Int
 limited; no workaround was used and the recorded projective preflight remains the PR evidence.
 Details: `checks/next-mc-3.3.1/PREFLIGHT.md`. Disk at allocation: 35 GiB free. Launch follows in
 this same turn.
+
+## MC §3.3.1 Direction B accepted locally — 2026-12-21T23:44:00Z
+
+Started `smxxwjlcn` with two Kimi/max members, 400 steps and 720 minutes on upstream
+`24869322a9108e15c50b3b1279c6d286145f1907`. B's candidate
+`6d5a6071a2182f24a61fed4d0e66108f7fa5608f` adds one 134-line `Proper.lean`, source SHA-256
+`8040e22d34aafd14495b6c5bebc861e89d92a066d8945e94e9841081041482a3`. It defines both exact
+class fields, proves both opposite directions with correct op/unop leg order, and discharges all
+four Over/Under instances using actual forgetful square maps. Full signatures show no extra
+cofibrancy, fibrancy, accessibility, smallness or limit premise.
+
+Independent copied replay and ordinary public-import consumer passed; the selected named build
+passed **2060 jobs**. Official native checking passed **21 declarations, zero violations**, and all
+11 principal axiom reports contain only propext/Classical.choice/Quot.sound. Q5 maximum is 18
+lines. Accepted B locally; A remains active and no delivery candidate or full verification has been
+selected. Review: `checks/mc-3.3.1-b-coordinator-review.md`. Disk: 35 GiB free.
