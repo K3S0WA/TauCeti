@@ -1,0 +1,25 @@
+2026-12-21T17:24:13Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  188G   58G  77% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## pr/inserter-universal-property...tauceti/main [ahead 1]
+14ac8b32ab48bbb4eab33bccd14d11bb4281a80b749f233580b98dcf5b13c179  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-inserter-universal/TauCeti/CategoryTheory/Inserter/UniversalProperty.lean
+verify 2762dcd8dadc against TauCetiProject/TauCeti main 158368fae077: 1 changed file(s); toolchain leanprover/lean4:v4.38.0-rc2, Mathlib 3b556f815b81
+  cache-mathlib: PASS in 7s
+  cache-tauceti: PASS in 9s
+  build: PASS in 149s
+  test: PASS in 48s
+    scope: scoped: against 158368fae077f8a205ba5e719301c313f12b12de
+    local-axioms: TauCeti.CategoryTheory.Inserter.UniversalProperty: checked 20 compiled declaration(s)
+    local-axioms: checked 1 changed module(s), 20 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 78534 TauCeti module(s) opt into the module system.
+  lint: PASS in 213s
+    scope: scoped: against 158368fae077f8a205ba5e719301c313f12b12de
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/2762dcd8dadc-20261221T172414-b3eifinp/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.
+FULL VERIFY EXIT: 0
+2026-12-21T17:31:21Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  242G  3.5G  99% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## pr/inserter-universal-property...tauceti/main [ahead 1, behind 377]
+14ac8b32ab48bbb4eab33bccd14d11bb4281a80b749f233580b98dcf5b13c179  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-inserter-universal/TauCeti/CategoryTheory/Inserter/UniversalProperty.lean

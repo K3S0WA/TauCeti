@@ -1,0 +1,17 @@
+2026-12-21T17:34:47Z
+Before authorized old-pin rebuildable-output cleanup:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  242G  3.4G  99% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## pr/inserter-finality...tauceti/main [ahead 1, behind 922]
+a16a25cdc52b9edbda6904138c6ffacf8d7ac327269634980bc2a20dd215e339  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/old-pin-finality-artifacts-20261221/Accessible.ilean
+886c6f90e90d8e049c5db75c274adfbb7595bb2bf954677ef9ce9dd3270ccc7a  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/old-pin-finality-artifacts-20261221/Accessible.ir
+7cadc8674c24a7e65b284cbd43690687718d6e86d547a41dda1c654f910e965b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/old-pin-finality-artifacts-20261221/Accessible.ir.sig
+e6dce857f85e0be9817e32f285a9eb82112e12cbe85754dc8a5318b73e53674a  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/old-pin-finality-artifacts-20261221/Accessible.olean
+e654b44e40899acc14b5ab8b3f78300faccdd4192365986856c056f5c5e1dd28  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/old-pin-finality-artifacts-20261221/Accessible.olean.private
+09d7024b78908ac5cc696da27e33ea4d98d75883f2f36538011f22ffce3f4c82  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/old-pin-finality-artifacts-20261221/Accessible.olean.server
+Removing only ../verify-inserter-finality/.lake/build (completed rc1 replay output).
+After cleanup:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  188G   58G  77% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## pr/inserter-finality...tauceti/main [ahead 1, behind 922]
+f1758140c5550ea0c740df00cc4abb7fd3c051a709cd7926fef09d6a80d4fd73  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-inserter-finality/TauCeti/CategoryTheory/Inserter/Accessible.lean

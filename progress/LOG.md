@@ -3870,3 +3870,62 @@ select one exact candidate, obtain appropriate full verification, refresh owners
 complete Q1–Q5; neither may inherit the other's receipt. Disk at final acceptance:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  188G   58G  77% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## Universal-property A selected for delivery; full verifier launch — 2026-12-21T17:22:39Z
+
+Luuk/Claude selected Direction A's direct 104-line `functorEquiv` as the sole §2.1.6 delivery
+candidate; Direction B remains only a local alternative and will not be stacked. Starting the full
+`verify --no-fetch` in the background on clean commit `2762dcd8dadca3b0a42af6e5da2f30e6a90cb398`,
+source SHA-256 `14ac8b32ab48bbb4eab33bccd14d11bb4281a80b749f233580b98dcf5b13c179`, at the exact
+rc2 pin and recorded base. This launch does not presuppose a pass or publication. Pre-build disk:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  188G   58G  77% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## A full receipt, delivery package, push fallback and next target — 2026-12-21T17:41:37Z
+
+The two-hour reminder `r1194715` is set. The platform supports one-shot rather than native recurring
+reminders, so its text explicitly reschedules itself after every firing: if no run is active, take the
+next ready target in queue order, and after every solved run start the next one in the same turn.
+
+Background full verifier `jmxxjo7xz` exited **0** on the selected direct A candidate. Exact receipt
+`2762dcd8dadc-20261221T172414-b3eifinp` has `ok=true`, `complete=true`, `dirty=false`, the recorded
+head/base/file and rc2 pin. Cache-mathlib (7s), cache-tauceti (9s), build (149s), test (48s) and lint
+(213s) all passed; 20 declarations had zero axiom violations and all 78,534 modules opted in. Receipt
+and full log are `checks/inserter-universal-a-full-receipt.json` and
+`checks/inserter-universal-a-full-verify.log`. This is complete local verification, not external CI.
+
+Cache unpacking briefly reduced free disk to 1.4 GiB, below the hard floor. No new build was started.
+Archived all six target artifact parts and hashes, then removed only the completed rc1
+`../verify-inserter-finality/.lake/build`; free space returned to 58 GiB. Source, worktree, branch,
+receipt and A's new build remained intact. Actual before/after readings and artifact hashes are in
+`checks/inserter-universal-a-full-verify-cleanup.log`. Subsequent worktree allocation left 55 GiB free.
+
+A's delivery package now has a fresh Q1–Q5 PR description, validated `description OK` by the wrapper,
+SHA-256 `6ff11d9552981659b01f53d984ecff1c42825f9144da8c4e2d66b9781061c312`. Fresh current-main and
+open-PR duplicate searches returned no inserter universal-property implementation. An index-only
+`git apply --cached` reconstruction of patch SHA-256
+`1be511bd791f36f309ec8e08bfa5b428b03ab26e0867605ffcd46c36079c1b38` reproduced final tree
+`f94b301792344f25049d23f8f0354c6e863d8fb6` exactly. See `patches/README.md` and
+`checks/inserter-universal-a-patch-reconstruction.log`. B remains only a local alternative. The public
+fork API returned 404 for A's branch, so this is local delivery evidence and no SUBMISSIONS entry or
+PR/publication is claimed.
+
+The one requested ordinary `programme` push at `02a8908e9c10f65a3e22b8bdc781811de7da0445` returned
+exactly `service_error: github_unavailable: the platform's git did not finish in time`. The actual
+public API ref remains `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`; no second push or alternative
+transport was attempted. The requested `pr/accessibility-completeness` source fallback uses base
+`4e8db4f9d0f5fe23856161a2fa1151e15d6a6ff1`, head `2133084d0fb1198ece4d711aef24b274d54258bb`, tree
+`a7ac47d2dcc793d055ca277a3e7a2011e4272ca7`, and main source SHA-256
+`b3af55cc74c366cc39c2238966cff7a0d9bf0b7043a27c5d14929062c83631f6`; companion checks source is
+`3dee0397c80c0ba289dbe2861acec2d56ed1825309ff0ac7a41e776673d62f82`. The source is printed in chat
+with this milestone's response.
+
+Started the next ready target in roadmap order, **WeakFactorizationSystems §1.1.3**, as Ultramath run
+`smxxk6py4`: two Kimi/max members, 400 steps and 720 minutes each, exact base
+`08f33bc6416fc0dd0d21d5d737bf199d45341239` with the same rc2 pin. Fresh PR-file inspection found no
+generic-target overlap in #63040 or #59149, and only own #7256 among WeakFactorizationSystems
+Intentions. Both routes must cover opposites, Over, Under, binary products and functorial-factorization
+uniqueness/retract classes. Assigned worktrees and read-only compile/disk controls are recorded in
+`checks/next-wfs-1.1.3/PREFLIGHT.md`; no additional full cache is permitted. Disk at launch:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  191G   55G  78% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -1,0 +1,11 @@
+1be511bd791f36f309ec8e08bfa5b428b03ab26e0867605ffcd46c36079c1b38  progress/patches/pr-inserter-universal-property.patch
+base=158368fae077f8a205ba5e719301c313f12b12de
+reconstructed_tree=f94b301792344f25049d23f8f0354c6e863d8fb6
+expected_tree=f94b301792344f25049d23f8f0354c6e863d8fb6
+## programme...tauceti/main [ahead 214, behind 377]
+ M progress/LOG.md
+?? progress/checks/inserter-universal-a-full-receipt.json
+?? progress/checks/inserter-universal-a-full-verify-cleanup.log
+?? progress/checks/inserter-universal-a-full-verify.log
+?? progress/checks/inserter-universal-a-patch-reconstruction.log
+?? progress/checks/pr-inserter-universal-property-pr.md

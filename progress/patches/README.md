@@ -30,3 +30,29 @@ patches remain preserved locally. The old direct new-branch pushes are not retri
 
 The original branch was never confirmed publicly by the previous direct-push attempts. No entry
 is added to `SUBMISSIONS.md` merely because this patch exists.
+
+## `pr/inserter-universal-property`
+
+- Patch: [pr-inserter-universal-property.patch](pr-inserter-universal-property.patch).
+- Base commit: `158368fae077f8a205ba5e719301c313f12b12de`.
+- Head commit: `2762dcd8dadca3b0a42af6e5da2f30e6a90cb398`.
+- Final tree hash: `f94b301792344f25049d23f8f0354c6e863d8fb6`.
+- Patch SHA-256: `1be511bd791f36f309ec8e08bfa5b428b03ab26e0867605ffcd46c36079c1b38`.
+- Source SHA-256: `14ac8b32ab48bbb4eab33bccd14d11bb4281a80b749f233580b98dcf5b13c179`.
+- Complete scoped receipt: [inserter-universal-a-full-receipt.json](../checks/inserter-universal-a-full-receipt.json),
+  id `2762dcd8dadc-20261221T172414-b3eifinp`, exact head/base/file, clean `dirty=false`,
+  `ok=true` and `complete=true`; all six local stages pass, with 20 declarations and zero axiom
+  violations. Full log: [inserter-universal-a-full-verify.log](../checks/inserter-universal-a-full-verify.log).
+- PR description and complete Q1–Q5 block:
+  [pr-inserter-universal-property-pr.md](../checks/pr-inserter-universal-property-pr.md), validated
+  by `tauceti.py body`; SHA-256 `6ff11d9552981659b01f53d984ecff1c42825f9144da8c4e2d66b9781061c312`.
+- Verified source/worktree: `../verify-inserter-universal`, exact same head and source hash.
+- Patch content: one source commit adding only the 104-line direct `functorEquiv` module. Direction B
+  remains a separate local alternative and is not part of this package.
+- Rebuild instruction: apply the patch on the listed base, then check that the resulting tree hash
+  equals the final tree above. Coordinator index-only reconstruction did produce exactly
+  `f94b301792344f25049d23f8f0354c6e863d8fb6`; see
+  [reconstruction log](../checks/inserter-universal-a-patch-reconstruction.log).
+- The public fork branch API returned 404 when this package was prepared. This is local delivery
+  evidence only, not a public branch, PR, CI run, review or merge claim, and no entry is added to
+  `SUBMISSIONS.md` merely because the patch and complete receipt exist.
