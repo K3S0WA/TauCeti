@@ -1,0 +1,28 @@
+2026-12-21T20:16:44Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  148G   98G  61% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## pr/homotopy-extension
+5ff6272b6386a9dbe23b6297de63b58f56f7a627e7174d3346bf1e6d41d03755  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-homotopy-extension/TauCeti/AlgebraicTopology/ModelCategory/HomotopyExtension.lean
+2de790f554d33a6a39661b6f4729927cc4410059ac383ec4f550c01728e3e911  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-homotopy-extension/TauCeti/AlgebraicTopology/ModelCategory/HomotopyExtensionConsumer.lean
+verify 6ce10111f392 against TauCetiProject/TauCeti main 02914fb202af: 2 changed file(s); toolchain leanprover/lean4:v4.38.0-rc2, Mathlib 3b556f815b81
+  cache-mathlib: PASS in 6s
+  cache-tauceti: PASS in 11s
+  build: PASS in 158s
+  test: PASS in 48s
+    scope: scoped: against 02914fb202af6e52004f565026b67287c163bdb3
+    local-axioms: TauCeti.AlgebraicTopology.ModelCategory.HomotopyExtensionConsumer: checked 0 compiled declaration(s)
+    local-axioms: TauCeti.AlgebraicTopology.ModelCategory.HomotopyExtension: checked 8 compiled declaration(s)
+    local-axioms: checked 2 changed module(s), 8 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 79138 TauCeti module(s) opt into the module system.
+  lint: PASS in 385s
+    scope: scoped: against 02914fb202af6e52004f565026b67287c163bdb3
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/6ce10111f392-20261221T201645-ml_6_zap/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.
+FULL VERIFY EXIT: 0
+2026-12-21T20:26:53Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  203G   43G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## pr/homotopy-extension
+5ff6272b6386a9dbe23b6297de63b58f56f7a627e7174d3346bf1e6d41d03755  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-homotopy-extension/TauCeti/AlgebraicTopology/ModelCategory/HomotopyExtension.lean
+2de790f554d33a6a39661b6f4729927cc4410059ac383ec4f550c01728e3e911  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-homotopy-extension/TauCeti/AlgebraicTopology/ModelCategory/HomotopyExtensionConsumer.lean

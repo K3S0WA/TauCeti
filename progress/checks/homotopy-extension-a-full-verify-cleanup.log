@@ -1,0 +1,14 @@
+2026-12-21T20:16:14Z
+Before removing completed §1.2.2 full build for homotopy-extension verification:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  203G   43G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+b00dbf089b0768d2f706da9a8d2a9dc5863c55a93e60b096c84ab5835775b10e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-1.2.2-b-full-artifacts/DerivabilityStructureBifibrant.ilean
+f0d85a33f086f73f294fd492557d6c8b9bcd95880f1a3275c6e7e3660a133b50  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-1.2.2-b-full-artifacts/DerivabilityStructureBifibrant.ir
+527b5968ef7e57448dae58c316e9e8270f81c5d66c8b7bf85745e23728a5120d  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-1.2.2-b-full-artifacts/DerivabilityStructureBifibrant.ir.sig
+1aa5d0ca18e2f942c9a0be21f24d6cb05310ad6e19e19e961629e4b301ce39f4  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-1.2.2-b-full-artifacts/DerivabilityStructureBifibrant.olean
+884c8a433f76f38f9e2232cfddeee150c3a4bdfaff0521fefafa992a3e6ecdaf  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-1.2.2-b-full-artifacts/DerivabilityStructureBifibrant.olean.private
+ff0506edb061da56044ad14cad1d5ec7861960f52d0f3497f50b6dc6787d9790  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-1.2.2-b-full-artifacts/DerivabilityStructureBifibrant.olean.server
+After cleanup; source, branch and valid receipt remain:
+## al/bifibrant-derivability
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  148G   98G  61% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -1,0 +1,22 @@
+39badbb2d07398dc2896fb3496cbd040966eb4c15460a40768fadf3b17a20ab0  progress/patches/pr-homotopy-extension.patch
+base=02914fb202af6e52004f565026b67287c163bdb3
+reconstructed_tree=986eb686db7b32f7292f7fa447f783efb91a36d1
+expected_tree=986eb686db7b32f7292f7fa447f783efb91a36d1
+## programme...tauceti/main [ahead 221, behind 530]
+?? progress/checks/homotopy-extension-a-full-verify-cleanup.log
+?? progress/checks/mc-2.3.1-a-consumer.lean
+?? progress/checks/mc-2.3.1-a-coordinator-axioms.log
+?? progress/checks/mc-2.3.1-a-coordinator-consumer.log
+?? progress/checks/mc-2.3.1-a-coordinator-hashes.log
+?? progress/checks/mc-2.3.1-a-coordinator-replay.log
+?? progress/checks/mc-2.3.1-a-full-receipt.json
+?? progress/checks/mc-2.3.1-a-full-verify.log
+?? progress/checks/mc-2.3.1-a-patch-reconstruction.log
+?? progress/checks/mc-2.3.1-a.lean
+?? progress/checks/mc-2.3.1-b-consumer.lean
+?? progress/checks/mc-2.3.1-b-coordinator-axioms.log
+?? progress/checks/mc-2.3.1-b-coordinator-consumer.log
+?? progress/checks/mc-2.3.1-b-coordinator-hashes.log
+?? progress/checks/mc-2.3.1-b-coordinator-replay.log
+?? progress/checks/mc-2.3.1-b.lean
+?? progress/patches/pr-homotopy-extension.patch

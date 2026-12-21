@@ -1,0 +1,6 @@
+2026-12-21T20:13:38Z
+3e202ca29e586b6c2d676c7c70fb125768d1fbc9cbd0c6b4e3b902eb64c111f7  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../.cache/tauceti/local-axioms/415af1829f155d3599f8b15b6f1f981c66c7cdba769d906fb9d23a35fc04707e
+9b17edb55de92b0591c3ed6eaa10b2a1a59f6763e5773c8a804be22ccac7c782  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxxp432g-m2/modules.txt
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.HomotopyExtension: checked 6 compiled declaration(s)
+local-axioms: checked 1 changed module(s), 6 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+coordinator private-artifact-check exit: 0

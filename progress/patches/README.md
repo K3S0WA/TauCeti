@@ -140,3 +140,31 @@ is added to `SUBMISSIONS.md` merely because this patch exists.
 - The public fork branch API returned 404 when this package was prepared. This is local delivery
   evidence only, not a public branch, PR, CI run, review or merge claim, and no entry is added to
   `SUBMISSIONS.md` merely because the patch and complete receipt exist.
+
+## `pr/homotopy-extension`
+
+- Patch: [pr-homotopy-extension.patch](pr-homotopy-extension.patch).
+- Base commit: `02914fb202af6e52004f565026b67287c163bdb3`.
+- Head commit: `6ce10111f39209fed040a9d43501b5df6ad69d0f`.
+- Final tree hash: `986eb686db7b32f7292f7fa447f783efb91a36d1`.
+- Patch SHA-256: `39badbb2d07398dc2896fb3496cbd040966eb4c15460a40768fadf3b17a20ab0`.
+- Main source SHA-256: `5ff6272b6386a9dbe23b6297de63b58f56f7a627e7174d3346bf1e6d41d03755`;
+  consumer SHA-256: `2de790f554d33a6a39661b6f4729927cc4410059ac383ec4f550c01728e3e911`.
+- Complete scoped receipt: [mc-2.3.1-a-full-receipt.json](../checks/mc-2.3.1-a-full-receipt.json),
+  id `6ce10111f392-20261221T201645-ml_6_zap`, exact head/base/files, clean `dirty=false`,
+  `ok=true` and `complete=true`; all six local stages pass, with 8 declarations and zero axiom
+  violations. Full log: [mc-2.3.1-a-full-verify.log](../checks/mc-2.3.1-a-full-verify.log).
+- PR description and complete Q1–Q5 block:
+  [pr-homotopy-extension-pr.md](../checks/pr-homotopy-extension-pr.md), validated `description OK`;
+  SHA-256 `c2f7f23a9f0192088f165dc1aa2080c6b3483abe6caf7e512a1c4ffe61729ca4`.
+- Verified source/worktree: `../verify-homotopy-extension`, exact same head and source hashes.
+- Patch content: one 115-line main module and 43-line meaningful public consumer. A was selected for
+  its smaller direct API surface and independent cylinder proof of the dual; B remains a local
+  alternative and is not stacked.
+- Rebuild instruction: apply the patch on the listed base, then check that the resulting tree hash
+  equals the final tree above. Coordinator index-only reconstruction produced exactly
+  `986eb686db7b32f7292f7fa447f783efb91a36d1`; see
+  [reconstruction log](../checks/mc-2.3.1-a-patch-reconstruction.log).
+- The public fork branch API returned 404 when this package was prepared. This is local delivery
+  evidence only, not a public branch, PR, CI run, review or merge claim, and no entry is added to
+  `SUBMISSIONS.md` merely because the patch and complete receipt exist.

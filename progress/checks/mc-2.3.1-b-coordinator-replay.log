@@ -1,0 +1,5 @@
+# Coordinator direct warning-fatal replay: exit 0
+# Coordinator copied-module compilation: exit 0
+# Coordinator selected named build(s): exit 0
+✔ [1903/1904] Built TauCeti.AlgebraicTopology.ModelCategory.HomotopyExtension (372ms)
+Build completed successfully (1904 jobs).

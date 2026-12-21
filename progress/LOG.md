@@ -4105,3 +4105,46 @@ not merely homotopy-class representatives or extensions up to homotopy. Evidence
 `checks/next-mc-2.3.1/PREFLIGHT.md`. Disk at launch:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  203G   43G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## MC §2.3.1 solved with two proofs; A delivered; MC §3.1.1 started — 2026-12-21T20:31:03Z
+
+`smxxp432g` ended solved with two complete local alternatives. A's direct proof
+`6ce10111f39209fed040a9d43501b5df6ad69d0f` has a 115-line main module and 43-line meaningful
+consumer, source SHA-256 `5ff6272b6386a9dbe23b6297de63b58f56f7a627e7174d3346bf1e6d41d03755`,
+consumer `2de790f554d33a6a39661b6f4729927cc4410059ac383ec4f550c01728e3e911`. Forward uses
+right-class bijectivity, a good path object and right-homotopy extension; the dual independently
+uses left-class bijectivity, a good cylinder and covering homotopy. Both return ordinary maps with
+exact equations and `L.map g = h`, not only a homotopy. A was selected for its smaller direct API
+surface and independent dual proof; B's opposite-category proof remains local and is not stacked.
+
+Independent replay and copied main/consumer compilation passed for both routes. Selected named
+builds passed **1904 jobs**. A's four and B's six principal axiom reports contain only
+propext/Classical.choice/Quot.sound. Official native checks passed **8 declarations for A** and
+**6 for B**, all with zero violations. Reviews: `checks/mc-2.3.1-a-coordinator-review.md` and
+`checks/mc-2.3.1-b-coordinator-review.md`. B has no full receipt.
+
+A's isolated full verifier passed all six stages: cache-mathlib 6s, cache-tauceti 11s, build 158s,
+test 48s, lint 385s. Valid receipt `6ce10111f392-20261221T201645-ml_6_zap` is
+`ok=true`, `complete=true`, `dirty=false`, correctly checking main with 8 declarations and consumer
+with 0, and 79,138 module opt-ins. This is complete local verification, not external CI. Before the
+run, only the completed §1.2.2 full build was removed after archiving its target artifacts; source
+and valid receipt remain.
+
+A's patch SHA-256 is `39badbb2d07398dc2896fb3496cbd040966eb4c15460a40768fadf3b17a20ab0`.
+Index-only reconstruction reproduced tree `986eb686db7b32f7292f7fa447f783efb91a36d1`. The
+validated Q1–Q5 PR description is `checks/pr-homotopy-extension-pr.md`, SHA-256
+`c2f7f23a9f0192088f165dc1aa2080c6b3483abe6caf7e512a1c4ffe61729ca4`. The public fork API
+returned 404, so no PR, SUBMISSIONS entry or publication is claimed. Package:
+`patches/pr-homotopy-extension.patch`.
+
+Immediately started the next genuinely ready target, **ModelCategories §3.1.1**, as `smxxqbt57`
+with two Kimi/max members, 400 steps and 720 minutes on upstream
+`c3f54c2e8b4c61f172fb7429e824067a355e3128`. §2.3.2 remains blocked by §1.1.4 and was not skipped
+as ready. #64773/#64741/#64711 are quasicategory/simplicial constructions, not this generic
+localization target. Both routes must define homotopy-colimit and homotopy-limit universal
+properties and prove localization independence, not merely ordinary colimits or Kan existence.
+An accidental earlier `smxxqaw9k` launch used default 8 members/100 steps and was stopped
+immediately before any useful direction registration; it is not a proof run. Correct preflight:
+`checks/next-mc-3.1.1/PREFLIGHT.md`. Disk at launch:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  205G   41G  84% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
