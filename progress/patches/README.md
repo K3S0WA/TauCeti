@@ -56,3 +56,30 @@ is added to `SUBMISSIONS.md` merely because this patch exists.
 - The public fork branch API returned 404 when this package was prepared. This is local delivery
   evidence only, not a public branch, PR, CI run, review or merge claim, and no entry is added to
   `SUBMISSIONS.md` merely because the patch and complete receipt exist.
+
+## `al/wfs-op-slices-products`
+
+- Patch: [al-wfs-op-slices-products.patch](al-wfs-op-slices-products.patch).
+- Base commit: `08f33bc6416fc0dd0d21d5d737bf199d45341239`.
+- Head commit: `fbd52a5b1a60bf84d6571cbe6da85fa931d99298`.
+- Final tree hash: `89579f08d6cdb97791d38bb44188171b4a8fed4b`.
+- Patch SHA-256: `4cb5cea0e47251c9c7df2811f9707f3ca0d3b179e2c8e34da7cac699b823aba2`.
+- Source SHA-256: `a1e28ff74869951f644dd2d85eb637fa09a421d8d1a7b45f5485d16065796cfb`.
+- Complete scoped receipt: [wfs-1.1.3-b-full-receipt.json](../checks/wfs-1.1.3-b-full-receipt.json),
+  id `fbd52a5b1a60-20261221T181420-u09hr1lg`, exact head/base/file, clean `dirty=false`,
+  `ok=true` and `complete=true`; all six local stages pass, with 46 declarations and zero axiom
+  violations. Full log: [wfs-1.1.3-b-full-verify.log](../checks/wfs-1.1.3-b-full-verify.log).
+- PR description and complete Q1–Q5 block:
+  [al-wfs-op-slices-products-pr.md](../checks/al-wfs-op-slices-products-pr.md), validated
+  `description OK`; SHA-256 `46796af5aa9a3c7e6b154db8f36e6b813264153ca3fcfc27ede07b5116da71d8`.
+- Verified source/worktree: `../verify-wfs-op-slices-products-alt`, exact same head and source hash.
+- Patch content: one source commit changing only the 300-line WFS module, with all opposite, Over,
+  Under, binary-product and uniqueness/retract results. B was selected because its class-valued WFS
+  results are instances; the direct A candidate remains only a local alternative and is not stacked.
+- Rebuild instruction: apply the patch on the listed base, then check that the resulting tree hash
+  equals the final tree above. Coordinator index-only reconstruction produced exactly
+  `89579f08d6cdb97791d38bb44188171b4a8fed4b`; see
+  [reconstruction log](../checks/wfs-1.1.3-b-patch-reconstruction.log).
+- The public fork branch API returned 404 when this package was prepared. This is local delivery
+  evidence only, not a public branch, PR, CI run, review or merge claim, and no entry is added to
+  `SUBMISSIONS.md` merely because the patch and complete receipt exist.

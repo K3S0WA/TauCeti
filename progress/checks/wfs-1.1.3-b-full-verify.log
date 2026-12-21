@@ -1,0 +1,25 @@
+2026-12-21T18:14:20Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  141G  106G  58% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## al/wfs-op-slices-products
+a1e28ff74869951f644dd2d85eb637fa09a421d8d1a7b45f5485d16065796cfb  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-wfs-op-slices-products-alt/TauCeti/CategoryTheory/MorphismProperty/WeakFactorizationSystem.lean
+verify fbd52a5b1a60 against TauCetiProject/TauCeti main 08f33bc6416f: 1 changed file(s); toolchain leanprover/lean4:v4.38.0-rc2, Mathlib 3b556f815b81
+  cache-mathlib: PASS in 6s
+  cache-tauceti: PASS in 11s
+  build: PASS in 198s
+  test: PASS in 49s
+    scope: scoped: against 08f33bc6416fc0dd0d21d5d737bf199d45341239
+    local-axioms: TauCeti.CategoryTheory.MorphismProperty.WeakFactorizationSystem: checked 46 compiled declaration(s)
+    local-axioms: checked 1 changed module(s), 46 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 79064 TauCeti module(s) opt into the module system.
+  lint: PASS in 371s
+    scope: scoped: against 08f33bc6416fc0dd0d21d5d737bf199d45341239
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/fbd52a5b1a60-20261221T181420-u09hr1lg/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.
+FULL VERIFY EXIT: 0
+2026-12-21T18:24:57Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  196G   51G  80% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## al/wfs-op-slices-products
+a1e28ff74869951f644dd2d85eb637fa09a421d8d1a7b45f5485d16065796cfb  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-wfs-op-slices-products-alt/TauCeti/CategoryTheory/MorphismProperty/WeakFactorizationSystem.lean

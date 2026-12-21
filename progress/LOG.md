@@ -3929,3 +3929,48 @@ uniqueness/retract classes. Assigned worktrees and read-only compile/disk contro
 `checks/next-wfs-1.1.3/PREFLIGHT.md`; no additional full cache is permitted. Disk at launch:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  191G   55G  78% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## WFS §1.1.3 solved with two proofs; B delivered; §1.2.1 started — 2026-12-21T18:27:48Z
+
+`smxxk6py4` ended solved with two independently checked complete alternatives. Direction B is
+`fbd52a5b1a60bf84d6571cbe6da85fa931d99298` (300 lines, source SHA-256
+`a1e28ff74869951f644dd2d85eb637fa09a421d8d1a7b45f5485d16065796cfb`); Direction A is
+`b1f7a4e774cada65a6a842ba6f66eb42534f71f8` (304 lines, source SHA-256
+`d474b5828fe35298cf5bb3d40aff1750ca4d2cc3ca74ceebaed031d910170f22`). Both construct opposite,
+forgetful-created Over/Under and independent two-WFS product systems, define exact `ofHoms` ranges
+of the factorization maps, prove both class/retract equalities and prove uniqueness. No historical
+unmerged Factorization module or extra model/accessibility premise was used.
+
+Coordinator exact-byte warning-fatal replay and copied-module compilation passed for both. Selected
+named builds passed **1840 jobs for B** and **1838 jobs for A**. Ordinary public consumers imported
+fresh coordinator artifacts first on `LEAN_PATH` and exercised every construction and equality.
+Independent seven-result axiom reports for each route contain only propext/Classical.choice/Quot.sound.
+Official native checks passed **46 declarations for B** and **32 for A**, all with zero violations.
+Full reviews: `checks/wfs-1.1.3-b-coordinator-review.md` and
+`checks/wfs-1.1.3-a-coordinator-review.md`.
+
+B was selected for delivery because its class-valued WFS results are instances, matching the
+repository API rules; A remains only a local alternative and the same-path candidates are not
+stacked. B's full verifier passed all six stages: cache-mathlib 6s, cache-tauceti 11s, build 198s,
+test 49s, lint 371s. Exact receipt `fbd52a5b1a60-20261221T181420-u09hr1lg` is
+`ok=true`, `complete=true`, `dirty=false`, with 46 declarations/zero violations. This is complete
+local verification, not external CI. Before it, only the detached merge-replay
+`../verify-programme-rc2/.lake/build` was removed; free disk was 106 GiB before and 51 GiB after.
+See `checks/wfs-1.1.3-b-full-verify-cleanup.log`.
+
+B's patch SHA-256 is `4cb5cea0e47251c9c7df2811f9707f3ca0d3b179e2c8e34da7cac699b823aba2`.
+Index-only reconstruction reproduced final tree `89579f08d6cdb97791d38bb44188171b4a8fed4b`.
+The validated Q1–Q5 PR description is `checks/al-wfs-op-slices-products-pr.md`, SHA-256
+`46796af5aa9a3c7e6b154db8f36e6b813264153ca3fcfc27ede07b5116da71d8`. The public fork API
+returned 404 for B, so no SUBMISSIONS entry, PR or publication is claimed. Package:
+`patches/al-wfs-op-slices-products.patch` and `patches/README.md`.
+
+Immediately started the next ready target, **WeakFactorizationSystems §1.2.1**, as `smxxlx1ei`
+(two Kimi/max members, 400 steps and 720 minutes each) on the same exact base/pin. Fresh PR-file
+inspection found #59157/#59140 specialized and #59146's generic 87-line pullback-corner helper not
+equal to the full pushout-product closure theorem; that open-PR helper is neither copied nor used.
+Both new routes must prove exact `K.rlp.llp sq.ι` for arbitrary `I₁.rlp.llp` and `I₂.rlp.llp` maps,
+using actual `PushoutObjObj` corners and both transposition steps. Evidence:
+`checks/next-wfs-1.2.1/PREFLIGHT.md`. Disk at launch:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  198G   48G  81% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

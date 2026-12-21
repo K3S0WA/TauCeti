@@ -1,0 +1,5 @@
+# Coordinator direct warning-fatal replay: exit 0
+# Coordinator copied-module compilation: exit 0
+# Coordinator selected named build: exit 0
+✔ [1839/1840] Built TauCeti.CategoryTheory.MorphismProperty.WeakFactorizationSystem (736ms)
+Build completed successfully (1840 jobs).
