@@ -27,6 +27,18 @@ Read at every milestone. Newest first. Each item says whether it changes a `pr/`
    accessible-wfs, ...) needs the same check against rules 7-14 and the new pin before it can be
    submitted.
 
+4. **Quillen revision is published.** Claude rebuilt it from the chat printout; file SHA-256
+   d14b2421..., tree b7174797... both match yours. `pr/quillen-adjunctions` (PR #63040) and
+   `pr/quillen-adjunctions-r1` are now at 1a3c0404da: same tree as 23325fdaa1, new commit messages,
+   so the commit hash differs. Record it in SUBMISSIONS.md; no patch file for it is needed.
+   The printout had two transcription slips (`trivialFibrations D` for `trivialCofibrations D`, and
+   `hG.fibrations_le` for `hG.trivialFibrations_le`), found only because the hash was given. So:
+   always give the file's SHA-256, and for a new file print the file itself, not a two-commit patch.
+
+5. **While `programme` pushes fail:** at each milestone make one push attempt. If it fails, print in the
+   chat the source file of ONE unpublished branch (order as in item 1), with base commit, final tree
+   hash, file SHA-256 and receipt id. Files above about 400 lines wait for a working push.
+
 ## 2026-12-20 (second note)
 
 A. **Disk space: raise the threshold.** 10 GB free is too little: the Tau Ceti cache alone once
