@@ -81,6 +81,60 @@ lemma spanRelative_iff (I : MorphismProperty C) [HasPushouts C] [I.RespectsIso]
     exact ⟨h0, (arrowRelative_iff _ _).2 ⟨h0, hL⟩,
       (arrowRelative_iff _ _).2 ⟨h0, hR⟩⟩
 
+/-- Produce the left component of a lift of spans from a prescribed central lift. -/
+lemma exists_lift_spanLeft (I J : MorphismProperty C)
+    (hlift : ∀ {A B X Y : C} (i : A ⟶ B) (p : X ⟶ Y),
+      I i → J p → HasLiftingProperty i p)
+    {S T X Y : WalkingSpan ⥤ C} (φ : S ⟶ T) (π : X ⟶ Y)
+    (d : ArrowLatchingData (spanLeftArrow φ)) (hd : I d.corner)
+    (hπ : J.functorCategory WalkingSpan π) {a : S ⟶ X} {b : T ⟶ Y}
+    (sq : CommSq a φ π b) (l : T.obj WalkingSpan.zero ⟶ X.obj WalkingSpan.zero)
+    (hl : φ.app WalkingSpan.zero ≫ l = a.app WalkingSpan.zero)
+    (hp : l ≫ π.app WalkingSpan.zero = b.app WalkingSpan.zero) :
+    ∃ lL : T.obj WalkingSpan.left ⟶ X.obj WalkingSpan.left,
+      φ.app WalkingSpan.left ≫ lL = a.app WalkingSpan.left ∧
+      T.map WalkingSpan.Hom.fst ≫ lL = l ≫ X.map WalkingSpan.Hom.fst ∧
+      lL ≫ π.app WalkingSpan.left = b.app WalkingSpan.left := by
+  let φL := spanLeftArrow φ
+  let πL := spanLeftArrow π
+  let aL := spanLeftArrow a
+  let bL := spanLeftArrow b
+  have sqL : CommSq aL φL πL bL := by
+    constructor
+    apply Arrow.hom_ext
+    · exact congr_app sq.w WalkingSpan.zero
+    · exact congr_app sq.w WalkingSpan.left
+  obtain ⟨r, hr₁, hr₂, hr₃⟩ :=
+    d.exists_lift aL bL sqL l hl hp (hlift _ _ hd (hπ WalkingSpan.left))
+  exact ⟨r, hr₁, hr₂, hr₃⟩
+
+/-- Produce the right component of a lift of spans from a prescribed central lift. -/
+lemma exists_lift_spanRight (I J : MorphismProperty C)
+    (hlift : ∀ {A B X Y : C} (i : A ⟶ B) (p : X ⟶ Y),
+      I i → J p → HasLiftingProperty i p)
+    {S T X Y : WalkingSpan ⥤ C} (φ : S ⟶ T) (π : X ⟶ Y)
+    (d : ArrowLatchingData (spanRightArrow φ)) (hd : I d.corner)
+    (hπ : J.functorCategory WalkingSpan π) {a : S ⟶ X} {b : T ⟶ Y}
+    (sq : CommSq a φ π b) (l : T.obj WalkingSpan.zero ⟶ X.obj WalkingSpan.zero)
+    (hl : φ.app WalkingSpan.zero ≫ l = a.app WalkingSpan.zero)
+    (hp : l ≫ π.app WalkingSpan.zero = b.app WalkingSpan.zero) :
+    ∃ lR : T.obj WalkingSpan.right ⟶ X.obj WalkingSpan.right,
+      φ.app WalkingSpan.right ≫ lR = a.app WalkingSpan.right ∧
+      T.map WalkingSpan.Hom.snd ≫ lR = l ≫ X.map WalkingSpan.Hom.snd ∧
+      lR ≫ π.app WalkingSpan.right = b.app WalkingSpan.right := by
+  let φR := spanRightArrow φ
+  let πR := spanRightArrow π
+  let aR := spanRightArrow a
+  let bR := spanRightArrow b
+  have sqR : CommSq aR φR πR bR := by
+    constructor
+    apply Arrow.hom_ext
+    · exact congr_app sq.w WalkingSpan.zero
+    · exact congr_app sq.w WalkingSpan.right
+  obtain ⟨r, hr₁, hr₂, hr₃⟩ :=
+    d.exists_lift aR bR sqR l hl hp (hlift _ _ hd (hπ WalkingSpan.right))
+  exact ⟨r, hr₁, hr₂, hr₃⟩
+
 /-- Lift a relative map of spans against a levelwise map. -/
 lemma hasLiftingProperty_of_spanRelative (I J : MorphismProperty C)
     (hlift : ∀ {A B X Y : C} (i : A ⟶ B) (p : X ⟶ Y),
@@ -95,28 +149,10 @@ lemma hasLiftingProperty_of_spanRelative (I J : MorphismProperty C)
     ⟨congr_app sq.w WalkingSpan.zero⟩
   have : HasLiftingProperty (φ.app WalkingSpan.zero) (π.app WalkingSpan.zero) :=
     hlift _ _ h0 (hπ WalkingSpan.zero)
-  let φL := spanLeftArrow φ
-  let πL := spanLeftArrow π
-  let aL := spanLeftArrow a
-  let bL := spanLeftArrow b
-  have sqL : CommSq aL φL πL bL := by
-    constructor
-    apply Arrow.hom_ext
-    · exact congr_app sq.w WalkingSpan.zero
-    · exact congr_app sq.w WalkingSpan.left
-  obtain ⟨lL, hfacL, hcommL, hpL⟩ := dL.exists_lift aL bL sqL sq0.lift
-    sq0.fac_left sq0.fac_right (hlift _ _ hdL (hπ WalkingSpan.left))
-  let φR := spanRightArrow φ
-  let πR := spanRightArrow π
-  let aR := spanRightArrow a
-  let bR := spanRightArrow b
-  have sqR : CommSq aR φR πR bR := by
-    constructor
-    apply Arrow.hom_ext
-    · exact congr_app sq.w WalkingSpan.zero
-    · exact congr_app sq.w WalkingSpan.right
-  obtain ⟨lR, hfacR, hcommR, hpR⟩ := dR.exists_lift aR bR sqR sq0.lift
-    sq0.fac_left sq0.fac_right (hlift _ _ hdR (hπ WalkingSpan.right))
+  obtain ⟨lL, hfacL, hcommL, hpL⟩ := exists_lift_spanLeft I J hlift φ π dL hdL hπ
+    sq sq0.lift sq0.fac_left sq0.fac_right
+  obtain ⟨lR, hfacR, hcommR, hpR⟩ := exists_lift_spanRight I J hlift φ π dR hdR hπ
+    sq sq0.lift sq0.fac_left sq0.fac_right
   let l : T ⟶ X := spanHomMk sq0.lift lL lR hcommL hcommR
   exact CommSq.HasLift.mk'
     { l := l
@@ -125,15 +161,67 @@ lemma hasLiftingProperty_of_spanRelative (I J : MorphismProperty C)
         funext j
         rcases j with (_ | _ | _)
         · simp [l]
-        · simpa [l, φL, aL, spanLeftArrow] using hfacL
-        · simpa [l, φR, aR, spanRightArrow] using hfacR
+        · simpa [l] using hfacL
+        · simpa [l] using hfacR
       fac_right := by
         apply NatTrans.ext
         funext j
         rcases j with (_ | _ | _)
         · simp [l]
-        · simpa [l, πL, bL, spanLeftArrow] using hpL
-        · simpa [l, πR, bR, spanRightArrow] using hpR }
+        · simpa [l] using hpL
+        · simpa [l] using hpR }
+
+/-- The left factor of `spanFactorization` is relative for the chosen left class. -/
+lemma spanFactorization_relativeLeft (I J : MorphismProperty C) [HasPushouts C]
+    [HasFactorization I J] {S T : WalkingSpan ⥤ C} (φ : S ⟶ T)
+    (hf : I.MapFactorizationData J (φ.app WalkingSpan.zero))
+    (kL : pushout (S.map WalkingSpan.Hom.fst) hf.i ⟶ T.obj WalkingSpan.left)
+    (hkL : I.MapFactorizationData J kL)
+    (kR : pushout (S.map WalkingSpan.Hom.snd) hf.i ⟶ T.obj WalkingSpan.right)
+    (hkR : I.MapFactorizationData J kR)
+    (i : S ⟶ span (pushout.inr (S.map WalkingSpan.Hom.fst) hf.i ≫ hkL.i)
+      (pushout.inr (S.map WalkingSpan.Hom.snd) hf.i ≫ hkR.i))
+    (hi0 : i.app WalkingSpan.zero = hf.i)
+    (hiL : i.app WalkingSpan.left = pushout.inl (S.map WalkingSpan.Hom.fst) hf.i ≫ hkL.i) :
+    arrowRelative I (spanLeftArrow i) := by
+  refine ⟨?_, ⟨
+    { P := pushout (S.map WalkingSpan.Hom.fst) hf.i
+      inl := pushout.inl (S.map WalkingSpan.Hom.fst) hf.i
+      inr := pushout.inr (S.map WalkingSpan.Hom.fst) hf.i
+      isPushout := by
+        rw [show (spanLeftArrow i).left = hf.i from hi0]
+        exact .of_hasPushout _ _
+      corner := hkL.i
+      inl_corner := hiL.symm
+      inr_corner := rfl }, hkL.hi⟩⟩
+  rw [show (spanLeftArrow i).left = hf.i from hi0]
+  exact hf.hi
+
+/-- The right factor of `spanFactorization` is relative for the chosen left class. -/
+lemma spanFactorization_relativeRight (I J : MorphismProperty C) [HasPushouts C]
+    [HasFactorization I J] {S T : WalkingSpan ⥤ C} (φ : S ⟶ T)
+    (hf : I.MapFactorizationData J (φ.app WalkingSpan.zero))
+    (kR : pushout (S.map WalkingSpan.Hom.snd) hf.i ⟶ T.obj WalkingSpan.right)
+    (hkR : I.MapFactorizationData J kR)
+    (kL : pushout (S.map WalkingSpan.Hom.fst) hf.i ⟶ T.obj WalkingSpan.left)
+    (hkL : I.MapFactorizationData J kL)
+    (i : S ⟶ span (pushout.inr (S.map WalkingSpan.Hom.fst) hf.i ≫ hkL.i)
+      (pushout.inr (S.map WalkingSpan.Hom.snd) hf.i ≫ hkR.i))
+    (hi0 : i.app WalkingSpan.zero = hf.i)
+    (hiR : i.app WalkingSpan.right = pushout.inl (S.map WalkingSpan.Hom.snd) hf.i ≫ hkR.i) :
+    arrowRelative I (spanRightArrow i) := by
+  refine ⟨?_, ⟨
+    { P := pushout (S.map WalkingSpan.Hom.snd) hf.i
+      inl := pushout.inl (S.map WalkingSpan.Hom.snd) hf.i
+      inr := pushout.inr (S.map WalkingSpan.Hom.snd) hf.i
+      isPushout := by
+        rw [show (spanRightArrow i).left = hf.i from hi0]
+        exact .of_hasPushout _ _
+      corner := hkR.i
+      inl_corner := hiR.symm
+      inr_corner := rfl }, hkR.hi⟩⟩
+  rw [show (spanRightArrow i).left = hf.i from hi0]
+  exact hf.hi
 
 /-- The projective factorization of a map of spans. -/
 noncomputable def spanFactorization (I J : MorphismProperty C) [HasPushouts C]
@@ -166,41 +254,18 @@ noncomputable def spanFactorization (I J : MorphismProperty C) [HasPushouts C]
     funext j
     rcases j with (_ | _ | _)
     · exact hf.fac
-    · change (pushout.inl (S.map WalkingSpan.Hom.fst) hf.i ≫ hkL.i) ≫ hkL.p =
-        φ.app WalkingSpan.left
-      rw [Category.assoc, hkL.fac]
-      simp [kL]
-    · change (pushout.inl (S.map WalkingSpan.Hom.snd) hf.i ≫ hkR.i) ≫ hkR.p =
-        φ.app WalkingSpan.right
-      rw [Category.assoc, hkR.fac]
-      simp [kR]
-  · refine ⟨⟨hf.hi, ⟨hf.hi, ?_⟩, ⟨hf.hi, ?_⟩⟩, ?_⟩
-    · exact ⟨
-        { P := pushout (S.map WalkingSpan.Hom.fst) hf.i
-          inl := pushout.inl (S.map WalkingSpan.Hom.fst) hf.i
-          inr := pushout.inr (S.map WalkingSpan.Hom.fst) hf.i
-          isPushout := .of_hasPushout _ _
-          corner := hkL.i
-          inl_corner := by simp [i, spanLeftArrow]
-          inr_corner := by simp [Z] }, hkL.hi⟩
-    · exact ⟨
-        { P := pushout (S.map WalkingSpan.Hom.snd) hf.i
-          inl := pushout.inl (S.map WalkingSpan.Hom.snd) hf.i
-          inr := pushout.inr (S.map WalkingSpan.Hom.snd) hf.i
-          isPushout := .of_hasPushout _ _
-          corner := hkR.i
-          inl_corner := by simp [i, spanRightArrow]
-          inr_corner := by simp [Z] }, hkR.hi⟩
+    · simp [i, p, Category.assoc, hkL.fac, kL]
+    · simp [i, p, Category.assoc, hkR.fac, kR]
+  · refine ⟨⟨hf.hi, ?_, ?_⟩, ?_⟩
+    · exact spanFactorization_relativeLeft I J φ hf kL hkL kR hkR i rfl rfl
+    · exact spanFactorization_relativeRight I J φ hf kR hkR kL hkL i rfl rfl
     · rintro (_ | _ | _)
       · exact hf.hi
       · exact I.comp_mem _ _
           (MorphismProperty.of_isPushout (.of_hasPushout _ _) hf.hi) hkL.hi
       · exact I.comp_mem _ _
           (MorphismProperty.of_isPushout (.of_hasPushout _ _) hf.hi) hkR.hi
-  · rintro (_ | _ | _)
-    · exact hf.hp
-    · exact hkL.hp
-    · exact hkR.hp
+  · rintro (_ | _ | _); exacts [hf.hp, hkL.hp, hkR.hp]
 
 /-- Forget the additional levelwise conclusion of `spanFactorization`. -/
 noncomputable def spanFactorization.relative (I J : MorphismProperty C) [HasPushouts C]
