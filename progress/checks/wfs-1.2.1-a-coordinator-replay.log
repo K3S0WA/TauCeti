@@ -1,0 +1,6 @@
+# Coordinator direct warning-fatal replay: exit 0
+# Coordinator copied-module compilation: exit 0
+# Coordinator selected named builds: exit 0
+✔ [1837/1840] Built TauCeti.CategoryTheory.LiftingProperties.PushoutProduct (321ms)
+✔ [1839/1840] Built TauCeti.Examples.CategoryTheory.LiftingProperties.PushoutProduct (332ms)
+Build completed successfully (1840 jobs).

@@ -3974,3 +3974,23 @@ using actual `PushoutObjObj` corners and both transposition steps. Evidence:
 `checks/next-wfs-1.2.1/PREFLIGHT.md`. Disk at launch:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  198G   48G  81% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## WFS §1.2.1 Direction A accepted locally — 2026-12-21T18:47:50Z
+
+Accepted m1's direct Hovey proof at `60875b2b462738e6985b6587c5becb5173085153`, adding a 96-line
+main module and 58-line public example on base `08f33bc6416fc0dd0d21d5d737bf199d45341239`.
+Source SHA-256 is `e325504b5d38f37d8334477cc81a96180fc9317bcb1e3eae0002e767a60d9cce`, consumer
+`c2ae8dba4d8e71d2efea706ba2a78443952136224d6220c72c6f596df2581d8c`. The proof uses the actual
+parametrized adjoints and explicit corner functions, performs both independent closure steps, and
+concludes exact `K.rlp.llp sq.ι`; no global-limit, monoidal, model-category or accessibility
+typeclass and no #59146 dependency appears.
+
+Independent hash-pinned warning-fatal replay and copied main/consumer compilation passed. Selected
+named builds of both modules passed **1840 jobs**. The ordinary consumer used the coordinator
+artifact first on `LEAN_PATH` and checked both closure maps plus a subsequent transposition. Both
+axiom reports contain only propext/Classical.choice/Quot.sound. The official native checker checked
+both modules, **2 declarations total, zero violations**. Evidence:
+`checks/wfs-1.2.1-a-coordinator-review.md`. No full verifier or external result is claimed. m2
+remains active on the independent property-level route; delivery selection follows later. Disk:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  199G   47G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
