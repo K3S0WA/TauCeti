@@ -1,0 +1,9 @@
+2026-12-21T19:29:50Z
+eb72f8cb1733b8a167a85f28781f894fe390b9ab69f1c7a57266aa8bf9e1373b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxxnh6l6-m1/src/TauCeti/AlgebraicTopology/ModelCategory/DerivabilityStructureBifibrant.lean
+f5930744cd338a0f170f402e8a25f1488f7cbea2e7268184495a5ae6b2c46c31  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxxnh6l6-m1/Consumer.lean
+0c95efc38ba1af2b7a1b21fe23caba304bc69da49f90972f22a7c85d4046e1f7  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxxnh6l6-m1/artifacts/TauCeti/AlgebraicTopology/ModelCategory/DerivabilityStructureBifibrant.olean
+2a1bd63c4876c2a9b5d65765e9f52ffe5acf327fc8cf46c8e76d571d4e3d11e2  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxxnh6l6-m1/artifacts/TauCeti/AlgebraicTopology/ModelCategory/DerivabilityStructureBifibrant.olean.private
+d92143c4061f21a1490c7593a4933590f776081d325461694f701019bc5798ba  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxxnh6l6-m1/artifacts/TauCeti/AlgebraicTopology/ModelCategory/DerivabilityStructureBifibrant.olean.server
+## pr/bifibrant-derivability
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  200G   46G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

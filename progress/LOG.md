@@ -4051,3 +4051,20 @@ the left structure for bifibrant-to-fibrant inclusion with exact localizer morph
 Evidence: `checks/next-mc-1.2.2/PREFLIGHT.md`. Disk at launch:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  200G   46G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## MC §1.2.2 Direction A accepted locally — 2026-12-21T19:29:50Z
+
+Accepted m1's direct constructor proof at `8c05f9264c955b793228a336985b6c93c9067a07`, one new
+107-line module with source SHA-256 `eb72f8cb1733b8a167a85f28781f894fe390b9ab69f1c7a57266aa8bf9e1373b`.
+Both exact inclusion instances use their intended `.mk'` constructors with only category/model-category
+assumptions: right connectedness and arrow resolutions use bifibrant fibrant replacement/CM4a,
+left uses cofibrant replacement preserving fibrancy/CM4b. No duality substitution or extra premise
+was added.
+
+Independent hash-pinned warning-fatal replay, copied module and public consumer passed. Selected
+named build passed **1914 jobs**. The consumer synthesizes both derivability, connectedness,
+arrow-resolution and localized-equivalence instances. All nine source declarations have only
+propext/Classical.choice/Quot.sound in their axiom reports. Official native checking on fresh
+coordinator artifacts passed **10 compiled declarations, zero violations**. Evidence:
+`checks/mc-1.2.2-a-coordinator-review.md`. No full verifier or external result is claimed. m2's
+opposite-category route remains active; delivery selection follows later. Disk: 46 GiB free.
