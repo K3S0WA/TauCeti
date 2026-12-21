@@ -3994,3 +3994,14 @@ both modules, **2 declarations total, zero violations**. Evidence:
 remains active on the independent property-level route; delivery selection follows later. Disk:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  199G   47G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## WFS §1.2.1 B first named build rejected on style lint — 2026-12-21T18:53:23Z
+
+m2's property-level candidate `0c6985bd50e3613e5186bd388f08235ac4281211` passed direct
+warning-fatal source and copied-consumer elaboration, but the selected named build failed
+`linter.style.multiGoal` at `PushoutProduct.lean:236:2`. After `apply pushoutProduct_le_iff.1`, two
+closure-membership goals remain and `exact hf₁` is unbulleted. The build explicitly reports two goals
+becoming one with one goal not operated on. Rejected with the exact command/error and requested only
+focused-goal repair, a fresh commit and full replay. This is a repository style-gate failure, not a
+mathematical counterexample or acceptance. Log: `checks/wfs-1.2.1-b-named-build-failed.log`. A remains
+accepted locally; B continues and the run has not ended. Disk: 48 GiB free.
