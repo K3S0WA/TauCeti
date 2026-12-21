@@ -268,13 +268,13 @@ section Model
 
 variable [ModelCategory C]
 
-instance : CategoryWithWeakEquivalences (WalkingSpan ⥤ C) where
+instance categoryWithWeakEquivalencesSpan : CategoryWithWeakEquivalences (WalkingSpan ⥤ C) where
   weakEquivalences := (weakEquivalences C).functorCategory WalkingSpan
 
-instance : CategoryWithFibrations (WalkingSpan ⥤ C) where
+instance categoryWithFibrationsSpan : CategoryWithFibrations (WalkingSpan ⥤ C) where
   fibrations := (fibrations C).functorCategory WalkingSpan
 
-instance : CategoryWithCofibrations (WalkingSpan ⥤ C) where
+instance categoryWithCofibrationsSpan : CategoryWithCofibrations (WalkingSpan ⥤ C) where
   cofibrations := ((trivialFibrations C).functorCategory WalkingSpan).llp
 
 lemma weakEquivalences_span_def : weakEquivalences (WalkingSpan ⥤ C) =
@@ -392,7 +392,8 @@ lemma cofibration_span_iff {S T : WalkingSpan ⥤ C} (φ : S ⟶ T) :
   simp only [cofibration_iff, cofibrations_span_eq_relative, spanRelative_iff]
 
 
-noncomputable def isInitial_initial_span_obj [HasInitial C] (j : WalkingSpan) :
+/-- Every object of the initial span diagram is initial. -/
+noncomputable def initialSpanObjIsInitial [HasInitial C] (j : WalkingSpan) :
     IsInitial ((⊥_ (WalkingSpan ⥤ C)).obj j) :=
   initialIsInitial.isInitialObj ((evaluation WalkingSpan C).obj j) (⊥_ (WalkingSpan ⥤ C))
 
@@ -401,11 +402,11 @@ The corner is then exactly the left leg. -/
 noncomputable def initialSpanLeftData (S : WalkingSpan ⥤ C) :
     ArrowLatchingData (spanLeftArrow (initial.to S)) where
   P := S.obj WalkingSpan.zero
-  inl := (isInitial_initial_span_obj WalkingSpan.left).to (S.obj WalkingSpan.zero)
+  inl := (initialSpanObjIsInitial WalkingSpan.left).to (S.obj WalkingSpan.zero)
   inr := 𝟙 _
   isPushout := by
-    have h0 := isInitial_initial_span_obj (C := C) WalkingSpan.zero
-    have hL := isInitial_initial_span_obj (C := C) WalkingSpan.left
+    have h0 := initialSpanObjIsInitial (C := C) WalkingSpan.zero
+    have hL := initialSpanObjIsInitial (C := C) WalkingSpan.left
     let e := h0.uniqueUpToIso hL
     have he : (⊥_ (WalkingSpan ⥤ C)).map WalkingSpan.Hom.fst = e.hom := h0.hom_ext _ _
     have : IsIso (Arrow.mk ((⊥_ (WalkingSpan ⥤ C)).map WalkingSpan.Hom.fst)).hom := by
@@ -415,7 +416,7 @@ noncomputable def initialSpanLeftData (S : WalkingSpan ⥤ C) :
     exact IsPushout.of_horiz_isIso ⟨h0.hom_ext _ _⟩
   corner := S.map WalkingSpan.Hom.fst
   inl_corner := by
-    exact (isInitial_initial_span_obj (C := C) WalkingSpan.left).hom_ext _ _
+    exact (initialSpanObjIsInitial (C := C) WalkingSpan.left).hom_ext _ _
   inr_corner := by simp
 
 /-- For the right leg of the map from the initial span, choose the central object as the pushout.
@@ -423,11 +424,11 @@ The corner is then exactly the right leg. -/
 noncomputable def initialSpanRightData (S : WalkingSpan ⥤ C) :
     ArrowLatchingData (spanRightArrow (initial.to S)) where
   P := S.obj WalkingSpan.zero
-  inl := (isInitial_initial_span_obj WalkingSpan.right).to (S.obj WalkingSpan.zero)
+  inl := (initialSpanObjIsInitial WalkingSpan.right).to (S.obj WalkingSpan.zero)
   inr := 𝟙 _
   isPushout := by
-    have h0 := isInitial_initial_span_obj (C := C) WalkingSpan.zero
-    have hR := isInitial_initial_span_obj (C := C) WalkingSpan.right
+    have h0 := initialSpanObjIsInitial (C := C) WalkingSpan.zero
+    have hR := initialSpanObjIsInitial (C := C) WalkingSpan.right
     let e := h0.uniqueUpToIso hR
     have he : (⊥_ (WalkingSpan ⥤ C)).map WalkingSpan.Hom.snd = e.hom := h0.hom_ext _ _
     have : IsIso (Arrow.mk ((⊥_ (WalkingSpan ⥤ C)).map WalkingSpan.Hom.snd)).hom := by
@@ -437,7 +438,7 @@ noncomputable def initialSpanRightData (S : WalkingSpan ⥤ C) :
     exact IsPushout.of_horiz_isIso ⟨h0.hom_ext _ _⟩
   corner := S.map WalkingSpan.Hom.snd
   inl_corner := by
-    exact (isInitial_initial_span_obj (C := C) WalkingSpan.right).hom_ext _ _
+    exact (initialSpanObjIsInitial (C := C) WalkingSpan.right).hom_ext _ _
   inr_corner := by simp
 
 lemma arrowRelative_initial_spanLeft_iff (I : MorphismProperty C) [I.RespectsIso]
@@ -461,7 +462,7 @@ lemma isCofibrant_span_iff (S : WalkingSpan ⥤ C) :
       (IsCofibrant (S.obj WalkingSpan.zero) ∧ IsCofibrant (S.obj WalkingSpan.left) ∧
         IsCofibrant (S.obj WalkingSpan.right)) ∧
       Cofibration (S.map WalkingSpan.Hom.fst) ∧ Cofibration (S.map WalkingSpan.Hom.snd) := by
-  have h0 := isInitial_initial_span_obj (C := C) WalkingSpan.zero
+  have h0 := initialSpanObjIsInitial (C := C) WalkingSpan.zero
   constructor
   · intro hS
     have h : spanRelative (cofibrations C) (initial.to S) := by
