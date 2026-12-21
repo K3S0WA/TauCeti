@@ -3783,3 +3783,26 @@ accessibility or finality premise and no dependency on an unmerged earlier proof
 Preflight: `checks/inserter-universal-preflight.md`. Disk at start:
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vda4       248G  187G   59G  77% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+## AccessibleLimits §2.1.6 live-run checkpoint — 2026-12-21T09:22:10Z
+
+The two accepted §2.1.3 proofs remain completed local results exactly as recorded above: Direction A
+at `f551c70c98bd52131550639f9a3863fa70c86df5` has the full clean scoped receipt, and Direction B at
+`5ccdc13335c8ad3446d063fed53790c789649f7c` has its separate build/consumer/private-artifact checks.
+Neither old-pin result is being relabelled as a current-pin §2.1.6 verification or a publication.
+
+Ultramath run `smxx28ooc` is active on §2.1.6 with two `moonshotai/kimi-k3.1-pro` members, at most
+400 model steps per member and a twelve-hour deadline. Its first duplicate direction registration
+was refused; the accepted directions are now distinct. m1 (`d2`) is constructing the direct
+object-level `Equiv` by dependent-record currying in `pr/inserter-universal-property`. m2 (`d1`) is
+constructing the categorical universal-property interface in `al/inserter-universal-cones` and
+remains source-only pending explicit cache-reuse clearance. Both assigned worktrees are based on
+upstream `158368fae077f8a205ba5e719301c313f12b12de` at Lean 4.38.0-rc2/Mathlib
+`3b556f815b813d7d43e156c4ffc2c07abb413ce0`.
+
+At the checkpoint there are **zero accepted solutions and zero reports awaiting verdict**. m1 has an
+uncommitted, unsubmitted 47-line `UniversalProperty.lean` draft with SHA-256
+`a6dc983829f39dbf2ae8193b120305e8ab523f6c7a60ce52beaee503185301d5`; this is only a snapshot of
+live work, not a reviewed candidate. m2's assigned worktree is still clean. The coordinator has not
+compiled either route, and there is no §2.1.6 build, axiom check, receipt or source-fidelity approval.
+No PR, issue, comment, push or external CI is claimed. Disk remains about 59 GiB free.
