@@ -199,13 +199,26 @@ Ceti APIs: consume them rather than proving them again. Check open pull requests
 issues again before every target, not just once per section; a target claimed or implemented by
 someone else is not available.
 
-A statement is ready only when every item on its `Needs` line is already in Mathlib, in Tau Ceti, or
-on this branch. Do not prove another roadmap's targets to make a statement ready. The sole exception
+A statement is ready when every item on its `Needs` line is already in Mathlib, in Tau Ceti, or
+**proved, accepted and statement checked on one of this programme's own branches, even if unmerged**
+(rule change approved by Luuk on 2026-12-22). Proving may therefore build on our own accepted
+results. Do not prove another roadmap's targets merely to manufacture readiness; the sole exception
 is Rule 1's separate target for a standard fact missing from Mathlib.
 
-For smooth manifolds with boundary, apply Rule 1 as soon as the mathematics is clear but charts,
-coercions or model-with-corners goals resist. Change the formulation and look for the existing Tau
-Ceti API, for example `TauCeti.IsProductCollarChart`, instead of continuing to repair tactics.
+**Pull requests are still never stacked.** A `pr/` branch starts from the newest upstream main and
+contains no content of another unmerged pull request. A result that uses unmerged results waits on
+the integration branch and is packaged only after its prerequisites have landed. Keep **one
+integration branch on a recent upstream main containing our accepted results** and base new
+Roadmap A proof work on it. Record in `QUEUE.md` which unmerged results each new result uses, so
+submission order and repairs after reviewer changes are explicit. Local WFS §2.1.1 may be used in
+proofs but is never for submission while upstream #59133 is pending. Check open claims and PRs
+before every target.
+
+Let the running GT1.5.01 work finish before starting this Roadmap A integration. Return to Roadmap B
+only when no Roadmap A row is ready under the new rule. For smooth manifolds with boundary, apply
+Rule 1 as soon as the mathematics is clear but charts, coercions or model-with-corners goals resist.
+Change the formulation and look for the existing Tau Ceti API, for example
+`TauCeti.IsProductCollarChart`, instead of continuing to repair tactics.
 
 Before switching to Roadmap B, compare the queue against every labelled target in all three
 ModelCategoryTheory READMEs (AccessibleLimits, WeakFactorizationSystems, ModelCategories),

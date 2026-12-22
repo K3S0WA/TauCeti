@@ -4773,3 +4773,28 @@ special case, not GT1.5.01. m1 continues once with the requirement to derive tho
 generalize the construction; if the topological interface is insufficient, it must document that
 precisely. Recorded in MISTAKES.md entry 209. No positive delivery or full verifier was run; the
 backup refresh preserves the rejected head without marking it accepted.
+
+## GT1.5.01 Direction A limitation accepted; planning rule changed — 2026-12-22T16:57:13Z
+
+Direction A's revised head `aa202082906e88b81b0c1e16dda2074edbad2874` documents rather than
+hides the rejected compact/whole-bundle/derivative assumptions. Its kink homeomorphism is a valid
+topological tube but no linear family satisfies `HasTransitionFDeriv` for the identity/kink
+transition, with contradictory opposite-side first-order bounds even without continuity of the
+family. This is a precise interface limitation, not a counterexample to `Φ H_1 = g` and not an
+unrestricted GT1.5.01 solution. The conditional framed construction and reflection consumer were
+also replayed. All four modules built in **6,288 jobs**, all principal axiom reports are
+allowlisted, native checking passed **108 declarations, zero violations**, and all 37 added
+declarations have span at most 34/proof measure at most 28. Accepted with that restricted meaning;
+m2 remains active. Review: `checks/gt-1.5.01-linear-a-limitation-review.md`.
+
+Luuk's 2026-12-22 rule change is now in RULES.md §7 and the QUEUE header: proof work may use our
+own proved, accepted and statement-checked results even when unmerged, while PRs remain
+unstacked. A `pr/` branch still starts from newest upstream main without other unmerged PR content;
+dependent results wait on one integration branch. QUEUE rows must name unmerged dependencies.
+Local WFS §2.1.1 may be used in proofs but remains excluded from submission while #59133 is open.
+The running GT1.5.01 work must finish before Roadmap A integration begins; no A worktree or merge
+has been started. Planning audit confirms that `al/bifibrant-derivability` supplies
+`isLeftDerivedFunctor₂_comp`, and the old Smith theorem is statement checked while its packaging
+remains blocked. `programme` already contains that older accepted integration; after the run ends,
+merge current main and add only accepted results still missing. Roadmap B resumes only when no A
+row is ready under the new rule. Backup refreshed after the accepted limitation.

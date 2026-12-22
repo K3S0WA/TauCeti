@@ -11,10 +11,14 @@ Every row contains the exact canonical statement and target-local `Needs`, plus 
 Dependencies prose. [The canonical inventory](checks/modelcategorytheory-a-inventory.md) also
 contains source line ranges, raw-source hashes and proof routes. [The verbatim pre-migration
 extract](checks/modelcategorytheory-a-legacy-extract.md) retains every old receipt note, split row
-and duplicate; deduplication has not erased that history. `Ready` here requires usable public
-prerequisites and no detected live claimant, with a fresh audit still required at proof start.
-Fresh work does not stack on a locally checked but unmerged candidate. No new B work is to start
-after the active GT1.2.01 run finishes.
+and duplicate; deduplication has not erased that history. `Ready` here requires usable prerequisites and no detected live claimant, with a fresh audit still
+required at proof start. Under Luuk's rule change of 2026-12-22, proof work may use our own proved,
+accepted and statement-checked results even when unmerged; each such dependency must be recorded in
+the row. Pull requests are never stacked: a `pr/` branch starts from the newest upstream main and
+contains no content of another unmerged pull request. Dependent proof work stays on the one
+integration branch until every used prerequisite has landed. Local WFS §2.1.1 may be used for
+proofs but is still not for submission while upstream #59133 is pending. No new B work starts while
+an A row is ready under this rule.
 
 
 ## Roadmap A: AccessibleLimits
