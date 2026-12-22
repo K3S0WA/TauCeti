@@ -5068,3 +5068,23 @@ m1 remains active. Evidence: `checks/al-1.2.5-b-first-lint-rejection.md`; MISTAK
 The rejected head was preserved by an atomic backup refresh: 3,157,898 bytes, SHA-256
 `f088a3df594b83840374566b43cba6772fde1dc6b9eacf7b107700f7ef8df2ad`, 14 refs and 12
 prerequisites. This is preservation, not acceptance. Disk: 65 GiB free.
+
+## AL §1.2.5 Direction A accepted locally — 2026-12-22T21:39:59Z
+
+Accepted m1's packed-product candidate `433f7c1b7c5ed4380c973afe2aab994ccd8d7ddc`, adding a
+134-line `JointEquifierAccessible.lean` (SHA-256
+`ab176af7087d5b687095c8415d11d718d4f69061b7f1b0e4ce2020edb5dc53da`) and 34 canonical helper
+lines in `Pi.lean` (full-file SHA-256 `80a0822a93b8052717404a0de87385eeb1b1839cf62c41dc0293c3ed9bdbf08e`).
+The arbitrary `HasCardinalLT ι κ` family and only-source presentability hypotheses are intact.
+Packed ordinary-equifier transport supplies accessibility, both presentability directions and both
+inclusion instances. Independent checks passed actual `long_lines.py`, both warning-fatal replays,
+the **2,800-job** build and arbitrary-family consumer. Native LocalAxioms passed **50 declarations,
+zero violations**; exact-base scoped lint passed 50 declarations/13 environment linters and the
+two-module system check passed. Q5 maxima are 27 (joint) and 34 (new product helpers), width 100.
+Review: `checks/al-1.2.5-a-coordinator-review.md`. This is selected local acceptance, not
+integration, delivery selection, full verification or external CI. B remains on its repair.
+
+The required accepted-result backup refresh passed: 3,162,918 bytes, SHA-256
+`63ce1a64c525aebd9b3b1a4caefa17e24fee18df03ce137c9645fa5048f43d9e`, 14 refs and 12
+prerequisites, containing accepted A at `433f7c1b7c`. `QUEUE.md` records A's acceptance and B's
+repair state. Disk: 65 GiB free.
