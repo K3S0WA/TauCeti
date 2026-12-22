@@ -4733,3 +4733,31 @@ original restricted endpoint maps, not underlying-open equality or GT1.5.06's am
 Allocated `../verify-tubular-uniqueness` and `../verify-tubular-uniqueness-alt`; started `smxyuhwxc`
 with two Kimi/max members, 400 steps and 720 minutes. Evidence:
 `checks/next-gt-1.5.01/PREFLIGHT.md`.
+
+## GT1.5.01 literal endpoints disproved; corrected run launched — 2026-12-22T16:00:21Z
+
+Direction A submitted `abe436b36975502de028e14cfe7b347070055944`: full identity and reflection
+models on the trivial real line and a proof that no open-time-domain, slice-injective family with
+literal endpoints joins them. Independent replay passed, named build passed **4,072 jobs**, native
+checking passed **31 declarations, zero violations**, and all declarations are below 50 lines.
+Direction B submitted `5adaf92572f975c24a1ed76f71665ad7d429fdfd`, independently proving the
+obstruction by IVT along a common nonzero vertical path. Its build passed **4,060 jobs**, consumer
+and direct axioms passed, and native checking passed **33 declarations, zero violations**. Both
+were accepted only as counterexamples to the coordinator's overly strict statement, not positive
+deliveries. Reviews: `checks/gt-1.5.01-a-counterexample-review.md` and
+`checks/gt-1.5.01-b-counterexample-review.md`.
+
+Primary-source verification at Reinhard Schultz, *The Isotopy Extension Theorem*, pp. 5–6,
+https://math.ucr.edu/~res/math260s10/isotopyextension.pdf, explicitly states uniqueness with
+`g = Φ H_1` for a smooth vector-bundle isomorphism `Φ` and gives the reflection obstruction. The
+literal task was therefore false. Recorded in MISTAKES.md entry 208. `smxyuhwxc` ended with both
+counterexamples accepted; no GT1.5.01 theorem or package was selected.
+
+Started corrected run `smxyw00k6` on the same main `4439b07132` with two Kimi/max members, 400
+steps and 720 minutes. The required endpoint is exactly `Φ H_1 = g`, with `Φ` explicit
+fibre-preserving linear-equivalence data and no identity-isotopy assumption. The consumer must
+exhibit reflection as that comparison. Existing `isOpenEmbedding_zeroSectionRescale` and
+`HasTransitionFDeriv` are to be consumed, not rebuilt. New worktrees are
+`../verify-tubular-uniqueness-linear` and `../verify-tubular-uniqueness-linear-alt`, based directly
+on main without either counterexample commit. Evidence: `checks/next-gt-1.5.01-linear/PREFLIGHT.md`.
+The verified backup is being refreshed to include both counterexample heads and the corrected run.

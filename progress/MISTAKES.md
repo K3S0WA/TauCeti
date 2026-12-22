@@ -1239,3 +1239,9 @@ Updated: 2026-12-22T09:10:00Z
     complete receipt, but the command omitted `background: true` even while describing the intended
     job as background. Kind: tooling/workflow. This is a recurrence of entries 195 and 205: verify
     the tool arguments themselves, obtain a background job id, and report the invocation accurately.
+208. **The initial GT1.5.01 task demanded false literal endpoints.** Identity and reflection on the
+    trivial real line are both genuine tubular neighborhoods but have no open-total-domain isotopy
+    with those exact endpoints; two members independently formalized the obstruction. Kind:
+    statement/source fidelity. Schultz pp. 5–6 requires `g = Φ H_1` for a smooth vector-bundle
+    isomorphism `Φ`, not `g = H_1`. The corrected restart keeps an explicit fibrewise-linear
+    comparison and proves `Φ H_1 = g`; never discard that comparison as an implementation detail.
