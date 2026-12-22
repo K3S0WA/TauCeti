@@ -4522,3 +4522,20 @@ radial smooth data but no actual `Diffeomorph`. Exact PR/Intention searches foun
 `../verify-ball-exterior-sphere` (`pr/ball-exterior-sphere`) and
 `../verify-ball-exterior-sphere-alt` (`al/ball-exterior-sphere`). Evidence:
 `checks/next-gt-1.2.04/PREFLIGHT.md`. Disk at allocation: 77 GiB. Launch follows now.
+
+## GT1.2.04 Direction B accepted — 2026-12-22T10:08:25Z
+
+Run `smxyhlmbi` member m1 submitted `882681f7977d46758b68f32ebc3c589ca110375d`, an
+inverse-first bicollar construction of an actual `C^k` `Diffeomorph` from the exact ball-exterior
+manifold boundary to the round unit sphere. Its inverse is radial, `u ↦ φ (r • u)`, and its public
+forward formula is proved. The two-module change adds zero-slice smoothness into side charts but
+no collar-existence or full-boundary-gluing theorem.
+
+Coordinator replay of the hash-pinned copies passed warning-fatal against the complete 848-module
+upstream import closure. The named build passed **10,970 jobs**; generic radial-round-trip and
+Euclidean non-vacuity consumers passed; direct axiom reports are allowlisted; native LocalAxioms
+passed **121 declarations, zero violations**. Independent Q5 spans are at most 43 lines, including
+the `:= by` line. Source hashes, scope, line limits and cleanliness passed. Accepted m1 locally;
+m2 remains active and no delivery candidate has been selected. Review:
+`checks/gt-1.2.04-b-coordinator-review.md`. Replay: `.scratch/coordinator-review-smxyhlmbi-m1/`,
+job `jmxyjfrrm`. Disk: 74 GiB free, so no full verifier was started under the 75-GiB gate.
