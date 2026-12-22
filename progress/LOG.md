@@ -4346,3 +4346,20 @@ interpolation plus relative interior approximation; B uses an interior-first/glo
 Both must prove the initial function, exact boundary values/no-boundary-critical condition and
 pairwise-distinct critical values, without entering held collar/gluing work. Evidence:
 `checks/next-gt-1.3.1.02/PREFLIGHT.md`. Disk at allocation: 79 GiB free. Launch follows now.
+
+## GT1.3.1.02 B first candidate rejected pending Q5 repair — 2026-12-22T04:55:00Z
+
+Started `smxy5iqd9` with two Kimi/max members, 400 steps and 720 minutes on upstream
+`f9802ec39baeab2b2ea2a70fd4ddd52bf02e3cae`. B's candidate
+`e14f7cd8142a09bea5acabfa3088a0915bcd3f54` independently passed both copied modules, the
+**12,124-job** build and the general/empty/finite public consumer. Native checking passed **40
+declarations, zero violations** and principal axiom reports stayed within the allowlist. The seed
+and interior approximation are mathematically sound on inspection.
+
+Q5 failed at `IsTriadFunction.exists_isTriadFunction_isMorseOn_interior`, `Existence.lean:298–387`,
+a **90-line declaration** (102 including docs). Its shared-scope preference is not an
+unsplittability argument; the verdict requested private value-bound and global-Morse/extension
+helpers without changing the public statement. B continues with one repair run and A remains
+active. Details: `checks/gt-1.3.1.02-b-first-q5-rejection.md`. Initial missing-artifact errors were
+coordinator harness setup and were fixed by copying the full pinned TauCeti import closure, not by
+editing the candidate. Disk: 71 GiB free.

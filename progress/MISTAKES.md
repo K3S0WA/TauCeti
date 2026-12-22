@@ -1195,3 +1195,13 @@ Updated: 2026-12-22T03:32:00Z
     each recorded SHA-256 by basename confirmed identity. Kind: tooling/evidence. Rule 16: compare
     semantic hashes independently of presentation paths, and do not mistake this harness mismatch
     for a source change.
+198. **The first Morse candidate hid a 90-line construction behind a scope-preference note.** Full
+    compilation and clean native checks did not justify Q5: the approximation's shared local data
+    did not show that value-bound and global-Morse stages could not be private lemmas. Kind:
+    process/style. Rules 16/19 and Q5: a concrete unsplittability reason must explain mathematical
+    necessity, not merely avoid auxiliary declarations.
+199. **A new-upstream replay initially omitted the import-closure artifacts.** Using `-R` on the
+    scratch root made Lean request newly landed Boundary/Morse dependencies there. Copying the full
+    pinned TauCeti import closure fixed the harness without editing candidate sources. Kind:
+    tooling. Rule 16: compute the target's complete local import closure before a copied replay and
+    keep environment failures distinct from proof failures.
