@@ -4412,3 +4412,18 @@ Exact PR/Intention searches found no claimant, and #285's collar/full-gluing hol
 standalone result. Allocated `../verify-ball-exterior-compact` (`pr/ball-exterior-compact`) and
 `../verify-ball-exterior-compact-alt` (`al/ball-exterior-compact`). Evidence:
 `checks/next-gt-1.2.02/PREFLIGHT.md`. Disk at allocation: 66 GiB. Launch follows now.
+
+## GT1.2.02 Direction B accepted locally — 2026-12-22T06:20:00Z
+
+Started `smxyb9r3p` with two Kimi/max members, 400 steps and 720 minutes on upstream
+`f37dc3d0950ab157386efe9387f2420642186724`. B's candidate
+`0b8f3c07ee52d82ac4d7cf49bebc57f40eb3dad7` adds a four-line explicit subtype wrapper with source
+SHA-256 `8db228dd0816f151cba38c4cfc77674b5358e4a148d77a17c15881803fd144d4`. It reuses
+`isCompact_ballExterior` through `isCompact_iff_compactSpace.mp`, preserving `hφ` explicitly and
+avoiding an unsafe global instance. No duplicate set-level theorem or collar/gluing work appears.
+
+Independent copied replay, generic/PUnit public consumers and the **10,962-job** build passed.
+Native checking passed **34 declarations, zero violations**, and all three axiom reports contain only
+propext/Classical.choice/Quot.sound. Accepted B locally; A remains active and no full verifier or
+delivery candidate has been selected. Review: `checks/gt-1.2.02-b-coordinator-review.md`. Disk:
+64 GiB free.
