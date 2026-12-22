@@ -4815,3 +4815,27 @@ finished GT1.3.1.02, and running GT1.5.01 is unaffected. The finished GT1.2.01�
 GT1.3.1.02 plus running GT1.5.01 are claimed for us in TauCetiRoadmap #8011. The queue header
 explicitly notes that historical ready/waiting prose in final columns is subordinate to this
 exclusion. No new collar/gluing dependency has been found, so no HELP.md entry was needed.
+
+## GT1.5.01 finished; Roadmap A readiness recomputed — 2026-12-22T17:36:24Z
+
+Direction B submitted `40cddb13bcd4323c872ecdba9fdbee359fb4340c`, a modified real topology with
+one isolated point where every faithful fibrewise-linear comparison is forced to be the identity.
+Identity and reflection satisfy every tubular field, but corrected comparison isotopy reduces to
+identity versus negation and fails by IVT. This proves the bare interface cannot imply the general
+theorem; it does not refute the smooth theorem. Its point-core result uses `Df.trans Dg.symm`,
+derivative computation and the disc theorem, with reflection as explicit comparison. All four
+modules built in **11,384 jobs**, native checking passed **183 declarations, zero violations**,
+private-aware axiom reports are allowlisted, and all 90 added declarations have span at most
+49/proof measure at most 44. Accepted with that limited meaning and ended `smxyw00k6`. Review:
+`checks/gt-1.5.01-linear-b-limitation-review.md`. No general positive delivery or full verifier
+was run.
+
+Recomputed every waiting Roadmap A row under Luuk's new proof-dependency rule. Exactly **16** are
+ready now: AL 1.2.3, 2.1.4, 3.2.1; MC 1.2.1, 1.3.1, 2.1.3, 2.1.4, 2.3.2, 3.1.2,
+3.1.3, 3.2.2, 3.2.5, 4.1.1, 4.2.3, 4.2.4, 5.1.1. Each row now records its unmerged
+accepted dependencies. The others remain waiting for named future results, including AL 1.2.4/5
+after AL 1.2.3 and AL 2.1.5 after AL 2.1.4. Evidence: `checks/roadmap-a-readiness-20261222.md`.
+`al/bifibrant-derivability` supplies `isLeftDerivedFunctor₂_comp`; the old Smith theorem is
+statement checked but its packaging stays blocked by #59133. The permanent collar/gluing exclusion
+is independent. Roadmap A work begins after committing this record: merge current main into the
+existing `programme` integration and add accepted results still missing, then allocate AL1.2.3.
