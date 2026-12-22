@@ -17,6 +17,11 @@ public import Mathlib.Topology.FiberBundle.Constructions
 The Alexander isotopy linearizes the transition between two framed tubes.  Unlike the
 literal endpoint assertion, the corrected conclusion has an explicit fibrewise-linear
 reparametrization at the final endpoint.
+
+This is a conditional framed construction: the continuous linear family and
+`HasTransitionFDeriv` are explicit hypotheses.  It is not the unrestricted theorem for two
+arbitrary topological `IsTubularNeighborhood` instances; `UniquenessObstruction.lean` shows
+that those instances do not in general supply the transition derivative used here.
 -/
 
 public section
@@ -256,7 +261,9 @@ theorem nonempty_framedTubularIsotopyWithLinearComparison [CompactSpace S] {f : 
     isTubularNeighborhood := fun t ↦ isTubularNeighborhood_of_isFramedTube
       (isFramedTube_slice hH hzero t) }⟩
 
-/-- Two whole trivial-bundle tubular neighbourhoods have the corrected isotopy and comparison. -/
+/-- In the whole trivial-bundle framed setting, two tubular neighbourhoods with a supplied
+transition derivative have the corrected isotopy and comparison.  This is not an unconditional
+statement for arbitrary topological tubular data. -/
 theorem nonempty_tubularNeighborhood_isotopy_with_linear_comparison [CompactSpace S] {f : S → M}
     {toFun₀ toFun₁ : trivialTubularDomain S V → M}
     (h₀ : IsTubularNeighborhood f Set.univ toFun₀)
