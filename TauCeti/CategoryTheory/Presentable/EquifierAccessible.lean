@@ -1,0 +1,125 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+module
+
+public import TauCeti.CategoryTheory.ObjectProperty.CardinalInd
+public import TauCeti.CategoryTheory.Presentable.EquifierPresentable
+
+/-!
+# Accessibility of equifiers
+
+For a regular `κ` and an arbitrary infinite `lam < κ`, an equifier of natural transformations
+between `κ`-accessible functors is `κ`-accessible when the source functor preserves
+`κ`-presentable objects. Its `κ`-presentable objects are detected in the ambient category, and
+its inclusion preserves `κ`-filtered colimits and colimits of `lam`-chains.
+
+The proof identifies the equifier with the `κ`-filtered colimit closure of its ambiently
+`κ`-presentable objects. One inclusion is the closure theorem for equifiers; the other is the
+presentable factorization theorem. The generic `cardinalInd` API then gives accessibility and
+the characterization of presentable objects.
+
+## Main results
+
+* `CategoryTheory.EquifierAccessible.equifier_eq_cardinalInd`: the generating-property
+  identification.
+* `CategoryTheory.EquifierAccessible.isCardinalAccessibleCategory_equifier`: accessibility.
+* `CategoryTheory.EquifierAccessible.isCardinalPresentable_equifier_iff`: presentability in the
+  equifier is equivalent to presentability in the ambient category.
+* `CategoryTheory.EquifierAccessible.equifier_ι_isCardinalAccessible` and
+  `CategoryTheory.EquifierAccessible.equifier_ι_preservesColimitsOfShape_ord`: preservation by
+  the inclusion.
+
+Only the source functor is assumed to preserve `κ`-presentable objects.
+
+## References
+
+* L. Positselski, *Notes on limits of accessible categories*, Theorem 3.1, p. 7.
+-/
+
+public section
+
+namespace CategoryTheory.EquifierAccessible
+
+open CategoryTheory Limits
+
+universe w
+
+variable {K L : Type*} [Category* K] [Category* L] {F G : K ⥤ L}
+
+private lemma closedUnderCardinalFilteredColimits (κ : Cardinal.{w}) [Fact κ.IsRegular]
+    (φ ψ : F ⟶ G) [F.IsCardinalAccessible κ] :
+    (equifier φ ψ).IsClosedUnderCardinalFilteredColimits κ where
+  isCardinalClosedUnderColimitsOfShape' J _ _ := by
+    have := F.preservesColimitsOfShape_of_isCardinalAccessible κ J
+    infer_instance
+
+/-- The inclusion of an equifier preserves `κ`-filtered colimits when its source functor is
+`κ`-accessible. -/
+instance equifier_ι_isCardinalAccessible (κ : Cardinal.{w}) [Fact κ.IsRegular]
+    [IsCardinalAccessibleCategory K κ] (φ ψ : F ⟶ G) [F.IsCardinalAccessible κ] :
+    (equifier φ ψ).ι.IsCardinalAccessible κ := by
+  let _ := closedUnderCardinalFilteredColimits κ φ ψ
+  infer_instance
+
+/-- The inclusion of an equifier preserves colimits of `lam`-chains preserved by the source
+functor. -/
+instance equifier_ι_preservesColimitsOfShape_ord (lam : Cardinal.{w}) (φ ψ : F ⟶ G)
+    [HasColimitsOfShape lam.ord.ToType K] [PreservesColimitsOfShape lam.ord.ToType F] :
+    PreservesColimitsOfShape lam.ord.ToType (equifier φ ψ).ι := by
+  infer_instance
+
+/-- An equifier is the `κ`-filtered colimit closure of its objects that are `κ`-presentable in
+the ambient category. This is the generating-property form of AccessibleLimits §1.2.4. -/
+theorem equifier_eq_cardinalInd (κ lam : Cardinal.{w}) [Fact κ.IsRegular]
+    (hlam₀ : Cardinal.aleph0 ≤ lam) (hlamκ : lam < κ) (φ ψ : F ⟶ G)
+    [IsCardinalAccessibleCategory K κ] [IsCardinalAccessibleCategory L κ]
+    [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ]
+    [F.PreservesCardinalPresentable κ]
+    [HasColimitsOfShape lam.ord.ToType K] [HasColimitsOfShape lam.ord.ToType L]
+    [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G] :
+    equifier φ ψ = ((equifier φ ψ) ⊓ isCardinalPresentable K κ).cardinalInd κ := by
+  let _ := closedUnderCardinalFilteredColimits κ φ ψ
+  apply le_antisymm
+  · intro X hX
+    apply (ObjectProperty.cardinalInd_iff_exists inf_le_right).2
+    intro Z g _
+    obtain ⟨Y, hY, hYe, u, v, huv⟩ :=
+      EquifierPresentable.exists_presentable_factorization
+        κ φ ψ lam hlam₀ hlamκ Z X g hX
+    exact ⟨Y, u, v, huv.symm, hYe, hY⟩
+  · exact ObjectProperty.cardinalInd_le_iff.2 inf_le_left
+
+/-- Under the `(κ, lam)` hypotheses, an equifier is `κ`-accessible if its source functor
+preserves `κ`-presentable objects. -/
+theorem isCardinalAccessibleCategory_equifier (κ lam : Cardinal.{w}) [Fact κ.IsRegular]
+    (hlam₀ : Cardinal.aleph0 ≤ lam) (hlamκ : lam < κ) (φ ψ : F ⟶ G)
+    [IsCardinalAccessibleCategory K κ] [IsCardinalAccessibleCategory L κ]
+    [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ]
+    [F.PreservesCardinalPresentable κ]
+    [HasColimitsOfShape lam.ord.ToType K] [HasColimitsOfShape lam.ord.ToType L]
+    [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G] :
+    IsCardinalAccessibleCategory (equifier φ ψ).FullSubcategory κ := by
+  rw [equifier_eq_cardinalInd κ lam hlam₀ hlamκ φ ψ]
+  exact ObjectProperty.isCardinalAccessibleCategory_cardinalInd inf_le_right
+
+/-- Presentability in an equifier is equivalent to presentability of the underlying object in
+the ambient category. -/
+theorem isCardinalPresentable_equifier_iff (κ lam : Cardinal.{w}) [Fact κ.IsRegular]
+    (hlam₀ : Cardinal.aleph0 ≤ lam) (hlamκ : lam < κ) (φ ψ : F ⟶ G)
+    [IsCardinalAccessibleCategory K κ] [IsCardinalAccessibleCategory L κ]
+    [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ]
+    [F.PreservesCardinalPresentable κ]
+    [HasColimitsOfShape lam.ord.ToType K] [HasColimitsOfShape lam.ord.ToType L]
+    [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G]
+    (X : (equifier φ ψ).FullSubcategory) :
+    IsCardinalPresentable X κ ↔ IsCardinalPresentable X.obj κ := by
+  -- Revert `X` so the full-subcategory binder and all its uses are rewritten together.
+  revert X
+  rw [equifier_eq_cardinalInd κ lam hlam₀ hlamκ φ ψ]
+  intro X
+  exact ObjectProperty.isCardinalPresentable_cardinalInd_iff inf_le_right X
+
+end CategoryTheory.EquifierAccessible
