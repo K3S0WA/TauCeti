@@ -5041,3 +5041,10 @@ The integration/next-target backup refresh passed pre-install and installed veri
 3,152,753 bytes, SHA-256 `fd13f457d588150551982a5052ba8174e89c89b623509953c588457f29a6d3b5`,
 14 emitted refs and 12 prerequisites, all on current upstream. It contains `programme` and both new
 branches at `6da77fdf97`; fork comparison remains exact-head only.
+
+Launched **AL §1.2.5** as Ultramath `smxz6vhly`: two `moonshotai/kimi-k3.1-pro` members at maximum
+reasoning effort, 400 model steps per member and a 720-minute deadline. Both start at `6da77fdf97`.
+A applies ordinary §1.2.4 to the packed `Functor.pi'` data; B directly constructs a joint generator
+after deriving only the factorization. Both must preserve arbitrary `HasCardinalLT ι κ`, prove all
+three conclusions, and compile an ordinary consumer with actual `long_lines.py`. At launch there
+are zero accepted solutions and no coordinator replay, full verifier or external result.
