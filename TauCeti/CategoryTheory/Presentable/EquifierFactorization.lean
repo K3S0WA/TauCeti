@@ -181,7 +181,8 @@ def component (S : InitialSegment φ ψ κ Λ X j) (t : Λ) (ht : t < j := by va
 /-- Compatibility of the components of an initial segment. -/
 lemma prop (S : InitialSegment φ ψ κ Λ X j) (t t' : Λ)
     (ht : t ≤ t' := by valid) (ht' : t' < j := by valid) :
-    PartialChain.trunc φ ψ κ ht (InitialSegment.component φ ψ κ S t') = InitialSegment.component φ ψ κ S t :=
+    PartialChain.trunc φ ψ κ ht (InitialSegment.component φ ψ κ S t') =
+      InitialSegment.component φ ψ κ S t :=
   S.val.property (homOfLE ht : (iio% t j) ⟶ (iio% t' j)).op
 
 /-- The object indexed by `t` in the assembled chain. -/
@@ -219,13 +220,15 @@ def ξ (S : InitialSegment φ ψ κ Λ X j) :
 /-- The assembled chain agrees objectwise with every sufficiently large component. -/
 lemma ξ_obj_eq (S : InitialSegment φ ψ κ Λ X j) (i k : Λ)
     (hi : i ≤ k := by valid) (hk : k < j := by valid) :
-    (InitialSegment.ξ φ ψ κ S).obj (iio% i j) = (InitialSegment.component φ ψ κ S k).ξ.obj (iic% i k) :=
+    (InitialSegment.ξ φ ψ κ S).obj (iio% i j) =
+      (InitialSegment.component φ ψ κ S k).ξ.obj (iic% i k) :=
   congr($(S.val.property (homOfLE hi : iio% i j ⟶ iio% k j).op).ξ.obj (iic% i i)).symm
 
 /-- Object comparison as an isomorphism. -/
 def ξObjIso (S : InitialSegment φ ψ κ Λ X j) (i k : Λ)
     (hi : i ≤ k := by valid) (hk : k < j := by valid) :
-    (InitialSegment.ξ φ ψ κ S).obj (iio% i j) ≅ (InitialSegment.component φ ψ κ S k).ξ.obj (iic% i k) :=
+    (InitialSegment.ξ φ ψ κ S).obj (iio% i j) ≅
+      (InitialSegment.component φ ψ κ S k).ξ.obj (iic% i k) :=
   eqToIso <| InitialSegment.ξ_obj_eq φ ψ κ S i k hi hk
 
 /-- The assembled chain agrees on morphisms with every sufficiently large component. -/
@@ -237,7 +240,8 @@ lemma ξ_map_eq (S : InitialSegment φ ψ κ Λ X j) (i i' i'' : Λ)
       (InitialSegment.ξObjIso φ ψ κ S i' i'').inv := by
   rw [← Iso.inv_comp_eq, Iso.eq_comp_inv, Eq.comm]
   have h := Functor.congr_hom
-    congr($(InitialSegment.prop φ ψ κ S i' i'' hi' hi'').ξ).symm (homOfLE hi : iic% i i' ⟶ iic% i' i')
+    congr($(InitialSegment.prop φ ψ κ S i' i'' hi' hi'').ξ).symm
+      (homOfLE hi : iic% i i' ⟶ iic% i' i')
   simp [ξ, h, ξObjIso, eqToIso, PartialChain.trunc]
 
 /-- Identify an arrow of the assembled chain with the corresponding arrow of a component. -/
@@ -369,7 +373,8 @@ def component (S : ChainSections φ ψ κ Λ X) (i : Λ) : PartialChain φ ψ κ
 
 /-- Compatibility of the global components. -/
 lemma prop (S : ChainSections φ ψ κ Λ X) {i k : Λ} (hi : i ≤ k) :
-    PartialChain.trunc φ ψ κ hi (ChainSections.component φ ψ κ S k) = ChainSections.component φ ψ κ S i :=
+    PartialChain.trunc φ ψ κ hi (ChainSections.component φ ψ κ S k) =
+      ChainSections.component φ ψ κ S i :=
   S.val.property (homOfLE hi : i ⟶ k).op
 
 /-- The object at one index of the global chain. -/
@@ -424,7 +429,8 @@ lemma functor_map_eq (S : ChainSections φ ψ κ Λ X) {i k l : Λ}
 lemma arrowMap_functor (S : ChainSections φ ψ κ Λ X) {i k : Λ} (hi : i < k) :
     Arrow.mk ((ChainSections.functor φ ψ κ S).map (homOfLE hi.le)) =
       SmallObject.SuccStruct.arrowMap (ChainSections.component φ ψ κ S k).ξ i k hi.le le_rfl := by
-  apply Arrow.ext (ChainSections.ξ_obj_eq φ ψ κ S hi.le) (ChainSections.ξ_obj_eq φ ψ κ S (i := k) (k := k) le_rfl)
+  apply Arrow.ext (ChainSections.ξ_obj_eq φ ψ κ S hi.le)
+    (ChainSections.ξ_obj_eq φ ψ κ S (i := k) (k := k) le_rfl)
   exact ChainSections.functor_map_eq φ ψ κ S hi.le le_rfl
 
 /-- Every successor map of the global chain equalizes `φ` and `ψ`. -/
@@ -533,14 +539,18 @@ lemma bottom_eq_of_component {Λ : Type t} [LinearOrder Λ] [SuccOrder Λ] [NoMa
     [OrderBot Λ] (S : ChainSections φ ψ κ Λ X)
     (C : CostructuredArrow (isCardinalPresentable K κ).ι X)
     (u : presentableArrow κ f ⟶ C) (hu : EqualizingArrow φ ψ κ (Arrow.mk u))
-    (hS : ChainSections.component φ ψ κ S (Order.succ ⊥) = PartialChain.mkSuccBot φ ψ κ (presentableArrow κ f) C u hu) :
+    (hS : ChainSections.component φ ψ κ S (Order.succ ⊥) =
+      PartialChain.mkSuccBot φ ψ κ (presentableArrow κ f) C u hu) :
     (ChainSections.functor φ ψ κ S).obj ⊥ = presentableArrow κ f := by
   calc
-    (ChainSections.functor φ ψ κ S).obj ⊥ = (ChainSections.component φ ψ κ S (Order.succ ⊥)).ξ.obj (⟨⊥, bot_le⟩ : Set.Iic (Order.succ (⊥ : Λ))) :=
+    (ChainSections.functor φ ψ κ S).obj ⊥ =
+      (ChainSections.component φ ψ κ S (Order.succ ⊥)).ξ.obj
+        (⟨⊥, bot_le⟩ : Set.Iic (Order.succ (⊥ : Λ))) :=
       ChainSections.ξ_obj_eq φ ψ κ S bot_le
     _ = (PartialChain.mkSuccBot φ ψ κ (presentableArrow κ f) C u hu).ξ.obj
         (⟨⊥, bot_le⟩ : Set.Iic (Order.succ (⊥ : Λ))) := by rw [hS]
-    _ = (PartialChain.mkBot φ ψ κ (presentableArrow κ f)).ξ.obj (⟨⊥, bot_le⟩ : Set.Iic (⊥ : Λ)) := by
+    _ = (PartialChain.mkBot φ ψ κ (presentableArrow κ f)).ξ.obj
+        (⟨⊥, bot_le⟩ : Set.Iic (⊥ : Λ)) := by
       simpa only [PartialChain.mkSuccBot, PartialChain.extendToSucc] using
         SmallObject.SuccStruct.extendToSucc_obj_eq (not_isMax (⊥ : Λ))
           (PartialChain.mkBot φ ψ κ (presentableArrow κ f)).ξ u ⊥ bot_le
