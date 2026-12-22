@@ -5111,3 +5111,26 @@ prerequisites, containing both accepted heads. Upstream advanced to `a6aa384582`
 refresh; integration will merge it before allocating AL §2.1.4. MISTAKES.md entry 214 records that
 the three-minute repair replay was described as background but mistakenly invoked in the foreground.
 Disk: 65 GiB free.
+
+## Selected §1.2.5 A integrated; AL §2.1.4 allocated — 2026-12-22T21:52:44Z
+
+Merged current upstream `a6aa384582d87000366d08332f0d2562829cbe9d` into `programme` at
+`4b5e9eb8ee63c3a7624d0ff4a745168dcce23876`, then cherry-picked selected A
+`433f7c1b7c5ed4380c973afe2aab994ccd8d7ddc` cleanly as
+`6bb7ce107daec1e52629b6b1b10b513add60241b`. The integrated 134-line joint module and full
+`Pi.lean` are byte-identical to the accepted candidate (SHA-256 `ab176af7…53da` and `80a0822a…f08e`).
+No new integrated-tree or old-root-b19 build is claimed.
+
+AL §2.1.4 is ready under its existing local §2.1.3 dependency. `checks/next-al-2.1.4/PREFLIGHT.md`
+records all five conclusions: accessibility, ambient-detected presentability, both projection
+preservation results, conservativity, and preservation/reflection of presentable objects. The
+standing infinite `lam < κ` keeps κ uncountable, so the README's ℵ₀ counterexample does not alter
+the statement. Fresh exact searches returned no inserter PR or Intention; only own #7256 matched
+AccessibleLimits. Allocated `pr/inserter-accessible` and `al/inserter-accessible` at `6bb7ce107d`,
+with shared rc2 packages. A uses the final restricted dense presentation; B uses a top-level
+`cardinalInd` package. Disk after allocation: 63 GiB free. Launch follows now.
+
+The integration/next-target backup refresh passed pre-install and installed verification:
+3,175,156 bytes, SHA-256 `64902decff099d667f83a0a32a18e13b32a771c211c3cb70ae86eb3725b70876`,
+16 emitted refs and 13 prerequisites, all on current upstream. It contains `programme` and both new
+branches at `6bb7ce107d`; fork comparison remains exact-head only.
