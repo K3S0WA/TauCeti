@@ -13,6 +13,8 @@ import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.Normed.Module.Ball.Radial.Equiv
 import TauCeti.Geometry.Manifold.Instances.Cylinder
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
+import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
+import TauCeti.Geometry.Manifold.Boundary.SmoothMap
 
 /-!
 # The exterior of a coordinate ball is a manifold with boundary
@@ -54,6 +56,11 @@ This is the ball-exterior counterpart of the knot exterior of
   radius `r`.
 * `Topology.IsOpenEmbedding.ballExteriorChartedSpace`: the exterior, charted on the half-space
   `EuclideanHalfSpace (n + 1)`.
+* `Topology.IsOpenEmbedding.boundaryBallExteriorToSphere` and
+  `Topology.IsOpenEmbedding.sphereToBoundaryBallExterior`: the inverse radial identification of
+  the boundary with the unit sphere and the radial parametrization `u ↦ φ (r • u)`.
+* `Topology.IsOpenEmbedding.boundaryBallExteriorDiffeomorphSphere`: the actual diffeomorphism
+  between the manifold boundary and the round unit sphere.
 
 ## Main results
 
@@ -71,6 +78,12 @@ This is the ball-exterior counterpart of the knot exterior of
   and `φ` a smooth local diffeomorphism, the exterior is a smooth manifold with boundary.
 * `Topology.IsOpenEmbedding.contMDiff_subtypeVal_ballExteriorChartedSpace`: when `φ` is smooth,
   the inclusion of the exterior into `X` is smooth.
+* `Topology.IsOpenEmbedding.contMDiff_boundaryBallExteriorToSphere` and
+  `Topology.IsOpenEmbedding.contMDiff_sphereToBoundaryBallExterior`: both radial directions are
+  smooth for `k ≤ ∞`, so `boundaryBallExteriorDiffeomorphSphere` is a `C^k` diffeomorphism.
+* `Topology.IsOpenEmbedding.coe_boundaryBallExteriorDiffeomorphSphere_apply` and
+  `Topology.IsOpenEmbedding.coe_boundaryBallExteriorDiffeomorphSphere_symm_apply`: public forward
+  and radial-inverse computation rules.
 
 ## References
 
@@ -86,7 +99,7 @@ public section
 noncomputable section
 
 open Set Metric Topology
-open scoped Manifold
+open scoped Manifold ContDiff
 
 namespace TauCeti
 
@@ -294,5 +307,164 @@ theorem contMDiff_subtypeVal_ballExteriorChartedSpace {k : WithTop ℕ∞}
   exact (hφ.isBicollar_sphereBicollar hr).contMDiff_subtypeVal_sideChartedSpace (n := n)
     (contMDiff_sphereBicollar hφd)
     (preimage_sphereBicollar_ballExterior hφ.injective hr) (hφ.isOpen_ballExterior_sdiff_range hr)
+
+/-- The inverse radial identification of the actual boundary of a ball exterior with the round
+unit sphere. A boundary point is `φ y` with `‖y‖ = r`, and is sent to `r⁻¹ • y`. -/
+def boundaryBallExteriorToSphere (hφ : IsOpenEmbedding φ) (hr : 0 < r) :
+    letI := hφ.ballExteriorChartedSpace (n := n) hr
+    (𝓡∂ (n + 1)).boundary (ballExterior φ r) → sphere (0 : E) 1 := by
+  letI := hφ.ballExteriorChartedSpace (n := n) hr
+  intro x
+  refine ⟨r⁻¹ • Function.invFunOn φ univ x.val.val, ?_⟩
+  have hx := x.property
+  simp only [hφ.boundary_ballExteriorChartedSpace hr, mem_preimage] at hx
+  obtain ⟨y, hy, hyx⟩ := hx
+  have hinv : Function.invFunOn φ univ x.val.val = y :=
+    hφ.injective ((Function.invFunOn_eq ⟨y, mem_univ _, hyx⟩).trans hyx.symm)
+  rw [mem_sphere_zero_iff_norm, hinv, norm_smul,
+    Real.norm_of_nonneg (inv_nonneg.2 hr.le), mem_sphere_zero_iff_norm.1 hy]
+  exact inv_mul_cancel₀ hr.ne'
+
+/-- The inverse radial identification has the expected ambient formula. -/
+@[simp]
+theorem coe_boundaryBallExteriorToSphere (hφ : IsOpenEmbedding φ) (hr : 0 < r)
+    (x : letI := hφ.ballExteriorChartedSpace (n := n) hr;
+      (𝓡∂ (n + 1)).boundary (ballExterior φ r)) :
+    (hφ.boundaryBallExteriorToSphere (n := n) hr x : E) =
+      r⁻¹ • Function.invFunOn φ univ x.val.val := by
+  rw [boundaryBallExteriorToSphere]
+
+/-- The radial parametrization of the actual boundary of a ball exterior by the round unit
+sphere. -/
+def sphereToBoundaryBallExterior (hφ : IsOpenEmbedding φ) (hr : 0 < r) :
+    letI := hφ.ballExteriorChartedSpace (n := n) hr
+    sphere (0 : E) 1 → (𝓡∂ (n + 1)).boundary (ballExterior φ r) := by
+  haveI : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
+  exact (hφ.isBicollar_sphereBicollar hr).boundaryMk (n := n)
+    (preimage_sphereBicollar_ballExterior hφ.injective hr) (hφ.isOpen_ballExterior_sdiff_range hr)
+
+/-- The radial boundary parametrization sends `u` to `φ (r • u)`. -/
+@[simp]
+theorem coe_sphereToBoundaryBallExterior (hφ : IsOpenEmbedding φ) (hr : 0 < r)
+    (u : sphere (0 : E) 1) :
+    letI := hφ.ballExteriorChartedSpace (n := n) hr
+    (hφ.sphereToBoundaryBallExterior (n := n) hr u).val.val = φ (r • (u : E)) := by
+  rw [sphereToBoundaryBallExterior, TauCeti.IsBicollar.coe_boundaryMk]
+
+/-- The inverse radial identification of the boundary with the sphere is `C^k` for `k ≤ ∞`
+when `φ` is a `C^k` local diffeomorphism and `r > 0`. -/
+theorem contMDiff_boundaryBallExteriorToSphere {k : WithTop ℕ∞}
+    [IsManifold (𝓡 (n + 1)) k X] (hφ : IsOpenEmbedding φ)
+    (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡 (n + 1)) k φ) (hk : k ≤ ∞) (hr : 0 < r) :
+    letI := hφ.ballExteriorChartedSpace (n := n) hr
+    ContMDiff (𝓡 n) (𝓡 n) k (hφ.boundaryBallExteriorToSphere (n := n) hr) := by
+  let := hφ.ballExteriorChartedSpace (n := n) hr
+  let := hφ.isManifold_ballExteriorChartedSpace hφd hk hr
+  let := TauCeti.isManifold_boundary (n := n) (k := k) (ballExterior φ r)
+  apply ContMDiff.codRestrict_sphere
+  have hinc : ContMDiff (𝓡 n) (𝓡 (n + 1)) k
+      (fun x : (𝓡∂ (n + 1)).boundary (ballExterior φ r) ↦ x.val.val) :=
+    (hφ.contMDiff_subtypeVal_ballExteriorChartedSpace hφd.contMDiff hr).comp_subtypeVal_boundary
+  have hinvOn : ContMDiffOn (𝓡 (n + 1)) 𝓘(ℝ, E) k
+      (Function.invFunOn φ univ) (φ '' univ) :=
+    (hφd.isLocalDiffeomorphOn univ).contMDiffOn_invFunOn isOpen_univ hφ.injective.injOn
+  have hinv : ContMDiff (𝓡 n) 𝓘(ℝ, E) k
+      (fun x : (𝓡∂ (n + 1)).boundary (ballExterior φ r) ↦
+        Function.invFunOn φ univ x.val.val) := by
+    rw [← contMDiffOn_univ]
+    refine hinvOn.comp hinc.contMDiffOn ?_
+    intro x _
+    have hx := x.property
+    simp only [hφ.boundary_ballExteriorChartedSpace hr, mem_preimage] at hx
+    obtain ⟨y, -, hyx⟩ := hx
+    exact ⟨y, mem_univ _, hyx⟩
+  exact (contDiff_const.smul contDiff_id).contMDiff.comp hinv
+
+/-- The radial parametrization of the boundary by the round sphere is `C^k` for `k ≤ ∞`
+when `φ` is a `C^k` local diffeomorphism and `r > 0`. -/
+theorem contMDiff_sphereToBoundaryBallExterior {k : WithTop ℕ∞}
+    [IsManifold (𝓡 (n + 1)) k X] (hφ : IsOpenEmbedding φ)
+    (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡 (n + 1)) k φ) (hk : k ≤ ∞) (hr : 0 < r) :
+    letI := hφ.ballExteriorChartedSpace (n := n) hr
+    ContMDiff (𝓡 n) (𝓡 n) k (hφ.sphereToBoundaryBallExterior (n := n) hr) := by
+  let := hφ.ballExteriorChartedSpace (n := n) hr
+  let := hφ.isManifold_ballExteriorChartedSpace hφd hk hr
+  let := TauCeti.isManifold_boundary (n := n) (k := k) (ballExterior φ r)
+  have : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
+  exact (hφ.isBicollar_sphereBicollar hr).contMDiff_boundaryMk
+    (isLocalDiffeomorph_sphereBicollar hφd hk hr.ne')
+    (preimage_sphereBicollar_ballExterior hφ.injective hr) (hφ.isOpen_ballExterior_sdiff_range hr)
+
+/-- **The boundary of a ball exterior is diffeomorphic to the round sphere.** For an open
+embedding `φ` which is a `C^k` local diffeomorphism, with `k ≤ ∞` and `r > 0`, the forward map
+is the inverse radial identification; its inverse sends `u` to `φ (r • u)`. -/
+def boundaryBallExteriorDiffeomorphSphere {k : WithTop ℕ∞}
+    [IsManifold (𝓡 (n + 1)) k X] (hφ : IsOpenEmbedding φ)
+    (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡 (n + 1)) k φ) (hk : k ≤ ∞) (hr : 0 < r) :
+    letI := hφ.ballExteriorChartedSpace (n := n) hr
+    (𝓡∂ (n + 1)).boundary (ballExterior φ r) ≃ₘ^k⟮𝓡 n, 𝓡 n⟯
+      sphere (0 : E) 1 := by
+  letI := hφ.ballExteriorChartedSpace (n := n) hr
+  refine
+    { toEquiv :=
+        { toFun := hφ.boundaryBallExteriorToSphere (n := n) hr
+          invFun := hφ.sphereToBoundaryBallExterior (n := n) hr
+          left_inv := ?_
+          right_inv := ?_ }
+      contMDiff_toFun := hφ.contMDiff_boundaryBallExteriorToSphere (n := n) hφd hk hr
+      contMDiff_invFun := hφ.contMDiff_sphereToBoundaryBallExterior (n := n) hφd hk hr }
+  · intro x
+    apply Subtype.ext
+    apply Subtype.ext
+    simp only [coe_sphereToBoundaryBallExterior, coe_boundaryBallExteriorToSphere, smul_smul,
+      mul_inv_cancel₀ hr.ne', one_smul]
+    have hx := x.property
+    simp only [hφ.boundary_ballExteriorChartedSpace hr, mem_preimage] at hx
+    obtain ⟨y, -, hyx⟩ := hx
+    exact Function.invFunOn_eq ⟨y, mem_univ _, hyx⟩
+  · intro u
+    apply Subtype.ext
+    simp only [coe_boundaryBallExteriorToSphere, coe_sphereToBoundaryBallExterior]
+    rw [hφ.injective.injOn.leftInvOn_invFunOn (mem_univ (r • (u : E))), smul_smul,
+      inv_mul_cancel₀ hr.ne', one_smul]
+
+/-- The forward map of the boundary-sphere diffeomorphism is the inverse radial formula. -/
+@[simp]
+theorem coe_boundaryBallExteriorDiffeomorphSphere_apply {k : WithTop ℕ∞}
+    [IsManifold (𝓡 (n + 1)) k X] (hφ : IsOpenEmbedding φ)
+    (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡 (n + 1)) k φ) (hk : k ≤ ∞) (hr : 0 < r)
+    (x : letI := hφ.ballExteriorChartedSpace (n := n) hr;
+      (𝓡∂ (n + 1)).boundary (ballExterior φ r)) :
+    (hφ.boundaryBallExteriorDiffeomorphSphere (n := n) hφd hk hr x : E) =
+      r⁻¹ • Function.invFunOn φ univ x.val.val := by
+  rw [boundaryBallExteriorDiffeomorphSphere]
+  exact coe_boundaryBallExteriorToSphere hφ hr x
+
+/-- The inverse of the boundary-sphere diffeomorphism is the radial map `u ↦ φ (r • u)`. -/
+@[simp]
+theorem coe_boundaryBallExteriorDiffeomorphSphere_symm_apply {k : WithTop ℕ∞}
+    [IsManifold (𝓡 (n + 1)) k X] (hφ : IsOpenEmbedding φ)
+    (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡 (n + 1)) k φ) (hk : k ≤ ∞) (hr : 0 < r)
+    (u : sphere (0 : E) 1) :
+    letI := hφ.ballExteriorChartedSpace (n := n) hr
+    ((hφ.boundaryBallExteriorDiffeomorphSphere (n := n) hφd hk hr).symm u).val.val =
+      φ (r • (u : E)) := by
+  rw [boundaryBallExteriorDiffeomorphSphere]
+  exact coe_sphereToBoundaryBallExterior hφ hr u
+
+/-- The forward sphere coordinate is characterized by the radial identity `φ (r • u) = x`. -/
+theorem smul_boundaryBallExteriorDiffeomorphSphere_apply {k : WithTop ℕ∞}
+    [IsManifold (𝓡 (n + 1)) k X] (hφ : IsOpenEmbedding φ)
+    (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡 (n + 1)) k φ) (hk : k ≤ ∞) (hr : 0 < r)
+    (x : letI := hφ.ballExteriorChartedSpace (n := n) hr;
+      (𝓡∂ (n + 1)).boundary (ballExterior φ r)) :
+    φ (r • (hφ.boundaryBallExteriorDiffeomorphSphere (n := n) hφd hk hr x : E)) =
+      x.val.val := by
+  rw [coe_boundaryBallExteriorDiffeomorphSphere_apply, smul_smul,
+    mul_inv_cancel₀ hr.ne', one_smul]
+  have hx := x.property
+  simp only [hφ.boundary_ballExteriorChartedSpace hr, mem_preimage] at hx
+  obtain ⟨y, -, hyx⟩ := hx
+  exact Function.invFunOn_eq ⟨y, mem_univ _, hyx⟩
 
 end Topology.IsOpenEmbedding

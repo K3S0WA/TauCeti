@@ -9,6 +9,7 @@ public import TauCeti.Geometry.Manifold.Boundary.Collar.Local
 public import TauCeti.Geometry.Manifold.LocallyFlat.Bicollar
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
+import TauCeti.Geometry.Manifold.Boundary.SmoothMap
 import TauCeti.Topology.OpenPartialHomeomorph.Composition
 
 /-!
@@ -48,6 +49,8 @@ at positive normal coordinate, where the truncation of the normal coordinate at 
   modelled on `EuclideanHalfSpace (n + 1)`. Every charted space is a `C⁰` manifold, so this is a
   topological manifold with boundary, and it is a smooth one when the bicollar is a smooth local
   diffeomorphism.
+* `TauCeti.IsBicollar.boundaryMk`: the point of the actual manifold boundary corresponding to a
+  point of the bicollared manifold.
 
 ## Main results
 
@@ -57,6 +60,8 @@ at positive normal coordinate, where the truncation of the normal coordinate at 
 * `TauCeti.IsBicollar.isManifold_sideChartedSpace`: when the bicollar is a smooth local
   diffeomorphism, the side is a smooth manifold with boundary.
 * `TauCeti.IsBicollar.contMDiff_subtypeVal_sideChartedSpace`: its inclusion into `M` is smooth.
+* `TauCeti.IsBicollar.contMDiff_boundaryMk`: the identification of the bicollared manifold with
+  the actual boundary is smooth when the bicollar is a smooth local diffeomorphism.
 
 ## Implementation notes
 
@@ -249,6 +254,29 @@ theorem interior_sideChartedSpace (hb : IsBicollar f b) (hC : b ⁻¹' C = univ 
     (𝓡∂ (n + 1)).interior C = Subtype.val ⁻¹' (range f)ᶜ := by
   let := hb.sideChartedSpace (n := n) hC hCo
   rw [← ModelWithCorners.compl_boundary, hb.boundary_sideChartedSpace hC hCo, preimage_compl]
+
+/-- The point of the actual manifold boundary of a side corresponding to a point of the
+bicollared manifold. Its ambient value is `f y`. -/
+def boundaryMk (hb : IsBicollar f b) (hC : b ⁻¹' C = univ ×ˢ Ici 0)
+    (hCo : IsOpen (C \ range f)) (y : N) :
+    letI := hb.sideChartedSpace (n := n) hC hCo
+    (𝓡∂ (n + 1)).boundary C := by
+  letI := hb.sideChartedSpace (n := n) hC hCo
+  refine ⟨⟨f y, ?_⟩, ?_⟩
+  · have hy : (y, (0 : ℝ)) ∈ b ⁻¹' C := by
+      rw [hC]
+      exact ⟨mem_univ _, le_rfl⟩
+    simpa only [mem_preimage, hb.apply_zero] using hy
+  · rw [hb.boundary_sideChartedSpace hC hCo]
+    exact ⟨y, rfl⟩
+
+/-- The boundary point induced by `y : N` has ambient value `f y`. -/
+@[simp]
+theorem coe_boundaryMk (hb : IsBicollar f b) (hC : b ⁻¹' C = univ ×ˢ Ici 0)
+    (hCo : IsOpen (C \ range f)) (y : N) :
+    letI := hb.sideChartedSpace (n := n) hC hCo
+    (hb.boundaryMk (n := n) hC hCo y).val.val = f y := by
+  rw [boundaryMk]
 
 /-! ### Smoothness of the side -/
 
@@ -637,6 +665,57 @@ theorem contMDiff_subtypeVal_sideChartedSpace [IsManifold (𝓡 (n + 1)) k M]
   rw [contMDiffAt_iff_source]
   exact key.comp_contMDiffWithinAt_of_eq ((𝓡∂ (n + 1)).contMDiffOn_symm _ (mem_range_self _))
     ((𝓡∂ (n + 1)).left_inv _)
+
+/-- The identification of a bicollared manifold with the actual boundary of a side is `C^k`
+when the bicollar is a `C^k` local diffeomorphism. -/
+theorem contMDiff_boundaryMk [IsManifold (𝓡 (n + 1)) k M] [IsManifold (𝓡 n) k N]
+    (hb : IsBicollar f b) (hbd : IsLocalDiffeomorph ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k b)
+    (hC : b ⁻¹' C = univ ×ˢ Ici 0) (hCo : IsOpen (C \ range f)) :
+    letI := hb.sideChartedSpace (n := n) hC hCo
+    ContMDiff (𝓡 n) (𝓡 n) k (hb.boundaryMk (n := n) hC hCo) := by
+  let := hb.sideChartedSpace (n := n) hC hCo
+  let := hb.isManifold_sideChartedSpace hbd hC hCo
+  let := isManifold_boundary (n := n) (k := k) C
+  apply contMDiff_iff_comp_subtypeVal_boundary.2
+  have heq : (Subtype.val ∘ hb.boundaryMk (n := n) hC hCo) = fun y ↦ collarPiece hC (y, 0) := by
+    funext y
+    exact Subtype.ext (collarPiece_apply_zero hb hC y).symm
+  rw [heq]
+  intro y
+  have hf : Function.Injective f := by
+    intro a b hab
+    have h : (a, (0 : ℝ)) = (b, 0) := hb.isOpenEmbedding.injective (by
+      rw [hb.apply_zero, hb.apply_zero, hab])
+    exact congrArg Prod.fst h
+  have hrange : (collarPiece hC (y, 0) : M) ∈ range f :=
+    ⟨y, (collarPiece_apply_zero hb hC y).symm⟩
+  have hside : sideChart (n := n) hb hC hCo (collarPiece hC (y, 0)) =
+      collarChart (n := n) hC hb y := by
+    rw [sideChart, dite_eq_left hrange]
+    congr 2
+    exact hf (hrange.choose_spec.trans (collarPiece_apply_zero hb hC y))
+  have hmem : collarChart (n := n) hC hb y ∈ IsManifold.maximalAtlas (𝓡∂ (n + 1)) k C := by
+    apply IsManifold.subset_maximalAtlas
+    exact ⟨collarPiece hC (y, 0), hside⟩
+  have hys : collarPiece hC (y, 0) ∈ (collarChart (n := n) hC hb y).source :=
+    (collarChart_spec hb hC y (collarPiece_apply_zero hb hC y)).1
+  rw [← contMDiffWithinAt_univ]
+  refine (contMDiffWithinAt_iff_target_of_mem_maximalAtlas
+    (f := fun y : N ↦ collarPiece hC (y, 0)) (x := y) (s := univ) hmem hys).2 ⟨?_, ?_⟩
+  · exact ((isOpenEmbedding_collarPiece hb hC).continuous.comp
+      (continuous_id.prodMk continuous_const)).continuousAt.continuousWithinAt
+  · have hy' : ContMDiffAt (𝓡 n) (𝓡 n) k (chartAt (EuclideanSpace ℝ (Fin n)) y) y :=
+      contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas y)
+        (mem_chart_source _ y)
+    have hzero : ContMDiffAt (𝓡 n) (𝓡∂ 1) k
+        (fun _ : N ↦ (0 : EuclideanHalfSpace 1)) y := contMDiffAt_const
+    have h : ContMDiff ((𝓡 n).prod (𝓡∂ 1)) (𝓡∂ (n + 1)) k
+        (EuclideanHalfSpace.collarDiffeomorph (k := ⊤) n) :=
+      (EuclideanHalfSpace.collarDiffeomorph (k := ⊤) n).contMDiff.of_le le_top
+    have h' := (𝓡∂ (n + 1)).contMDiff.contMDiffAt.comp y
+      (h.contMDiffAt.comp y (hy'.prodMk hzero))
+    simpa only [OpenPartialHomeomorph.extend_coe, Function.comp_def,
+      collarChart_apply_collarPiece] using h'.contMDiffWithinAt
 
 end Smooth
 
