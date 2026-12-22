@@ -332,12 +332,10 @@ theorem triadInterpolant_apply (a χ : M → ℝ) (x : M) :
     triadInterpolant a χ x = (1 - χ x) * a x + χ x * (1 - a x) := rfl
 
 omit [TopologicalSpace M] in
-@[simp]
 theorem triadInterpolant_of_zero (a χ : M → ℝ) (x : M) (hx : χ x = 0) :
     triadInterpolant a χ x = a x := by simp [triadInterpolant, hx]
 
 omit [TopologicalSpace M] in
-@[simp]
 theorem triadInterpolant_of_one (a χ : M → ℝ) (x : M) (hx : χ x = 1) :
     triadInterpolant a χ x = 1 - a x := by simp [triadInterpolant, hx]
 
