@@ -5144,3 +5144,26 @@ prove all five conclusions, including projection preservation, conservativity an
 reflection, with an ordinary consumer, actual `long_lines.py` and scoped lint. At launch there are
 zero accepted solutions and no coordinator replay, full verifier or external result. MISTAKES.md
 entry 215 records the omitted explicit member-count/step arguments.
+
+## AL §2.1.4 Direction A accepted locally — 2026-12-22T23:07:30Z
+
+Accepted m1's direct final restricted dense candidate `ce288ae6b13dffe001a5bc5dfdc10da3b1c01b7a`,
+one new 225-line `Inserter/AccessibleLimits.lean`, SHA-256
+`cec66a20916ef7a9081fa011906eb61589746bf75917288fe0c38f9b6fd54128`. It reflects the underlying
+colimit along accepted finality, packages the essentially small filtered generator, and uses public
+§2.1.1/retracts for the exact presentability iff. Separate declarations prove both projection-colimit
+conclusions, conservativity and preservation/reflection of presentables. Only `F` preserves
+presentables; no κ=ℵ₀ specialization or inserter-accessibility premise occurs.
+
+Independent checks passed actual `long_lines.py`, warning-fatal replay, the **2,598-job** `--wfail`
+build, full ordinary consumer and 11 allowlisted principal reports. Native LocalAxioms passed
+**16 declarations, zero violations**; exact-base scoped lint passed 16 declarations/13 environment
+linters and one-module system passed. Q5 maximum raw span is 32 and width 95. Evidence:
+`checks/al-2.1.4-a-coordinator-review.md`. This is selected local acceptance, not integration,
+delivery selection, full verification or external CI. m2 remains active.
+
+The required accepted-result backup refresh passed: 3,182,534 bytes, SHA-256
+`1d4c1e3548ceb3264f407c1941a5345ddaec9cf79ce3d768326626fba5b4a500`, 16 refs and 13
+prerequisites, containing accepted A at `ce288ae6b1`. `QUEUE.md` records A's acceptance and B's
+active state. MISTAKES.md entry 216 records the repeated foreground/background mismatch in this
+review invocation. Disk: 63 GiB free.

@@ -1282,3 +1282,8 @@ Updated: 2026-12-22T09:10:00Z
     correct limits. Kind: process/configuration. Rules 16/19: pass `members=2`,
     `member_steps=400`, `minutes=720`, and the selected Kimi model explicitly on every launch, and
     verify the returned configuration before calling it a proof run.
+216. **The inserter Direction A replay was again called foreground after being called background.**
+    The review took about three minutes and passed, but the tool call omitted `background: true`
+    after saying it would run in the background. Kind: tooling/workflow. Rules 16/19: verify the
+    actual invocation and obtain a job id for multi-minute checks; this was not a full verifier or
+    a proof failure, but it repeats entry 214.

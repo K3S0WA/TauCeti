@@ -1,0 +1,110 @@
+@isCardinalAccessibleCategory_inserter : ∀ {K : Type u_3} {L : Type u_5} [inst : Category.{u_2, u_3} K]
+  [inst_1 : Category.{u_4, u_5} L] {F G : K ⥤ L} (κ lam : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [IsCardinalAccessibleCategory K κ] [IsCardinalAccessibleCategory L κ] [F.IsCardinalAccessible κ]
+        [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ] [HasColimitsOfShape lam.ord.ToType K]
+        [_hchainL : HasColimitsOfShape lam.ord.ToType L] [PreservesColimitsOfShape lam.ord.ToType F]
+        [PreservesColimitsOfShape lam.ord.ToType G], IsCardinalAccessibleCategory (Inserter F G) κ
+@isCardinalPresentable_inserter_iff : ∀ {K : Type u_3} {L : Type u_5} [inst : Category.{u_2, u_3} K]
+  [inst_1 : Category.{u_4, u_5} L] {F G : K ⥤ L} (κ lam : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ (X : Inserter F G) [IsCardinalAccessibleCategory K κ] [IsCardinalAccessibleCategory L κ]
+        [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ]
+        [HasColimitsOfShape lam.ord.ToType K] [_hchainL : HasColimitsOfShape lam.ord.ToType L]
+        [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G],
+        IsCardinalPresentable X κ ↔ IsCardinalPresentable X.obj κ
+@proj_isCardinalAccessible : ∀ {K : Type u_3} {L : Type u_5} [inst : Category.{u_2, u_3} K]
+  [inst_1 : Category.{u_4, u_5} L] {F G : K ⥤ L} (κ : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular]
+  [HasCardinalFilteredColimits K κ] [F.IsCardinalAccessible κ], (Inserter.proj F G).IsCardinalAccessible κ
+@proj_preservesColimitsOfShape_ord : ∀ {K : Type u_3} {L : Type u_5} [inst : Category.{u_2, u_3} K]
+  [inst_1 : Category.{u_4, u_5} L] {F G : K ⥤ L} (lam : Cardinal.{u_1}) [HasColimitsOfShape lam.ord.ToType K]
+  [PreservesColimitsOfShape lam.ord.ToType F], PreservesColimitsOfShape lam.ord.ToType (Inserter.proj F G)
+@proj_conservative : ∀ {K : Type u_2} {L : Type u_4} [inst : Category.{u_1, u_2} K] [inst_1 : Category.{u_3, u_4} L]
+  {F G : K ⥤ L}, (Inserter.proj F G).ReflectsIsomorphisms
+@proj_preservesCardinalPresentable : ∀ {K : Type u_3} {L : Type u_5} [inst : Category.{u_2, u_3} K]
+  [inst_1 : Category.{u_4, u_5} L] {F G : K ⥤ L} (κ lam : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [IsCardinalAccessibleCategory K κ] [IsCardinalAccessibleCategory L κ] [F.IsCardinalAccessible κ]
+        [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ] [HasColimitsOfShape lam.ord.ToType K]
+        [_hchainL : HasColimitsOfShape lam.ord.ToType L] [PreservesColimitsOfShape lam.ord.ToType F]
+        [PreservesColimitsOfShape lam.ord.ToType G], (Inserter.proj F G).PreservesCardinalPresentable κ
+@isCardinalPresentable_of_proj : ∀ {K : Type u_3} {L : Type u_5} [inst : Category.{u_2, u_3} K]
+  [inst_1 : Category.{u_4, u_5} L] {F G : K ⥤ L} (κ lam : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ (X : Inserter F G) [IsCardinalAccessibleCategory K κ] [IsCardinalAccessibleCategory L κ]
+        [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ]
+        [HasColimitsOfShape lam.ord.ToType K] [_hchainL : HasColimitsOfShape lam.ord.ToType L]
+        [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G]
+        [IsCardinalPresentable X.obj κ], IsCardinalPresentable X κ
+@isCardinalFilteredGenerator_presentableUnderlying : ∀ {K : Type u_3} {L : Type u_5} [inst : Category.{u_2, u_3} K]
+  [inst_1 : Category.{u_4, u_5} L] {F G : K ⥤ L} (κ lam : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [IsCardinalAccessibleCategory K κ] [IsCardinalAccessibleCategory L κ] [F.IsCardinalAccessible κ]
+        [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ] [HasColimitsOfShape lam.ord.ToType K]
+        [_hchainL : HasColimitsOfShape lam.ord.ToType L] [PreservesColimitsOfShape lam.ord.ToType F]
+        [PreservesColimitsOfShape lam.ord.ToType G],
+        ((isCardinalPresentable K κ).inverseImage (Inserter.proj F G)).IsCardinalFilteredGenerator κ
+@isDenseAt_presentableUnderlying : ∀ {K : Type u_3} {L : Type u_5} [inst : Category.{u_2, u_3} K]
+  [inst_1 : Category.{u_4, u_5} L] {F G : K ⥤ L} (κ lam : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ (E : Inserter F G) [IsCardinalAccessibleCategory K κ] [IsCardinalAccessibleCategory L κ]
+        [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ]
+        [HasColimitsOfShape lam.ord.ToType K] [_hchainL : HasColimitsOfShape lam.ord.ToType L]
+        [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G],
+        ((isCardinalPresentable K κ).inverseImage (Inserter.proj F G)).ι.isDenseAt E
+@isCardinalPresentable_eq_retractClosure : ∀ {K : Type u_3} {L : Type u_5} [inst : Category.{u_2, u_3} K]
+  [inst_1 : Category.{u_4, u_5} L] {F G : K ⥤ L} (κ lam : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [IsCardinalAccessibleCategory K κ] [IsCardinalAccessibleCategory L κ] [F.IsCardinalAccessible κ]
+        [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ] [HasColimitsOfShape lam.ord.ToType K]
+        [_hchainL : HasColimitsOfShape lam.ord.ToType L] [PreservesColimitsOfShape lam.ord.ToType F]
+        [PreservesColimitsOfShape lam.ord.ToType G],
+        isCardinalPresentable (Inserter F G) κ =
+          ((isCardinalPresentable K κ).inverseImage (Inserter.proj F G)).retractClosure
+@presentableUnderlying_eq_isCardinalPresentable : ∀ {K : Type u_3} {L : Type u_5} [inst : Category.{u_2, u_3} K]
+  [inst_1 : Category.{u_4, u_5} L] {F G : K ⥤ L} (κ lam : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [IsCardinalAccessibleCategory K κ] [IsCardinalAccessibleCategory L κ] [F.IsCardinalAccessible κ]
+        [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ] [HasColimitsOfShape lam.ord.ToType K]
+        [_hchainL : HasColimitsOfShape lam.ord.ToType L] [PreservesColimitsOfShape lam.ord.ToType F]
+        [PreservesColimitsOfShape lam.ord.ToType G],
+        (isCardinalPresentable K κ).inverseImage (Inserter.proj F G) = isCardinalPresentable (Inserter F G) κ
+'CategoryTheory.Inserter.Accessible.isCardinalAccessibleCategory_inserter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.Accessible.isCardinalPresentable_inserter_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.Accessible.proj_isCardinalAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.Accessible.proj_preservesColimitsOfShape_ord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.Accessible.proj_conservative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Inserter.Accessible.proj_preservesCardinalPresentable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.Accessible.isCardinalPresentable_of_proj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.Accessible.isCardinalFilteredGenerator_presentableUnderlying' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.Accessible.isDenseAt_presentableUnderlying' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.Accessible.isCardinalPresentable_eq_retractClosure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.Accessible.presentableUnderlying_eq_isCardinalPresentable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
