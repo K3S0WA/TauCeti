@@ -314,3 +314,29 @@ is added to `SUBMISSIONS.md` merely because this patch exists.
   [reconstruction log](../checks/gt-1.3.1.02-b-patch-reconstruction.log).
 - No push, PR, issue, comment or external CI action was made. This is local delivery evidence only,
   and no entry is added to `SUBMISSIONS.md` merely because the patch and complete receipt exist.
+
+## `pr/ball-exterior-compact`
+
+- Patch: [pr-ball-exterior-compact.patch](pr-ball-exterior-compact.patch).
+- Base commit: `f37dc3d0950ab157386efe9387f2420642186724`.
+- Head commit: `004d5f59e63e05ab3f2fb6de42ec61b3478e47b7`.
+- Final tree hash: `bceea25ea806994eba27277110b3e81dac0a3969`.
+- Patch SHA-256: `ba0c53b0e1dc8a887768bd3a4d54a239670cf8b7af10ca769d5164754b3c4ae6`.
+- Source SHA-256: `687fb9a47d9bd96695251314622e4be7e1bbc52a6d0f9079b08d91a2ed216217`.
+- Complete scoped receipt: [gt-1.2.02-a-full-receipt.json](../checks/gt-1.2.02-a-full-receipt.json),
+  id `004d5f59e63e-20261222T065723-4_d7idll`, exact head/base/file, clean `dirty=false`,
+  `ok=true` and `complete=true`; all six local stages pass, with 34 declarations and zero axiom
+  violations. Full log: [gt-1.2.02-a-full-verify.log](../checks/gt-1.2.02-a-full-verify.log).
+- PR description and complete Q1–Q5 block:
+  [pr-ball-exterior-compact-pr.md](../checks/pr-ball-exterior-compact-pr.md), validated
+  `description OK`; SHA-256 `1410e250c5f1fbc0f72cd2cefdc821f47e30f8237fb79bb4cab215a4c25f0969`.
+- Verified source/worktree: `../verify-ball-exterior-compact`, exact same head and source hash;
+  the complete verifier ran in detached `../verify-ball-exterior-compact-full` at that commit.
+- Patch content: one five-line subtype wrapper in the canonical ball-exterior module. A was selected
+  for its nonempty-and-compact PUnit consumer and documented failed global-instance forms; B is an
+  equivalent local alternative and is not stacked.
+- Rebuild instruction: apply the patch on the listed base and check the tree hash. Coordinator
+  index-only reconstruction produced `bceea25ea806994eba27277110b3e81dac0a3969`; see
+  [reconstruction log](../checks/gt-1.2.02-a-patch-reconstruction.log).
+- No push, PR, issue, comment or external CI action was made. This is local delivery evidence only,
+  and no entry is added to `SUBMISSIONS.md` merely because the patch and complete receipt exist.

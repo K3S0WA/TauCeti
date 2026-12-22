@@ -4427,3 +4427,35 @@ Native checking passed **34 declarations, zero violations**, and all three axiom
 propext/Classical.choice/Quot.sound. Accepted B locally; A remains active and no full verifier or
 delivery candidate has been selected. Review: `checks/gt-1.2.02-b-coordinator-review.md`. Disk:
 64 GiB free.
+
+## GT1.2.02 solved with two wrappers; A delivered; GT1.2.03 preflighted — 2026-12-22T07:12:00Z
+
+`smxyb9r3p` ended solved with two complete alternatives. B was accepted first at
+`0b8f3c07ee52d82ac4d7cf49bebc57f40eb3dad7`, then A at
+`004d5f59e63e05ab3f2fb6de42ec61b3478e47b7`; their four-line theorem/proof is identical and only the
+docstring differs. A was selected for its nonempty-and-compact PUnit witness and documented failed
+global-instance formulations. Both use `isCompact_iff_compactSpace.mp hφ.isCompact_ballExterior`,
+preserve the exact subtype and avoid unsafe global registration.
+
+A's independent replay, **10,962-job** build and consumers passed; native checking passed **34
+declarations, zero violations**. Its fresh detached full verifier passed all six stages:
+cache-mathlib 6s, cache-tauceti 10s, build 148s, test 49s, lint 339s. Receipt
+`004d5f59e63e-20261222T065723-4_d7idll` is `ok=true`, `complete=true`, `dirty=false`, and records
+79,803 module opt-ins. This is complete local verification, not external CI. Patch SHA-256 is
+`ba0c53b0e1dc8a887768bd3a4d54a239670cf8b7af10ca769d5164754b3c4ae6`; index-only reconstruction
+reproduced tree `bceea25ea806994eba27277110b3e81dac0a3969`. The validated PR description SHA-256 is
+`1410e250c5f1fbc0f72cd2cefdc821f47e30f8237fb79bb4cab215a4c25f0969`. Package:
+`patches/pr-ball-exterior-compact.patch` and `patches/README.md`. No push, PR, SUBMISSIONS entry or
+publication is claimed.
+
+All six target artifact parts were preserved before deleting only the rebuildable full-build tree,
+restoring **62 GiB** from 5.9 GiB. Evidence: `checks/gt-1.2.02-a-post-receipt-cleanup.log`.
+
+Immediately preflighted **GT1.2.03** (connectedness for `n≥2`) on upstream
+`1bdd5e16ef6a897e8ad9b7de873fcd610f6d9515`. Exact PR/Intention searches found no claimant and the
+file has no connectedness declaration. Direction A uses the open-ball frontier and connected sphere;
+B investigates a radial/annular proof. Both must preserve the entire open-ball complement and give a
+nonempty subtype witness, not substitute centre puncture. Allocated
+`../verify-ball-exterior-connected` (`pr/ball-exterior-connected`) and
+`../verify-ball-exterior-connected-alt` (`al/ball-exterior-connected`). Evidence:
+`checks/next-gt-1.2.03/PREFLIGHT.md`. Disk at allocation: 60 GiB. Launch follows now.

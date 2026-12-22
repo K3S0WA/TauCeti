@@ -1,0 +1,28 @@
+From 004d5f59e63e05ab3f2fb6de42ec61b3478e47b7 Mon Sep 17 00:00:00 2001
+From: K3S0WA <40498367+K3S0WA@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 06:33:40 +0000
+Subject: [PATCH] feat: package compactness of ball exterior
+
+---
+ TauCeti/Geometry/Manifold/Boundary/BallExterior.lean | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/TauCeti/Geometry/Manifold/Boundary/BallExterior.lean b/TauCeti/Geometry/Manifold/Boundary/BallExterior.lean
+index 3d1559bdb9..957e876189 100644
+--- a/TauCeti/Geometry/Manifold/Boundary/BallExterior.lean
++++ b/TauCeti/Geometry/Manifold/Boundary/BallExterior.lean
+@@ -152,6 +152,11 @@ theorem isCompact_ballExterior [CompactSpace X] (hφ : IsOpenEmbedding φ) :
+     IsCompact (ballExterior φ r) :=
+   hφ.isClosed_ballExterior.isCompact
+ 
++/-- In a compact space, the exterior of a ball under an open embedding is a compact space. -/
++theorem compactSpace_ballExterior [CompactSpace X] (hφ : IsOpenEmbedding φ) :
++    CompactSpace (ballExterior φ r) :=
++  isCompact_iff_compactSpace.mp hφ.isCompact_ballExterior
++
+ section NormedSpace
+ 
+ variable [NormedSpace ℝ E]
+-- 
+2.53.0
+

@@ -1,0 +1,15 @@
+2026-12-22T07:08:08Z
+Before removing successful compactness full-build outputs:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  240G  5.9G  98% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+59G	../verify-ball-exterior-compact-full/.lake/build
+c597689fd7a42366a8531b1c1a6df0859706f7fdaaf26af973c1f042017e9e2e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.2.02-a-full-artifacts/BallExterior.ilean
+ffab1d6e2e6c22a5e6aa8a2767c119ba8a68ace7252f32bdf537fb4d5a067885  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.2.02-a-full-artifacts/BallExterior.ir
+3b78e591952328950be6f32c0eb278c571f2a433230a499d8a136e34650ad28b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.2.02-a-full-artifacts/BallExterior.ir.sig
+8a9714deeb91c2c5a233a62a21ca23ea3507b089c4cc7ba5950f25ef15812c19  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.2.02-a-full-artifacts/BallExterior.olean
+73afd4d16ae0d42204c9da694c0cbf1fc2add20a258ddfd29092498a76531d7e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.2.02-a-full-artifacts/BallExterior.olean.private
+b14d0e5b1e300922b1820964854980014a5c626791443f8cd0dfb214ada3cdb1  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.2.02-a-full-artifacts/BallExterior.olean.server
+After cleanup; source, branch, valid receipt and all six target artifact parts remain:
+## HEAD (no branch)
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  184G   62G  75% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
