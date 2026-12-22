@@ -4973,3 +4973,27 @@ Direction A applies the public `cardinalInd` API; B constructs an independent fi
 dense presentation. Both must prove accessibility, ambient-detected presentability, and both
 inclusion-preservation conclusions, with an ordinary consumer and actual `long_lines.py` check. At
 launch there are zero accepted solutions and no coordinator replay, full verifier or external result.
+
+## AL §1.2.4 Direction A accepted locally — 2026-12-22T20:27:46Z
+
+Accepted m1's `cardinalInd` candidate `3622f4bbb6561370f8ccb8f4366abc280de45c7e`, one new
+125-line `Presentable/EquifierAccessible.lean`, SHA-256
+`04dfbaa9a8b81341d7176e4517f293b7836e5ece1067f695d22b26678aeff11d`. It identifies the equifier
+with the `cardinalInd` of its ambiently κ-presentable objects using selected §1.2.3 and §1.2.2,
+then proves accessibility and the exact ambient-presentability iff. Separate named instances prove
+both κ-filtered and `lam`-chain inclusion preservation. Only `F` preserves presentables; no
+accessibility premise on the equifier is hidden.
+
+Independent checks passed actual `long_lines.py`, exact-byte warning-fatal replay, the **2,770-job**
+build, and an ordinary consumer testing accessibility, both iff directions, both preservation
+results and `equifier φ φ`. All five public declarations have only propext/Classical.choice/
+Quot.sound; native LocalAxioms passed **6 declarations, zero violations**. The one-file diff is
+clean; independent Q5 counted six declarations with maximum raw span 21 and width 95. Evidence:
+`checks/al-1.2.4-a-coordinator-review.md` and replay `.scratch/coordinator-review-smxz502v1-m1/`.
+This is selected local acceptance, not integration, delivery selection, full verification or
+external CI. m2 remains active.
+
+The required accepted-result backup refresh passed: 3,140,064 bytes, SHA-256
+`e992cf48847a5894ff8bf5f56ee1aa980ca18841f749caa85ba718fd0ed2bba8`, 12 refs and 12
+prerequisites, containing accepted A at `3622f4bbb6`. `QUEUE.md` records A's acceptance and B's
+active state. Disk: 68 GiB free.
