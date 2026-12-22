@@ -228,3 +228,29 @@ is added to `SUBMISSIONS.md` merely because this patch exists.
   [reconstruction log](../checks/mc-3.2.1-b-patch-reconstruction.log).
 - No push, PR, issue, comment or external CI action was made. This is local delivery evidence only,
   and no entry is added to `SUBMISSIONS.md` merely because the patch and complete receipt exist.
+
+## `al/properness-over-under`
+
+- Patch: [al-properness-over-under.patch](al-properness-over-under.patch).
+- Base commit: `24869322a9108e15c50b3b1279c6d286145f1907`.
+- Head commit: `6d5a6071a2182f24a61fed4d0e66108f7fa5608f`.
+- Final tree hash: `93bdf30b7981e2eafbbf11f96d2b8256002574fe`.
+- Patch SHA-256: `13f4961a72dc2df3fefd273fba381b3d1e7eb293d42119c6a4f861f97e836274`.
+- Source SHA-256: `8040e22d34aafd14495b6c5bebc861e89d92a066d8945e94e9841081041482a3`.
+- Complete scoped receipt: [mc-3.3.1-b-full-receipt.json](../checks/mc-3.3.1-b-full-receipt.json),
+  id `6d5a6071a218-20261221T235305-xeg7rkqq`, exact head/base/file, clean `dirty=false`,
+  `ok=true` and `complete=true`; all six local stages pass, with 21 declarations and zero axiom
+  violations. Full log: [mc-3.3.1-b-full-verify.log](../checks/mc-3.3.1-b-full-verify.log).
+- PR description and complete Q1–Q5 block:
+  [al-properness-over-under-pr.md](../checks/al-properness-over-under-pr.md), validated
+  `description OK`; SHA-256 `bd563240a185a4bbacf3a86a3ac3e3b1612c39f64b12ee39b62eab1993c8f2cf`.
+  Q3 is explicitly declined for unconstructed countermodels of the two general helper arguments.
+- Verified source/worktree: `../verify-properness-alt`, exact same head and source hash.
+- Patch content: one 134-line module defining both properness classes, their opposite equivalence,
+  reusable square/class transport, and all four Over/Under instances. B was selected for this
+  documented shared transport API; direct A remains a separate local alternative and is not stacked.
+- Rebuild instruction: apply the patch on the listed base and check the tree hash. Coordinator
+  index-only reconstruction produced exactly `93bdf30b7981e2eafbbf11f96d2b8256002574fe`; see
+  [reconstruction log](../checks/mc-3.3.1-b-patch-reconstruction.log).
+- No push, PR, issue, comment or external CI action was made. This is local delivery evidence only,
+  and no entry is added to `SUBMISSIONS.md` merely because the patch and complete receipt exist.

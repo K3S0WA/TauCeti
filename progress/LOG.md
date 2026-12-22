@@ -4267,3 +4267,39 @@ passed **2060 jobs**. Official native checking passed **21 declarations, zero vi
 11 principal axiom reports contain only propext/Classical.choice/Quot.sound. Q5 maximum is 18
 lines. Accepted B locally; A remains active and no delivery candidate or full verification has been
 selected. Review: `checks/mc-3.3.1-b-coordinator-review.md`. Disk: 35 GiB free.
+
+## MC §3.3.1 solved with two proofs; B delivered; MC §4.3.1 preflighted — 2026-12-22T00:07:00Z
+
+`smxxwjlcn` ended solved with two complete local alternatives. A's direct proof
+`aa83aa3175ca749dee0ebbcc39670c8cfead1e9f` has one 110-line module, source SHA-256
+`24945813c2bfbc23fa7a07c67c86ac1ca4c2d5936b756baefb3290453b5926e9`. Independent replay,
+ordinary public consumer and **2060-job** build passed; native checking passed **19 declarations,
+zero violations**, all nine axiom reports stayed within the allowlist, and Q5 maximum was 14 lines.
+A remains local and has no full receipt. Review: `checks/mc-3.3.1-a-coordinator-review.md`.
+
+B was selected for its reusable `IsLeftProper.of_map`/`IsRightProper.of_map` transport and
+ documented instances, rather than A's four repeated constructions and roadmap-process docstring.
+Its isolated full verifier passed all six stages: cache-mathlib 6s, cache-tauceti 10s, build 150s,
+test 49s, lint 333s. Receipt `6d5a6071a218-20261221T235305-xeg7rkqq` is `ok=true`,
+`complete=true`, `dirty=false`, checks exactly `Proper.lean` with 21 declarations/zero violations,
+and records 79,350 module opt-ins. This is complete local verification, not external CI. Before the
+run all 24 projective artifact parts were preserved and only its rebuildable full-build tree was
+removed. Disk: 35 GiB before cleanup, 90 GiB after, 35 GiB after verification.
+
+B's patch SHA-256 is `13f4961a72dc2df3fefd273fba381b3d1e7eb293d42119c6a4f861f97e836274`;
+index-only reconstruction reproduced tree `93bdf30b7981e2eafbbf11f96d2b8256002574fe`. The
+validated Q1–Q5 PR description SHA-256 is
+`bd563240a185a4bbacf3a86a3ac3e3b1612c39f64b12ee39b62eab1993c8f2cf`; Q3 explicitly declines
+countermodels for the two general helper arguments. Package: `patches/al-properness-over-under.patch`
+and `patches/README.md`. No push, PR, SUBMISSIONS entry or publication is claimed. Delivery review:
+`checks/mc-3.3.1-b-delivery-review.md`.
+
+The only ready Roadmap A row was **ModelCategories §4.3.1**. Fresh preflight moved to upstream
+`6126d8b4e2adda5ea6204123aea00939e34c7212` with unchanged pins and no relevant target changes.
+Exact PR searches found no Cat-presentability competitor; #59133 was inspected by statement and all
+eight files and is spectra-specific. Exact Intention searches found no other claimant; broad wording
+finds only own #7256. Allocated `../verify-cat-presentability` (`pr/cat-presentability`) and
+`../verify-cat-presentability-alt` (`al/cat-presentability`) at the new base. Both routes must prove
+local finite presentability, the general finite category theorem and all six named examples, not
+only a strong generator or conditional helper. Evidence: `checks/next-mc-4.3.1/PREFLIGHT.md`.
+Disk at allocation: 32 GiB free. Launch follows in this turn.

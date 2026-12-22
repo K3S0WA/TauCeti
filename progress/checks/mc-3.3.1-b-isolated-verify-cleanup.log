@@ -1,0 +1,32 @@
+2026-12-21T23:52:41Z
+Before removing completed MC §3.2.1 full build for properness verification:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  211G   35G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+8bd65c5e50760c36a61c0ee14f7e1eb179acad1c351dcb6521fcd7189db314ec  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/arrow/Arrow.ilean
+820813e7cf7e3c9f34ef995e6ebbf589ec71b613f77d79996cb0c2d9ce3d3994  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/arrow/Arrow.ir
+12edaa08d642cf2082abc3c9d45e20ab8c930411f8eff53247cd406efd8d6c8e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/arrow/Arrow.ir.sig
+fcd734ec0bac110aef7b02624c63a72b760740dfd6436919c768cd4948498218  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/arrow/Arrow.olean
+64424d583f1871ec6c223e9dc79c3d86b0d25c899cb18c7f6457f58602b2eeb4  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/arrow/Arrow.olean.private
+6e689b752f0a2c4a3e0c2af456166a824b856b194f97f9d89aacefad8a6eea7b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/arrow/Arrow.olean.server
+856df4046732ba6ce8664333256d37c3f535ff0909ade4a0ba83f07ca757e4ca  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/span/Span.ilean
+19fd9d8e68a4c2c3286971c24e8d55c3033ae4353ed7ecd33e16ce7da57ed60d  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/span/Span.ir
+166708e87e352843071854a24fd5623c80f4851b4be0aba0ded2af070af99ddf  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/span/Span.ir.sig
+ce2b84bfff84f0e2a6e50cb713f72796202693d407900e5644a928eee76b36ad  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/span/Span.olean
+cb188be21a639cfa1ac841cd3adaf2f2aef510d768e7f4c62e889c6f8eb6e1f9  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/span/Span.olean.private
+0deedfc9c766da9564570f4c1ab70de49efcafd968ccf0cc2928c09ccef60d49  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/span/Span.olean.server
+30990f18ae061d3a857a83e1fbb3ac1bbc4b8ab7e929bee0739e2cec7a666ef0  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/square/Square.ilean
+1e9809787c66ec8e90ace4bed5b2f21c5ddb496c7ab0a22524f4144d7dd87cd8  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/square/Square.ir
+26862c2b45f3d16595f96546b2c004b7e6b669ca3c0206181e70bc9e2775ef41  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/square/Square.ir.sig
+2aeed6b06dd8bf321585b155a9bb77ad41bf25bd2ebf3a874812b38b9ab4e655  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/square/Square.olean
+91f4276a65d02657dd8e2a438c2c348bb72cbe542ec499fab91c24686642aadf  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/square/Square.olean.private
+3d82fc141155875c9754d5704a5a8707eff164f1962fe4344c68b76275931b7e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/square/Square.olean.server
+5115e475c9a28b2016f574bb081a584c90de87d21832f62735346bfcb0d8bb18  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/umbrella/Projective.ilean
+9e9dc37447d0177302511878c022720a4e80825e02a955b0144195e9ec49fb4a  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/umbrella/Projective.ir
+86c6b89d5674ef581a2a6ce8ea847f0b9d29d88f294123e2a57139d29500da6d  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/umbrella/Projective.ir.sig
+cb33589fab8e1521cc076e7fb8269cf30b9ddf200784a8bffa0d396f9eb8372c  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/umbrella/Projective.olean
+2ac041c366baf0e5f8f713802e802f7c2c0a6a73c84eaf4e280ea334da265b91  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/umbrella/Projective.olean.private
+b56f7d213323399d75f333050c28ae1e549b0dd0276b168c5654ab364e0e1f8d  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.2.1-b-full-artifacts/umbrella/Projective.olean.server
+After cleanup; source, branch, valid receipt and all 24 target artifact parts remain:
+## al/projective-arrows-spans
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  156G   90G  64% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

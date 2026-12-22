@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-21T23:20:00Z
+Updated: 2026-12-22T00:07:00Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -1169,3 +1169,17 @@ Updated: 2026-12-21T23:20:00Z
     fifth. Applying the unmodified `git mailsplit` parts sequentially reproduced the exact final
     tree. Kind: tooling/reconstruction. Rules 16/19: verify tree identity and replay each commit in
     a series when files both appear and disappear; never edit patch payload to satisfy the check.
+
+### MC §3.3.1 delivery and verifier workflow
+
+194. **The direct properness candidate retained avoidable review friction.** Its four concrete
+    instances repeat one transport construction and its module docstring includes a roadmap-process
+    sentence; unlike the accepted alternative, the instances have no docstrings. Compilation and
+    scoped lint do not make that the best delivery. B's documented shared transport was selected,
+    and A remains unmodified local evidence. Kind: API/documentation. Rules 8/13 and Rule 6.1/6.8:
+    state the general argument once and keep roadmap bookkeeping out of library documentation.
+195. **Two complete verifiers were launched in the foreground despite their expected duration.** The
+    projective and properness runs took about six and nine minutes and passed, but long verification
+    belongs in a background job so submissions and other coordination remain responsive. No result
+    was changed by this process error. Kind: tooling/workflow. Rules 16/19: start full verification
+    with `background: true`, record its job id, and inspect the receipt only after completion.
