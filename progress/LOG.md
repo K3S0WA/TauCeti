@@ -4903,3 +4903,24 @@ bundle is 2,995,966 bytes, SHA-256
 `6cb6e3e8cc3999b8d9f9f29644733b2b56058bee0b56d5a445a451ef5765d960`, with 10 refs and 11
 prerequisites, all on current upstream. It contains accepted B at `f80c8028a`; fork comparison is
 still exact-head only. `QUEUE.md` now records B's acceptance and A's active state. Disk: 70 GiB free.
+
+## AL §1.2.3 Direction A rejected on the long-line gate — 2026-12-22T19:55:38Z
+
+m1 submitted `e47c7172f0c4be707f9bd8a59566788609e0ff6a`, one 640-line module with SHA-256
+`87d87dd6cff6792c09f53f74c7574b212b49c9a48398da1f1440faa64fb03a85`. The exact statement,
+explicit transfinite construction and public factorization data passed source review. Independent
+warning-fatal replay, the **2,594-job** build, ordinary consumer and native LocalAxioms
+(**284 declarations, zero violations**) passed; independent Q5 maximum raw span was **38**.
+
+Rejected nevertheless on the actual TauCetiTools `long_lines.py` source gate: lines 184, 222, 228,
+240, 372, 427, 536, 539 and 543 exceed 100 characters, with maximum 146. TauCeti disables the
+builtin long-line linter and runs this separate checker, so named build/builtin-only lint did not
+clear it. Requested a formatting-only repair with unchanged statements and proofs, a fresh commit,
+and reruns of the build, consumer, line checker and Q5/source checks. m1 continues once; B remains
+accepted. Evidence: `checks/al-1.2.3-a-first-style-rejection.md`; MISTAKES.md entry 212. No full
+verifier or delivery selection was run.
+
+The rejected head and accepted B were preserved by another atomic backup refresh: 3,008,096 bytes,
+SHA-256 `3627a08e3570e04729953c52a5be513316932e0116d2c6c26e6ccad24f918ca0`, 10 refs and 11
+prerequisites, all on newly fetched upstream `a89e8dee91`. This is preservation, not acceptance of
+A. Disk: 70 GiB free.

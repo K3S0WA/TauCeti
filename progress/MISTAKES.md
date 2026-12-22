@@ -1260,3 +1260,8 @@ Updated: 2026-12-22T09:10:00Z
     process/evidence. Rule 16: keep explicit roadmap metadata for preserved local branches, rerun
     the atomic verifier after the changed comparison, and never interpret exact-head matching as
     ancestor coverage or a publication by this session.
+212. **Direction A's focused build missed nine overlong source lines.** Its 640-line candidate had
+    lines up to 146 characters, but the named build and builtin-only lint passed because TauCeti
+    disables Mathlib's `longLine` linter and uses TauCetiTools' separate `long_lines.py`. Kind:
+    process/style. Rules 16/19: run the actual source checker as well as compilation; the rejection
+    is formatting-only and declarations/proofs stay unchanged during repair.
