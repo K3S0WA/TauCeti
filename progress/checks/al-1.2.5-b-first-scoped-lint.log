@@ -1,0 +1,15 @@
+✔ [3/6] Built scripts.LocalLintMain (114ms)
+✔ [5/6] Built scripts.LocalLintMain:c.o (108ms)
+✔ [6/6] Built localLint:exe (240ms)
+scope: scoped: against 6da77fdf97384897616e6454a0b798707bab1f26
+check-imports: all local imports exist and no forbidden imports in 81453 exact-candidate source(s)
+diff size: +214 / -0 across 1 files against 6da77fdf97384897616e6454a0b798707bab1f26
+local-sources: PASS
+check-expired-mathlib-shims: 55 tracked files, 0 with available replacements (0 blocking)
+header-style: all 1 TauCeti source file(s) have conforming headers.
+lint-dot-notation: checking the 1 changed module(s) only
+lint-dot-notation: parsed context for 8801 Mathlib and 81452 TauCeti new source contents
+lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+local-lint: checked 1 changed module(s), 13 declarations; 0 documentation checks; 0 docstring terms; 13 environment linters
+unusedArguments _private.TauCeti.CategoryTheory.Presentable.JointEquifierAccessible.0.CategoryTheory.JointEquifierAccessible.isCardinalAccessible_pi': 1 unused argument:
+  argument 9: [CategoryTheory.HasCardinalFilteredColimits K κ]

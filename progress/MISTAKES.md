@@ -1265,3 +1265,9 @@ Updated: 2026-12-22T09:10:00Z
     disables Mathlib's `longLine` linter and uses TauCetiTools' separate `long_lines.py`. Kind:
     process/style. Rules 16/19: run the actual source checker as well as compilation; the rejection
     is formatting-only and declarations/proofs stay unchanged during repair.
+213. **A packed-functor helper retained an unused filtered-colimit instance.** Direction B's joint
+    candidate compiled and passed native axioms, but exact-base scoped lint found the private
+    `isCardinalAccessible_pi'` binder `[HasCardinalFilteredColimits K κ]` unused. Kind:
+    process/style/hypothesis hygiene. Rules 1/16/19: run scoped environment lint as well as
+    elaboration, remove unused private binders rather than hiding them, and keep public statements
+    unchanged during the repair.

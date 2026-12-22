@@ -5048,3 +5048,23 @@ A applies ordinary §1.2.4 to the packed `Functor.pi'` data; B directly construc
 after deriving only the factorization. Both must preserve arbitrary `HasCardinalLT ι κ`, prove all
 three conclusions, and compile an ordinary consumer with actual `long_lines.py`. At launch there
 are zero accepted solutions and no coordinator replay, full verifier or external result.
+
+## AL §1.2.5 Direction B rejected on scoped lint — 2026-12-22T21:31:56Z
+
+m2 submitted `da6ab9eed56d0be5fbb641bfa2082c35b2671800`, one 214-line module with SHA-256
+`4d6ba772169d5947de990f90c2ee648bdf9efa20c70f6dcf276dcfca414c58cf`. Source review confirmed
+the arbitrary `HasCardinalLT ι κ` family and independent direct-`cardinalInd` proof of all three
+conclusions, using packed `NatTrans.pi'` only for selected factorization. Independent checks passed
+actual `long_lines.py`, warning-fatal replay, the **2,798-job** build, full consumer, six allowlisted
+principal reports and native LocalAxioms (**13 declarations, zero violations**).
+
+Exact-base scoped lint then failed on the private `isCardinalAccessible_pi'` helper's unused argument
+9, `[HasCardinalFilteredColimits K κ]`. This is a candidate style failure, not a harness error:
+local sources, headers and the other 13 environment linters completed. Rejected with a request to
+remove only that binder and its call adjustments, leaving public statements/proof content unchanged,
+then rerun focused build, consumer, line checker, native audit and scoped lint. m2 continues once;
+m1 remains active. Evidence: `checks/al-1.2.5-b-first-lint-rejection.md`; MISTAKES.md entry 213.
+
+The rejected head was preserved by an atomic backup refresh: 3,157,898 bytes, SHA-256
+`f088a3df594b83840374566b43cba6772fde1dc6b9eacf7b107700f7ef8df2ad`, 14 refs and 12
+prerequisites. This is preservation, not acceptance. Disk: 65 GiB free.
