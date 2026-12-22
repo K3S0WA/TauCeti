@@ -4683,7 +4683,7 @@ Accepted m1 locally; m2 remains active and no delivery candidate has been select
 `checks/gt-1.2.08-a-coordinator-review.md`. Replay: `.scratch/coordinator-review-smxynelea-m1/`.
 No full verifier was run. The verified unpushed backup is being refreshed after this acceptance.
 
-## GT1.2.08 Direction B rejected on scope — 2026-12-22T14:30:00Z
+## GT1.2.08 Direction B rejected on scope — 2026-12-22T14:27:12Z
 
 Direction B submitted `bf18dcacefbe18e56a72e2a84f41e057b0aa2c1f`. Its two-piece atlas and actual
 two-summand `Diffeomorph` had the correct principal statement, but its changed
