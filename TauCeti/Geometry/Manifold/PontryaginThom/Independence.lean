@@ -10,7 +10,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Topology.Compactness.Normed
 import TauCeti.Topology.Homotopy.Homotopic.Rel
 import TauCeti.Topology.Homotopy.Isotopy.Linearization
-import TauCeti.Topology.Homotopy.Isotopy.RadialShrink
+public import TauCeti.Topology.Homotopy.Isotopy.RadialShrink
 
 /-!
 # Independence of the Pontryagin–Thom collapse from the tube
@@ -184,7 +184,7 @@ theorem HasTransitionFDeriv.of_hasFDerivAt [CompactSpace S] {τ₀ τ₁ : S × 
 omit [TopologicalSpace M] in
 /-- After shrinking `τ₁` into a ball, its transition `g` into `τ₀` keeps the fibre derivative
 `A` of the transition of `τ₁` along the core. -/
-private theorem exists_norm_transition_sub_le [CompactSpace S] {τ₀ τ₁ : S × V → M}
+theorem exists_norm_transition_sub_le [CompactSpace S] {τ₀ τ₁ : S × V → M}
     (hτ₀ : Injective τ₀) {g : S × V → S × V} (hr : 0 < r)
     (hg : ∀ p, τ₀ (g p) = τ₁ (p.1, radialShrink r 1 p.2)) {A : S → (V →L[ℝ] V)ˣ}
     (hA : Continuous A)
