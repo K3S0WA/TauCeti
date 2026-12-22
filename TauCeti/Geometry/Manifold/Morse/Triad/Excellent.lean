@@ -333,11 +333,11 @@ theorem triadInterpolant_apply (a χ : M → ℝ) (x : M) :
 
 omit [TopologicalSpace M] in
 theorem triadInterpolant_of_zero (a χ : M → ℝ) (x : M) (hx : χ x = 0) :
-    triadInterpolant a χ x = a x := by simp [triadInterpolant, hx]
+    triadInterpolant a χ x = a x := by rw [triadInterpolant_apply, hx]; ring
 
 omit [TopologicalSpace M] in
 theorem triadInterpolant_of_one (a χ : M → ℝ) (x : M) (hx : χ x = 1) :
-    triadInterpolant a χ x = 1 - a x := by simp [triadInterpolant, hx]
+    triadInterpolant a χ x = 1 - a x := by rw [triadInterpolant_apply, hx]; ring
 
 omit [TopologicalSpace M] in
 theorem triadInterpolant_mem_Ioo {a χ : M → ℝ} {x : M}
