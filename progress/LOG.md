@@ -5189,3 +5189,25 @@ not stacked. No full verifier or external CI is claimed. The accepted-result bac
 16 refs and 13 prerequisites, containing both accepted heads. AL §2.1.5 is now ready under the
 local-dependency rule. MISTAKES.md entry 217 records the repeated foreground/background mismatch.
 Integration and preflight follow in this turn. Disk: 63 GiB free.
+
+## Selected §2.1.4 A integrated; AL §2.1.5 allocated — 2026-12-22T23:17:48Z
+
+Cherry-picked selected A `ce288ae6b13dffe001a5bc5dfdc10da3b1c01b7a` cleanly as
+`075df55091dc7e8f2ccfb2076778d5392a56e17e` on unchanged upstream `a6aa384582`. The integrated
+225-line `Inserter/AccessibleLimits.lean` is byte-identical to the accepted candidate (SHA-256
+`cec66a20…4128`); its exact candidate build and scoped checks remain the evidence, with no new
+integrated-tree build claimed.
+
+AL §2.1.5 is ready. `checks/next-al-2.1.5/PREFLIGHT.md` records the arbitrary `HasCardinalLT ι κ`
+family, the new canonical `jointInserter = Inserter (Functor.pi' F) (Functor.pi' G)` abbreviation,
+and all five conclusions including projection preservation, conservativity and presentable
+reflection. No joint-inserter declaration exists in TauCeti or pinned Mathlib. Fresh exact searches
+returned no inserter/joint-inserter PR or Intention; only own #7256 matched AccessibleLimits.
+Allocated `pr/joint-inserter-accessible` and `al/joint-inserter-accessible` at `075df55091`, with
+shared rc2 packages. A applies ordinary §2.1.4 to the packed data; B uses packed finality and a
+top-level `cardinalInd` generator instead. Disk after allocation: 60 GiB free. Launch follows now.
+
+The integration/next-target backup refresh passed pre-install and installed verification:
+3,191,966 bytes, SHA-256 `4da75c58e8192d5b44ec8840200fcb72a84412ea247a89ff022ef49a821b5c00`,
+18 emitted refs and 13 prerequisites, all on current upstream. It contains `programme` and both new
+branches at `075df55091`; fork comparison remains exact-head only.
