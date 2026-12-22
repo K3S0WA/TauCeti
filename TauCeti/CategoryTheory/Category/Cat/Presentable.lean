@@ -235,7 +235,7 @@ abbrev twoPointDiscreteCat : Cat.{v, v} := Cat.of (ULiftHom.{v} (ULift.{v} (Disc
 abbrev parallelPairCat : Cat.{v, v} := Cat.of (ULiftHom.{v} (ULift.{v} WalkingParallelPair))
 
 /-- The walking isomorphism is a finite category. -/
-instance : FinCategory WalkingIso where
+instance finCategoryWalkingIso : FinCategory WalkingIso where
   fintypeObj := Fintype.ofEquiv Bool WalkingIso.equivBool.symm
   fintypeHom _ _ := Fintype.ofFinite _
 
