@@ -1219,3 +1219,13 @@ Updated: 2026-12-22T09:10:00Z
     chart-equivalence stages have natural private-lemma boundaries. Kind: process/style. Rules
     16/19 and Q5: judge added declarations individually and do not count a pre-existing upstream
     over-50 theorem as a new-candidate finding.
+204. **Six detached verification worktrees were removed despite the standing protection rule.** The
+    cleanup checked clean status and branch/receipt evidence but the rule protects every worktree
+    not on the fork, not merely uncommitted or unreferenced work. All six were restored at their
+    exact heads without build outputs, and their heads are included in unpushed backups. Kind:
+    process/work preservation. The disk rule now read before any further cleanup: branch and receipt
+    evidence is not permission to delete a protected worktree.
+205. **Two further full verifiers ran in the foreground.** The GT1.2.04 and GT1.2.07 runs passed with
+    disk watchdogs, but both were launched without the explicitly intended `background: true` flag.
+    Kind: tooling/workflow. The same rule as entry 195: use an actual background job, record its id,
+    and never describe a foreground invocation as a background job.

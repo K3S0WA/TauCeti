@@ -27,6 +27,26 @@ NEVER END YOUR TURN. A SOLVED TARGET, A FINISHED SWARM, A PUSH, A REPORT OR A CH
   new-pin cache installation. This section replaces the temporary 60/100 GB policy until
   2027-01-06; it does not erase earlier receipts, disk-failure records or branch-preservation rules.
 
+## Unpushed backup bundles (required while GitHub pushes fail)
+
+- Fetch `tauceti/main`, then make **one** Git bundle containing every local branch head not already
+  on `K3S0WA/TauCeti`: `programme`, `wip`, every `pr/*` and `al/*` branch, every other local branch
+  head not on the fork, and the heads of worktrees with accepted results. Uncommitted work in an
+  active worktree may wait until it is committed. Exclude history already on upstream main with
+  `git bundle create FILE <positive refs> --not tauceti/main`; add no build outputs.
+- Save it as `progress/backup/tauceti-unpushed.bundle` in the main project folder so it appears in
+  the Files panel. Keep `progress/backup/` in `.git/info/exclude`; never commit the bundle or its
+  generated manifest.
+- Create both files under temporary names and run `git bundle verify` before replacing either old
+  file. Record in `tauceti-unpushed.txt`: UTC date, byte size, SHA-256, every prerequisite reported
+  by `git bundle verify` and whether it is on upstream main, and one line per included ref with its
+  name, full head commit, tree hash, base commit, roadmap target, and complete receipt id or
+  `no full receipt`. Preserve rejected/selected alternatives separately rather than silently
+  dropping their heads.
+- Refresh both files **after every newly accepted result and at least once every 24 hours**, until
+  pushes work again. A refresh is a replacement only after the new bundle verifies. Record the
+  verification result and any fork-comparison limitation in `progress/LOG.md`.
+
 ## Submission size limits: plan these while proving
 
 - One pull request may add at most **3,000 lines**.
