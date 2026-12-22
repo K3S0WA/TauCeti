@@ -4665,3 +4665,20 @@ were checked to be ancestors of upstream main. The final refresh after this reco
 procedure; its actual size, SHA-256, prerequisites, ref/tree/base/target/receipt lines and any
 upstream-only omissions are in `progress/backup/tauceti-unpushed.txt`. Fork comparison is an
 exact-head comparison, not a claim about every ancestor on the fork. No build outputs were added.
+
+## GT1.2.08 Direction A accepted — 2026-12-22T12:55:25Z
+
+Run `smxynelea` member m1 submitted `25a9f5b70dec6607beb369f754197301a4a00a32`, adding only
+`TauCeti/Geometry/Manifold/Boundary/BallExteriorBoundarySum.lean` (947 lines, SHA-256
+`d54b1431951d56907d01477a69fc10e2224cf20e1b0db14934cd0ebf6b5bf3c9`). The direct two-region
+atlas and all four transition families compile; the actual `C^k` boundary `Diffeomorph` has both
+ambient and radial summands, public inverse/forward formulas, and disjointness/non-vacuity checks.
+No collar/gluing API or unmerged previous-target helper is used.
+
+Coordinator replay against the 851-module/5,106-part closure passed warning-fatal. Named build
+passed **10,980 jobs**; ordinary consumer and direct principal axiom reports passed; native
+LocalAxioms passed **132 declarations, zero violations**. All 72 declarations/abbreviations were
+independently span-checked: maximum declaration span 47 lines and maximum proof measure 41 lines.
+Accepted m1 locally; m2 remains active and no delivery candidate has been selected. Review:
+`checks/gt-1.2.08-a-coordinator-review.md`. Replay: `.scratch/coordinator-review-smxynelea-m1/`.
+No full verifier was run. The verified unpushed backup is being refreshed after this acceptance.
