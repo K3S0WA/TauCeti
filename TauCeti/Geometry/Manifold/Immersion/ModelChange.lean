@@ -6,10 +6,12 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.Immersion
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import TauCeti.Geometry.Manifold.ModelTransport.Diffeomorph
 public import TauCeti.Geometry.Manifold.ModelWithCorners.ModelHomeomorph
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Immersions and diffeomorphisms across a linear change of models
@@ -37,6 +39,9 @@ modelled on a half-space moves immersions between the two models.
   whose source model is linearly related to the old one preserves immersions.
 * `TauCeti.isImmersionAtOfComplement_diffeomorph_comp_of_image_range_eq` and
   `TauCeti.isImmersionAt_diffeomorph_comp_of_image_range_eq`: the same for postcomposing.
+* `TauCeti.isImmersionAtOfComplement_isLocalDiffeomorphAt_comp_of_image_range_eq` and
+  `TauCeti.isImmersionAt_isLocalDiffeomorphAt_comp_of_image_range_eq`: the local-diffeomorphism
+  version of postcomposition, after shrinking the source chart.
 * `Diffeomorph.isImmersionAtOfComplement_chartedSpaceComp`,
   `Diffeomorph.isImmersionAt_chartedSpaceComp` and
   `Diffeomorph.isSmoothEmbedding_chartedSpaceComp`: following the charts of the source with a
@@ -173,6 +178,65 @@ theorem isImmersionAt_diffeomorph_comp_of_image_range_eq [IsManifold J₁ n N₁
     (B : E' ≃L[𝕜] E₁') (hB : B '' range J = range J₁) (e : N ≃ₘ^m⟮J, J₁⟯ N₁) (hnm : n ≤ m)
     {x : M} (h : IsImmersionAt I J n f x) : IsImmersionAt I J₁ n (e ∘ f) x :=
   (isImmersionAtOfComplement_diffeomorph_comp_of_image_range_eq B hB e hnm
+    h.isImmersionAtOfComplement_complement).isImmersionAt
+
+/-- Postcomposing an immersion with a local diffeomorphism across linearly related models
+preserves its normal form, with the same complement. -/
+theorem isImmersionAtOfComplement_isLocalDiffeomorphAt_comp_of_image_range_eq
+    [IsManifold J₁ n N₁] (B : E' ≃L[𝕜] E₁') (hB : B '' range J = range J₁)
+    {g : N → N₁} {x : M} (hg : IsLocalDiffeomorphAt J J₁ n g (f x))
+    (h : IsImmersionAtOfComplement F I J n f x) :
+    IsImmersionAtOfComplement F I J₁ n (g ∘ f) x := by
+  have hcont : ContinuousAt (g ∘ f) x := hg.contMDiffAt.continuousAt.comp h.continuousAt
+  obtain ⟨Θ, hxΘ, hgΘ⟩ := hg
+  set W := interior (f ⁻¹' Θ.source)
+  have hxW : x ∈ W := mem_interior_iff_mem_nhds.2
+    (h.continuousAt.preimage_mem_nhds (Θ.open_source.mem_nhds hxΘ))
+  have hχ := h.codChart_mem_maximalAtlas
+  have hW : interior W ⊆ f ⁻¹' Θ.source := interior_subset.trans interior_subset
+  set ψ := (Θ.symm.toOpenPartialHomeomorph.trans h.codChart).transHomeomorph
+    (B.modelHomeomorph hB)
+  refine IsImmersionAtOfComplement.mk_of_continuousAt hcont (h.equiv.trans B)
+    (h.domChart.restr W) ψ ?_ ?_ (restr_mem_maximalAtlas _ h.domChart_mem_maximalAtlas
+      isOpen_interior) ?_ fun u hu ↦ ?_
+  · exact ⟨h.mem_domChart_source, by rwa [interior_interior]⟩
+  · change g (f x) ∈ Θ.target ∧ Θ.symm (g (f x)) ∈ h.codChart.source
+    rw [hgΘ hxΘ]
+    refine ⟨Θ.toPartialEquiv.map_source hxΘ, ?_⟩
+    rw [PartialDiffeomorph.symm_toPartialEquiv, Θ.toPartialEquiv.left_inv hxΘ]
+    exact h.mem_codChart_source
+  · refine OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn _ ?_ ?_
+    · exact (B.contMDiff_modelHomeomorph hB).comp_contMDiffOn
+        ((contMDiffOn_of_mem_maximalAtlas hχ).comp (Θ.symm.contMDiffOn.mono inter_subset_left)
+          fun y hy ↦ hy.2)
+    · exact Θ.contMDiffOn.comp ((contMDiffOn_symm_of_mem_maximalAtlas hχ).comp
+        (B.contMDiff_modelHomeomorph_symm hB).contMDiffOn fun y hy ↦ hy.1) fun y hy ↦ hy.2
+  · simp only [OpenPartialHomeomorph.extend_target, OpenPartialHomeomorph.restr_target,
+      mem_inter_iff, mem_preimage] at hu
+    obtain ⟨⟨hu₁, hu₂⟩, hu₃⟩ := hu
+    have hu' : u ∈ (h.domChart.extend I).target := by
+      rw [OpenPartialHomeomorph.extend_target]
+      exact ⟨hu₁, hu₃⟩
+    have hfy : f (h.domChart.symm (I.symm u)) ∈ Θ.source := hW hu₂
+    have hψ (y : N) (hy : y ∈ Θ.source) : ψ (g y) = B.modelHomeomorph hB (h.codChart y) := by
+      change B.modelHomeomorph hB (h.codChart (Θ.symm (g y))) = _
+      rw [hgΘ hy, PartialDiffeomorph.symm_toPartialEquiv, Θ.toPartialEquiv.left_inv hy]
+    calc
+      _ = J₁ (ψ (g (f (h.domChart.symm (I.symm u))))) := rfl
+      _ = J₁ (B.modelHomeomorph hB (h.codChart (f (h.domChart.symm (I.symm u))))) := by
+        rw [hψ _ hfy]
+      _ = B (J (h.codChart (f (h.domChart.symm (I.symm u))))) := by
+        rw [ContinuousLinearEquiv.model_modelHomeomorph]
+      _ = B (h.equiv (u, 0)) := congrArg B (h.writtenInCharts hu')
+      _ = (h.equiv.trans B) (u, 0) := rfl
+
+/-- Postcomposing an immersion at a point with a local diffeomorphism across linearly related
+models preserves being an immersion at that point. -/
+theorem isImmersionAt_isLocalDiffeomorphAt_comp_of_image_range_eq [IsManifold J₁ n N₁]
+    (B : E' ≃L[𝕜] E₁') (hB : B '' range J = range J₁) {g : N → N₁} {x : M}
+    (hg : IsLocalDiffeomorphAt J J₁ n g (f x)) (h : IsImmersionAt I J n f x) :
+    IsImmersionAt I J₁ n (g ∘ f) x :=
+  (isImmersionAtOfComplement_isLocalDiffeomorphAt_comp_of_image_range_eq B hB hg
     h.isImmersionAtOfComplement_complement).isImmersionAt
 
 /-! ### Changing the charts of the source -/

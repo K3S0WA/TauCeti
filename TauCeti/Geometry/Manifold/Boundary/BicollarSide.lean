@@ -7,8 +7,14 @@ module
 
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Local
 public import TauCeti.Geometry.Manifold.LocallyFlat.Bicollar
+public import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
+import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
+import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
+import TauCeti.Geometry.Manifold.Immersion.ModelChange
+import TauCeti.Geometry.Manifold.Immersion.Interior
 import TauCeti.Topology.OpenPartialHomeomorph.Composition
 
 /-!
@@ -58,6 +64,8 @@ at positive normal coordinate, where the truncation of the normal coordinate at 
   diffeomorphism, the side is a smooth manifold with boundary.
 * `TauCeti.IsBicollar.contMDiff_subtypeVal_sideChartedSpace`: its inclusion into `M` is smooth.
 * `TauCeti.IsBicollar.contMDiff_codRestrict_zero`: its zero slice is smooth as a map into the side.
+* `TauCeti.IsBicollar.isSmoothEmbedding_subtypeVal_sideChartedSpace`: its inclusion into `M` is a
+  smooth embedding, hence a relative slice embedding when `M` is boundaryless.
 
 ## Implementation notes
 
@@ -77,7 +85,7 @@ public section
 noncomputable section
 
 open Set Topology
-open scoped Manifold
+open scoped Manifold ContDiff
 open OpenPartialHomeomorph (mem_target_and_mem_source_of_mem_symm_trans_source)
 
 namespace TauCeti
@@ -677,6 +685,176 @@ theorem contMDiff_codRestrict_zero [IsManifold (𝓡 n) k N] (hb : IsBicollar f 
       ((EuclideanHalfSpace.collarDiffeomorph (k := ⊤) n).contMDiff.of_le le_top)).contMDiffAt.comp
       y (hchart.prodMk contMDiffAt_const))
   · exact (h ⟨y, rfl⟩).elim
+private theorem isImmersion_modelWithCorners {E H : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) :
+    Manifold.IsImmersion I 𝓘(ℝ, E) ∞ I := by
+  apply Manifold.IsImmersionOfComplement.isImmersion (F := Unit)
+  intro x
+  apply Manifold.IsImmersionAtOfComplement.mk_of_continuousAt_of_extChartAt
+    (by fun_prop) (.prodUnique ..)
+  simp [Function.comp_def, chartAt_self_eq]
+
+private theorem isImmersion_halfSpace_normalCoord {r : WithTop ℕ∞} (hr : r ≤ ∞) :
+    Manifold.IsImmersion (𝓡∂ 1) 𝓘(ℝ) r
+      (fun s : EuclideanHalfSpace 1 ↦ s.val 0) := by
+  apply isImmersion_iff_forall_isImmersionAt.2
+  intro x
+  let e : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ := PiLp.equivOfUnique 2 ℝ fun _ : Fin 1 ↦ ℝ
+  have he : e '' range (𝓡 1) = range (𝓘(ℝ)) := by
+    rw [(𝓡 1).range_eq_univ, (𝓘(ℝ)).range_eq_univ]
+    exact image_univ_of_surjective e.surjective
+  have h := isImmersionAt_diffeomorph_comp_of_image_range_eq e he e.toDiffeomorph le_rfl
+    ((isImmersion_modelWithCorners (𝓡∂ 1)).isImmersionAt x)
+  apply (h.of_le hr).congr_of_eventuallyEq
+  exact Filter.Eventually.of_forall fun s ↦ by
+    simp [e, modelWithCornersEuclideanHalfSpace_apply, PiLp.equivOfUnique_apply]
+
+private theorem isImmersionAt_collarChart_symm [IsManifold (𝓡 (n + 1)) k M]
+    [IsManifold (𝓡 n) k N] (hb : IsBicollar f b)
+    (hbd : IsLocalDiffeomorph ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k b) (hk : k ≤ ∞)
+    (hC : b ⁻¹' C = univ ×ˢ Ici 0) (y : N) {z : EuclideanHalfSpace (n + 1)}
+    (hz : z ∈ (collarChart (n := n) hC hb y).target) :
+    Manifold.IsImmersionAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) k
+      (fun w ↦ ((collarChart (n := n) hC hb y).symm w : M)) z := by
+  let A := Prod.map (chartAt (EuclideanSpace ℝ (Fin n)) y).symm
+    (id : EuclideanHalfSpace 1 → EuclideanHalfSpace 1)
+  let Q := Prod.map (id : N → N) (fun s : EuclideanHalfSpace 1 ↦ s.val 0)
+  have hQ : Manifold.IsImmersion ((𝓡 n).prod (𝓡∂ 1)) ((𝓡 n).prod 𝓘(ℝ)) k Q :=
+    (Manifold.IsImmersion.id (I := 𝓡 n) (n := k) (M := N)).prodMap
+      (isImmersion_halfSpace_normalCoord hk)
+  let B : (EuclideanSpace ℝ (Fin n) × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin (n + 1)) :=
+    ((ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin n))).prodCongr
+      (PiLp.equivOfUnique 2 ℝ fun _ : Fin 1 ↦ ℝ).symm).trans
+        (EuclideanHalfSpace.collarAmbientEquiv n)
+  have hB : B '' range ((𝓡 n).prod 𝓘(ℝ)) = range (𝓡 (n + 1)) := by
+    rw [((𝓡 n).prod 𝓘(ℝ)).range_eq_univ, (𝓡 (n + 1)).range_eq_univ]
+    exact image_univ_of_surjective B.surjective
+  have hbQ := isImmersionAt_isLocalDiffeomorphAt_comp_of_image_range_eq B hB (hbd _)
+    (hQ.isImmersionAt (A ((EuclideanHalfSpace.collarDiffeomorph (k := ⊤) n).symm z)))
+  have hA : IsLocalDiffeomorphAt ((𝓡 n).prod (𝓡∂ 1)) ((𝓡 n).prod (𝓡∂ 1)) k A
+      ((EuclideanHalfSpace.collarDiffeomorph (k := ⊤) n).symm z) := by
+    apply IsLocalDiffeomorphAt.prodMap
+    · exact (chartAt (EuclideanSpace ℝ (Fin n)) y).isLocalDiffeomorphAt_symm_of_mem_maximalAtlas
+        (IsManifold.chart_mem_maximalAtlas y)
+        (by
+          change ((EuclideanHalfSpace.collarDiffeomorph (k := ⊤) n).symm z).1 ∈
+            (chartAt (EuclideanSpace ℝ (Fin n)) y).target
+          exact mem_collarChart_target hb hC y hz)
+    · exact (Diffeomorph.refl (𝓡∂ 1) _ k).isLocalDiffeomorph _
+  have hAD := isImmersionAt_comp_isLocalDiffeomorphAt hA hbQ
+  obtain ⟨L, hL⟩ := EuclideanHalfSpace.exists_continuousLinearEquiv_image_range_prod n
+  have hL' : L.symm '' range (𝓡∂ (n + 1)) = range ((𝓡 n).prod (𝓡∂ 1)) := by
+    rw [← hL, ← image_comp]
+    simp
+  have hD := isImmersionAt_comp_diffeomorph_of_image_range_eq L.symm hL'
+    (EuclideanHalfSpace.collarDiffeomorph (k := ⊤) n).symm (hk.trans le_top) hAD
+  apply hD.congr_of_eventuallyEq
+  exact Filter.Eventually.of_forall fun w ↦ by
+    simp only [Function.comp_apply, A, Q, Prod.map, id_eq,
+      collarChart_symm_apply, coe_collarPiece]
+
+omit [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin n)) N] in
+private theorem exists_localDiffeomorphAt_interiorChart_symm [IsManifold (𝓡 (n + 1)) k M]
+    (hCo : IsOpen (C \ range f)) (x : C) (hx : (x : M) ∉ range f)
+    {z : EuclideanHalfSpace (n + 1)}
+    (hz : z ∈ (interiorChart (n := n) hCo x hx).target) :
+    ∃ g : EuclideanHalfSpace (n + 1) → M,
+      IsLocalDiffeomorphAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) k g z ∧
+      g =ᶠ[𝓝 z] (fun w ↦ ((interiorChart (n := n) hCo x hx).symm w : M)) ∧
+      (𝓡∂ (n + 1)).IsInteriorPoint z := by
+  obtain ⟨hz0, hzt, -⟩ := mem_interiorChart_target hCo x hx hz
+  let Θ := (EuclideanHalfSpace.isOpenEmbedding_interiorEmbedding n).toOpenPartialHomeomorph
+    (EuclideanHalfSpace.interiorEmbedding n)
+  have hzΘ : z ∈ Θ.target := by
+    dsimp [Θ]
+    rw [IsOpenEmbedding.toOpenPartialHomeomorph_target,
+      EuclideanHalfSpace.range_interiorEmbedding]
+    exact hz0
+  have hΘ : IsLocalDiffeomorphAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) k Θ.symm z :=
+    Θ.isLocalDiffeomorphAt_symm_of_contMDiffOn
+      (EuclideanHalfSpace.contMDiff_interiorEmbedding n).contMDiffOn
+      (EuclideanHalfSpace.contMDiffOn_interiorEmbedding_symm_target n) hzΘ
+  have hchart : IsLocalDiffeomorphAt (𝓡 (n + 1)) (𝓡 (n + 1)) k
+      (chartAt (EuclideanSpace ℝ (Fin (n + 1))) (x : M)).symm (Θ.symm z) :=
+    (chartAt (EuclideanSpace ℝ (Fin (n + 1))) (x : M)).isLocalDiffeomorphAt_symm_of_mem_maximalAtlas
+      (IsManifold.chart_mem_maximalAtlas (I := 𝓡 (n + 1)) (n := k) (x : M)) hzt
+  let g := (chartAt (EuclideanSpace ℝ (Fin (n + 1))) (x : M)).symm ∘ Θ.symm
+  have hg : IsLocalDiffeomorphAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) k g z :=
+    hΘ.comp (K := 𝓡 (n + 1)) (P := M) hchart
+  have hzi : (𝓡∂ (n + 1)).IsInteriorPoint z := by
+    rw [ModelWithCorners.IsInteriorPoint, interior_range_modelWithCornersEuclideanHalfSpace]
+    simpa using hz0
+  refine ⟨g, hg, ?_, hzi⟩
+  filter_upwards [(interiorChart (n := n) hCo x hx).open_target.mem_nhds hz] with w hw
+  simpa only [g, Function.comp_apply] using (mem_interiorChart_target hCo x hx hw).2.2.symm
+
+omit [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin n)) N] in
+private theorem isImmersionAt_interiorChart_symm [IsManifold (𝓡 (n + 1)) k M]
+    (hCo : IsOpen (C \ range f)) (x : C) (hx : (x : M) ∉ range f)
+    {z : EuclideanHalfSpace (n + 1)}
+    (hz : z ∈ (interiorChart (n := n) hCo x hx).target) :
+    Manifold.IsImmersionAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) k
+      (fun w ↦ ((interiorChart (n := n) hCo x hx).symm w : M)) z := by
+  obtain ⟨g, hg, hgeq, hzi⟩ := exists_localDiffeomorphAt_interiorChart_symm (k := k) hCo x hx hz
+  have hdom := isLocalDiffeomorphAt_extChartAt_symm (I := 𝓡∂ (n + 1)) (n := k)
+    ((ModelWithCorners.isInteriorPoint_iff (I := 𝓡∂ (n + 1))).mp hzi)
+  have hdom' : IsLocalDiffeomorphAt (𝓡 (n + 1)) (𝓡∂ (n + 1)) k
+      (extChartAt (𝓡∂ (n + 1)) z).symm (extChartAt (𝓡∂ (n + 1)) z z) := hdom
+  have hcod := isLocalDiffeomorphAt_extChartAt_self (I := 𝓡 (n + 1)) (M := M) (n := k) (g z)
+  have hp : (extChartAt (𝓡∂ (n + 1)) z).symm (extChartAt (𝓡∂ (n + 1)) z z) = z :=
+    (extChartAt (𝓡∂ (n + 1)) z).left_inv (mem_extChartAt_source z)
+  have hg' : IsLocalDiffeomorphAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) k g
+      ((extChartAt (𝓡∂ (n + 1)) z).symm (extChartAt (𝓡∂ (n + 1)) z z)) := by
+    rwa [hp]
+  have hcod' : IsLocalDiffeomorphAt (𝓡 (n + 1)) (𝓡 (n + 1)) k
+      (extChartAt (𝓡 (n + 1)) (g z))
+      ((g ∘ (extChartAt (𝓡∂ (n + 1)) z).symm) (extChartAt (𝓡∂ (n + 1)) z z)) := by
+    simpa only [Function.comp_apply, hp] using hcod
+  have hw : IsLocalDiffeomorphAt (𝓡 (n + 1)) (𝓡 (n + 1)) k
+      (writtenInExtChartAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) z g)
+      (extChartAt (𝓡∂ (n + 1)) z z) :=
+    (hdom'.comp (K := 𝓡 (n + 1)) (P := M) hg').comp
+      (K := 𝓡 (n + 1)) (P := EuclideanSpace ℝ (Fin (n + 1))) hcod'
+  have hid : Manifold.IsImmersionAtOfComplement PUnit.{1} (𝓡 (n + 1)) (𝓡 (n + 1)) k
+      (@id (EuclideanSpace ℝ (Fin (n + 1)))) (extChartAt (𝓡∂ (n + 1)) z z) :=
+    (Manifold.IsImmersionOfComplement.id (I := 𝓡 (n + 1))
+      (M := EuclideanSpace ℝ (Fin (n + 1))) (n := k)) _
+  have hwimm : Manifold.IsImmersionAtOfComplement PUnit.{1} (𝓡 (n + 1)) (𝓡 (n + 1)) k
+      (writtenInExtChartAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) z g)
+      (extChartAt (𝓡∂ (n + 1)) z z) := by
+    simpa only [Function.comp_id, id_eq] using
+      (isImmersionAtOfComplement_isLocalDiffeomorphAt_comp
+        (f := @id (EuclideanSpace ℝ (Fin (n + 1))))
+        (k := writtenInExtChartAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) z g) hw hid)
+  have himm := Manifold.IsImmersionAtOfComplement.of_writtenInExtChartAt_of_isInteriorPoint
+    hg.contMDiffAt.continuousAt hzi BoundarylessManifold.isInteriorPoint hwimm
+  exact himm.isImmersionAt.congr_of_eventuallyEq hgeq
+
+/-- The inclusion of a side of a smooth bicollar into the ambient manifold is a `C^k` smooth
+embedding, for the manifold structure of `TauCeti.IsBicollar.isManifold_sideChartedSpace`. -/
+theorem isSmoothEmbedding_subtypeVal_sideChartedSpace [IsManifold (𝓡 (n + 1)) k M]
+    [IsManifold (𝓡 n) k N] (hb : IsBicollar f b)
+    (hbd : IsLocalDiffeomorph ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k b) (hk : k ≤ ∞)
+    (hC : b ⁻¹' C = univ ×ˢ Ici 0) (hCo : IsOpen (C \ range f)) :
+    letI := hb.sideChartedSpace (n := n) hC hCo
+    Manifold.IsSmoothEmbedding (𝓡∂ (n + 1)) (𝓡 (n + 1)) k (Subtype.val : C → M) := by
+  let := hb.sideChartedSpace (n := n) hC hCo
+  let _ := hb.isManifold_sideChartedSpace hbd hC hCo
+  refine ⟨isImmersion_iff_forall_isImmersionAt.2 fun c ↦ ?_, IsEmbedding.subtypeVal⟩
+  let e := sideChart (n := n) hb hC hCo c
+  have hec : c ∈ e.source := sideChart_spec hb hC hCo c |>.1
+  have hez : e c ∈ e.target := e.map_source hec
+  have he : IsLocalDiffeomorphAt (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) k e.symm (e c) :=
+    e.isLocalDiffeomorphAt_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas c) hez
+  have hcomp : Manifold.IsImmersionAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) k
+      (Subtype.val ∘ e.symm) (e c) := by
+    dsimp [e, sideChart] at hez ⊢
+    split_ifs at hez ⊢ with hc
+    · exact isImmersionAt_collarChart_symm hb hbd hk hC _ hez
+    · exact isImmersionAt_interiorChart_symm hCo c hc hez
+  have h := (isImmersionAt_comp_isLocalDiffeomorphAt_iff he).1 hcomp
+  rw [e.left_inv hec] at h
+  exact h
 
 end Smooth
 

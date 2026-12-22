@@ -76,6 +76,8 @@ This is the ball-exterior counterpart of the knot exterior of
   the inclusion of the exterior into `X` is smooth.
 * `Topology.IsOpenEmbedding.ballExteriorBoundaryDiffeomorph`: the intrinsic boundary is
   diffeomorphic to the round unit sphere through the radial parametrization.
+* `Topology.IsOpenEmbedding.isSmoothEmbedding_subtypeVal_ballExteriorChartedSpace`: when `φ` is a
+  smooth local diffeomorphism, the inclusion is a smooth embedding, not merely a smooth map.
 
 ## References
 
@@ -473,5 +475,20 @@ theorem apply_ballExteriorBoundaryDiffeomorph {k : WithTop ℕ∞}
   rw [← hφ.coe_ballExteriorBoundaryDiffeomorph_symm_apply hφd hk hr]
   exact congrArg (fun y : (𝓡∂ (n + 1)).boundary (ballExterior φ r) => (y : X))
     ((hφ.ballExteriorBoundaryDiffeomorph hφd hk hr).symm_apply_apply x)
+/-- The inclusion of the exterior of a smoothly embedded coordinate ball into its boundaryless
+ambient manifold is a `C^k` smooth embedding, for the half-space charts of
+`Topology.IsOpenEmbedding.ballExteriorChartedSpace`. -/
+theorem isSmoothEmbedding_subtypeVal_ballExteriorChartedSpace {k : WithTop ℕ∞}
+    [IsManifold (𝓡 (n + 1)) k X] (hφ : IsOpenEmbedding φ)
+    (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡 (n + 1)) k φ) (hk : k ≤ ∞) (hr : 0 < r) :
+    letI := hφ.ballExteriorChartedSpace (n := n) hr
+    Manifold.IsSmoothEmbedding (𝓡∂ (n + 1)) (𝓡 (n + 1)) k
+      (Subtype.val : TauCeti.ballExterior φ r → X) := by
+  have : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
+  have : IsManifold (𝓡 n) k (Metric.sphere (0 : E) 1) := IsManifold.of_le le_top
+  exact (hφ.isBicollar_sphereBicollar hr).isSmoothEmbedding_subtypeVal_sideChartedSpace
+    (TauCeti.isLocalDiffeomorph_sphereBicollar hφd hk hr.ne') hk
+    (TauCeti.preimage_sphereBicollar_ballExterior hφ.injective hr)
+    (hφ.isOpen_ballExterior_sdiff_range hr)
 
 end Topology.IsOpenEmbedding
