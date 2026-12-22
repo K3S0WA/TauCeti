@@ -4583,7 +4583,7 @@ the halfspace-to-halfspace neat theorem. Allocated `../verify-ball-exterior-embe
 Started `smxykkhgd` with two Kimi/max members, 400 steps and 720 minutes. Evidence:
 `checks/next-gt-1.2.07/PREFLIGHT.md`. Disk after both checkouts: 73 GiB free.
 
-## GT1.2.07 Direction A accepted — 2026-12-22T11:38:00Z
+## GT1.2.07 Direction A accepted — 2026-12-22T11:36:00Z
 
 Run `smxykkhgd` member m1 submitted `3d0ab34219f22dc31e1290cec4a239f8e7749775`, adding only
 `TauCeti/Geometry/Manifold/LocallyFlat/BallExterior.lean` (397 lines, SHA-256
@@ -4601,3 +4601,45 @@ body 30 lines. Source hashes, scope, line limits, diff-check and cleanliness pas
 locally; m2 remains active and no delivery candidate has been selected. Review:
 `checks/gt-1.2.07-a-coordinator-review.md`. Replay: `.scratch/coordinator-review-smxykkhgd-m1/`.
 No full verifier was run.
+
+## GT1.2.07 delivered locally; GT1.2.08 launched — 2026-12-22T12:12:16Z
+
+Direction B submitted `9aff98b9791635d10ae18a9ace15a661b5e1bfd1`, proving a general
+side-of-bicollar `C^k` smooth embedding, its exact ball-exterior specialization and the corrected
+relative slice in five modules. Coordinator replay of all five sources passed warning-fatal;
+named build passed **10,982 jobs**; direct axiom reports are allowlisted; native checking passed
+**136 declarations, zero violations**. Independent Q5 maximum declaration span is 47 lines and
+maximum proof body 43 lines. Scoped lint-only verification passed in 350 seconds with
+`complete=false`. Accepted B, ending `smxykkhgd` solved with both directions accepted. Review:
+`checks/gt-1.2.07-b-coordinator-review.md`.
+
+Selected B for its canonical general side theorem and model-change API. Archived target artifacts
+and removed replay/build outputs. Six clean detached verification checkouts were removed only
+after exact-head/clean-status checks: five had complete receipts and selected-branch containment;
+the PR-63040 scoped-test checkout retained its public head and archived evidence. No source refs,
+receipts, active worktrees, backup bundles or shared caches were deleted. Fresh full-verifier start
+margin: **76.014 GiB**.
+
+Full verification passed all six stages: cache-mathlib 6s, cache-tauceti 11s, build 204s, test 45s,
+lint 395s. Receipt `9aff98b97916-20261222T115959-4hwmj47j` is `ok=true`, `complete=true`,
+`dirty=false`, names exactly five modules and records 80,242 module opt-ins. Watchdog minimum was
+18.091 GiB. The invocation was again mistakenly foreground despite the intended background mode;
+this process failure is recorded and must not be repeated. Target artifacts were archived and the
+full-build tree deleted after receipt validation.
+
+Final tree `d2576eff625b2243949b8a40081cbda22c6cd1ab`; patch SHA-256
+`7df468bf2ac893069ebb4a0de18b51f9520d5965a5c5ca0b3fe7ad276d5420ab`, with exact index-only
+reconstruction. Q1–Q5 body validates `description OK`, SHA-256
+`8eb55a45d385f198e8734bd93b1a488d1cbd94c58be5f85f7aec15bc458b489c`. Package:
+`patches/al-ball-exterior-embedding.patch`, `patches/README.md`, review
+`checks/gt-1.2.07-b-delivery-review.md`. No push, PR, issue, comment, external CI or SUBMISSIONS
+entry was made.
+
+Preflighted GT1.2.08 at unchanged upstream `0147d86651`. Exact searches found no claimant; broad
+hits #54055 and #60787 were inspected and are unrelated. The run requires an actual `C^k`
+boundary `Diffeomorph` to the disjoint union of the ambient boundary and round sphere, with both
+`.inl` and `.inr` formulas and consumers, not a set equality. Allocated
+`../verify-ball-exterior-boundary-sum` and `../verify-ball-exterior-boundary-sum-alt`; started
+`smxynelea` with two Kimi/max members, 400 steps and 720 minutes. GT1.2.05 remains held by #285;
+no collar/gluing API or unmerged previous-target helper is allowed. Evidence:
+`checks/next-gt-1.2.08/PREFLIGHT.md`.

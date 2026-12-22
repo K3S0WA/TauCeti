@@ -1,0 +1,524 @@
+From 9aff98b9791635d10ae18a9ace15a661b5e1bfd1 Mon Sep 17 00:00:00 2001
+From: K3S0WA <40498367+K3S0WA@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 11:39:58 +0000
+Subject: [PATCH] feat: prove ball exterior smooth embedding
+
+---
+ .../Boundary/BallExteriorEmbedding.lean       |  70 +++++++
+ .../Manifold/Boundary/BallExterior.lean       |  22 ++-
+ .../Boundary/BallExteriorEmbedding.lean       |  64 +++++++
+ .../Manifold/Boundary/BicollarSide.lean       | 181 +++++++++++++++++-
+ .../Manifold/Immersion/ModelChange.lean       |  64 +++++++
+ 5 files changed, 398 insertions(+), 3 deletions(-)
+ create mode 100644 TauCeti/Examples/Geometry/Manifold/Boundary/BallExteriorEmbedding.lean
+ create mode 100644 TauCeti/Geometry/Manifold/Boundary/BallExteriorEmbedding.lean
+
+diff --git a/TauCeti/Examples/Geometry/Manifold/Boundary/BallExteriorEmbedding.lean b/TauCeti/Examples/Geometry/Manifold/Boundary/BallExteriorEmbedding.lean
+new file mode 100644
+index 0000000000..ab7fbf991a
+--- /dev/null
++++ b/TauCeti/Examples/Geometry/Manifold/Boundary/BallExteriorEmbedding.lean
+@@ -0,0 +1,70 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.Geometry.Manifold.Boundary.BallExteriorEmbedding
++
++/-!
++# Euclidean checks for the ball-exterior embedding
++
++This ordinary downstream consumer instantiates the public embedding and relative-slice theorems for
++the identity on Euclidean space. It also proves non-vacuity by exhibiting a vector of norm two in
++the exterior of the open unit ball.
++-/
++
++public section
++
++noncomputable section
++
++open Set Metric Topology
++open scoped Manifold ContDiff
++
++namespace TauCeti
++
++theorem isLocalDiffeomorph_id_euclidean (n : ℕ) :
++    IsLocalDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) (𝓡 (n + 1)) ∞
++      (id : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))) :=
++  (Diffeomorph.refl 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) _ ∞).isLocalDiffeomorph
++
++/-- The exterior of the open unit ball in any finite-dimensional Euclidean space is nonempty. -/
++theorem nonempty_ballExterior_id (n : ℕ) :
++    Nonempty (ballExterior (id : EuclideanSpace ℝ (Fin (n + 1)) →
++      EuclideanSpace ℝ (Fin (n + 1))) 1) := by
++  let v : EuclideanSpace ℝ (Fin (n + 1)) :=
++    (2 : ℝ) • EuclideanSpace.single (0 : Fin (n + 1)) (1 : ℝ)
++  have hv : ‖v‖ = 2 := by
++    dsimp [v, EuclideanSpace.single]
++    rw [norm_smul, PiLp.norm_single]
++    norm_num
++  exact ⟨⟨v, by simp [Metric.mem_ball, dist_zero_right, hv]⟩⟩
++
++/-- The public smooth-embedding theorem applies to the identity on Euclidean space. -/
++theorem isSmoothEmbedding_subtypeVal_ballExterior_id (n : ℕ) :
++    let _ : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) := ⟨by simp⟩
++    letI := (IsOpenEmbedding.id : IsOpenEmbedding (id : EuclideanSpace ℝ (Fin (n + 1)) →
++      EuclideanSpace ℝ (Fin (n + 1)))).ballExteriorChartedSpace (n := n) zero_lt_one
++    Manifold.IsSmoothEmbedding (𝓡∂ (n + 1)) (𝓡 (n + 1)) ∞
++      (Subtype.val : ballExterior (id : EuclideanSpace ℝ (Fin (n + 1)) →
++        EuclideanSpace ℝ (Fin (n + 1))) 1 → EuclideanSpace ℝ (Fin (n + 1))) := by
++  let _ : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) := ⟨by simp⟩
++  exact IsOpenEmbedding.isSmoothEmbedding_subtypeVal_ballExteriorChartedSpace IsOpenEmbedding.id
++    (isLocalDiffeomorph_id_euclidean n) le_rfl zero_lt_one
++
++/-- The public relative-slice theorem also applies to the identity on Euclidean space. -/
++theorem isSliceEmbedding_subtypeVal_ballExterior_id (n : ℕ) :
++    let _ : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) := ⟨by simp⟩
++    letI := (IsOpenEmbedding.id : IsOpenEmbedding (id : EuclideanSpace ℝ (Fin (n + 1)) →
++      EuclideanSpace ℝ (Fin (n + 1)))).ballExteriorChartedSpace (n := n) zero_lt_one
++    let h := IsOpenEmbedding.isSmoothEmbedding_subtypeVal_ballExteriorChartedSpace
++      IsOpenEmbedding.id (isLocalDiffeomorph_id_euclidean n) le_rfl zero_lt_one
++    IsSliceEmbedding (Set.range (𝓡∂ (n + 1)) ×ˢ ({0} : Set h.isImmersion.complement))
++      (Subtype.val : ballExterior (id : EuclideanSpace ℝ (Fin (n + 1)) →
++        EuclideanSpace ℝ (Fin (n + 1))) 1 → EuclideanSpace ℝ (Fin (n + 1))) := by
++  let _ : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) := ⟨by simp⟩
++  exact IsOpenEmbedding.isSliceEmbedding_subtypeVal_ballExteriorChartedSpace IsOpenEmbedding.id
++    (isLocalDiffeomorph_id_euclidean n) le_rfl zero_lt_one
++
++end TauCeti
+diff --git a/TauCeti/Geometry/Manifold/Boundary/BallExterior.lean b/TauCeti/Geometry/Manifold/Boundary/BallExterior.lean
+index 3d1559bdb9..ba17e78c4b 100644
+--- a/TauCeti/Geometry/Manifold/Boundary/BallExterior.lean
++++ b/TauCeti/Geometry/Manifold/Boundary/BallExterior.lean
+@@ -71,6 +71,8 @@ This is the ball-exterior counterpart of the knot exterior of
+   and `φ` a smooth local diffeomorphism, the exterior is a smooth manifold with boundary.
+ * `Topology.IsOpenEmbedding.contMDiff_subtypeVal_ballExteriorChartedSpace`: when `φ` is smooth,
+   the inclusion of the exterior into `X` is smooth.
++* `Topology.IsOpenEmbedding.isSmoothEmbedding_subtypeVal_ballExteriorChartedSpace`: when `φ` is a
++  smooth local diffeomorphism, the inclusion is a smooth embedding, not merely a smooth map.
+ 
+ ## References
+ 
+@@ -86,7 +88,7 @@ public section
+ noncomputable section
+ 
+ open Set Metric Topology
+-open scoped Manifold
++open scoped Manifold ContDiff
+ 
+ namespace TauCeti
+ 
+@@ -180,7 +182,7 @@ theorem isBicollar_sphereBicollar (hφ : IsOpenEmbedding φ) (hr : 0 < r) :
+ 
+ /-- The exterior of a ball, with its boundary sphere removed, is open: it is the complement of the
+ compact image of the closed ball. -/
+-private theorem isOpen_ballExterior_sdiff_range [ProperSpace E] [T2Space X]
++theorem isOpen_ballExterior_sdiff_range [ProperSpace E] [T2Space X]
+     (hφ : IsOpenEmbedding φ) (hr : 0 < r) :
+     IsOpen (ballExterior φ r \ range fun u : sphere (0 : E) 1 => φ (r • (u : E))) := by
+   rw [range_comp' φ, range_smul_coe_sphere hr, ballExterior_sdiff_image_sphere]
+@@ -295,4 +297,20 @@ theorem contMDiff_subtypeVal_ballExteriorChartedSpace {k : WithTop ℕ∞}
+     (contMDiff_sphereBicollar hφd)
+     (preimage_sphereBicollar_ballExterior hφ.injective hr) (hφ.isOpen_ballExterior_sdiff_range hr)
+ 
++/-- The inclusion of the exterior of a smoothly embedded coordinate ball into its boundaryless
++ambient manifold is a `C^k` smooth embedding, for the half-space charts of
++`Topology.IsOpenEmbedding.ballExteriorChartedSpace`. -/
++theorem isSmoothEmbedding_subtypeVal_ballExteriorChartedSpace {k : WithTop ℕ∞}
++    [IsManifold (𝓡 (n + 1)) k X] (hφ : IsOpenEmbedding φ)
++    (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡 (n + 1)) k φ) (hk : k ≤ ∞) (hr : 0 < r) :
++    letI := hφ.ballExteriorChartedSpace (n := n) hr
++    Manifold.IsSmoothEmbedding (𝓡∂ (n + 1)) (𝓡 (n + 1)) k
++      (Subtype.val : TauCeti.ballExterior φ r → X) := by
++  have : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
++  have : IsManifold (𝓡 n) k (Metric.sphere (0 : E) 1) := IsManifold.of_le le_top
++  exact (hφ.isBicollar_sphereBicollar hr).isSmoothEmbedding_subtypeVal_sideChartedSpace
++    (TauCeti.isLocalDiffeomorph_sphereBicollar hφd hk hr.ne') hk
++    (TauCeti.preimage_sphereBicollar_ballExterior hφ.injective hr)
++    (hφ.isOpen_ballExterior_sdiff_range hr)
++
+ end Topology.IsOpenEmbedding
+diff --git a/TauCeti/Geometry/Manifold/Boundary/BallExteriorEmbedding.lean b/TauCeti/Geometry/Manifold/Boundary/BallExteriorEmbedding.lean
+new file mode 100644
+index 0000000000..a2a88d1d3a
+--- /dev/null
++++ b/TauCeti/Geometry/Manifold/Boundary/BallExteriorEmbedding.lean
+@@ -0,0 +1,64 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.Geometry.Manifold.Boundary.BallExterior
++public import TauCeti.Geometry.Manifold.LocallyFlat.Smooth
++
++/-!
++# The exterior of a smooth coordinate ball is smoothly embedded
++
++The exterior `TauCeti.ballExterior φ r` of a coordinate ball is the outer side of the sphere
++bicollar. Its inclusion into the ambient manifold is therefore a `C^k` smooth embedding in the
++strong sense: it is both a `C^k` immersion and a topological embedding. This upgrades
++`Topology.IsOpenEmbedding.contMDiff_subtypeVal_ballExteriorChartedSpace`, which proves only
++smoothness.
++
++The source is modelled on the half-space `𝓡∂ (n + 1)` and has intrinsic boundary the sphere,
++while the target is modelled on the boundaryless model `𝓡 (n + 1)`. Consequently the local
++flatness conclusion is relative: `TauCeti.IsSliceEmbedding.of_isSmoothEmbedding` flattens the
++inclusion onto `Set.range (𝓡∂ (n + 1)) ×ˢ {0}`. This is the honest local picture of a closed
++half-space embedded in Euclidean space. It is not an assertion that the preimage of the ambient
++model's boundary is the intrinsic boundary of the exterior: the ambient boundary is empty, while
++the intrinsic boundary is the sphere. Nor is it an application of the boundaryless-source theorem
++`TauCeti.IsLocallyFlat.of_isSmoothEmbedding`.
++
++## Main results
++
++* `Topology.IsOpenEmbedding.isSmoothEmbedding_subtypeVal_ballExteriorChartedSpace`: the exterior
++  inclusion is a smooth embedding.
++* `Topology.IsOpenEmbedding.isSliceEmbedding_subtypeVal_ballExteriorChartedSpace`: the induced
++  relative slice embedding, with the complement carried by that smooth embedding's immersion.
++-/
++
++public section
++
++noncomputable section
++
++open Set Topology
++open scoped Manifold ContDiff
++
++namespace Topology.IsOpenEmbedding
++
++variable {E X : Type*} {n : ℕ} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
++  [Fact (Module.finrank ℝ E = n + 1)] [TopologicalSpace X] [T2Space X]
++  [ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) X] {φ : E → X} {r : ℝ}
++
++/-- The exterior inclusion has the relative slice supplied by its smooth embedding. The source
++model is deliberately the half-space and the ambient model is boundaryless. -/
++theorem isSliceEmbedding_subtypeVal_ballExteriorChartedSpace {k : WithTop ℕ∞}
++    [IsManifold (𝓡 (n + 1)) k X] (hφ : IsOpenEmbedding φ)
++    (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡 (n + 1)) k φ) (hk : k ≤ ∞) (hr : 0 < r) :
++    letI := hφ.ballExteriorChartedSpace (n := n) hr
++    let h := hφ.isSmoothEmbedding_subtypeVal_ballExteriorChartedSpace hφd hk hr
++    TauCeti.IsSliceEmbedding
++      (Set.range (𝓡∂ (n + 1)) ×ˢ ({0} : Set h.isImmersion.complement))
++      (Subtype.val : TauCeti.ballExterior φ r → X) := by
++  let := hφ.ballExteriorChartedSpace (n := n) hr
++  exact TauCeti.IsSliceEmbedding.of_isSmoothEmbedding
++    (hφ.isSmoothEmbedding_subtypeVal_ballExteriorChartedSpace hφd hk hr)
++
++end Topology.IsOpenEmbedding
+diff --git a/TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean b/TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean
+index 0d85f32367..f5ad7fc1f0 100644
+--- a/TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean
++++ b/TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean
+@@ -7,8 +7,14 @@ module
+ 
+ public import TauCeti.Geometry.Manifold.Boundary.Collar.Local
+ public import TauCeti.Geometry.Manifold.LocallyFlat.Bicollar
++public import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
+ import Mathlib.Analysis.Calculus.ContDiff.WithLp
++import Mathlib.Analysis.InnerProductSpace.PiL2
+ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
++import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
++import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
++import TauCeti.Geometry.Manifold.Immersion.ModelChange
++import TauCeti.Geometry.Manifold.Immersion.Interior
+ import TauCeti.Topology.OpenPartialHomeomorph.Composition
+ 
+ /-!
+@@ -57,6 +63,8 @@ at positive normal coordinate, where the truncation of the normal coordinate at
+ * `TauCeti.IsBicollar.isManifold_sideChartedSpace`: when the bicollar is a smooth local
+   diffeomorphism, the side is a smooth manifold with boundary.
+ * `TauCeti.IsBicollar.contMDiff_subtypeVal_sideChartedSpace`: its inclusion into `M` is smooth.
++* `TauCeti.IsBicollar.isSmoothEmbedding_subtypeVal_sideChartedSpace`: its inclusion into `M` is a
++  smooth embedding, hence a relative slice embedding when `M` is boundaryless.
+ 
+ ## Implementation notes
+ 
+@@ -76,7 +84,7 @@ public section
+ noncomputable section
+ 
+ open Set Topology
+-open scoped Manifold
++open scoped Manifold ContDiff
+ open OpenPartialHomeomorph (mem_target_and_mem_source_of_mem_symm_trans_source)
+ 
+ namespace TauCeti
+@@ -638,6 +646,177 @@ theorem contMDiff_subtypeVal_sideChartedSpace [IsManifold (𝓡 (n + 1)) k M]
+   exact key.comp_contMDiffWithinAt_of_eq ((𝓡∂ (n + 1)).contMDiffOn_symm _ (mem_range_self _))
+     ((𝓡∂ (n + 1)).left_inv _)
+ 
++private theorem isImmersion_modelWithCorners {E H : Type*} [NormedAddCommGroup E]
++    [NormedSpace ℝ E] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) :
++    Manifold.IsImmersion I 𝓘(ℝ, E) ∞ I := by
++  apply Manifold.IsImmersionOfComplement.isImmersion (F := Unit)
++  intro x
++  apply Manifold.IsImmersionAtOfComplement.mk_of_continuousAt_of_extChartAt
++    (by fun_prop) (.prodUnique ..)
++  simp [Function.comp_def, chartAt_self_eq]
++
++private theorem isImmersion_halfSpace_normalCoord {r : WithTop ℕ∞} (hr : r ≤ ∞) :
++    Manifold.IsImmersion (𝓡∂ 1) 𝓘(ℝ) r
++      (fun s : EuclideanHalfSpace 1 ↦ s.val 0) := by
++  apply isImmersion_iff_forall_isImmersionAt.2
++  intro x
++  let e : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ := PiLp.equivOfUnique 2 ℝ fun _ : Fin 1 ↦ ℝ
++  have he : e '' range (𝓡 1) = range (𝓘(ℝ)) := by
++    rw [(𝓡 1).range_eq_univ, (𝓘(ℝ)).range_eq_univ]
++    exact image_univ_of_surjective e.surjective
++  have h := isImmersionAt_diffeomorph_comp_of_image_range_eq e he e.toDiffeomorph le_rfl
++    ((isImmersion_modelWithCorners (𝓡∂ 1)).isImmersionAt x)
++  apply (h.of_le hr).congr_of_eventuallyEq
++  exact Filter.Eventually.of_forall fun s ↦ by
++    simp [e, modelWithCornersEuclideanHalfSpace_apply, PiLp.equivOfUnique_apply]
++
++private theorem isImmersionAt_collarChart_symm [IsManifold (𝓡 (n + 1)) k M]
++    [IsManifold (𝓡 n) k N] (hb : IsBicollar f b)
++    (hbd : IsLocalDiffeomorph ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k b) (hk : k ≤ ∞)
++    (hC : b ⁻¹' C = univ ×ˢ Ici 0) (y : N) {z : EuclideanHalfSpace (n + 1)}
++    (hz : z ∈ (collarChart (n := n) hC hb y).target) :
++    Manifold.IsImmersionAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) k
++      (fun w ↦ ((collarChart (n := n) hC hb y).symm w : M)) z := by
++  let A := Prod.map (chartAt (EuclideanSpace ℝ (Fin n)) y).symm
++    (id : EuclideanHalfSpace 1 → EuclideanHalfSpace 1)
++  let Q := Prod.map (id : N → N) (fun s : EuclideanHalfSpace 1 ↦ s.val 0)
++  have hQ : Manifold.IsImmersion ((𝓡 n).prod (𝓡∂ 1)) ((𝓡 n).prod 𝓘(ℝ)) k Q :=
++    (Manifold.IsImmersion.id (I := 𝓡 n) (n := k) (M := N)).prodMap
++      (isImmersion_halfSpace_normalCoord hk)
++  let B : (EuclideanSpace ℝ (Fin n) × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin (n + 1)) :=
++    ((ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin n))).prodCongr
++      (PiLp.equivOfUnique 2 ℝ fun _ : Fin 1 ↦ ℝ).symm).trans
++        (EuclideanHalfSpace.collarAmbientEquiv n)
++  have hB : B '' range ((𝓡 n).prod 𝓘(ℝ)) = range (𝓡 (n + 1)) := by
++    rw [((𝓡 n).prod 𝓘(ℝ)).range_eq_univ, (𝓡 (n + 1)).range_eq_univ]
++    exact image_univ_of_surjective B.surjective
++  have hbQ := isImmersionAt_isLocalDiffeomorphAt_comp_of_image_range_eq B hB (hbd _)
++    (hQ.isImmersionAt (A ((EuclideanHalfSpace.collarDiffeomorph (k := ⊤) n).symm z)))
++  have hA : IsLocalDiffeomorphAt ((𝓡 n).prod (𝓡∂ 1)) ((𝓡 n).prod (𝓡∂ 1)) k A
++      ((EuclideanHalfSpace.collarDiffeomorph (k := ⊤) n).symm z) := by
++    apply IsLocalDiffeomorphAt.prodMap
++    · exact (chartAt (EuclideanSpace ℝ (Fin n)) y).isLocalDiffeomorphAt_symm_of_mem_maximalAtlas
++        (IsManifold.chart_mem_maximalAtlas y)
++        (by
++          change ((EuclideanHalfSpace.collarDiffeomorph (k := ⊤) n).symm z).1 ∈
++            (chartAt (EuclideanSpace ℝ (Fin n)) y).target
++          exact mem_collarChart_target hb hC y hz)
++    · exact (Diffeomorph.refl (𝓡∂ 1) _ k).isLocalDiffeomorph _
++  have hAD := isImmersionAt_comp_isLocalDiffeomorphAt hA hbQ
++  obtain ⟨L, hL⟩ := EuclideanHalfSpace.exists_continuousLinearEquiv_image_range_prod n
++  have hL' : L.symm '' range (𝓡∂ (n + 1)) = range ((𝓡 n).prod (𝓡∂ 1)) := by
++    rw [← hL, ← image_comp]
++    simp
++  have hD := isImmersionAt_comp_diffeomorph_of_image_range_eq L.symm hL'
++    (EuclideanHalfSpace.collarDiffeomorph (k := ⊤) n).symm (hk.trans le_top) hAD
++  apply hD.congr_of_eventuallyEq
++  exact Filter.Eventually.of_forall fun w ↦ by
++    simp only [Function.comp_apply, A, Q, Prod.map, id_eq,
++      collarChart_symm_apply, coe_collarPiece]
++
++omit [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin n)) N] in
++private theorem exists_localDiffeomorphAt_interiorChart_symm [IsManifold (𝓡 (n + 1)) k M]
++    (hCo : IsOpen (C \ range f)) (x : C) (hx : (x : M) ∉ range f)
++    {z : EuclideanHalfSpace (n + 1)}
++    (hz : z ∈ (interiorChart (n := n) hCo x hx).target) :
++    ∃ g : EuclideanHalfSpace (n + 1) → M,
++      IsLocalDiffeomorphAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) k g z ∧
++      g =ᶠ[𝓝 z] (fun w ↦ ((interiorChart (n := n) hCo x hx).symm w : M)) ∧
++      (𝓡∂ (n + 1)).IsInteriorPoint z := by
++  obtain ⟨hz0, hzt, -⟩ := mem_interiorChart_target hCo x hx hz
++  let Θ := (EuclideanHalfSpace.isOpenEmbedding_interiorEmbedding n).toOpenPartialHomeomorph
++    (EuclideanHalfSpace.interiorEmbedding n)
++  have hzΘ : z ∈ Θ.target := by
++    dsimp [Θ]
++    rw [IsOpenEmbedding.toOpenPartialHomeomorph_target,
++      EuclideanHalfSpace.range_interiorEmbedding]
++    exact hz0
++  have hΘ : IsLocalDiffeomorphAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) k Θ.symm z :=
++    Θ.isLocalDiffeomorphAt_symm_of_contMDiffOn
++      (EuclideanHalfSpace.contMDiff_interiorEmbedding n).contMDiffOn
++      (EuclideanHalfSpace.contMDiffOn_interiorEmbedding_symm_target n) hzΘ
++  have hchart : IsLocalDiffeomorphAt (𝓡 (n + 1)) (𝓡 (n + 1)) k
++      (chartAt (EuclideanSpace ℝ (Fin (n + 1))) (x : M)).symm (Θ.symm z) :=
++    (chartAt (EuclideanSpace ℝ (Fin (n + 1))) (x : M)).isLocalDiffeomorphAt_symm_of_mem_maximalAtlas
++      (IsManifold.chart_mem_maximalAtlas (I := 𝓡 (n + 1)) (n := k) (x : M)) hzt
++  let g := (chartAt (EuclideanSpace ℝ (Fin (n + 1))) (x : M)).symm ∘ Θ.symm
++  have hg : IsLocalDiffeomorphAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) k g z :=
++    hΘ.comp (K := 𝓡 (n + 1)) (P := M) hchart
++  have hzi : (𝓡∂ (n + 1)).IsInteriorPoint z := by
++    rw [ModelWithCorners.IsInteriorPoint, interior_range_modelWithCornersEuclideanHalfSpace]
++    simpa using hz0
++  refine ⟨g, hg, ?_, hzi⟩
++  filter_upwards [(interiorChart (n := n) hCo x hx).open_target.mem_nhds hz] with w hw
++  simpa only [g, Function.comp_apply] using (mem_interiorChart_target hCo x hx hw).2.2.symm
++
++omit [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin n)) N] in
++private theorem isImmersionAt_interiorChart_symm [IsManifold (𝓡 (n + 1)) k M]
++    (hCo : IsOpen (C \ range f)) (x : C) (hx : (x : M) ∉ range f)
++    {z : EuclideanHalfSpace (n + 1)}
++    (hz : z ∈ (interiorChart (n := n) hCo x hx).target) :
++    Manifold.IsImmersionAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) k
++      (fun w ↦ ((interiorChart (n := n) hCo x hx).symm w : M)) z := by
++  obtain ⟨g, hg, hgeq, hzi⟩ := exists_localDiffeomorphAt_interiorChart_symm (k := k) hCo x hx hz
++  have hdom := isLocalDiffeomorphAt_extChartAt_symm (I := 𝓡∂ (n + 1)) (n := k)
++    ((ModelWithCorners.isInteriorPoint_iff (I := 𝓡∂ (n + 1))).mp hzi)
++  have hdom' : IsLocalDiffeomorphAt (𝓡 (n + 1)) (𝓡∂ (n + 1)) k
++      (extChartAt (𝓡∂ (n + 1)) z).symm (extChartAt (𝓡∂ (n + 1)) z z) := hdom
++  have hcod := isLocalDiffeomorphAt_extChartAt_self (I := 𝓡 (n + 1)) (M := M) (n := k) (g z)
++  have hp : (extChartAt (𝓡∂ (n + 1)) z).symm (extChartAt (𝓡∂ (n + 1)) z z) = z :=
++    (extChartAt (𝓡∂ (n + 1)) z).left_inv (mem_extChartAt_source z)
++  have hg' : IsLocalDiffeomorphAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) k g
++      ((extChartAt (𝓡∂ (n + 1)) z).symm (extChartAt (𝓡∂ (n + 1)) z z)) := by
++    rwa [hp]
++  have hcod' : IsLocalDiffeomorphAt (𝓡 (n + 1)) (𝓡 (n + 1)) k
++      (extChartAt (𝓡 (n + 1)) (g z))
++      ((g ∘ (extChartAt (𝓡∂ (n + 1)) z).symm) (extChartAt (𝓡∂ (n + 1)) z z)) := by
++    simpa only [Function.comp_apply, hp] using hcod
++  have hw : IsLocalDiffeomorphAt (𝓡 (n + 1)) (𝓡 (n + 1)) k
++      (writtenInExtChartAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) z g)
++      (extChartAt (𝓡∂ (n + 1)) z z) :=
++    (hdom'.comp (K := 𝓡 (n + 1)) (P := M) hg').comp
++      (K := 𝓡 (n + 1)) (P := EuclideanSpace ℝ (Fin (n + 1))) hcod'
++  have hid : Manifold.IsImmersionAtOfComplement PUnit.{1} (𝓡 (n + 1)) (𝓡 (n + 1)) k
++      (@id (EuclideanSpace ℝ (Fin (n + 1)))) (extChartAt (𝓡∂ (n + 1)) z z) :=
++    (Manifold.IsImmersionOfComplement.id (I := 𝓡 (n + 1))
++      (M := EuclideanSpace ℝ (Fin (n + 1))) (n := k)) _
++  have hwimm : Manifold.IsImmersionAtOfComplement PUnit.{1} (𝓡 (n + 1)) (𝓡 (n + 1)) k
++      (writtenInExtChartAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) z g)
++      (extChartAt (𝓡∂ (n + 1)) z z) := by
++    simpa only [Function.comp_id, id_eq] using
++      (isImmersionAtOfComplement_isLocalDiffeomorphAt_comp
++        (f := @id (EuclideanSpace ℝ (Fin (n + 1))))
++        (k := writtenInExtChartAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) z g) hw hid)
++  have himm := Manifold.IsImmersionAtOfComplement.of_writtenInExtChartAt_of_isInteriorPoint
++    hg.contMDiffAt.continuousAt hzi BoundarylessManifold.isInteriorPoint hwimm
++  exact himm.isImmersionAt.congr_of_eventuallyEq hgeq
++
++/-- The inclusion of a side of a smooth bicollar into the ambient manifold is a `C^k` smooth
++embedding, for the manifold structure of `TauCeti.IsBicollar.isManifold_sideChartedSpace`. -/
++theorem isSmoothEmbedding_subtypeVal_sideChartedSpace [IsManifold (𝓡 (n + 1)) k M]
++    [IsManifold (𝓡 n) k N] (hb : IsBicollar f b)
++    (hbd : IsLocalDiffeomorph ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k b) (hk : k ≤ ∞)
++    (hC : b ⁻¹' C = univ ×ˢ Ici 0) (hCo : IsOpen (C \ range f)) :
++    letI := hb.sideChartedSpace (n := n) hC hCo
++    Manifold.IsSmoothEmbedding (𝓡∂ (n + 1)) (𝓡 (n + 1)) k (Subtype.val : C → M) := by
++  let := hb.sideChartedSpace (n := n) hC hCo
++  let _ := hb.isManifold_sideChartedSpace hbd hC hCo
++  refine ⟨isImmersion_iff_forall_isImmersionAt.2 fun c ↦ ?_, IsEmbedding.subtypeVal⟩
++  let e := sideChart (n := n) hb hC hCo c
++  have hec : c ∈ e.source := sideChart_spec hb hC hCo c |>.1
++  have hez : e c ∈ e.target := e.map_source hec
++  have he : IsLocalDiffeomorphAt (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) k e.symm (e c) :=
++    e.isLocalDiffeomorphAt_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas c) hez
++  have hcomp : Manifold.IsImmersionAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) k
++      (Subtype.val ∘ e.symm) (e c) := by
++    dsimp [e, sideChart] at hez ⊢
++    split_ifs at hez ⊢ with hc
++    · exact isImmersionAt_collarChart_symm hb hbd hk hC _ hez
++    · exact isImmersionAt_interiorChart_symm hCo c hc hez
++  have h := (isImmersionAt_comp_isLocalDiffeomorphAt_iff he).1 hcomp
++  rw [e.left_inv hec] at h
++  exact h
++
+ end Smooth
+ 
+ end IsBicollar
+diff --git a/TauCeti/Geometry/Manifold/Immersion/ModelChange.lean b/TauCeti/Geometry/Manifold/Immersion/ModelChange.lean
+index 467853744c..7f1dd23af9 100644
+--- a/TauCeti/Geometry/Manifold/Immersion/ModelChange.lean
++++ b/TauCeti/Geometry/Manifold/Immersion/ModelChange.lean
+@@ -6,10 +6,12 @@ Authors: The Tau Ceti contributors
+ module
+ 
+ public import Mathlib.Geometry.Manifold.Diffeomorph
++public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+ public import Mathlib.Geometry.Manifold.Immersion
+ public import Mathlib.Geometry.Manifold.SmoothEmbedding
+ public import TauCeti.Geometry.Manifold.ModelTransport.Diffeomorph
+ public import TauCeti.Geometry.Manifold.ModelWithCorners.ModelHomeomorph
++import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+ 
+ /-!
+ # Immersions and diffeomorphisms across a linear change of models
+@@ -37,6 +39,9 @@ modelled on a half-space moves immersions between the two models.
+   whose source model is linearly related to the old one preserves immersions.
+ * `TauCeti.isImmersionAtOfComplement_diffeomorph_comp_of_image_range_eq` and
+   `TauCeti.isImmersionAt_diffeomorph_comp_of_image_range_eq`: the same for postcomposing.
++* `TauCeti.isImmersionAtOfComplement_isLocalDiffeomorphAt_comp_of_image_range_eq` and
++  `TauCeti.isImmersionAt_isLocalDiffeomorphAt_comp_of_image_range_eq`: the local-diffeomorphism
++  version of postcomposition, after shrinking the source chart.
+ * `Diffeomorph.isImmersionAtOfComplement_chartedSpaceComp`,
+   `Diffeomorph.isImmersionAt_chartedSpaceComp` and
+   `Diffeomorph.isSmoothEmbedding_chartedSpaceComp`: following the charts of the source with a
+@@ -175,6 +180,65 @@ theorem isImmersionAt_diffeomorph_comp_of_image_range_eq [IsManifold J₁ n N₁
+   (isImmersionAtOfComplement_diffeomorph_comp_of_image_range_eq B hB e hnm
+     h.isImmersionAtOfComplement_complement).isImmersionAt
+ 
++/-- Postcomposing an immersion with a local diffeomorphism across linearly related models
++preserves its normal form, with the same complement. -/
++theorem isImmersionAtOfComplement_isLocalDiffeomorphAt_comp_of_image_range_eq
++    [IsManifold J₁ n N₁] (B : E' ≃L[𝕜] E₁') (hB : B '' range J = range J₁)
++    {g : N → N₁} {x : M} (hg : IsLocalDiffeomorphAt J J₁ n g (f x))
++    (h : IsImmersionAtOfComplement F I J n f x) :
++    IsImmersionAtOfComplement F I J₁ n (g ∘ f) x := by
++  have hcont : ContinuousAt (g ∘ f) x := hg.contMDiffAt.continuousAt.comp h.continuousAt
++  obtain ⟨Θ, hxΘ, hgΘ⟩ := hg
++  set W := interior (f ⁻¹' Θ.source)
++  have hxW : x ∈ W := mem_interior_iff_mem_nhds.2
++    (h.continuousAt.preimage_mem_nhds (Θ.open_source.mem_nhds hxΘ))
++  have hχ := h.codChart_mem_maximalAtlas
++  have hW : interior W ⊆ f ⁻¹' Θ.source := interior_subset.trans interior_subset
++  set ψ := (Θ.symm.toOpenPartialHomeomorph.trans h.codChart).transHomeomorph
++    (B.modelHomeomorph hB)
++  refine IsImmersionAtOfComplement.mk_of_continuousAt hcont (h.equiv.trans B)
++    (h.domChart.restr W) ψ ?_ ?_ (restr_mem_maximalAtlas _ h.domChart_mem_maximalAtlas
++      isOpen_interior) ?_ fun u hu ↦ ?_
++  · exact ⟨h.mem_domChart_source, by rwa [interior_interior]⟩
++  · change g (f x) ∈ Θ.target ∧ Θ.symm (g (f x)) ∈ h.codChart.source
++    rw [hgΘ hxΘ]
++    refine ⟨Θ.toPartialEquiv.map_source hxΘ, ?_⟩
++    rw [PartialDiffeomorph.symm_toPartialEquiv, Θ.toPartialEquiv.left_inv hxΘ]
++    exact h.mem_codChart_source
++  · refine OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn _ ?_ ?_
++    · exact (B.contMDiff_modelHomeomorph hB).comp_contMDiffOn
++        ((contMDiffOn_of_mem_maximalAtlas hχ).comp (Θ.symm.contMDiffOn.mono inter_subset_left)
++          fun y hy ↦ hy.2)
++    · exact Θ.contMDiffOn.comp ((contMDiffOn_symm_of_mem_maximalAtlas hχ).comp
++        (B.contMDiff_modelHomeomorph_symm hB).contMDiffOn fun y hy ↦ hy.1) fun y hy ↦ hy.2
++  · simp only [OpenPartialHomeomorph.extend_target, OpenPartialHomeomorph.restr_target,
++      mem_inter_iff, mem_preimage] at hu
++    obtain ⟨⟨hu₁, hu₂⟩, hu₃⟩ := hu
++    have hu' : u ∈ (h.domChart.extend I).target := by
++      rw [OpenPartialHomeomorph.extend_target]
++      exact ⟨hu₁, hu₃⟩
++    have hfy : f (h.domChart.symm (I.symm u)) ∈ Θ.source := hW hu₂
++    have hψ (y : N) (hy : y ∈ Θ.source) : ψ (g y) = B.modelHomeomorph hB (h.codChart y) := by
++      change B.modelHomeomorph hB (h.codChart (Θ.symm (g y))) = _
++      rw [hgΘ hy, PartialDiffeomorph.symm_toPartialEquiv, Θ.toPartialEquiv.left_inv hy]
++    calc
++      _ = J₁ (ψ (g (f (h.domChart.symm (I.symm u))))) := rfl
++      _ = J₁ (B.modelHomeomorph hB (h.codChart (f (h.domChart.symm (I.symm u))))) := by
++        rw [hψ _ hfy]
++      _ = B (J (h.codChart (f (h.domChart.symm (I.symm u))))) := by
++        rw [ContinuousLinearEquiv.model_modelHomeomorph]
++      _ = B (h.equiv (u, 0)) := congrArg B (h.writtenInCharts hu')
++      _ = (h.equiv.trans B) (u, 0) := rfl
++
++/-- Postcomposing an immersion at a point with a local diffeomorphism across linearly related
++models preserves being an immersion at that point. -/
++theorem isImmersionAt_isLocalDiffeomorphAt_comp_of_image_range_eq [IsManifold J₁ n N₁]
++    (B : E' ≃L[𝕜] E₁') (hB : B '' range J = range J₁) {g : N → N₁} {x : M}
++    (hg : IsLocalDiffeomorphAt J J₁ n g (f x)) (h : IsImmersionAt I J n f x) :
++    IsImmersionAt I J₁ n (g ∘ f) x :=
++  (isImmersionAtOfComplement_isLocalDiffeomorphAt_comp_of_image_range_eq B hB hg
++    h.isImmersionAtOfComplement_complement).isImmersionAt
++
+ /-! ### Changing the charts of the source -/
+ 
+ /-- Following the charts of `M` with a `C^m` diffeomorphism of models `Φ : H ≃ₘ H₁`, `n ≤ m`,
+-- 
+2.53.0
+

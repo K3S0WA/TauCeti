@@ -1,0 +1,6 @@
+verify 9aff98b97916 against TauCetiProject/TauCeti main 0147d8665127: 5 changed file(s); toolchain leanprover/lean4:v4.38.0-rc2, Mathlib 3b556f815b81
+  lint: PASS in 350s
+    scope: scoped: against 0147d8665127319bb41bc35528494e8f81dd9ced
+    local-sources: PASS
+SELECTED CHECKS PASS (not a full verify) — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/9aff98b97916-20261222T114728-ibzq2mdd/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.

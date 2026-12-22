@@ -394,3 +394,35 @@ is added to `SUBMISSIONS.md` merely because this patch exists.
   [reconstruction log](../checks/gt-1.2.04-b-patch-reconstruction.log).
 - No push, PR, issue, comment or external CI action was made. This is local delivery evidence only,
   and no entry is added to `SUBMISSIONS.md` merely because the patch and complete receipt exist.
+
+## `al/ball-exterior-embedding`
+
+- Patch: [al-ball-exterior-embedding.patch](al-ball-exterior-embedding.patch).
+- Base commit: `0147d8665127319bb41bc35528494e8f81dd9ced`.
+- Head commit: `9aff98b9791635d10ae18a9ace15a661b5e1bfd1`.
+- Final tree hash: `d2576eff625b2243949b8a40081cbda22c6cd1ab`.
+- Patch SHA-256: `7df468bf2ac893069ebb4a0de18b51f9520d5965a5c5ca0b3fe7ad276d5420ab`.
+- Source SHA-256: BicollarSide `35c2966ba86c8ec50f774aadf3117f836d8b7d7eb31fe1c0e296326d3d31a25e`;
+  ModelChange `936df69bf345d13677c79610acdcc8286a3085da5937818cd2684f9edb6cbb65`;
+  Boundary/BallExterior `5829886cb9cb72e4910092a63ebbf37a53c184a2f00b532bb97073b1482d2ace`;
+  Boundary/BallExteriorEmbedding `f8bff610ec45a8a6f4e0c38b0d1141c7fa39ee01baf11fff67dcd7711fc695d3`;
+  Examples/BallExteriorEmbedding `12db745e36b89c896face82ece08b8687e07491f45c69010fde0922244780354`.
+- Complete scoped receipt: [gt-1.2.07-b-full-receipt.json](../checks/gt-1.2.07-b-full-receipt.json),
+  id `9aff98b97916-20261222T115959-4hwmj47j`, exact head/base/files, clean `dirty=false`, `ok=true`
+  and `complete=true`; all six local stages pass, with 136 declarations and zero axiom violations.
+  Full log: [gt-1.2.07-b-full-verify.log](../checks/gt-1.2.07-b-full-verify.log).
+- PR description and complete Q1–Q5 block:
+  [al-ball-exterior-embedding-pr.md](../checks/al-ball-exterior-embedding-pr.md), validated
+  `description OK`; SHA-256 `8eb55a45d385f198e8734bd93b1a488d1cbd94c58be5f85f7aec15bc458b489c`.
+- Verified source/worktree: `../verify-ball-exterior-embedding-alt`, exact same head and source
+  hashes; the complete verifier ran in detached `../verify-ball-exterior-embedding-full` at that
+  commit.
+- Patch content: one commit modifying five modules (398 insertions, three deletions). B supplies a
+  general side-of-bicollar smooth-embedding theorem, canonical model-change lemmas, the exact
+  ball-exterior embedding and relative slice, and a separate Examples consumer. A's specialized
+  one-file proof remains an accepted alternative and is not stacked.
+- Rebuild instruction: apply the patch on the listed base and check the tree hash. Coordinator
+  index-only reconstruction produced `d2576eff625b2243949b8a40081cbda22c6cd1ab`; see
+  [reconstruction log](../checks/gt-1.2.07-b-patch-reconstruction.log).
+- No push, PR, issue, comment or external CI action was made. This is local delivery evidence only,
+  and no entry is added to `SUBMISSIONS.md` merely because the patch and complete receipt exist.

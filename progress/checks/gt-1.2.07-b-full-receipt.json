@@ -1,0 +1,79 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-embedding-full",
+ "head": "9aff98b9791635d10ae18a9ace15a661b5e1bfd1",
+ "dirty": false,
+ "base": "0147d8665127319bb41bc35528494e8f81dd9ced",
+ "files": [
+  "TauCeti/Examples/Geometry/Manifold/Boundary/BallExteriorEmbedding.lean",
+  "TauCeti/Geometry/Manifold/Boundary/BallExterior.lean",
+  "TauCeti/Geometry/Manifold/Boundary/BallExteriorEmbedding.lean",
+  "TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean",
+  "TauCeti/Geometry/Manifold/Immersion/ModelChange.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.38.0-rc2",
+ "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+ "tauceti_tools_main": "a793904ac5b2257de3d7223a89e6ede02112e102",
+ "started": "2026-12-22T11:59:59Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 6,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/9aff98b97916-20261222T115959-4hwmj47j/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 11,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/9aff98b97916-20261222T115959-4hwmj47j/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": true,
+   "rc": 0,
+   "seconds": 204,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/9aff98b97916-20261222T115959-4hwmj47j/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": true,
+   "rc": 0,
+   "seconds": 45,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/9aff98b97916-20261222T115959-4hwmj47j/test.log",
+   "notes": [
+    "scope: scoped: against 0147d8665127319bb41bc35528494e8f81dd9ced",
+    "local-axioms: TauCeti.Examples.Geometry.Manifold.Boundary.BallExteriorEmbedding: checked 6 compiled declaration(s)",
+    "local-axioms: TauCeti.Geometry.Manifold.Immersion.ModelChange: checked 16 compiled declaration(s)",
+    "local-axioms: TauCeti.Geometry.Manifold.Boundary.BallExteriorEmbedding: checked 1 compiled declaration(s)",
+    "local-axioms: TauCeti.Geometry.Manifold.Boundary.BicollarSide: checked 79 compiled declaration(s)",
+    "local-axioms: TauCeti.Geometry.Manifold.Boundary.BallExterior: checked 34 compiled declaration(s)",
+    "local-axioms: checked 5 changed module(s), 136 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.",
+    "module-system: all 80242 TauCeti module(s) opt into the module system."
+   ]
+  },
+  {
+   "step": "lint",
+   "ok": true,
+   "rc": 0,
+   "seconds": 395,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/9aff98b97916-20261222T115959-4hwmj47j/lint.log",
+   "notes": [
+    "scope: scoped: against 0147d8665127319bb41bc35528494e8f81dd9ced",
+    "local-sources: PASS"
+   ]
+  }
+ ],
+ "ok": true,
+ "finished": "2026-12-22T12:11:01Z",
+ "complete": true
+}
