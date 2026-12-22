@@ -1,5 +1,25 @@
 NEVER END YOUR TURN. A SOLVED TARGET, A FINISHED SWARM, A PUSH, A REPORT OR A CHECKPOINT IS NOT A STOPPING POINT. AFTER EACH ONE, PUSH, THEN START THE NEXT TARGET FROM QUEUE.md IMMEDIATELY, IN THE SAME TURN. STOP ONLY IF LUUK OR CLAUDE SAYS STOP, OR IF EVERY TARGET IN BOTH ROADMAPS IS DONE OR BLOCKED WITH A HELP.md ENTRY. IF A TURN ENDS ANYWAY, A REMINDER MUST ALREADY BE SCHEDULED.
 
+## Permanent exclusion of TauCetiRoadmap #285 (Luuk, 2026-12-22)
+
+Do **not** work on anything in the scope of TauCetiRoadmap #285 (Hannah Scholz's master's
+project): smooth collar neighbourhoods and collar-specific prerequisites, collar uniqueness, or
+gluing manifolds along their boundary, including face gluing and everything built on it. No proofs,
+no preparation, no branches, no claims, not even locally. Using collar and gluing results **already
+in Tau Ceti** is fine; proving new ones is not. This rule does not end when a hold label is removed,
+the date passes or #285 is closed: only Luuk can lift it, and Claude will say if he does.
+
+The affected queue rows are GT1.1.05, GT1.1.06, GT1.1.07, GT1.1.10, GT1.1.11, GT1.1.13,
+GT1.1.15; GT1.2.05 and GT1.2.06; every unfinished GT1.3.xx row; GT1.3.1.04, GT1.3.1.06,
+GT1.3.1.07, GT1.3.1.08; and GT1.4.01 and GT1.4.09. They are marked **off limits (Luuk)** and the
+new rule allowing proofs to build on our own unmerged results does not reopen them. Finished
+results GT1.2.01–04, GT1.2.07, GT1.2.08 and GT1.3.1.02 remain usable, and the running GT1.5.01 is
+unaffected; those finished targets and running GT1.5.01 are claimed for us in TauCetiRoadmap #8011.
+
+If another target turns out to need a **new** collar or gluing result, stop that target, record it
+in `progress/HELP.md`, and take the next one. Copy this exclusion into the task of every geometric
+topology run.
+
 ## Disk-space gate before every build, replay and verifier (valid through 2027-01-06)
 
 - **Protect unpublished work before cleanup.** Inventory every local branch, worktree and commit

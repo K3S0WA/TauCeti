@@ -4798,3 +4798,20 @@ has been started. Planning audit confirms that `al/bifibrant-derivability` suppl
 remains blocked. `programme` already contains that older accepted integration; after the run ends,
 merge current main and add only accepted results still missing. Roadmap B resumes only when no A
 row is ready under the new rule. Backup refreshed after the accepted limitation.
+
+## Permanent collar/gluing exclusion — 2026-12-22T17:24:14Z
+
+Added Luuk's permanent TauCetiRoadmap #285 exclusion at the top of RULES.md, directly under the
+never-end block: no proofs, preparation, branches or claims for smooth collar neighbourhoods,
+collar-specific prerequisites, collar uniqueness, or boundary/face gluing and everything built on
+it, even locally. Existing Tau Ceti collar/gluing results may be used. Only Luuk can lift the
+exclusion, regardless of hold-label removal, date or issue closure. Every future geometric topology
+task must copy it. A target that turns out to need a new collar or gluing result must stop, receive
+a HELP.md entry and move to the next target.
+
+Marked **36** ready/waiting/held rows **off limits (Luuk)**: the named GT1.1 rows, GT1.2.05–06,
+all unfinished GT1.3.xx rows, and GT1.4.01/09. Preserved the 13 public/taken-by-others records and
+finished GT1.3.1.02, and running GT1.5.01 is unaffected. The finished GT1.2.01–04, 07, 08 and
+GT1.3.1.02 plus running GT1.5.01 are claimed for us in TauCetiRoadmap #8011. The queue header
+explicitly notes that historical ready/waiting prose in final columns is subordinate to this
+exclusion. No new collar/gluing dependency has been found, so no HELP.md entry was needed.
