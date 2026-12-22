@@ -718,7 +718,7 @@ private theorem isBoundaryPoint_piece_of_mem_range (hφ : IsOpenEmbedding φ)
   have hb' : (𝓡∂ (n + 1)).IsBoundaryPoint
       (pieceMap hφ hφi r j (((isOpenEmbedding_pieceMap hφ hφi r j).toOpenPartialHomeomorph _).symm
         q.val.val)) := hright.symm ▸ q.val.property
-  exact hb.2 hb' 
+  exact hb.2 hb'
 
 def ambientSection (hφ : IsOpenEmbedding φ)
     (hφi : range φ ⊆ (𝓡∂ (n + 1)).interior X) (hr : 0 < r)
