@@ -4924,3 +4924,23 @@ The rejected head and accepted B were preserved by another atomic backup refresh
 SHA-256 `3627a08e3570e04729953c52a5be513316932e0116d2c6c26e6ccad24f918ca0`, 10 refs and 11
 prerequisites, all on newly fetched upstream `a89e8dee91`. This is preservation, not acceptance of
 A. Disk: 70 GiB free.
+
+## AL §1.2.3 solved with two alternatives; B selected — 2026-12-22T20:02:40Z
+
+Accepted m1's repaired head `bd6dc323762c944e2d155c7db0f1e83159b2da93`, ending `smxz0wx69`
+solved with two alternatives. Its repair diff is exactly 19 inserted/9 deleted formatting lines at
+the nine rejected locations; no statement or proof content changed. New source SHA-256 is
+`6505c1cf2b516a7b779b40b52a55e3b5da900879f5802afb7bc58f5bec6d02cf`. Fresh independent checks
+passed actual `long_lines.py`, warning-fatal replay, the **2,594-job** build, ordinary consumer,
+principal axiom reports and native LocalAxioms (**284 declarations, zero violations**). Q5 maximum
+raw span is 38 and maximum width 100. Review: `checks/al-1.2.3-a-coordinator-review.md`.
+
+Selected B `f80c8028a67007e14edf70257a075bedb6a3a5e9` for integration because its 577-line
+construction is shorter than A's 650 lines and exposes three public identification lemmas around
+its named factorization record. A remains an accepted alternative; they are not stacked. No full
+verifier or external CI is claimed. The accepted-result backup refresh passed: 3,134,217 bytes,
+SHA-256 `3aa3fd7e0b14582992ce3b5e064256942d423ee02610cdfc287d20fa5bf74749`, 10 refs and 11
+prerequisites, containing both accepted heads. Upstream target-area files did not change between
+`17de2ea512` and current `a89e8dee91`; root's old b19 Mathlib checkout is not being used for a
+misaligned build. B's exact candidate build at the rc2 integration base remains the selected
+compile evidence. Integration and AL §1.2.4 preflight follow in this turn. Disk: 70 GiB free.

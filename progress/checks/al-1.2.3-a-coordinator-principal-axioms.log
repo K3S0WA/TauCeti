@@ -1,0 +1,71 @@
+@CategoryTheory.Equifier.equalizingChain : {K : Type u_4} →
+  [inst : CategoryTheory.Category.{u_2, u_4} K] →
+    {L : Type u_5} →
+      [inst_1 : CategoryTheory.Category.{u_3, u_5} L] →
+        {F G : CategoryTheory.Functor K L} →
+          (φ ψ : F ⟶ G) →
+            (κ : Cardinal.{u_1}) →
+              [inst_2 : Fact κ.IsRegular] →
+                (lam : Cardinal.{u_1}) →
+                  Cardinal.aleph0 ≤ lam →
+                    lam < κ →
+                      [CategoryTheory.IsCardinalAccessibleCategory K κ] →
+                        [CategoryTheory.IsCardinalAccessibleCategory L κ] →
+                          [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K] →
+                            [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType L] →
+                              [F.IsCardinalAccessible κ] →
+                                [G.IsCardinalAccessible κ] →
+                                  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType F] →
+                                    [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType G] →
+                                      [F.PreservesCardinalPresentable κ] →
+                                        [Nonempty lam.ord.ToType] →
+                                          [inst_13 : OrderBot lam.ord.ToType] →
+                                            [inst_14 : NoMaxOrder lam.ord.ToType] →
+                                              {A X : K} →
+                                                [inst_15 : CategoryTheory.IsCardinalPresentable A κ] →
+                                                  (f : A ⟶ X) →
+                                                    CategoryTheory.equifier φ ψ X →
+                                                      CategoryTheory.Equifier.EqualizingChain φ ψ κ lam.ord.ToType f
+@CategoryTheory.Equifier.presentableFactorization : {K : Type u_4} →
+  [inst : CategoryTheory.Category.{u_2, u_4} K] →
+    {L : Type u_5} →
+      [inst_1 : CategoryTheory.Category.{u_3, u_5} L] →
+        {F G : CategoryTheory.Functor K L} →
+          (φ ψ : F ⟶ G) →
+            (κ : Cardinal.{u_1}) →
+              [inst_2 : Fact κ.IsRegular] →
+                (lam : Cardinal.{u_1}) →
+                  Cardinal.aleph0 ≤ lam →
+                    lam < κ →
+                      [CategoryTheory.IsCardinalAccessibleCategory K κ] →
+                        [CategoryTheory.IsCardinalAccessibleCategory L κ] →
+                          [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K] →
+                            [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType L] →
+                              [F.IsCardinalAccessible κ] →
+                                [G.IsCardinalAccessible κ] →
+                                  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType F] →
+                                    [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType G] →
+                                      [F.PreservesCardinalPresentable κ] →
+                                        {A X : K} →
+                                          [inst_12 : CategoryTheory.IsCardinalPresentable A κ] →
+                                            (f : A ⟶ X) →
+                                              CategoryTheory.equifier φ ψ X →
+                                                CategoryTheory.Equifier.PresentableFactorization φ ψ κ f
+@CategoryTheory.Equifier.exists_presentable_factorization : ∀ {K : Type u_4}
+  [inst : CategoryTheory.Category.{u_2, u_4} K] {L : Type u_5} [inst_1 : CategoryTheory.Category.{u_3, u_5} L]
+  {F G : CategoryTheory.Functor K L} (φ ψ : F ⟶ G) (κ : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular]
+  (lam : Cardinal.{u_1}),
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [CategoryTheory.IsCardinalAccessibleCategory K κ] [CategoryTheory.IsCardinalAccessibleCategory L κ]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType L] [F.IsCardinalAccessible κ]
+        [G.IsCardinalAccessible κ] [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType F]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType G] [F.PreservesCardinalPresentable κ] {A X : K}
+        [CategoryTheory.IsCardinalPresentable A κ] (f : A ⟶ X),
+        CategoryTheory.equifier φ ψ X →
+          ∃ Y,
+            CategoryTheory.IsCardinalPresentable Y κ ∧
+              CategoryTheory.equifier φ ψ Y ∧ ∃ g h, f = CategoryTheory.CategoryStruct.comp g h
+'CategoryTheory.Equifier.presentableFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Equifier.exists_presentable_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
