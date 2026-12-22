@@ -4363,3 +4363,17 @@ helpers without changing the public statement. B continues with one repair run a
 active. Details: `checks/gt-1.3.1.02-b-first-q5-rejection.md`. Initial missing-artifact errors were
 coordinator harness setup and were fixed by copying the full pinned TauCeti import closure, not by
 editing the candidate. Disk: 71 GiB free.
+
+## GT1.3.1.02 A first candidate rejected pending Q5 repair — 2026-12-22T05:02:00Z
+
+A's candidate `30676893acb33aa17d77d7299a119119b4837b8c` independently passed the copied module,
+**12,122-job** build and ordinary consumer. Native checking passed **19 declarations, zero
+violations**, and all eight principal axiom reports stayed within the allowlist. Its interpolation
+and interior construction are mathematically coherent on inspection.
+
+Q5 failed for three new declarations: the 76-line initial interpolation, 130-line interior Morse
+construction and 61-line empty-boundary transport. Their shared dependency-chain notes do not
+establish unsplittability; private scalar-height, critical-support/global-Morse and chart-equivalence
+helpers were requested. The pre-existing 53-line upstream critical-value theorem was explicitly
+excluded from scope. m1 is out of model budget and cannot repair; B remains active on its repair.
+Details: `checks/gt-1.3.1.02-a-first-q5-rejection.md`. Disk: 70 GiB free.

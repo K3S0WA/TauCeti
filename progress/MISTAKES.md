@@ -1205,3 +1205,8 @@ Updated: 2026-12-22T03:32:00Z
     pinned TauCeti import closure fixed the harness without editing candidate sources. Kind:
     tooling. Rule 16: compute the target's complete local import closure before a copied replay and
     keep environment failures distinct from proof failures.
+200. **Direction A also used dependency-chain length as a substitute for Q5 justification.** Its
+    new declarations spanned 76, 130 and 61 lines even though scalar-height, critical-support and
+    chart-equivalence stages have natural private-lemma boundaries. Kind: process/style. Rules
+    16/19 and Q5: judge added declarations individually and do not count a pre-existing upstream
+    over-50 theorem as a new-candidate finding.
