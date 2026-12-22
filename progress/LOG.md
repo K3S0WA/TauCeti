@@ -4459,3 +4459,17 @@ nonempty subtype witness, not substitute centre puncture. Allocated
 `../verify-ball-exterior-connected` (`pr/ball-exterior-connected`) and
 `../verify-ball-exterior-connected-alt` (`al/ball-exterior-connected`). Evidence:
 `checks/next-gt-1.2.03/PREFLIGHT.md`. Disk at allocation: 60 GiB. Launch follows now.
+
+## GT1.2.03 Direction A accepted locally — 2026-12-22T07:42:00Z
+
+Started `smxydelw5` with two Kimi/max members, 400 steps and 720 minutes on upstream
+`1bdd5e16ef6a897e8ad9b7de873fcd610f6d9515`. A's candidate
+`607ce430a898ee716866d2f3226c26d6baaf960d` adds the exact `ConnectedSpace` wrapper with source
+SHA-256 `c159b3f8121e448e35918d7b43a3bcd523a4f2cfc718fd603b46c45104e8822d`. It uses the entire
+open-ball frontier and connected sphere, with an explicit boundary-sphere `toNonempty` witness, not
+centre puncture.
+
+Independent copied replay, generic/Euclidean-plane consumers and the **10,962-job** build passed.
+Native checking passed **34 declarations, zero violations**, and the principal axiom report is
+allowlisted. Accepted A locally; B remains active and no full verifier or delivery candidate has
+been selected. Review: `checks/gt-1.2.03-a-coordinator-review.md`. Disk: 57 GiB free.
