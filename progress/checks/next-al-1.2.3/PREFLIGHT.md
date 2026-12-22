@@ -39,3 +39,7 @@ Both directions must preserve the exact asymmetric hypotheses, expose named fact
 and derive the existential factorization theorem. Each must include a meaningful consumer and
 compile its changed module before submission. No full verifier is authorized inside the run.
 Disk after allocation is 70 GiB free; the 15/10 GiB small-build start/floor rules apply.
+
+Launched `smxz0wx69` with two `moonshotai/kimi-k3.1-pro` members at maximum reasoning effort,
+400 model steps per member and a 720-minute deadline. No candidate, coordinator replay, accepted
+solution, full receipt, or external result exists at launch.

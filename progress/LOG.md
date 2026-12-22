@@ -4868,3 +4868,12 @@ comparison. This is not a claim that this session pushed them or about ancestor 
 refresh stopped before bundle replacement because a formerly skipped upstream-only branch needed
 explicit target metadata; adding it and rerunning passed both pre-install and installed verification.
 No build outputs were bundled.
+
+Launched **AL §1.2.3** as Ultramath `smxz0wx69`: two `moonshotai/kimi-k3.1-pro` members at maximum
+reasoning effort, 400 model steps per member and a 720-minute deadline. Direction A uses an explicit
+transfinite chain; Direction B investigates library reduction or an independent dense/
+costructured-arrow construction. Both start at `661545c04d`, must expose the exact factorization
+data and compile a public consumer, and may not run a full verifier or start another target. At
+launch there are zero accepted solutions and no coordinator replay or external result. The verified
+backup above contains the integrated code base and allocated branches; this launch record is not
+being misrepresented as a new accepted-result backup refresh.
