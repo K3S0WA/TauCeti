@@ -6,10 +6,16 @@ NEVER END YOUR TURN. A SOLVED TARGET, A FINISHED SWARM, A PUSH, A REPORT OR A CH
   not on the fork, including both worktree statuses. Commit any uncommitted changes. Never delete
   a worktree, branch or commit that is not on the fork. These protections supersede any earlier
   post-receipt worktree cleanup instruction that conflicts with them.
-- **15 GB to start, 10 GB minimum, clean below 25 GB.** Start a build only with at least **15 GB
-  free**. Never let free space fall below **10 GB**. Run `df -h` before every build and at every
-  milestone, recording the actual reading in `progress/LOG.md`. Below **25 GB**, clean up first:
-  build outputs of pushed or abandoned worktrees, replay outputs and scratch.
+- **15 GB to start, 10 GB minimum, clean below 25 GB.** Start a small named-target build only with
+  at least **15 GB free**. Never let free space fall below **10 GB**. Run `df -h` before every build
+  and at every milestone, recording the actual reading in `progress/LOG.md`. Below **25 GB**, clean
+  up first: build outputs of pushed or abandoned worktrees, replay outputs and scratch.
+- **75 GB to start a full verifier; one full-build tree at a time.** Start a full verifier only with
+  at least **75 GB free**, because one run needs about 55 GB. Never have two full-build trees at the
+  same time. Delete the previous full-build tree immediately after its receipt is saved, preserving
+  target artifacts and the receipt first. Run every full build in the background with a loop that
+  checks `df -h` every minute and stops the build when free space falls below 10 GB. The 15 GB rule
+  above remains in force for small named-target builds.
 - **A full disk is never a reason to stop or wait: clean up and continue.** Remove only rebuildable
   outputs within those protection constraints; do not sacrifice unpublished source or refs to free
   space.
