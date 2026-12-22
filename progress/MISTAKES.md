@@ -1276,3 +1276,9 @@ Updated: 2026-12-22T09:10:00Z
     after the commentary said it would run in the background. Kind: tooling/workflow. Rules 16/19:
     check the tool arguments themselves, obtain a job id for multi-minute reviews, and report the
     invocation accurately; this was not a full verifier or a proof failure.
+215. **The first AL §2.1.4 launch omitted explicit member-count and step arguments.** The tool
+    therefore created eight members with 100 steps rather than the intended two with 400. It was
+    stopped immediately before useful direction registration and replaced by `smxz912ch` with the
+    correct limits. Kind: process/configuration. Rules 16/19: pass `members=2`,
+    `member_steps=400`, `minutes=720`, and the selected Kimi model explicitly on every launch, and
+    verify the returned configuration before calling it a proof run.

@@ -50,3 +50,9 @@ presentability directions, both inclusion-preservation results, conservativity, 
 preservation/reflection of presentable objects, plus a non-vacuity case. No full verifier is
 authorized in the run. Disk after allocation is 63 GiB free; the 15/10 GiB small-build start/floor
 rules apply.
+
+An accidental launch `smxz8ziu6` with eight members and 100 steps was stopped immediately before
+useful direction registration; it is not a proof run. The correct run is `smxz912ch`, with two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning effort, 400 model steps per member and a
+720-minute deadline. No candidate, coordinator replay, accepted solution, full receipt, or external
+result exists at launch.

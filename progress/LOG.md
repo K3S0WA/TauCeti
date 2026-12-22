@@ -5134,3 +5134,13 @@ The integration/next-target backup refresh passed pre-install and installed veri
 3,175,156 bytes, SHA-256 `64902decff099d667f83a0a32a18e13b32a771c211c3cb70ae86eb3725b70876`,
 16 emitted refs and 13 prerequisites, all on current upstream. It contains `programme` and both new
 branches at `6bb7ce107d`; fork comparison remains exact-head only.
+
+An accidental `smxz8ziu6` launch with eight members/100 steps was stopped immediately before useful
+direction registration, as in the earlier launch-configuration mistake; it is not a proof attempt.
+The correct **AL §2.1.4** run is `smxz912ch`: two `moonshotai/kimi-k3.1-pro` members at maximum
+reasoning effort, 400 model steps per member and a 720-minute deadline. Both start at `6bb7ce107d`.
+A uses a final restricted dense presentation; B uses a top-level `cardinalInd` package. Both must
+prove all five conclusions, including projection preservation, conservativity and presentable
+reflection, with an ordinary consumer, actual `long_lines.py` and scoped lint. At launch there are
+zero accepted solutions and no coordinator replay, full verifier or external result. MISTAKES.md
+entry 215 records the omitted explicit member-count/step arguments.
