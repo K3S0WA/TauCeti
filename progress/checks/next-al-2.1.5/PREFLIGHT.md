@@ -52,3 +52,7 @@ Both must compile the changed module and an ordinary-import consumer covering ac
 presentability directions, both projection-colimit results, conservativity, preservation/reflection,
 and a non-vacuity family. No full verifier is authorized in the run. Disk after allocation is 60
 GiB free; the 15/10 GiB small-build start/floor rules apply.
+
+Launched `smxzbxrv4` with two `moonshotai/kimi-k3.1-pro` members at maximum reasoning effort,
+400 model steps per member and a 720-minute deadline. No candidate, coordinator replay, accepted
+solution, full receipt, or external result exists at launch.

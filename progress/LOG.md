@@ -5211,3 +5211,10 @@ The integration/next-target backup refresh passed pre-install and installed veri
 3,191,966 bytes, SHA-256 `4da75c58e8192d5b44ec8840200fcb72a84412ea247a89ff022ef49a821b5c00`,
 18 emitted refs and 13 prerequisites, all on current upstream. It contains `programme` and both new
 branches at `075df55091`; fork comparison remains exact-head only.
+
+Launched **AL §2.1.5** as Ultramath `smxzbxrv4`: two `moonshotai/kimi-k3.1-pro` members at maximum
+reasoning effort, 400 model steps per member and a 720-minute deadline. Both start at `075df55091`.
+A applies ordinary §2.1.4 to the packed `Functor.pi'` data; B uses packed finality and a top-level
+`cardinalInd` generator. Both must expose the canonical joint abbreviation/API and all five
+conclusions, with an ordinary consumer, actual `long_lines.py` and scoped lint. At launch there are
+zero accepted solutions and no coordinator replay, full verifier or external result.
