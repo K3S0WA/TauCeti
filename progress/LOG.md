@@ -4643,3 +4643,25 @@ boundary `Diffeomorph` to the disjoint union of the ambient boundary and round s
 `smxynelea` with two Kimi/max members, 400 steps and 720 minutes. GT1.2.05 remains held by #285;
 no collar/gluing API or unmerged previous-target helper is allowed. Evidence:
 `checks/next-gt-1.2.08/PREFLIGHT.md`.
+
+## Verified unpushed backup and worktree restoration — 2026-12-22T12:43:37Z
+
+Fetched upstream main at `18d0f5e8b6bdb4628dbdbcb8398e7c2b19aed427` and read 19 public fork
+branch heads with `git ls-remote --heads omm`. Added the recurring verified-backup rule to
+RULES.md and `progress/backup/` to `.git/info/exclude`; bundle and manifest are never committed.
+
+The standing disk rule protects every worktree not on the fork. The earlier removal of six clean
+detached verification worktrees therefore violated it despite their commits and receipts being
+intact. Restored all six at exact heads without build outputs: compact `004d5f59e6`, connected
+`607ce430a8`, excellent triad `fa7de6dd90`, Cat `801daea8a9`, sphere `882681f797`, and public PR
+63040 `147cec9942`. Recorded this and the two further foreground full-verifier invocations in
+MISTAKES.md.
+
+Selected 48 positive refs by exact-head comparison against the fork: 46 local branch heads plus two
+unique detached worktree heads. Thirteen exact fork heads, including `wip`, were omitted. An
+initial standard `git bundle create … --not tauceti/main` passed `git bundle verify`: Git emitted
+45 refs because three positive heads contain no commits beyond upstream main. All 22 prerequisites
+were checked to be ancestors of upstream main. The final refresh after this record uses the same
+procedure; its actual size, SHA-256, prerequisites, ref/tree/base/target/receipt lines and any
+upstream-only omissions are in `progress/backup/tauceti-unpushed.txt`. Fork comparison is an
+exact-head comparison, not a claim about every ancestor on the fork. No build outputs were added.
