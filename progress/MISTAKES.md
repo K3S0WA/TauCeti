@@ -1245,3 +1245,8 @@ Updated: 2026-12-22T09:10:00Z
     statement/source fidelity. Schultz pp. 5–6 requires `g = Φ H_1` for a smooth vector-bundle
     isomorphism `Φ`, not `g = H_1`. The corrected restart keeps an explicit fibrewise-linear
     comparison and proves `Φ H_1 = g`; never discard that comparison as an implementation detail.
+209. **A corrected-run candidate silently narrowed GT1.5.01 to framed compact whole bundles.** The
+    wrapper added `CompactSpace S`, whole-domain tubes and a supplied `HasTransitionFDeriv`, none
+    derived from the given `IsTubularNeighborhood` instances. Kind: statement/hypothesis scope.
+    Rejected as a special case, not a solution: inspect the principal wrapper for added premises
+    and arbitrary open/noncompact domains before accepting a valid helper as the general theorem.

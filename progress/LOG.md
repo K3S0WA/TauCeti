@@ -4761,3 +4761,15 @@ exhibit reflection as that comparison. Existing `isOpenEmbedding_zeroSectionResc
 `../verify-tubular-uniqueness-linear` and `../verify-tubular-uniqueness-linear-alt`, based directly
 on main without either counterexample commit. Evidence: `checks/next-gt-1.5.01-linear/PREFLIGHT.md`.
 The verified backup is being refreshed to include both counterexample heads and the corrected run.
+
+## Corrected GT1.5.01 Direction A rejected for narrowed hypotheses — 2026-12-22T16:40:24Z
+
+Direction A submitted `6a65a87997dea776af6214a41b4a82b6e779401b`, a framed Alexander
+linearization with the correct `Φ H_1 = g` endpoint and reflection consumer. Its principal wrapper,
+however, assumes `[CompactSpace S]`, whole trivial-bundle domains, a supplied continuous linear
+family `A`, and `HasTransitionFDeriv`. None is derived from the two given `IsTubularNeighborhood`
+instances, and arbitrary open domains/noncompact bases are not covered. Rejected as a valid framed
+special case, not GT1.5.01. m1 continues once with the requirement to derive those inputs or
+generalize the construction; if the topological interface is insufficient, it must document that
+precisely. Recorded in MISTAKES.md entry 209. No positive delivery or full verifier was run; the
+backup refresh preserves the rejected head without marking it accepted.
