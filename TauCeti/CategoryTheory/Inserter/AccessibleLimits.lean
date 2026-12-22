@@ -31,7 +31,9 @@ characterizations then give accessibility and the forward presentability directi
 Smallness of the generators uses smallness of the hom types of inserter structures over a
 small family of underlying presentables.
 
-Only the source functor is assumed to preserve `κ`-presentable objects.
+Only the source functor is assumed to preserve `κ`-presentable objects. The chain
+construction uses colimits in `K`; no separate existence assumption for `lam`-chain colimits
+in `L` is needed.
 
 ## Main results
 
@@ -88,7 +90,7 @@ private lemma isDenseAt_presentableUnderlying (κ lam : Cardinal.{w}) [Fact κ.I
     [IsCardinalAccessibleCategory K κ] [IsCardinalAccessibleCategory L κ]
     [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ]
     [F.PreservesCardinalPresentable κ]
-    [HasColimitsOfShape lam.ord.ToType K] [HasColimitsOfShape lam.ord.ToType L]
+    [HasColimitsOfShape lam.ord.ToType K]
     [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G]
     (E : Inserter F G) :
     ((isCardinalPresentable K κ).inverseImage (Inserter.proj F G)).ι.isDenseAt E := by
@@ -137,7 +139,7 @@ theorem top_eq_cardinalInd (κ lam : Cardinal.{w}) [Fact κ.IsRegular]
     [IsCardinalAccessibleCategory K κ] [IsCardinalAccessibleCategory L κ]
     [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ]
     [F.PreservesCardinalPresentable κ]
-    [HasColimitsOfShape lam.ord.ToType K] [HasColimitsOfShape lam.ord.ToType L]
+    [HasColimitsOfShape lam.ord.ToType K]
     [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G] :
     (⊤ : ObjectProperty (Inserter F G)) =
       ((isCardinalPresentable K κ).inverseImage (Inserter.proj F G)).cardinalInd κ := by
@@ -180,7 +182,7 @@ theorem isCardinalAccessibleCategory_inserter (κ lam : Cardinal.{w}) [Fact κ.I
     [IsCardinalAccessibleCategory K κ] [IsCardinalAccessibleCategory L κ]
     [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ]
     [F.PreservesCardinalPresentable κ]
-    [HasColimitsOfShape lam.ord.ToType K] [HasColimitsOfShape lam.ord.ToType L]
+    [HasColimitsOfShape lam.ord.ToType K]
     [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G] :
     IsCardinalAccessibleCategory (Inserter F G) κ := by
   let P := (isCardinalPresentable K κ).inverseImage (Inserter.proj F G)
@@ -219,7 +221,7 @@ theorem isCardinalPresentable_inserter_iff (κ lam : Cardinal.{w}) [Fact κ.IsRe
     [IsCardinalAccessibleCategory K κ] [IsCardinalAccessibleCategory L κ]
     [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ]
     [F.PreservesCardinalPresentable κ]
-    [HasColimitsOfShape lam.ord.ToType K] [HasColimitsOfShape lam.ord.ToType L]
+    [HasColimitsOfShape lam.ord.ToType K]
     [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G]
     (X : Inserter F G) :
     IsCardinalPresentable X κ ↔ IsCardinalPresentable X.obj κ := by
@@ -276,7 +278,7 @@ theorem proj_preservesCardinalPresentable (κ lam : Cardinal.{w}) [Fact κ.IsReg
     [IsCardinalAccessibleCategory K κ] [IsCardinalAccessibleCategory L κ]
     [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ]
     [F.PreservesCardinalPresentable κ]
-    [HasColimitsOfShape lam.ord.ToType K] [HasColimitsOfShape lam.ord.ToType L]
+    [HasColimitsOfShape lam.ord.ToType K]
     [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G] :
     (Inserter.proj F G).PreservesCardinalPresentable κ where
   le_inverseImage_isCardinalPresentable X hX :=
@@ -289,7 +291,7 @@ theorem isCardinalPresentable_of_proj_obj (κ lam : Cardinal.{w}) [Fact κ.IsReg
     [IsCardinalAccessibleCategory K κ] [IsCardinalAccessibleCategory L κ]
     [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ]
     [F.PreservesCardinalPresentable κ]
-    [HasColimitsOfShape lam.ord.ToType K] [HasColimitsOfShape lam.ord.ToType L]
+    [HasColimitsOfShape lam.ord.ToType K]
     [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G]
     (X : Inserter F G) [IsCardinalPresentable ((Inserter.proj F G).obj X) κ] :
     IsCardinalPresentable X κ :=
