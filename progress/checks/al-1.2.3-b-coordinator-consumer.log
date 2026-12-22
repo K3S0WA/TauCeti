@@ -1,0 +1,39 @@
+@EquifierPresentable.factorization : {K : Type u_4} →
+  {L : Type u_6} →
+    [inst : Category.{u_3, u_4} K] →
+      [inst_1 : Category.{u_5, u_6} L] →
+        {F G : K ⥤ L} →
+          (κ : Cardinal.{u_2}) →
+            [inst_2 : Fact κ.IsRegular] →
+              (φ ψ : F ⟶ G) →
+                [IsCardinalAccessibleCategory K κ] →
+                  (lam : Cardinal.{u_2}) →
+                    Cardinal.aleph0 ≤ lam →
+                      lam < κ →
+                        [IsCardinalAccessibleCategory L κ] →
+                          [F.IsCardinalAccessible κ] →
+                            [G.IsCardinalAccessible κ] →
+                              [F.PreservesCardinalPresentable κ] →
+                                [HasColimitsOfShape lam.ord.ToType K] →
+                                  [HasColimitsOfShape lam.ord.ToType L] →
+                                    [PreservesColimitsOfShape lam.ord.ToType F] →
+                                      [PreservesColimitsOfShape lam.ord.ToType G] →
+                                        (A X : K) →
+                                          [IsCardinalPresentable A κ] →
+                                            (f : A ⟶ X) →
+                                              equifier φ ψ X → EquifierPresentable.PresentableFactorization κ φ ψ f
+@EquifierPresentable.exists_presentable_factorization : ∀ {K : Type u_4} {L : Type u_6} [inst : Category.{u_3, u_4} K]
+  [inst_1 : Category.{u_5, u_6} L] {F G : K ⥤ L} (κ : Cardinal.{u_2}) [inst_2 : Fact κ.IsRegular] (φ ψ : F ⟶ G)
+  [IsCardinalAccessibleCategory K κ] (lam : Cardinal.{u_2}),
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [IsCardinalAccessibleCategory L κ] [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ]
+        [F.PreservesCardinalPresentable κ] [HasColimitsOfShape lam.ord.ToType K] [HasColimitsOfShape lam.ord.ToType L]
+        [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G] (A X : K)
+        [IsCardinalPresentable A κ] (f : A ⟶ X),
+        equifier φ ψ X → ∃ Y, IsCardinalPresentable Y κ ∧ equifier φ ψ Y ∧ ∃ g h, f = g ≫ h
+'CategoryTheory.EquifierPresentable.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.EquifierPresentable.exists_presentable_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EquifierPresentableConsumer.identityData' depends on axioms: [propext, Classical.choice, Quot.sound]

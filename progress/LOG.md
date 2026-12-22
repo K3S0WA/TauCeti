@@ -4877,3 +4877,29 @@ data and compile a public consumer, and may not run a full verifier or start ano
 launch there are zero accepted solutions and no coordinator replay or external result. The verified
 backup above contains the integrated code base and allocated branches; this launch record is not
 being misrepresented as a new accepted-result backup refresh.
+
+## AL §1.2.3 Direction B accepted locally — 2026-12-22T19:44:05Z
+
+Accepted m2's dense/costructured-arrow candidate `f80c8028a67007e14edf70257a075bedb6a3a5e9`,
+one new 577-line `Presentable/EquifierPresentable.lean`, SHA-256
+`c8947a2938a1bf512a8670e07f7f20c4338929487232d4545cd1f11ef382c518`, based on integration
+`661545c04d`. Its named `PresentableFactorization` construction retains arbitrary infinite `lam < κ`
+and only `F`'s presentability preservation. Successors equalize through the dense preserved-`G`
+colimit, limit stages use filtered cocones, and the global chain gives a κ-small presentable colimit
+whose preserved-`F` hom-ext proves membership. No §1.2.4 result, added premise or existential-only
+packaging is used.
+
+Independent coordinator checks passed: exact-byte warning-fatal replay, the **2,594-job** named
+build, ordinary-import identity consumer, and principal axiom reports containing only
+propext/Classical.choice/Quot.sound. Native LocalAxioms passed **246 declarations, zero violations**.
+The one-file diff is clean and `git diff --check` passes; independent Q5 review counted 51
+declarations with maximum raw span **46** and maximum source width 100. Evidence:
+`checks/al-1.2.3-b-coordinator-review.md` and its copied logs; replay/artifacts under
+`.scratch/coordinator-review-smxz0wx69-m2/`. This is selected local acceptance, not full
+verification, delivery selection or external CI. m1 remains active and no full verifier was run.
+
+The required accepted-result backup refresh passed pre-install and installed verification. The
+bundle is 2,995,966 bytes, SHA-256
+`6cb6e3e8cc3999b8d9f9f29644733b2b56058bee0b56d5a445a451ef5765d960`, with 10 refs and 11
+prerequisites, all on current upstream. It contains accepted B at `f80c8028a`; fork comparison is
+still exact-head only. `QUEUE.md` now records B's acceptance and A's active state. Disk: 70 GiB free.
