@@ -1,0 +1,15 @@
+verify fa7de6dd9037 against TauCetiProject/TauCeti main f9802ec39bae: 2 changed file(s); toolchain leanprover/lean4:v4.38.0-rc2, Mathlib 3b556f815b81
+  cache-mathlib: PASS in 6s
+  cache-tauceti: PASS in 12s
+  build: PASS in 143s
+  test: PASS in 48s
+    scope: scoped: against f9802ec39baeab2b2ea2a70fd4ddd52bf02e3cae
+    local-axioms: TauCeti.Geometry.Manifold.Morse.Interior: checked 8 compiled declaration(s)
+    local-axioms: TauCeti.Geometry.Manifold.Morse.Triad.Existence: checked 37 compiled declaration(s)
+    local-axioms: checked 2 changed module(s), 45 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 79695 TauCeti module(s) opt into the module system.
+  lint: PASS in 341s
+    scope: scoped: against f9802ec39baeab2b2ea2a70fd4ddd52bf02e3cae
+    local-sources: PASS
+ALL LOCAL CHECKS PASS — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/fa7de6dd9037-20261222T055948-r_duutl3/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.

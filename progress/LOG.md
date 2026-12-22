@@ -4377,3 +4377,38 @@ establish unsplittability; private scalar-height, critical-support/global-Morse 
 helpers were requested. The pre-existing 53-line upstream critical-value theorem was explicitly
 excluded from scope. m1 is out of model budget and cannot repair; B remains active on its repair.
 Details: `checks/gt-1.3.1.02-a-first-q5-rejection.md`. Disk: 70 GiB free.
+
+## GT1.3.1.02 rescued by coordinator Q5 repair and delivered; GT1.2.02 preflighted — 2026-12-22T06:13:00Z
+
+`smxy5iqd9` ended exhausted without an accepted submission: A and B had both been rejected on Q5,
+A was out of budget, and B's second run ended with an uncommitted repair in its worktree. Rather
+than discard it or restart the same problem, the coordinator tested that split. Protected
+approximation, local value bounds, global-Morse and extension are now private documented helpers;
+the public statement and construction are unchanged. Fresh replay, the **12,124-job** build and
+consumer passed, native checking passed **45 declarations, zero violations**, and Q5 maximum fell
+to **48 lines**. The repair was committed as `fa7de6dd90371dcb0b26cc6a5452951f24a5df99`.
+
+A fresh detached full verifier at that commit passed all six stages: cache-mathlib 6s,
+cache-tauceti 12s, build 143s, test 48s, lint 341s. Receipt
+`fa7de6dd9037-20261222T055948-r_duutl3` is `ok=true`, `complete=true`, `dirty=false`, names
+exactly the two Morse modules, and records 79,695 module opt-ins. This is complete local
+verification, not external CI. Patch SHA-256 is
+`c576c94b6ea64c9a4abca562c2e255bbdabf926dc76bea4c9ef9c6feefa5f9c2`; index-only reconstruction
+reproduced tree `432e0461e8df4cf156a2d45b360f358e3a2b0f61`. The validated PR description SHA-256
+is `ca0adb85ee20552cfd9bd2caf740b135ce4d73471c3ccf6642bc8f9e3064909e`, with Q3 explicitly
+declined for exhaustive typeclass minimality. Package: `patches/al-excellent-triad.patch` and
+`patches/README.md`. Review: `checks/gt-1.3.1.02-b-delivery-review.md`. No push, PR, SUBMISSIONS
+entry or publication is claimed.
+
+After verification all 12 target artifact parts were preserved and only the rebuildable full-build
+tree was removed, restoring **68 GiB** from 13 GiB. Evidence:
+`checks/gt-1.3.1.02-b-post-receipt-cleanup.log`.
+
+Immediately preflighted the next unheld row, **GT1.2.02** (compactness of the ball complement), on
+upstream `f37dc3d0950ab157386efe9387f2420642186724`. Existing
+`Topology.IsOpenEmbedding.isCompact_ballExterior` already proves the set-level theorem, so only
+source/subtype packaging and an ordinary consumer remain; no second compactness proof is wanted.
+Exact PR/Intention searches found no claimant, and #285's collar/full-gluing hold does not cover this
+standalone result. Allocated `../verify-ball-exterior-compact` (`pr/ball-exterior-compact`) and
+`../verify-ball-exterior-compact-alt` (`al/ball-exterior-compact`). Evidence:
+`checks/next-gt-1.2.02/PREFLIGHT.md`. Disk at allocation: 66 GiB. Launch follows now.

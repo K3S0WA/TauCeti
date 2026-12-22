@@ -1,6 +1,6 @@
 # Mistake ledger
 
-Updated: 2026-12-22T03:32:00Z
+Updated: 2026-12-22T06:13:00Z
 
 ## Recurring rules (most frequent first; at most 20)
 
@@ -1178,9 +1178,9 @@ Updated: 2026-12-22T03:32:00Z
     scoped lint do not make that the best delivery. B's documented shared transport was selected,
     and A remains unmodified local evidence. Kind: API/documentation. Rules 8/13 and Rule 6.1/6.8:
     state the general argument once and keep roadmap bookkeeping out of library documentation.
-195. **Three complete verifiers were launched in the foreground despite their expected duration.**
-    The projective, properness and Cat runs took about six, nine and nine minutes and passed, but
-    long verification belongs in a background job so submissions and other coordination remain
+195. **Four complete verifiers were launched in the foreground despite their expected duration.**
+    The projective, properness, Cat and Morse runs took about six to nine minutes each and passed,
+    but long verification belongs in a background job so submissions and coordination remain
     responsive. Repeating this after recording the first instance was itself a process failure; no
     result was changed by it. Kind: tooling/workflow. Rules 16/19: always set `background: true`
     explicitly for full verification, record its job id, and inspect the receipt after completion.

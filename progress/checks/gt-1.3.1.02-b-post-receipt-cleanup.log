@@ -1,0 +1,21 @@
+2026-12-22T06:10:33Z
+Before removing successful Morse full-build outputs:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  233G   13G  95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+59G	../verify-excellent-triad-full/.lake/build
+70e5c6352a6f8817e620f4c9b75a23ed6f83861beb281c2d835dcc7049f5173b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.3.1.02-b-full-artifacts/Interior/Interior.ilean
+bb5297bc5d1eb376f2dc01820d6678c854a4184414ac605dea5cf5634574e45d  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.3.1.02-b-full-artifacts/Interior/Interior.ir
+096e8bc401925e93f003d186e46cc29f975bdf24a913cb2ffde7ab16c2f0eb8e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.3.1.02-b-full-artifacts/Interior/Interior.ir.sig
+21d82a19bd54e40a2a5e451b0a4c1c9c7f3ec38897274f5e7e8123078a36d109  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.3.1.02-b-full-artifacts/Interior/Interior.olean
+bb1e87c87143be0cf856cdfbe388db8fe50feb7d2f2195de647cd9a66258a836  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.3.1.02-b-full-artifacts/Interior/Interior.olean.private
+ea048d3fe2a32c927ba2d2a548929d24a3efffcd4b9f88ecc5eb69f3ba6d18eb  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.3.1.02-b-full-artifacts/Interior/Interior.olean.server
+8a512b9ee3c0c17dbe9838f477d925952777eae4e73f2f79c3d27a3c57f7a159  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.3.1.02-b-full-artifacts/Triad_Existence/Existence.ilean
+10d596874f91a44a5b5df6180214ee7d29dd77554cabfc67729cdb8a03a77f98  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.3.1.02-b-full-artifacts/Triad_Existence/Existence.ir
+672f036a9c569c533675cc214cb34e89c4b58848f26f113e66a0cc7be97255d0  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.3.1.02-b-full-artifacts/Triad_Existence/Existence.ir.sig
+e9605878419b84f51e6aeab2dde3d7f6c32f0dd0618e03e61187efe6a7ca3621  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.3.1.02-b-full-artifacts/Triad_Existence/Existence.olean
+48dd4501296d203c2182744a832c9989201201283ae920f3c5f27b512bcd386b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.3.1.02-b-full-artifacts/Triad_Existence/Existence.olean.private
+09197d0227397f6ba22a214013268f9c75f231afc9f4a8458684122e464708b9  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-1.3.1.02-b-full-artifacts/Triad_Existence/Existence.olean.server
+After cleanup; source, branch, valid receipt and all 12 target artifact parts remain:
+## HEAD (no branch)
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  178G   68G  73% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -286,3 +286,31 @@ is added to `SUBMISSIONS.md` merely because this patch exists.
   [reconstruction log](../checks/mc-4.3.1-a-patch-reconstruction.log).
 - No push, PR, issue, comment or external CI action was made. This is local delivery evidence only,
   and no entry is added to `SUBMISSIONS.md` merely because the patch and complete receipt exist.
+
+## `al/excellent-triad`
+
+- Patch: [al-excellent-triad.patch](al-excellent-triad.patch).
+- Base commit: `f9802ec39baeab2b2ea2a70fd4ddd52bf02e3cae`.
+- Head commit: `fa7de6dd90371dcb0b26cc6a5452951f24a5df99`.
+- Final tree hash: `432e0461e8df4cf156a2d45b360f358e3a2b0f61`.
+- Patch SHA-256: `c576c94b6ea64c9a4abca562c2e255bbdabf926dc76bea4c9ef9c6feefa5f9c2`.
+- Source SHA-256: Interior `7d2c78f494d3bae9d3d1740d7251f0b59fd5acebe29b0a4f192af032f4d5ecdc`;
+  Existence `1a71eb1e8283db9b1f28d809c5afd9cff78b28fcb1c4330cb967f73d35cc76b3`.
+- Complete scoped receipt: [gt-1.3.1.02-b-full-receipt.json](../checks/gt-1.3.1.02-b-full-receipt.json),
+  id `fa7de6dd9037-20261222T055948-r_duutl3`, exact head/base/files, clean `dirty=false`,
+  `ok=true` and `complete=true`; all six local stages pass, with 45 declarations and zero axiom
+  violations. Full log: [gt-1.3.1.02-b-full-verify.log](../checks/gt-1.3.1.02-b-full-verify.log).
+- PR description and complete Q1–Q5 block:
+  [al-excellent-triad-pr.md](../checks/al-excellent-triad-pr.md), validated `description OK`;
+  SHA-256 `ca0adb85ee20552cfd9bd2caf740b135ce4d73471c3ccf6642bc8f9e3064909e`.
+  Q3 explicitly declines exhaustive typeclass-minimality justification.
+- Verified source/worktree: `../verify-excellent-triad-alt`, exact same head and source hashes; the
+  complete verifier ran in detached `../verify-excellent-triad-full` at that commit.
+- Patch content: two commits producing two modules (690 lines). The second is the coordinator-tested
+  Q5 repair left uncommitted by m2, splitting the 90-line approximation into private documented
+  helpers with a 48-line maximum. The rejected direct A candidate is not stacked with this package.
+- Rebuild instruction: apply both patches in order on the listed base and check the tree hash.
+  Coordinator index-only reconstruction produced `432e0461e8df4cf156a2d45b360f358e3a2b0f61`; see
+  [reconstruction log](../checks/gt-1.3.1.02-b-patch-reconstruction.log).
+- No push, PR, issue, comment or external CI action was made. This is local delivery evidence only,
+  and no entry is added to `SUBMISSIONS.md` merely because the patch and complete receipt exist.

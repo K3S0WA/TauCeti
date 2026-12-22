@@ -1,0 +1,73 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-excellent-triad-full",
+ "head": "fa7de6dd90371dcb0b26cc6a5452951f24a5df99",
+ "dirty": false,
+ "base": "f9802ec39baeab2b2ea2a70fd4ddd52bf02e3cae",
+ "files": [
+  "TauCeti/Geometry/Manifold/Morse/Interior.lean",
+  "TauCeti/Geometry/Manifold/Morse/Triad/Existence.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.38.0-rc2",
+ "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+ "tauceti_tools_main": "ea71605a4672b7c52d9473d139c1ceb0eb6f8563",
+ "started": "2026-12-22T05:59:49Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 6,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/fa7de6dd9037-20261222T055948-r_duutl3/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 12,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/fa7de6dd9037-20261222T055948-r_duutl3/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": true,
+   "rc": 0,
+   "seconds": 143,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/fa7de6dd9037-20261222T055948-r_duutl3/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": true,
+   "rc": 0,
+   "seconds": 48,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/fa7de6dd9037-20261222T055948-r_duutl3/test.log",
+   "notes": [
+    "scope: scoped: against f9802ec39baeab2b2ea2a70fd4ddd52bf02e3cae",
+    "local-axioms: TauCeti.Geometry.Manifold.Morse.Interior: checked 8 compiled declaration(s)",
+    "local-axioms: TauCeti.Geometry.Manifold.Morse.Triad.Existence: checked 37 compiled declaration(s)",
+    "local-axioms: checked 2 changed module(s), 45 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.",
+    "module-system: all 79695 TauCeti module(s) opt into the module system."
+   ]
+  },
+  {
+   "step": "lint",
+   "ok": true,
+   "rc": 0,
+   "seconds": 341,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/fa7de6dd9037-20261222T055948-r_duutl3/lint.log",
+   "notes": [
+    "scope: scoped: against f9802ec39baeab2b2ea2a70fd4ddd52bf02e3cae",
+    "local-sources: PASS"
+   ]
+  }
+ ],
+ "ok": true,
+ "finished": "2026-12-22T06:09:00Z",
+ "complete": true
+}
