@@ -46,3 +46,7 @@ Both must compile the changed module and an ordinary-import consumer that checks
 both directions of presentability, and both preservation conclusions, plus an explicit non-vacuity
 case. No full verifier is authorized in the run. Disk after allocation is 68 GiB free; the 15/10
 GiB small-build start/floor rules apply.
+
+Launched `smxz502v1` with two `moonshotai/kimi-k3.1-pro` members at maximum reasoning effort,
+400 model steps per member and a 720-minute deadline. No candidate, coordinator replay, accepted
+solution, full receipt, or external result exists at launch.

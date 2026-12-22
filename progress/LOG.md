@@ -4966,3 +4966,10 @@ The integration/next-target backup refresh passed pre-install and installed veri
 3,013,747 bytes, SHA-256 `24b11745abe7c51af588da0c5ba4694cd492cb8a4abaf0173f5302713df46cd9`,
 12 emitted refs and 12 prerequisites, all on current upstream. It contains `programme` and both
 new branches at `f8605b63ba`; exact-head fork comparison is unchanged.
+
+Launched **AL §1.2.4** as Ultramath `smxz502v1`: two `moonshotai/kimi-k3.1-pro` members at maximum
+reasoning effort, 400 model steps per member and a 720-minute deadline. Both start at `f8605b63ba`.
+Direction A applies the public `cardinalInd` API; B constructs an independent filtered generator or
+dense presentation. Both must prove accessibility, ambient-detected presentability, and both
+inclusion-preservation conclusions, with an ordinary consumer and actual `long_lines.py` check. At
+launch there are zero accepted solutions and no coordinator replay, full verifier or external result.
