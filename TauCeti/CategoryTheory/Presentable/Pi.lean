@@ -6,6 +6,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Presentable.Dense
+public import Mathlib.CategoryTheory.Presentable.PreservesCardinalPresentable
 public import Mathlib.CategoryTheory.Presentable.Type
 public import TauCeti.SetTheory.Cardinal.AlephOne
 
@@ -249,6 +250,39 @@ lemma isCardinalAccessible_pi {I : Type t} {C : I → Type u₁} {D : I → Type
   have (i : I) := Functor.preservesColimitsOfShape_of_isCardinalAccessible (F i) κ J
   exact ⟨Pi.isColimitCoconeOfComponents (F := G ⋙ Functor.pi F)
     (fun i => isColimitOfPreserves (F i) (hc' i))⟩
+
+/-- A functor into a product category preserves colimits of a given shape when every component
+does. The component cocones are assembled with `Pi.isColimitCoconeOfComponents`. -/
+lemma preservesColimitsOfShape_pi' {I : Type t} {C : I → Type u₂}
+    [∀ i, Category.{v₂} (C i)] {A : Type u₁} [Category.{v₁} A] (F : ∀ i, A ⥤ C i)
+    (J : Type j) [Category.{j'} J] [∀ i, PreservesColimitsOfShape J (F i)] :
+    PreservesColimitsOfShape J (Functor.pi' F) := by
+  refine ⟨fun {D} => ⟨fun {c} hc => ?_⟩⟩
+  exact ⟨Pi.isColimitCoconeOfComponents (F := D ⋙ Functor.pi' F)
+    (c := fun i => (F i).mapCocone c) (fun i => isColimitOfPreserves (F i) hc)⟩
+
+/-- A functor into a product category is `κ`-accessible when all its components are. -/
+lemma isCardinalAccessible_pi' {I : Type t} {C : I → Type u₂}
+    [∀ i, Category.{v₂} (C i)] {A : Type u₁} [Category.{v₁} A]
+    (F : ∀ i, A ⥤ C i) (κ : Cardinal.{w}) [Fact κ.IsRegular]
+    [∀ i, (F i).IsCardinalAccessible κ] :
+    (Functor.pi' F).IsCardinalAccessible κ := by
+  refine ⟨fun J _ _ => ?_⟩
+  have (i : I) := (F i).preservesColimitsOfShape_of_isCardinalAccessible κ J
+  exact preservesColimitsOfShape_pi' F J
+
+/-- A functor from a category to a `κ`-small product of `κ`-accessible categories preserves
+`κ`-presentable objects when all its components do. -/
+lemma preservesCardinalPresentable_pi' {I : Type t} {C : I → Type u₂}
+    [∀ i, Category.{v₂} (C i)] {A : Type u₁} [Category.{v₁} A]
+    (F : ∀ i, A ⥤ C i) (κ : Cardinal.{w}) [Fact κ.IsRegular] (hI : HasCardinalLT I κ)
+    [∀ i, IsCardinalAccessibleCategory (C i) κ]
+    [∀ i, (F i).PreservesCardinalPresentable κ] :
+    (Functor.pi' F).PreservesCardinalPresentable κ where
+  le_inverseImage_isCardinalPresentable X hX := by
+    apply (isCardinalPresentable_pi_iff hI _).2
+    intro i
+    exact Functor.le_inverseImage_isCardinalPresentable (F i) κ X hX
 
 end Functor
 
