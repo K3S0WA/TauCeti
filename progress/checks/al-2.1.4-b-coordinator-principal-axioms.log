@@ -1,0 +1,23 @@
+'CategoryTheory.Inserter.AccessibleLimits.top_eq_cardinalInd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Inserter.AccessibleLimits.hasCardinalFilteredColimits_inserter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.AccessibleLimits.isCardinalAccessibleCategory_inserter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.AccessibleLimits.isCardinalPresentable_inserter_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.AccessibleLimits.proj_isCardinalAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.AccessibleLimits.proj_preservesColimitsOfShape_ord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.AccessibleLimits.proj_conservative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Inserter.AccessibleLimits.proj_preservesCardinalPresentable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.AccessibleLimits.isCardinalPresentable_of_proj_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

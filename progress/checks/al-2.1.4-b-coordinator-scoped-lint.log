@@ -1,0 +1,10 @@
+scope: scoped: against 6bb7ce107daec1e52629b6b1b10b513add60241b
+check-imports: all local imports exist and no forbidden imports in 81674 exact-candidate source(s)
+diff size: +302 / -0 across 1 files against 6bb7ce107daec1e52629b6b1b10b513add60241b
+local-sources: PASS
+check-expired-mathlib-shims: 55 tracked files, 0 with available replacements (0 blocking)
+header-style: all 1 TauCeti source file(s) have conforming headers.
+lint-dot-notation: checking the 1 changed module(s) only
+lint-dot-notation: parsed context for 0 Mathlib and 0 TauCeti new source contents
+lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+local-lint: checked 1 changed module(s), 14 declarations; 0 documentation checks; 0 docstring terms; 13 environment linters

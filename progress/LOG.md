@@ -5167,3 +5167,25 @@ The required accepted-result backup refresh passed: 3,182,534 bytes, SHA-256
 prerequisites, containing accepted A at `ce288ae6b1`. `QUEUE.md` records A's acceptance and B's
 active state. MISTAKES.md entry 216 records the repeated foreground/background mismatch in this
 review invocation. Disk: 63 GiB free.
+
+## AL §2.1.4 solved with two alternatives; A selected — 2026-12-22T23:17:48Z
+
+Accepted m2's top-level `cardinalInd` candidate `1d4dd0f297eafbf47ab1bc16180338e82f489d7d`,
+ending `smxz912ch` solved with two alternatives. Its 302-line module, SHA-256
+`475cdbb935e5e62e56ae8813c4d8a997f3f9b3c2759806431353a074c57c9a69`, identifies the whole
+inserter with its presentable-underlying `cardinalInd`, avoids the circular ambient-accessibility
+shortcut, and transports through the inverse-image generator and top equivalence. The exact
+presentability iff, both projection-colimit instances, conservativity and preservation/reflection
+are proved. Independent checks passed actual `long_lines.py`, warning-fatal replay, the
+**2,780-job** build, full consumer, nine allowlisted principal reports and native LocalAxioms
+(**15 declarations, zero violations**). Exact-base scoped lint passed 14 declarations/13 environment
+linters and one-module system passed. Q5 maximum raw span is 39 and width 93. Review:
+`checks/al-2.1.4-b-coordinator-review.md`.
+
+Selected A `ce288ae6b13dffe001a5bc5dfdc10da3b1c01b7a` for integration because its direct dense
+presentation is shorter at 225 lines; B remains an accepted independent alternative and they are
+not stacked. No full verifier or external CI is claimed. The accepted-result backup refresh passed:
+3,194,054 bytes, SHA-256 `12a1e33f48d2c17efa8c12cec4e8626ceaf84fd1bcd6bd4b0fdd3c8fc418a484`,
+16 refs and 13 prerequisites, containing both accepted heads. AL §2.1.5 is now ready under the
+local-dependency rule. MISTAKES.md entry 217 records the repeated foreground/background mismatch.
+Integration and preflight follow in this turn. Disk: 63 GiB free.

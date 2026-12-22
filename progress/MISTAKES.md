@@ -1287,3 +1287,8 @@ Updated: 2026-12-22T09:10:00Z
     after saying it would run in the background. Kind: tooling/workflow. Rules 16/19: verify the
     actual invocation and obtain a job id for multi-minute checks; this was not a full verifier or
     a proof failure, but it repeats entry 214.
+217. **The same foreground/background mismatch recurred for inserter Direction B.** The independent
+    replay again passed in about three minutes, but the call omitted `background: true` despite
+    explicitly promising a real background job. Kind: tooling/workflow. Rules 16/19: stop relying
+    on intended wording, inspect the tool arguments before sending, and either obtain a background
+    job id or describe the check as foreground. This is a process failure, not a proof failure.
