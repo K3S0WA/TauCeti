@@ -1271,3 +1271,8 @@ Updated: 2026-12-22T09:10:00Z
     process/style/hypothesis hygiene. Rules 1/16/19: run scoped environment lint as well as
     elaboration, remove unused private binders rather than hiding them, and keep public statements
     unchanged during the repair.
+214. **A repaired replay was described as background but invoked in the foreground.** The joint
+    Direction B replay took about three minutes and passed, but the call omitted `background: true`
+    after the commentary said it would run in the background. Kind: tooling/workflow. Rules 16/19:
+    check the tool arguments themselves, obtain a job id for multi-minute reviews, and report the
+    invocation accurately; this was not a full verifier or a proof failure.

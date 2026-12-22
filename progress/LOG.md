@@ -5088,3 +5088,26 @@ The required accepted-result backup refresh passed: 3,162,918 bytes, SHA-256
 `63ce1a64c525aebd9b3b1a4caefa17e24fee18df03ce137c9645fa5048f43d9e`, 14 refs and 12
 prerequisites, containing accepted A at `433f7c1b7c`. `QUEUE.md` records A's acceptance and B's
 repair state. Disk: 65 GiB free.
+
+## AL §1.2.5 solved with two alternatives; A selected — 2026-12-22T21:52:44Z
+
+Accepted m2's repaired independent candidate `a1401f1aa0ffd0a2d13b577db81e2cdb58244a26`, ending
+`smxz6vhly` solved with two alternatives. The repair diff is exactly one insertion/two deletions,
+removing only the rejected private helper's unused `[HasCardinalFilteredColimits K κ]` binder and
+joining the other binder line. New source SHA-256 is
+`9226204859520ffdcfa6f61e446356f5ebd6b84c5367e5f37b68a9505aeba8ee`. Fresh independent checks
+passed actual `long_lines.py`, warning-fatal replay, the **2,798-job** build, arbitrary-family
+consumer, six allowlisted principal reports and native LocalAxioms (**13 declarations, zero
+violations**). Exact-base scoped lint now passes 13 environment linters with no unused-argument
+finding; one-module system passed. Q5 maximum raw span is 39 and width 98. Review:
+`checks/al-1.2.5-b-coordinator-review.md`.
+
+Selected A `433f7c1b7c5ed4380c973afe2aab994ccd8d7ddc` for integration because its 168-line packed
+product route is shorter and places reusable helpers in canonical `Pi.lean`; B remains an accepted
+independent alternative and they are not stacked. No full verifier or external CI is claimed. The
+accepted-result backup refresh passed: 3,168,584 bytes, SHA-256
+`b9a8c152cdb22d216c916895888975001e45835b5274453f9d4bd6510d288451`, 14 refs and 12
+prerequisites, containing both accepted heads. Upstream advanced to `a6aa384582` during the
+refresh; integration will merge it before allocating AL §2.1.4. MISTAKES.md entry 214 records that
+the three-minute repair replay was described as background but mistakenly invoked in the foreground.
+Disk: 65 GiB free.

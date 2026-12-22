@@ -1,0 +1,2 @@
+local-axioms: TauCeti.CategoryTheory.Presentable.JointEquifierAccessible: checked 13 compiled declaration(s)
+local-axioms: checked 1 changed module(s), 13 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
