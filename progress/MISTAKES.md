@@ -1229,3 +1229,9 @@ Updated: 2026-12-22T09:10:00Z
     disk watchdogs, but both were launched without the explicitly intended `background: true` flag.
     Kind: tooling/workflow. The same rule as entry 195: use an actual background job, record its id,
     and never describe a foreground invocation as a background job.
+206. **A GT1.2.08 alternative included a standalone GT1.2.04 theorem.** Its main two-summand statement
+    was correct, but `ballExteriorSphereDiffeomorph` independently packaged the already completed
+    radial boundary-sphere diffeomorphism, contrary to the run's explicit scope. Kind: process/scope/
+    duplication. The coordinator rejected it and required direct use of `sideBoundaryPoint` in the
+    sum's radial section, not a rename or privacy change. Review changed-file declarations against
+    every excluded target before acceptance, even when the principal statement is correct.

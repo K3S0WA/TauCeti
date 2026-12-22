@@ -4682,3 +4682,16 @@ independently span-checked: maximum declaration span 47 lines and maximum proof 
 Accepted m1 locally; m2 remains active and no delivery candidate has been selected. Review:
 `checks/gt-1.2.08-a-coordinator-review.md`. Replay: `.scratch/coordinator-review-smxynelea-m1/`.
 No full verifier was run. The verified unpushed backup is being refreshed after this acceptance.
+
+## GT1.2.08 Direction B rejected on scope — 2026-12-22T14:30:00Z
+
+Direction B submitted `bf18dcacefbe18e56a72e2a84f41e057b0aa2c1f`. Its two-piece atlas and actual
+two-summand `Diffeomorph` had the correct principal statement, but its changed
+`Boundary/BallExterior.lean` also publicly defined `ballExteriorSphereDiffeomorph` and its
+application lemma. That independently packages GT1.2.04's radial boundary-sphere diffeomorphism
+(up to symmetry), contrary to the run's explicit exclusion of GT1.2.04 and its unmerged helpers.
+Rejected with a precise repair requirement: remove the independent declaration, not merely rename
+or privatize it, and use `sideBoundaryPoint` directly in the GT1.2.08 radial section. Direction A
+remains accepted and m2 continues once with the rejection. Recorded in MISTAKES.md entry 206. No
+full verifier was run and no new result was accepted; the backup refresh preserves the rejected
+head without marking it accepted.
