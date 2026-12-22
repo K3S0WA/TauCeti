@@ -117,6 +117,9 @@ space by them.
   side of a value it never takes is a connected component.
 * `TauCeti.connectedComponentIn_compl_Icc_eq_Ioi`, `TauCeti.connectedComponentIn_compl_Icc_eq_Iio`:
   the components of the complement of a closed interval are the two open half-lines.
+* `TauCeti.isPreconnected_compl_of_isPreconnected_of_frontier_subset`: in a preconnected space,
+  an open set has preconnected complement when that complement contains a preconnected set which
+  in turn contains the frontier.
 * `TauCeti.isPreconnected_compl_of_isPreconnected_frontier`: in a preconnected space, an open set
   with preconnected frontier has preconnected complement.
 * `TauCeti.isPreconnected_compl_of_isDiscrete`: removing from a preconnected space a closed
@@ -1069,30 +1072,43 @@ private theorem compl_inter_eq_empty_of_frontier_inter_eq_empty [PreconnectedSpa
   have huniv := hclo.eq_univ (ne_empty_iff_nonempty.1 hne)
   exact (eq_empty_iff_forall_notMem.1 hft') p ⟨hp, (huniv ▸ mem_univ p : p ∈ Uᶜ ∩ t').2⟩
 
+/-- **An open set with a preconnected connector for its frontier has preconnected complement.**
+Here the connector lies in the complement and contains the frontier. -/
+theorem isPreconnected_compl_of_isPreconnected_of_frontier_subset [PreconnectedSpace X]
+    {U A : Set X} (hU : IsOpen U) (hA : IsPreconnected A) (hf : frontier U ⊆ A)
+    (hAU : A ⊆ Uᶜ) : IsPreconnected Uᶜ := by
+  rcases (frontier U).eq_empty_or_nonempty with h | ⟨p, hp⟩
+  · rcases frontier_eq_empty_iff.mp h with rfl | rfl
+    · simpa using isPreconnected_univ
+    · simpa using isPreconnected_empty
+  rw [isPreconnected_closed_iff]
+  intro t t' ht ht' hcov ⟨a, haU, hat⟩ ⟨b, hbU, hbt'⟩
+  by_contra hne
+  have hdisj : Uᶜ ∩ (t ∩ t') = ∅ := not_nonempty_iff_eq_empty.1 hne
+  have hboth : ¬((A ∩ t).Nonempty ∧ (A ∩ t').Nonempty) := fun ⟨h1, h2⟩ ↦ by
+    obtain ⟨x, hx⟩ := isPreconnected_closed_iff.1 hA t t' ht ht' (hAU.trans hcov) h1 h2
+    exact (eq_empty_iff_forall_notMem.1 hdisj) x ⟨hAU hx.1, hx.2⟩
+  by_cases hAt' : (A ∩ t').Nonempty
+  · have hAt : A ∩ t = ∅ := not_nonempty_iff_eq_empty.1 fun h ↦ hboth ⟨h, hAt'⟩
+    have hft : frontier U ∩ t = ∅ := eq_empty_iff_forall_notMem.2 fun x hx ↦
+      (eq_empty_iff_forall_notMem.1 hAt) x ⟨hf hx.1, hx.2⟩
+    exact (eq_empty_iff_forall_notMem.1 (compl_inter_eq_empty_of_frontier_inter_eq_empty hp
+      ht' ht (by rwa [union_comm]) (by rwa [inter_comm t' t]) hft)) a ⟨haU, hat⟩
+  · have hft' : frontier U ∩ t' = ∅ := not_nonempty_iff_eq_empty.1 fun h ↦
+      hAt' (h.mono (inter_subset_inter_left t' hf))
+    exact (eq_empty_iff_forall_notMem.1 (compl_inter_eq_empty_of_frontier_inter_eq_empty hp
+      ht ht' hcov hdisj hft')) b ⟨hbU, hbt'⟩
+
 /-- **An open set with preconnected frontier has preconnected complement**, in a preconnected
 space.
 
 Openness is needed: in `ℝ` the frontier of `{0}` is `{0}`, while `{0}ᶜ` is disconnected. -/
 theorem isPreconnected_compl_of_isPreconnected_frontier [PreconnectedSpace X] {U : Set X}
     (hU : IsOpen U) (hf : IsPreconnected (frontier U)) : IsPreconnected Uᶜ := by
-  rcases (frontier U).eq_empty_or_nonempty with h | ⟨p, hp⟩
-  · rcases frontier_eq_empty_iff.mp h with rfl | rfl
-    · simpa using isPreconnected_univ
-    · simpa using isPreconnected_empty
-  have hfU : frontier U ⊆ Uᶜ := fun x hx ↦ by rw [hU.frontier_eq] at hx; exact hx.2
-  rw [isPreconnected_closed_iff]
-  intro t t' ht ht' hcov ⟨a, haU, hat⟩ ⟨b, hbU, hbt'⟩
-  by_contra hne
-  have hdisj : Uᶜ ∩ (t ∩ t') = ∅ := not_nonempty_iff_eq_empty.1 hne
-  have hboth : ¬((frontier U ∩ t).Nonempty ∧ (frontier U ∩ t').Nonempty) := fun ⟨h1, h2⟩ ↦ by
-    obtain ⟨x, hx⟩ := isPreconnected_closed_iff.1 hf t t' ht ht' (hfU.trans hcov) h1 h2
-    exact (eq_empty_iff_forall_notMem.1 hdisj) x ⟨hfU hx.1, hx.2⟩
-  by_cases hft' : (frontier U ∩ t').Nonempty
-  · have hft : frontier U ∩ t = ∅ := not_nonempty_iff_eq_empty.1 fun h ↦ hboth ⟨h, hft'⟩
-    exact (eq_empty_iff_forall_notMem.1 (compl_inter_eq_empty_of_frontier_inter_eq_empty hp
-      ht' ht (by rwa [union_comm]) (by rwa [inter_comm t' t]) hft)) a ⟨haU, hat⟩
-  · exact (eq_empty_iff_forall_notMem.1 (compl_inter_eq_empty_of_frontier_inter_eq_empty hp
-      ht ht' hcov hdisj (not_nonempty_iff_eq_empty.1 hft'))) b ⟨hbU, hbt'⟩
+  apply isPreconnected_compl_of_isPreconnected_of_frontier_subset hU hf Subset.rfl
+  intro x hx
+  rw [hU.frontier_eq] at hx
+  exact hx.2
 
 /-- Let `s` be a closed set and, for each `x ∈ s`, let `V x` be a neighbourhood of `x` whose
 punctured version `V x \ {x}` avoids `s`. Removing `s` from an open set `w` and adjoining the

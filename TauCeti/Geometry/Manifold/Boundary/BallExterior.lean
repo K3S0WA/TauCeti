@@ -11,6 +11,7 @@ public import TauCeti.Geometry.Manifold.Boundary.BicollarSide
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.Normed.Module.Ball.Radial.Equiv
+import TauCeti.Analysis.Normed.Module.Connected
 import TauCeti.Geometry.Manifold.Instances.Cylinder
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 
@@ -65,6 +66,10 @@ This is the ball-exterior counterpart of the knot exterior of
   ball.
 * `Topology.IsOpenEmbedding.frontier_ballExterior`: the frontier of the exterior in `X` is the
   sphere of radius `r`.
+* `Topology.IsOpenEmbedding.isPreconnected_ballExterior` and
+  `Topology.IsOpenEmbedding.connectedSpace_ballExterior`: in dimension at least two, the exterior
+  is preconnected and connected; `Topology.IsOpenEmbedding.nonempty_ballExterior` supplies a
+  boundary-sphere witness.
 * `TauCeti.contMDiff_sphereBicollar` and `TauCeti.isLocalDiffeomorph_sphereBicollar`: when `φ`
   is smooth, respectively a smooth local diffeomorphism, so is the bicollar of the sphere.
 * `Topology.IsOpenEmbedding.isManifold_ballExteriorChartedSpace`: when `X` is a smooth manifold
@@ -102,6 +107,15 @@ def ballExterior (φ : E → X) (r : ℝ) : Set X :=
 @[simp]
 theorem mem_ballExterior {x : X} : x ∈ ballExterior φ r ↔ x ∉ φ '' ball 0 r :=
   Iff.rfl
+
+/-- If `φ` is injective and `r ≤ ‖z‖`, then `φ z` lies outside the embedded open ball. -/
+theorem mem_ballExterior_of_le_norm (hφ : Function.Injective φ) {z : E} (hz : r ≤ ‖z‖) :
+    φ z ∈ ballExterior φ r := by
+  rw [mem_ballExterior]
+  rintro ⟨w, hw, hzw⟩
+  have hzw' : w = z := hφ hzw
+  subst w
+  exact (not_lt_of_ge hz) (mem_ball_zero_iff.1 hw)
 
 @[simp]
 theorem ballExterior_id : ballExterior (id : E → E) r = (ball 0 r)ᶜ := by
@@ -167,6 +181,54 @@ theorem frontier_ballExterior [ProperSpace E] [T2Space X] (hφ : IsOpenEmbedding
     exact image_closure_subset_closure_image hφ.continuous
   rw [ballExterior, frontier_compl, frontier, hcl, (hφ.isOpenMap _ isOpen_ball).interior_eq,
     ← image_sdiff hφ.injective, closedBall_sdiff_ball]
+
+/-- In a preconnected Hausdorff space, the exterior of a positive-radius open ball embedded from
+a proper real normed space of dimension at least two is preconnected. The proof joins bounded
+closed annuli to obtain a preconnected outer region containing the frontier. -/
+theorem isPreconnected_ballExterior [ProperSpace E] [T2Space X] [PreconnectedSpace X]
+    (hφ : IsOpenEmbedding φ) (hdim : 1 < Module.rank ℝ E) (hr : 0 < r) :
+    IsPreconnected (ballExterior φ r) := by
+  have hS : IsPreconnected {z : E | r ≤ ‖z‖} := by
+    apply isPreconnected_of_forall_pair
+    intro x hx y hy
+    refine ⟨{z : E | r ≤ ‖z‖ ∧ ‖z‖ ≤ max ‖x‖ ‖y‖}, fun z hz ↦ hz.1,
+      ⟨hx, le_max_left _ _⟩, ⟨hy, le_max_right _ _⟩, ?_⟩
+    simpa only [sub_zero] using
+      (isPreconnected_setOf_le_norm_sub_le hdim (0 : E) r (max ‖x‖ ‖y‖))
+  have hA : IsPreconnected (φ '' {z : E | r ≤ ‖z‖}) :=
+    hS.image φ hφ.continuous.continuousOn
+  have hAC : φ '' {z : E | r ≤ ‖z‖} ⊆ (φ '' ball 0 r)ᶜ := by
+    rintro _ ⟨z, hz, rfl⟩
+    exact TauCeti.mem_ballExterior_of_le_norm hφ.injective hz
+  have hfr : frontier (φ '' ball 0 r) ⊆ φ '' {z : E | r ≤ ‖z‖} := by
+    have hfr' : frontier (ballExterior φ r) ⊆ φ '' {z : E | r ≤ ‖z‖} := by
+      rw [hφ.frontier_ballExterior hr.ne']
+      apply image_mono
+      intro z hz
+      exact le_of_eq (mem_sphere_zero_iff_norm.1 hz).symm
+    -- `frontier_compl` identifies the frontier of the removed ball with that of its exterior.
+    simpa only [ballExterior, frontier_compl] using hfr'
+  -- Apply the complement theorem to the defining open-ball image.
+  rw [ballExterior]
+  exact TauCeti.isPreconnected_compl_of_isPreconnected_of_frontier_subset
+    (hφ.isOpenMap _ isOpen_ball) hA hfr hAC
+
+/-- The exterior of a positive-radius open ball under an open embedding from a nontrivial real
+normed space is nonempty, with a witness given by the image of a boundary-sphere point. -/
+theorem nonempty_ballExterior [Nontrivial E] (hφ : IsOpenEmbedding φ) (hr : 0 < r) :
+    Nonempty (ballExterior φ r) := by
+  obtain ⟨z, hz⟩ := (NormedSpace.sphere_nonempty (E := E) (x := (0 : E))).mpr hr.le
+  have hzr : r ≤ ‖z‖ := le_of_eq (mem_sphere_zero_iff_norm.1 hz).symm
+  exact ⟨⟨φ z, TauCeti.mem_ballExterior_of_le_norm hφ.injective hzr⟩⟩
+
+/-- In a preconnected Hausdorff space, the exterior of a positive-radius open ball embedded from
+a proper real normed space of dimension at least two is connected. -/
+theorem connectedSpace_ballExterior [ProperSpace E] [T2Space X] [PreconnectedSpace X]
+    (hφ : IsOpenEmbedding φ) (hdim : 1 < Module.rank ℝ E) (hr : 0 < r) :
+    ConnectedSpace (ballExterior φ r) := by
+  have : Nontrivial E := rank_pos_iff_nontrivial.mp (zero_lt_one.trans hdim)
+  exact isConnected_iff_connectedSpace.mp
+    ⟨nonempty_subtype.mp (nonempty_ballExterior hφ hr), hφ.isPreconnected_ballExterior hdim hr⟩
 
 /-- **The sphere bounding a ball is bicollared.** For an open embedding `φ : E → X` and `r > 0`,
 `TauCeti.sphereBicollar φ r` is a bicollar of the sphere `u ↦ φ (r • u)` of radius `r`. -/
