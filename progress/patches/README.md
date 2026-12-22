@@ -366,3 +366,31 @@ is added to `SUBMISSIONS.md` merely because this patch exists.
   [reconstruction log](../checks/gt-1.2.03-a-patch-reconstruction.log).
 - No push, PR, issue, comment or external CI action was made. This is local delivery evidence only,
   and no entry is added to `SUBMISSIONS.md` merely because the patch and complete receipt exist.
+
+## `al/ball-exterior-sphere`
+
+- Patch: [pr-ball-exterior-sphere.patch](pr-ball-exterior-sphere.patch).
+- Base commit: `0c107738cf41dbb01542771565f7d1bd4499418c`.
+- Head commit: `882681f7977d46758b68f32ebc3c589ca110375d`.
+- Final tree hash: `9fa36f38045e2c394d84aeb31b684be35250ebb8`.
+- Patch SHA-256: `5df1d08ec58beeaca86944221e2975fa38f5705e819d95dc7572a7657010097a`.
+- Source SHA-256: BallExterior `76c9f1db4a05502d9a1ae56757dc1e5166f4bf7cc9c24a9aa902dd9bc0701cdf`;
+  BicollarSide `76d9a2522e64180efa53cfe66abfeb9b6746a0923fcb4c1949ba66b10d95dc38`.
+- Complete scoped receipt: [gt-1.2.04-b-receipt.json](../checks/gt-1.2.04-b-receipt.json), id
+  `882681f7977d-20261222T102021-1zluhd6v`, exact head/base/files, clean `dirty=false`, `ok=true`
+  and `complete=true`; all six local stages pass, with 121 declarations and zero axiom violations.
+  Full log: [gt-1.2.04-b-full-verify.log](../checks/gt-1.2.04-b-full-verify.log).
+- PR description and complete Q1–Q5 block:
+  [pr-ball-exterior-sphere-pr.md](../checks/pr-ball-exterior-sphere-pr.md), validated
+  `description OK`; SHA-256 `708f594a327a44fd762189413078cb5e592af3ad4aa8edf1c2f39001fdc38626`.
+- Verified source/worktree: `../verify-ball-exterior-sphere-alt`, exact same head and source hashes;
+  the complete verifier ran in detached `../verify-ball-exterior-sphere-full` at that commit.
+- Patch content: one commit modifying two modules (199 insertions, three deletions). B constructs
+  an actual radial boundary-sphere `Diffeomorph` and a general zero-slice smoothness lemma. It was
+  selected over the larger normalized-preimage A proof with stronger generic hypotheses; A remains
+  an accepted local alternative and is not stacked.
+- Rebuild instruction: apply the patch on the listed base and check the tree hash. Coordinator
+  index-only reconstruction produced `9fa36f38045e2c394d84aeb31b684be35250ebb8`; see
+  [reconstruction log](../checks/gt-1.2.04-b-patch-reconstruction.log).
+- No push, PR, issue, comment or external CI action was made. This is local delivery evidence only,
+  and no entry is added to `SUBMISSIONS.md` merely because the patch and complete receipt exist.

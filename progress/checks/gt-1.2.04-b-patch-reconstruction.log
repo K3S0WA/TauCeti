@@ -1,0 +1,18 @@
+Index-only reconstruction of GT1.2.04 selected B patch
+5df1d08ec58beeaca86944221e2975fa38f5705e819d95dc7572a7657010097a  progress/patches/pr-ball-exterior-sphere.patch
+reconstructed=9fa36f38045e2c394d84aeb31b684be35250ebb8
+expected=9fa36f38045e2c394d84aeb31b684be35250ebb8
+TREE IDENTITY: PASS
+ M progress/patches/README.md
+?? progress/checks/gt-1.2.04-a-coordinator-review.md
+?? progress/checks/gt-1.2.04-b-body-sha256.log
+?? progress/checks/gt-1.2.04-b-body-validation.log
+?? progress/checks/gt-1.2.04-b-delivery-review.md
+?? progress/checks/gt-1.2.04-b-disk-watchdog.log
+?? progress/checks/gt-1.2.04-b-full-verify.log
+?? progress/checks/gt-1.2.04-b-patch-reconstruction.log
+?? progress/checks/gt-1.2.04-b-receipt.json
+?? progress/checks/next-gt-1.2.05/
+?? progress/checks/next-gt-1.2.07/
+?? progress/checks/pr-ball-exterior-sphere-pr.md
+?? progress/patches/pr-ball-exterior-sphere.patch

@@ -4539,3 +4539,46 @@ the `:= by` line. Source hashes, scope, line limits and cleanliness passed. Acce
 m2 remains active and no delivery candidate has been selected. Review:
 `checks/gt-1.2.04-b-coordinator-review.md`. Replay: `.scratch/coordinator-review-smxyhlmbi-m1/`,
 job `jmxyjfrrm`. Disk: 74 GiB free, so no full verifier was started under the 75-GiB gate.
+
+## GT1.2.04 delivered locally; GT1.2.05 held; GT1.2.07 launched — 2026-12-22T10:36:25Z
+
+Direction A submitted `686b7c13e204cc6be9323cf3a3649724350cc25e`, a normalized-preimage radial
+`Diffeomorph` with a boundary-point/smoothness API. Coordinator replay, **10,970-job** build,
+generic/Euclidean-plane consumers, private-aware axiom reports and native checking (**129
+declarations, zero violations**) passed; independent Q5 maximum is 44 lines. Its lint-only receipt
+is `ok=true`, `complete=false`, `dirty=false`. Accepted A locally; run `smxyhlmbi` ended solved with
+both directions accepted. Review: `checks/gt-1.2.04-a-coordinator-review.md`. The first replay hit
+only the known `-R` single-root artifact harness issue; a hard-linked full closure with changed
+artifacts removed before recompilation fixed it without source changes.
+
+Selected B `882681f7977d46758b68f32ebc3c589ca110375d` for the smaller 199-insertion diff and its
+weaker generic zero-slice hypotheses. Archived candidate/replay target artifacts and removed only
+rebuildable outputs, restoring an exact **75.029-GiB** start margin. Full verification passed all
+six stages: cache-mathlib 6s, cache-tauceti 11s, build 162s, test 46s, lint 387s. Receipt
+`882681f7977d-20261222T102021-1zluhd6v` is `ok=true`, `complete=true`, `dirty=false`, names exactly
+the two modules, and records 80,093 module opt-ins. The one-minute watchdog's lowest reading was
+17.922 GiB, above its stop threshold. The invocation was mistakenly foreground rather than
+`background: true`; this is recorded and must not be repeated. Target artifacts were archived and
+the full-build tree deleted after receipt validation.
+
+Final tree is `9fa36f38045e2c394d84aeb31b684be35250ebb8`; patch SHA-256
+`5df1d08ec58beeaca86944221e2975fa38f5705e819d95dc7572a7657010097a`, with exact index-only
+reconstruction. Q1–Q5 body validates `description OK`, SHA-256
+`708f594a327a44fd762189413078cb5e592af3ad4aa8edf1c2f39001fdc38626`. Package:
+`patches/pr-ball-exterior-sphere.patch`, `patches/README.md`, review
+`checks/gt-1.2.04-b-delivery-review.md`. No push, PR, issue, comment, external CI or SUBMISSIONS
+entry was made.
+
+Refreshed upstream to `0147d8665127319bb41bc35528494e8f81dd9ced` and roadmap to
+`e37d5f4f7e25efbed58dcc944b36cf6065334249`. Fresh GT1.2.05 searches found no exact claimant, but
+live #285 still has binding `administrative-hold` for smooth collar neighbourhoods and their
+prerequisites. Did **not** launch GT1.2.05; GT1.2.06 remains dependency-blocked. Evidence:
+`checks/next-gt-1.2.05/PREFLIGHT.md`.
+
+Preflighted GT1.2.07 and corrected its local-flatness statement: with a boundaryless ambient model,
+the ambient boundary is empty, not equal to the intrinsic boundary sphere. The correct result is
+`IsSmoothEmbedding` plus the relative `IsSliceEmbedding` of `LocallyFlat/Smooth.lean:210–245`, not
+the halfspace-to-halfspace neat theorem. Allocated `../verify-ball-exterior-embedding` and
+`../verify-ball-exterior-embedding-alt` at `0147d86651`; exact PR/Intention searches returned zero.
+Started `smxykkhgd` with two Kimi/max members, 400 steps and 720 minutes. Evidence:
+`checks/next-gt-1.2.07/PREFLIGHT.md`. Disk after both checkouts: 73 GiB free.

@@ -1,0 +1,73 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-sphere-full",
+ "head": "882681f7977d46758b68f32ebc3c589ca110375d",
+ "dirty": false,
+ "base": "0c107738cf41dbb01542771565f7d1bd4499418c",
+ "files": [
+  "TauCeti/Geometry/Manifold/Boundary/BallExterior.lean",
+  "TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.38.0-rc2",
+ "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+ "tauceti_tools_main": "a793904ac5b2257de3d7223a89e6ede02112e102",
+ "started": "2026-12-22T10:20:21Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 6,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/882681f7977d-20261222T102021-1zluhd6v/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 11,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/882681f7977d-20261222T102021-1zluhd6v/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": true,
+   "rc": 0,
+   "seconds": 162,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/882681f7977d-20261222T102021-1zluhd6v/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": true,
+   "rc": 0,
+   "seconds": 46,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/882681f7977d-20261222T102021-1zluhd6v/test.log",
+   "notes": [
+    "scope: scoped: against 0c107738cf41dbb01542771565f7d1bd4499418c",
+    "local-axioms: TauCeti.Geometry.Manifold.Boundary.BicollarSide: checked 74 compiled declaration(s)",
+    "local-axioms: TauCeti.Geometry.Manifold.Boundary.BallExterior: checked 47 compiled declaration(s)",
+    "local-axioms: checked 2 changed module(s), 121 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.",
+    "module-system: all 80093 TauCeti module(s) opt into the module system."
+   ]
+  },
+  {
+   "step": "lint",
+   "ok": true,
+   "rc": 0,
+   "seconds": 387,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/882681f7977d-20261222T102021-1zluhd6v/lint.log",
+   "notes": [
+    "scope: scoped: against 0c107738cf41dbb01542771565f7d1bd4499418c",
+    "local-sources: PASS"
+   ]
+  }
+ ],
+ "ok": true,
+ "finished": "2026-12-22T10:30:34Z",
+ "complete": true
+}
