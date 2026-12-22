@@ -2,6 +2,24 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-22
+
+**Review lessons from #63040 round 2 (Quillen adjunctions).** Add to RULES.md §6 as rules 15-18 and
+check every future `pr/` branch against them. Do not change `pr/quillen-adjunctions`; Claude has
+prepared the fix.
+   15. Definitions and classes also take the weakest structure they mention: a class using only
+       cofibrations and weak equivalences assumes `[CategoryWithCofibrations C]
+       [CategoryWithWeakEquivalences C]`, not `[ModelCategory C]`. The Suggested.lean signature may be
+       weakened in this way; the model category case is then a special case.
+   16. A hand-written instance never has an `inst...` name; name it by its statement
+       (`isQuillen_of_isLeftQuillen`).
+   17. A name must not suggest a stronger theorem than the statement: a hypothesis without which the
+       claim is false goes into the name (`map_weakEquivalence_of_cofibration`). Sibling results use one
+       naming scheme (`IsQuillen.id`, `IsQuillen.comp`, `IsQuillen.op`).
+   18. Before proving a general lemma, search Tau Ceti's own library as well as Mathlib, at the level of
+       `MorphismProperty` (here `Adjunction.rlp_strictMap`, `Adjunction.strictMap_llp_le_llp` in
+       `TauCeti/CategoryTheory/MorphismProperty/LiftingProperty.lean`), and build on what is there.
+
 ## 2026-12-21
 
 1. **Publishing.** New-branch pushes time out on the platform side. Use the patch route from the chat
