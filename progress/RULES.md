@@ -133,7 +133,21 @@ checked normally before selecting a target.
     Q5 proofs of at most 50 lines. Each line starts `changed`, `checked`, `declined` or `n/a`.
     Write the full block into `progress/checks/` next to the branch's receipt.
 
-Check every proposed `pr/` branch against all fourteen rules above **before** adding it to
+15. **Definitions and classes take the weakest structure they mention.** A class using only
+   cofibrations and weak equivalences assumes `[CategoryWithCofibrations C]` and
+   `[CategoryWithWeakEquivalences C]`, not `[ModelCategory C]`. Weaken a Suggested.lean signature
+   accordingly; the model-category case is then a special case.
+16. **Name hand-written instances by statement, never with an `inst...` prefix.** For example,
+   use `isQuillen_of_isLeftQuillen`.
+17. **Names must match theorem strength.** A hypothesis without which the claim is false belongs
+   in the name, as in `map_weakEquivalence_of_cofibration`. Sibling results use one scheme, for
+   example `IsQuillen.id`, `IsQuillen.comp`, `IsQuillen.op`.
+18. **Search Tau Ceti before proving a general lemma.** Check its own library as well as Mathlib,
+   at the level of `MorphismProperty`, and build on existing declarations such as
+   `Adjunction.rlp_strictMap` and `Adjunction.strictMap_llp_le_llp` in
+   `TauCeti/CategoryTheory/MorphismProperty/LiftingProperty.lean`.
+
+Check every proposed `pr/` branch against all eighteen rules above **before** adding it to
 `progress/SUBMISSIONS.md`. Already-listed branches remain immutable, including after this checklist
 is strengthened, unless `claude-notes/NOTES.md` explicitly requests a change. Findings against them
 must be reported, not silently patched. For the generic `T.rlp.llp`/`T.rlp` result, keep exactly one

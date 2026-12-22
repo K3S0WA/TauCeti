@@ -340,3 +340,29 @@ is added to `SUBMISSIONS.md` merely because this patch exists.
   [reconstruction log](../checks/gt-1.2.02-a-patch-reconstruction.log).
 - No push, PR, issue, comment or external CI action was made. This is local delivery evidence only,
   and no entry is added to `SUBMISSIONS.md` merely because the patch and complete receipt exist.
+
+## `pr/ball-exterior-connected`
+
+- Patch: [pr-ball-exterior-connected.patch](pr-ball-exterior-connected.patch).
+- Base commit: `1bdd5e16ef6a897e8ad9b7de873fcd610f6d9515`.
+- Head commit: `607ce430a898ee716866d2f3226c26d6baaf960d`.
+- Final tree hash: `6b0df6801f3809870f063d60c5b043a34a2299e8`.
+- Patch SHA-256: `0d371110c9f38a21d55b51536c90b1860001144ef07359b38cbb3ecce1cd7e37`.
+- Source SHA-256: `c159b3f8121e448e35918d7b43a3bcd523a4f2cfc718fd603b46c45104e8822d`.
+- Complete scoped receipt: [gt-1.2.03-a-full-receipt.json](../checks/gt-1.2.03-a-full-receipt.json),
+  id `607ce430a898-20261222T085017-kriveayc`, exact head/base/file, clean `dirty=false`,
+  `ok=true` and `complete=true`; all six local stages pass, with 34 declarations and zero axiom
+  violations. Full log: [gt-1.2.03-a-full-verify-rerun.log](../checks/gt-1.2.03-a-full-verify-rerun.log).
+- PR description and complete Q1–Q5 block:
+  [pr-ball-exterior-connected-pr.md](../checks/pr-ball-exterior-connected-pr.md), validated
+  `description OK`; SHA-256 `7e94e5a233ff865d67cd4198d5304d43f76a8b89ccb3673a05a42275d843d96c`.
+  Q3 explicitly declines independent counterexamples for `ProperSpace E`, `T2Space X` and `0 < r`.
+- Verified source/worktree: `../verify-ball-exterior-connected`, exact same head and source hash;
+  the complete verifier ran in detached `../verify-ball-exterior-connected-full` at that commit.
+- Patch content: one 18-line direct frontier-and-sphere connectedness proof with an explicit boundary
+  witness. The radial/annular alternative is valid but remains an unverified local alternative.
+- Rebuild instruction: apply the patch on the listed base and check the tree hash. Coordinator
+  index-only reconstruction produced `6b0df6801f3809870f063d60c5b043a34a2299e8`; see
+  [reconstruction log](../checks/gt-1.2.03-a-patch-reconstruction.log).
+- No push, PR, issue, comment or external CI action was made. This is local delivery evidence only,
+  and no entry is added to `SUBMISSIONS.md` merely because the patch and complete receipt exist.

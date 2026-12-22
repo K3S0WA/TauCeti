@@ -4473,3 +4473,52 @@ Independent copied replay, generic/Euclidean-plane consumers and the **10,962-jo
 Native checking passed **34 declarations, zero violations**, and the principal axiom report is
 allowlisted. Accepted A locally; B remains active and no full verifier or delivery candidate has
 been selected. Review: `checks/gt-1.2.03-a-coordinator-review.md`. Disk: 57 GiB free.
+
+## Disk recovery, PR 63040 scoped test, GT1.2.03 delivered, GT1.2.04 preflighted — 2026-12-22T09:10:00Z
+
+The connectedness verifier stalled at `2026-12-22T08:05:05Z` with free space down to **24 MiB** and
+`No space left on device (os error 28)`; no valid receipt was produced. It was stopped and only
+rebuildable outputs were removed: connected/compact/Morse/Cat build trees, older target build trees,
+the abandoned `smxxk6py4/m1/merged` replay, replay-only import closures after target artifacts were
+archived, interrupted Git temporary packs, and one abandoned duplicate dependency store. Sources,
+branches, commits, worktrees, receipts and the canonical shared package caches were preserved. Free
+space recovered in stages from 24 MiB to 55, 69, 70, 78 and 79 GiB. `git gc --prune=never` preserved
+all refs. Details: `checks/gt-1.2.03-a-recovery-cleanup.md`.
+
+RULES.md now requires **75 GiB before a full verifier**, only one full-build tree at a time, immediate
+post-receipt build cleanup, and a one-minute disk watchdog that stops below 10 GiB; small named-target
+builds retain the 15 GiB start rule. One authorized `programme` push at `788a1c5a8d` failed with
+`service_error: github_unavailable: the platform's git did not finish in time`. No retry was made;
+public `programme` remains at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`. Record:
+`checks/programme-push-20261222.md`.
+
+PR 63040 was fetched as `pr/quillen-adjunctions-r2` at
+`147cec9942d290d48af68907c110625146d8a157` and tested in a detached unchanged worktree against base
+`2dff457a7e804ea7005581a0250ae2bf38c2f644` on rc1. Its target build passed **2066 jobs**, scoped lint
+passed **64 declarations/3 documentation checks/13 environment linters**, and native axioms passed
+**64 declarations, zero violations**, with no error text. Record: `checks/pr-63040-scoped-test.md`.
+No full verifier was run for that PR.
+
+The connectedness rerun at 79 GiB passed all six stages: cache-mathlib 9s, cache-tauceti 8s, build
+154s, test 46s, lint 443s, with a one-minute disk watchdog. Work resumed at `2026-12-22T09:02:16Z`.
+Receipt `607ce430a898-20261222T085017-kriveayc` is `ok=true`, `complete=true`, `dirty=false`, names
+exactly `BallExterior.lean`, and records 79,953 module opt-ins. This is complete local verification,
+not external CI. Its 59 GiB build tree was deleted immediately after the receipt and six target
+artifacts were saved, restoring 79 GiB. Patch SHA-256 is
+`0d371110c9f38a21d55b51536c90b1860001144ef07359b38cbb3ecce1cd7e37`; index-only reconstruction
+reproduced tree `6b0df6801f3809870f063d60c5b043a34a2299e8`. PR description SHA-256 is
+`7e94e5a233ff865d67cd4198d5304d43f76a8b89ccb3673a05a42275d843d96c`. Package:
+`patches/pr-ball-exterior-connected.patch` and `patches/README.md`. No PR, SUBMISSIONS entry or
+publication is claimed.
+
+Read `claude-notes/NOTES.md` at `681ca7c0218d7a06df226fcb5965a80ee9aa572c` and added its rules
+15–18 to RULES.md §6: weakest structure for definitions/classes, statement-based instance names,
+names matching theorem strength, and searching Tau Ceti's own API before proving a general lemma.
+
+Immediately preflighted **GT1.2.04** (boundary-sphere diffeomorphism) on upstream
+`0c107738cf41dbb01542771565f7d1bd4499418c`. Existing sources identify the boundary set and supply
+radial smooth data but no actual `Diffeomorph`. Exact PR/Intention searches found no claimant and
+#285's collar/full-gluing hold does not cover this standalone identification. Allocated
+`../verify-ball-exterior-sphere` (`pr/ball-exterior-sphere`) and
+`../verify-ball-exterior-sphere-alt` (`al/ball-exterior-sphere`). Evidence:
+`checks/next-gt-1.2.04/PREFLIGHT.md`. Disk at allocation: 77 GiB. Launch follows now.

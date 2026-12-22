@@ -1,0 +1,36 @@
+verify 607ce430a898 against TauCetiProject/TauCeti main 1bdd5e16ef6a: 1 changed file(s); toolchain leanprover/lean4:v4.38.0-rc2, Mathlib 3b556f815b81
+  cache-mathlib: PASS in 6s
+  cache-tauceti: PASS in 10s
+  build: FAIL (1) in 137s — /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/607ce430a898-20261222T080505-ig1jkxst/build.log
+    ✔ [53597/54117] Unpacked TauCeti.Combinatorics.Words.FailureFunction
+    ✔ [72507/73803] Unpacked TauCeti.NumberTheory.SelbergSieve.Error
+    ✔ [73123/74389] Unpacked TauCeti.NumericalAnalysis.FloatingPoint.Rounding.Error
+    ✔ [132225/140941] Unpacked TauCeti.Probability.Finance.SimpleStrategy.Error
+    ✔ [133483/141369] Unpacked TauCeti.NumericalAnalysis.Spectral.TrigInterpolation.Error
+    ✔ [173469/176262] Unpacked TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Error
+    ✔ [173886/176262] Unpacked TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Error
+    ✔ [174266/176262] Unpacked TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Error
+    ✔ [174303/176262] Unpacked TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Pregluing.Error
+    ✖ [174939/176262] Unpacking TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Invariance
+    /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/lake/cache/artifacts/093b855c058f9095.ltar: No space left on device (os error 28)
+    error: external command '/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/leantar' exited with code 1
+    ✖ [174941/176262] Unpacking TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Orientation
+    /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/lake/cache/artifacts/241b9ff85f915ae3.ltar: No space left on device (os error 28)
+    error: external command '/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/leantar' exited with code 1
+OSError: [Errno 28] No space left on device
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.skill/tauceti-contribute/scripts/tauceti.py", line 1320, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.skill/tauceti-contribute/scripts/tauceti.py", line 1311, in main
+    return globals()["cmd_" + a.cmd](a)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.skill/tauceti-contribute/scripts/tauceti.py", line 1080, in cmd_verify
+    (out / "receipt.tmp").write_text(json.dumps(receipt, indent=1))
+  File "/opt/math/lib/python3.12/pathlib.py", line 1047, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device
