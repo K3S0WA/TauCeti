@@ -5019,3 +5019,25 @@ not stacked. No full verifier or external CI is claimed. The accepted-result bac
 3,027,033 bytes, SHA-256 `8f9fff3346e5addba0be16a5419988e7adb875c891296e309b3447e75b9bc60a`,
 12 refs and 12 prerequisites, containing both accepted heads. AL §1.2.5 is now ready under the
 local-dependency rule; integration and preflight follow in this turn. Disk: 68 GiB free.
+
+## Selected §1.2.4 A integrated; AL §1.2.5 allocated — 2026-12-22T20:54:14Z
+
+Cherry-picked selected A `3622f4bbb6561370f8ccb8f4366abc280de45c7e` cleanly as
+`6da77fdf97384897616e6454a0b798707bab1f26` on unchanged upstream `a89e8dee91`. The integrated
+125-line `EquifierAccessible.lean` is byte-identical to the accepted candidate (SHA-256
+`04dfbaa9…f11d`); its exact candidate build and scoped checks remain the evidence, with no new
+integrated-tree build claimed.
+
+AL §1.2.5 is ready. `checks/next-al-1.2.5/PREFLIGHT.md` records the arbitrary `HasCardinalLT ι κ`
+family and all three conclusions: joint-equifier accessibility, ambient-detected presentability,
+and both inclusion-preservation results. Fresh exact searches returned no competing equifier or
+joint-equifier PR and only own #7256 among Intentions. The packed `Functor.pi'`/`NatTrans.pi'` route
+and local §1.1.3 product theorems are available. Allocated `pr/joint-equifier-accessible` and
+`al/joint-equifier-accessible` at `6da77fdf97`, with shared rc2 packages. A applies ordinary §1.2.4
+to the packed functor; B independently constructs a joint generator after deriving only the
+factorization. Disk after allocation: 65 GiB free. Launch follows now.
+
+The integration/next-target backup refresh passed pre-install and installed verification:
+3,152,753 bytes, SHA-256 `fd13f457d588150551982a5052ba8174e89c89b623509953c588457f29a6d3b5`,
+14 emitted refs and 12 prerequisites, all on current upstream. It contains `programme` and both new
+branches at `6da77fdf97`; fork comparison remains exact-head only.
