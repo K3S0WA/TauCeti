@@ -1,0 +1,2 @@
+local-axioms: TauCeti.CategoryTheory.Inserter.JointAccessibleLimits: checked 17 compiled declaration(s)
+local-axioms: checked 1 changed module(s), 17 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

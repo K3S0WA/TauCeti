@@ -1292,3 +1292,8 @@ Updated: 2026-12-22T09:10:00Z
     explicitly promising a real background job. Kind: tooling/workflow. Rules 16/19: stop relying
     on intended wording, inspect the tool arguments before sending, and either obtain a background
     job id or describe the check as foreground. This is a process failure, not a proof failure.
+218. **The joint-inserter Direction A replay repeated the mismatch.** Its roughly three-minute
+    independent check passed, but `background: true` was again omitted after saying the check would
+    be a background job. Kind: tooling/workflow. Rules 16/19: use the actual background-job field
+    for multi-minute reviews and do not infer it from the commentary; no Lean or mathematical check
+    failed as a result.

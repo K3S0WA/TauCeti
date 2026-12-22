@@ -5218,3 +5218,23 @@ A applies ordinary §2.1.4 to the packed `Functor.pi'` data; B uses packed final
 `cardinalInd` generator. Both must expose the canonical joint abbreviation/API and all five
 conclusions, with an ordinary consumer, actual `long_lines.py` and scoped lint. At launch there are
 zero accepted solutions and no coordinator replay, full verifier or external result.
+
+## AL §2.1.5 Direction A accepted locally — 2026-12-22T23:57:57Z
+
+Accepted m1's packed-product candidate `90dc2a77cf223bde0ccb3c5d226b53178d654596`, one new
+214-line `Inserter/JointAccessibleLimits.lean`, SHA-256
+`95bcbbc6447c6625d0460b214070b2a8f98f7c4e32ad1a3625e062f66f79bfee`. The canonical
+`jointInserter` abbreviation and public object/morphism API are present. Arbitrary `HasCardinalLT ι κ`
+and only-source presentability are preserved, and packed ordinary §2.1.4 supplies all five
+conclusions without an extra premise. Independent checks passed actual `long_lines.py`, warning-fatal
+replay, the **2,628-job** build, full arbitrary-family consumer and all 16 principal axiom reports.
+Native LocalAxioms passed **17 declarations, zero violations**; exact-base scoped lint passed 17
+declarations/13 environment linters and one-module system passed. Q5 maximum raw span is 22 and
+width 98. Evidence: `checks/al-2.1.5-a-coordinator-review.md`. This is selected local acceptance,
+not integration, delivery selection, full verification or external CI. m2 remains active.
+
+The required accepted-result backup refresh passed: 3,201,957 bytes, SHA-256
+`0ab1ab01638b9404c25f3b2f1ced272aa9c9c436b4bc409760bbe5533f1db590`, 18 refs and 13
+prerequisites, containing accepted A at `90dc2a77cf`. `QUEUE.md` records A's acceptance and B's
+active state. MISTAKES.md entry 218 records the repeated foreground/background mismatch. Disk: 60
+GiB free.
