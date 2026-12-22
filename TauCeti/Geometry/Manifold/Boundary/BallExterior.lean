@@ -152,6 +152,11 @@ theorem isCompact_ballExterior [CompactSpace X] (hφ : IsOpenEmbedding φ) :
     IsCompact (ballExterior φ r) :=
   hφ.isClosed_ballExterior.isCompact
 
+/-- In a compact space, the exterior of a ball under an open embedding is compact as a subtype. -/
+theorem compactSpace_ballExterior [CompactSpace X] (hφ : IsOpenEmbedding φ) :
+    CompactSpace (ballExterior φ r) :=
+  isCompact_iff_compactSpace.mp hφ.isCompact_ballExterior
+
 section NormedSpace
 
 variable [NormedSpace ℝ E]
