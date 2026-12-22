@@ -1,0 +1,88 @@
+CategoryTheory.EquifierAccessible.final_overProperty_ι.{w, v_1, u_1, v_2, u_2} {K : Type u_1} {L : Type u_2}
+  [CategoryTheory.Category.{v_1, u_1} K] [CategoryTheory.Category.{v_2, u_2} L] {F G : CategoryTheory.Functor K L}
+  (κ : Cardinal.{w}) [Fact κ.IsRegular] (φ ψ : F ⟶ G) (lam : Cardinal.{w}) (hlam₀ : Cardinal.aleph0 ≤ lam)
+  (hlamκ : lam < κ) [CategoryTheory.IsCardinalAccessibleCategory K κ] [CategoryTheory.IsCardinalAccessibleCategory L κ]
+  [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ]
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType L]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType F]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType G]
+  (X : (CategoryTheory.equifier φ ψ).FullSubcategory) :
+  (CategoryTheory.EquifierAccessible.OverProperty κ φ ψ X.obj).ι.Final
+CategoryTheory.EquifierAccessible.restrictedColimitOfShape.{w, v_1, u_1, v_2, u_2} {K : Type u_1} {L : Type u_2}
+  [CategoryTheory.Category.{v_1, u_1} K] [CategoryTheory.Category.{v_2, u_2} L] {F G : CategoryTheory.Functor K L}
+  (κ : Cardinal.{w}) [Fact κ.IsRegular] (φ ψ : F ⟶ G) (lam : Cardinal.{w}) (hlam₀ : Cardinal.aleph0 ≤ lam)
+  (hlamκ : lam < κ) [CategoryTheory.IsCardinalAccessibleCategory K κ] [CategoryTheory.IsCardinalAccessibleCategory L κ]
+  [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ]
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType L]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType F]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType G]
+  (X : (CategoryTheory.equifier φ ψ).FullSubcategory) :
+  (CategoryTheory.EquifierAccessible.presentable κ φ ψ).ColimitOfShape
+    (CategoryTheory.EquifierAccessible.OverProperty κ φ ψ X.obj).FullSubcategory X
+CategoryTheory.EquifierAccessible.smallColimitOfShape.{w, v_1, u_1, v_2, u_2} {K : Type u_1} {L : Type u_2}
+  [CategoryTheory.Category.{v_1, u_1} K] [CategoryTheory.Category.{v_2, u_2} L] {F G : CategoryTheory.Functor K L}
+  (κ : Cardinal.{w}) [Fact κ.IsRegular] (φ ψ : F ⟶ G) (lam : Cardinal.{w}) (hlam₀ : Cardinal.aleph0 ≤ lam)
+  (hlamκ : lam < κ) [CategoryTheory.IsCardinalAccessibleCategory K κ] [CategoryTheory.IsCardinalAccessibleCategory L κ]
+  [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ]
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType L]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType F]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType G]
+  (X : (CategoryTheory.equifier φ ψ).FullSubcategory) :
+  (CategoryTheory.EquifierAccessible.presentable κ φ ψ).ColimitOfShape
+    (CategoryTheory.SmallModel.{w, v_1, max u_1 v_1}
+      (CategoryTheory.EquifierAccessible.OverProperty κ φ ψ X.obj).FullSubcategory)
+    X
+CategoryTheory.EquifierAccessible.isCardinalFilteredGenerator.{w, v_1, u_1, v_2, u_2} {K : Type u_1} {L : Type u_2}
+  [CategoryTheory.Category.{v_1, u_1} K] [CategoryTheory.Category.{v_2, u_2} L] {F G : CategoryTheory.Functor K L}
+  (κ : Cardinal.{w}) [Fact κ.IsRegular] (φ ψ : F ⟶ G) (lam : Cardinal.{w}) (hlam₀ : Cardinal.aleph0 ≤ lam)
+  (hlamκ : lam < κ) [CategoryTheory.IsCardinalAccessibleCategory K κ] [CategoryTheory.IsCardinalAccessibleCategory L κ]
+  [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ]
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType L]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType F]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType G] :
+  (CategoryTheory.EquifierAccessible.presentable κ φ ψ).IsCardinalFilteredGenerator κ
+CategoryTheory.EquifierAccessible.isCardinalAccessibleCategory.{w, v_1, u_1, v_2, u_2} {K : Type u_1} {L : Type u_2}
+  [CategoryTheory.Category.{v_1, u_1} K] [CategoryTheory.Category.{v_2, u_2} L] {F G : CategoryTheory.Functor K L}
+  (κ : Cardinal.{w}) [Fact κ.IsRegular] (φ ψ : F ⟶ G) (lam : Cardinal.{w}) (hlam₀ : Cardinal.aleph0 ≤ lam)
+  (hlamκ : lam < κ) [CategoryTheory.IsCardinalAccessibleCategory K κ] [CategoryTheory.IsCardinalAccessibleCategory L κ]
+  [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ]
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType L]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType F]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType G] :
+  CategoryTheory.IsCardinalAccessibleCategory (CategoryTheory.equifier φ ψ).FullSubcategory κ
+CategoryTheory.EquifierAccessible.isCardinalPresentable_iff.{w, v_1, u_1, v_2, u_2} {K : Type u_1} {L : Type u_2}
+  [CategoryTheory.Category.{v_1, u_1} K] [CategoryTheory.Category.{v_2, u_2} L] {F G : CategoryTheory.Functor K L}
+  (κ : Cardinal.{w}) [Fact κ.IsRegular] (φ ψ : F ⟶ G) (lam : Cardinal.{w}) (hlam₀ : Cardinal.aleph0 ≤ lam)
+  (hlamκ : lam < κ) [CategoryTheory.IsCardinalAccessibleCategory K κ] [CategoryTheory.IsCardinalAccessibleCategory L κ]
+  [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ]
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType L]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType F]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType G]
+  (X : (CategoryTheory.equifier φ ψ).FullSubcategory) :
+  CategoryTheory.IsCardinalPresentable X κ ↔ CategoryTheory.IsCardinalPresentable X.obj κ
+CategoryTheory.equifier_ι_isCardinalAccessible.{w, v_1, u_1, v_2, u_2} {K : Type u_1} {L : Type u_2}
+  [CategoryTheory.Category.{v_1, u_1} K] [CategoryTheory.Category.{v_2, u_2} L] {F G : CategoryTheory.Functor K L}
+  (κ : Cardinal.{w}) [Fact κ.IsRegular] [CategoryTheory.HasCardinalFilteredColimits K κ] [F.IsCardinalAccessible κ]
+  (φ ψ : F ⟶ G) : (CategoryTheory.equifier φ ψ).ι.IsCardinalAccessible κ
+CategoryTheory.equifier_ι_preservesColimitsOfShape_ord_toType.{w, v_1, u_1, v_2, u_2} {K : Type u_1} {L : Type u_2}
+  [CategoryTheory.Category.{v_1, u_1} K] [CategoryTheory.Category.{v_2, u_2} L] {F G : CategoryTheory.Functor K L}
+  (lam : Cardinal.{w}) [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType F] (φ ψ : F ⟶ G) :
+  CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType (CategoryTheory.equifier φ ψ).ι
+CategoryTheory.isCardinalAccessibleCategory_equifier.{w, v_1, u_1, v_2, u_2} {K : Type u_1} {L : Type u_2}
+  [CategoryTheory.Category.{v_1, u_1} K] [CategoryTheory.Category.{v_2, u_2} L] {F G : CategoryTheory.Functor K L}
+  (κ lam : Cardinal.{w}) [Fact κ.IsRegular] (hlam₀ : Cardinal.aleph0 ≤ lam) (hlamκ : lam < κ)
+  [CategoryTheory.IsCardinalAccessibleCategory K κ] [CategoryTheory.IsCardinalAccessibleCategory L κ]
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType L] [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType F]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType G] [F.PreservesCardinalPresentable κ] (φ ψ : F ⟶ G) :
+  CategoryTheory.IsCardinalAccessibleCategory (CategoryTheory.equifier φ ψ).FullSubcategory κ ∧
+    ∀ (X : (CategoryTheory.equifier φ ψ).FullSubcategory),
+      CategoryTheory.IsCardinalPresentable X κ ↔ CategoryTheory.IsCardinalPresentable X.obj κ

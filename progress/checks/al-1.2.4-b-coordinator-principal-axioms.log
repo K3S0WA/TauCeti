@@ -1,0 +1,15 @@
+'CategoryTheory.EquifierAccessible.final_overProperty_ι' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.EquifierAccessible.restrictedColimitOfShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.EquifierAccessible.smallColimitOfShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.EquifierAccessible.isCardinalFilteredGenerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.EquifierAccessible.isCardinalAccessibleCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.EquifierAccessible.isCardinalPresentable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.equifier_ι_isCardinalAccessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.equifier_ι_preservesColimitsOfShape_ord_toType' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.isCardinalAccessibleCategory_equifier' depends on axioms: [propext, Classical.choice, Quot.sound]

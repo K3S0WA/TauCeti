@@ -4997,3 +4997,25 @@ The required accepted-result backup refresh passed: 3,140,064 bytes, SHA-256
 `e992cf48847a5894ff8bf5f56ee1aa980ca18841f749caa85ba718fd0ed2bba8`, 12 refs and 12
 prerequisites, containing accepted A at `3622f4bbb6`. `QUEUE.md` records A's acceptance and B's
 active state. Disk: 68 GiB free.
+
+## AL §1.2.4 solved with two alternatives; A selected — 2026-12-22T20:54:14Z
+
+Accepted m2's independent dense-generator candidate `58b8ddd4e657f0b9491c0cc44c45193a3bef48bf`,
+ending `smxz502v1` solved with two alternatives. Its 217-line module, SHA-256
+`a70c74a453bfbfd499db3e80b48be9dd65e5ed7ed27d6af9640e9db79a302466`, does not use `cardinalInd`.
+Selected §1.2.3 makes equifier stages final in the canonical costructured-arrow diagram; restricted
+and small-model presentations give the filtered generator, accessibility and retract-based
+presentability characterization. Both inclusion-preservation instances are present. Independent
+checks passed actual `long_lines.py`, warning-fatal replay, the **2,610-job** build, full consumer,
+nine allowlisted principal reports and native LocalAxioms (**26 declarations, zero violations**).
+Exact-base scoped lint passed 26 declarations/13 environment linters and explicitly scoped
+module-system passed. The later global test failure on unrelated missing whole-library oleans is
+recorded, not counted as a pass or candidate defect. Q5 maximum raw span is 20 and width 100.
+Review: `checks/al-1.2.4-b-coordinator-review.md`.
+
+Selected A `3622f4bbb6561370f8ccb8f4366abc280de45c7e` for integration because its canonical
+125-line `cardinalInd` route is shorter; B remains an accepted independent alternative and they are
+not stacked. No full verifier or external CI is claimed. The accepted-result backup refresh passed:
+3,027,033 bytes, SHA-256 `8f9fff3346e5addba0be16a5419988e7adb875c891296e309b3447e75b9bc60a`,
+12 refs and 12 prerequisites, containing both accepted heads. AL §1.2.5 is now ready under the
+local-dependency rule; integration and preflight follow in this turn. Disk: 68 GiB free.
