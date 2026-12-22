@@ -80,8 +80,7 @@ private lemma preservesColimitsOfShape_pi'
     (fun i ↦ isColimitOfPreserves (H i) hc)⟩
 
 private lemma isCardinalAccessible_pi' (κ : Cardinal.{w}) [Fact κ.IsRegular]
-    (H : ι → K ⥤ L) [HasCardinalFilteredColimits K κ]
-    [∀ i, (H i).IsCardinalAccessible κ] :
+    (H : ι → K ⥤ L) [∀ i, (H i).IsCardinalAccessible κ] :
     (Functor.pi' H).IsCardinalAccessible κ := by
   refine ⟨fun J _ _ ↦ ?_⟩
   let _ : ∀ i, PreservesColimitsOfShape J (H i) := fun i ↦
