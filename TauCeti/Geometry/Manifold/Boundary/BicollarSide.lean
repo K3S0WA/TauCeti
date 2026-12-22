@@ -9,6 +9,7 @@ public import TauCeti.Geometry.Manifold.Boundary.Collar.Local
 public import TauCeti.Geometry.Manifold.LocallyFlat.Bicollar
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
+import TauCeti.Geometry.Manifold.Boundary.Derivative
 import TauCeti.Topology.OpenPartialHomeomorph.Composition
 
 /-!
@@ -637,6 +638,102 @@ theorem contMDiff_subtypeVal_sideChartedSpace [IsManifold (𝓡 (n + 1)) k M]
   rw [contMDiffAt_iff_source]
   exact key.comp_contMDiffWithinAt_of_eq ((𝓡∂ (n + 1)).contMDiffOn_symm _ (mem_range_self _))
     ((𝓡∂ (n + 1)).left_inv _)
+
+/-- Away from the bicollared hypersurface, smoothness of a map into a side is detected by its
+ambient inclusion. The preferred chart there is an ambient chart followed by `interiorEmbedding`. -/
+theorem contMDiffAt_of_not_mem_range [IsManifold (𝓡 (n + 1)) k M]
+    {Z HZ : Type*} [NormedAddCommGroup HZ] [NormedSpace ℝ HZ]
+    {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ HZ H'}
+    [TopologicalSpace Z] [ChartedSpace H' Z]
+    (hb : IsBicollar f b) (hC : b ⁻¹' C = univ ×ˢ Ici 0) (hCo : IsOpen (C \ range f))
+    {g : Z → C} {z : Z} (hz : (g z : M) ∉ range f)
+    (hg : ContMDiffAt J (𝓡 (n + 1)) k (Subtype.val ∘ g) z) :
+    letI := hb.sideChartedSpace (n := n) hC hCo
+    ContMDiffAt J (𝓡∂ (n + 1)) k g z := by
+  let := hb.sideChartedSpace (n := n) hC hCo
+  have hgc : ContinuousAt g z :=
+    Topology.IsInducing.subtypeVal.continuousAt_iff.2 hg.continuousAt
+  rw [contMDiffAt_iff_target]
+  refine ⟨hgc, ?_⟩
+  have hchart : ContMDiffAt J (𝓡 (n + 1)) k
+      (chartAt (EuclideanSpace ℝ (Fin (n + 1))) (g z : M) ∘ Subtype.val ∘ g) z :=
+    (contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas (g z : M))
+      (mem_chart_source _ _)).comp z hg
+  have hext : extChartAt (𝓡∂ (n + 1)) (g z) ∘ g =ᶠ[𝓝 z]
+      (𝓡∂ (n + 1)) ∘ EuclideanHalfSpace.interiorEmbedding n ∘
+        chartAt (EuclideanSpace ℝ (Fin (n + 1))) (g z : M) ∘ Subtype.val ∘ g := by
+    filter_upwards [hg.continuousAt (hCo.mem_nhds ⟨(g z).property, hz⟩)] with y hy
+    simp only [Function.comp_apply, extChartAt_coe]
+    rw [show chartAt (EuclideanHalfSpace (n + 1)) (g z) = interiorChart hCo (g z) hz by
+      change sideChart hb hC hCo (g z) = _
+      rw [sideChart, dite_eq_right hz], interiorChart_apply hCo (g z) hz hy.2]
+  refine ContMDiffAt.congr_of_eventuallyEq (((𝓡∂ (n + 1)).contMDiff.comp
+    (EuclideanHalfSpace.contMDiff_interiorEmbedding n)).contMDiffAt.comp z hchart) ?_
+  simpa only [Function.comp_assoc] using hext
+
+/-- A point of the bicollared hypersurface, viewed in the intrinsic boundary of a side. -/
+@[expose] def sideBoundaryPoint (hb : IsBicollar f b) (hC : b ⁻¹' C = univ ×ˢ Ici 0)
+    (hCo : IsOpen (C \ range f)) (z : N) :
+    letI := hb.sideChartedSpace (n := n) hC hCo
+    (𝓡∂ (n + 1)).boundary C :=
+  letI := hb.sideChartedSpace (n := n) hC hCo
+  have hz : (z, (0 : ℝ)) ∈ b ⁻¹' C := by
+    rw [hC]
+    exact ⟨mem_univ _, le_rfl⟩
+  have hf : f z ∈ C := by rwa [← hb.apply_zero z]
+  ⟨⟨f z, hf⟩, by rw [hb.boundary_sideChartedSpace hC hCo]; exact mem_range_self z⟩
+
+@[simp]
+theorem coe_sideBoundaryPoint (hb : IsBicollar f b) (hC : b ⁻¹' C = univ ×ˢ Ici 0)
+    (hCo : IsOpen (C \ range f)) (z : N) :
+    (sideBoundaryPoint (n := n) hb hC hCo z : M) = f z :=
+  rfl
+
+/-- The boundary parametrization of a side is a local diffeomorphism: in a collar chart its
+coordinate representative is the identity on the chart of the hypersurface. -/
+theorem isLocalDiffeomorphAt_sideBoundaryPoint [IsManifold (𝓡 (n + 1)) k M]
+    [IsManifold (𝓡 n) k N] (hb : IsBicollar f b)
+    (hbd : IsLocalDiffeomorph ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k b)
+    (hC : b ⁻¹' C = univ ×ˢ Ici 0) (hCo : IsOpen (C \ range f)) (y : N) :
+    letI := hb.sideChartedSpace (n := n) hC hCo
+    IsLocalDiffeomorphAt (𝓡 n) (𝓡 n) k (sideBoundaryPoint (n := n) hb hC hCo) y := by
+  let := hb.sideChartedSpace (n := n) hC hCo
+  let : IsManifold (𝓡∂ (n + 1)) k C := hb.isManifold_sideChartedSpace hbd hC hCo
+  let := isManifold_boundary (n := n) (k := k) C
+  have hcont : ContinuousAt (sideBoundaryPoint (n := n) hb hC hCo) y := by
+    have hb0 : ContMDiffAt (𝓡 n) (𝓡 (n + 1)) k (fun z : N ↦ b (z, 0)) y :=
+      hbd.contMDiff.contMDiffAt.comp y (contMDiffAt_id.prodMk contMDiffAt_const)
+    have hf : ContinuousAt f y := hb0.continuousAt.congr_of_eventuallyEq
+      (Filter.Eventually.of_forall fun z ↦ (hb.apply_zero z).symm)
+    exact (hf.codRestrict _).codRestrict _
+  apply isLocalDiffeomorphAt_of_writtenInExtChartAt BoundarylessManifold.isInteriorPoint
+    BoundarylessManifold.isInteriorPoint hcont
+  have hwritten : writtenInExtChartAt (𝓡 n) (𝓡 n) y (sideBoundaryPoint (n := n) hb hC hCo) =ᶠ[
+      𝓝 (extChartAt (𝓡 n) y y)] id := by
+    filter_upwards [(isOpen_extChartAt_target (I := 𝓡 n) y).mem_nhds
+      (mem_extChartAt_target y)] with z hz
+    simp only [writtenInExtChartAt, Function.comp_apply, id_eq]
+    rw [← boundaryProj_extChartAt (sideBoundaryPoint (n := n) hb hC hCo y)
+      (sideBoundaryPoint (n := n) hb hC hCo ((extChartAt (𝓡 n) y).symm z))]
+    change euclideanHalfSpaceBoundaryProj n
+      ((𝓡∂ (n + 1)) (sideChart hb hC hCo (sideBoundaryPoint (n := n) hb hC hCo y : C)
+        (sideBoundaryPoint (n := n) hb hC hCo ((extChartAt (𝓡 n) y).symm z) : C))) = z
+    have hy : ((sideBoundaryPoint (n := n) hb hC hCo y : C) : M) ∈ range f := ⟨y, rfl⟩
+    rw [sideChart, dite_eq_left hy]
+    have hb_eq : b (hy.choose, 0) = b (y, 0) := by
+      rw [hb.apply_zero, hb.apply_zero]
+      exact hy.choose_spec
+    have hchoose : hy.choose = y := congrArg Prod.fst (hb.isOpenEmbedding.injective hb_eq)
+    have hf : (sideBoundaryPoint (n := n) hb hC hCo ((extChartAt (𝓡 n) y).symm z) : C) =
+        collarPiece hC ((extChartAt (𝓡 n) y).symm z, 0) := by
+      apply Subtype.ext
+      rw [coe_sideBoundaryPoint, coe_collarPiece, EuclideanHalfSpace.val_zero_apply, hb.apply_zero]
+    rw [hchoose, hf, collarChart_apply_collarPiece, modelWithCornersEuclideanHalfSpace_apply,
+      EuclideanHalfSpace.collarDiffeomorph_apply_zero_eq_boundaryParam,
+      EuclideanHalfSpace.boundaryParam_coe, euclideanHalfSpaceBoundaryProj_param]
+    exact (extChartAt (𝓡 n) y).right_inv hz
+  exact (Diffeomorph.refl (𝓡 n) (EuclideanSpace ℝ (Fin n)) k).isLocalDiffeomorph _
+    |>.congr_of_eventuallyEq hwritten
 
 end Smooth
 
