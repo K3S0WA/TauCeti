@@ -1,0 +1,45 @@
+2026-12-22T03:29:16Z
+Before removing successful repaired Cat full-build outputs:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  220G   26G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+59G	../verify-cat-presentability-full-r2/.lake/build
+b824dfb9c7ebff2cd57da6c98f104d50434713d6d5641f9be281bc66ee11e708  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimit/FilteredColimit.ilean
+79078cdab881a1788f62042791d7b80de18a36cffd93c8dcff266bb277791e1c  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimit/FilteredColimit.ir
+bf58d75d822324c1cd59b22ce87eda33ca8aaf6c90035e931ede65225f300463  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimit/FilteredColimit.ir.sig
+4ab71c352aa7b251bcca48038c22474278a980f1d89b35a42a893a4d5207ec4c  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimit/FilteredColimit.olean
+9db75aaca34de0f3608adb5c47e87dcc84662ecbdc40309dc0c5accf68f38af4  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimit/FilteredColimit.olean.private
+fdc3ca0c20fcf66d048ae525f76c2207f91f6ee5e1209c8f6f22ded47e1020a2  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimit/FilteredColimit.olean.server
+910601c9f654e4a3da7bf680a00c59384fc7cf65a53756313904e28808203f94  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitComputation/FilteredColimitComputation.ilean
+aff368664e390fe927060725caf67d91b45f41978b6ab960ec7c5852cb40a22f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitComputation/FilteredColimitComputation.ir
+91614f13c2c08cbfb3d6b0d112ca4ee315f95e27327765a51726b57554cdf339  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitComputation/FilteredColimitComputation.ir.sig
+87c08448887b869f4d266db8bbb88cdf95fd908d2d55f3836e513f2aacb1fcc5  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitComputation/FilteredColimitComputation.olean
+e04e51fc7d5b0e70c7a69c4c3462c21c5e6cbadd346d6d47e45949e3df1038a8  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitComputation/FilteredColimitComputation.olean.private
+9eb730a4272988d8c072a9360ea331c1aee5cdff70c346e7234f9dbded0af6be  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitComputation/FilteredColimitComputation.olean.server
+f69cc03e0a9f75d4145017525bdee98eb9f40d9256bfcb215d8e548ead4df0a5  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitFinite/FilteredColimitFinite.ilean
+00b88eb640fe19c14bb1eb5bb6d427bc2ce2528500b81c773c7a586a5e04af71  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitFinite/FilteredColimitFinite.ir
+dc66e3b05bd37bd374020da8b87acc595c4e3ed67d3b166596771ed8dd10b0ab  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitFinite/FilteredColimitFinite.ir.sig
+442809518133528786f61241c73cd1baa5e8111e59241e7699d7f4d31dec97a9  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitFinite/FilteredColimitFinite.olean
+ab4077b567c36debf3949d49cc74052c75e1b0550ac805da1f0439b2a5757544  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitFinite/FilteredColimitFinite.olean.private
+3da295c3496b4b4dd682d74ea8bb32fbf687e128d03707ed445a3309f47e8edc  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitFinite/FilteredColimitFinite.olean.server
+f493c97094328c7bad490cdd2b2d4ad459ccce70c2df0eaa9f95bafba9fca58d  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitUniversal/FilteredColimitUniversal.ilean
+4e7eeb4092e41c010a81f429f78f3b9e75f84a57f4777cb9adb09ae9560696da  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitUniversal/FilteredColimitUniversal.ir
+69c2b73323ceb786805796ccfabf0c51aad7ad42d2be070ccff5b9694b1e7e71  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitUniversal/FilteredColimitUniversal.ir.sig
+7eecddca32bca35aa835d4373e7aef357cfcc9e5f6738eb14b4dc5c182d733af  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitUniversal/FilteredColimitUniversal.olean
+bcc3ba58ec76bf71a5175680f6f440330abbcba62f0beb9f390c0b803854bd85  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitUniversal/FilteredColimitUniversal.olean.private
+faea76c5ae3c31182342bfd7031ee2a44c33dc0468e5bd98bc86075af8e5911d  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FilteredColimitUniversal/FilteredColimitUniversal.olean.server
+5bd9e801794d32752e50c6a4b8be8601c4e56aaab3516932ea12c4b8a241d267  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FinitePresentable/FinitePresentable.ilean
+7802ff1d167edb139f4b3280f96512e743810f722baaef86bfe3471f5c829a8e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FinitePresentable/FinitePresentable.ir
+1d138d2982d853828c90cf44c897782c3b2eaa1c6c09acb2c9526db63ad2e134  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FinitePresentable/FinitePresentable.ir.sig
+bd4bd8e4929cb7326fff0ef7399b23f979c04cdea3e995e482bbb9f5114af8da  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FinitePresentable/FinitePresentable.olean
+b24ce963ecba54e30d6e340aacfded9fdc2a2cd090b8d7aa74eb3eb7e901ae4b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FinitePresentable/FinitePresentable.olean.private
+808895a86b883ecbea9337488badce3d3728419ffcd3edbf9986fab6c9d9c5a7  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/FinitePresentable/FinitePresentable.olean.server
+f1a903223f6cd126a2388c810ea8df38e30995e3d37b99d68e19cff880f5546f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/Presentable/Presentable.ilean
+86fa3d0bb5c9d6f43ea1b6be43c76b8ccf34323304ff63db62611672396555bc  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/Presentable/Presentable.ir
+7f3fe47b2acf8bc8210e64ce0c862842011994ae3e358a5824befb0aa49cb402  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/Presentable/Presentable.ir.sig
+cd18e1e87b88118c4796afd6aff4ffd5a059eb23f3f54991cdd93a74db393a93  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/Presentable/Presentable.olean
+a5a2cd80a7e9832c0d123fc01b3f4a28cc2685923c89378fec6276860ee32164  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/Presentable/Presentable.olean.private
+0bae48b68aaef8425c0b34a3ff6a247f3633405070c16c281b24c10cb0468e62  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.3.1-a-full-artifacts/Presentable/Presentable.olean.server
+After cleanup; source, branches, valid receipt and all 36 target artifact parts remain:
+## HEAD (no branch)
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  165G   81G  68% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

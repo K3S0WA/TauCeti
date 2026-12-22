@@ -1,0 +1,31 @@
+verify 487f2b5d75a4 against TauCetiProject/TauCeti main 6126d8b4e2ad: 6 changed file(s); toolchain leanprover/lean4:v4.38.0-rc2, Mathlib 3b556f815b81
+  cache-mathlib: PASS in 9s
+  cache-tauceti: PASS in 13s
+  build: PASS in 161s
+  test: PASS in 59s
+    scope: scoped: against 6126d8b4e2adda5ea6204123aea00939e34c7212
+    local-axioms: TauCeti.CategoryTheory.Category.Cat.FilteredColimitComputation: checked 9 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Category.Cat.FinitePresentable: checked 79 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Category.Cat.FilteredColimitFinite: checked 5 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Category.Cat.FilteredColimit: checked 196 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Category.Cat.Presentable: checked 45 compiled declaration(s)
+    local-axioms: TauCeti.CategoryTheory.Category.Cat.FilteredColimitUniversal: checked 44 compiled declaration(s)
+    local-axioms: checked 6 changed module(s), 378 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+    module-system: all 79475 TauCeti module(s) opt into the module system.
+  lint: FAIL (1) in 332s — /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/487f2b5d75a4-20261222T030246-naop9wm5/lint.log
+    scope: scoped: against 6126d8b4e2adda5ea6204123aea00939e34c7212
+    local-sources: PASS
+    ✔ [6/6] Built localLint:exe (223ms)
+    scope: scoped: against 6126d8b4e2adda5ea6204123aea00939e34c7212
+    check-imports: all local imports exist and no forbidden imports in 79475 exact-candidate source(s)
+    diff size: +1820 / -0 across 6 files against 6126d8b4e2adda5ea6204123aea00939e34c7212
+    local-sources: PASS
+    check-expired-mathlib-shims: 55 tracked files, 0 with available replacements (0 blocking)
+    header-style: all 6 TauCeti source file(s) have conforming headers.
+    lint-dot-notation: checking the 6 changed module(s) only
+    lint-dot-notation: parsed context for 8801 Mathlib and 79474 TauCeti new source contents
+    lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+    local-lint: checked 6 changed module(s), 375 declarations; 91 documentation checks; 0 docstring terms; 13 environment linters
+    defsWithUnderscore CategoryTheory.Cat.instFinCategoryWalkingIso_tauCeti: The definition `CategoryTheory.Cat.instFinCategoryWalkingIso_tauCeti` contains an underscore. This almost surely violates mathlib's naming convention; use lowerCamelCase or UpperCamelCase instead.
+LOCAL CHECKS FAILED — receipt /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/487f2b5d75a4-20261222T030246-naop9wm5/receipt.json
+These are local checks at the pins (matching Tau Ceti's scoped PR CI); Tau Ceti's CI and merge queue run full audits.

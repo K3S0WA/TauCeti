@@ -1,0 +1,14 @@
+✔ [3/6] Built scripts.LocalLintMain (126ms)
+✔ [5/6] Built scripts.LocalLintMain:c.o (81ms)
+✔ [6/6] Built localLint:exe (223ms)
+scope: scoped: against 6126d8b4e2adda5ea6204123aea00939e34c7212
+check-imports: all local imports exist and no forbidden imports in 79475 exact-candidate source(s)
+diff size: +1820 / -0 across 6 files against 6126d8b4e2adda5ea6204123aea00939e34c7212
+local-sources: PASS
+check-expired-mathlib-shims: 55 tracked files, 0 with available replacements (0 blocking)
+header-style: all 6 TauCeti source file(s) have conforming headers.
+lint-dot-notation: checking the 6 changed module(s) only
+lint-dot-notation: parsed context for 8801 Mathlib and 79474 TauCeti new source contents
+lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+local-lint: checked 6 changed module(s), 375 declarations; 91 documentation checks; 0 docstring terms; 13 environment linters
+defsWithUnderscore CategoryTheory.Cat.instFinCategoryWalkingIso_tauCeti: The definition `CategoryTheory.Cat.instFinCategoryWalkingIso_tauCeti` contains an underscore. This almost surely violates mathlib's naming convention; use lowerCamelCase or UpperCamelCase instead.

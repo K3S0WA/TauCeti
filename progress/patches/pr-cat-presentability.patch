@@ -1,0 +1,1906 @@
+From 487f2b5d75a4de09a60e7a0c368816cf634b9d44 Mon Sep 17 00:00:00 2001
+From: K3S0WA <40498367+K3S0WA@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 02:52:11 +0000
+Subject: [PATCH 1/2] feat(CategoryTheory): prove Cat is locally finitely
+ presentable
+
+---
+ .../Category/Cat/FilteredColimit.lean         | 631 ++++++++++++++++++
+ .../Cat/FilteredColimitComputation.lean       | 131 ++++
+ .../Category/Cat/FilteredColimitFinite.lean   | 103 +++
+ .../Cat/FilteredColimitUniversal.lean         | 338 ++++++++++
+ .../Category/Cat/FinitePresentable.lean       | 354 ++++++++++
+ .../Category/Cat/Presentable.lean             | 263 ++++++++
+ 6 files changed, 1820 insertions(+)
+ create mode 100644 TauCeti/CategoryTheory/Category/Cat/FilteredColimit.lean
+ create mode 100644 TauCeti/CategoryTheory/Category/Cat/FilteredColimitComputation.lean
+ create mode 100644 TauCeti/CategoryTheory/Category/Cat/FilteredColimitFinite.lean
+ create mode 100644 TauCeti/CategoryTheory/Category/Cat/FilteredColimitUniversal.lean
+ create mode 100644 TauCeti/CategoryTheory/Category/Cat/FinitePresentable.lean
+ create mode 100644 TauCeti/CategoryTheory/Category/Cat/Presentable.lean
+
+diff --git a/TauCeti/CategoryTheory/Category/Cat/FilteredColimit.lean b/TauCeti/CategoryTheory/Category/Cat/FilteredColimit.lean
+new file mode 100644
+index 0000000000..c1e23da315
+--- /dev/null
++++ b/TauCeti/CategoryTheory/Category/Cat/FilteredColimit.lean
+@@ -0,0 +1,631 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import Mathlib.CategoryTheory.Category.Cat.Colimit
++public import Mathlib.CategoryTheory.Limits.Types.ColimitTypeFiltered
++
++import Mathlib.Data.Fin.VecNotation
++import Mathlib.Tactic.FinCases
++
++/-!
++# A concrete filtered-colimit model in `Cat`
++
++For a filtered diagram of small categories, we form the filtered colimits of the
++object and total-morphism types. Source and target are induced maps between these
++two colimits, and the hom-types are their fibres. This gives an elementary model
++in which finite systems of objects, morphisms and equations can be lifted to a
++single stage.
++
++## Main definitions
++
++* `CategoryTheory.Cat.totalArrowsFunctor`: the total type of morphisms in a category.
++* `CategoryTheory.Cat.FilteredColimitModel.category`: the concrete filtered colimit.
++-/
++
++@[expose] public section
++
++noncomputable section
++
++universe v
++
++namespace CategoryTheory.Cat
++
++open CategoryTheory Limits
++
++/-- The total type of morphisms of a category, with their source and target objects. -/
++abbrev TotalArrows (C : Cat.{v, v}) := Σ X Y : C, (X ⟶ Y)
++
++/-- Map a total morphism along a functor. -/
++def TotalArrows.map {C E : Cat.{v, v}} (F : C ⟶ E) (f : TotalArrows C) : TotalArrows E :=
++  ⟨F.toFunctor.obj f.1, F.toFunctor.obj f.2.1, F.toFunctor.map f.2.2⟩
++
++/-- The total-morphism functor from categories to types. -/
++@[simps]
++def totalArrowsFunctor : Cat.{v, v} ⥤ Type v where
++  obj C := TotalArrows C
++  map F := ↾(TotalArrows.map F)
++
++namespace FilteredColimitModel
++
++variable {J : Type v} [SmallCategory J] (D : J ⥤ Cat.{v, v})
++
++/-- Objects in the concrete filtered-colimit model. -/
++abbrev Obj := (D ⋙ Cat.objects).ColimitType
++
++/-- Unlabelled morphisms in the concrete filtered-colimit model. -/
++abbrev Arr := (D ⋙ totalArrowsFunctor).ColimitType
++
++/-- The object represented at a stage. -/
++def objι (j : J) (X : D.obj j) : Obj D :=
++  (D ⋙ Cat.objects).ιColimitType j X
++
++/-- The unlabelled morphism represented at a stage. -/
++def arrι (j : J) (f : TotalArrows (D.obj j)) : Arr D :=
++  (D ⋙ totalArrowsFunctor).ιColimitType j f
++
++/-- Transport of a stage object along a diagram morphism. -/
++lemma objι_map {i j : J} (f : i ⟶ j) (X : D.obj i) :
++    objι D j ((D.map f).toFunctor.obj X) = objι D i X :=
++  (D ⋙ Cat.objects).ιColimitType_map f X
++
++/-- Transport of a stage morphism along a diagram morphism. -/
++lemma arrι_map {i j : J} (f : i ⟶ j) (a : TotalArrows (D.obj i)) :
++    arrι D j (TotalArrows.map (D.map f) a) = arrι D i a :=
++  (D ⋙ totalArrowsFunctor).ιColimitType_map f a
++
++/-- The cocone of object maps underlying the source map. -/
++def sourceCocone : (D ⋙ totalArrowsFunctor).CoconeTypes where
++  pt := Obj D
++  ι j f := objι D j f.1
++  ι_naturality f := by
++    funext g
++    exact (D ⋙ Cat.objects).ιColimitType_map f g.1
++
++/-- The cocone of object maps underlying the target map. -/
++def targetCocone : (D ⋙ totalArrowsFunctor).CoconeTypes where
++  pt := Obj D
++  ι j f := objι D j f.2.1
++  ι_naturality f := by
++    funext g
++    exact (D ⋙ Cat.objects).ιColimitType_map f g.2.1
++
++/-- Source of an unlabelled morphism in the filtered-colimit model. -/
++def source : Arr D → Obj D :=
++  (D ⋙ totalArrowsFunctor).descColimitType (sourceCocone D)
++
++/-- Target of an unlabelled morphism in the filtered-colimit model. -/
++def target : Arr D → Obj D :=
++  (D ⋙ totalArrowsFunctor).descColimitType (targetCocone D)
++
++@[simp] lemma source_arrι (j : J) (f : TotalArrows (D.obj j)) :
++    source D (arrι D j f) = objι D j f.1 := rfl
++
++@[simp] lemma target_arrι (j : J) (f : TotalArrows (D.obj j)) :
++    target D (arrι D j f) = objι D j f.2.1 := rfl
++
++/-- Morphisms with prescribed source and target in the concrete model. -/
++abbrev Hom (X Y : Obj D) := {f : Arr D // source D f = X ∧ target D f = Y}
++
++/-- A stage representative of a morphism. -/
++structure HomRep {X Y : Obj D} (f : Hom D X Y) where
++  /-- The stage of the representative. -/
++  j : J
++  /-- The unlabelled morphism at that stage. -/
++  mor : TotalArrows (D.obj j)
++  /-- The representative maps to the given quotient morphism. -/
++  eq : arrι D j mor = f.val
++
++/-- Every morphism has a stage representative. -/
++noncomputable def rep {X Y : Obj D} (f : Hom D X Y) : HomRep D f :=
++  ⟨(D ⋙ totalArrowsFunctor).ιColimitType_jointly_surjective f.val |>.choose,
++    (D ⋙ totalArrowsFunctor).ιColimitType_jointly_surjective f.val |>.choose_spec.choose,
++    (D ⋙ totalArrowsFunctor).ιColimitType_jointly_surjective f.val |>.choose_spec.choose_spec⟩
++
++@[simp] lemma arrι_rep {X Y : Obj D} (f : Hom D X Y) :
++    arrι D (rep D f).j (rep D f).mor = f.val := (rep D f).eq
++
++/-- The source equation of a stage representative. -/
++lemma source_rep {X Y : Obj D} (f : Hom D X Y) :
++    objι D (rep D f).j (rep D f).mor.1 = X := by
++  rw [← source_arrι, arrι_rep]
++  exact f.property.1
++
++/-- The target equation of a stage representative. -/
++lemma target_rep {X Y : Obj D} (f : Hom D X Y) :
++    objι D (rep D f).j (rep D f).mor.2.1 = Y := by
++  rw [← target_arrι, arrι_rep]
++  exact f.property.2
++
++variable [IsFiltered J]
++
++/-- Equality of stage representatives is detected at a common later stage. -/
++lemma exists_stage_eq_of_arrι_eq {j j' : J} {f : TotalArrows (D.obj j)}
++    {g : TotalArrows (D.obj j')} (h : arrι D j f = arrι D j' g) :
++    ∃ (k : J) (u : j ⟶ k) (u' : j' ⟶ k),
++      TotalArrows.map (D.map u) f = TotalArrows.map (D.map u') g :=
++  ((D ⋙ totalArrowsFunctor).ιColimitType_eq_iff_of_isFiltered f g).mp h
++
++/-- Equality of stage objects is detected at a common later stage. -/
++lemma exists_stage_eq_of_objι_eq {j j' : J} {X : D.obj j} {Y : D.obj j'}
++    (h : objι D j X = objι D j' Y) :
++    ∃ (k : J) (u : j ⟶ k) (u' : j' ⟶ k),
++      (D.map u).toFunctor.obj X = (D.map u').toFunctor.obj Y :=
++  ((D ⋙ Cat.objects).ιColimitType_eq_iff_of_isFiltered X Y).mp h
++
++/-- A stage representative of an object. -/
++structure ObjRep (X : Obj D) where
++  /-- The stage of the representative. -/
++  j : J
++  /-- The object at that stage. -/
++  obj : D.obj j
++  /-- The representative maps to the given quotient object. -/
++  eq : objι D j obj = X
++
++/-- Every object has a stage representative. -/
++noncomputable def objectRep (X : Obj D) : ObjRep D X :=
++  ⟨(D ⋙ Cat.objects).ιColimitType_jointly_surjective X |>.choose,
++    (D ⋙ Cat.objects).ιColimitType_jointly_surjective X |>.choose_spec.choose,
++    (D ⋙ Cat.objects).ιColimitType_jointly_surjective X |>.choose_spec.choose_spec⟩
++
++omit [IsFiltered J] in
++@[simp] lemma objι_objectRep (X : Obj D) :
++    objι D (objectRep D X).j (objectRep D X).obj = X := (objectRep D X).eq
++
++namespace HomRep
++
++omit [IsFiltered J] in
++/-- The source equation of any stage representative. -/
++lemma source {X Y : Obj D} {f : Hom D X Y} (r : HomRep D f) :
++    objι D r.j r.mor.1 = X := by
++  rw [← source_arrι, r.eq]
++  exact f.property.1
++
++omit [IsFiltered J] in
++/-- The target equation of any stage representative. -/
++lemma target {X Y : Obj D} {f : Hom D X Y} (r : HomRep D f) :
++    objι D r.j r.mor.2.1 = Y := by
++  rw [← target_arrι, r.eq]
++  exact f.property.2
++
++end HomRep
++
++/-- A finite family of stages and arrows has a common cocone. -/
++lemma exists_finite_cocone {ι κ : Type*} [Finite ι] [Finite κ]
++    (O : ι → J) (s t : κ → ι) (f : ∀ k, O (s k) ⟶ O (t k)) :
++    ∃ (k : J) (u : ∀ i, O i ⟶ k), ∀ a, f a ≫ u (t a) = u (s a) := by
++  classical
++  cases nonempty_fintype ι
++  cases nonempty_fintype κ
++  let O' : Finset J := Finset.univ.image O
++  let H : Finset (Σ' (X Y : J) (_ : X ∈ O') (_ : Y ∈ O'), X ⟶ Y) :=
++    Finset.univ.image fun a ↦
++      ⟨O (s a), O (t a), by simp [O'], by simp [O'], f a⟩
++  obtain ⟨k, u, hu⟩ := IsFiltered.sup_exists O' H
++  exact ⟨k, fun i ↦ u (by simp [O']), fun a ↦
++    hu _ _ (Finset.mem_image_of_mem _ (Finset.mem_univ a))⟩
++
++/-- Compose two total morphisms using an equality between the middle objects. -/
++def TotalArrows.comp {C : Cat.{v, v}} {f g : TotalArrows C}
++    (h : f.2.1 = g.1) : TotalArrows C :=
++  ⟨f.1, g.2.1, f.2.2 ≫ eqToHom h ≫ g.2.2⟩
++
++@[simp] lemma TotalArrows.comp_src {C : Cat.{v, v}} {f g : TotalArrows C}
++    (h : f.2.1 = g.1) : (TotalArrows.comp h).1 = f.1 := rfl
++
++@[simp] lemma TotalArrows.comp_tgt {C : Cat.{v, v}} {f g : TotalArrows C}
++    (h : f.2.1 = g.1) : (TotalArrows.comp h).2.1 = g.2.1 := rfl
++
++@[simp] lemma TotalArrows.map_map {C E F : Cat.{v, v}} (f : C ⟶ E) (g : E ⟶ F)
++    (a : TotalArrows C) : TotalArrows.map g (TotalArrows.map f a) = TotalArrows.map (f ≫ g) a :=
++  rfl
++
++/-- Mapping a functor preserves composition of total morphisms. -/
++lemma TotalArrows.map_comp {C E : Cat.{v, v}} (F : C ⟶ E) {f g : TotalArrows C}
++    (h : f.2.1 = g.1) :
++    TotalArrows.map F (TotalArrows.comp h) =
++      TotalArrows.comp (f := TotalArrows.map F f) (g := TotalArrows.map F g)
++        (congrArg F.toFunctor.obj h) := by
++  simp [TotalArrows.map, TotalArrows.comp, eqToHom_map]
++
++/-- Composition of total morphisms respects equality of both factors. -/
++lemma TotalArrows.comp_congr {C : Cat.{v, v}} {f f' g g' : TotalArrows C}
++    (hf : f = f') (hg : g = g') {h : f.2.1 = g.1} {h' : f'.2.1 = g'.1} :
++    TotalArrows.comp h = TotalArrows.comp h' := by
++  subst f'
++  subst g'
++  rfl
++
++/-- Associativity of composition of total morphisms. -/
++lemma TotalArrows.comp_assoc {C : Cat.{v, v}} {f g h : TotalArrows C}
++    (hf : f.2.1 = g.1) (hg : g.2.1 = h.1) :
++    TotalArrows.comp (f := TotalArrows.comp hf) (g := h) hg =
++      TotalArrows.comp (f := f) (g := TotalArrows.comp hg) hf := by
++  simp [TotalArrows.comp, Category.assoc]
++
++/-- Data exhibiting a composite of two quotient morphisms at one stage. -/
++structure CompData {X Y Z : Obj D} (f : Hom D X Y) (g : Hom D Y Z) where
++  /-- A representative of the first morphism. -/
++  left : HomRep D f
++  /-- A representative of the second morphism. -/
++  right : HomRep D g
++  /-- A common stage. -/
++  k : J
++  /-- The first representative maps to the common stage. -/
++  u : left.j ⟶ k
++  /-- The second representative maps to the common stage. -/
++  v : right.j ⟶ k
++  /-- The middle objects agree at the common stage. -/
++  mid : (D.map u).toFunctor.obj left.mor.2.1 =
++    (D.map v).toFunctor.obj right.mor.1
++
++namespace CompData
++
++variable {X Y Z : Obj D} {f : Hom D X Y} {g : Hom D Y Z}
++
++/-- The first morphism transported to the common stage. -/
++def leftMap (c : CompData D f g) : TotalArrows (D.obj c.k) :=
++  TotalArrows.map (D.map c.u) c.left.mor
++
++/-- The second morphism transported to the common stage. -/
++def rightMap (c : CompData D f g) : TotalArrows (D.obj c.k) :=
++  TotalArrows.map (D.map c.v) c.right.mor
++
++/-- The composite at the common stage. -/
++def arrow (c : CompData D f g) : TotalArrows (D.obj c.k) :=
++  TotalArrows.comp (f := c.leftMap) (g := c.rightMap) c.mid
++
++/-- The quotient morphism represented by a composition datum. -/
++def hom (c : CompData D f g) : Hom D X Z :=
++  ⟨arrι D c.k c.arrow, by
++    constructor
++    · rw [source_arrι]
++      -- The source of a total composite is the source of its first factor.
++      change objι D c.k ((D.map c.u).toFunctor.obj c.left.mor.1) = X
++      exact ((D ⋙ Cat.objects).ιColimitType_map c.u c.left.mor.1).trans c.left.source
++    · rw [target_arrι]
++      -- The target of a total composite is the target of its second factor.
++      change objι D c.k ((D.map c.v).toFunctor.obj c.right.mor.2.1) = Z
++      exact ((D ⋙ Cat.objects).ιColimitType_map c.v c.right.mor.2.1).trans
++        c.right.target⟩
++
++/-- Composition data exists for any choice of stage representatives. -/
++noncomputable def ofReps (r : HomRep D f) (s : HomRep D g) : CompData D f g :=
++  let e := exists_stage_eq_of_objι_eq D (r.target.trans s.source.symm)
++  ⟨r, s, e.choose, e.choose_spec.choose, e.choose_spec.choose_spec.choose,
++    e.choose_spec.choose_spec.choose_spec⟩
++
++end CompData
++
++omit [IsFiltered J] in
++/-- Transport along a diagram identity is the identity on total morphisms. -/
++lemma TotalArrows.map_id_stage (j : J) (a : TotalArrows (D.obj j)) :
++    TotalArrows.map (D.map (𝟙 j)) a = a := by
++  rw [D.map_id]
++  rfl
++
++omit [IsFiltered J] in
++/-- Functoriality of total-morphism transport along a filtered diagram. -/
++lemma TotalArrows.map_map_stage {i j k : J} (f : i ⟶ j) (g : j ⟶ k)
++    (a : TotalArrows (D.obj i)) :
++    TotalArrows.map (D.map g) (TotalArrows.map (D.map f) a) =
++      TotalArrows.map (D.map (f ≫ g)) a := by
++  rw [D.map_comp]
++  rfl
++
++namespace HomRep
++
++/-- Two representatives have equal transports to a common stage above prescribed stages. -/
++lemma exists_common_transport {X Y : Obj D} {f : Hom D X Y}
++    (r s : HomRep D f) {kr ks : J} (ur : r.j ⟶ kr) (us : s.j ⟶ ks) :
++    ∃ (k : J) (a : kr ⟶ k) (b : ks ⟶ k),
++      TotalArrows.map (D.map a) (TotalArrows.map (D.map ur) r.mor) =
++        TotalArrows.map (D.map b) (TotalArrows.map (D.map us) s.mor) := by
++  classical
++  obtain ⟨k₀, v, w, h⟩ := exists_stage_eq_of_arrι_eq D (r.eq.trans s.eq.symm)
++  let O : Finset J := {kr, ks, k₀, r.j, s.j}
++  let H : Finset (Σ' (X Y : J) (_ : X ∈ O) (_ : Y ∈ O), X ⟶ Y) :=
++    {⟨r.j, kr, by simp [O], by simp [O], ur⟩,
++     ⟨s.j, ks, by simp [O], by simp [O], us⟩,
++     ⟨r.j, k₀, by simp [O], by simp [O], v⟩,
++     ⟨s.j, k₀, by simp [O], by simp [O], w⟩}
++  obtain ⟨k, u, hu⟩ := IsFiltered.sup_exists O H
++  have hur : ur ≫ u (by simp [O] : kr ∈ O) = u (by simp [O] : r.j ∈ O) :=
++    hu _ _ (by simp [H])
++  have hus : us ≫ u (by simp [O] : ks ∈ O) = u (by simp [O] : s.j ∈ O) :=
++    hu _ _ (by simp [H])
++  have hv : v ≫ u (by simp [O] : k₀ ∈ O) = u (by simp [O] : r.j ∈ O) :=
++    hu _ _ (by simp [H])
++  have hw : w ≫ u (by simp [O] : k₀ ∈ O) = u (by simp [O] : s.j ∈ O) :=
++    hu _ _ (by simp [H])
++  refine ⟨k, u (by simp [O]), u (by simp [O]), ?_⟩
++  calc
++    _ = TotalArrows.map (D.map (ur ≫ u (by simp [O] : kr ∈ O))) r.mor :=
++      TotalArrows.map_map_stage D ur _ _
++    _ = TotalArrows.map (D.map (v ≫ u (by simp [O] : k₀ ∈ O))) r.mor := by
++      rw [hur, hv]
++    _ = TotalArrows.map (D.map (u (by simp [O] : k₀ ∈ O)))
++        (TotalArrows.map (D.map v) r.mor) := (TotalArrows.map_map_stage D v _ _).symm
++    _ = TotalArrows.map (D.map (u (by simp [O] : k₀ ∈ O)))
++        (TotalArrows.map (D.map w) s.mor) := congrArg _ h
++    _ = TotalArrows.map (D.map (w ≫ u (by simp [O] : k₀ ∈ O))) s.mor :=
++      TotalArrows.map_map_stage D w _ _
++    _ = TotalArrows.map (D.map (us ≫ u (by simp [O] : ks ∈ O))) s.mor := by
++      rw [hw, hus]
++    _ = _ := (TotalArrows.map_map_stage D us _ _).symm
++
++end HomRep
++
++namespace CompData
++
++/-- Any two composition data represent the same quotient morphism. -/
++lemma hom_eq {X Y Z : Obj D} {f : Hom D X Y} {g : Hom D Y Z}
++    (c d : CompData D f g) : c.hom = d.hom := by
++  obtain ⟨kl, al, bl, hl⟩ := HomRep.exists_common_transport D c.left d.left c.u d.u
++  obtain ⟨kr, ar, br, hr⟩ := HomRep.exists_common_transport D c.right d.right c.v d.v
++  obtain ⟨k, p, q, hp, hq⟩ := IsFiltered.bowtie al ar bl br
++  apply Subtype.ext
++  apply ((D ⋙ totalArrowsFunctor).ιColimitType_eq_iff_of_isFiltered _ _).mpr
++  refine ⟨k, al ≫ p, bl ≫ p, ?_⟩
++  -- Expose the total-morphism functor before comparing the two stage composites.
++  change TotalArrows.map (D.map (al ≫ p)) c.arrow =
++    TotalArrows.map (D.map (bl ≫ p)) d.arrow
++  simp only [arrow, leftMap, rightMap, TotalArrows.map_comp]
++  have hl'' :
++      TotalArrows.map (D.map (al ≫ p)) (TotalArrows.map (D.map c.u) c.left.mor) =
++        TotalArrows.map (D.map (bl ≫ p)) (TotalArrows.map (D.map d.u) d.left.mor) := by
++    simpa only [TotalArrows.map_map, ← D.map_comp, Category.assoc] using
++      congrArg (TotalArrows.map (D.map p)) hl
++  have hr'' :
++      TotalArrows.map (D.map (ar ≫ q)) (TotalArrows.map (D.map c.v) c.right.mor) =
++        TotalArrows.map (D.map (br ≫ q)) (TotalArrows.map (D.map d.v) d.right.mor) := by
++    simpa only [TotalArrows.map_map, ← D.map_comp, Category.assoc] using
++      congrArg (TotalArrows.map (D.map q)) hr
++  apply TotalArrows.comp_congr
++  · exact hl''
++  · simpa only [← hp, ← hq] using hr''
++
++end CompData
++
++/-- The chosen composition datum for two morphisms. -/
++noncomputable def compData {X Y Z : Obj D} (f : Hom D X Y) (g : Hom D Y Z) :
++    CompData D f g := CompData.ofReps (D := D) (rep D f) (rep D g)
++
++/-- Composition in the concrete filtered-colimit model. -/
++noncomputable def comp {X Y Z : Obj D} (f : Hom D X Y) (g : Hom D Y Z) : Hom D X Z :=
++  (compData D f g).hom
++
++/-- Every composition datum computes the chosen composite. -/
++lemma comp_eq {X Y Z : Obj D} {f : Hom D X Y} {g : Hom D Y Z}
++    (c : CompData D f g) : comp D f g = c.hom :=
++  CompData.hom_eq D (compData D f g) c
++
++/-- The identity total morphism at an object. -/
++def TotalArrows.id {C : Cat.{v, v}} (X : C) : TotalArrows C := ⟨X, X, 𝟙 X⟩
++
++@[simp] lemma TotalArrows.map_id {C E : Cat.{v, v}} (F : C ⟶ E) (X : C) :
++    TotalArrows.map F (TotalArrows.id X) = TotalArrows.id (F.toFunctor.obj X) := by
++  simp [TotalArrows.map, TotalArrows.id]
++
++/-- Equality of objects gives equality of their identity total morphisms. -/
++lemma TotalArrows.id_congr {C : Cat.{v, v}} {X Y : C} (h : X = Y) :
++    TotalArrows.id X = TotalArrows.id Y := by subst Y; rfl
++
++/-- Right composition with an identity total morphism. -/
++lemma TotalArrows.comp_id {C : Cat.{v, v}} {f : TotalArrows C} {X : C}
++    (h : f.2.1 = X) : TotalArrows.comp (g := TotalArrows.id X) h = f := by
++  rcases f with ⟨X, Y, f⟩
++  dsimp only at h
++  subst Y
++  simp [TotalArrows.comp, TotalArrows.id]
++
++/-- Left composition with an identity total morphism. -/
++lemma TotalArrows.id_comp {C : Cat.{v, v}} {f : TotalArrows C} {X : C}
++    (h : X = f.1) : TotalArrows.comp (f := TotalArrows.id X) h = f := by
++  rcases f with ⟨X, Y, f⟩
++  dsimp only at h
++  subst X
++  simp [TotalArrows.comp, TotalArrows.id]
++
++namespace ObjRep
++
++/-- The identity arrow represented by an object representative. -/
++def idArrow {X : Obj D} (r : ObjRep D X) : TotalArrows (D.obj r.j) :=
++  TotalArrows.id r.obj
++
++/-- The identity quotient morphism represented by an object representative. -/
++def idHom {X : Obj D} (r : ObjRep D X) : Hom D X X :=
++  ⟨arrι D r.j r.idArrow, by simpa [idArrow, TotalArrows.id] using r.eq,
++    by simpa [idArrow, TotalArrows.id] using r.eq⟩
++
++/-- An object representative as a representative of its identity morphism. -/
++def idRep {X : Obj D} (r : ObjRep D X) : HomRep D r.idHom :=
++  ⟨r.j, r.idArrow, rfl⟩
++
++end ObjRep
++
++/-- The identity in the concrete filtered-colimit model. -/
++noncomputable def id (X : Obj D) : Hom D X X := (objectRep D X).idHom
++
++/-- Any object representative computes the chosen identity. -/
++lemma id_eq {X : Obj D} (r : ObjRep D X) : id D X = r.idHom := by
++  obtain ⟨k, u, v, h⟩ := exists_stage_eq_of_objι_eq D
++    ((objectRep D X).eq.trans r.eq.symm)
++  apply Subtype.ext
++  apply ((D ⋙ totalArrowsFunctor).ιColimitType_eq_iff_of_isFiltered _ _).mpr
++  refine ⟨k, u, v, ?_⟩
++  change TotalArrows.map (D.map u) (TotalArrows.id _) =
++    TotalArrows.map (D.map v) (TotalArrows.id _)
++  simpa only [TotalArrows.map_id] using TotalArrows.id_congr h
++
++/-- Right identity for composition in the concrete model. -/
++lemma comp_id {X Y : Obj D} (f : Hom D X Y) : comp D f (id D Y) = f := by
++  let r := objectRep D Y
++  rw [id_eq D r]
++  let c := CompData.ofReps (D := D) (rep D f) r.idRep
++  rw [comp_eq D c]
++  apply Subtype.ext
++  change arrι D c.k c.arrow = f.val
++  have ha : c.arrow = TotalArrows.map (D.map c.u) (rep D f).mor := by
++    -- Expose the stage composite before cancelling its right identity.
++    change TotalArrows.comp (f := c.leftMap) (g := c.rightMap) c.mid = _
++    have hr : c.rightMap = TotalArrows.id c.rightMap.1 := by
++      change TotalArrows.map (D.map c.v) (TotalArrows.id c.right.mor.1) = _
++      exact TotalArrows.map_id _ _
++    exact (TotalArrows.comp_congr rfl hr).trans
++      (TotalArrows.comp_id (by
++        simpa only [CompData.leftMap, CompData.rightMap, TotalArrows.id,
++          TotalArrows.map] using c.mid))
++  rw [ha]
++  exact ((D ⋙ totalArrowsFunctor).ιColimitType_map c.u (rep D f).mor).trans (rep D f).eq
++
++/-- Left identity for composition in the concrete model. -/
++lemma id_comp {X Y : Obj D} (f : Hom D X Y) : comp D (id D X) f = f := by
++  let r := objectRep D X
++  rw [id_eq D r]
++  let c := CompData.ofReps (D := D) r.idRep (rep D f)
++  rw [comp_eq D c]
++  apply Subtype.ext
++  change arrι D c.k c.arrow = f.val
++  have ha : c.arrow = TotalArrows.map (D.map c.v) (rep D f).mor := by
++    -- Expose the stage composite before cancelling its left identity.
++    change TotalArrows.comp (f := c.leftMap) (g := c.rightMap) c.mid = _
++    have hl : c.leftMap = TotalArrows.id c.leftMap.2.1 := by
++      change TotalArrows.map (D.map c.u) (TotalArrows.id c.left.mor.2.1) = _
++      exact TotalArrows.map_id _ _
++    exact (TotalArrows.comp_congr hl rfl).trans
++      (TotalArrows.id_comp (by
++        simpa only [CompData.leftMap, CompData.rightMap, TotalArrows.id,
++          TotalArrows.map] using c.mid))
++  rw [ha]
++  exact ((D ⋙ totalArrowsFunctor).ιColimitType_map c.v (rep D f).mor).trans (rep D f).eq
++
++/-- Mapping along an identity functor is the identity on total morphisms. -/
++lemma TotalArrows.map_id_functor {C : Cat.{v, v}} (f : TotalArrows C) :
++    TotalArrows.map (𝟙 C) f = f := rfl
++
++/-- Data exhibiting a threefold composite at one stage. -/
++structure TripleData {W X Y Z : Obj D} (f : Hom D W X) (g : Hom D X Y)
++    (h : Hom D Y Z) where
++  /-- A representative of the first morphism. -/
++  left : HomRep D f
++  /-- A representative of the second morphism. -/
++  middle : HomRep D g
++  /-- A representative of the third morphism. -/
++  right : HomRep D h
++  /-- A common stage. -/
++  k : J
++  /-- The first representative maps to the common stage. -/
++  u : left.j ⟶ k
++  /-- The second representative maps to the common stage. -/
++  v : middle.j ⟶ k
++  /-- The third representative maps to the common stage. -/
++  w : right.j ⟶ k
++  /-- The first middle-object equation. -/
++  mid₁ : (D.map u).toFunctor.obj left.mor.2.1 =
++    (D.map v).toFunctor.obj middle.mor.1
++  /-- The second middle-object equation. -/
++  mid₂ : (D.map v).toFunctor.obj middle.mor.2.1 =
++    (D.map w).toFunctor.obj right.mor.1
++
++namespace TripleData
++
++variable {W X Y Z : Obj D} {f : Hom D W X} {g : Hom D X Y} {h : Hom D Y Z}
++
++/-- Three representatives can be transported to a stage with both composites defined. -/
++noncomputable def ofReps (r : HomRep D f) (s : HomRep D g) (t : HomRep D h) :
++    TripleData D f g h :=
++  let e₁ := exists_stage_eq_of_objι_eq D (r.target.trans s.source.symm)
++  let e₂ := exists_stage_eq_of_objι_eq D (s.target.trans t.source.symm)
++  let u₁ := e₁.choose_spec.choose
++  let v₁ := e₁.choose_spec.choose_spec.choose
++  let u₂ := e₂.choose_spec.choose
++  let v₂ := e₂.choose_spec.choose_spec.choose
++  let e := IsFiltered.span v₁ u₂
++  let a := e.choose_spec.choose
++  let b := e.choose_spec.choose_spec.choose
++  have hab : v₁ ≫ a = u₂ ≫ b := e.choose_spec.choose_spec.choose_spec
++  have h₁ : (D.map (u₁ ≫ a)).toFunctor.obj r.mor.2.1 =
++      (D.map (v₁ ≫ a)).toFunctor.obj s.mor.1 := by
++    simpa only [D.map_comp, Cat.Hom.comp_obj] using
++      congrArg (D.map a).toFunctor.obj e₁.choose_spec.choose_spec.choose_spec
++  have h₂ : (D.map (v₁ ≫ a)).toFunctor.obj s.mor.2.1 =
++      (D.map (v₂ ≫ b)).toFunctor.obj t.mor.1 := by
++    rw [hab]
++    simpa only [D.map_comp, Cat.Hom.comp_obj] using
++      congrArg (D.map b).toFunctor.obj e₂.choose_spec.choose_spec.choose_spec
++  ⟨r, s, t, e.choose, u₁ ≫ a, v₁ ≫ a, v₂ ≫ b, h₁, h₂⟩
++
++/-- The left-hand composition data in a threefold composite. -/
++def pairLeft (t : TripleData D f g h) : CompData D f g :=
++  ⟨t.left, t.middle, t.k, t.u, t.v, t.mid₁⟩
++
++/-- The right-hand composition data in a threefold composite. -/
++def pairRight (t : TripleData D f g h) : CompData D g h :=
++  ⟨t.middle, t.right, t.k, t.v, t.w, t.mid₂⟩
++
++/-- The right pair as a stage representative. -/
++def pairRightRep (t : TripleData D f g h) : HomRep D t.pairRight.hom :=
++  ⟨t.k, t.pairRight.arrow, rfl⟩
++
++/-- The left pair as a stage representative. -/
++def pairLeftRep (t : TripleData D f g h) : HomRep D t.pairLeft.hom :=
++  ⟨t.k, t.pairLeft.arrow, rfl⟩
++
++/-- Data for the right-associated threefold composite. -/
++def leftData (t : TripleData D f g h) : CompData D f t.pairRight.hom where
++  left := t.left
++  right := t.pairRightRep
++  k := t.k
++  u := t.u
++  v := 𝟙 t.k
++  mid := by simpa [pairRightRep, pairRight, CompData.leftMap, CompData.arrow,
++    TotalArrows.comp, TotalArrows.map] using t.mid₁
++
++/-- Data for the left-associated threefold composite. -/
++def rightData (t : TripleData D f g h) : CompData D t.pairLeft.hom h where
++  left := t.pairLeftRep
++  right := t.right
++  k := t.k
++  u := 𝟙 t.k
++  v := t.w
++  mid := by simpa [pairLeftRep, pairLeft, CompData.rightMap, CompData.arrow,
++    TotalArrows.comp, TotalArrows.map] using t.mid₂
++
++omit [IsFiltered J] in
++/-- The two associations give the same total morphism at the common stage. -/
++lemma arrow_eq (t : TripleData D f g h) : t.leftData.arrow = t.rightData.arrow := by
++  simpa only [leftData, rightData, pairLeft, pairRight, pairLeftRep, pairRightRep,
++    CompData.arrow, CompData.leftMap, CompData.rightMap, D.map_id, TotalArrows.map_id_functor]
++    using (TotalArrows.comp_assoc
++      (f := TotalArrows.map (D.map t.u) t.left.mor)
++      (g := TotalArrows.map (D.map t.v) t.middle.mor)
++      (h := TotalArrows.map (D.map t.w) t.right.mor) t.mid₁ t.mid₂).symm
++
++end TripleData
++
++/-- Associativity of composition in the concrete filtered-colimit model. -/
++lemma comp_assoc {W X Y Z : Obj D} (f : Hom D W X) (g : Hom D X Y) (h : Hom D Y Z) :
++    comp D f (comp D g h) = comp D (comp D f g) h := by
++  let t := TripleData.ofReps (D := D) (rep D f) (rep D g) (rep D h)
++  rw [comp_eq D t.pairRight, comp_eq D t.pairLeft,
++    comp_eq D t.leftData, comp_eq D t.rightData]
++  apply Subtype.ext
++  change arrι D t.k t.leftData.arrow = arrι D t.k t.rightData.arrow
++  rw [t.arrow_eq]
++
++/-- The category structure on the concrete filtered-colimit model. -/
++noncomputable instance category : Category.{v} (Obj D) where
++  Hom X Y := Hom D X Y
++  id := id D
++  comp f g := comp D f g
++  id_comp := id_comp D
++  comp_id := comp_id D
++  assoc f g h := (comp_assoc D f g h).symm
++
++end FilteredColimitModel
++
++end CategoryTheory.Cat
+diff --git a/TauCeti/CategoryTheory/Category/Cat/FilteredColimitComputation.lean b/TauCeti/CategoryTheory/Category/Cat/FilteredColimitComputation.lean
+new file mode 100644
+index 0000000000..23f0017204
+--- /dev/null
++++ b/TauCeti/CategoryTheory/Category/Cat/FilteredColimitComputation.lean
+@@ -0,0 +1,131 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.CategoryTheory.Category.Cat.FilteredColimitUniversal
++
++/-!
++# Object and morphism computations for filtered colimits in `Cat`
++
++We transport the concrete quotient computation along the unique isomorphism
++between two filtered-colimit cocones. The statements use total arrows, so no
++transport along equalities of source or target objects is hidden.
++-/
++
++@[expose] public section
++
++noncomputable section
++
++universe v
++
++namespace CategoryTheory.Cat.FilteredColimitModel
++
++open CategoryTheory Limits
++
++variable {J : Type v} [SmallCategory J] [IsFiltered J] (D : J ⥤ Cat.{v, v})
++
++/-- The isomorphism from the concrete model to any other filtered-colimit cocone. -/
++noncomputable def colimitIso {c : Cocone D} (hc : IsColimit c) : (cocone D).pt ≅ c.pt :=
++  (isColimit D).coconePointUniqueUpToIso hc
++
++/-- The inverse-then-forward object identity of the comparison isomorphism. -/
++lemma colimitIso_inv_hom_obj {c : Cocone D} (hc : IsColimit c) (X : c.pt) :
++    (colimitIso D hc).hom.toFunctor.obj ((colimitIso D hc).inv.toFunctor.obj X) = X :=
++  congrArg (fun F : c.pt ⟶ c.pt ↦ F.toFunctor.obj X) (colimitIso D hc).inv_hom_id
++
++/-- The forward-then-inverse object identity of the comparison isomorphism. -/
++lemma colimitIso_hom_inv_obj {c : Cocone D} (hc : IsColimit c) (X : (cocone D).pt) :
++    (colimitIso D hc).inv.toFunctor.obj ((colimitIso D hc).hom.toFunctor.obj X) = X :=
++  congrArg (fun F : (cocone D).pt ⟶ (cocone D).pt ↦ F.toFunctor.obj X)
++    (colimitIso D hc).hom_inv_id
++
++/-- The inverse-then-forward total-arrow identity of the comparison isomorphism. -/
++lemma colimitIso_inv_hom_total {c : Cocone D} (hc : IsColimit c) (a : TotalArrows c.pt) :
++    TotalArrows.map (colimitIso D hc).hom (TotalArrows.map (colimitIso D hc).inv a) = a := by
++  rw [TotalArrows.map_map]
++  exact congrArg (fun F : c.pt ⟶ c.pt ↦ TotalArrows.map F a) (colimitIso D hc).inv_hom_id
++
++/-- The forward-then-inverse total-arrow identity of the comparison isomorphism. -/
++lemma colimitIso_hom_inv_total {c : Cocone D} (hc : IsColimit c)
++    (a : TotalArrows (cocone D).pt) :
++    TotalArrows.map (colimitIso D hc).inv (TotalArrows.map (colimitIso D hc).hom a) = a := by
++  rw [TotalArrows.map_map]
++  exact congrArg (fun F : (cocone D).pt ⟶ (cocone D).pt ↦ TotalArrows.map F a)
++    (colimitIso D hc).hom_inv_id
++
++/-- Every object of a filtered colimit is represented at a stage. -/
++lemma exists_obj_of_isColimit {c : Cocone D} (hc : IsColimit c) (X : c.pt) :
++    ∃ (j : J) (x : D.obj j), (c.ι.app j).toFunctor.obj x = X := by
++  obtain ⟨j, x, hx⟩ := (D ⋙ Cat.objects).ιColimitType_jointly_surjective
++    ((colimitIso D hc).inv.toFunctor.obj X)
++  change D.obj j at x
++  refine ⟨j, x, ?_⟩
++  have hj := (isColimit D).comp_coconePointUniqueUpToIso_hom hc j
++  have hj' := congrArg (fun F : D.obj j ⟶ c.pt ↦ F.toFunctor.obj x) hj
++  rw [← hj']
++  change (colimitIso D hc).hom.toFunctor.obj ((D ⋙ Cat.objects).ιColimitType j x) = X
++  rw [hx]
++  exact colimitIso_inv_hom_obj D hc X
++
++/-- Equality of objects in a filtered colimit is detected at a later stage. -/
++lemma exists_stage_eq_of_obj_eq {c : Cocone D} (hc : IsColimit c)
++    {i j : J} {x : D.obj i} {y : D.obj j}
++    (h : (c.ι.app i).toFunctor.obj x = (c.ι.app j).toFunctor.obj y) :
++    ∃ (k : J) (u : i ⟶ k) (v : j ⟶ k),
++      (D.map u).toFunctor.obj x = (D.map v).toFunctor.obj y := by
++  have hi := (isColimit D).comp_coconePointUniqueUpToIso_hom hc i
++  have hj := (isColimit D).comp_coconePointUniqueUpToIso_hom hc j
++  have hi' : (colimitIso D hc).inv.toFunctor.obj ((c.ι.app i).toFunctor.obj x) = objι D i x := by
++    rw [← hi]
++    exact colimitIso_hom_inv_obj D hc (objι D i x)
++  have hj' : (colimitIso D hc).inv.toFunctor.obj ((c.ι.app j).toFunctor.obj y) = objι D j y := by
++    rw [← hj]
++    exact colimitIso_hom_inv_obj D hc (objι D j y)
++  apply exists_stage_eq_of_objι_eq D
++  exact hi'.symm.trans ((congrArg (colimitIso D hc).inv.toFunctor.obj h).trans hj')
++
++/-- Every arrow of a filtered colimit is represented by a total arrow at a stage. -/
++lemma exists_arrow_of_isColimit {c : Cocone D} (hc : IsColimit c)
++    {X Y : c.pt} (f : X ⟶ Y) :
++    ∃ (j : J) (a : TotalArrows (D.obj j)),
++      TotalArrows.map (c.ι.app j) a = ⟨X, Y, f⟩ := by
++  let f' : Hom D ((colimitIso D hc).inv.toFunctor.obj X)
++      ((colimitIso D hc).inv.toFunctor.obj Y) := (colimitIso D hc).inv.toFunctor.map f
++  let r := rep D f'
++  refine ⟨r.j, r.mor, ?_⟩
++  have hj := (isColimit D).comp_coconePointUniqueUpToIso_hom hc r.j
++  change (cocone D).ι.app r.j ≫ (colimitIso D hc).hom = c.ι.app r.j at hj
++  calc
++    _ = TotalArrows.map (colimitIso D hc).hom (modelTotal D (stageHom D r.j r.mor)) := by
++      change TotalArrows.map (c.ι.app r.j) r.mor =
++        TotalArrows.map (colimitIso D hc).hom (TotalArrows.map ((cocone D).ι.app r.j) r.mor)
++      rw [TotalArrows.map_map, hj]
++    _ = TotalArrows.map (colimitIso D hc).hom (modelTotal D f') :=
++      congrArg (TotalArrows.map (colimitIso D hc).hom) (modelTotal_eq_of_arr_eq D r.eq)
++    _ = _ := colimitIso_inv_hom_total D hc ⟨X, Y, f⟩
++
++/-- Equality of total arrows in a filtered colimit is detected at a later stage. -/
++lemma exists_stage_eq_of_arrow_eq {c : Cocone D} (hc : IsColimit c)
++    {i j : J} {a : TotalArrows (D.obj i)} {b : TotalArrows (D.obj j)}
++    (h : TotalArrows.map (c.ι.app i) a = TotalArrows.map (c.ι.app j) b) :
++    ∃ (k : J) (u : i ⟶ k) (v : j ⟶ k),
++      TotalArrows.map (D.map u) a = TotalArrows.map (D.map v) b := by
++  have hi := (isColimit D).comp_coconePointUniqueUpToIso_hom hc i
++  have hj := (isColimit D).comp_coconePointUniqueUpToIso_hom hc j
++  have hi' : TotalArrows.map (colimitIso D hc).inv (TotalArrows.map (c.ι.app i) a) =
++      modelTotal D (stageHom D i a) := by
++    rw [← hi, ← TotalArrows.map_map]
++    exact colimitIso_hom_inv_total D hc (modelTotal D (stageHom D i a))
++  have hj' : TotalArrows.map (colimitIso D hc).inv (TotalArrows.map (c.ι.app j) b) =
++      modelTotal D (stageHom D j b) := by
++    rw [← hj, ← TotalArrows.map_map]
++    exact colimitIso_hom_inv_total D hc (modelTotal D (stageHom D j b))
++  have hab : modelTotal D (stageHom D i a) = modelTotal D (stageHom D j b) :=
++    hi'.symm.trans ((congrArg (TotalArrows.map (colimitIso D hc).inv) h).trans hj')
++  apply exists_stage_eq_of_arrι_eq D
++  exact congrArg (fun z : Σ X Y : Obj D, Hom D X Y ↦ z.2.2.val) hab
++
++end CategoryTheory.Cat.FilteredColimitModel
+diff --git a/TauCeti/CategoryTheory/Category/Cat/FilteredColimitFinite.lean b/TauCeti/CategoryTheory/Category/Cat/FilteredColimitFinite.lean
+new file mode 100644
+index 0000000000..6d46dc978a
+--- /dev/null
++++ b/TauCeti/CategoryTheory/Category/Cat/FilteredColimitFinite.lean
+@@ -0,0 +1,103 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.CategoryTheory.Category.Cat.FilteredColimitComputation
++
++import Mathlib.Data.Fintype.Sum
++
++/-!
++# Finite families of equations in filtered colimits of categories
++
++Filteredness lets us realize finitely many object or total-arrow equations at
++one common stage. These lemmas are the finite-limit input used by the finite
++presentability proof.
++-/
++
++@[expose] public section
++
++noncomputable section
++
++universe v
++
++namespace CategoryTheory.Cat.FilteredColimitModel
++
++open CategoryTheory Limits
++
++variable {J : Type v} [SmallCategory J] [IsFiltered J] (D : J ⥤ Cat.{v, v})
++
++/-- Any finite family of stages maps to a common stage. -/
++lemma exists_common_stage {ι : Type*} [Finite ι] (j : ι → J) :
++    ∃ (k : J), Nonempty (∀ i, j i ⟶ k) := by
++  classical
++  cases nonempty_fintype ι
++  let O : Finset J := Finset.univ.image j
++  obtain ⟨k, hk⟩ := IsFiltered.sup_objs_exists O
++  exact ⟨k, ⟨fun i ↦ (hk (by simp [O])).some⟩⟩
++
++/-- A finite family of object equations at one stage can be realized at a later stage. -/
++lemma exists_map_forall_obj_eq {c : Cocone D} (hc : IsColimit c)
++    {ι : Type*} [Finite ι] {k₀ : J} (x y : ι → D.obj k₀)
++    (h : ∀ i, (c.ι.app k₀).toFunctor.obj (x i) = (c.ι.app k₀).toFunctor.obj (y i)) :
++    ∃ (k : J) (u : k₀ ⟶ k), ∀ i, (D.map u).toFunctor.obj (x i) =
++      (D.map u).toFunctor.obj (y i) := by
++  classical
++  cases nonempty_fintype ι
++  choose k u v h using fun i ↦ exists_stage_eq_of_obj_eq D hc (h i)
++  let O : Option ι → J := fun o ↦ o.elim k₀ k
++  let s : ι ⊕ ι → Option ι := fun _ ↦ none
++  let t : ι ⊕ ι → Option ι := Sum.elim some some
++  let f : ∀ a, O (s a) ⟶ O (t a) := fun a ↦ match a with
++    | .inl i => u i
++    | .inr i => v i
++  obtain ⟨l, w, hw⟩ := exists_finite_cocone O s t f
++  let w₀ : k₀ ⟶ l := w none
++  let w' (i : ι) : k i ⟶ l := w (some i)
++  have hu (i : ι) : u i ≫ w' i = w₀ := hw (Sum.inl i)
++  have hv (i : ι) : v i ≫ w' i = w₀ := hw (Sum.inr i)
++  refine ⟨l, w₀, fun i ↦ ?_⟩
++  calc
++    _ = (D.map (u i ≫ w' i)).toFunctor.obj (x i) := by rw [hu]
++    _ = (D.map (w' i)).toFunctor.obj ((D.map (u i)).toFunctor.obj (x i)) := by
++      rw [D.map_comp]
++      rfl
++    _ = (D.map (w' i)).toFunctor.obj ((D.map (v i)).toFunctor.obj (y i)) := by rw [h]
++    _ = (D.map (v i ≫ w' i)).toFunctor.obj (y i) := by
++      rw [D.map_comp]
++      rfl
++    _ = _ := by rw [hv]
++
++/-- A finite family of total-arrow equations at one stage can be realized later. -/
++lemma exists_map_forall_arrow_eq {c : Cocone D} (hc : IsColimit c)
++    {ι : Type*} [Finite ι] {k₀ : J} (x y : ι → TotalArrows (D.obj k₀))
++    (h : ∀ i, TotalArrows.map (c.ι.app k₀) (x i) = TotalArrows.map (c.ι.app k₀) (y i)) :
++    ∃ (k : J) (u : k₀ ⟶ k), ∀ i, TotalArrows.map (D.map u) (x i) =
++      TotalArrows.map (D.map u) (y i) := by
++  classical
++  cases nonempty_fintype ι
++  choose k u v h using fun i ↦ exists_stage_eq_of_arrow_eq D hc (h i)
++  let O : Option ι → J := fun o ↦ o.elim k₀ k
++  let s : ι ⊕ ι → Option ι := fun _ ↦ none
++  let t : ι ⊕ ι → Option ι := Sum.elim some some
++  let f : ∀ a, O (s a) ⟶ O (t a) := fun a ↦ match a with
++    | .inl i => u i
++    | .inr i => v i
++  obtain ⟨l, w, hw⟩ := exists_finite_cocone O s t f
++  let w₀ : k₀ ⟶ l := w none
++  let w' (i : ι) : k i ⟶ l := w (some i)
++  have hu (i : ι) : u i ≫ w' i = w₀ := hw (Sum.inl i)
++  have hv (i : ι) : v i ≫ w' i = w₀ := hw (Sum.inr i)
++  refine ⟨l, w₀, fun i ↦ ?_⟩
++  calc
++    _ = TotalArrows.map (D.map (u i ≫ w' i)) (x i) := by rw [hu]
++    _ = TotalArrows.map (D.map (w' i)) (TotalArrows.map (D.map (u i)) (x i)) :=
++      (TotalArrows.map_map_stage D (u i) (w' i) (x i)).symm
++    _ = TotalArrows.map (D.map (w' i)) (TotalArrows.map (D.map (v i)) (y i)) := by rw [h]
++    _ = TotalArrows.map (D.map (v i ≫ w' i)) (y i) :=
++      TotalArrows.map_map_stage D (v i) (w' i) (y i)
++    _ = _ := by rw [hv]
++
++end CategoryTheory.Cat.FilteredColimitModel
+diff --git a/TauCeti/CategoryTheory/Category/Cat/FilteredColimitUniversal.lean b/TauCeti/CategoryTheory/Category/Cat/FilteredColimitUniversal.lean
+new file mode 100644
+index 0000000000..479ebaf26b
+--- /dev/null
++++ b/TauCeti/CategoryTheory/Category/Cat/FilteredColimitUniversal.lean
+@@ -0,0 +1,338 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.CategoryTheory.Category.Cat.FilteredColimit
++
++/-!
++# The universal property of the concrete filtered-colimit model
++
++We construct the cocone of a filtered diagram of categories with point the
++object/morphism quotient model, and prove its universal property directly on
++stage representatives.
++-/
++
++@[expose] public section
++
++noncomputable section
++
++universe v
++
++namespace CategoryTheory.Cat.FilteredColimitModel
++
++open CategoryTheory Limits
++
++variable {J : Type v} [SmallCategory J] [IsFiltered J] (D : J ⥤ Cat.{v, v})
++
++omit [IsFiltered J] in
++/-- Equality of unlabelled morphisms gives heterogeneous equality with any endpoints. -/
++lemma hom_heq_of_arr_eq {X Y X' Y' : Obj D} {f : Hom D X Y} {g : Hom D X' Y'}
++    (h : f.val = g.val) : HEq f g := by
++  have hX : X = X' := f.property.1.symm.trans (h ▸ g.property.1)
++  have hY : Y = Y' := f.property.2.symm.trans (h ▸ g.property.2)
++  subst X'
++  subst Y'
++  exact heq_of_eq (Subtype.ext h)
++
++/-- A morphism represented at one stage, with its stage source and target. -/
++def stageHom (j : J) (f : TotalArrows (D.obj j)) :
++    Hom D (objι D j f.1) (objι D j f.2.1) :=
++  ⟨arrι D j f, rfl, rfl⟩
++
++/-- Composition data for two morphisms already living at the same stage. -/
++def stageCompData {j : J} {X Y Z : D.obj j} (f : X ⟶ Y) (g : Y ⟶ Z) :
++    CompData D (stageHom D j ⟨X, Y, f⟩) (stageHom D j ⟨Y, Z, g⟩) where
++  left := ⟨j, ⟨X, Y, f⟩, rfl⟩
++  right := ⟨j, ⟨Y, Z, g⟩, rfl⟩
++  k := j
++  u := 𝟙 j
++  v := 𝟙 j
++  mid := rfl
++
++/-- The stage functor into the concrete filtered-colimit model. -/
++def stageFunctor (j : J) : D.obj j ⥤ Obj D where
++  obj := objι D j
++  map f := stageHom D j ⟨_, _, f⟩
++  map_id X := (id_eq D (⟨j, X, rfl⟩ : ObjRep D (objι D j X))).symm
++  map_comp {X Y Z} f g := by
++    let c := stageCompData D f g
++    change stageHom D j ⟨X, Z, f ≫ g⟩ =
++      comp D (stageHom D j ⟨X, Y, f⟩) (stageHom D j ⟨Y, Z, g⟩)
++    rw [comp_eq D c]
++    symm
++    apply Subtype.ext
++    change arrι D j c.arrow = arrι D j ⟨X, Z, f ≫ g⟩
++    congr 1
++    have hl : c.leftMap = ⟨X, Y, f⟩ := TotalArrows.map_id_stage D j _
++    have hr : c.rightMap = ⟨Y, Z, g⟩ := TotalArrows.map_id_stage D j _
++    have e₁ : c.arrow = TotalArrows.comp (f := ⟨X, Y, f⟩) (g := ⟨Y, Z, g⟩)
++        (show Y = Y from rfl) :=
++      TotalArrows.comp_congr (h := c.mid) (h' := show Y = Y from rfl) hl hr
++    have e₂ : TotalArrows.comp (f := ⟨X, Y, f⟩) (g := ⟨Y, Z, g⟩)
++        (show Y = Y from rfl) = ⟨X, Z, f ≫ g⟩ := by
++      simp [TotalArrows.comp]
++    exact e₁.trans e₂
++
++/-- The concrete filtered-colimit cocone. -/
++noncomputable def cocone : Cocone D where
++  pt := Cat.of (Obj D)
++  ι.app j := (stageFunctor D j).toCatHom
++  ι.naturality {i j} f := by
++    apply Cat.Hom.ext
++    change (D.map f).toFunctor ⋙ stageFunctor D j = stageFunctor D i
++    apply Functor.hext (fun X ↦ objι_map D f X)
++    intro X Y g
++    apply hom_heq_of_arr_eq
++    exact arrι_map D f ⟨X, Y, g⟩
++
++/-- The cocone of objects induced by any cocone of categories. -/
++def objCocone (s : Cocone D) : (D ⋙ Cat.objects).CoconeTypes where
++  pt := s.pt
++  ι j := (s.ι.app j).toFunctor.obj
++  ι_naturality f := by
++    funext X
++    change (s.ι.app _).toFunctor.obj ((D.map f).toFunctor.obj X) = _
++    exact congrArg (fun F ↦ F.toFunctor.obj X) (s.w f)
++
++/-- The cocone of total morphisms induced by any cocone of categories. -/
++def arrCocone (s : Cocone D) : (D ⋙ totalArrowsFunctor).CoconeTypes where
++  pt := TotalArrows s.pt
++  ι j := TotalArrows.map (s.ι.app j)
++  ι_naturality f := by
++    funext a
++    change TotalArrows (D.obj _) at a
++    change TotalArrows.map _ (TotalArrows.map (D.map f) a) = _
++    rw [TotalArrows.map_map, s.w f]
++
++/-- The object map out of the concrete model induced by a cocone. -/
++def descObj (s : Cocone D) : Obj D → s.pt :=
++  (D ⋙ Cat.objects).descColimitType (objCocone D s)
++
++/-- The total-morphism map out of the concrete model induced by a cocone. -/
++def descArr (s : Cocone D) : Arr D → TotalArrows s.pt :=
++  (D ⋙ totalArrowsFunctor).descColimitType (arrCocone D s)
++
++omit [IsFiltered J] in
++@[simp] lemma descObj_objι (s : Cocone D) (j : J) (X : D.obj j) :
++    descObj D s (objι D j X) = (s.ι.app j).toFunctor.obj X := rfl
++
++omit [IsFiltered J] in
++@[simp] lemma descArr_arrι (s : Cocone D) (j : J) (f : TotalArrows (D.obj j)) :
++    descArr D s (arrι D j f) = TotalArrows.map (s.ι.app j) f := rfl
++
++omit [IsFiltered J] in
++/-- The induced total-morphism map is compatible with sources. -/
++lemma descArr_source (s : Cocone D) (f : Arr D) :
++    (descArr D s f).1 = descObj D s (source D f) := by
++  obtain ⟨j, g, h⟩ := (D ⋙ totalArrowsFunctor).ιColimitType_jointly_surjective f
++  calc
++    (descArr D s f).1 = (descArr D s (arrι D j g)).1 :=
++      congrArg (fun a ↦ (descArr D s a).1) h.symm
++    _ = descObj D s (source D (arrι D j g)) := rfl
++    _ = descObj D s (source D f) :=
++      congrArg (descObj D s) (congrArg (source D) h)
++
++omit [IsFiltered J] in
++/-- The induced total-morphism map is compatible with targets. -/
++lemma descArr_target (s : Cocone D) (f : Arr D) :
++    (descArr D s f).2.1 = descObj D s (target D f) := by
++  obtain ⟨j, g, h⟩ := (D ⋙ totalArrowsFunctor).ιColimitType_jointly_surjective f
++  calc
++    (descArr D s f).2.1 = (descArr D s (arrι D j g)).2.1 :=
++      congrArg (fun a ↦ (descArr D s a).2.1) h.symm
++    _ = descObj D s (target D (arrι D j g)) := rfl
++    _ = descObj D s (target D f) :=
++      congrArg (descObj D s) (congrArg (target D) h)
++omit [IsFiltered J] in
++/-- The source equation for a morphism with prescribed endpoints. -/
++lemma descArr_source_hom (s : Cocone D) {X Y : Obj D} (f : Hom D X Y) :
++    (descArr D s f.val).1 = descObj D s X :=
++  (descArr_source D s f.val).trans (congrArg (descObj D s) f.property.1)
++
++omit [IsFiltered J] in
++/-- The target equation for a morphism with prescribed endpoints. -/
++lemma descArr_target_hom (s : Cocone D) {X Y : Obj D} (f : Hom D X Y) :
++    (descArr D s f.val).2.1 = descObj D s Y :=
++  (descArr_target D s f.val).trans (congrArg (descObj D s) f.property.2)
++
++/-- The map on morphisms induced by a cocone, transported to the computed endpoints. -/
++def descMap (s : Cocone D) {X Y : Obj D} (f : Hom D X Y) :
++    descObj D s X ⟶ descObj D s Y :=
++  eqToHom (descArr_source_hom D s f).symm ≫ (descArr D s f.val).2.2 ≫
++    eqToHom (descArr_target_hom D s f)
++
++/-- Transporting a total morphism to prescribed endpoints recovers it. -/
++lemma totalArrows_eq_transport {C : Cat.{v, v}} {X Y : C} (a : TotalArrows C)
++    (hs : a.1 = X) (ht : a.2.1 = Y) :
++    (⟨X, Y, eqToHom hs.symm ≫ a.2.2 ≫ eqToHom ht⟩ : TotalArrows C) = a := by
++  rcases a with ⟨A, B, g⟩
++  dsimp only at hs ht
++  subst A
++  subst B
++  simp
++
++omit [IsFiltered J] in
++/-- The induced morphism has the same total-arrow representative as the input. -/
++lemma descMap_total (s : Cocone D) {X Y : Obj D} (f : Hom D X Y) :
++    (⟨descObj D s X, descObj D s Y, descMap D s f⟩ : TotalArrows s.pt) =
++      descArr D s f.val :=
++  totalArrows_eq_transport (descArr D s f.val) (descArr_source_hom D s f)
++    (descArr_target_hom D s f)
++
++/-- Two ordinary morphisms with the same endpoints are equal when their total arrows are. -/
++lemma totalArrows_hom_ext {C : Cat.{v, v}} {X Y : C} {f g : X ⟶ Y}
++    (h : (⟨X, Y, f⟩ : TotalArrows C) = ⟨X, Y, g⟩) : f = g := by
++  cases h
++  rfl
++
++/-- Equality of total arrows gives heterogeneous equality of their morphisms. -/
++lemma hom_heq_of_totalArrows_eq {C : Cat.{v, v}} {X Y X' Y' : C}
++    {f : X ⟶ Y} {g : X' ⟶ Y'}
++    (h : (⟨X, Y, f⟩ : TotalArrows C) = ⟨X', Y', g⟩) : HEq f g := by
++  cases h
++  rfl
++
++/-- Transporting the two factors of a composite computes its total arrow. -/
++lemma totalArrows_comp_transport {C : Cat.{v, v}} {X Y Z : C}
++    (a b : TotalArrows C) (f : X ⟶ Y) (g : Y ⟶ Z)
++    (hf : (⟨X, Y, f⟩ : TotalArrows C) = a) (hg : (⟨Y, Z, g⟩ : TotalArrows C) = b)
++    (hs : a.1 = X) (ht : a.2.1 = Y) (hs' : b.1 = Y) (ht' : b.2.1 = Z) :
++    (⟨X, Z, f ≫ g⟩ : TotalArrows C) =
++      TotalArrows.comp (f := a) (g := b) (ht.trans hs'.symm) := by
++  subst a
++  subst b
++  simp [TotalArrows.comp]
++
++omit [IsFiltered J] in
++/-- The induced map preserves the first factor of a composition datum. -/
++lemma descArr_leftMap (s : Cocone D) {X Y Z : Obj D} {f : Hom D X Y} {g : Hom D Y Z}
++    (c : CompData D f g) :
++    descArr D s f.val = TotalArrows.map (s.ι.app c.k) c.leftMap := by
++  rw [← c.left.eq]
++  change TotalArrows.map (s.ι.app c.left.j) c.left.mor =
++    TotalArrows.map (s.ι.app c.k) (TotalArrows.map (D.map c.u) c.left.mor)
++  rw [TotalArrows.map_map, s.w c.u]
++
++omit [IsFiltered J] in
++/-- The induced map preserves the second factor of a composition datum. -/
++lemma descArr_rightMap (s : Cocone D) {X Y Z : Obj D} {f : Hom D X Y} {g : Hom D Y Z}
++    (c : CompData D f g) :
++    descArr D s g.val = TotalArrows.map (s.ι.app c.k) c.rightMap := by
++  rw [← c.right.eq]
++  change TotalArrows.map (s.ι.app c.right.j) c.right.mor =
++    TotalArrows.map (s.ι.app c.k) (TotalArrows.map (D.map c.v) c.right.mor)
++  rw [TotalArrows.map_map, s.w c.v]
++
++omit [IsFiltered J] in
++/-- The induced map preserves a stage-level composite. -/
++lemma descArr_comp_arrow (s : Cocone D) {X Y Z : Obj D} {f : Hom D X Y} {g : Hom D Y Z}
++    (c : CompData D f g) :
++    TotalArrows.comp (f := descArr D s f.val) (g := descArr D s g.val)
++      ((descArr_target_hom D s f).trans (descArr_source_hom D s g).symm) =
++        TotalArrows.map (s.ι.app c.k) c.arrow := by
++  apply (TotalArrows.comp_congr (descArr_leftMap D s c) (descArr_rightMap D s c)).trans
++  exact (TotalArrows.map_comp (s.ι.app c.k) c.mid).symm
++
++omit [IsFiltered J] in
++/-- The total arrow of a composite of induced morphisms. -/
++lemma descMap_comp_total (s : Cocone D) {X Y Z : Obj D} (f : Hom D X Y) (g : Hom D Y Z) :
++    (⟨descObj D s X, descObj D s Z, descMap D s f ≫ descMap D s g⟩ : TotalArrows s.pt) =
++      TotalArrows.comp (f := descArr D s f.val) (g := descArr D s g.val)
++        ((descArr_target_hom D s f).trans (descArr_source_hom D s g).symm) :=
++  totalArrows_comp_transport _ _ _ _ (descMap_total D s f) (descMap_total D s g)
++    (descArr_source_hom D s f) (descArr_target_hom D s f)
++    (descArr_source_hom D s g) (descArr_target_hom D s g)
++
++/-- The functor out of the concrete model induced by a cocone. -/
++def descFunctor (s : Cocone D) : Obj D ⥤ s.pt where
++  obj := descObj D s
++  map := descMap D s
++  map_id X := by
++    change descMap D s (id D X) = 𝟙 (descObj D s X)
++    let r := objectRep D X
++    rw [id_eq D r]
++    apply totalArrows_hom_ext
++    calc
++      _ = descArr D s r.idHom.val := descMap_total D s r.idHom
++      _ = TotalArrows.id ((s.ι.app r.j).toFunctor.obj r.obj) := TotalArrows.map_id _ _
++      _ = TotalArrows.id (descObj D s X) := congrArg TotalArrows.id
++        ((descObj_objι D s r.j r.obj).symm.trans (congrArg (descObj D s) r.eq))
++  map_comp {X Y Z} f g := by
++    change descMap D s (comp D f g) = descMap D s f ≫ descMap D s g
++    let c := compData D f g
++    rw [comp_eq D c]
++    apply totalArrows_hom_ext
++    calc
++      _ = descArr D s c.hom.val := descMap_total D s c.hom
++      _ = TotalArrows.map (s.ι.app c.k) c.arrow := rfl
++      _ = TotalArrows.comp (f := descArr D s f.val) (g := descArr D s g.val)
++          ((descArr_target_hom D s f).trans (descArr_source_hom D s g).symm) :=
++        (descArr_comp_arrow D s c).symm
++      _ = _ := (descMap_comp_total D s f g).symm
++
++/-- The cocone morphism induced by a cocone. -/
++def desc (s : Cocone D) : (cocone D).pt ⟶ s.pt := (descFunctor D s).toCatHom
++
++/-- The induced cocone morphism restricts to the given stage functor. -/
++lemma stage_comp_desc (s : Cocone D) (j : J) :
++    (cocone D).ι.app j ≫ desc D s = s.ι.app j := by
++  apply Cat.Hom.ext
++  change stageFunctor D j ⋙ descFunctor D s = (s.ι.app j).toFunctor
++  refine Functor.hext (F := stageFunctor D j ⋙ descFunctor D s)
++    (G := (s.ι.app j).toFunctor) (fun X ↦ rfl) ?_
++  intro X Y f
++  apply heq_of_eq
++  apply totalArrows_hom_ext
++  change _ = TotalArrows.map (s.ι.app j) ⟨X, Y, f⟩
++  exact descMap_total D s (stageHom D j ⟨X, Y, f⟩)
++
++/-- A morphism of the concrete model as a total arrow of its underlying category. -/
++def modelTotal {X Y : Obj D} (f : Hom D X Y) : TotalArrows (Cat.of (Obj D)) := ⟨X, Y, f⟩
++
++/-- Equality of unlabelled stage arrows gives equality of total arrows in the model. -/
++lemma modelTotal_eq_of_arr_eq {X Y X' Y' : Obj D} {f : Hom D X Y} {g : Hom D X' Y'}
++    (h : f.val = g.val) : modelTotal D f = modelTotal D g := by
++  have hX : X = X' := f.property.1.symm.trans (h ▸ g.property.1)
++  have hY : Y = Y' := f.property.2.symm.trans (h ▸ g.property.2)
++  subst X'
++  subst Y'
++  congr 1
++  exact Subtype.ext h
++
++/-- The induced cocone morphism is the unique one restricting to every stage. -/
++lemma desc_unique (s : Cocone D) (m : (cocone D).pt ⟶ s.pt)
++    (hm : ∀ j, (cocone D).ι.app j ≫ m = s.ι.app j) : m = desc D s := by
++  apply Cat.Hom.ext
++  have hobj : ∀ X, m.toFunctor.obj X = (descFunctor D s).obj X := by
++    intro X
++    obtain ⟨j, X, rfl⟩ := (D ⋙ Cat.objects).ιColimitType_jointly_surjective X
++    exact congrArg (fun F : D.obj j ⟶ s.pt ↦ F.toFunctor.obj X) (hm j)
++  refine Functor.hext (F := m.toFunctor) (G := descFunctor D s) hobj ?_
++  intro X Y f
++  apply hom_heq_of_totalArrows_eq
++  let r := rep D f
++  calc
++    _ = TotalArrows.map m (modelTotal D f) := rfl
++    _ = TotalArrows.map m (modelTotal D (stageHom D r.j r.mor)) :=
++      congrArg (TotalArrows.map m) (modelTotal_eq_of_arr_eq D r.eq.symm)
++    _ = TotalArrows.map ((cocone D).ι.app r.j ≫ m) r.mor := by
++      change TotalArrows.map m (TotalArrows.map ((cocone D).ι.app r.j) r.mor) = _
++      exact TotalArrows.map_map ((cocone D).ι.app r.j) m r.mor
++    _ = TotalArrows.map (s.ι.app r.j) r.mor :=
++      congrArg (fun F : D.obj r.j ⟶ s.pt ↦ TotalArrows.map F r.mor) (hm r.j)
++    _ = TotalArrows.map (desc D s) (modelTotal D (stageHom D r.j r.mor)) :=
++      (descMap_total D s (stageHom D r.j r.mor)).symm
++    _ = TotalArrows.map (desc D s) (modelTotal D f) :=
++      congrArg (TotalArrows.map (desc D s)) (modelTotal_eq_of_arr_eq D r.eq)
++    _ = _ := rfl
++
++/-- The concrete object/morphism quotient is a filtered colimit in `Cat`. -/
++noncomputable def isColimit : IsColimit (cocone D) where
++  desc := desc D
++  fac := stage_comp_desc D
++  uniq := desc_unique D
++
++end CategoryTheory.Cat.FilteredColimitModel
+diff --git a/TauCeti/CategoryTheory/Category/Cat/FinitePresentable.lean b/TauCeti/CategoryTheory/Category/Cat/FinitePresentable.lean
+new file mode 100644
+index 0000000000..a386d40afd
+--- /dev/null
++++ b/TauCeti/CategoryTheory/Category/Cat/FinitePresentable.lean
+@@ -0,0 +1,354 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.CategoryTheory.Category.Cat.FilteredColimitFinite
++public import Mathlib.CategoryTheory.FinCategory.Basic
++public import Mathlib.CategoryTheory.Presentable.Finite
++
++import Mathlib.Basic.Finite.Sigma
++
++/-!
++# Finite categories are finitely presentable in `Cat`
++
++A finite family of objects and total arrows is a finite presentation of a
++functor when it satisfies the source, target, identity and composition
++equations. We lift such a presentation to a stage of a filtered colimit and
++then prove essential uniqueness. This is the direct object/morphism proof of
++finite presentability for categories with finitely many objects and morphisms.
++-/
++
++@[expose] public section
++
++noncomputable section
++
++universe v
++
++namespace CategoryTheory.Cat.FilteredColimitModel
++
++open CategoryTheory Limits
++
++variable {J : Type v} [SmallCategory J] [IsFiltered J] (D : J ⥤ Cat.{v, v})
++
++/-- Object and total-arrow data for a functor, before imposing its equations. -/
++structure FiniteData {C : Type v} [SmallCategory C] {c : Cocone D}
++    (G : C ⥤ c.pt) (k : J) where
++  /-- Images of objects. -/
++  obj : C → D.obj k
++  /-- Images of total arrows. -/
++  arr : TotalArrows (Cat.of C) → TotalArrows (D.obj k)
++  /-- Compatibility of objects with the colimit cocone. -/
++  obj_cocone : ∀ X, (c.ι.app k).toFunctor.obj (obj X) = G.obj X
++  /-- Compatibility of arrows with the colimit cocone. -/
++  arr_cocone : ∀ a, TotalArrows.map (c.ι.app k) (arr a) = TotalArrows.map G.toCatHom a
++
++namespace FiniteData
++
++variable {C : Type v} [SmallCategory C] {c : Cocone D} {G : C ⥤ c.pt} {k : J}
++
++/-- Source equations for a finite presentation. -/
++def IsSource (L : FiniteData D G k) : Prop :=
++  ∀ a, (L.arr a).1 = L.obj a.1
++
++/-- Target equations for a finite presentation. -/
++def IsTarget (L : FiniteData D G k) : Prop :=
++  ∀ a, (L.arr a).2.1 = L.obj a.2.1
++
++/-- Identity equations for a finite presentation. -/
++def IsId (L : FiniteData D G k) : Prop :=
++  ∀ X, L.arr (TotalArrows.id X) = TotalArrows.id (L.obj X)
++
++/-- Composition equations, including the finite limit of composable pairs. -/
++def IsComp (L : FiniteData D G k) (hs : L.IsSource) (ht : L.IsTarget) : Prop :=
++  ∀ (X Y Z : C) (f : X ⟶ Y) (g : Y ⟶ Z),
++    L.arr ⟨X, Z, f ≫ g⟩ = TotalArrows.comp (f := L.arr ⟨X, Y, f⟩)
++      (g := L.arr ⟨Y, Z, g⟩) ((ht ⟨X, Y, f⟩).trans (hs ⟨Y, Z, g⟩).symm)
++
++/-- Transport finite data along a diagram morphism. -/
++def map {l : J} (u : k ⟶ l) (L : FiniteData D G k) : FiniteData D G l where
++  obj X := (D.map u).toFunctor.obj (L.obj X)
++  arr a := TotalArrows.map (D.map u) (L.arr a)
++  obj_cocone X := by
++    rw [← Cat.Hom.comp_obj, c.w u, L.obj_cocone]
++  arr_cocone a := by
++    rw [TotalArrows.map_map, c.w u, L.arr_cocone]
++
++omit [IsFiltered J] in
++lemma map_isSource {l : J} (u : k ⟶ l) (L : FiniteData D G k) (h : L.IsSource) :
++    (L.map D u).IsSource := by
++  intro a
++  simpa [map, TotalArrows.map] using congrArg (D.map u).toFunctor.obj (h a)
++
++omit [IsFiltered J] in
++lemma map_isTarget {l : J} (u : k ⟶ l) (L : FiniteData D G k) (h : L.IsTarget) :
++    (L.map D u).IsTarget := by
++  intro a
++  simpa [map, TotalArrows.map] using congrArg (D.map u).toFunctor.obj (h a)
++
++omit [IsFiltered J] in
++lemma map_isId {l : J} (u : k ⟶ l) (L : FiniteData D G k) (h : L.IsId) :
++    (L.map D u).IsId := by
++  intro X
++  change TotalArrows.map (D.map u) (L.arr (TotalArrows.id X)) =
++    TotalArrows.id ((D.map u).toFunctor.obj (L.obj X))
++  rw [h]
++  exact TotalArrows.map_id _ _
++
++omit [IsFiltered J] in
++lemma map_isComp {l : J} (u : k ⟶ l) (L : FiniteData D G k)
++    (hs : L.IsSource) (ht : L.IsTarget) (h : FiniteData.IsComp D L hs ht) :
++    FiniteData.IsComp D (L.map D u) (FiniteData.map_isSource D u L hs)
++      (FiniteData.map_isTarget D u L ht) := by
++  intro X Y Z f g
++  change TotalArrows.map (D.map u) (L.arr ⟨X, Z, f ≫ g⟩) = _
++  rw [h, TotalArrows.map_comp]
++  rfl
++
++/-- Source equations can be realized after one further stage map. -/
++lemma exists_source [FinCategory C] (hc : IsColimit c) (L : FiniteData D G k) :
++    ∃ (l : J) (u : k ⟶ l), (L.map D u).IsSource := by
++  let _ : Finite (TotalArrows (Cat.of C)) := inferInstanceAs (Finite (Σ X Y : C, (X ⟶ Y)))
++  obtain ⟨l, u, h⟩ := exists_map_forall_obj_eq D hc
++    (fun a ↦ (L.arr a).1) (fun a ↦ L.obj a.1) (fun a ↦ by
++      calc
++        _ = G.obj a.1 := congrArg (fun z : TotalArrows c.pt ↦ z.1) (L.arr_cocone a)
++        _ = _ := (L.obj_cocone a.1).symm)
++  exact ⟨l, u, h⟩
++
++/-- Target equations can be realized after one further stage map. -/
++lemma exists_target [FinCategory C] (hc : IsColimit c) (L : FiniteData D G k) :
++    ∃ (l : J) (u : k ⟶ l), (L.map D u).IsTarget := by
++  let _ : Finite (TotalArrows (Cat.of C)) := inferInstanceAs (Finite (Σ X Y : C, (X ⟶ Y)))
++  obtain ⟨l, u, h⟩ := exists_map_forall_obj_eq D hc
++    (fun a ↦ (L.arr a).2.1) (fun a ↦ L.obj a.2.1) (fun a ↦ by
++      calc
++        _ = G.obj a.2.1 := congrArg (fun z : TotalArrows c.pt ↦ z.2.1) (L.arr_cocone a)
++        _ = _ := (L.obj_cocone a.2.1).symm)
++  exact ⟨l, u, h⟩
++
++/-- Identity equations can be realized after one further stage map. -/
++lemma exists_id [FinCategory C] (hc : IsColimit c) (L : FiniteData D G k) :
++    ∃ (l : J) (u : k ⟶ l), (L.map D u).IsId := by
++  let _ : Finite (Cat.of C) := inferInstanceAs (Finite C)
++  obtain ⟨l, u, h⟩ := exists_map_forall_arrow_eq D hc
++    (fun X ↦ L.arr (TotalArrows.id X)) (fun X ↦ TotalArrows.id (L.obj X)) (fun X ↦ by
++      calc
++        _ = TotalArrows.map G.toCatHom (TotalArrows.id X) := L.arr_cocone _
++        _ = TotalArrows.id (G.obj X) := TotalArrows.map_id _ _
++        _ = TotalArrows.map (c.ι.app k) (TotalArrows.id (L.obj X)) :=
++          ((TotalArrows.map_id (c.ι.app k) (L.obj X)).trans
++            (TotalArrows.id_congr (L.obj_cocone X))).symm)
++  refine ⟨l, u, ?_⟩
++  intro X
++  simpa only [FiniteData.map, TotalArrows.map_id] using h X
++
++/-- Composition equations can be realized after one further stage map. -/
++lemma exists_comp [FinCategory C] (hc : IsColimit c) (L : FiniteData D G k)
++    (hs : L.IsSource) (ht : L.IsTarget) :
++    ∃ (l : J) (u : k ⟶ l),
++      FiniteData.IsComp D (L.map D u) (FiniteData.map_isSource D u L hs)
++        (FiniteData.map_isTarget D u L ht) := by
++  let _ : Finite (TotalArrows (Cat.of C)) := inferInstanceAs (Finite (Σ X Y : C, (X ⟶ Y)))
++  obtain ⟨l, u, h⟩ := exists_map_forall_arrow_eq D hc
++    (fun p : Σ X Y Z : C, (X ⟶ Y) × (Y ⟶ Z) ↦
++      L.arr ⟨p.1, p.2.2.1, p.2.2.2.1 ≫ p.2.2.2.2⟩)
++    (fun p : Σ X Y Z : C, (X ⟶ Y) × (Y ⟶ Z) ↦
++      TotalArrows.comp (f := L.arr ⟨p.1, p.2.1, p.2.2.2.1⟩)
++        (g := L.arr ⟨p.2.1, p.2.2.1, p.2.2.2.2⟩)
++        ((ht ⟨p.1, p.2.1, p.2.2.2.1⟩).trans
++          (hs ⟨p.2.1, p.2.2.1, p.2.2.2.2⟩).symm)) (fun p ↦ by
++      rcases p with ⟨X, Y, Z, f, g⟩
++      calc
++        _ = TotalArrows.map G.toCatHom ⟨X, Z, f ≫ g⟩ := L.arr_cocone _
++        _ = TotalArrows.comp (f := TotalArrows.map G.toCatHom ⟨X, Y, f⟩)
++            (g := TotalArrows.map G.toCatHom ⟨Y, Z, g⟩) (by rfl) := by
++          change (⟨G.obj X, G.obj Z, G.map (f ≫ g)⟩ : TotalArrows c.pt) = _
++          simpa only [G.map_comp] using
++            totalArrows_comp_transport (TotalArrows.map G.toCatHom ⟨X, Y, f⟩)
++              (TotalArrows.map G.toCatHom ⟨Y, Z, g⟩) (G.map f) (G.map g)
++              rfl rfl rfl rfl rfl rfl
++        _ = TotalArrows.map (c.ι.app k) (TotalArrows.comp
++            (f := L.arr ⟨X, Y, f⟩) (g := L.arr ⟨Y, Z, g⟩)
++            ((ht ⟨X, Y, f⟩).trans (hs ⟨Y, Z, g⟩).symm)) := by
++          rw [TotalArrows.map_comp]
++          apply TotalArrows.comp_congr
++          · exact (L.arr_cocone _).symm
++          · exact (L.arr_cocone _).symm)
++  refine ⟨l, u, ?_⟩
++  intro X Y Z f g
++  simpa only [FiniteData.map, TotalArrows.map_comp] using h ⟨X, Y, Z, f, g⟩
++
++/-- The functor determined by a finite presentation satisfying all equations. -/
++def functor (L : FiniteData D G k) (hs : L.IsSource) (ht : L.IsTarget)
++    (hi : L.IsId) (hc : FiniteData.IsComp D L hs ht) : C ⥤ D.obj k where
++  obj := L.obj
++  map {X Y} f := eqToHom (hs ⟨X, Y, f⟩).symm ≫ (L.arr ⟨X, Y, f⟩).2.2 ≫
++    eqToHom (ht ⟨X, Y, f⟩)
++  map_id X := by
++    apply totalArrows_hom_ext
++    calc
++      _ = L.arr (TotalArrows.id X) :=
++        totalArrows_eq_transport _ (hs (TotalArrows.id X)) (ht (TotalArrows.id X))
++      _ = TotalArrows.id (L.obj X) := hi X
++  map_comp {X Y Z} f g := by
++    apply totalArrows_hom_ext
++    calc
++      _ = L.arr ⟨X, Z, f ≫ g⟩ :=
++        totalArrows_eq_transport _ (hs ⟨X, Z, f ≫ g⟩) (ht ⟨X, Z, f ≫ g⟩)
++      _ = TotalArrows.comp (f := L.arr ⟨X, Y, f⟩) (g := L.arr ⟨Y, Z, g⟩)
++          ((ht ⟨X, Y, f⟩).trans (hs ⟨Y, Z, g⟩).symm) := hc X Y Z f g
++      _ = _ := (totalArrows_comp_transport _ _ _ _
++          (totalArrows_eq_transport _ (hs ⟨X, Y, f⟩) (ht ⟨X, Y, f⟩))
++          (totalArrows_eq_transport _ (hs ⟨Y, Z, g⟩) (ht ⟨Y, Z, g⟩))
++          (hs ⟨X, Y, f⟩) (ht ⟨X, Y, f⟩) (hs ⟨Y, Z, g⟩) (ht ⟨Y, Z, g⟩)).symm
++
++omit [IsFiltered J] in
++/-- The presented functor composed with the colimit injection is the original functor. -/
++lemma functor_comp_cocone (L : FiniteData D G k) (hs : L.IsSource) (ht : L.IsTarget)
++    (hi : L.IsId) (hc : FiniteData.IsComp D L hs ht) :
++    (L.functor D hs ht hi hc).toCatHom ≫ c.ι.app k = G.toCatHom := by
++  apply Cat.Hom.ext
++  change (L.functor D hs ht hi hc) ⋙ (c.ι.app k).toFunctor = G
++  refine Functor.hext (F := (L.functor D hs ht hi hc) ⋙ (c.ι.app k).toFunctor)
++    (G := G) (fun X ↦ by
++    change (c.ι.app k).toFunctor.obj (L.obj X) = G.obj X
++    exact L.obj_cocone X) ?_
++  intro X Y f
++  apply hom_heq_of_totalArrows_eq
++  calc
++    _ = TotalArrows.map (c.ι.app k)
++        (TotalArrows.map (L.functor D hs ht hi hc).toCatHom ⟨X, Y, f⟩) := by
++      rw [TotalArrows.map_map]
++      rfl
++    _ = TotalArrows.map (c.ι.app k) (L.arr ⟨X, Y, f⟩) :=
++      congrArg (TotalArrows.map (c.ι.app k))
++        (totalArrows_eq_transport _ (hs ⟨X, Y, f⟩) (ht ⟨X, Y, f⟩))
++    _ = _ := L.arr_cocone _
++
++/-- A finite presentation of a functor at one stage. -/
++structure FinitePresentation (G : C ⥤ c.pt) (k : J) extends FiniteData D G k where
++  /-- Source equations. -/
++  source : toFiniteData.IsSource
++  /-- Target equations. -/
++  target : toFiniteData.IsTarget
++  /-- Identity equations. -/
++  id : toFiniteData.IsId
++  /-- Composition equations. -/
++  comp : FiniteData.IsComp D toFiniteData source target
++
++/-- The functor determined by a finite presentation. -/
++def FinitePresentation.functor (P : FinitePresentation D G k) : C ⥤ D.obj k :=
++  P.toFiniteData.functor D P.source P.target P.id P.comp
++
++omit [IsFiltered J] in
++/-- The presented functor composed with the colimit injection is the original functor. -/
++lemma FinitePresentation.functor_comp_cocone (P : FinitePresentation D G k) :
++    P.functor.toCatHom ≫ c.ι.app k = G.toCatHom :=
++  P.toFiniteData.functor_comp_cocone D P.source P.target P.id P.comp
++
++
++/-- Every functor out of a finite category has a presentation at a filtered-colimit stage. -/
++lemma exists_presentation [FinCategory C] (hc : IsColimit c) (G : C ⥤ c.pt) :
++    ∃ (k : J), Nonempty (FinitePresentation D G k) := by
++  let _ : Finite (Cat.of C) := inferInstanceAs (Finite C)
++  let _ : Finite (TotalArrows (Cat.of C)) := inferInstanceAs (Finite (Σ X Y : C, (X ⟶ Y)))
++  classical
++  cases nonempty_fintype C
++  cases nonempty_fintype (TotalArrows (Cat.of C))
++  choose j₀ x₀ hx₀ using fun X ↦ exists_obj_of_isColimit D hc (G.obj X)
++  choose j₁ a₁ ha₁ using fun a : TotalArrows (Cat.of C) ↦
++    exists_arrow_of_isColimit D hc (X := G.obj a.1) (Y := G.obj a.2.1) (G.map a.2.2)
++  obtain ⟨k₀, ⟨u⟩⟩ := exists_common_stage (Sum.elim j₀ j₁)
++  let u₀ (X : C) : j₀ X ⟶ k₀ := u (Sum.inl X)
++  let u₁ (a : TotalArrows (Cat.of C)) : j₁ a ⟶ k₀ := u (Sum.inr a)
++  let L₀ : FiniteData D G k₀ :=
++    { obj := fun X ↦ (D.map (u₀ X)).toFunctor.obj (x₀ X)
++      arr := fun a ↦ TotalArrows.map (D.map (u₁ a)) (a₁ a)
++      obj_cocone := fun X ↦ by
++        rw [← Cat.Hom.comp_obj, c.w (u₀ X), hx₀]
++      arr_cocone := fun a ↦ by
++        rw [TotalArrows.map_map, c.w (u₁ a), ha₁]
++        rfl }
++  obtain ⟨k₁, u₁, hs₁⟩ := FiniteData.exists_source D hc L₀
++  let L₁ := L₀.map D u₁
++  obtain ⟨k₂, u₂, ht₂⟩ := FiniteData.exists_target D hc L₁
++  have hs₂ := FiniteData.map_isSource D u₂ L₁ hs₁
++  let L₂ := L₁.map D u₂
++  obtain ⟨k₃, u₃, hi₃⟩ := FiniteData.exists_id D hc L₂
++  have hs₃ := FiniteData.map_isSource D u₃ L₂ hs₂
++  have ht₃ := FiniteData.map_isTarget D u₃ L₂ ht₂
++  let L₃ := L₂.map D u₃
++  obtain ⟨k₄, u₄, hc₄⟩ := FiniteData.exists_comp D hc L₃ hs₃ ht₃
++  let L₄ := L₃.map D u₄
++  have hs₄ := FiniteData.map_isSource D u₄ L₃ hs₃
++  have ht₄ := FiniteData.map_isTarget D u₄ L₃ ht₃
++  have hi₄ := FiniteData.map_isId D u₄ L₃ hi₃
++  exact ⟨k₄, ⟨{ toFiniteData := L₄
++                source := hs₄
++                target := ht₄
++                id := hi₄
++                comp := hc₄ }⟩⟩
++
++end FiniteData
++
++end CategoryTheory.Cat.FilteredColimitModel
++
++namespace CategoryTheory.Cat
++
++open CategoryTheory Limits FilteredColimitModel
++
++variable {J : Type v} [SmallCategory J] [IsFiltered J] {D : J ⥤ Cat.{v, v}}
++
++/-- Two functors out of a finite category that agree at a filtered colimit agree at a stage. -/
++lemma exists_stage_eq_of_finCategory {C : Type v} [SmallCategory C] [FinCategory C]
++    {c : Cocone D} (hc : IsColimit c) {j : J} (F₁ F₂ : Cat.of C ⟶ D.obj j)
++    (h : F₁ ≫ c.ι.app j = F₂ ≫ c.ι.app j) :
++    ∃ (k : J) (u : j ⟶ k), F₁ ≫ D.map u = F₂ ≫ D.map u := by
++  let _ : Finite (Cat.of C) := inferInstanceAs (Finite C)
++  let _ : Finite (TotalArrows (Cat.of C)) := inferInstanceAs (Finite (Σ X Y : C, (X ⟶ Y)))
++  have hobj : ∀ X, (c.ι.app j).toFunctor.obj (F₁.toFunctor.obj X) =
++      (c.ι.app j).toFunctor.obj (F₂.toFunctor.obj X) := by
++    intro X
++    exact congrArg (fun F : Cat.of C ⟶ c.pt ↦ F.toFunctor.obj X) h
++  obtain ⟨k₁, u₁, hu₁⟩ := exists_map_forall_obj_eq D hc
++    (fun X ↦ F₁.toFunctor.obj X) (fun X ↦ F₂.toFunctor.obj X) hobj
++  have harr : ∀ a, TotalArrows.map (c.ι.app k₁)
++      (TotalArrows.map (D.map u₁) (TotalArrows.map F₁ a)) =
++      TotalArrows.map (c.ι.app k₁) (TotalArrows.map (D.map u₁) (TotalArrows.map F₂ a)) := by
++    intro a
++    simp only [TotalArrows.map_map]
++    simpa only [TotalArrows.map_map, Category.assoc, c.w u₁] using
++      congrArg (fun F : Cat.of C ⟶ c.pt ↦ TotalArrows.map F a) h
++  obtain ⟨k₂, u₂, hu₂⟩ := exists_map_forall_arrow_eq D hc _ _ harr
++  refine ⟨k₂, u₁ ≫ u₂, ?_⟩
++  apply Cat.Hom.ext
++  refine Functor.hext (F := F₁.toFunctor ⋙ (D.map (u₁ ≫ u₂)).toFunctor)
++    (G := F₂.toFunctor ⋙ (D.map (u₁ ≫ u₂)).toFunctor) (fun X ↦ ?_) ?_
++  · simpa only [D.map_comp, Cat.Hom.comp_toFunctor, Functor.comp_obj] using
++      congrArg (D.map u₂).toFunctor.obj (hu₁ X)
++  · intro X Y f
++    apply hom_heq_of_totalArrows_eq
++    change TotalArrows.map (F₁ ≫ D.map (u₁ ≫ u₂)) ⟨X, Y, f⟩ =
++      TotalArrows.map (F₂ ≫ D.map (u₁ ≫ u₂)) ⟨X, Y, f⟩
++    simpa only [TotalArrows.map_map, Category.assoc, D.map_comp] using hu₂ ⟨X, Y, f⟩
++
++/-- A category with finitely many objects and finitely many morphisms is finitely
++presentable in `Cat`. -/
++theorem isFinitelyPresentable_of_finCategory (C : Type v) [SmallCategory C] [FinCategory C] :
++    IsFinitelyPresentable.{v} (Cat.of C) := by
++  apply IsCardinalPresentable.mk
++  intro J _ _ D c hc
++  let _ := isFiltered_of_isCardinalFiltered J Cardinal.aleph0
++  constructor
++  · intro G
++    let _ : FinCategory (Cat.of C) := inferInstanceAs (FinCategory C)
++    obtain ⟨k, ⟨P⟩⟩ := FiniteData.exists_presentation D hc G.toFunctor
++    refine ⟨k, P.functor.toCatHom, ?_⟩
++    exact P.functor_comp_cocone
++  · intro j F₁ F₂ h
++    exact exists_stage_eq_of_finCategory hc F₁ F₂ h
++
++end CategoryTheory.Cat
+diff --git a/TauCeti/CategoryTheory/Category/Cat/Presentable.lean b/TauCeti/CategoryTheory/Category/Cat/Presentable.lean
+new file mode 100644
+index 0000000000..2abe1bb263
+--- /dev/null
++++ b/TauCeti/CategoryTheory/Category/Cat/Presentable.lean
+@@ -0,0 +1,263 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.CategoryTheory.Category.Cat.FinitePresentable
++public import Mathlib.AlgebraicTopology.SimplicialSet.CoherentIso
++public import Mathlib.CategoryTheory.Presentable.StrongGenerator
++
++import Mathlib.CategoryTheory.IsoCat
++
++/-!
++# `Cat` is locally finitely presentable
++
++The arrow category is a strong generator of `Cat`. Together with the direct
++finite-presentation theorem, this proves local finite presentability at `ℵ₀`.
++We also give explicit witnesses for the six finite categories used by the
++canonical model structure.
++-/
++
++@[expose] public section
++
++noncomputable section
++
++universe v
++
++namespace CategoryTheory.Cat
++
++open CategoryTheory Limits FilteredColimitModel
++
++/-- The arrow category `[1]`, in the universe of the ambient `Cat`. -/
++abbrev arrowCat : Cat.{v, v} := Cat.of (ULift.{v} (Fin 2))
++
++/-- The nonidentity arrow of `[1]`. -/
++def arrowHom : _root_.ULift.up.{v, 0} (0 : Fin 2) ⟶ _root_.ULift.up.{v, 0} (1 : Fin 2) :=
++  homOfLE (show (0 : Fin 2) ≤ 1 by decide)
++
++/-- Eliminate the two objects of the lifted arrow category. -/
++def arrowObjRec {motive : ULift.{v} (Fin 2) → Sort*}
++    (zero : motive (_root_.ULift.up.{v, 0} (0 : Fin 2)))
++    (one : motive (_root_.ULift.up.{v, 0} (1 : Fin 2))) :
++    ∀ x, motive x
++  | ⟨0⟩ => zero
++  | ⟨1⟩ => one
++
++/-- The functor determined by an arrow of `C`. -/
++def arrowCatDown : ULift.{v} (Fin 2) ⥤ Fin 2 where
++  obj X := _root_.ULift.down X
++  map f := homOfLE f.down.down
++
++/-- The functor determined by an arrow of `C`. -/
++def arrowFunctor {C : Cat.{v, v}} {X Y : C} (f : X ⟶ Y) : arrowCat.{v} ⥤ C :=
++  arrowCatDown ⋙ ComposableArrows.mk₁ f
++
++@[simp] lemma arrowFunctor_map {C : Cat.{v, v}} {X Y : C} (f : X ⟶ Y) :
++    (arrowFunctor f).map arrowHom = f := rfl
++
++@[simp] lemma arrowFunctor_obj_zero {C : Cat.{v, v}} {X Y : C} (f : X ⟶ Y) :
++    (arrowFunctor f).obj (_root_.ULift.up.{v, 0} (0 : Fin 2)) = X := rfl
++
++@[simp] lemma arrowFunctor_obj_one {C : Cat.{v, v}} {X Y : C} (f : X ⟶ Y) :
++    (arrowFunctor f).obj (_root_.ULift.up.{v, 0} (1 : Fin 2)) = Y := rfl
++
++/-- The unique object of the point. -/
++def pointObj : Discrete (ULift.{v} PUnit.{v + 1}) :=
++  Discrete.mk (_root_.ULift.up.{v, v} (PUnit.unit : PUnit.{v + 1}))
++
++/-- Functors out of the point used to detect object equality. -/
++def pointFunctor {C : Cat.{v, v}} (X : C) : Cat.of (Discrete (ULift.{v} PUnit.{v + 1})) ⥤ C :=
++  (Functor.const _).obj X
++
++@[simp] lemma arrowFunctor_comp {X Y : Cat.{v, v}} (i : X ⟶ Y) {A B : X} (f : A ⟶ B) :
++    (arrowFunctor f).toCatHom ≫ i = (arrowFunctor (i.toFunctor.map f)).toCatHom := by
++  apply Cat.Hom.ext
++  refine Functor.hext (fun x ↦ by
++    change ULift.{v} (Fin 2) at x
++    induction x using arrowObjRec <;> rfl) ?_
++  intro x y a
++  change ULift.{v} (Fin 2) at x
++  change ULift.{v} (Fin 2) at y
++  induction x using arrowObjRec <;> induction y using arrowObjRec <;> cases a
++  · rename_i down
++    have h : down.down = (show (0 : Fin 2) ≤ 0 from le_rfl) := Subsingleton.elim _ _
++    cases h
++    apply heq_of_eq
++    change i.toFunctor.map (𝟙 A) = 𝟙 (i.toFunctor.obj A)
++    simp
++  · rfl
++  · rename_i down
++    have h := down.down
++    simp at h
++  · rename_i down
++    have h : down.down = (show (_root_.ULift.up.{v, 0} (1 : Fin 2)) ≤
++      _root_.ULift.up.{v, 0} (1 : Fin 2) from le_rfl) := Subsingleton.elim _ _
++    cases h
++    apply heq_of_eq
++    change i.toFunctor.map (𝟙 B) = 𝟙 (i.toFunctor.obj B)
++    simp
++
++@[simp] lemma pointFunctor_comp {X Y : Cat.{v, v}} (i : X ⟶ Y) (A : X) :
++    (pointFunctor A).toCatHom ≫ i = (pointFunctor (i.toFunctor.obj A)).toCatHom := by
++  apply Cat.Hom.ext
++  change (pointFunctor A) ⋙ i.toFunctor = pointFunctor (i.toFunctor.obj A)
++  refine Functor.hext (fun _ ↦ rfl) ?_
++  intro x y f
++  change Discrete (ULift.{v} PUnit.{v + 1}) at x
++  change Discrete (ULift.{v} PUnit.{v + 1}) at y
++  cases f
++  rename_i down
++  cases down
++  apply heq_of_eq
++  cat_disch
++
++/-- The arrow category separates functors. -/
++lemma arrow_isSeparating : (ObjectProperty.singleton arrowCat.{v}).IsSeparating := by
++  intro X Y F G h
++  apply Cat.Hom.ext
++  have hobj : ∀ A, F.toFunctor.obj A = G.toFunctor.obj A := by
++    intro A
++    have hh := h arrowCat (by simp) (arrowFunctor (𝟙 A)).toCatHom
++    exact Functor.congr_obj (congrArg Cat.Hom.toFunctor hh) (_root_.ULift.up.{v, 0} (0 : Fin 2))
++  refine Functor.hext hobj ?_
++  intro A B f
++  have hh := h arrowCat (by simp) (arrowFunctor f).toCatHom
++  exact congr_arg_heq (fun K : arrowCat ⟶ Y ↦ K.toFunctor.map arrowHom) hh
++
++private lemma arrow_obj_injective_of_mono {X Y : Cat.{v, v}} (i : X ⟶ Y) [Mono i] :
++    Function.Injective i.toFunctor.obj := by
++  intro A B hAB
++  have hp : (pointFunctor (i.toFunctor.obj A)).toCatHom =
++      (pointFunctor (i.toFunctor.obj B)).toCatHom := by rw [hAB]
++  rw [← pointFunctor_comp i A, ← pointFunctor_comp i B] at hp
++  have hp' := (cancel_mono i).1 hp
++  exact Functor.congr_obj (congrArg Cat.Hom.toFunctor hp') pointObj
++
++private lemma arrow_faithful_of_mono {X Y : Cat.{v, v}} (i : X ⟶ Y) [Mono i] :
++    i.toFunctor.Faithful where
++  map_injective := by
++    intro A B f g hfg
++    have heq : (arrowFunctor (i.toFunctor.map f)).toCatHom =
++        (arrowFunctor (i.toFunctor.map g)).toCatHom := by rw [hfg]
++    rw [← arrowFunctor_comp i f, ← arrowFunctor_comp i g] at heq
++    have heq' := (cancel_mono i).1 heq
++    have heq0 : arrowFunctor f = arrowFunctor g := congrArg Cat.Hom.toFunctor heq'
++    have heq'' : HEq ((arrowFunctor f).map arrowHom) ((arrowFunctor g).map arrowHom) :=
++      congr_arg_heq (fun K : arrowCat.{v} ⥤ X ↦ K.map arrowHom) heq0
++    simpa using heq''
++
++private lemma arrow_obj_surjective {X Y : Cat.{v, v}} (i : X ⟶ Y)
++    (hfactor : ∀ {A B : Y} (f : A ⟶ B), ∃ H : arrowCat.{v} ⟶ X,
++      H ≫ i = (arrowFunctor f).toCatHom) : Function.Surjective i.toFunctor.obj := by
++  intro B
++  obtain ⟨H, hH⟩ := hfactor (𝟙 B)
++  refine ⟨H.toFunctor.obj (_root_.ULift.up.{v, 0} (0 : Fin 2)), ?_⟩
++  exact Functor.congr_obj (congrArg Cat.Hom.toFunctor hH)
++    (_root_.ULift.up.{v, 0} (0 : Fin 2))
++
++private lemma arrow_full {X Y : Cat.{v, v}} (i : X ⟶ Y)
++    (hfactor : ∀ {A B : Y} (f : A ⟶ B), ∃ H : arrowCat.{v} ⟶ X,
++      H ≫ i = (arrowFunctor f).toCatHom)
++    (object_injective : Function.Injective i.toFunctor.obj) : i.toFunctor.Full where
++  map_surjective := by
++    intro A B f
++    obtain ⟨H, hH⟩ := hfactor f
++    have h0 : H.toFunctor.obj (_root_.ULift.up.{v, 0} (0 : Fin 2)) = A :=
++      object_injective (congrArg (fun K : arrowCat ⟶ Y ↦
++        K.toFunctor.obj (_root_.ULift.up.{v, 0} (0 : Fin 2))) hH)
++    have h1 : H.toFunctor.obj (_root_.ULift.up.{v, 0} (1 : Fin 2)) = B :=
++      object_injective (congrArg (fun K : arrowCat ⟶ Y ↦
++        K.toFunctor.obj (_root_.ULift.up.{v, 0} (1 : Fin 2))) hH)
++    let a : TotalArrows arrowCat := ⟨_root_.ULift.up.{v, 0} (0 : Fin 2),
++      _root_.ULift.up.{v, 0} (1 : Fin 2), arrowHom⟩
++    let g := eqToHom h0.symm ≫ H.toFunctor.map arrowHom ≫ eqToHom h1
++    refine ⟨g, ?_⟩
++    apply totalArrows_hom_ext
++    simp only [g, Functor.map_comp, eqToHom_map]
++    calc
++      _ = TotalArrows.map (H ≫ i) a :=
++        totalArrows_eq_transport (TotalArrows.map (H ≫ i) a)
++          (congrArg i.toFunctor.obj h0) (congrArg i.toFunctor.obj h1)
++      _ = TotalArrows.map (arrowFunctor f).toCatHom a :=
++        congrArg (fun K : arrowCat ⟶ Y ↦ TotalArrows.map K a) hH
++      _ = _ := rfl
++
++/-- A monomorphism through which every arrow factors is an isomorphism. -/
++lemma arrow_isIso_of_mono {X Y : Cat.{v, v}} (i : X ⟶ Y) [Mono i]
++    (hi : ∀ (G : Cat.{v, v}) (_ : ObjectProperty.singleton arrowCat.{v} G),
++      Function.Surjective (fun (f : G ⟶ X) ↦ f ≫ i)) : IsIso i := by
++  have hfactor : ∀ {A B : Y} (f : A ⟶ B), ∃ H : arrowCat.{v} ⟶ X,
++      H ≫ i = (arrowFunctor f).toCatHom := by
++    intro A B f
++    exact hi arrowCat (by simp) (arrowFunctor f).toCatHom
++  have object_injective := arrow_obj_injective_of_mono i
++  have object_surjective := arrow_obj_surjective i hfactor
++  let _ : i.toFunctor.Faithful := arrow_faithful_of_mono i
++  let _ : i.toFunctor.Full := arrow_full i hfactor object_injective
++  let _ : i.toFunctor.IsIso := { bijective_obj := ⟨object_injective, object_surjective⟩ }
++  let e : X ≅ Y :=
++    { hom := i
++      inv := i.toFunctor.strictInv.toCatHom
++      hom_inv_id := Cat.Hom.ext i.toFunctor.asIsomorphism.unit_eq.symm
++      inv_hom_id := Cat.Hom.ext i.toFunctor.asIsomorphism.counit_eq }
++  exact e.isIso_hom
++
++/-- The arrow category is a strong generator of `Cat`. -/
++lemma arrow_isStrongGenerator : (ObjectProperty.singleton arrowCat.{v}).IsStrongGenerator := by
++  rw [ObjectProperty.isStrongGenerator_iff]
++  exact ⟨arrow_isSeparating, fun X Y i _ hi ↦ arrow_isIso_of_mono i hi⟩
++
++/-- `Cat` is locally small in its own universe. -/
++instance : LocallySmall.{v} Cat.{v, v} where
++  hom_small _C _D := small_of_injective (f := Cat.Hom.toFunctor)
++    (fun _ _ h ↦ Cat.Hom.ext h)
++
++/-- `Cat` is locally finitely presentable at the finite cardinal. -/
++instance : IsLocallyFinitelyPresentable.{v} Cat.{v, v} := by
++  change IsCardinalLocallyPresentable Cat.{v, v} Cardinal.aleph0
++  rw [IsCardinalLocallyPresentable.iff_exists_isStrongGenerator]
++  refine ⟨.singleton arrowCat, inferInstance, arrow_isStrongGenerator, ?_⟩
++  simp only [ObjectProperty.singleton_le_iff, isCardinalPresentable_iff]
++  exact isFinitelyPresentable_of_finCategory (ULift.{v} (Fin 2))
++
++/-- The empty category. -/
++abbrev emptyCat : Cat.{v, v} := Cat.of (ULiftHom.{v} (ULift.{v} PEmpty))
++
++/-- The point. -/
++abbrev pointCat : Cat.{v, v} := Cat.of (Discrete (ULift.{v} PUnit.{v + 1}))
++
++/-- The two-point discrete category. -/
++abbrev twoPointDiscreteCat : Cat.{v, v} := Cat.of (ULiftHom.{v} (ULift.{v} (Discrete Bool)))
++
++/-- The parallel pair. -/
++abbrev parallelPairCat : Cat.{v, v} := Cat.of (ULiftHom.{v} (ULift.{v} WalkingParallelPair))
++
++/-- The walking isomorphism is a finite category. -/
++instance : FinCategory WalkingIso where
++  fintypeObj := Fintype.ofEquiv Bool WalkingIso.equivBool.symm
++  fintypeHom _ _ := Fintype.ofFinite _
++
++/-- The category with two objects and one isomorphism between them. -/
++abbrev walkingIsoCat : Cat.{v, v} := Cat.of (ULiftHom.{v} (ULift.{v} WalkingIso))
++
++instance : IsFinitelyPresentable.{v} emptyCat.{v} :=
++  isFinitelyPresentable_of_finCategory _
++
++instance : IsFinitelyPresentable.{v} pointCat.{v} :=
++  isFinitelyPresentable_of_finCategory _
++
++instance : IsFinitelyPresentable.{v} twoPointDiscreteCat.{v} :=
++  isFinitelyPresentable_of_finCategory _
++
++instance : IsFinitelyPresentable.{v} arrowCat.{v} :=
++  isFinitelyPresentable_of_finCategory _
++
++instance : IsFinitelyPresentable.{v} parallelPairCat.{v} :=
++  isFinitelyPresentable_of_finCategory _
++
++instance : IsFinitelyPresentable.{v} walkingIsoCat.{v} :=
++  isFinitelyPresentable_of_finCategory _
++
++end CategoryTheory.Cat
+-- 
+2.53.0
+
+
+From 801daea8a9e4da328f4f63b380de97ef158b88b4 Mon Sep 17 00:00:00 2001
+From: K3S0WA <40498367+K3S0WA@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 03:13:19 +0000
+Subject: [PATCH 2/2] style: name walking isomorphism finiteness instance
+
+---
+ TauCeti/CategoryTheory/Category/Cat/Presentable.lean | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/TauCeti/CategoryTheory/Category/Cat/Presentable.lean b/TauCeti/CategoryTheory/Category/Cat/Presentable.lean
+index 2abe1bb263..d343f81381 100644
+--- a/TauCeti/CategoryTheory/Category/Cat/Presentable.lean
++++ b/TauCeti/CategoryTheory/Category/Cat/Presentable.lean
+@@ -235,7 +235,7 @@ abbrev twoPointDiscreteCat : Cat.{v, v} := Cat.of (ULiftHom.{v} (ULift.{v} (Disc
+ abbrev parallelPairCat : Cat.{v, v} := Cat.of (ULiftHom.{v} (ULift.{v} WalkingParallelPair))
+ 
+ /-- The walking isomorphism is a finite category. -/
+-instance : FinCategory WalkingIso where
++instance finCategoryWalkingIso : FinCategory WalkingIso where
+   fintypeObj := Fintype.ofEquiv Bool WalkingIso.equivBool.symm
+   fintypeHom _ _ := Fintype.ofFinite _
+ 
+-- 
+2.53.0
+

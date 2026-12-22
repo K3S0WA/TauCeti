@@ -1,0 +1,16 @@
+2026-12-22T03:02:13Z
+Before removing completed MC §3.3.1 full build for Cat verification:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  218G   29G  89% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+59G	../verify-properness-alt/.lake/build
+3.8G	../verify-cat-presentability/.lake/build
+100e5c67eee68506f23174b208cdd35215609b21b894d7553680e9be5e3fc7a5  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.3.1-b-full-artifacts/Proper.ilean
+15bb8c645700fbc45a0929b7818256313bea2850f01171ff7d1cc29dd1ccb34e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.3.1-b-full-artifacts/Proper.ir
+4550087bba4a8973b7743b23e711e1edd07587958f9560253898b536f7f5f143  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.3.1-b-full-artifacts/Proper.ir.sig
+5d8cb61e2db11e85bb0c4d703b2c89f6b731e680ba68c5740a2bdedf5f48ab96  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.3.1-b-full-artifacts/Proper.olean
+f82783c795b1b2854c27706900d198993cf856b97499d1f1f19807675ca0138c  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.3.1-b-full-artifacts/Proper.olean.private
+7c66b1cc3211e2b53da52aa886acfa9d991c2a58960371e881193c6b32ceed4a  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-3.3.1-b-full-artifacts/Proper.olean.server
+After cleanup; source, branch, valid receipt and all six target artifact parts remain:
+## al/properness-over-under
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  162G   84G  67% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
