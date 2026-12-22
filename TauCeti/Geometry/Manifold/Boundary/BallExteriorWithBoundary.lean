@@ -508,23 +508,28 @@ private theorem coe_ballExteriorAmbientBoundaryPoint (hφ : IsOpenEmbedding φ)
 /-- A round-sphere point, viewed in the intrinsic boundary of the exterior. -/
 private def ballExteriorRadialBoundaryPoint {k : WithTop ℕ∞} [IsManifold (𝓡∂ (n + 1)) k X]
     (hφ : IsOpenEmbedding φ) (hφi : range φ ⊆ (𝓡∂ (n + 1)).interior X)
-    (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡∂ (n + 1)) k φ) (hk : k ≤ ∞) (hr : 0 < r) :
+    (_hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡∂ (n + 1)) k φ) (_hk : k ≤ ∞) (hr : 0 < r) :
     letI := ballExteriorWithBoundaryChartedSpace hφ hφi hr
     sphere (0 : E) 1 → (𝓡∂ (n + 1)).boundary (ballExterior φ r) := by
   let := ballExteriorWithBoundaryChartedSpace hφ hφi hr
   intro u
-  let z : piece hφ hφi r true :=
-    ((isOpenEmbedding_interiorLift hφ hφi).ballExteriorSphereDiffeomorph
-      (isLocalDiffeomorph_interiorLift hφ hφi hφd) hk hr u :
-      ballExterior (interiorLift φ hφi) r)
+  let hb := (isOpenEmbedding_interiorLift hφ hφi).isBicollar_sphereBicollar hr
+  let : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
+  let z : piece hφ hφi r true := (hb.sideBoundaryPoint (n := n)
+    (preimage_sphereBicollar_ballExterior
+      (isOpenEmbedding_interiorLift hφ hφi).injective hr)
+    ((isOpenEmbedding_interiorLift hφ hφi).isOpen_ballExterior_sdiff_range hr) u :
+    ballExterior (interiorLift φ hφi) r)
   refine ⟨pieceMap hφ hφi r true z, ?_⟩
   rw [boundary_ballExteriorWithBoundaryChartedSpace (k := k) hφ hφi hr]
   refine Or.inr ⟨r • (u : E), ?_, ?_⟩
   · rw [mem_sphere_zero_iff_norm, norm_smul, norm_eq_of_mem_sphere u, mul_one,
       Real.norm_of_nonneg hr.le]
   · exact congrArg (fun w : (𝓡∂ (n + 1)).interior X ↦ (w : X))
-      ((isOpenEmbedding_interiorLift hφ hφi).coe_ballExteriorSphereDiffeomorph
-        (isLocalDiffeomorph_interiorLift hφ hφi hφd) hk hr u).symm
+      (hb.coe_sideBoundaryPoint (n := n)
+        (preimage_sphereBicollar_ballExterior
+          (isOpenEmbedding_interiorLift hφ hφi).injective hr)
+        ((isOpenEmbedding_interiorLift hφ hφi).isOpen_ballExterior_sdiff_range hr) u).symm
 
 @[simp]
 private theorem coe_ballExteriorRadialBoundaryPoint {k : WithTop ℕ∞} [IsManifold (𝓡∂ (n + 1)) k X]
@@ -532,13 +537,17 @@ private theorem coe_ballExteriorRadialBoundaryPoint {k : WithTop ℕ∞} [IsMani
     (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡∂ (n + 1)) k φ) (hk : k ≤ ∞) (hr : 0 < r)
     (u : sphere (0 : E) 1) :
     (ballExteriorRadialBoundaryPoint hφ hφi hφd hk hr u : X) = φ (r • (u : E)) := by
-  unfold ballExteriorRadialBoundaryPoint
-  dsimp only
-  change ((isOpenEmbedding_interiorLift hφ hφi).ballExteriorSphereDiffeomorph
-    (isLocalDiffeomorph_interiorLift hφ hφi hφd) hk hr u : X) = φ (r • (u : E))
+  let hb := (isOpenEmbedding_interiorLift hφ hφi).isBicollar_sphereBicollar hr
+  let : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
+  change (hb.sideBoundaryPoint (n := n)
+    (preimage_sphereBicollar_ballExterior
+      (isOpenEmbedding_interiorLift hφ hφi).injective hr)
+    ((isOpenEmbedding_interiorLift hφ hφi).isOpen_ballExterior_sdiff_range hr) u : X) = _
   exact congrArg (fun w : (𝓡∂ (n + 1)).interior X ↦ (w : X))
-    ((isOpenEmbedding_interiorLift hφ hφi).coe_ballExteriorSphereDiffeomorph
-      (isLocalDiffeomorph_interiorLift hφ hφi hφd) hk hr u)
+    (hb.coe_sideBoundaryPoint (n := n)
+        (preimage_sphereBicollar_ballExterior
+          (isOpenEmbedding_interiorLift hφ hφi).injective hr)
+        ((isOpenEmbedding_interiorLift hφ hφi).isOpen_ballExterior_sdiff_range hr) u)
 
 /-- The two canonical maps from the ambient boundary and round sphere into the exterior boundary. -/
 private def ballExteriorBoundarySumMap {k : WithTop ℕ∞} [IsManifold (𝓡∂ (n + 1)) k X]
@@ -586,8 +595,7 @@ private theorem surjective_ballExteriorBoundarySumMap {k : WithTop ℕ∞}
     letI := ballExteriorWithBoundaryChartedSpace hφ hφi hr
     Function.Surjective (ballExteriorBoundarySumMap hφ hφi hφd hk hr) := by
   let := ballExteriorWithBoundaryChartedSpace hφ hφi hr
-  let F := (isOpenEmbedding_interiorLift hφ hφi).ballExteriorSphereDiffeomorph
-    (isLocalDiffeomorph_interiorLift hφ hφi hφd) hk hr
+  let : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
   let : ChartedSpace (EuclideanHalfSpace (n + 1)) (ballExterior (interiorLift φ hφi) r) :=
     (isOpenEmbedding_interiorLift hφ hφi).ballExteriorChartedSpace hr
   intro q
@@ -613,18 +621,19 @@ private theorem surjective_ballExteriorBoundarySumMap {k : WithTop ℕ∞}
         rw [(isOpenEmbedding_interiorLift hφ hφi).boundary_ballExteriorChartedSpace
           (n := n) hr]
         exact ⟨v, hv, Subtype.ext hvx⟩⟩
-    obtain ⟨u, hu⟩ := F.surjective y
+    have hy : (y : ballExterior (interiorLift φ hφi) r) ∈ Subtype.val ⁻¹'
+        (interiorLift φ hφi '' sphere 0 r) := by
+      rw [← (isOpenEmbedding_interiorLift hφ hφi).boundary_ballExteriorChartedSpace
+        (n := n) hr]
+      exact y.property
+    rw [← range_smul_coe_sphere hr, ← range_comp'] at hy
+    obtain ⟨u, hu⟩ := hy
     refine ⟨Sum.inr u, ?_⟩
     apply Subtype.ext
     apply Subtype.ext
     simp only [ballExteriorBoundarySumMap, Sum.elim_inr]
     rw [coe_ballExteriorRadialBoundaryPoint]
-    have hu' := congrArg (fun z : (𝓡∂ (n + 1)).boundary
-      (ballExterior (interiorLift φ hφi) r) ↦ z.val.val.val) hu
-    have hs := congrArg (fun w : (𝓡∂ (n + 1)).interior X ↦ (w : X))
-      ((isOpenEmbedding_interiorLift hφ hφi).coe_ballExteriorSphereDiffeomorph
-        (isLocalDiffeomorph_interiorLift hφ hφi hφd) hk hr u)
-    exact hs.symm.trans hu'
+    exact congrArg (fun w : (𝓡∂ (n + 1)).interior X ↦ (w : X)) hu
 
 private theorem bijective_ballExteriorBoundarySumMap {k : WithTop ℕ∞}
     [IsManifold (𝓡∂ (n + 1)) k X] (hφ : IsOpenEmbedding φ)
@@ -657,10 +666,19 @@ private theorem contMDiff_ballExteriorBoundarySumMap {k : WithTop ℕ∞}
         TauCeti.contMDiff_subtypeVal_boundary
     exact (contMDiff_pieceMap hφ hφi hφd hk hr false).comp ha
   · apply TauCeti.contMDiff_iff_comp_subtypeVal_boundary.2
-    let F := (isOpenEmbedding_interiorLift hφ hφi).ballExteriorSphereDiffeomorph
-      (isLocalDiffeomorph_interiorLift hφ hφi hφd) hk hr
+    let hb := (isOpenEmbedding_interiorLift hφ hφi).isBicollar_sphereBicollar hr
+    let : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
+    let : ChartedSpace (EuclideanHalfSpace (n + 1)) (ballExterior (interiorLift φ hφi) r) :=
+      (isOpenEmbedding_interiorLift hφ hφi).ballExteriorChartedSpace hr
+    have hs : IsLocalDiffeomorph (𝓡 n) (𝓡 n) k (hb.sideBoundaryPoint (n := n)
+        (preimage_sphereBicollar_ballExterior
+          (isOpenEmbedding_interiorLift hφ hφi).injective hr)
+        ((isOpenEmbedding_interiorLift hφ hφi).isOpen_ballExterior_sdiff_range hr)) := fun u ↦
+      hb.isLocalDiffeomorphAt_sideBoundaryPoint
+        (isLocalDiffeomorph_sphereBicollar
+          (isLocalDiffeomorph_interiorLift hφ hφi hφd) hk hr.ne') _ _ u
     exact (contMDiff_pieceMap hφ hφi hφd hk hr true).comp
-      (TauCeti.contMDiff_subtypeVal_boundary.comp F.contMDiff)
+      (TauCeti.contMDiff_subtypeVal_boundary.comp hs.contMDiff)
 
 
 def boundarySumInverse {k : WithTop ℕ∞} [IsManifold (𝓡∂ (n + 1)) k X]
@@ -768,22 +786,27 @@ theorem boundarySumInverse_eq_ambient {k : WithTop ℕ∞} [IsManifold (𝓡∂ 
 
 def radialSection {k : WithTop ℕ∞} [IsManifold (𝓡∂ (n + 1)) k X]
     (hφ : IsOpenEmbedding φ) (hφi : range φ ⊆ (𝓡∂ (n + 1)).interior X)
-    (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡∂ (n + 1)) k φ) (hk : k ≤ ∞) (hr : 0 < r)
+    (_hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡∂ (n + 1)) k φ) (_hk : k ≤ ∞) (hr : 0 < r)
     (u : sphere (0 : E) 1) :
     letI := ballExteriorWithBoundaryChartedSpace hφ hφi hr
     boundaryPiece hφ hφi hr true → sphere (0 : E) 1 := by
   let := ballExteriorWithBoundaryChartedSpace hφ hφi hr
-  let F := (isOpenEmbedding_interiorLift hφ hφi).ballExteriorSphereDiffeomorph
-    (isLocalDiffeomorph_interiorLift hφ hφi hφd) hk hr
+  let hb := (isOpenEmbedding_interiorLift hφ hφi).isBicollar_sphereBicollar hr
+  let : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
+  let s := hb.sideBoundaryPoint (n := n)
+    (preimage_sphereBicollar_ballExterior
+      (isOpenEmbedding_interiorLift hφ hφi).injective hr)
+    ((isOpenEmbedding_interiorLift hφ hφi).isOpen_ballExterior_sdiff_range hr)
   let : ∀ j, ChartedSpace (EuclideanHalfSpace (n + 1)) (piece hφ hφi r j) :=
     pieceChartedSpace hφ hφi hr
   let : ChartedSpace (EuclideanHalfSpace (n + 1)) (ballExterior (interiorLift φ hφi) r) :=
     (isOpenEmbedding_interiorLift hφ hφi).ballExteriorChartedSpace hr
+  letI : Nonempty (sphere (0 : E) 1) := ⟨u⟩
   letI : Nonempty (piece hφ hφi r true) :=
-    ⟨(F u : ballExterior (interiorLift φ hφi) r)⟩
+    ⟨(s u : ballExterior (interiorLift φ hφi) r)⟩
   intro q
   let z := ((isOpenEmbedding_pieceMap hφ hφi r true).toOpenPartialHomeomorph _).symm q.val.val
-  exact F.symm ⟨z, isBoundaryPoint_piece_of_mem_range hφ hφi hr q q.property⟩
+  exact Function.invFunOn s univ ⟨z, isBoundaryPoint_piece_of_mem_range hφ hφi hr q q.property⟩
 
 private theorem contMDiff_radialSection {k : WithTop ℕ∞} [IsManifold (𝓡∂ (n + 1)) k X]
     (hφ : IsOpenEmbedding φ) (hφi : range φ ⊆ (𝓡∂ (n + 1)).interior X)
@@ -792,16 +815,40 @@ private theorem contMDiff_radialSection {k : WithTop ℕ∞} [IsManifold (𝓡�
     letI := ballExteriorWithBoundaryChartedSpace hφ hφi hr
     ContMDiff (𝓡 n) (𝓡 n) k (radialSection hφ hφi hφd hk hr u) := by
   let := ballExteriorWithBoundaryChartedSpace hφ hφi hr
-  let F := (isOpenEmbedding_interiorLift hφ hφi).ballExteriorSphereDiffeomorph
-    (isLocalDiffeomorph_interiorLift hφ hφi hφd) hk hr
+  let hb := (isOpenEmbedding_interiorLift hφ hφi).isBicollar_sphereBicollar hr
+  let : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
+  let hC := preimage_sphereBicollar_ballExterior
+    (isOpenEmbedding_interiorLift hφ hφi).injective hr
+  let hCo := (isOpenEmbedding_interiorLift hφ hφi).isOpen_ballExterior_sdiff_range hr
+  let s := hb.sideBoundaryPoint (n := n) hC hCo
   let : ∀ j, ChartedSpace (EuclideanHalfSpace (n + 1)) (piece hφ hφi r j) :=
     pieceChartedSpace hφ hφi hr
   let : ∀ j, IsManifold (𝓡∂ (n + 1)) k (piece hφ hφi r j) :=
     pieceIsManifold hφ hφi hφd hk hr
   let : ChartedSpace (EuclideanHalfSpace (n + 1)) (ballExterior (interiorLift φ hφi) r) :=
     (isOpenEmbedding_interiorLift hφ hφi).ballExteriorChartedSpace hr
-  let : Nonempty (piece hφ hφi r true) :=
-    ⟨(F u : ballExterior (interiorLift φ hφi) r)⟩
+  let : Nonempty (sphere (0 : E) 1) := ⟨u⟩
+  let : Nonempty (piece hφ hφi r true) := ⟨(s u : ballExterior (interiorLift φ hφi) r)⟩
+  have hbij : Function.Bijective s := by
+    refine ⟨?_, ?_⟩
+    · intro v w h
+      refine Subtype.ext (smul_right_injective E hr.ne' (hφ.injective ?_))
+      exact congrArg (fun q : (𝓡∂ (n + 1)).boundary
+        (ballExterior (interiorLift φ hφi) r) ↦ q.val.val.val) h
+    · intro y
+      have hy : (y : ballExterior (interiorLift φ hφi) r) ∈ Subtype.val ⁻¹'
+          range (fun v : sphere (0 : E) 1 ↦ interiorLift φ hφi (r • (v : E))) := by
+        rw [← hb.boundary_sideChartedSpace (n := n) hC hCo]
+        exact y.property
+      obtain ⟨v, hv⟩ := hy
+      exact ⟨v, Subtype.ext (Subtype.ext hv)⟩
+  have hloc : IsLocalDiffeomorph (𝓡 n) (𝓡 n) k s := fun v ↦
+    hb.isLocalDiffeomorphAt_sideBoundaryPoint
+      (isLocalDiffeomorph_sphereBicollar
+        (isLocalDiffeomorph_interiorLift hφ hφi hφd) hk hr.ne') _ _ v
+  have hinv : ContMDiff (𝓡 n) (𝓡 n) k (Function.invFunOn s univ) := by
+    simpa only [image_univ, hbij.surjective.range_eq, contMDiffOn_univ] using
+      (hloc.isLocalDiffeomorphOn univ).contMDiffOn_invFunOn isOpen_univ hbij.injective.injOn
   have hT : ContMDiff (𝓡 n) (𝓡∂ (n + 1)) k
       (fun q : boundaryPiece hφ hφi hr true ↦
         ((isOpenEmbedding_pieceMap hφ hφi r true).toOpenPartialHomeomorph _).symm q.val.val) :=
@@ -809,7 +856,7 @@ private theorem contMDiff_radialSection {k : WithTop ℕ∞} [IsManifold (𝓡�
       (exists_pieceMap hφ hφi r) (pieceDeck hφ hφi hφd hr) true).comp_contMDiff
         (TauCeti.contMDiff_subtypeVal_boundary.comp contMDiff_subtypeVal) (fun q ↦ q.property)
   simpa only [radialSection, Function.comp_def] using
-    F.symm.contMDiff.comp (TauCeti.contMDiff_iff_comp_subtypeVal_boundary.2 hT)
+    hinv.comp (TauCeti.contMDiff_iff_comp_subtypeVal_boundary.2 hT)
 
 theorem boundarySumInverse_eq_radial {k : WithTop ℕ∞} [IsManifold (𝓡∂ (n + 1)) k X]
     (hφ : IsOpenEmbedding φ) (hφi : range φ ⊆ (𝓡∂ (n + 1)).interior X)
@@ -818,10 +865,15 @@ theorem boundarySumInverse_eq_radial {k : WithTop ℕ∞} [IsManifold (𝓡∂ (
     letI := ballExteriorWithBoundaryChartedSpace hφ hφi hr
     boundarySumInverse hφ hφi hφd hk hr q = Sum.inr (radialSection hφ hφi hφd hk hr u q) := by
   let := ballExteriorWithBoundaryChartedSpace hφ hφi hr
-  let F := (isOpenEmbedding_interiorLift hφ hφi).ballExteriorSphereDiffeomorph
-    (isLocalDiffeomorph_interiorLift hφ hφi hφd) hk hr
+  let hb := (isOpenEmbedding_interiorLift hφ hφi).isBicollar_sphereBicollar hr
+  let : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
+  let s := hb.sideBoundaryPoint (n := n)
+    (preimage_sphereBicollar_ballExterior
+      (isOpenEmbedding_interiorLift hφ hφi).injective hr)
+    ((isOpenEmbedding_interiorLift hφ hφi).isOpen_ballExterior_sdiff_range hr)
+  let : Nonempty (sphere (0 : E) 1) := ⟨u⟩
   let : Nonempty (piece hφ hφi r true) :=
-    ⟨(F u : ballExterior (interiorLift φ hφi) r)⟩
+    ⟨(s u : ballExterior (interiorLift φ hφi) r)⟩
   let : ChartedSpace (EuclideanHalfSpace (n + 1)) (ballExterior (interiorLift φ hφi) r) :=
     (isOpenEmbedding_interiorLift hφ hφi).ballExteriorChartedSpace hr
   apply (bijective_ballExteriorBoundarySumMap hφ hφi hφd hk hr).injective
@@ -834,12 +886,20 @@ theorem boundarySumInverse_eq_radial {k : WithTop ℕ∞} [IsManifold (𝓡∂ (
       apply Subtype.ext
       let z := ((isOpenEmbedding_pieceMap hφ hφi r true).toOpenPartialHomeomorph _).symm q.val.val
       have hz := isBoundaryPoint_piece_of_mem_range hφ hφi hr q q.property
+      obtain ⟨v, hv⟩ : ∃ v, s v = ⟨z, hz⟩ := by
+        have hz' : z ∈ (𝓡∂ (n + 1)).boundary (ballExterior (interiorLift φ hφi) r) := hz
+        rw [hb.boundary_sideChartedSpace (n := n)
+          (preimage_sphereBicollar_ballExterior
+            (isOpenEmbedding_interiorLift hφ hφi).injective hr)
+          ((isOpenEmbedding_interiorLift hφ hφi).isOpen_ballExterior_sdiff_range hr)] at hz'
+        obtain ⟨v, hv⟩ := hz'
+        exact ⟨v, Subtype.ext (Subtype.ext hv)⟩
       have hp : pieceMap hφ hφi r true z =
           ballExteriorRadialBoundaryPoint hφ hφi hφd hk hr
             (radialSection hφ hφi hφd hk hr u q) := by
         apply Subtype.ext
         exact congrArg (fun z : (𝓡∂ (n + 1)).boundary (ballExterior (interiorLift φ hφi) r) ↦
-          z.val.val.val) (F.apply_symm_apply ⟨z, hz⟩ |>.symm)
+          z.val.val.val) (Function.invFunOn_eq (f := s) ⟨v, mem_univ _, hv⟩).symm
       exact (isOpenEmbedding_pieceMap hφ hφi r true).toOpenPartialHomeomorph_right_inv
         _ q.property |>.symm.trans hp
 
@@ -862,10 +922,9 @@ def ballExteriorBoundarySumDiffeomorph {k : WithTop ℕ∞} [IsManifold (𝓡∂
       rintro ⟨v, _, hvx⟩
       exact ((𝓡∂ (n + 1)).isInteriorPoint_iff_not_isBoundaryPoint _).1
         (hvx ▸ hφi ⟨v, rfl⟩) x.property
-    let xA : ambientPiece (n := n) hφ r := ⟨x, hx⟩
     let q0 : boundaryPiece hφ hφi hr false :=
       ⟨ballExteriorBoundarySumMap hφ hφi hφd hk hr (Sum.inl x),
-        (mem_range_self (f := pieceMap hφ hφi r false) xA)⟩
+        (mem_range_self (f := pieceMap hφ hφi r false) ⟨x, hx⟩)⟩
     have h := (ContMDiff.inl (M := (𝓡∂ (n + 1)).boundary X) (M' := sphere (0 : E) 1)).comp
       (contMDiff_ambientSection hφ hφi hφd hk hr x) |>.contMDiffAt (x := q0) |>.extend_subtypeVal
         (fun _ : (𝓡∂ (n + 1)).boundary (ballExterior φ r) ↦ Sum.inl x)
@@ -878,11 +937,11 @@ def ballExteriorBoundarySumDiffeomorph {k : WithTop ℕ∞} [IsManifold (𝓡∂
       exact (Subtype.val_injective.extend_apply (Sum.inl ∘ ambientSection hφ hφi hr x)
         (fun _ : (𝓡∂ (n + 1)).boundary (ballExterior φ r) ↦ Sum.inl x) ⟨q, hq⟩).symm
     exact h.congr_of_eventuallyEq hEq
-  · let F := (isOpenEmbedding_interiorLift hφ hφi).ballExteriorSphereDiffeomorph
-      (isLocalDiffeomorph_interiorLift hφ hφi hφd) hk hr
-    let q0 : boundaryPiece hφ hφi hr true :=
-      ⟨ballExteriorBoundarySumMap hφ hφi hφd hk hr (Sum.inr u),
-        (mem_range_self (f := pieceMap hφ hφi r true) (F u : ballExterior (interiorLift φ hφi) r))⟩
+  · let q0 : boundaryPiece hφ hφi hr true :=
+      ⟨ballExteriorBoundarySumMap hφ hφi hφd hk hr (Sum.inr u), by
+        change _ ∈ range (pieceMap hφ hφi r true)
+        rw [range_pieceMap_true]
+        exact hφi ⟨r • (u : E), rfl⟩⟩
     have h := (ContMDiff.inr (M := (𝓡∂ (n + 1)).boundary X) (M' := sphere (0 : E) 1)).comp
       (contMDiff_radialSection hφ hφi hφd hk hr u) |>.contMDiffAt (x := q0) |>.extend_subtypeVal
         (fun _ : (𝓡∂ (n + 1)).boundary (ballExterior φ r) ↦ Sum.inr u)
