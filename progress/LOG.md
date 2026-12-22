@@ -4944,3 +4944,25 @@ prerequisites, containing both accepted heads. Upstream target-area files did no
 `17de2ea512` and current `a89e8dee91`; root's old b19 Mathlib checkout is not being used for a
 misaligned build. B's exact candidate build at the rc2 integration base remains the selected
 compile evidence. Integration and AL §1.2.4 preflight follow in this turn. Disk: 70 GiB free.
+
+## Selected §1.2.3 B integrated; AL §1.2.4 allocated — 2026-12-22T20:02:40Z
+
+Merged current upstream `a89e8dee919c3d813e559c1cd243b57ec80cfd5d` into `programme` at
+`0c2ff972ab03c90378cd9fe5903c8b39011400ce`, then cherry-picked selected B cleanly as
+`f8605b63ba568fe5c8d610551187a17817eb8a5f`. The integrated `EquifierPresentable.lean` remains
+byte-identical to the accepted candidate (SHA-256 `c8947a…c518`). No target-area source changed
+between the candidate's upstream base and this refresh, so its exact rc2 candidate build remains
+the focused evidence; no new integrated-tree or old-root-b19 build is claimed.
+
+AL §1.2.4 is ready under the accepted-dependency rule. Its canonical three conclusions are recorded
+in `checks/next-al-1.2.4/PREFLIGHT.md`: κ-accessibility, presentability in the full subcategory iff
+ambient presentability, and inclusion preservation of κ-filtered and `lam`-chain colimits. Fresh
+exact searches returned no competing equifier PR and only own #7256 among Intentions. Allocated
+`pr/equifier-accessible` and `al/equifier-accessible` at `f8605b63ba`, with shared rc2 packages.
+Direction A uses the public §1.1.1 `cardinalInd` API; B independently constructs the filtered
+generator/dense presentation. Disk after allocation: 68 GiB free. Launch follows now.
+
+The integration/next-target backup refresh passed pre-install and installed verification:
+3,013,747 bytes, SHA-256 `24b11745abe7c51af588da0c5ba4694cd492cb8a4abaf0173f5302713df46cd9`,
+12 emitted refs and 12 prerequisites, all on current upstream. It contains `programme` and both
+new branches at `f8605b63ba`; exact-head fork comparison is unchanged.
