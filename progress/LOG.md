@@ -4582,3 +4582,22 @@ the halfspace-to-halfspace neat theorem. Allocated `../verify-ball-exterior-embe
 `../verify-ball-exterior-embedding-alt` at `0147d86651`; exact PR/Intention searches returned zero.
 Started `smxykkhgd` with two Kimi/max members, 400 steps and 720 minutes. Evidence:
 `checks/next-gt-1.2.07/PREFLIGHT.md`. Disk after both checkouts: 73 GiB free.
+
+## GT1.2.07 Direction A accepted — 2026-12-22T11:38:00Z
+
+Run `smxykkhgd` member m1 submitted `3d0ab34219f22dc31e1290cec4a239f8e7749775`, adding only
+`TauCeti/Geometry/Manifold/LocallyFlat/BallExterior.lean` (397 lines, SHA-256
+`37e5c585ce41e9d94cd653860b70e88e4c4fd1aca4118cfd6e57397dfee8c5be`). It proves the exact
+`C^k` smooth embedding and relative half-space slice, including at `k=0`, with ordinary and
+Euclidean checks. It constructs no collar/gluing API and uses no unmerged GT1.2.04 helper.
+
+Coordinator replay against the recursively computed 851-module/5,106-part closure passed
+warning-fatal. Named build passed **10,980 jobs**; generic relative-slice and concrete Euclidean
+consumers passed. Private-aware principal axiom reports contain only propext/Classical.choice/
+Quot.sound, and native checking passed **19 declarations, zero violations**. The ordinary-import
+`dist_nonneg'✝` entry is hidden implementation, not an additional compiled axiom. All 14
+declarations were independently span-checked: maximum declaration span 38 lines, maximum proof
+body 30 lines. Source hashes, scope, line limits, diff-check and cleanliness pass. Accepted m1
+locally; m2 remains active and no delivery candidate has been selected. Review:
+`checks/gt-1.2.07-a-coordinator-review.md`. Replay: `.scratch/coordinator-review-smxykkhgd-m1/`.
+No full verifier was run.
