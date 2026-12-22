@@ -14,6 +14,14 @@ import TauCeti.Geometry.Manifold.PartitionOfUnity.LocallyConstant
 import TauCeti.Geometry.Manifold.Morse.Generic.Basic
 import TauCeti.Geometry.Manifold.Morse.ScalarComposition
 import TauCeti.Topology.Algebra.Ring.InjectiveAffine
+import TauCeti.Geometry.Manifold.Boundary.DefiningFunction.Basic
+import TauCeti.Geometry.Manifold.Boundary.Interior
+import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Evaluation
+public import TauCeti.Geometry.Manifold.ModelTransport.Interior
+import TauCeti.Geometry.Manifold.Morse.Generic.Relative
+import TauCeti.Geometry.Manifold.Morse.LocalDiffeomorph
+import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+public import TauCeti.Geometry.Manifold.Morse.ModelTransport
 
 /-!
 # Separating critical values: the existence of excellent functions
@@ -282,5 +290,450 @@ theorem exists_isTriadFunction_empty_isExcellent :
     exact ((add_left_injective 2⁻¹).comp
       (mul_right_injective₀ (inv_ne_zero (mul_ne_zero two_ne_zero hB.ne')))).comp_injOn
         hg.injOn_criticalPoints
+
+end TauCeti
+
+/-!
+# Existence on compact triads
+
+The constructions below first make a triad function from a global boundary defining function,
+then perturb it on a compact neighbourhood of its critical set inside the interior. No collar is
+constructed or used. The empty-boundary case is transported from the rescaled boundaryless
+existence theorem above.
+
+## Main results
+
+* `TauCeti.triadInterpolant`: interpolation between `a` and `1 - a`, with smoothness, endpoint and
+  strict-value APIs.
+* `TauCeti.exists_initial_isTriadFunction`: a compact triad modelled on a half-space carries a
+  triad function, before any Morse approximation.
+* `TauCeti.IsTriadFunction.exists_isTriadFunction_isMorseOn`: relative interior Morse approximation
+  with the same exact ends and no boundary critical point.
+* `TauCeti.exists_isTriadFunction_isMorseOn`: the unconditional initial Morse triad function.
+* `TauCeti.exists_isTriadFunction_isExcellent`: the full excellent-function existence theorem for
+  closed disjoint ends whose union is the boundary.
+* `TauCeti.exists_isTriadFunction_isExcellent_finite`: the same witness with its finite critical
+  set.
+* `TauCeti.exists_isTriadFunction_empty_isExcellent_of_boundary_eq_empty`: the empty-boundary case,
+  transported from the rescaled boundaryless existence theorem.
+-/
+
+namespace TauCeti
+
+variable {M : Type*} [TopologicalSpace M]
+
+/-- Linear interpolation between a function and its reflection in `1/2`. -/
+@[expose] noncomputable def triadInterpolant (a χ : M → ℝ) : M → ℝ :=
+  fun x ↦ (1 - χ x) * a x + χ x * (1 - a x)
+
+omit [TopologicalSpace M] in
+@[simp]
+theorem triadInterpolant_apply (a χ : M → ℝ) (x : M) :
+    triadInterpolant a χ x = (1 - χ x) * a x + χ x * (1 - a x) := rfl
+
+omit [TopologicalSpace M] in
+@[simp]
+theorem triadInterpolant_of_zero (a χ : M → ℝ) (x : M) (hx : χ x = 0) :
+    triadInterpolant a χ x = a x := by simp [triadInterpolant, hx]
+
+omit [TopologicalSpace M] in
+@[simp]
+theorem triadInterpolant_of_one (a χ : M → ℝ) (x : M) (hx : χ x = 1) :
+    triadInterpolant a χ x = 1 - a x := by simp [triadInterpolant, hx]
+
+omit [TopologicalSpace M] in
+theorem triadInterpolant_mem_Ioo {a χ : M → ℝ} {x : M}
+    (ha : a x ∈ Ioo (0 : ℝ) 1) (hχ : χ x ∈ Icc (0 : ℝ) 1) :
+    triadInterpolant a χ x ∈ Ioo 0 1 := by
+  rcases hχ with ⟨hχ0, hχ1⟩
+  by_cases h0 : χ x = 0
+  · simpa [h0] using ha
+  by_cases h1 : χ x = 1
+  · simp [h1, ha.1, ha.2]
+  have h0' : 0 < χ x := lt_of_le_of_ne hχ0 (Ne.symm h0)
+  have h1' : χ x < 1 := lt_of_le_of_ne hχ1 h1
+  rw [triadInterpolant_apply]
+  constructor <;> nlinarith [mul_pos h0' ha.1, mul_pos (sub_pos.2 h1') ha.1,
+    mul_pos h0' (sub_pos.2 ha.2), mul_pos (sub_pos.2 h1') (sub_pos.2 ha.2)]
+
+theorem contMDiff_triadInterpolant {n : ℕ} {a χ : M → ℝ}
+    [ChartedSpace (EuclideanHalfSpace (n + 1)) M] {k : ℕ∞ω}
+    (ha : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ) k a)
+    (hχ : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ) k χ) :
+    ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ) k (triadInterpolant a χ) := by
+  exact ((contMDiff_const.sub hχ).mul ha).add (hχ.mul (contMDiff_const.sub ha))
+
+variable {n : ℕ} [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
+  [IsManifold (𝓡∂ (n + 1)) ∞ M] [T2Space M] [CompactSpace M]
+
+/-- Every compact triad modelled on a half-space has a triad function. The two ends are closed,
+disjoint, and their union is exactly the boundary; either may be empty. -/
+theorem exists_initial_isTriadFunction {V₀ V₁ : Set M}
+    (hV : (𝓡∂ (n + 1)).boundary M = V₀ ∪ V₁) (hV₀ : IsClosed V₀)
+    (hV₁ : IsClosed V₁) (hd : Disjoint V₀ V₁) :
+    ∃ f : C^∞⟮𝓡∂ (n + 1), M; 𝓘(ℝ), ℝ⟯,
+      IsTriadFunction (𝓡∂ (n + 1)) V₀ V₁ f := by
+  obtain ⟨ρ, hρ⟩ := exists_isBoundaryDefiningFunctionOn_univ (n := n) (M := M)
+  obtain ⟨χ, hχ₀, hχ₁, hχ⟩ := exists_contMDiffMap_zero_one_nhds_of_isClosed
+    (𝓡∂ (n + 1)) (n := ⊤) hV₀ hV₁ hd
+  let a : M → ℝ := fun x ↦ ρ x / (1 + (ρ x)^2)
+  have hρsmooth : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ) ∞ ρ :=
+    contMDiffOn_univ.1 hρ.contMDiffOn
+  let f : C^∞⟮𝓡∂ (n + 1), M; 𝓘(ℝ), ℝ⟯ :=
+    ⟨triadInterpolant a χ, contMDiff_triadInterpolant
+      (hρsmooth.div₀ (contMDiff_const.add (hρsmooth.pow 2)) (fun x ↦ by positivity))
+      χ.contMDiff⟩
+  have ha0 {x : M} (hx : x ∈ (𝓡∂ (n + 1)).boundary M) : a x = 0 := by
+    simp [a, hρ.eq_zero x (mem_univ x) hx]
+  have ha_lt (x : M) : a x < 1 := by
+    have hd : 0 < 1 + (ρ x)^2 := by positivity
+    change ρ x / (1 + (ρ x)^2) < 1
+    rw [div_lt_one hd]
+    nlinarith [sq_nonneg (2 * ρ x - 1)]
+  have ha_pos {x : M} (hx : x ∈ (𝓡∂ (n + 1)).interior M) : 0 < a x := by
+    exact div_pos (hρ.pos x (mem_univ x) hx) (by positivity)
+  have ha_noncritical {x : M} (hx : x ∈ (𝓡∂ (n + 1)).boundary M) :
+      x ∉ criticalPoints (𝓡∂ (n + 1)) a := by
+    have hid : HasDerivAt (fun t : ℝ ↦ t) 1 0 := hasDerivAt_id 0
+    have hsq : HasDerivAt (fun t : ℝ ↦ t^2) 0 0 := by
+      convert hid.pow 2 using 1
+      norm_num
+    have hden : HasDerivAt (fun t : ℝ ↦ 1 + t^2) 0 0 := by
+      simpa using hsq.const_add 1
+    have hφ : HasDerivAt (fun t : ℝ ↦ t / (1 + t^2)) 1 0 := by
+      convert hid.div hden (by norm_num) using 1
+      norm_num
+    have hρ0 : ρ x = 0 := hρ.eq_zero x (mem_univ x) hx
+    simp only [a]
+    rw [show (fun x ↦ ρ x / (1 + (ρ x)^2)) =
+      (fun t : ℝ ↦ t / (1 + t^2)) ∘ ρ from rfl]
+    rw [mem_criticalPoints_scalar_comp_iff (hρsmooth.mdifferentiableAt (by simp))
+      (by rw [hρ0, hφ.deriv]; exact one_ne_zero :
+        deriv (fun t : ℝ ↦ t / (1 + t^2)) (ρ x) ≠ 0)]
+    exact fun hc ↦ hρ.mvfderiv_ne_zero x (mem_univ x) hx (mem_criticalPoints.1 hc)
+  have hnc {x : M} (hx : x ∈ (𝓡∂ (n + 1)).boundary M) :
+      x ∉ criticalPoints (𝓡∂ (n + 1)) f := by
+    rcases hV.le hx with hxV | hxV
+    · have heq : f =ᶠ[𝓝 x] a := by
+        filter_upwards [hχ₀.filter_mono (nhds_le_nhdsSet hxV)] with y hy
+        exact triadInterpolant_of_zero a χ y hy
+      rw [heq.mem_criticalPoints_iff]
+      exact ha_noncritical hx
+    · have heq : f =ᶠ[𝓝 x] fun y ↦ 1 - a y := by
+        filter_upwards [hχ₁.filter_mono (nhds_le_nhdsSet hxV)] with y hy
+        exact triadInterpolant_of_one a χ y hy
+      rw [heq.mem_criticalPoints_iff]
+      have hfun : (fun y ↦ 1 - a y) = (fun y ↦ -a y + 1) := by funext y; ring
+      rw [hfun, mem_criticalPoints, TauCeti.mvfderiv_add_const]
+      have hc : x ∉ criticalPoints (𝓡∂ (n + 1)) (-a) := by
+        simpa only [criticalPoints_neg] using ha_noncritical hx
+      exact fun h ↦ hc (mem_criticalPoints.2 h)
+  have hmap : MapsTo f (criticalPoints (𝓡∂ (n + 1)) f) (Ioo 0 1) := by
+    intro x hx
+    have hi : x ∈ (𝓡∂ (n + 1)).interior M := by
+      rcases (𝓡∂ (n + 1)).isInteriorPoint_or_isBoundaryPoint x with hi | hb
+      · exact hi
+      · exact (hnc hb hx).elim
+    exact triadInterpolant_mem_Ioo ⟨ha_pos hi, ha_lt x⟩ (hχ x)
+  refine ⟨f, (isTriadFunction_iff_mapsTo_criticalPoints_Ioo hV f.contMDiff ?_ ?_).2 hmap⟩
+  · intro x hx
+    change triadInterpolant a χ x = 0
+    rw [triadInterpolant_of_zero a χ x (hχ₀.self_of_nhdsSet x hx),
+      ha0 (hV.ge (Or.inl hx))]
+  · intro x hx
+    change triadInterpolant a χ x = 1
+    rw [triadInterpolant_of_one a χ x (hχ₁.self_of_nhdsSet x hx),
+      ha0 (hV.ge (Or.inr hx)), sub_zero]
+
+end TauCeti
+
+
+namespace TauCeti
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M]
+  [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
+  [IsManifold (𝓡∂ (n + 1)) ∞ M] [T2Space M] [CompactSpace M]
+
+omit [IsManifold (𝓡∂ (n + 1)) ∞ M] [T2Space M] [CompactSpace M] in
+private theorem nondegenerate_interior_iff {f : M → ℝ} (x : (𝓡∂ (n + 1)).interior M) :
+    IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1)))
+      (f ∘ Subtype.val) x ↔ IsManifoldNondegenerateCriticalPoint (𝓡∂ (n + 1)) f x := by
+  let z := extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) x x
+  have hz : z ∈ (chartAt (EuclideanSpace ℝ (Fin (n + 1))) x).target := by
+    simpa [z] using mem_extChartAt_target (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1)))) x
+  have heq : (f ∘ Subtype.val) ∘
+      (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) x).symm =ᶠ[𝓝 z]
+      f ∘ (extChartAt (𝓡∂ (n + 1)) (x : M)).symm := by
+    filter_upwards [(chartAt (EuclideanSpace ℝ (Fin (n + 1))) x).open_target.mem_nhds hz]
+      with v hv
+    simp only [Function.comp_apply, extChartAt_coe_symm, modelWithCornersSelf_coe_symm, id_eq]
+    rw [(𝓡∂ (n + 1)).coe_chartAt_interior_symm_apply x hv]
+  rw [isManifoldNondegenerateCriticalPoint_iff, isManifoldNondegenerateCriticalPoint_iff]
+  simpa only [z, (𝓡∂ (n + 1)).extChartAt_interior_apply] using
+    heq.isNondegenerateCriticalPoint_iff
+
+/-- A triad function can be approximated by one which is Morse on the interior. The approximation
+has the same exact preimages of `0` and `1`, and still has no critical point on a neighbourhood of
+the boundary. -/
+theorem IsTriadFunction.exists_isTriadFunction_isMorseOn {V₀ V₁ : Set M}
+    (hV : (𝓡∂ (n + 1)).boundary M = V₀ ∪ V₁)
+    {f : C^∞⟮𝓡∂ (n + 1), M; 𝓘(ℝ), ℝ⟯}
+    (hf : IsTriadFunction (𝓡∂ (n + 1)) V₀ V₁ f) :
+    ∃ g : C^∞⟮𝓡∂ (n + 1), M; 𝓘(ℝ), ℝ⟯,
+      IsTriadFunction (𝓡∂ (n + 1)) V₀ V₁ g ∧ IsMorseOn (𝓡∂ (n + 1)) g
+        ((𝓡∂ (n + 1)).interior M) := by
+  let f₀ : C^∞⟮𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))),
+      (𝓡∂ (n + 1)).interior M; 𝓘(ℝ), ℝ⟯ :=
+    ⟨f ∘ Subtype.val, hf.contMDiff.comp (𝓡∂ (n + 1)).contMDiff_subtypeVal_interior⟩
+  obtain ⟨L, hL, hcritL, hLN⟩ := exists_compact_between hf.isCompact_criticalPoints
+    ((𝓡∂ (n + 1)).isOpen_interior_of_finiteDimensional M) hf.criticalPoints_subset_interior
+  let K : Set ((𝓡∂ (n + 1)).interior M) := Subtype.val ⁻¹' L
+  have hKr : L ⊆ range (Subtype.val : (𝓡∂ (n + 1)).interior M → M) := by
+    simpa only [Subtype.range_coe] using hLN
+  have hKc : IsCompact K := Topology.IsInducing.subtypeVal.isCompact_preimage' hL hKr
+  have hcritK : criticalPoints 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) f₀ ⊆ interior K := by
+    intro x hx
+    have hxF : (x : M) ∈ criticalPoints (𝓡∂ (n + 1)) f :=
+      (((𝓡∂ (n + 1)).isLocalDiffeomorph_subtypeVal_interior
+        (n := ∞) x).mem_criticalPoints_comp_iff (by simp)).1 hx
+    have hxL : (x : M) ∈ interior L := hcritL hxF
+    change x ∈ interior (Subtype.val ⁻¹' L)
+    rw [← ((𝓡∂ (n + 1)).isOpen_interior_of_finiteDimensional
+      M).isOpenEmbedding_subtypeVal.isOpenMap.preimage_interior_eq_interior_preimage
+        continuous_subtypeVal]
+    exact hxL
+  let C : Set ((𝓡∂ (n + 1)).interior M) := (interior K)ᶜ
+  have hC : IsClosed C := isOpen_interior.isClosed_compl
+  have hfKC : IsMorseOn 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) f₀ (K ∩ C) := by
+    rw [isMorseOn_iff_criticalPoints]
+    refine ⟨f₀.contMDiff.contMDiffOn, fun x hx hxc ↦ (hx.2 (hcritK hxc)).elim⟩
+  have hfIoo (x : (𝓡∂ (n + 1)).interior M) : f₀ x ∈ Ioo (0 : ℝ) 1 := by
+    have hnot : (x : M) ∉ V₀ ∪ V₁ := fun hxV ↦
+      ((𝓡∂ (n + 1)).disjoint_interior_boundary).ne_of_mem x.property (hV.ge hxV) rfl
+    exact ⟨lt_of_le_of_ne (hf.nonneg x) (Ne.symm fun e ↦
+        hnot (Or.inl (hf.apply_eq_zero_iff.1 e))),
+      lt_of_le_of_ne (hf.le_one x) (fun e ↦ hnot (Or.inr (hf.apply_eq_one_iff.1 e)))⟩
+  let 𝒰 : Set C^∞⟮𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))),
+      (𝓡∂ (n + 1)).interior M; 𝓘(ℝ), ℝ⟯ := {g | MapsTo g K (Ioo 0 1)}
+  have h𝒰 : 𝒰 ∈ 𝓝 f₀ :=
+    ContMDiffMap.eventually_mapsTo hKc isOpen_Ioo (fun x _ ↦ hfIoo x)
+  obtain ⟨g, hg𝒰, hgK, hgc, hgs⟩ := f₀.exists_isMorseOn_hasCompactSupport_sub_compl
+    hKc hC hfKC h𝒰
+  have hgsK : tsupport (fun y ↦ g y - f₀ y) ⊆ K := by
+    refine hgs.trans ?_
+    simp only [C, compl_compl]
+    exact interior_subset
+  have hgcritK : criticalPoints 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) g ⊆ K := by
+    intro x hx
+    by_contra hxK
+    have hsupp : x ∉ tsupport (fun y ↦ g y - f₀ y) := fun h ↦ hxK (hgsK h)
+    have heq : (fun y ↦ g y - f₀ y) =ᶠ[𝓝 x] 0 := notMem_tsupport_iff_eventuallyEq.1 hsupp
+    have hgf : g =ᶠ[𝓝 x] f₀ := by
+      filter_upwards [heq] with y hy
+      exact sub_eq_zero.1 hy
+    have hxF : x ∈ criticalPoints 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) f₀ := by
+      rw [← hgf.mem_criticalPoints_iff]
+      exact hx
+    exact hxK (interior_subset (hcritK hxF))
+  have hgM : IsMorse 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) g := by
+    rw [← isMorseOn_univ, isMorseOn_iff_criticalPoints]
+    exact ⟨g.contMDiff.contMDiffOn, fun x _ hx ↦
+      hgK.isManifoldNondegenerateCriticalPoint_of_mem_criticalPoints (hgcritK hx) hx⟩
+  let D : M → ℝ := Function.extend Subtype.val (fun y ↦ g y - f₀ y) 0
+  let F : M → ℝ := fun x ↦ f x + D x
+  have hDsupp : tsupport D = Subtype.val '' tsupport (fun y ↦ g y - f₀ y) :=
+    hgc.tsupport_extend_zero continuous_subtypeVal Subtype.val_injective
+  have hFf {x : M} (hx : x ∈ (𝓡∂ (n + 1)).boundary M) : F =ᶠ[𝓝 x] f := by
+    have hD0 : D =ᶠ[𝓝 x] 0 := by
+      apply notMem_tsupport_iff_eventuallyEq.1
+      rw [hDsupp]
+      rintro ⟨y, -, rfl⟩
+      exact ((𝓡∂ (n + 1)).disjoint_interior_boundary).ne_of_mem y.property hx rfl
+    filter_upwards [hD0] with y hy
+    simp [F, hy]
+  have hFg : F ∘ Subtype.val = g := by
+    funext x
+    change f x + D x = g x
+    rw [show D x = g x - f₀ x from Subtype.val_injective.extend_apply _ _ _]
+    exact add_sub_cancel _ _
+  have hFsmooth : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ) ∞ F := by
+    intro x
+    rcases (𝓡∂ (n + 1)).isInteriorPoint_or_isBoundaryPoint x with hi | hb
+    · let y : (𝓡∂ (n + 1)).interior M := ⟨x, hi⟩
+      apply ((𝓡∂ (n + 1)).isLocalDiffeomorph_subtypeVal_interior y).contMDiffAt_comp_iff
+        le_rfl |>.1
+      rw [hFg]
+      exact g.contMDiff.contMDiffAt
+    · exact hf.contMDiff.contMDiffAt.congr_of_eventuallyEq (hFf hb)
+  have hFnc {x : M} (hx : x ∈ (𝓡∂ (n + 1)).boundary M) :
+      x ∉ criticalPoints (𝓡∂ (n + 1)) F := by
+    rw [(hFf hx).mem_criticalPoints_iff]
+    exact hf.notMem_criticalPoints hx
+  have hcrit_comp {x : M} (hi : x ∈ (𝓡∂ (n + 1)).interior M)
+      (y : (𝓡∂ (n + 1)).interior M) (hy : y = ⟨x, hi⟩)
+      (hx : x ∈ criticalPoints (𝓡∂ (n + 1)) F) :
+      y ∈ criticalPoints 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) g := by
+    subst y
+    rw [← hFg]
+    exact (((𝓡∂ (n + 1)).isLocalDiffeomorph_subtypeVal_interior
+      (n := ∞) _).mem_criticalPoints_comp_iff (by simp)).2 hx
+  have hFmap : MapsTo F (criticalPoints (𝓡∂ (n + 1)) F) (Ioo 0 1) := by
+    intro x hx
+    have hi : x ∈ (𝓡∂ (n + 1)).interior M := by
+      rcases (𝓡∂ (n + 1)).isInteriorPoint_or_isBoundaryPoint x with hi | hb
+      · exact hi
+      · exact (hFnc hb hx).elim
+    let y : (𝓡∂ (n + 1)).interior M := ⟨x, hi⟩
+    have hy : y ∈ criticalPoints 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) g :=
+      hcrit_comp hi y rfl hx
+    rw [show F x = g y from congrFun hFg y]
+    exact hg𝒰 (hgcritK hy)
+  have hFtriad : IsTriadFunction (𝓡∂ (n + 1)) V₀ V₁ F := by
+    refine (isTriadFunction_iff_mapsTo_criticalPoints_Ioo hV hFsmooth ?_ ?_).2 hFmap
+    · intro x hx
+      rw [(hFf (hV.ge (Or.inl hx))).self_of_nhds]
+      exact hf.apply_eq_zero_iff.2 hx
+    · intro x hx
+      rw [(hFf (hV.ge (Or.inr hx))).self_of_nhds]
+      exact hf.apply_eq_one_iff.2 hx
+  refine ⟨⟨F, hFsmooth⟩, hFtriad,
+    (isMorseOn_iff_criticalPoints_of_subset_interior subset_rfl).2
+      ⟨hFsmooth.contMDiffOn, fun x hi hxc ↦ ?_⟩⟩
+  let y : (𝓡∂ (n + 1)).interior M := ⟨x, hi⟩
+  apply (nondegenerate_interior_iff y).1
+  change IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1)))
+    (F ∘ Subtype.val) y
+  rw [hFg]
+  exact hgM.isManifoldNondegenerateCriticalPoint_of_mem_criticalPoints (hcrit_comp hi y rfl hxc)
+
+end TauCeti
+
+
+namespace TauCeti
+
+section EmptyBoundary
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
+
+omit [FiniteDimensional ℝ E] in
+/-- The empty-boundary case, by rescaling an excellent function on the vector-space atlas. -/
+theorem exists_isTriadFunction_empty_isExcellent_of_boundary_eq_empty
+    (hb : I.boundary M = ∅) :
+    ∃ f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯, IsTriadFunction I ∅ ∅ f ∧ IsExcellent I f := by
+  let _ : BoundarylessManifold I M := ModelWithCorners.Boundaryless.of_boundary_eq_empty hb
+  let _ : ChartedSpace E (BoundarylessModel I M) := BoundarylessModel.interiorChartedSpace I
+  obtain ⟨g, hgT, hgE⟩ := exists_isTriadFunction_empty_isExcellent
+    (I := 𝓘(ℝ, E)) (M := BoundarylessModel I M)
+  let f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯ :=
+    ⟨g ∘ BoundarylessModel.homeomorph I M, by
+      rw [← BoundarylessModel.coe_interiorDiffeomorph]
+      exact g.contMDiff.comp (BoundarylessModel.interiorDiffeomorph I ∞).contMDiff⟩
+  have hfg : f ∘ (BoundarylessModel.homeomorph I M).symm = g := by
+    funext x
+    change g (BoundarylessModel.homeomorph I M ((BoundarylessModel.homeomorph I M).symm x)) = g x
+    rw [Homeomorph.apply_symm_apply]
+  refine ⟨f, ?_, ?_⟩
+  · refine ⟨f.contMDiff, fun x ↦ hgT.mem_Icc _, ?_, ?_, ?_⟩
+    · apply eq_empty_of_forall_notMem
+      intro x hx
+      exact hgT.apply_eq_zero_iff.1 (by simpa [f] using hx)
+    · apply eq_empty_of_forall_notMem
+      intro x hx
+      exact hgT.apply_eq_one_iff.1 (by simpa [f] using hx)
+    · rw [hb]
+      exact disjoint_empty _
+  · have hcrit (x : BoundarylessModel I M) :
+        x ∈ criticalPoints 𝓘(ℝ, E) g ↔
+          (BoundarylessModel.homeomorph I M).symm x ∈ criticalPoints I f := by
+        rw [← hfg, mem_criticalPoints_iff_fderiv_comp_extChartAt_symm_eq_zero_of_isInteriorPoint
+          (BoundarylessManifold.isInteriorPoint (I := 𝓘(ℝ, E))),
+          mem_criticalPoints_iff_fderiv_comp_extChartAt_symm_eq_zero_of_isInteriorPoint
+          (BoundarylessManifold.isInteriorPoint (I := I)), BoundarylessModel.interiorExtChartAt_eq,
+          BoundarylessModel.coe_homeomorph_symm]
+        rfl
+    have hnd (x : BoundarylessModel I M) :
+        IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) g x ↔
+          IsManifoldNondegenerateCriticalPoint I f ((BoundarylessModel.homeomorph I M).symm x) := by
+        rw [← hfg, isManifoldNondegenerateCriticalPoint_iff,
+          isManifoldNondegenerateCriticalPoint_iff, BoundarylessModel.interiorExtChartAt_eq,
+          BoundarylessModel.coe_homeomorph_symm]
+        rfl
+    refine ⟨?_, ?_⟩
+    · rw [isMorseOn_iff_criticalPoints_of_subset_interior subset_rfl]
+      refine ⟨f.contMDiff.contMDiffOn, fun x _ hxc ↦ ?_⟩
+      have hy : BoundarylessModel.homeomorph I M x ∈ criticalPoints 𝓘(ℝ, E) g :=
+        (hcrit _).2 (by rwa [BoundarylessModel.homeomorph_symm_apply,
+          BoundarylessModel.homeomorph_apply])
+      have hn := hgE.isMorseOn_interior.isManifoldNondegenerateCriticalPoint_of_mem_criticalPoints
+        (by rw [ModelWithCorners.interior_eq_univ]; exact mem_univ _) hy
+      have h := (hnd (BoundarylessModel.homeomorph I M x)).1 hn
+      rw [Homeomorph.symm_apply_apply] at h
+      exact h
+    · intro x hx y hy hxy
+      have hx' : BoundarylessModel.homeomorph I M x ∈ criticalPoints 𝓘(ℝ, E) g :=
+        (hcrit _).2 (by rwa [BoundarylessModel.homeomorph_symm_apply,
+          BoundarylessModel.homeomorph_apply])
+      have hy' : BoundarylessModel.homeomorph I M y ∈ criticalPoints 𝓘(ℝ, E) g :=
+        (hcrit _).2 (by rwa [BoundarylessModel.homeomorph_symm_apply,
+          BoundarylessModel.homeomorph_apply])
+      apply (BoundarylessModel.homeomorph I M).injective
+      exact hgE.injOn_criticalPoints hx' hy' (by simpa [f] using hxy)
+
+end EmptyBoundary
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
+  [IsManifold (𝓡∂ (n + 1)) ∞ M] [T2Space M] [CompactSpace M]
+
+/-- Every compact triad modelled on a half-space has a Morse triad function, with the same closed,
+disjoint-end hypotheses as `TauCeti.exists_initial_isTriadFunction`. -/
+theorem exists_isTriadFunction_isMorseOn {V₀ V₁ : Set M}
+    (hV : (𝓡∂ (n + 1)).boundary M = V₀ ∪ V₁) (hV₀ : IsClosed V₀)
+    (hV₁ : IsClosed V₁) (hd : Disjoint V₀ V₁) :
+    ∃ f : C^∞⟮𝓡∂ (n + 1), M; 𝓘(ℝ), ℝ⟯,
+      IsTriadFunction (𝓡∂ (n + 1)) V₀ V₁ f ∧ IsMorseOn (𝓡∂ (n + 1)) f
+        ((𝓡∂ (n + 1)).interior M) := by
+  obtain ⟨f, hf⟩ := exists_initial_isTriadFunction hV hV₀ hV₁ hd
+  exact hf.exists_isTriadFunction_isMorseOn hV
+
+/-- **Excellent triad functions exist on every compact triad.** The empty-boundary case is proved
+separately by transporting the rescaled boundaryless existence theorem. -/
+theorem exists_isTriadFunction_isExcellent {V₀ V₁ : Set M}
+    (hV : (𝓡∂ (n + 1)).boundary M = V₀ ∪ V₁) (hV₀ : IsClosed V₀)
+    (hV₁ : IsClosed V₁) (hd : Disjoint V₀ V₁) :
+    ∃ f : C^∞⟮𝓡∂ (n + 1), M; 𝓘(ℝ), ℝ⟯,
+      IsTriadFunction (𝓡∂ (n + 1)) V₀ V₁ f ∧ IsExcellent (𝓡∂ (n + 1)) f := by
+  by_cases hb : (𝓡∂ (n + 1)).boundary M = ∅
+  · have hV₀' : V₀ = ∅ := by
+      apply eq_empty_of_forall_notMem
+      intro x hx
+      have hxU : x ∈ V₀ ∪ V₁ := Or.inl hx
+      rw [← hV, hb] at hxU
+      exact hxU
+    have hV₁' : V₁ = ∅ := by
+      apply eq_empty_of_forall_notMem
+      intro x hx
+      have hxU : x ∈ V₀ ∪ V₁ := Or.inr hx
+      rw [← hV, hb] at hxU
+      exact hxU
+    subst V₀
+    subst V₁
+    exact exists_isTriadFunction_empty_isExcellent_of_boundary_eq_empty hb
+  · obtain ⟨f, hf, hm⟩ := exists_isTriadFunction_isMorseOn hV hV₀ hV₁ hd
+    obtain ⟨g, -, hgT, hgE, -⟩ := hf.exists_isTriadFunction_isExcellent hV hm
+      (𝒰 := univ) univ_mem
+    exact ⟨g, hgT, hgE⟩
+
+/-- Every compact triad carries an excellent triad function whose critical set is finite. -/
+theorem exists_isTriadFunction_isExcellent_finite {V₀ V₁ : Set M}
+    (hV : (𝓡∂ (n + 1)).boundary M = V₀ ∪ V₁) (hV₀ : IsClosed V₀)
+    (hV₁ : IsClosed V₁) (hd : Disjoint V₀ V₁) :
+    ∃ f : C^∞⟮𝓡∂ (n + 1), M; 𝓘(ℝ), ℝ⟯,
+      IsTriadFunction (𝓡∂ (n + 1)) V₀ V₁ f ∧ IsExcellent (𝓡∂ (n + 1)) f ∧
+        (criticalPoints (𝓡∂ (n + 1)) f).Finite := by
+  obtain ⟨f, hf, he⟩ := exists_isTriadFunction_isExcellent hV hV₀ hV₁ hd
+  exact ⟨f, hf, he, he.finite_criticalPoints (hf.contMDiff.of_le (by simp))
+    hf.disjoint_criticalPoints_boundary⟩
 
 end TauCeti
