@@ -1235,3 +1235,7 @@ Updated: 2026-12-22T09:10:00Z
     duplication. The coordinator rejected it and required direct use of `sideBoundaryPoint` in the
     sum's radial section, not a rename or privacy change. Review changed-file declarations against
     every excluded target before acceptance, even when the principal statement is correct.
+207. **The GT1.2.08 full verifier again ran in the foreground.** It passed with the disk watchdog and
+    complete receipt, but the command omitted `background: true` even while describing the intended
+    job as background. Kind: tooling/workflow. This is a recurrence of entries 195 and 205: verify
+    the tool arguments themselves, obtain a background job id, and report the invocation accurately.

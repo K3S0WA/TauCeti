@@ -1,0 +1,71 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-boundary-sum",
+ "head": "25a9f5b70dec6607beb369f754197301a4a00a32",
+ "dirty": false,
+ "base": "0147d8665127319bb41bc35528494e8f81dd9ced",
+ "files": [
+  "TauCeti/Geometry/Manifold/Boundary/BallExteriorBoundarySum.lean"
+ ],
+ "toolchain": "leanprover/lean4:v4.38.0-rc2",
+ "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+ "tauceti_tools_main": "a793904ac5b2257de3d7223a89e6ede02112e102",
+ "started": "2026-12-22T15:17:53Z",
+ "steps": [
+  {
+   "step": "precheck",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "step": "cache-mathlib",
+   "ok": true,
+   "rc": 0,
+   "seconds": 5,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/25a9f5b70dec-20261222T151752-04xqoho5/cache-mathlib.log",
+   "notes": []
+  },
+  {
+   "step": "cache-tauceti",
+   "ok": true,
+   "rc": 0,
+   "seconds": 8,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/25a9f5b70dec-20261222T151752-04xqoho5/cache-tauceti.log",
+   "notes": []
+  },
+  {
+   "step": "build",
+   "ok": true,
+   "rc": 0,
+   "seconds": 153,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/25a9f5b70dec-20261222T151752-04xqoho5/build.log",
+   "notes": []
+  },
+  {
+   "step": "test",
+   "ok": true,
+   "rc": 0,
+   "seconds": 48,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/25a9f5b70dec-20261222T151752-04xqoho5/test.log",
+   "notes": [
+    "scope: scoped: against 0147d8665127319bb41bc35528494e8f81dd9ced",
+    "local-axioms: TauCeti.Geometry.Manifold.Boundary.BallExteriorBoundarySum: checked 132 compiled declaration(s)",
+    "local-axioms: checked 1 changed module(s), 132 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.",
+    "module-system: all 80241 TauCeti module(s) opt into the module system."
+   ]
+  },
+  {
+   "step": "lint",
+   "ok": true,
+   "rc": 0,
+   "seconds": 447,
+   "log": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/verify/25a9f5b70dec-20261222T151752-04xqoho5/lint.log",
+   "notes": [
+    "scope: scoped: against 0147d8665127319bb41bc35528494e8f81dd9ced",
+    "local-sources: PASS"
+   ]
+  }
+ ],
+ "ok": true,
+ "finished": "2026-12-22T15:28:55Z",
+ "complete": true
+}

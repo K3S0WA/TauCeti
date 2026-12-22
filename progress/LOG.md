@@ -4695,3 +4695,41 @@ or privatize it, and use `sideBoundaryPoint` directly in the GT1.2.08 radial sec
 remains accepted and m2 continues once with the rejection. Recorded in MISTAKES.md entry 206. No
 full verifier was run and no new result was accepted; the backup refresh preserves the rejected
 head without marking it accepted.
+
+## GT1.2.08 repaired, delivered locally; GT1.5.01 launched — 2026-12-22T15:29:44Z
+
+Direction B returned repaired head `adee61b2a3c5cf73d523025392c920d73ae1b652`. The standalone
+GT1.2.04 declaration and its helper are gone; the radial section now directly uses
+`sideBoundaryPoint` and `invFunOn`. Independent three-module replay against an 856-module/5,136-part
+closure passed warning-fatal; named build passed **10,994 jobs**, direct axioms are allowlisted,
+native checking passed **210 declarations, zero violations**, and all 64 added declarations have
+span at most 49/proof measure at most 44. Accepted B, ending `smxynelea` solved with both directions
+accepted. Review: `checks/gt-1.2.08-b-coordinator-review.md`.
+
+Selected A `25a9f5b70dec6607beb369f754197301a4a00a32` for its isolated one-module direct atlas.
+Archived both candidates' target artifacts and removed replay/build outputs. Three clean worktrees
+already on the fork and the unused rc1 toolchain were removed; active delivery/new-run pins are rc2.
+The rc2 toolchain, shared package caches, all source refs, receipts and backup bundles were
+preserved. Full-verifier start margin was **76.587 GiB**.
+
+A's full verification passed all six stages: cache-mathlib 5s, cache-tauceti 8s, build 153s, test
+48s, lint 447s. Receipt `25a9f5b70dec-20261222T151752-04xqoho5` is `ok=true`, `complete=true`,
+`dirty=false`, names the exact module and records 80,241 module opt-ins. Watchdog minimum was
+19.540 GiB. The invocation was again mistakenly foreground despite the stated background intent;
+recorded as MISTAKES.md entry 207. Target artifacts were archived and the full-build tree deleted.
+
+Final tree `c9f42cf7e5dc927aaff994fd27889f9d4627ba0f`; patch SHA-256
+`aa290552b6353a2f8a77a10a6434df763e516b6fcda31992b0519a2d9078d40e`, with exact index-only
+reconstruction. Q1–Q5 body validates `description OK`, SHA-256
+`babccd4d863b4f83c75d15dbec6c7c9679726b1434d1f3a7d985c5563744131d`. Package:
+`patches/pr-ball-exterior-boundary-sum.patch`, `patches/README.md`, review
+`checks/gt-1.2.08-a-delivery-review.md`. No push, PR, issue, comment, external CI or SUBMISSIONS
+entry was made.
+
+Refreshed upstream to `4439b07132087ce79efeeea6c9398909eb6a6baf` and preflighted GT1.5.01.
+Exact PR/Intention searches for tubular/normal-bundle isotopy and uniqueness returned zero. The
+task requires time-dependent tubular identification data on a common shrunk domain with both
+original restricted endpoint maps, not underlying-open equality or GT1.5.06's ambient diffeotopy.
+Allocated `../verify-tubular-uniqueness` and `../verify-tubular-uniqueness-alt`; started `smxyuhwxc`
+with two Kimi/max members, 400 steps and 720 minutes. Evidence:
+`checks/next-gt-1.5.01/PREFLIGHT.md`.

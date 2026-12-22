@@ -426,3 +426,31 @@ is added to `SUBMISSIONS.md` merely because this patch exists.
   [reconstruction log](../checks/gt-1.2.07-b-patch-reconstruction.log).
 - No push, PR, issue, comment or external CI action was made. This is local delivery evidence only,
   and no entry is added to `SUBMISSIONS.md` merely because the patch and complete receipt exist.
+
+## `pr/ball-exterior-boundary-sum`
+
+- Patch: [pr-ball-exterior-boundary-sum.patch](pr-ball-exterior-boundary-sum.patch).
+- Base commit: `0147d8665127319bb41bc35528494e8f81dd9ced`.
+- Head commit: `25a9f5b70dec6607beb369f754197301a4a00a32`.
+- Final tree hash: `c9f42cf7e5dc927aaff994fd27889f9d4627ba0f`.
+- Patch SHA-256: `aa290552b6353a2f8a77a10a6434df763e516b6fcda31992b0519a2d9078d40e`.
+- Source SHA-256: `d54b1431951d56907d01477a69fc10e2224cf20e1b0db14934cd0ebf6b5bf3c9`.
+- Complete scoped receipt: [gt-1.2.08-a-full-receipt.json](../checks/gt-1.2.08-a-full-receipt.json),
+  id `25a9f5b70dec-20261222T151752-04xqoho5`, exact head/base/file, clean `dirty=false`, `ok=true`
+  and `complete=true`; all six local stages pass, with 132 declarations and zero axiom violations.
+  Full log: [gt-1.2.08-a-full-verify.log](../checks/gt-1.2.08-a-full-verify.log).
+- PR description and complete Q1–Q5 block:
+  [pr-ball-exterior-boundary-sum-pr.md](../checks/pr-ball-exterior-boundary-sum-pr.md), validated
+  `description OK`; SHA-256 `babccd4d863b4f83c75d15dbec6c7c9679726b1434d1f3a7d985c5563744131d`.
+- Verified source/worktree: `../verify-ball-exterior-boundary-sum`, exact same head and source hash;
+  the complete verifier ran in that same clean selected worktree after its build outputs were
+  removed.
+- Patch content: one 947-line module constructing the direct two-region atlas and actual two-summand
+  boundary `Diffeomorph`. A was selected over the larger three-module lifted-open-piece alternative;
+  B was repaired to remove its independent GT1.2.04 declaration and remains an accepted alternative,
+  not stacked with this package.
+- Rebuild instruction: apply the patch on the listed base and check the tree hash. Coordinator
+  index-only reconstruction produced `c9f42cf7e5dc927aaff994fd27889f9d4627ba0f`; see
+  [reconstruction log](../checks/gt-1.2.08-a-patch-reconstruction.log).
+- No push, PR, issue, comment or external CI action was made. This is local delivery evidence only,
+  and no entry is added to `SUBMISSIONS.md` merely because the patch and complete receipt exist.
