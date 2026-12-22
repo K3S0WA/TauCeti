@@ -4839,3 +4839,32 @@ after AL 1.2.3 and AL 2.1.5 after AL 2.1.4. Evidence: `checks/roadmap-a-readines
 statement checked but its packaging stays blocked by #59133. The permanent collar/gluing exclusion
 is independent. Roadmap A work begins after committing this record: merge current main into the
 existing `programme` integration and add accepted results still missing, then allocate AL1.2.3.
+
+## Roadmap A integration completed; AL §1.2.3 preflighted — 2026-12-22T17:58:12Z
+
+Merged upstream `205ff033d96894445680797044cd2d741c4fcc4e` at
+`2696f31bfe008df686ef97f37da9d286419f5e40`, then integrated 27 selected accepted commits through
+`85d535587d6646272431191ff440e87d4897a1b6`. The final boundary-sum cherry-pick of
+`25a9f5b70dec6607beb369f754197301a4a00a32` added only its 947-line module; the integrated file is
+byte-identical to the candidate with complete local receipt `25a9f5b70dec-20261222T151752-04xqoho5`.
+That receipt remains candidate-level evidence. No new integrated-tree build, test, lint or receipt
+is claimed for this cherry-pick/merge sequence.
+
+A fresh preflight fetch advanced upstream to `17de2ea512bca23894c5ace2c811dd69db791501`; merged it
+cleanly as `661545c04d8c764ecd85004da8a0da5f110e7a30`. `programme` is clean and 280 commits ahead
+of current upstream. The canonical roadmap is `d6212b789d0151cde47b878ba843ca5c26e63bb1`.
+AL §1.2.3's exact presentable-equifier factorization and its sole unmerged dependency on the local
+§1.2.1 API are recorded in `checks/next-al-1.2.3/PREFLIGHT.md`. Fresh exact PR searches returned
+zero competing equifier implementations; only own #7256 matched the Intention searches. Allocated
+`pr/equifier-presentable` and `al/equifier-presentable` at the integrated base, with shared rc2
+packages and no full-cache setup. Disk after allocation: 70 GiB free. Launch follows in this turn.
+
+Refreshed the unpushed backup atomically after fetching upstream and the fork heads. The installed
+bundle verifies: SHA-256 `f0451333a4bb4ff8ef32bba3c8102ef2f6a1376837da41cb500ab903a5a461a5`,
+2,980,068 bytes, 10 emitted refs and 11 prerequisites, all prerequisites on current upstream. It
+includes `programme` and both new equifier branches at `661545c04d`. The fork now has 65 heads;
+55 local branch heads matched fork heads exactly and were omitted under the documented exact-head
+comparison. This is not a claim that this session pushed them or about ancestor coverage. The first
+refresh stopped before bundle replacement because a formerly skipped upstream-only branch needed
+explicit target metadata; adding it and rerunning passed both pre-install and installed verification.
+No build outputs were bundled.

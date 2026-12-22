@@ -1250,3 +1250,13 @@ Updated: 2026-12-22T09:10:00Z
     derived from the given `IsTubularNeighborhood` instances. Kind: statement/hypothesis scope.
     Rejected as a special case, not a solution: inspect the principal wrapper for added premises
     and arbitrary open/noncompact domains before accepting a valid helper as the general theorem.
+210. **An allocation guard used a directory test on a source file.** The two equifier worktrees had
+    already been created cleanly when `test -d …/Dense.lean` stopped package-symlink setup. Kind:
+    tooling/process. Rules 16/19: use `test -f` for a file guard and inspect the partial state before
+    rerunning only the unfinished step; do not repeat successful worktree creation.
+211. **The backup metadata assumed that the set of exact fork matches was fixed.** A fresh 65-head
+    fork comparison made `gt/bounded-ball-transport` an upstream-only positive ref rather than a
+    skipped exact match, so the first refresh stopped before replacing the bundle. Kind:
+    process/evidence. Rule 16: keep explicit roadmap metadata for preserved local branches, rerun
+    the atomic verifier after the changed comparison, and never interpret exact-head matching as
+    ancestor coverage or a publication by this session.
