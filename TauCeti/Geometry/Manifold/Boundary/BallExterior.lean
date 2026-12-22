@@ -71,6 +71,8 @@ This is the ball-exterior counterpart of the knot exterior of
   and `φ` a smooth local diffeomorphism, the exterior is a smooth manifold with boundary.
 * `Topology.IsOpenEmbedding.contMDiff_subtypeVal_ballExteriorChartedSpace`: when `φ` is smooth,
   the inclusion of the exterior into `X` is smooth.
+* `Topology.IsOpenEmbedding.isSmoothEmbedding_subtypeVal_ballExteriorChartedSpace`: when `φ` is a
+  smooth local diffeomorphism, the inclusion is a smooth embedding, not merely a smooth map.
 
 ## References
 
@@ -86,7 +88,7 @@ public section
 noncomputable section
 
 open Set Metric Topology
-open scoped Manifold
+open scoped Manifold ContDiff
 
 namespace TauCeti
 
@@ -180,7 +182,7 @@ theorem isBicollar_sphereBicollar (hφ : IsOpenEmbedding φ) (hr : 0 < r) :
 
 /-- The exterior of a ball, with its boundary sphere removed, is open: it is the complement of the
 compact image of the closed ball. -/
-private theorem isOpen_ballExterior_sdiff_range [ProperSpace E] [T2Space X]
+theorem isOpen_ballExterior_sdiff_range [ProperSpace E] [T2Space X]
     (hφ : IsOpenEmbedding φ) (hr : 0 < r) :
     IsOpen (ballExterior φ r \ range fun u : sphere (0 : E) 1 => φ (r • (u : E))) := by
   rw [range_comp' φ, range_smul_coe_sphere hr, ballExterior_sdiff_image_sphere]
@@ -294,5 +296,21 @@ theorem contMDiff_subtypeVal_ballExteriorChartedSpace {k : WithTop ℕ∞}
   exact (hφ.isBicollar_sphereBicollar hr).contMDiff_subtypeVal_sideChartedSpace (n := n)
     (contMDiff_sphereBicollar hφd)
     (preimage_sphereBicollar_ballExterior hφ.injective hr) (hφ.isOpen_ballExterior_sdiff_range hr)
+
+/-- The inclusion of the exterior of a smoothly embedded coordinate ball into its boundaryless
+ambient manifold is a `C^k` smooth embedding, for the half-space charts of
+`Topology.IsOpenEmbedding.ballExteriorChartedSpace`. -/
+theorem isSmoothEmbedding_subtypeVal_ballExteriorChartedSpace {k : WithTop ℕ∞}
+    [IsManifold (𝓡 (n + 1)) k X] (hφ : IsOpenEmbedding φ)
+    (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡 (n + 1)) k φ) (hk : k ≤ ∞) (hr : 0 < r) :
+    letI := hφ.ballExteriorChartedSpace (n := n) hr
+    Manifold.IsSmoothEmbedding (𝓡∂ (n + 1)) (𝓡 (n + 1)) k
+      (Subtype.val : TauCeti.ballExterior φ r → X) := by
+  have : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
+  have : IsManifold (𝓡 n) k (Metric.sphere (0 : E) 1) := IsManifold.of_le le_top
+  exact (hφ.isBicollar_sphereBicollar hr).isSmoothEmbedding_subtypeVal_sideChartedSpace
+    (TauCeti.isLocalDiffeomorph_sphereBicollar hφd hk hr.ne') hk
+    (TauCeti.preimage_sphereBicollar_ballExterior hφ.injective hr)
+    (hφ.isOpen_ballExterior_sdiff_range hr)
 
 end Topology.IsOpenEmbedding
