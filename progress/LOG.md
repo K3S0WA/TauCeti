@@ -6585,3 +6585,23 @@ The earlier A-result bundle passed with SHA-256
 `434476d27bdfd046f488b506c4fdbde3848916928a8378accccd4c3614fe0e27`; the milestone push of
 `ef86f4600c53cf195d19879de449f26c394fdba8` returned `github_unavailable`, and direct inspection
 still shows public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+
+## MC §3.1.5 launched — 2026-12-23T21:56:20Z
+
+The MC §2.4.1 accepted-result bundle passed verification with **52 refs** and SHA-256
+`05e6e9ff56714f57cf7e50d2a2e79cd03420cca10a25392b6e24169811c34554`, including both accepted
+bifunctor heads and both required r2 branches. The milestone push of
+`c4d4a5bba25aa047e56d6c2f90dc3b57a8abc3a8` returned
+`service_error: github_unavailable: the platform's git did not finish in time`; direct post-push
+inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+No publication or retry is claimed.
+
+Launched Ultramath `smy0o9c2c` for MC §3.1.5 at base `c4d4a5bba2`: two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+A uses the direct cofibrant-resolution and Brown-preservation argument; B uses an independent
+derived-functor/localization or universal-property route. Both must retain every initial-object,
+J-colimit, postcomposition-Quillen, levelwise-cofibrant-diagram and cofibrant-point hypothesis and
+provide a meaningful identity-functor consumer. Worktrees are `verify-homotopy-colimit-quillen`
+and `verify-homotopy-colimit-quillen-alt` on `pr/homotopy-colimit-quillen` and
+`al/homotopy-colimit-quillen`. Preflight: `checks/next-mc-3.1.5/PREFLIGHT.md`. No accepted
+submissions yet. Records and a safety-bundle refresh follow. Reminder `r1460907` remains active.
