@@ -6402,3 +6402,20 @@ The A-result safety bundle passed verification with **46 refs**, 17 prerequisite
 inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
 No publication or retry is claimed. Direction B remains active, so no additional two-member run
 is started on the shared VM. Reminder `r1447687` remains scheduled.
+
+## AL §4.1.1 solved with two proofs — 2026-12-23T18:34:16Z
+
+Accepted Direction B `fd818d46043cbd945cec19daccdd0d26b8b1586d` as the independent packed
+alternative. Its prefunctor inserter over the total-arrow sigma index and single ordinary
+`NatTrans.pi'` equifier prove the strict evaluation-compatible equivalence, accessibility and both
+pointwise-presentability directions without using A's joint-equifier API. Evaluation/discrete
+consumers and Type/PUnit non-vacuity are present. Coordinator replay passed actual long lines,
+the **2,816-job** build, warning-fatal replay, **6** allowed axiom reports, native LocalAxioms
+(**91 declarations/zero violations**), focused module-system checking, exact-base lint (**91
+declarations/13 linters/no findings**) and Q5 (maximum 48). Review:
+`checks/al-4.1.1-b-coordinator-review.md`.
+
+Ultramath `smy0ecr4i` ended solved with two accepted solutions. A remains integrated as
+`bd93932b2f879117f61ba1f6153def03b35a3567`; B is preserved at its exact head and not stacked.
+MISTAKES.md entry 273 records the foreground replay. No full verifier or external CI is claimed.
+The accepted-result backup refresh and milestone push precede the AL §5.2.1 launch.
