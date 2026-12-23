@@ -5,7 +5,7 @@ Authors: The Tau Ceti contributors
 -/
 module
 
-public import Mathlib.CategoryTheory.Functor.Derived.Adjunction
+public import TauCeti.CategoryTheory.Functor.Derived.Adjunction
 public import TauCeti.AlgebraicTopology.ModelCategory.LeftDerived
 public import TauCeti.AlgebraicTopology.ModelCategory.RightDerived
 
@@ -81,10 +81,8 @@ noncomputable def derivedAdjunction
       (Functor.whiskerRight β LF ≫ (Functor.associator LD RG LF).hom)
       (weakEquivalences D) :=
     isRightDerivedFunctor_totalRightDerived_comp adj LC LD
-  exact adj.derived' (weakEquivalences C) (weakEquivalences D) α β
-    (adj.derivedη (weakEquivalences C) α β) (adj.derivedε (weakEquivalences D) α β)
-    (adj.derivedη_fac_app (weakEquivalences C) α β)
-    (adj.derivedε_fac_app (weakEquivalences D) α β)
+  exact (adj.compatibleDerivedAdjunction
+    α β (weakEquivalences C) (weakEquivalences D)).toAdjunction
 
 /-- The unit of the canonical derived adjunction is compatible with the original unit. -/
 theorem derivedAdjunction_unit_fac_app
@@ -97,7 +95,8 @@ theorem derivedAdjunction_unit_fac_app
         ((G ⋙ LC).totalRightDerivedUnit LD (weakEquivalences D)).app (F.obj X) := by
   let _ := isLeftDerivedFunctor_totalLeftDerived_comp (F := F) (G := G) LC LD
   let _ := isRightDerivedFunctor_totalRightDerived_comp adj LC LD
-  exact adj.derivedη_fac_app (weakEquivalences C) _ _ X
+  exact (adj.compatibleDerivedAdjunction
+    _ _ (weakEquivalences C) (weakEquivalences D)).unit_fac_app X
 
 /-- The counit of the canonical derived adjunction is compatible with the original counit. -/
 theorem derivedAdjunction_counit_fac_app
@@ -110,7 +109,8 @@ theorem derivedAdjunction_counit_fac_app
         LD.map (adj.counit.app Y) := by
   let _ := isLeftDerivedFunctor_totalLeftDerived_comp (F := F) (G := G) LC LD
   let _ := isRightDerivedFunctor_totalRightDerived_comp adj LC LD
-  exact adj.derivedε_fac_app (weakEquivalences D) _ _ Y
+  exact (adj.compatibleDerivedAdjunction
+    _ _ (weakEquivalences C) (weakEquivalences D)).counit_fac_app Y
 
 /-- A Quillen adjunction has canonical total derived functors of its two adjoints, and these are
 adjoint with unit and counit compatible with those of the original adjunction. -/
