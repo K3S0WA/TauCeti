@@ -17,10 +17,6 @@ with those weak equivalences. After transporting along equality of the weak-equi
 properties, two left derived pairs have a named natural isomorphism compatible with their
 counits, and this isomorphism is unique. If Brown's restricted preservation hypothesis holds for
 both model structures, both counits are isomorphisms at every object cofibrant for either one.
-
-## References
-
-* TauCetiRoadmap, `ModelCategoryTheory/ModelCategories`, §1.2.1.
 -/
 
 public section
