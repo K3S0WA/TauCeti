@@ -1,0 +1,4 @@
+scope: scoped: against c4dbf14f1b9928eb6e4e69b96b3cadb125523ef6
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.DerivedAdjunctionConsumer: checked 25 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.DerivedAdjunction: checked 13 compiled declaration(s)
+local-axioms: checked 2 changed module(s), 38 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

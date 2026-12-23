@@ -1358,3 +1358,7 @@ Updated: 2026-12-22T09:10:00Z
     `isInvertedBy₂_of_separate`. The submitted revision removes only those binders and passes the
     replay. Kind: hypothesis hygiene/process. Rules 1/16/19: remove unused private/generic premises
     rather than hiding them, while preserving the public mathematical statement.
+231. **The MC §2.1.3 Direction A replay again ran foreground after a background promise.** Its
+    independent review took about four minutes and passed, but `background: true` was omitted.
+    Kind: tooling/workflow. Rules 16/19: inspect the actual invocation and obtain a background job
+    id for multi-minute reviews; this was not a candidate or Lean failure.

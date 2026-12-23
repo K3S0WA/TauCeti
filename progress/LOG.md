@@ -5582,3 +5582,27 @@ adjunction consumer with actual canonical derived pairs and both compatibility e
 Launched **MC §2.1.3** as Ultramath `smxznlgtj`: two `moonshotai/kimi-k3.1-pro` members at maximum
 reasoning effort, 400 model steps per member and a 720-minute deadline. At launch there are zero
 accepted solutions and no coordinator replay, full verifier or external result. Disk: 46 GiB free.
+
+## MC §2.1.3 Direction A accepted locally — 2026-12-23T05:23:56Z
+
+Accepted Direction A `5b0e6711357725cde6cf51dd2e3395e05467f63a`, with a 187-line core (SHA-256
+`58631fa136f329bffd4af521d36c3498442cc0bdfa4819e7ae5ab5b89fb00902`) and 122-line consumer
+(SHA-256 `57dade112730b90aefcc19932f33b4f0bfa2b51c5ce64c1e39b3a4fcd97d7324`). Canonical
+total left/right derived pairs and the two absolute-composition instances use the accepted
+Quillen APIs. `Quillen.derived` is Mathlib `Adjunction.derived`; the two public equations are
+exactly `derivedη_fac_app` and `derivedε_fac_app`, and the Suggested existential corollary keeps
+its quantifier order and both compatibility equations. The identity consumer applies both at
+every object and jointly at the initial object.
+
+Independent checks passed actual `long_lines.py`, the **4,456-job** `--wfail` build, both warning-
+fatal source replays, exact statement elaboration, all 21 principal axiom reports, native
+LocalAxioms (**38 declarations, zero violations**), exact-base scoped lint (38 declarations/13
+environment linters) and the two-module system check. Review:
+`checks/mc-2.1.3-a-coordinator-review.md`. MISTAKES.md entry 231 records the foreground replay.
+This is local acceptance, not integration, full verification or external CI. Direction B remains
+active on its general absolute-pair alternative.
+
+The required accepted-result backup refresh passed pre-install and installed verification:
+3,469,744 bytes, SHA-256 `7e9830db5d37c05a6b187c2b795033546f410329bf704b1b99d568b80798c891`,
+26 refs and 15 prerequisites, containing A at `5b0e671135` and B's current head. `QUEUE.md`
+records A accepted and B active. Disk: 46 GiB free.
