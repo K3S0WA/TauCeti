@@ -5,6 +5,7 @@ Authors: The Tau Ceti contributors
 -/
 module
 
+public import TauCeti.AlgebraicTopology.ModelCategory.Quillen
 public import Mathlib.AlgebraicTopology.ModelCategory.BrownLemma
 public import Mathlib.AlgebraicTopology.ModelCategory.CofibrantObjectHomotopy
 public import Mathlib.AlgebraicTopology.ModelCategory.FibrantObjectHomotopy
@@ -59,6 +60,20 @@ theorem map_mem_of_weakEquivalence_of_isCofibrant
   have hp : W (F.map h.p) := W.of_precomp _ _ hs hsp
   rw [← h.fac, F.map_comp]
   exact W.comp_mem _ _ hi hp
+
+/-- A left Quillen functor sends every weak equivalence between cofibrant objects to a weak
+equivalence. This is the restricted form of Brown's lemma applied to its preservation of trivial
+cofibrations. -/
+lemma IsLeftQuillen.map_weakEquivalence_of_isCofibrant
+    (F : C ⥤ D) [ModelCategory D] [IsLeftQuillen F]
+    {X Y : C} (f : X ⟶ Y) [IsCofibrant X] [IsCofibrant Y] [WeakEquivalence f] :
+    WeakEquivalence (F.map f) := by
+  rw [weakEquivalence_iff]
+  apply map_mem_of_weakEquivalence_of_isCofibrant F (weakEquivalences D) ?_ f
+  intro A B g _ _ hg hWE
+  let _ : Cofibration g := hg
+  let _ : WeakEquivalence g := hWE
+  exact (weakEquivalence_iff _).1 (IsLeftQuillen.map_weakEquivalence F g)
 
 /-- **K. Brown's lemma**, fibrant form. Let `C` be a model category and `D` a category.
 Let `W` be a class of morphisms on `D` containing identities and satisfying two out of three.

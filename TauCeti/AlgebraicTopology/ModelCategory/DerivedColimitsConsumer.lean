@@ -72,6 +72,23 @@ theorem weakEquivalence_colimit_desc_precompose_of_cofibrant_resolution
     ((Quillen.isHomotopyColimitCocone_iff_exists_cofibrant_resolution L LJ hW c).2
       ⟨F', τ, hF', hτ, hq⟩) σ hF'' hσ
 
+/-- The identity functor preserves homotopy-colimit cocones by §3.1.5. The local instance
+rewrites postcomposition by the identity to the identity on the diagram category; arbitrary
+postcomposition still requires its own left-Quillen hypothesis. -/
+theorem isHomotopyColimitCocone_mapCocone_id
+    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
+    [(colimConstAdj (J := J) (C := C)).IsQuillen]
+    (hCof : ∀ {F' : J ⥤ C}, IsCofibrant F' → ∀ j, IsCofibrant (F'.obj j))
+    {F : J ⥤ C} (c : Cocone F) (hc : IsCofibrant c.pt)
+    (hF : ∀ j, IsCofibrant (F.obj j))
+    (h : IsHomotopyColimitCocone (weakEquivalences C) L LJ c) :
+    IsHomotopyColimitCocone (weakEquivalences C) L LJ ((𝟭 C).mapCocone c) := by
+  let _ : IsLeftQuillen ((Functor.whiskeringRight J C C).obj (𝟭 C)) := by
+    rw [Functor.whiskeringRight_obj_id]
+    infer_instance
+  exact Quillen.isHomotopyColimitCocone_mapCocone L LJ L LJ hW hW (𝟭 C)
+    hCof hCof c hc hF h
+
 namespace PUnitDiagram
 
 /-- Bounded-below cochain complexes of abelian groups are the concrete base model category. -/
@@ -117,6 +134,17 @@ theorem diagram_weakEquivalences_eq_levelwise :
   · intro h
     exact h ⟨PUnit.unit⟩
 
+/-- In the transported one-object diagram structure, cofibrant diagrams are levelwise cofibrant. -/
+theorem isCofibrant_levelwise {F : Discrete PUnit ⥤ ConsumerC} (hF : IsCofibrant F)
+    (j : Discrete PUnit) : IsCofibrant (F.obj j) := by
+  have hj : j = ⟨PUnit.unit⟩ := Subsingleton.elim _ _
+  subst j
+  rw [isCofibrant_iff_of_isInitial ((initial.to F).app ⟨PUnit.unit⟩)
+    (initialIsInitial.isInitialObj
+      ((evaluation (Discrete PUnit) ConsumerC).obj ⟨PUnit.unit⟩) (⊥_ _))]
+  have h := (cofibration_iff (initial.to F)).1 hF
+  exact (cofibration_iff _).2 h
+
 /-- The constant-diagram functor is right Quillen for the transported structure. -/
 local instance constIsRightQuillen :
     IsRightQuillen
@@ -152,6 +180,22 @@ theorem standardResolution_colimitCocone_isHomotopyColimit (F : Discrete PUnit �
       (((weakEquivalences ConsumerC).functorCategory (Discrete PUnit)).Q)
       (colimit.cocone (CofibrantObject.HoCat.resolutionObj F)) :=
   colimitCocone_isHomotopyColimit (CofibrantObject.HoCat.resolutionObj F) inferInstance
+
+/-- Explicit non-vacuity for §3.1.5: the identity on bounded-below cochain complexes preserves
+the ordinary-colimit homotopy-colimit cocone of the standard cofibrant resolution of any
+one-object diagram. The point and levelwise cofibrancy inputs are proved, not assumed. -/
+theorem standardResolution_mapCocone_id_isHomotopyColimit (F : Discrete PUnit ⥤ ConsumerC) :
+    IsHomotopyColimitCocone (weakEquivalences ConsumerC) (weakEquivalences ConsumerC).Q
+      (((weakEquivalences ConsumerC).functorCategory (Discrete PUnit)).Q)
+      ((𝟭 ConsumerC).mapCocone
+        (colimit.cocone (CofibrantObject.HoCat.resolutionObj F))) :=
+  isHomotopyColimitCocone_mapCocone_id (weakEquivalences ConsumerC).Q
+    (((weakEquivalences ConsumerC).functorCategory (Discrete PUnit)).Q)
+    diagram_weakEquivalences_eq_levelwise isCofibrant_levelwise
+    (colimit.cocone (CofibrantObject.HoCat.resolutionObj F))
+    (Quillen.isCofibrant_colimit inferInstance)
+    (fun j ↦ isCofibrant_levelwise inferInstance j)
+    (standardResolution_colimitCocone_isHomotopyColimit F)
 
 end PUnitDiagram
 
