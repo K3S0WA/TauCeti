@@ -11,8 +11,8 @@ public import TauCeti.AlgebraicTopology.ModelCategory.Localization
 /-!
 # Quillen adjunctions detected on fibrant objects
 
-A cofibration is a weak equivalence when it has the left lifting property against every
-fibration whose source and target are fibrant. Consequently, an adjunction between model
+A morphism is a weak equivalence when it has the left lifting property against every fibration
+whose source and target are fibrant. Consequently, an adjunction between model
 categories is Quillen exactly when its left adjoint preserves cofibrations and its right adjoint
 preserves fibrations between fibrant objects.
 
@@ -46,10 +46,10 @@ private lemma isIso_middle_of_isIso_composites {W X Y Z : C}
 
 variable [ModelCategory C]
 
-/-- A cofibration is a weak equivalence if it lifts against every fibration between fibrant
-objects. The converse lifting property already holds without fibrancy hypotheses. -/
-theorem weakEquivalence_of_cofibration_of_hasLiftingProperty_fibrant
-    {A B : C} (u : A ⟶ B) [Cofibration u]
+/-- A morphism is a weak equivalence if it lifts against every fibration between fibrant
+objects. -/
+theorem weakEquivalence_of_hasLiftingProperty_fibrant
+    {A B : C} (u : A ⟶ B)
     (hu : ∀ ⦃X Y : C⦄ (p : X ⟶ Y) [IsFibrant X] [IsFibrant Y] [Fibration p],
       HasLiftingProperty u p) : WeakEquivalence u := by
   let j := FibrantObject.HoCat.iResolutionObj B
@@ -100,9 +100,8 @@ theorem isLeftQuillen_of_cofibrations_le_and_map_fibration_of_isFibrant
   intro A B u hu
   have hcof : cofibrations D (F.map u) :=
     (MorphismProperty.inverseImage_iff _ _ _).1 (hc _ hu.1)
-  let _ : Cofibration (F.map u) := (cofibration_iff _).2 hcof
   refine ⟨hcof, (weakEquivalence_iff _).1 ?_⟩
-  apply weakEquivalence_of_cofibration_of_hasLiftingProperty_fibrant
+  apply weakEquivalence_of_hasLiftingProperty_fibrant
   intro X Y p _ _ _
   apply (adj.hasLiftingProperty_iff u p).2
   apply hasLiftingProperty_of_wfs (W₁ := trivialCofibrations C) (W₂ := fibrations C) _ _ hu

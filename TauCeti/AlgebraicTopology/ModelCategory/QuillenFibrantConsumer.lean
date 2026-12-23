@@ -28,16 +28,21 @@ abbrev ConsumerC := CochainComplex.Plus (ModuleCat.{0} ℤ)
 
 noncomputable section
 
+/-- The canonical abelian structure on abelian groups. -/
 local instance consumerAbelian : Abelian (ModuleCat.{0} ℤ) := ModuleCat.abelian
 
+/-- The preadditive structure induced by `consumerAbelian`. -/
 local instance consumerPreadditive : Preadditive (ModuleCat.{0} ℤ) := Abelian.toPreadditive
 
+/-- Quasi-isomorphisms are the weak equivalences of the concrete consumer. -/
 local instance consumerWeakEquivalences : CategoryWithWeakEquivalences ConsumerC :=
   CochainComplex.Plus.modelCategoryQuillen.instCategoryWithWeakEquivalences
 
+/-- Monomorphisms are the cofibrations of the concrete consumer. -/
 local instance consumerCofibrations : CategoryWithCofibrations ConsumerC :=
   CochainComplex.Plus.modelCategoryQuillen.instCategoryWithCofibrations
 
+/-- The fibrations of the concrete consumer. -/
 local instance consumerFibrations : CategoryWithFibrations ConsumerC :=
   CochainComplex.Plus.modelCategoryQuillen.instCategoryWithFibrations
 
@@ -46,6 +51,7 @@ local instance consumerFibrations : CategoryWithFibrations ConsumerC :=
 noncomputable def canonicalModelCategory : ModelCategory ConsumerC :=
   CochainComplex.Plus.modelCategoryQuillen.instModelCategory
 
+/-- The concrete consumer uses its named canonical model structure. -/
 local instance consumerModelCategory : ModelCategory ConsumerC := canonicalModelCategory
 
 local notation "idAdj" => (Adjunction.id : (𝟭 ConsumerC) ⊣ (𝟭 ConsumerC))
