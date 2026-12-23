@@ -1,0 +1,114 @@
+progress/backup/tauceti-unpushed.bundle is okay
+Protected bundle and required heads verified.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  210G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE old rc1 package cache; source and refs retained in verify-inserter-finality
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-finality/.lake/packages
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  201G   45G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE old rc1 package cache; source and refs retained in verify-accessible-completeness-4.38
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessible-completeness-4.38/.lake/packages
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  193G   53G  79% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE old rc1 package cache; source and refs retained in verify-quillen-r1-4.38
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-r1-4.38/.lake/packages
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  184G   62G  76% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE obsolete Lean 4.37 toolchain explicitly authorized for removal
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.elan/toolchains/leanprover--lean4---v4.37.0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  181G   65G  74% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE rebuildable dependency build output in programme-local duplicate package cache
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  181G   65G  74% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE rebuildable dependency build output in programme-local duplicate package cache
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  181G   65G  74% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE rebuildable dependency build output in programme-local duplicate package cache
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  181G   65G  74% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE rebuildable dependency build output in programme-local duplicate package cache
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  181G   65G  74% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE rebuildable dependency build output in programme-local duplicate package cache
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  180G   66G  74% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE rebuildable dependency build output in programme-local duplicate package cache
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  178G   68G  73% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE rebuildable dependency build output in programme-local duplicate package cache
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  178G   68G  73% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE rebuildable dependency build output in programme-local duplicate package cache
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  178G   68G  73% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE superseded scratch safety copy after installed bundle verification: .scratch/pre-install-all-local-heads.bundle
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  177G   69G  73% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE superseded scratch safety copy after installed bundle verification: .scratch/post-4.38-complete-local-heads.bundle
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  176G   70G  72% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE superseded scratch safety copy after installed bundle verification: .scratch/post-4.38-al-local-heads.bundle
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  176G   71G  72% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE superseded scratch safety copy after installed bundle verification: .scratch/cleanup-all-local-heads-20261220.bundle
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  175G   71G  72% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE old replay outputs; accepted source and current receipts retained
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxyw00k6-m2
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  174G   72G  71% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE rebuildable completed-candidate build output; unpublished source/worktree/bundle retained
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-tubular-uniqueness-linear-alt/.lake/build
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  173G   73G  71% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE rebuildable old package cache; source and refs retained
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-coproduct-saturation/.lake/packages
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  173G   73G  71% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE rebuildable Mathlib download cache, not the current shared package tree
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/mathlib
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  172G   74G  70% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE rebuildable native checker binaries
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/tauceti/local-axioms
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  172G   75G  70% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+REMOVE rebuildable uv/tool download cache
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/uv
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  171G   75G  70% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+
+CLEANUP COMPLETE
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  171G   75G  70% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

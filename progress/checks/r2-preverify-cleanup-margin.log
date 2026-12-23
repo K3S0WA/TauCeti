@@ -1,0 +1,37 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  171G   75G  70% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-bifibrant-derivability/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-categorical-pullback-accessible/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-categorical-pullback-accessible-alt/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-derived-adjunction/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-derived-adjunction-alt/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-equifier-accessible/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-equifier-accessible-alt/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-equifier-presentable/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-equifier-presentable-alt/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-accessible/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-accessible-alt/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-joint-equifier-accessible/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-joint-equifier-accessible-alt/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-joint-inserter-accessible/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-joint-inserter-accessible-alt/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-model-category-two-variable/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-model-category-two-variable-alt/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-model-structure-independence/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-model-structure-independence-alt/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-equivalence/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-equivalence-alt/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-fibrant-characterization/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-fibrant-characterization-alt/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-tubular-uniqueness/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-tubular-uniqueness-alt/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-tubular-uniqueness-linear/.lake/build
+REMOVE rebuildable named-build output: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-wfs-two-variable/.lake/build
+
+MARGIN CLEANUP COMPLETE
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  171G   76G  70% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 178305156  78761388      70% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+progress/backup/tauceti-unpushed.bundle is okay
+75 GiB GATE AND ALL PROTECTED ARTIFACT CHECKS PASS

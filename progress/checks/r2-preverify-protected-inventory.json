@@ -1,0 +1,282 @@
+{
+  "fork_ref_count": 65,
+  "local_branch_count": 89,
+  "worktree_count": 75,
+  "unpublished": [
+    {
+      "ref": "refs/heads/al/ball-exterior-boundary-sum",
+      "head": "adee61b2a3c5cf73d523025392c920d73ae1b652"
+    },
+    {
+      "ref": "refs/heads/al/cat-presentability",
+      "head": "6126d8b4e2adda5ea6204123aea00939e34c7212"
+    },
+    {
+      "ref": "refs/heads/al/categorical-pullback-accessible",
+      "head": "f48c82be7ebcc3d718478c5b1c0ee4c3f597737a"
+    },
+    {
+      "ref": "refs/heads/al/derived-adjunction",
+      "head": "e6437120d7769c79590fc0551c5d39c0aa1995fb"
+    },
+    {
+      "ref": "refs/heads/al/equifier-accessible",
+      "head": "58b8ddd4e657f0b9491c0cc44c45193a3bef48bf"
+    },
+    {
+      "ref": "refs/heads/al/equifier-presentable",
+      "head": "f80c8028a67007e14edf70257a075bedb6a3a5e9"
+    },
+    {
+      "ref": "refs/heads/al/inserter-accessible",
+      "head": "1d4dd0f297eafbf47ab1bc16180338e82f489d7d"
+    },
+    {
+      "ref": "refs/heads/al/joint-equifier-accessible",
+      "head": "a1401f1aa0ffd0a2d13b577db81e2cdb58244a26"
+    },
+    {
+      "ref": "refs/heads/al/joint-inserter-accessible",
+      "head": "929d51beef499c0a1a8b169b12a0ea733beb286f"
+    },
+    {
+      "ref": "refs/heads/al/model-category-two-variable",
+      "head": "aca3ccfbfe19b4adc6c2cdc39f91a3f824626592"
+    },
+    {
+      "ref": "refs/heads/al/model-structure-independence",
+      "head": "e5c78f6ffe7ca5c4d17b3bffde5dd2590a1ce33e"
+    },
+    {
+      "ref": "refs/heads/al/quillen-equivalence",
+      "head": "0937047fd77ffff203e818bd0140fd0823f1a072"
+    },
+    {
+      "ref": "refs/heads/al/quillen-equivalence-closure",
+      "head": "6f61efbe089ceaec2ffb810425577f5d6033e5a1"
+    },
+    {
+      "ref": "refs/heads/al/quillen-fibrant-characterization",
+      "head": "a07c08d1b2bd47b48993064fa664957e1df52c3b"
+    },
+    {
+      "ref": "refs/heads/al/tubular-uniqueness",
+      "head": "5adaf92572f975c24a1ed76f71665ad7d429fdfd"
+    },
+    {
+      "ref": "refs/heads/al/tubular-uniqueness-linear",
+      "head": "40cddb13bcd4323c872ecdba9fdbee359fb4340c"
+    },
+    {
+      "ref": "refs/heads/gt/bounded-ball-transport",
+      "head": "c56d11703a4ecee25d7a6158511799381da786a6"
+    },
+    {
+      "ref": "refs/heads/pr/accessibility-completeness-r2",
+      "head": "71c2c0f42e5d70eefa719cc9f4b0a3cd31edc818"
+    },
+    {
+      "ref": "refs/heads/pr/bifibrant-derivability-r2",
+      "head": "092c800f3e86dc75270573bdb4466cf9a208efaf"
+    },
+    {
+      "ref": "refs/heads/pr/categorical-pullback-accessible",
+      "head": "2aa4be912da8e79330f092fb50e3ffad772cda75"
+    },
+    {
+      "ref": "refs/heads/pr/derived-adjunction",
+      "head": "5b0e6711357725cde6cf51dd2e3395e05467f63a"
+    },
+    {
+      "ref": "refs/heads/pr/equifier-accessible",
+      "head": "3622f4bbb6561370f8ccb8f4366abc280de45c7e"
+    },
+    {
+      "ref": "refs/heads/pr/equifier-presentable",
+      "head": "bd6dc323762c944e2d155c7db0f1e83159b2da93"
+    },
+    {
+      "ref": "refs/heads/pr/inserter-accessible",
+      "head": "ce288ae6b13dffe001a5bc5dfdc10da3b1c01b7a"
+    },
+    {
+      "ref": "refs/heads/pr/joint-equifier-accessible",
+      "head": "433f7c1b7c5ed4380c973afe2aab994ccd8d7ddc"
+    },
+    {
+      "ref": "refs/heads/pr/joint-inserter-accessible",
+      "head": "90dc2a77cf223bde0ccb3c5d226b53178d654596"
+    },
+    {
+      "ref": "refs/heads/pr/model-category-two-variable",
+      "head": "80eceed808539c562bb0f1753934f32bcf338d82"
+    },
+    {
+      "ref": "refs/heads/pr/model-structure-independence",
+      "head": "e0b94bd11325302204ef2deaca850c199663d414"
+    },
+    {
+      "ref": "refs/heads/pr/quillen-equivalence",
+      "head": "8518031aac1d7052666a0860fd387235f16d1366"
+    },
+    {
+      "ref": "refs/heads/pr/quillen-equivalence-closure",
+      "head": "049018f55ef0d94e51e0068c320336b0cde5eab8"
+    },
+    {
+      "ref": "refs/heads/pr/quillen-fibrant-characterization",
+      "head": "ab40326eca34d1e077351b4e32d44582c0cda104"
+    },
+    {
+      "ref": "refs/heads/pr/tubular-uniqueness",
+      "head": "abe436b36975502de028e14cfe7b347070055944"
+    },
+    {
+      "ref": "refs/heads/pr/tubular-uniqueness-linear",
+      "head": "aa202082906e88b81b0c1e16dda2074edbad2874"
+    },
+    {
+      "ref": "refs/heads/programme",
+      "head": "1d892c7e2b7bfc4cf7f88e30217c2c16147c6857"
+    }
+  ],
+  "dirty": [],
+  "unpublished_heads_not_on_fork": [
+    {
+      "ref": "refs/heads/al/ball-exterior-boundary-sum",
+      "head": "adee61b2a3c5cf73d523025392c920d73ae1b652"
+    },
+    {
+      "ref": "refs/heads/al/cat-presentability",
+      "head": "6126d8b4e2adda5ea6204123aea00939e34c7212"
+    },
+    {
+      "ref": "refs/heads/al/categorical-pullback-accessible",
+      "head": "f48c82be7ebcc3d718478c5b1c0ee4c3f597737a"
+    },
+    {
+      "ref": "refs/heads/al/derived-adjunction",
+      "head": "e6437120d7769c79590fc0551c5d39c0aa1995fb"
+    },
+    {
+      "ref": "refs/heads/al/equifier-accessible",
+      "head": "58b8ddd4e657f0b9491c0cc44c45193a3bef48bf"
+    },
+    {
+      "ref": "refs/heads/al/equifier-presentable",
+      "head": "f80c8028a67007e14edf70257a075bedb6a3a5e9"
+    },
+    {
+      "ref": "refs/heads/al/inserter-accessible",
+      "head": "1d4dd0f297eafbf47ab1bc16180338e82f489d7d"
+    },
+    {
+      "ref": "refs/heads/al/joint-equifier-accessible",
+      "head": "a1401f1aa0ffd0a2d13b577db81e2cdb58244a26"
+    },
+    {
+      "ref": "refs/heads/al/joint-inserter-accessible",
+      "head": "929d51beef499c0a1a8b169b12a0ea733beb286f"
+    },
+    {
+      "ref": "refs/heads/al/model-category-two-variable",
+      "head": "aca3ccfbfe19b4adc6c2cdc39f91a3f824626592"
+    },
+    {
+      "ref": "refs/heads/al/model-structure-independence",
+      "head": "e5c78f6ffe7ca5c4d17b3bffde5dd2590a1ce33e"
+    },
+    {
+      "ref": "refs/heads/al/quillen-equivalence",
+      "head": "0937047fd77ffff203e818bd0140fd0823f1a072"
+    },
+    {
+      "ref": "refs/heads/al/quillen-equivalence-closure",
+      "head": "6f61efbe089ceaec2ffb810425577f5d6033e5a1"
+    },
+    {
+      "ref": "refs/heads/al/quillen-fibrant-characterization",
+      "head": "a07c08d1b2bd47b48993064fa664957e1df52c3b"
+    },
+    {
+      "ref": "refs/heads/al/tubular-uniqueness",
+      "head": "5adaf92572f975c24a1ed76f71665ad7d429fdfd"
+    },
+    {
+      "ref": "refs/heads/al/tubular-uniqueness-linear",
+      "head": "40cddb13bcd4323c872ecdba9fdbee359fb4340c"
+    },
+    {
+      "ref": "refs/heads/gt/bounded-ball-transport",
+      "head": "c56d11703a4ecee25d7a6158511799381da786a6"
+    },
+    {
+      "ref": "refs/heads/pr/accessibility-completeness-r2",
+      "head": "71c2c0f42e5d70eefa719cc9f4b0a3cd31edc818"
+    },
+    {
+      "ref": "refs/heads/pr/bifibrant-derivability-r2",
+      "head": "092c800f3e86dc75270573bdb4466cf9a208efaf"
+    },
+    {
+      "ref": "refs/heads/pr/categorical-pullback-accessible",
+      "head": "2aa4be912da8e79330f092fb50e3ffad772cda75"
+    },
+    {
+      "ref": "refs/heads/pr/derived-adjunction",
+      "head": "5b0e6711357725cde6cf51dd2e3395e05467f63a"
+    },
+    {
+      "ref": "refs/heads/pr/equifier-accessible",
+      "head": "3622f4bbb6561370f8ccb8f4366abc280de45c7e"
+    },
+    {
+      "ref": "refs/heads/pr/equifier-presentable",
+      "head": "bd6dc323762c944e2d155c7db0f1e83159b2da93"
+    },
+    {
+      "ref": "refs/heads/pr/inserter-accessible",
+      "head": "ce288ae6b13dffe001a5bc5dfdc10da3b1c01b7a"
+    },
+    {
+      "ref": "refs/heads/pr/joint-equifier-accessible",
+      "head": "433f7c1b7c5ed4380c973afe2aab994ccd8d7ddc"
+    },
+    {
+      "ref": "refs/heads/pr/joint-inserter-accessible",
+      "head": "90dc2a77cf223bde0ccb3c5d226b53178d654596"
+    },
+    {
+      "ref": "refs/heads/pr/model-category-two-variable",
+      "head": "80eceed808539c562bb0f1753934f32bcf338d82"
+    },
+    {
+      "ref": "refs/heads/pr/model-structure-independence",
+      "head": "e0b94bd11325302204ef2deaca850c199663d414"
+    },
+    {
+      "ref": "refs/heads/pr/quillen-equivalence",
+      "head": "8518031aac1d7052666a0860fd387235f16d1366"
+    },
+    {
+      "ref": "refs/heads/pr/quillen-equivalence-closure",
+      "head": "049018f55ef0d94e51e0068c320336b0cde5eab8"
+    },
+    {
+      "ref": "refs/heads/pr/quillen-fibrant-characterization",
+      "head": "ab40326eca34d1e077351b4e32d44582c0cda104"
+    },
+    {
+      "ref": "refs/heads/pr/tubular-uniqueness",
+      "head": "abe436b36975502de028e14cfe7b347070055944"
+    },
+    {
+      "ref": "refs/heads/pr/tubular-uniqueness-linear",
+      "head": "aa202082906e88b81b0c1e16dda2074edbad2874"
+    },
+    {
+      "ref": "refs/heads/programme",
+      "head": "1d892c7e2b7bfc4cf7f88e30217c2c16147c6857"
+    }
+  ]
+}

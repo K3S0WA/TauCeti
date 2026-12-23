@@ -5925,3 +5925,26 @@ No full receipt, SUBMISSIONS entry or external CI is claimed yet. Disk before ve
 36 GiB, below the required 75 GiB start gate, so no verifier has been started. The next action is
 the protected-source inventory and rebuildable-output cleanup; MISTAKES.md entries 243–247 record
 only the corrected harness/process issues above.
+## Protected cleanup and AL §7.1.3 r2 verifier start — 2026-12-23T09:27:00Z
+
+The attempted programme push of `1d892c7e2b7bfc4cf7f88e30217c2c16147c6857` returned
+`service_error: github_unavailable: the platform's git did not finish in time`. Direct
+`git ls-remote --heads omm programme` still returns `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`,
+so this checkpoint is not published; retry remains queued at a later milestone.
+
+The pre-cleanup inventory (`checks/r2-preverify-protected-inventory.json`) found 75 clean worktrees,
+89 local branches and 33 heads not exactly on the fork. Before deleting output, the refreshed
+installed bundle passed verification: 3,731,597 bytes, SHA-256
+`4b114bb1cc91623c557c70c8650d77482670b7f32aca5263b35a41da51db2af4`, 34 refs and 16
+prerequisites, explicitly including both r2 heads and the programme checkpoint.
+
+Cleanup removed only three old rc1 package/build trees, the obsolete 4.37 toolchain,
+programme-local duplicate dependency build outputs, superseded scratch bundles/replay outputs, old
+named-build outputs and rebuildable download/checker caches. No source, branch, commit, worktree or
+receipt was deleted; the current rc2 toolchain and shared package cache were explicitly preserved.
+The first pass stopped below the exact gate (MISTAKES.md entry 248); the margin pass completed with
+**78,761,388 KiB available**, then re-verified all protected commits, current caches, receipts and
+the installed bundle. Logs: `checks/r2-preverify-cleanup{,-margin}.log`.
+
+The AL §7.1.3 r2 full verifier may now start under the 75 GiB gate. It is the only full-build tree;
+a background monitor will stop it if free space falls below 10 GiB. No result is claimed in advance.

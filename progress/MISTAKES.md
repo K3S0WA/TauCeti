@@ -1434,3 +1434,12 @@ Updated: 2026-12-22T09:10:00Z
     LOG.md unchanged. Readback caught it; the block was moved verbatim and entry 247 was added.
     Kind: process/record integrity. Rule 19: use one output per stdin stream and read both targets
     back before committing records.
+248. **The first cleanup assertion stopped just below the strict 75 GiB verifier gate.** `df -h`
+    rounded the display to 75G, but `df -Pk` showed 78,033,944 KiB, about 595 MiB below the exact
+    threshold. No verifier started. A second pass removed only reproducible public-clone/replay and
+    named-build outputs and passed at 78,761,388 KiB. Kind: tooling/resource measurement. Rule 19:
+    implement disk gates in exact KiB, not rounded human-readable output.
+249. **The two-output/one-stdin append mistake recurred while recording cleanup.** Readback logic
+    caught that entry 248 and the LOG section had both gone into LOG.md. Entry 248 was moved to
+    MISTAKES.md and the LOG section retained verbatim; no proof or receipt evidence changed. Kind:
+    process/record integrity. Rule 19: never chain two `cat >>` commands on one stdin stream.
