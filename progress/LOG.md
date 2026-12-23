@@ -6621,3 +6621,14 @@ Direction B remains active on its independent derived-functor/localization or un
 route; no B report is waiting and the run has not been finished. MISTAKES.md entry 279 records
 the foreground invocation. No full verifier or external CI is claimed. The A-result backup
 refresh and milestone push follow.
+
+## MC §3.1.5 A-result publication checkpoint — 2026-12-23T22:54:39Z
+
+The A-result bundle passed verification with **54 refs** and SHA-256
+`8a68c969e8f5a07ae94d6dd7073a6cc159fff56dd799ad883a4b9baa19b65374`, including A at
+`23f866cf48a31756b86991400a8fc435be84c4ee` and both required r2 branches. The milestone push of
+`6892e3aa0bc72b05a68c850d7b28ed73110667cf` returned
+`service_error: github_unavailable: the platform's git did not finish in time`; direct post-push
+inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+No publication or retry is claimed. Direction B remains active, so no additional two-member run
+is started on the shared VM. Reminder `r1463186` remains scheduled.
