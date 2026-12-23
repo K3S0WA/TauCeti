@@ -1337,3 +1337,9 @@ Updated: 2026-12-22T09:10:00Z
     independent review took about six minutes and passed, including both concrete consumers, but
     `background: true` was omitted. Kind: tooling/workflow. Rules 16/19: check the invocation
     itself and obtain a job id for multi-minute reviews; this was not a candidate or Lean failure.
+227. **The integrated MC §1.2.1 harness replayed sources before building their dependencies.** Its
+    first direct replay failed because `Brown.olean` was absent, before checking the theorem.
+    Building first and then replaying passed all 4,328 jobs and both warning-fatal sources, but
+    that multi-minute continuation also omitted `background: true`. Kind: tooling/verification
+    workflow. Rules 16/19: order dependency build before source replay, classify setup failures
+    separately from proof failures, and actually use background execution.

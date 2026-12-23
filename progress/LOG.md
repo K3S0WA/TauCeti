@@ -5446,3 +5446,20 @@ The required accepted-result backup refresh passed pre-install and installed ver
 3,379,719 bytes, SHA-256 `ec38e819a1b99d0ac159df0a4fe195275d73db8a4078debb9117fffed33d22aa`,
 22 refs and 14 prerequisites, containing A at `e0b94bd113` and B's unaccepted validation head.
 `QUEUE.md` records the outcome. Integration follows. Disk: 52 GiB free.
+
+## MC §1.2.1 A integrated; MC §1.3.1 next — 2026-12-23T03:50:06Z
+
+Cherry-picked the accepted proof as `a784539cd7`, its consumer documentation correction as
+`35ea73203e`, and the citation removal as `d5c6b35aa8430582f105c5346ab744ac18b3ee86` on unchanged
+upstream `5bfb6b7ff5`. Both source hashes remain exactly the accepted `9deec7e578…eaa3` and
+`9f01929c75…d8d8`. The initial integrated replay tried to elaborate before `Brown.olean` existed;
+this was a harness-order failure, not a proof failure. Building first completed **4,328 jobs**, and
+both subsequent local warning-fatal replays passed. MISTAKES.md entry 227 records that ordering
+mistake and the omitted background flag. No dependency-wide `--wfail` or full verifier is claimed.
+
+The integration backup refresh passed pre-install and installed verification: 3,385,111 bytes,
+SHA-256 `b6fcc3a357b1135690c874c9b83dcd8cb9da4b4568cacf93f69f5c2d53037e64`, 22 refs and 14
+prerequisites, containing the integrated programme head and accepted A. `QUEUE.md` now records A
+integrated and B unaccepted. MC §1.3.1 is the next ready ModelCategories row; its contradictory
+historical readiness/waiting prose requires a fresh dependency and claim audit before launch.
+Disk: 51 GiB free.
