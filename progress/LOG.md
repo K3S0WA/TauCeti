@@ -6104,3 +6104,22 @@ The programme push attempt at `b3dd5fc17c` returned
 `service_error: github_unavailable: the platform's git did not finish in time`; direct ref read
 remains `c70e5c16b6`, so no publication is claimed. The required accepted-result backup refresh
 follows this records commit. Queue order now moves to MC §3.1.2.
+
+## Upstream merge and MC §3.1.2 allocation — 2026-12-23T11:50:00Z
+
+Merged newest upstream `acc4df3b149481dc82c441d5709f5221ef8b31c3` into `programme` as
+`51a5676c9f529878d9a8dce22d9cd0f0d9d1b4df`. Lean/Mathlib pins are unchanged; `Quillen.lean`
+remains absent, so #63040 has not merged and no namespace adaptation is due. The merged named
+build of `HomotopyColimits` and `ModelStructureUniquenessConsumer` passed **4,292 jobs**.
+
+Direct ref checks corrected a coordinator misread: §3.1.1 is local accepted history, not
+upstream content (MISTAKES.md entry 260). MC §3.1.2 therefore remains local programme-
+integration work with no independent PR packaging. Live `IsHomotopyColimitCocone` open-PR search
+returned zero; three broad invariance hits are unrelated GeneralizedCohomology work, and #7256
+is the only Intention hit. All three canonical clauses and a meaningful consumer are required.
+
+Allocated `pr/homotopy-colimit-invariance` and `al/homotopy-colimit-invariance` at `51a5676c9f`
+with shared rc2 packages. A uses arbitrary localized diagrams and `desc`/inverse equations; B
+uses an independent canonical-localization/Yoneda route. Preflight:
+`checks/next-mc-3.1.2/PREFLIGHT.md`. Disk after allocation: 67 GiB free. Launch follows with zero
+accepted solutions and no coordinator replay.

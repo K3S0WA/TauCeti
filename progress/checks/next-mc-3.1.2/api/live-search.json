@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-12-23T11:46:15Z",
+  "pr_searches": [
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open IsHomotopyColimitCocone",
+      "total_count": 0,
+      "incomplete_results": false
+    },
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open homotopy colimit invariance",
+      "total_count": 3,
+      "incomplete_results": false,
+      "hits": [
+        {"number": 59127, "roadmap": "GeneralizedCohomology", "assessment": "projective spectra/cell levels; not MC §3.1.2"},
+        {"number": 59134, "roadmap": "GeneralizedCohomology", "assessment": "simplicial principal-action homotopy orbits; not MC §3.1.2"},
+        {"number": 59097, "roadmap": "GeneralizedCohomology", "assessment": "singular orbits of bundles; not MC §3.1.2"}
+      ]
+    }
+  ],
+  "issue_search": {
+    "query": "repo:TauCetiProject/TauCetiRoadmap is:issue is:open \"ModelCategories\" \"3.1.2\"",
+    "total_count": 1,
+    "incomplete_results": false,
+    "assessment": "Only programme-owned #7256, which explicitly includes MC §3.1.2 as in progress."
+  },
+  "upstream_ref_check": {
+    "ref": "acc4df3b149481dc82c441d5709f5221ef8b31c3",
+    "homotopy_colimits_path_present": false,
+    "note": "The §3.1.1 file is in local integration history (8810d9f502/fdccdaf031), not upstream main."
+  }
+}

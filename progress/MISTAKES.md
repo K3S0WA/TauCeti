@@ -1488,3 +1488,9 @@ Updated: 2026-12-22T09:10:00Z
     minutes and passed all checks, but `background: true` was omitted. Kind: tooling/workflow.
     Rule 19: long coordinator checks require an actual background job id; this was not a candidate
     failure.
+260. **The MC §3.1.2 preflight briefly misread a local homotopy-colimit commit as upstream.**
+    `git log` showed local `8810d9f502`/`fdccdaf031`, while direct `git cat-file` and
+    `git merge-base` checks show that neither is on upstream main and the file is absent there.
+    The target remains local integration work with no independent PR packaging. Kind:
+    process/ownership verification. Rule 13/19: test exact ref membership and file presence before
+    declaring a dependency upstream.
