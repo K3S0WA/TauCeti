@@ -44,6 +44,7 @@ noncomputable def localizerMorphism (F : C ⥤ D) [IsLeftQuillen F] :
   map := by
     intro X Y f hf
     rw [MorphismProperty.inverseImage_iff]
+    -- The restricted functor sends a cofibrant-subcategory morphism to `F.map f.hom`.
     change weakEquivalences D (F.map f.hom)
     rw [← weakEquivalence_iff, weakEquivalence_iff_of_objectProperty] at hf
     rw [← weakEquivalence_iff]
