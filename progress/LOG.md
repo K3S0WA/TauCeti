@@ -5804,3 +5804,16 @@ is shorter than B's 704-line alternative and exposes an explicit derived adjoint
 The accepted-result backup refresh passed: 3,761,407 bytes, SHA-256
 `e4baa39e4b3a98642adfc8dc7a83f2226147a1e0e6b7080a09958a8ba3e2b22a`, 30 refs and 16
 prerequisites, containing both accepted heads. Integration follows. Disk: 41 GiB free.
+
+## MC §2.2.1 A integrated; MC §2.2.2 next — 2026-12-23T07:54:38Z
+
+Integrated selected A as `3c11537cc9` and `f6760aeae5006f420aab69e5ea152a38b587e8f9`, preserving
+exact source hashes `4e97a9d96f…ff4` and `002cf55176…100` on unchanged upstream `0bb1a10d62`.
+The integrated Quillen-equivalence build completed **4,470 jobs**, and both local warning-fatal
+source replays passed. No dependency-wide `--wfail`, full verifier or external CI is claimed.
+
+The integration backup refresh passed pre-install and installed verification: 3,768,789 bytes,
+SHA-256 `5671e5b8375125536941467b6c8e420d7e2fb68daa56511703b0f89b0f1a2c45`, 30 refs and 16
+prerequisites, containing the integrated programme head and both accepted alternatives.
+`QUEUE.md` records A integrated and B accepted as an alternative. MC §2.2.2 preflight follows.
+Disk: 41 GiB free.
