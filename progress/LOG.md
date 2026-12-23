@@ -5631,3 +5631,16 @@ Selected A `5b0e6711357725cde6cf51dd2e3395e05467f63a` for integration because it
 not stacked. The accepted-result backup refresh passed: 3,477,582 bytes, SHA-256
 `7e77e71e7933871dd735b85c167ad8eadd366c14fe8b29604d58d3dff78c5c3b`, 26 refs and 15
 prerequisites, containing both accepted heads. Integration follows. Disk: 46 GiB free.
+
+## MC §2.1.3 A integrated; MC §2.1.4 next — 2026-12-23T05:42:45Z
+
+Integrated selected A as `51075ac3bd` and `b72095db82ff2b668fee67de1596195258719e2c`, preserving
+exact source hashes `58631fa136…0902` and `57dade1127…7324` on unchanged upstream `27e94fcf61`.
+The integrated derived-adjunction build completed **4,456 jobs**, and both local warning-fatal
+source replays passed. No dependency-wide `--wfail`, full verifier or external CI is claimed.
+
+The integration backup refresh passed pre-install and installed verification: 3,490,950 bytes,
+SHA-256 `eac717f1659f88e5e5923c36f72449ef23012acde25a5712177386e35bffbd3c`, 26 refs and 15
+prerequisites, containing the integrated programme head and both accepted alternatives.
+`QUEUE.md` records A integrated and B accepted as an alternative. MC §2.1.4 preflight follows.
+Disk: 46 GiB free.
