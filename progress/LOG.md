@@ -6354,3 +6354,23 @@ findings**) and Q5 (maxima 13/30/45). B is preserved at its exact head and not s
 Ultramath `smy0cca8d` ended solved with two accepted solutions. MISTAKES.md entry 271 records
 coordinator-only foreground/empty-scope issues. No full verifier or external CI is claimed. The
 accepted-result backup refresh and milestone push precede the AL §4.1.1 launch.
+
+## AL §4.1.1 launched — 2026-12-23T17:19:15Z
+
+The AL §3.1.2 accepted-result bundle passed verification with **44 refs** and SHA-256
+`f322504f7f38402b92f4d75e88fd483f718cf44f5bc50f4abf13a313305b0c60`, including both accepted
+iso-inserter heads and both required r2 branches. The milestone push of
+`bfde00d2363d4ca03539843d9a6e4eb22b08c867` returned
+`service_error: github_unavailable: the platform's git did not finish in time`; direct post-push
+inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+No publication or retry is claimed.
+
+Launched Ultramath `smy0ecr4i` for AL §4.1.1 at base `bfde00d236`: two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+A implements the canonical source/target joint-inserter and composition/identity joint-equifier
+route; B uses an independent packed/final-presentation or limit-sketch assembly. Both must prove
+κ-accessibility, exact pointwise presentability and evaluation compatibility with a meaningful
+consumer. Worktrees are `verify-functor-category-accessible` and
+`verify-functor-category-accessible-alt` on `pr/functor-category-accessible` and
+`al/functor-category-accessible`. Preflight: `checks/next-al-4.1.1/PREFLIGHT.md`. No accepted
+submissions yet. Records and a safety-bundle refresh follow. Reminder `r1447687` remains active.
