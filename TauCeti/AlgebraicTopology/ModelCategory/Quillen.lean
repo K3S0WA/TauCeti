@@ -103,7 +103,7 @@ lemma isCofibrant_obj [IsLeftQuillen F] [PreservesColimit (Functor.empty.{0} C) 
 preserves the initial object and is left Quillen on the diagram model structures. -/
 lemma isCofibrant_whiskeringRight_obj {J : Type*} [SmallCategory J]
     [ModelCategory (J ⥤ C)] [ModelCategory (J ⥤ D)]
-    [IsLeftQuillen F] [PreservesColimit (Functor.empty.{0} C) F]
+    [PreservesColimit (Functor.empty.{0} C) F]
     [IsLeftQuillen ((Functor.whiskeringRight J C D).obj F)]
     {K : J ⥤ C} (hK : IsCofibrant K) : IsCofibrant (K ⋙ F) := by
   let _ : PreservesColimitsOfShape (Discrete PEmpty.{1}) F :=
