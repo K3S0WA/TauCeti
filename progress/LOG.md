@@ -6391,3 +6391,14 @@ Direction B remains active on its independent packed/final-presentation or limit
 no B report is waiting and the run has not been finished. MISTAKES.md entry 272 records the
 foreground coordinator invocation. No full verifier or external CI is claimed. The A-result
 backup refresh and milestone push follow.
+
+## AL §4.1.1 A-result publication checkpoint — 2026-12-23T18:16:14Z
+
+The A-result safety bundle passed verification with **46 refs**, 17 prerequisites and SHA-256
+`b488f101df3b7851462f462bd41bab030da4afe7551301057dde4e93b055fcb3`, including A at
+`052b9640188cc38bee20806c9cecd168a3f9f5ab` and both required r2 branches. The milestone push of
+`f6821c3093b185aad4ca2b1984f44f1b85f9ae95` returned
+`service_error: github_unavailable: the platform's git did not finish in time`; direct post-push
+inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+No publication or retry is claimed. Direction B remains active, so no additional two-member run
+is started on the shared VM. Reminder `r1447687` remains scheduled.
