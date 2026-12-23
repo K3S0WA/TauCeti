@@ -1539,3 +1539,8 @@ Updated: 2026-12-22T09:10:00Z
     including following docstrings, gives 35/18. Both are below Q5's 50-line limit. The final
     record names both conventions rather than treating the boundary difference as a proof issue.
     Kind: tooling/verification harness. Rule 19: enforce the limit and state the span convention.
+270. **The MC §3.1.4 checkpoint ended without a next target and with the reminder cancelled.**
+    This violated `RULES.md`'s explicit continue/recurrence rule. The correction sets self-renewing
+    two-hour reminder `r1447687`, recomputes ready rows, and launches AL §3.1.2 in the same turn.
+    Kind: process/workflow. Rule 1 and the reminder rule: completion of a proof is not a stopping
+    point; renew the reminder before every turn boundary and start the next ready target.

@@ -6284,3 +6284,34 @@ The milestone push of `618c70067508a0252410eb7f4c1aa20cf88974ed` returned
 `git ls-remote --heads omm programme` still returns
 `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`; no programme publication, PR, issue or comment is
 claimed, and no blind retry was made.
+
+## Queue recomputation and AL §3.1.2 launch — 2026-12-23T16:29:16Z
+
+Set self-renewing two-hour reminder `r1447687`; MISTAKES.md entry 270 records the prior stopping
+error. Recomputed target-local Needs against accepted integration history and updated stale queue
+states. Ready now, in roadmap order: AL §3.1.2, §4.1.1, §5.2.1–§5.2.2; MC §2.4.1, §3.1.5,
+§3.2.2, §3.2.5–§3.2.6, §4.1.1, §4.2.3–§4.2.4 and §5.1.1. Downstream rows whose dependencies are
+only ready, not yet proved, remain waiting. Audit: `checks/queue-readiness-2026-12-23.md`.
+
+Live TauCetiRoadmap#7256 (updated 2026-12-23T16:15:16Z) explicitly claims all of these rows.
+AL §3.2.1 is held for TauCeti#67569 (standard isofibrations), and AL §3.2.2 for TauCeti#67588
+(strict pullbacks) and the held §3.2.1; neither will be duplicated. No geometric-topology work is
+started. The third tubular-neighbourhood note was already read and remains linked from GT1.5.01,
+GT1.5.02 and GT1.5.06.
+
+Verified that `progress/backup/tauceti-unpushed.bundle` and its manifest contain
+`pr/accessibility-completeness-r2` at `71c2c0f42e5d70eefa719cc9f4b0a3cd31edc818` with receipt
+`71c2c0f42e5d-20261223T092322-_30rr0lq`, and `pr/bifibrant-derivability-r2` at
+`092c800f3e86dc75270573bdb4466cf9a208efaf` with receipt
+`092c800f3e86-20261223T093911-u08unbds`. `SUBMISSIONS.md` lists both exact heads, trees and
+receipts with complete exact-head `ALL LOCAL CHECKS PASS` results. No rerun was needed.
+
+Launched Ultramath `smy0cca8d` for AL §3.1.2 at base `f60b3cef98`: two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+A uses an inverse-pair/joint-equifier construction; B attempts an independent universal-property/
+diagonal reduction. Both must prove accessibility, underlying-object presentability and all
+projection conclusions with a meaningful consumer. Worktrees are
+`verify-iso-inserter-accessible` and `verify-iso-inserter-accessible-alt`, on
+`pr/iso-inserter-accessible` and `al/iso-inserter-accessible` respectively.
+Preflight: `checks/next-al-3.1.2/PREFLIGHT.md`. No accepted submissions yet. A records commit and
+backup refresh follow.
