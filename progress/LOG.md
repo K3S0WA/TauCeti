@@ -6156,3 +6156,17 @@ the canonical module without `import all`; B remains an independent alternative.
 ordinary build completed **2,220 jobs** and both warning-fatal replays pass. The run ended solved
 with two accepted solutions; no full verifier or external CI is claimed. The required backup
 refresh follows this records commit.
+
+## MC §3.1.3 preflight and allocation — 2026-12-23T12:53:00Z
+
+Selected MC §3.1.3 as the next ready row: the exact derived-colimit isomorphism criterion is
+equivalent to the homotopy-colimit universal Hom bijection, using the actual derived adjunction
+and unit compatibility. `colimConstAdj`, Mathlib derived-adjunction and accepted local §3.1.1/2
+are present. Live `Lcolim` search returned zero; broad derived-colimit hits are unrelated and
+#8241 is explicitly disjoint Reedy work. Current upstream has no implementation.
+
+Allocated `pr/homotopy-derived-colimit` and `al/homotopy-derived-colimit` at `9cc0912063` with
+shared rc2 packages. A uses direct derived-adjunction Hom equivalence; B uses an independent
+universal-property/mates or Yoneda route. Both must prove the full iff and supply an actual
+derived-colimit consumer with unit compatibility. Preflight: `checks/next-mc-3.1.3/PREFLIGHT.md`.
+Disk after allocation: 64 GiB free. Launch follows with zero accepted solutions.

@@ -1,0 +1,28 @@
+--- current upstream homotopy-colimit/derived-colimit declarations ---
+tauceti/main:TauCeti/Algebra/Homology/LocalCohomology/RightDerived.lean:29:Right derived functors commute with filtered colimits of functors of modules, because filtered
+tauceti/main:TauCeti/Algebra/Homology/ModuleCat/DerivedCategory/Telescope.lean:21:# Sequential colimits of complexes of modules in the derived category
+tauceti/main:TauCeti/Algebra/Homology/Monoidal/KFlat/LeftDerivedTensor/Basic.lean:243:colimits in `C` are exact and commute with tensoring, any left derived bifunctor `(LF, α)` of
+tauceti/main:TauCeti/Algebra/Homology/Monoidal/KFlat/LeftDerivedTensor/Basic.lean:258:colimits in `C` are exact and commute with tensoring, any left derived bifunctor `(LF, α)` of
+tauceti/main:TauCeti/AlgebraicTopology/SimplicialSet/Nerve/Homology/DerivedColimit.lean:19:# Category homology computes the left derived functors of the colimit
+tauceti/main:TauCeti/AlgebraicTopology/SimplicialSet/Nerve/Homology/DerivedColimit.lean:24:`M : C ⥤ A` with the left derived functors of `colim : (C ⥤ A) ⥤ A`:
+tauceti/main:TauCeti/AlgebraicTopology/SimplicialSet/Nerve/Homology/DerivedColimit.lean:50:The left derived functors of `colim` use projective resolutions in `C ⥤ A` and additivity of
+tauceti/main:TauCeti/AlgebraicTopology/SimplicialSet/Nerve/Homology/DerivedColimit.lean:347:/-- `Hₙ(C, M)` is isomorphic to the `n`-th left derived functor of `colim` at `M`, computed
+tauceti/main:TauCeti/AlgebraicTopology/SimplicialSet/Nerve/Homology/DerivedColimit.lean:358:/-- The derived-colimit comparison is natural along a chain map of projective resolutions
+tauceti/main:TauCeti/AlgebraicTopology/SimplicialSet/Nerve/Homology/DerivedColimit.lean:378:/-- **Category homology computes the left derived functors of the colimit.** If `A` is abelian
+tauceti/main:TauCeti/AlgebraicTopology/SimplicialSet/Nerve/Homology/DerivedColimit.lean:381:left derived functor `Lₙ colim` of `colim : (C ⥤ A) ⥤ A`. Its naturality is compatibility with
+tauceti/main:TauCeti/CategoryTheory/Abelian/RightDerived/Colimit.lean:12:# Right derived functors commute with exact colimits of functors
+tauceti/main:TauCeti/CategoryTheory/Abelian/RightDerived/Colimit.lean:26:`Hom(R ⧸ Jⁿ, -)`, so its right derived functors are the colimits of the groups
+tauceti/main:TauCeti/CategoryTheory/Abelian/RightDerived/Colimit.lean:83:/-- **Right derived functors commute with exact colimits.** If the evaluation of `c` at every
+tauceti/main:TauCeti/CategoryTheory/Abelian/RightDerived/Colimit.lean:85:cocone of right derived functors `c.rightDerived n` at every object is a colimit cocone:
+tauceti/main:TauCeti/CategoryTheory/Abelian/RightDerived/Colimit.lean:125:/-- **Right derived functors commute with exact colimits**, as a colimit of functors: if the
+--- local accepted derived-adjunction API ---
+58:theorem isLeftDerivedFunctor_totalLeftDerived (F : C ⥤ D) [IsLeftQuillen F] :
+99:    isLeftDerivedFunctor_totalLeftDerived LC LD F
+119:theorem derived_unit_comp (adj : F ⊣ G) [IsLeftQuillen F] (X : C) :
+126:    isLeftDerivedFunctor_totalLeftDerived LC LD F
+140:theorem derived_map_counit (adj : F ⊣ G) [IsLeftQuillen F] (Y : D) :
+148:    isLeftDerivedFunctor_totalLeftDerived LC LD F
+165:theorem exists_derived_adjunction {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [IsLeftQuillen F]
+180:    Quillen.isLeftDerivedFunctor_totalLeftDerived LC LD F,
+182:    Quillen.derived LC LD adj, Quillen.derived_unit_comp LC LD adj,
+183:    Quillen.derived_map_counit LC LD adj⟩
