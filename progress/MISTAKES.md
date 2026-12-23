@@ -1310,3 +1310,15 @@ Updated: 2026-12-22T09:10:00Z
     took about three minutes and passed, but `background: true` was absent. Kind: tooling/workflow.
     Rules 16/19: use an actual background job for multi-minute reviews; this was not a Lean or
     mathematical failure.
+222. **The integrated build combined dependency-wide `--wfail` with another foreground run.** The
+    six-minute command built the pullback target but failed on pre-existing missing-bibliography
+    warnings in Mathlib dependencies, and omitted `background: true`. Direct warning-fatal replay
+    of all three local files and a focused build without dependency-warning promotion then passed;
+    both the failed and successful logs are preserved. Kind: tooling/verification scope. Rules
+    16/17/19: separate dependency diagnostics from local source failures and use background jobs
+    for multi-minute builds rather than reporting the dependency-wide command as a local pass.
+223. **The first MC §1.2.1 skill preflight used invalid target selectors.** The short roadmap name
+    was not a directory, and `@131` selects open `Suggested.lean` signatures, whereas this target is
+    README-only. Both calls stopped before proof work. The fetched canonical README and explicit
+    primary API searches were used instead. Kind: process/tooling. Rules 2/16: check the canonical
+    target source and selector domain instead of treating a failed lookup as evidence of completion.

@@ -5369,3 +5369,26 @@ passed: 3,250,799 bytes, SHA-256 `9185bfd84b0804e121d4d4835ea020bee2b306d026e555
 20 refs and 13 prerequisites, containing both accepted heads. Upstream advanced to `5bfb6b7ff5`
 during the refresh; no merge has been performed for this acceptance yet. Integration follows.
 Disk: 57 GiB free.
+
+## Selected §3.1.1 A integrated; upstream updated — 2026-12-23T02:49:17Z
+
+Cherry-picked A's two commits as `9fc620c122` and `c8dd52fd30`, then merged upstream
+`5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2` as `b2c370065c3f6277e01f084fefc19984ee6000ae`.
+The only conflict was unrelated `MorphismProperty/LiftingProperty.lean`: both independent insertions
+were retained, namely our `rlp_isoClosure`/`rlp_map` and upstream's `llp_rlp_le_llp_iff`. Selected
+`Pi.lean` and categorical-pullback source hashes remain exactly A's accepted
+`92fa04980f…b25b` and `7edc42957…e4de`; Lean remains 4.38.0-rc2/Mathlib `3b556f815b`.
+
+The first integrated `--wfail` build ran foreground and failed on pre-existing Mathlib bibliography
+warnings even though the pullback target built. Direct warning-fatal replay of the resolved lifting
+module and both selected A modules passed, and the focused build without dependency-warning
+promotion completed **2,874 jobs**. Failed and successful logs are both under
+`checks/al-3.1.1-integration-*`; no dependency-wide warning-fatal pass or full verifier is claimed.
+MISTAKES.md entry 222 records the scope/background mistake. A staged whitespace check also identified
+one upstream-owned blank line at EOF; the file was left byte-identical to upstream rather than edited.
+
+The integration backup refresh passed pre-install and installed verification: 3,259,235 bytes,
+SHA-256 `7865b28d1e24323d5f3dd0c415f09a2443a8a3c008551e515f8ed5d032255ea7`, 20 emitted refs
+and 14 prerequisites, all on fetched upstream. It contains the merged `programme` head and both
+accepted AL §3.1.1 alternatives. MISTAKES.md entry 223 records the invalid initial MC preflight
+selectors. MC §1.2.1 preflight/allocation follows. Disk: 55 GiB free.
