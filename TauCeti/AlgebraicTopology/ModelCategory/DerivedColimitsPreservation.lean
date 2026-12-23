@@ -10,10 +10,6 @@ public import TauCeti.AlgebraicTopology.ModelCategory.DerivedComposition
 public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 
-public section
-
-noncomputable section
-
 /-!
 # Left Quillen functors preserve homotopy colimits
 
@@ -22,6 +18,10 @@ natural isomorphism transports invertibility of derived-colimit comparisons. A r
 only to extend the derived counit of postcomposition to levelwise-cofibrant diagrams, not to form
 the comparison square. This proves ModelCategories §3.1.5.
 -/
+
+public section
+
+noncomputable section
 
 open CategoryTheory MorphismProperty
 
