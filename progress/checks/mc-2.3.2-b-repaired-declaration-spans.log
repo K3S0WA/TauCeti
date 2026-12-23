@@ -1,0 +1,23 @@
+ModelStructureUniqueness.lean
+  35-  79 (45) private lemma rightHomotopyClass_precomp_bijective_iff
+  80- 121 (42) private lemma bijective_map_precomp_to_fibrant
+ 122- 170 (49) private lemma isIso_map_of_leftHomotopyRel_precomp
+ 171- 191 (21) private lemma weakEquivalence_iff_leftHomotopyRel_precomp
+ 192- 204 (13) private lemma modelCategory_eq_of_data
+ 205- 211 ( 7) private lemma categoryWithFibrations_eq
+ 212- 218 ( 7) private lemma categoryWithCofibrations_eq
+ 219- 227 ( 9) private lemma categoryWithWeakEquivalences_eq
+ 228- 252 (25) theorem modelCategory_eq_of_cofibrations_eq_weakEquivalences_eq
+ 253- 265 (13) private lemma trivialFibrations_eq_of_cofibrations_eq
+ 266- 272 ( 7) private lemma isCofibrant_iff_of_cofibrations_eq
+ 273- 281 ( 9) private lemma isFibrant_iff_of_fibrantObjects_eq
+ 282- 309 (28) private lemma leftHomotopyRel_of_modelStructure
+ 310- 319 (10) private lemma leftHomotopyRel_iff_modelStructure
+ 320- 347 (28) private lemma weakEquivalence_of_modelStructure_of_isCofibrant
+ 348- 385 (38) private lemma weakEquivalence_of_modelStructure
+ 386- 398 (13) theorem leftHomotopyRel_iff_of_cofibrations_eq_of_isFibrant_eq
+ 399- 410 (12) theorem weakEquivalences_eq_of_cofibrations_eq_of_isFibrant_eq
+ 411- 420 (10) theorem modelCategory_eq_of_cofibrations_eq_of_isFibrant_eq
+ModelStructureUniquenessConsumer.lean
+  34-  57 (24) theorem modelCategory_eq_and_isLeftDerivedFunctor
+  58-  73 (16) theorem canonical_modelCategory_eq_and_isLeftDerivedFunctor :

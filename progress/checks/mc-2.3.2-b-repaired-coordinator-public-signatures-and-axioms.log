@@ -1,0 +1,48 @@
+HomotopicalAlgebra.leftHomotopyRel_iff_of_cofibrations_eq_of_isFibrant_eq.{v, u} {C : Type u} [Category.{v, u} C]
+  (M₁ M₂ : ModelCategory C) (hcof : cofibrations C = cofibrations C)
+  (hfib : (fun X => IsFibrant X) = fun X => IsFibrant X) {X Y : C} (f g : X ⟶ Y) (hY₁ : IsFibrant Y) :
+  LeftHomotopyRel f g ↔ LeftHomotopyRel f g
+HomotopicalAlgebra.weakEquivalences_eq_of_cofibrations_eq_of_isFibrant_eq.{v, u} {C : Type u} [Category.{v, u} C]
+  (M₁ M₂ : ModelCategory C) (hcof : cofibrations C = cofibrations C)
+  (hfib : (fun X => IsFibrant X) = fun X => IsFibrant X) : weakEquivalences C = weakEquivalences C
+HomotopicalAlgebra.modelCategory_eq_of_cofibrations_eq_weakEquivalences_eq.{v, u} {C : Type u} [Category.{v, u} C]
+  (M₁ M₂ : ModelCategory C) (hcof : cofibrations C = cofibrations C) (hW : weakEquivalences C = weakEquivalences C) :
+  M₁ = M₂
+HomotopicalAlgebra.modelCategory_eq_of_cofibrations_eq_of_isFibrant_eq.{v, u} {C : Type u} [Category.{v, u} C]
+  (M₁ M₂ : ModelCategory C) (hcof : cofibrations C = cofibrations C)
+  (hfib : (fun X => IsFibrant X) = fun X => IsFibrant X) : M₁ = M₂
+HomotopicalAlgebra.ModelStructureUniquenessConsumer.modelCategory_eq_and_isLeftDerivedFunctor.{v, vE, vHC, vHE, u, uE,
+    uHC, uHE}
+  {C : Type u} [Category.{v, u} C] {E : Type uE} [Category.{vE, uE} E] {HC : Type uHC} [Category.{vHC, uHC} HC]
+  {HE : Type uHE} [Category.{vHE, uHE} HE] (M₁ M₂ : ModelCategory C) (hcof : cofibrations C = cofibrations C)
+  (hfib : (fun X => IsFibrant X) = fun X => IsFibrant X) (LC : C ⥤ HC) [hLC : LC.IsLocalization (weakEquivalences C)]
+  (F : C ⥤ E) (L_E : E ⥤ HE) (LF : HC ⥤ HE) (α : LC ⋙ LF ⟶ F ⋙ L_E)
+  (hLF : LF.IsLeftDerivedFunctor α (weakEquivalences C)) :
+  M₁ = M₂ ∧
+    have x := ⋯;
+    let x_1 := M₂;
+    LF.IsLeftDerivedFunctor α (weakEquivalences C)
+HomotopicalAlgebra.ModelStructureUniquenessConsumer.canonical_modelCategory_eq_and_isLeftDerivedFunctor :
+  let x := ModelStructureIndependenceConsumer.canonicalModelCategory;
+  ModelStructureIndependenceConsumer.canonicalModelCategory =
+      ModelStructureIndependenceConsumer.canonicalModelCategory ∧
+    ModelStructureIndependenceConsumer.leftDerived.IsLeftDerivedFunctor ModelStructureIndependenceConsumer.counit
+      (weakEquivalences ModelStructureIndependenceConsumer.ConsumerC)
+'HomotopicalAlgebra.leftHomotopyRel_iff_of_cofibrations_eq_of_isFibrant_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.weakEquivalences_eq_of_cofibrations_eq_of_isFibrant_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.modelCategory_eq_of_cofibrations_eq_weakEquivalences_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.modelCategory_eq_of_cofibrations_eq_of_isFibrant_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelStructureUniquenessConsumer.modelCategory_eq_and_isLeftDerivedFunctor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelStructureUniquenessConsumer.canonical_modelCategory_eq_and_isLeftDerivedFunctor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

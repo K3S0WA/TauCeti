@@ -1484,3 +1484,7 @@ Updated: 2026-12-22T09:10:00Z
     about four and three minutes respectively and passed, but the calls omitted `background: true`.
     Kind: tooling/workflow. Rule 19: check the actual invocation rather than relying on the stated
     background plan; this was not a candidate failure.
+259. **The Q5-repaired Direction B replay also ran in the foreground.** It took about three
+    minutes and passed all checks, but `background: true` was omitted. Kind: tooling/workflow.
+    Rule 19: long coordinator checks require an actual background job id; this was not a candidate
+    failure.

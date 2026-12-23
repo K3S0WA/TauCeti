@@ -6085,3 +6085,22 @@ proof and actual left-derived-pair consumer passed mathematical review. It was r
 Q5: declarations of 77 and 53 lines. The member is splitting them and continues once with the
 verdict; see `checks/mc-2.3.2-b-q5-rejection.md`. MISTAKES.md entries 256–258 record Q5 and
 workflow issues. The required accepted-result bundle refresh follows the records commit.
+
+## MC §2.3.2 solved with two proofs — 2026-12-23T11:39:00Z
+
+Accepted Q5-repaired Direction B `442e3632a45773c6011bfd58c2090936c35c3a31`. The new private
+helpers preserve the raw-left-homotopy proof and exact public statements; every declaration is at
+most 49 lines. Independent replay passed actual long lines, both warning-fatal replays, the
+**4,344-job** build, **six** allowed axiom reports, native LocalAxioms (**26 declarations/zero
+violations**) and exact-base scoped lint (**24 declarations/13 linters/no findings**). Its consumer
+transports an actual left derived pair. Review: `checks/mc-2.3.2-b-coordinator-review.md`.
+
+Ultramath `smxzzdbve` ended solved with two accepted solutions. A `695c573d82` remains selected
+and integrated; B `442e3632a4` is preserved as the independent localization alternative and is not
+stacked onto the same module path. No full verifier or external CI is claimed. MISTAKES.md entry
+259 records the foreground repaired replay.
+
+The programme push attempt at `b3dd5fc17c` returned
+`service_error: github_unavailable: the platform's git did not finish in time`; direct ref read
+remains `c70e5c16b6`, so no publication is claimed. The required accepted-result backup refresh
+follows this records commit. Queue order now moves to MC §3.1.2.
