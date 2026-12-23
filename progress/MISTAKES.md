@@ -1559,3 +1559,9 @@ Updated: 2026-12-22T09:10:00Z
     minutes and passed all checks, but `background: true` was omitted. Kind: tooling/workflow.
     Rule 19: multi-minute coordinator reviews require an actual background job id; this was not
     a candidate failure.
+274. **The AL §5.2.1 reviews repeated foreground and span-boundary mistakes.** A and B's
+    final replays ran about three minutes each in the foreground, and A's integrated build also
+    ran there, because `background: true` was omitted. B's member span maximum is 28, while the
+    conservative coordinator audit includes following docstrings and gives 29; the first exact
+    assertion used the member value. Both are below 50. Kind: tooling/workflow. Rule 19: use
+    background jobs for long reviews and state the span convention; neither was a proof failure.

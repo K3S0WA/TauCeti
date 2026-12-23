@@ -1,0 +1,43 @@
+import TauCeti.CategoryTheory.Presentable.CoalgebraAccessible
+
+#check @CategoryTheory.JointEquifierAccessible.hasColimitsOfShape_jointEquifier
+#check @CategoryTheory.JointEquifierAccessible.jointEquifier_ι_preservesColimitsOfShape
+#check @CategoryTheory.Endofunctor.Coalgebra.isCardinalAccessibleCategory
+#check @CategoryTheory.Endofunctor.Coalgebra.isCardinalPresentable_iff
+#check @CategoryTheory.Endofunctor.Coalgebra.hasColimitsOfShape_ord
+#check @CategoryTheory.Endofunctor.Coalgebra.forget_isCardinalAccessible
+#check @CategoryTheory.Endofunctor.Coalgebra.forget_preservesColimitsOfShape_ord
+#check @CategoryTheory.CopointedEndofunctor.Coalgebra.isCardinalAccessibleCategory
+#check @CategoryTheory.CopointedEndofunctor.Coalgebra.isCardinalPresentable_iff
+#check @CategoryTheory.CopointedEndofunctor.Coalgebra.hasColimitsOfShape_ord
+#check @CategoryTheory.CopointedEndofunctor.Coalgebra.forget_isCardinalAccessible
+#check @CategoryTheory.CopointedEndofunctor.Coalgebra.forget_preservesColimitsOfShape_ord
+#check @CategoryTheory.Comonad.isCardinalAccessibleCategory
+#check @CategoryTheory.Comonad.isCardinalPresentable_iff
+#check @CategoryTheory.Comonad.hasColimitsOfShape_ord
+#check @CategoryTheory.Comonad.forget_isCardinalAccessible
+#check @CategoryTheory.Comonad.forget_preservesColimitsOfShape_ord
+#check @CategoryTheory.type_identity_endofunctor_nonvacuity
+#check @CategoryTheory.type_identity_copointed_nonvacuity
+#check @CategoryTheory.type_identity_comonad_nonvacuity
+
+#print axioms CategoryTheory.JointEquifierAccessible.hasColimitsOfShape_jointEquifier
+#print axioms CategoryTheory.JointEquifierAccessible.jointEquifier_ι_preservesColimitsOfShape
+#print axioms CategoryTheory.Endofunctor.Coalgebra.isCardinalAccessibleCategory
+#print axioms CategoryTheory.Endofunctor.Coalgebra.isCardinalPresentable_iff
+#print axioms CategoryTheory.Endofunctor.Coalgebra.hasColimitsOfShape_ord
+#print axioms CategoryTheory.Endofunctor.Coalgebra.forget_isCardinalAccessible
+#print axioms CategoryTheory.Endofunctor.Coalgebra.forget_preservesColimitsOfShape_ord
+#print axioms CategoryTheory.CopointedEndofunctor.Coalgebra.isCardinalAccessibleCategory
+#print axioms CategoryTheory.CopointedEndofunctor.Coalgebra.isCardinalPresentable_iff
+#print axioms CategoryTheory.CopointedEndofunctor.Coalgebra.hasColimitsOfShape_ord
+#print axioms CategoryTheory.CopointedEndofunctor.Coalgebra.forget_isCardinalAccessible
+#print axioms CategoryTheory.CopointedEndofunctor.Coalgebra.forget_preservesColimitsOfShape_ord
+#print axioms CategoryTheory.Comonad.isCardinalAccessibleCategory
+#print axioms CategoryTheory.Comonad.isCardinalPresentable_iff
+#print axioms CategoryTheory.Comonad.hasColimitsOfShape_ord
+#print axioms CategoryTheory.Comonad.forget_isCardinalAccessible
+#print axioms CategoryTheory.Comonad.forget_preservesColimitsOfShape_ord
+#print axioms CategoryTheory.type_identity_endofunctor_nonvacuity
+#print axioms CategoryTheory.type_identity_copointed_nonvacuity
+#print axioms CategoryTheory.type_identity_comonad_nonvacuity

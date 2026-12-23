@@ -6439,3 +6439,25 @@ duplicated. Worktrees are `verify-coalgebra-accessible` and `verify-coalgebra-ac
 `pr/coalgebra-accessible` and `al/coalgebra-accessible`. Preflight:
 `checks/next-al-5.2.1/PREFLIGHT.md`. No accepted submissions yet. Records and a safety-bundle
 refresh follow. Reminder `r1457999` remains active.
+
+## AL §5.2.1 solved with two proofs; A integrated — 2026-12-23T19:39:55Z
+
+Accepted and integrated Direction A `e165e644411e9d40a79567ffa95e7c8fee65bf18` as
+`66218e860859a266c48f0a3500b4820c892a5ea1`. All three accessibility results, exact
+underlying-object presentability, explicit chain colimits and all six forgetful-preservation
+instances are proved without held AL §3.2.1. Coordinator replay passed the named build, both
+warning-fatal replays, **20** allowed axiom reports, native LocalAxioms (**33 declarations/zero
+violations**), focused module-system checking, exact-base lint (**32 declarations/13 linters/no
+findings**) and Q5 (maxima 38/27). Integrated build and both replays also passed. Review:
+`checks/al-5.2.1-a-coordinator-review.md` and `checks/al-5.2.1-integrated-review.md`.
+
+Accepted Direction B `3bcee3aeeb831410acee9813276d91a6c54e4017` as the shorter alternative with
+direct creation arguments and a forgetful-colimit consumer. Its 2,824-job build, warning-fatal
+replay, all **26** allowed/axiom-free reports, native LocalAxioms (**31 declarations/zero
+violations**), focused module-system check, exact-base lint (**31 declarations/13 linters/no
+findings**) and Q5 pass (conservative maximum 29; member 28). B is preserved unstacked. Review:
+`checks/al-5.2.1-b-coordinator-review.md`.
+
+Ultramath `smy0hdh8l` ended solved with two accepted solutions. MISTAKES.md entry 274 records
+coordinator-only foreground/span issues. No full verifier or external CI is claimed. The
+accepted-result backup refresh and milestone push precede the AL §5.2.2 launch.

@@ -1,0 +1,33 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smy0hdh8l-m1/src/TauCeti/CategoryTheory/Presentable/CoalgebraAccessible.lean
+  isCardinalAccessibleCategory: lines 49-58, span 10
+  isCardinalPresentable_iff: lines 59-72, span 14
+  hasColimitsOfShape_ord: lines 73-78, span 6
+  forget_isCardinalAccessible: lines 79-86, span 8
+  forget_preservesColimitsOfShape_ord: lines 87-100, span 14
+  isCardinalAccessibleCategory_counitEquifier: lines 101-112, span 12
+  isCardinalAccessibleCategory: lines 113-121, span 9
+  isCardinalPresentable_counitEquifier_iff: lines 122-138, span 17
+  isCardinalPresentable_iff: lines 139-152, span 14
+  hasColimitsOfShape_ord: lines 153-162, span 10
+  forget_isCardinalAccessible: lines 163-176, span 14
+  forget_preservesColimitsOfShape_ord: lines 177-194, span 18
+  isCardinalAccessibleCategory_coalgebraEquifier: lines 195-228, span 34
+  isCardinalAccessibleCategory: lines 229-238, span 10
+  isCardinalPresentable_coalgebraEquifier_iff: lines 239-276, span 38
+  isCardinalPresentable_iff: lines 277-291, span 15
+  hasColimitsOfShape_ord: lines 292-303, span 12
+  forget_isCardinalAccessible: lines 304-320, span 17
+  forget_preservesColimitsOfShape_ord: lines 321-341, span 21
+  type_identity_endofunctor_nonvacuity: lines 342-361, span 20
+  type_identity_copointed_nonvacuity: lines 362-383, span 22
+  type_identity_comonad_nonvacuity: lines 384-411, span 28
+  declarations: 22; maximum span: 38
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smy0hdh8l-m1/src/TauCeti/CategoryTheory/Presentable/JointEquifierAccessible.lean
+  jointEquifier_eq_equifier_pi': lines 57-67, span 11
+  hasColimitsOfShape_jointEquifier: lines 68-75, span 8
+  jointEquifier_ι_preservesColimitsOfShape: lines 76-85, span 10
+  isCardinalAccessibleCategory_jointEquifier: lines 86-108, span 23
+  isCardinalPresentable_jointEquifier_iff: lines 109-135, span 27
+  jointEquifier_ι_isCardinalAccessible: lines 136-145, span 10
+  jointEquifier_ι_preservesColimitsOfShape_ord: lines 146-154, span 9
+  declarations: 7; maximum span: 27

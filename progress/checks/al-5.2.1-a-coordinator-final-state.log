@@ -1,0 +1,7 @@
+2026-12-23T19:32:12Z
+## pr/coalgebra-accessible
+e165e644411e9d40a79567ffa95e7c8fee65bf18
+97b84e3c0f64aa2cb74c9e869c6a018c6cfdd79e15370faee30c0711878d9896  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-coalgebra-accessible/TauCeti/CategoryTheory/Presentable/CoalgebraAccessible.lean
+b4eb0e26b1a0e6d028f3ac462538ce73e0b1a0a0d27fa4a5b19362422d8d8145  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-coalgebra-accessible/TauCeti/CategoryTheory/Presentable/JointEquifierAccessible.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  193G   53G  79% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
