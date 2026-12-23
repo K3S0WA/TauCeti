@@ -251,6 +251,20 @@ theorem isHomotopyColimitCocone_iff_exists_cofibrant_resolution
     exact (isHomotopyColimitCocone_iff_weakEquivalence_colimit_desc_precompose L LJ hW
       τ hτ hF' c).2 hq
 
+
+include L LJ in
+/-- The some-resolution and every-resolution criteria are equivalent. -/
+theorem exists_cofibrant_resolution_iff_forall_cofibrant_resolution
+    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
+    [(colimConstAdj (J := J) (C := C)).IsQuillen]
+    {F : J ⥤ C} (c : Cocone F) :
+    (∃ (F' : J ⥤ C) (τ : F' ⟶ F), IsCofibrant F' ∧ WeakEquivalence τ ∧
+      WeakEquivalence (colimit.desc F' ((Cocone.precompose τ).obj c))) ↔
+        ∀ {F' : J ⥤ C} (τ : F' ⟶ F), IsCofibrant F' → WeakEquivalence τ →
+          WeakEquivalence (colimit.desc F' ((Cocone.precompose τ).obj c)) :=
+  (isHomotopyColimitCocone_iff_exists_cofibrant_resolution L LJ hW c).symm.trans
+    (isHomotopyColimitCocone_iff_forall_cofibrant_resolution L LJ hW c)
+
 end Quillen
 
 end HomotopicalAlgebra
