@@ -152,7 +152,7 @@ omit [HasColimitsOfShape J C] in
 /-- Derived diagram postcomposition followed by the derived colimit is left derived for the
 corresponding composite. -/
 lemma postcomp_comp_derivedColimit_isLeftDerivedFunctor
-    (Φ : C ⥤ C') [IsLeftQuillen Φ] [PreservesColimit (Functor.empty.{0} C) Φ]
+    (Φ : C ⥤ C') [PreservesColimit (Functor.empty.{0} C) Φ]
     [IsLeftQuillen ((Functor.whiskeringRight J C C').obj Φ)]
     [LJ.IsLocalization (weakEquivalences (J ⥤ C))]
     [LJ'.IsLocalization (weakEquivalences (J ⥤ C'))]
