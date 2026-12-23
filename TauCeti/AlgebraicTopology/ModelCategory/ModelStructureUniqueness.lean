@@ -77,40 +77,25 @@ private lemma rightHomotopyClass_precomp_bijective_iff
       simp only [RightHomotopyClass.precomp_mk, RightHomotopyClass.mk_eq_mk_iff]
       rwa [← leftHomotopyRel_iff_rightHomotopyRel]
 
-private lemma isIso_map_of_leftHomotopyRel_precomp
-    (M : ModelCategory C) {X Y : C} (f : X ⟶ Y)
+private lemma bijective_map_precomp_to_fibrant
+    (M : ModelCategory C) {X Y Z : C} (f : X ⟶ Y)
     (hX : letI := M; IsCofibrant X) (hY : letI := M; IsCofibrant Y)
-    (h : letI := M; ∀ (Z : C), IsFibrant Z →
+    (hZ : letI := M; IsFibrant Z)
+    (h : letI := M;
       ((∀ (g₁ g₂ : Y ⟶ Z), LeftHomotopyRel (f ≫ g₁) (f ≫ g₂) →
           LeftHomotopyRel g₁ g₂) ∧
         (∀ g : X ⟶ Z, ∃ g' : Y ⟶ Z, LeftHomotopyRel (f ≫ g') g))) :
     let _ := M
-    IsIso ((weakEquivalences C).Q.map f) := by
+    Function.Bijective (fun (x : (weakEquivalences C).Q.obj Y ⟶
+      (weakEquivalences C).Q.obj Z) ↦ (weakEquivalences C).Q.map f ≫ x) := by
   let _ := M
   let _ : IsCofibrant X := hX
   let _ : IsCofibrant Y := hY
-  apply isIso_of_coyoneda_map_bijective
-  intro T
-  let T₀ := (weakEquivalences C).Q.objPreimage T
-  let Z := FibrantObject.HoCat.resolutionObj T₀
-  let j := FibrantObject.HoCat.iResolutionObj T₀
-  have hj : IsIso ((weakEquivalences C).Q.map j) :=
-    Localization.inverts (weakEquivalences C).Q (weakEquivalences C) j
-      ((weakEquivalence_iff j).1 inferInstance)
-  let _ := hj
-  let e : T ≅ (weakEquivalences C).Q.obj Z :=
-    ((weakEquivalences C).Q.objObjPreimageIso T).symm ≪≫
-      asIso ((weakEquivalences C).Q.map j)
-  have hpostY : Function.Bijective
-      (fun (x : (weakEquivalences C).Q.obj Y ⟶ T) ↦ x ≫ e.hom) :=
-    e.homToEquiv.bijective
-  have hpostX : Function.Bijective
-      (fun (x : (weakEquivalences C).Q.obj X ⟶ T) ↦ x ≫ e.hom) :=
-    e.homToEquiv.bijective
+  let _ : IsFibrant Z := hZ
   have hQY := bijective_rightHomotopyClassToHom (weakEquivalences C).Q Y Z
   have hQX := bijective_rightHomotopyClassToHom (weakEquivalences C).Q X Z
   have hpre := (rightHomotopyClass_precomp_bijective_iff M f hX hY inferInstance).2
-    (h Z inferInstance)
+    h
   have hZ : Function.Bijective
       (fun (x : (weakEquivalences C).Q.obj Y ⟶ (weakEquivalences C).Q.obj Z) ↦
         (weakEquivalences C).Q.map f ≫ x) := by
@@ -132,6 +117,35 @@ private lemma isIso_map_of_leftHomotopyRel_precomp
       refine ⟨rightHomotopyClassToHom (weakEquivalences C).Q (.mk g'), ?_⟩
       have hq := congrArg (rightHomotopyClassToHom (weakEquivalences C).Q) hq'
       simpa using hq
+  exact hZ
+
+private lemma isIso_map_of_leftHomotopyRel_precomp
+    (M : ModelCategory C) {X Y : C} (f : X ⟶ Y)
+    (hX : letI := M; IsCofibrant X) (hY : letI := M; IsCofibrant Y)
+    (h : letI := M; ∀ (Z : C), IsFibrant Z →
+      ((∀ (g₁ g₂ : Y ⟶ Z), LeftHomotopyRel (f ≫ g₁) (f ≫ g₂) →
+          LeftHomotopyRel g₁ g₂) ∧
+        (∀ g : X ⟶ Z, ∃ g' : Y ⟶ Z, LeftHomotopyRel (f ≫ g') g))) :
+    let _ := M
+    IsIso ((weakEquivalences C).Q.map f) := by
+  let _ := M
+  apply isIso_of_coyoneda_map_bijective
+  intro T
+  let T₀ := (weakEquivalences C).Q.objPreimage T
+  let Z := FibrantObject.HoCat.resolutionObj T₀
+  let j := FibrantObject.HoCat.iResolutionObj T₀
+  have hj : IsIso ((weakEquivalences C).Q.map j) :=
+    Localization.inverts (weakEquivalences C).Q (weakEquivalences C) j
+      ((weakEquivalence_iff j).1 inferInstance)
+  let _ := hj
+  let e : T ≅ (weakEquivalences C).Q.obj Z :=
+    ((weakEquivalences C).Q.objObjPreimageIso T).symm ≪≫
+      asIso ((weakEquivalences C).Q.map j)
+  have hpostY : Function.Bijective (fun (x : (weakEquivalences C).Q.obj Y ⟶ T) ↦
+      x ≫ e.hom) := e.homToEquiv.bijective
+  have hpostX : Function.Bijective (fun (x : (weakEquivalences C).Q.obj X ⟶ T) ↦
+      x ≫ e.hom) := e.homToEquiv.bijective
+  have hZ := bijective_map_precomp_to_fibrant M f hX hY inferInstance (h Z inferInstance)
   constructor
   · intro x y hxy
     dsimp only at hxy
@@ -303,6 +317,34 @@ private lemma leftHomotopyRel_iff_modelStructure
   ⟨leftHomotopyRel_of_modelStructure M₁ M₂ hcof htf f g hY₁,
     leftHomotopyRel_of_modelStructure M₂ M₁ hcof.symm htf.symm f g hY₂⟩
 
+private lemma weakEquivalence_of_modelStructure_of_isCofibrant
+    (M₁ M₂ : ModelCategory C)
+    (hcof : (letI := M₁; cofibrations C) = (letI := M₂; cofibrations C))
+    (htf : (letI := M₁; trivialFibrations C) = (letI := M₂; trivialFibrations C))
+    (hfib : (letI := M₁; fun X : C ↦ IsFibrant X) =
+      (letI := M₂; fun X : C ↦ IsFibrant X))
+    {X Y : C} (f : X ⟶ Y)
+    (hX₂ : letI := M₂; IsCofibrant X) (hY₂ : letI := M₂; IsCofibrant Y)
+    (hf₂ : letI := M₂; WeakEquivalence f) :
+    let _ := M₁
+    WeakEquivalence f := by
+  let _ := M₁
+  have hX₁ : IsCofibrant X := (isCofibrant_iff_of_cofibrations_eq M₂ M₁ hcof.symm _).1 hX₂
+  have hY₁ : IsCofibrant Y := (isCofibrant_iff_of_cofibrations_eq M₂ M₁ hcof.symm _).1 hY₂
+  apply (weakEquivalence_iff_leftHomotopyRel_precomp M₁ f hX₁ hY₁).2
+  intro Z hZ₁
+  have hZ₂ : (letI := M₂; IsFibrant Z) :=
+    (isFibrant_iff_of_fibrantObjects_eq M₁ M₂ hfib Z).1 hZ₁
+  have h₂ := (weakEquivalence_iff_leftHomotopyRel_precomp M₂ f hX₂ hY₂).1 hf₂ Z hZ₂
+  constructor
+  · intro a b hab
+    apply leftHomotopyRel_of_modelStructure M₂ M₁ hcof.symm htf.symm _ _ hZ₂
+    apply h₂.1
+    exact leftHomotopyRel_of_modelStructure M₁ M₂ hcof htf _ _ hZ₁ hab
+  · intro a
+    obtain ⟨b, hb⟩ := h₂.2 a
+    exact ⟨b, leftHomotopyRel_of_modelStructure M₂ M₁ hcof.symm htf.symm _ _ hZ₂ hb⟩
+
 private lemma weakEquivalence_of_modelStructure
     (M₁ M₂ : ModelCategory C)
     (hcof : (letI := M₁; cofibrations C) = (letI := M₂; cofibrations C))
@@ -326,23 +368,8 @@ private lemma weakEquivalence_of_modelStructure
       (CofibrantObject.HoCat.weakEquivalence_resolutionMap_iff f).2 hf,
       mem_trivialFibrations _, mem_trivialFibrations _⟩
   obtain ⟨QX, QY, g, pX, pY, hfac, hX₂, hY₂, hg₂, hpX₂, hpY₂⟩ := hres
-  have hg₁ : (letI := M₁; WeakEquivalence g) := by
-    let _ := M₁
-    have hX₁ : IsCofibrant QX := (isCofibrant_iff_of_cofibrations_eq M₂ M₁ hcof.symm _).1 hX₂
-    have hY₁ : IsCofibrant QY := (isCofibrant_iff_of_cofibrations_eq M₂ M₁ hcof.symm _).1 hY₂
-    apply (weakEquivalence_iff_leftHomotopyRel_precomp M₁ g hX₁ hY₁).2
-    intro Z hZ₁
-    have hZ₂ : (letI := M₂; IsFibrant Z) :=
-      (isFibrant_iff_of_fibrantObjects_eq M₁ M₂ hfib Z).1 hZ₁
-    have h₂ := (weakEquivalence_iff_leftHomotopyRel_precomp M₂ g hX₂ hY₂).1 hg₂ Z hZ₂
-    constructor
-    · intro a b hab
-      apply leftHomotopyRel_of_modelStructure M₂ M₁ hcof.symm htf.symm _ _ hZ₂
-      apply h₂.1
-      exact leftHomotopyRel_of_modelStructure M₁ M₂ hcof htf _ _ hZ₁ hab
-    · intro a
-      obtain ⟨b, hb⟩ := h₂.2 a
-      exact ⟨b, leftHomotopyRel_of_modelStructure M₂ M₁ hcof.symm htf.symm _ _ hZ₂ hb⟩
+  have hg₁ := weakEquivalence_of_modelStructure_of_isCofibrant
+    M₁ M₂ hcof htf hfib g hX₂ hY₂ hg₂
   let _ := M₁
   have hpX₁ : trivialFibrations C pX := by rwa [htf]
   have hpY₁ : trivialFibrations C pY := by rwa [htf]
