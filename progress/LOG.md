@@ -5644,3 +5644,26 @@ SHA-256 `eac717f1659f88e5e5923c36f72449ef23012acde25a5712177386e35bffbd3c`, 26 r
 prerequisites, containing the integrated programme head and both accepted alternatives.
 `QUEUE.md` records A integrated and B accepted as an alternative. MC §2.1.4 preflight follows.
 Disk: 46 GiB free.
+
+## MC §2.1.4 allocated and launched — 2026-12-23T05:47:15Z
+
+`checks/next-mc-2.1.4/PREFLIGHT.md` records the exact `adj.IsQuillen` iff: `F` preserves all
+cofibrations, and `G.map p` is a fibration whenever `p : X ⟶ Y` is a fibration with **both** `X`
+and `Y` fibrant. A one-sided predicate, weak-equivalence-only statement or one-sided Quillen helper
+is insufficient. The converse must use genuine lifting/factorization/replacement arguments and
+accepted Brown/saturation, with no properness, functorial-factorization or accessibility premise.
+
+Fresh searches found no exact fibrant-preservation or Quillen/fibrant Intention. PR #63040 is our
+own basic Quillen dependency; #59149 and #64953 are unrelated sphere-module/infinity-operad work.
+Related #7256 does not explicitly list §2.1.4, so the target is unclaimed. Raw evidence is in
+`checks/next-mc-2.1.4/api/`.
+
+Allocated `pr/quillen-fibrant-characterization` and `al/quillen-fibrant-characterization` at
+`97de745174` with shared rc2 packages. A proves `IsRightQuillen G` directly by lifting,
+factorization and fibrant replacement; B independently proves `IsLeftQuillen F` by a left-adjoint/
+opposite or retract route. Both require an ordinary concrete identity consumer applying both
+directions of the final iff.
+
+Launched **MC §2.1.4** as Ultramath `smxzpn69b`: two `moonshotai/kimi-k3.1-pro` members at maximum
+reasoning effort, 400 model steps per member and a 720-minute deadline. At launch there are zero
+accepted solutions and no coordinator replay, full verifier or external result. Disk: 44 GiB free.
