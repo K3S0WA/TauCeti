@@ -5260,3 +5260,26 @@ not stacked. No full verifier or external CI is claimed. The accepted-result bac
 18 refs and 13 prerequisites, containing both accepted heads. AL §3.1.1 is now ready because its
 joint-equifier and ordinary-inserter dependencies are accepted. Integration and readiness preflight
 follow in this turn. Disk: 60 GiB free.
+
+## Selected §2.1.5 A integrated; AL §3.1.1 allocated — 2026-12-23T00:04:41Z
+
+Cherry-picked selected A `90dc2a77cf223bde0ccb3c5d226b53178d654596` cleanly as
+`00c46af382e862281f8504af40f6ee375628790a` on unchanged upstream `a6aa384582`. The integrated
+214-line `Inserter/JointAccessibleLimits.lean` is byte-identical to the accepted candidate (SHA-256
+`95bcbbc6…bfee`); its exact candidate build and scoped checks remain the evidence, with no new
+integrated-tree build claimed.
+
+AL §3.1.1 is ready because its joint-equifier and ordinary-inserter dependencies are accepted.
+`checks/next-al-3.1.1/PREFLIGHT.md` records the canonical inverse-pair inserter into `B × B`, the
+joint-equifier equations, the required equivalence to `CategoricalPullback F G`, componentwise
+presentability, and both projection-colimit results. Fresh exact searches returned no competing
+CategoricalPullback accessibility/presentability PR or Intention; only own #7256 matched
+AccessibleLimits. Allocated `pr/categorical-pullback-accessible` and
+`al/categorical-pullback-accessible` at `00c46af382`, with shared rc2 packages. A uses the direct
+joint-equifier construction and transport; B uses an independent top-level generator after the same
+required inverse-pair construction. Disk after allocation: 58 GiB free. Launch follows now.
+
+The integration/next-target backup refresh passed pre-install and installed verification:
+3,211,026 bytes, SHA-256 `e589a098d8dc47a8b43526a69abd321b416a0408169a24d20897e82d6db3e96a`,
+20 emitted refs and 13 prerequisites, all on current upstream. It contains `programme` and both new
+branches at `00c46af382`; fork comparison remains exact-head only.
