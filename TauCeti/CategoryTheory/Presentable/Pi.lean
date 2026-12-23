@@ -8,7 +8,11 @@ module
 public import Mathlib.CategoryTheory.Presentable.Dense
 public import Mathlib.CategoryTheory.Presentable.PreservesCardinalPresentable
 public import Mathlib.CategoryTheory.Presentable.Type
+public import Mathlib.CategoryTheory.Category.ULift
+
 public import TauCeti.SetTheory.Cardinal.AlephOne
+
+import Mathlib.CategoryTheory.Presentable.Adjunction
 
 /-!
 # Accessible products of categories
@@ -285,6 +289,272 @@ lemma preservesCardinalPresentable_pi' {I : Type t} {C : I → Type u₂}
     exact Functor.le_inverseImage_isCardinalPresentable (F i) κ X hX
 
 end Functor
+
+/-! ## Binary products via two-coordinate Pi categories -/
+
+@[expose] section BinaryProducts
+
+attribute [local instance] uliftCategory
+
+namespace Pi
+
+/-- Two categories in a common universe, as a `Fin 2`-indexed family. -/
+abbrev finTwo (C D : Type u) : Fin 2 → Type u := fun i => match i with
+  | 0 => C
+  | 1 => D
+
+/-- A two-coordinate Pi category is equivalent to the corresponding binary product. -/
+def finTwoEquivalence {C' : Fin 2 → Type u} [∀ i, Category.{v₁} (C' i)] :
+    (∀ i, C' i) ≌ C' 0 × C' 1 where
+  functor := (Pi.eval C' 0).prod' (Pi.eval C' 1)
+  inverse := Functor.pi' (fun i => match i with
+    | 0 => Prod.fst _ _
+    | 1 => Prod.snd _ _)
+  unitIso := NatIso.pi' (fun i => match i with
+    | 0 => Iso.refl _
+    | 1 => Iso.refl _)
+  counitIso := Iso.refl _
+
+/-- A category lifted to specified object and morphism universes. -/
+abbrev liftCat.{v', u', u₀} (C : Type u₀) : Type (max u' u₀) :=
+  ULiftHom.{v'} (ULift.{u'} C)
+
+/-- The canonical equivalence between a category and its specified universe lift. -/
+def liftCatEquiv.{v', u', v₀, u₀} (C : Type u₀) [Category.{v₀} C] :
+    C ≌ liftCat.{v', u'} C :=
+  ULiftHomULiftCategory.equiv C
+
+/-- The two lifted component categories form a family with uniform category universes. -/
+instance finTwoCategory (C : Type u₁) (D : Type u₂)
+    [Category.{v₁} C] [Category.{v₂} D] :
+    ∀ i, Category.{max v₁ v₂} (finTwo (liftCat.{max v₁ v₂, max u₁ u₂} C)
+      (liftCat.{max v₁ v₂, max u₁ u₂} D) i) := fun i => match i with
+  | 0 => inferInstanceAs (Category.{max v₁ v₂} (liftCat.{max v₁ v₂, max u₁ u₂} C))
+  | 1 => inferInstanceAs (Category.{max v₁ v₂} (liftCat.{max v₁ v₂, max u₁ u₂} D))
+
+/-- A two-coordinate Pi category over universe lifts is equivalent to the original product. -/
+def prodEquivalence (C : Type u₁) (D : Type u₂) [Category.{v₁} C] [Category.{v₂} D] :
+    (∀ i, finTwo (liftCat.{max v₁ v₂, max u₁ u₂} C)
+      (liftCat.{max v₁ v₂, max u₁ u₂} D) i) ≌ C × D :=
+  (finTwoEquivalence.{max u₁ u₂, max v₁ v₂}
+    (C' := finTwo (liftCat.{max v₁ v₂, max u₁ u₂} C)
+    (liftCat.{max v₁ v₂, max u₁ u₂} D))).trans
+    (Equivalence.prod (liftCatEquiv.{max v₁ v₂, max u₁ u₂} C)
+      (liftCatEquiv.{max v₁ v₂, max u₁ u₂} D)).symm
+
+/-- Evaluation from a Pi category preserves colimits when they exist componentwise. -/
+instance eval_preservesColimitsOfShape {I : Type*} {C : I → Type u}
+    [∀ i, Category.{v₁} (C i)] (J : Type j) [Category.{j'} J]
+    [∀ i, HasColimitsOfShape J (C i)] (i : I) :
+    PreservesColimitsOfShape J (Pi.eval C i) where
+  preservesColimit {_} := ⟨fun {c} hc => ⟨Pi.isColimitComponentCocone c hc i⟩⟩
+
+/-- Evaluation from a Pi category preserves `κ`-presentable objects. -/
+theorem eval_preservesCardinalPresentable {I : Type t} {C : I → Type u}
+    [∀ i, Category.{v} (C i)] (hI : HasCardinalLT I κ)
+    [∀ i, IsCardinalAccessibleCategory (C i) κ] (i : I) :
+    (Pi.eval C i).PreservesCardinalPresentable κ where
+  le_inverseImage_isCardinalPresentable X hX :=
+    (isCardinalPresentable_pi_iff hI X).mp hX i
+
+/-- Evaluation from a Pi category is `κ`-accessible when all components have filtered colimits. -/
+instance eval_isCardinalAccessible {I : Type*} {C : I → Type u}
+    [∀ i, Category.{v₁} (C i)] [∀ i, HasCardinalFilteredColimits (C i) κ] (i : I) :
+    (Pi.eval C i).IsCardinalAccessible κ where
+  preservesColimitOfShape J _ _ := by
+    let _ : ∀ i, HasColimitsOfShape J (C i) := fun i =>
+      HasCardinalFilteredColimits.hasColimitsOfShape (C i) κ J
+    infer_instance
+
+end Pi
+
+open _root_.CategoryTheory.Pi
+
+/-- Binary products of categories have colimits computed componentwise. -/
+instance hasColimitsOfShape_prod {C : Type u₁} {D : Type u₂}
+    [Category.{v₁} C] [Category.{v₂} D] (J : Type j) [Category.{j'} J]
+    [HasColimitsOfShape J C] [HasColimitsOfShape J D] :
+    HasColimitsOfShape J (C × D) := by
+  let eC := liftCatEquiv.{max v₁ v₂, max u₁ u₂} C
+  let eD := liftCatEquiv.{max v₁ v₂, max u₁ u₂} D
+  let _ : HasColimitsOfShape J (liftCat.{max v₁ v₂, max u₁ u₂} C) :=
+    Adjunction.hasColimitsOfShape_of_equivalence eC.inverse
+  let _ : HasColimitsOfShape J (liftCat.{max v₁ v₂, max u₁ u₂} D) :=
+    Adjunction.hasColimitsOfShape_of_equivalence eD.inverse
+  let _ : ∀ i, HasColimitsOfShape J (finTwo (liftCat.{max v₁ v₂, max u₁ u₂} C)
+      (liftCat.{max v₁ v₂, max u₁ u₂} D) i) := fun i => match i with
+    | 0 => inferInstanceAs (HasColimitsOfShape J (liftCat.{max v₁ v₂, max u₁ u₂} C))
+    | 1 => inferInstanceAs (HasColimitsOfShape J (liftCat.{max v₁ v₂, max u₁ u₂} D))
+  let _ : HasColimitsOfShape J (∀ i, finTwo (liftCat.{max v₁ v₂, max u₁ u₂} C)
+      (liftCat.{max v₁ v₂, max u₁ u₂} D) i) :=
+    ⟨fun _ => Pi.hasColimitOfHasColimitCompEval⟩
+  exact Adjunction.hasColimitsOfShape_of_equivalence (prodEquivalence C D).inverse
+
+/-- A binary product of `κ`-accessible categories is `κ`-accessible. -/
+instance isCardinalAccessibleCategory_prod (C : Type u₁) (D : Type u₂)
+    [Category.{v₁} C] [Category.{v₂} D]
+    [IsCardinalAccessibleCategory C κ] [IsCardinalAccessibleCategory D κ] :
+    IsCardinalAccessibleCategory (C × D) κ := by
+  have hI : HasCardinalLT (Fin 2) κ :=
+    hasCardinalLT_of_finite _ _ (Cardinal.IsRegular.aleph0_le Fact.out)
+  let _ : IsCardinalAccessibleCategory (liftCat.{max v₁ v₂, max u₁ u₂} C) κ :=
+    (liftCatEquiv.{max v₁ v₂, max u₁ u₂} C).isCardinalAccessibleCategory κ
+  let _ : IsCardinalAccessibleCategory (liftCat.{max v₁ v₂, max u₁ u₂} D) κ :=
+    (liftCatEquiv.{max v₁ v₂, max u₁ u₂} D).isCardinalAccessibleCategory κ
+  let _ : ∀ i, IsCardinalAccessibleCategory (finTwo (liftCat.{max v₁ v₂, max u₁ u₂} C)
+      (liftCat.{max v₁ v₂, max u₁ u₂} D) i) κ := fun i => match i with
+    | 0 => inferInstanceAs (IsCardinalAccessibleCategory
+      (liftCat.{max v₁ v₂, max u₁ u₂} C) κ)
+    | 1 => inferInstanceAs (IsCardinalAccessibleCategory
+      (liftCat.{max v₁ v₂, max u₁ u₂} D) κ)
+  let _ : IsCardinalAccessibleCategory (∀ i, finTwo (liftCat.{max v₁ v₂, max u₁ u₂} C)
+      (liftCat.{max v₁ v₂, max u₁ u₂} D) i) κ :=
+    isCardinalAccessibleCategory_pi hI
+  exact (prodEquivalence C D).isCardinalAccessibleCategory κ
+
+/-- Presentability in a binary product is detected by both components. -/
+theorem isCardinalPresentable_prod_iff {C : Type u₁} {D : Type u₂}
+    [Category.{v₁} C] [Category.{v₂} D]
+    [IsCardinalAccessibleCategory C κ] [IsCardinalAccessibleCategory D κ] (X : C × D) :
+    IsCardinalPresentable X κ ↔
+      IsCardinalPresentable X.1 κ ∧ IsCardinalPresentable X.2 κ := by
+  have hI : HasCardinalLT (Fin 2) κ :=
+    hasCardinalLT_of_finite _ _ (Cardinal.IsRegular.aleph0_le Fact.out)
+  let eC := liftCatEquiv.{max v₁ v₂, max u₁ u₂} C
+  let eD := liftCatEquiv.{max v₁ v₂, max u₁ u₂} D
+  let _ : IsCardinalAccessibleCategory (liftCat.{max v₁ v₂, max u₁ u₂} C) κ :=
+    eC.isCardinalAccessibleCategory κ
+  let _ : IsCardinalAccessibleCategory (liftCat.{max v₁ v₂, max u₁ u₂} D) κ :=
+    eD.isCardinalAccessibleCategory κ
+  let _ : ∀ i, IsCardinalAccessibleCategory (finTwo (liftCat.{max v₁ v₂, max u₁ u₂} C)
+      (liftCat.{max v₁ v₂, max u₁ u₂} D) i) κ := fun i => match i with
+    | 0 => inferInstanceAs (IsCardinalAccessibleCategory
+      (liftCat.{max v₁ v₂, max u₁ u₂} C) κ)
+    | 1 => inferInstanceAs (IsCardinalAccessibleCategory
+      (liftCat.{max v₁ v₂, max u₁ u₂} D) κ)
+  let e := prodEquivalence C D
+  rw [← isCardinalPresentable_iff_of_isEquivalence X κ e.inverse]
+  rw [isCardinalPresentable_pi_iff hI]
+  constructor
+  · intro h
+    exact ⟨(isCardinalPresentable_iff_of_isEquivalence X.1 κ eC.functor).mp (h 0),
+      (isCardinalPresentable_iff_of_isEquivalence X.2 κ eD.functor).mp (h 1)⟩
+  · rintro ⟨h₀, h₁⟩ i
+    have h₀' := (isCardinalPresentable_iff_of_isEquivalence X.1 κ eC.functor).mpr h₀
+    have h₁' := (isCardinalPresentable_iff_of_isEquivalence X.2 κ eD.functor).mpr h₁
+    match i with
+    | 0 => exact h₀'
+    | 1 => exact h₁'
+
+/-- The first binary-product projection preserves colimits. -/
+instance Prod.fst_preservesColimitsOfShape {C : Type u₁} {D : Type u₂}
+    [Category.{v₁} C] [Category.{v₂} D] (J : Type j) [Category.{j'} J]
+    [HasColimitsOfShape J C] [HasColimitsOfShape J D] :
+    PreservesColimitsOfShape J (Prod.fst C D) := by
+  let eC := liftCatEquiv.{max v₁ v₂, max u₁ u₂} C
+  let eD := liftCatEquiv.{max v₁ v₂, max u₁ u₂} D
+  let e := prodEquivalence C D
+  let _ : HasColimitsOfShape J (liftCat.{max v₁ v₂, max u₁ u₂} C) :=
+    Adjunction.hasColimitsOfShape_of_equivalence eC.inverse
+  let _ : HasColimitsOfShape J (liftCat.{max v₁ v₂, max u₁ u₂} D) :=
+    Adjunction.hasColimitsOfShape_of_equivalence eD.inverse
+  let _ : ∀ i, HasColimitsOfShape J (finTwo (liftCat.{max v₁ v₂, max u₁ u₂} C)
+      (liftCat.{max v₁ v₂, max u₁ u₂} D) i) := fun i => match i with
+    | 0 => inferInstanceAs (HasColimitsOfShape J (liftCat.{max v₁ v₂, max u₁ u₂} C))
+    | 1 => inferInstanceAs (HasColimitsOfShape J (liftCat.{max v₁ v₂, max u₁ u₂} D))
+  let _ : PreservesColimitsOfShape J e.inverse :=
+    e.symm.toAdjunction.leftAdjoint_preservesColimits.preservesColimitsOfShape
+  let _ : PreservesColimitsOfShape J (Pi.eval (finTwo
+      (liftCat.{max v₁ v₂, max u₁ u₂} C) (liftCat.{max v₁ v₂, max u₁ u₂} D)) 0) :=
+    inferInstance
+  let _ : PreservesColimitsOfShape J eC.inverse :=
+    eC.symm.toAdjunction.leftAdjoint_preservesColimits.preservesColimitsOfShape
+  -- This composite is definitionally the first projection.
+  change PreservesColimitsOfShape J (e.inverse ⋙ Pi.eval (finTwo
+    (liftCat.{max v₁ v₂, max u₁ u₂} C) (liftCat.{max v₁ v₂, max u₁ u₂} D)) 0 ⋙ eC.inverse)
+  refine ⟨fun {K} => ⟨fun {c} hc => ⟨?_⟩⟩⟩
+  let _ : PreservesColimit ((K ⋙ e.inverse) ⋙ Pi.eval (finTwo
+      (liftCat.{max v₁ v₂, max u₁ u₂} C) (liftCat.{max v₁ v₂, max u₁ u₂} D)) 0) eC.inverse :=
+    eC.symm.toAdjunction.leftAdjoint_preservesColimits.preservesColimitsOfShape.preservesColimit
+  exact isColimitOfPreserves (K := (K ⋙ e.inverse) ⋙ Pi.eval (finTwo
+      (liftCat.{max v₁ v₂, max u₁ u₂} C) (liftCat.{max v₁ v₂, max u₁ u₂} D)) 0) eC.inverse
+    (isColimitOfPreserves (K := K ⋙ e.inverse) (Pi.eval (finTwo
+      (liftCat.{max v₁ v₂, max u₁ u₂} C) (liftCat.{max v₁ v₂, max u₁ u₂} D)) 0)
+      (isColimitOfPreserves e.inverse hc))
+
+/-- The second binary-product projection preserves colimits. -/
+instance Prod.snd_preservesColimitsOfShape {C : Type u₁} {D : Type u₂}
+    [Category.{v₁} C] [Category.{v₂} D] (J : Type j) [Category.{j'} J]
+    [HasColimitsOfShape J C] [HasColimitsOfShape J D] :
+    PreservesColimitsOfShape J (Prod.snd C D) := by
+  let eC := liftCatEquiv.{max v₁ v₂, max u₁ u₂} C
+  let eD := liftCatEquiv.{max v₁ v₂, max u₁ u₂} D
+  let e := prodEquivalence C D
+  let _ : HasColimitsOfShape J (liftCat.{max v₁ v₂, max u₁ u₂} C) :=
+    Adjunction.hasColimitsOfShape_of_equivalence eC.inverse
+  let _ : HasColimitsOfShape J (liftCat.{max v₁ v₂, max u₁ u₂} D) :=
+    Adjunction.hasColimitsOfShape_of_equivalence eD.inverse
+  let _ : ∀ i, HasColimitsOfShape J (finTwo (liftCat.{max v₁ v₂, max u₁ u₂} C)
+      (liftCat.{max v₁ v₂, max u₁ u₂} D) i) := fun i => match i with
+    | 0 => inferInstanceAs (HasColimitsOfShape J (liftCat.{max v₁ v₂, max u₁ u₂} C))
+    | 1 => inferInstanceAs (HasColimitsOfShape J (liftCat.{max v₁ v₂, max u₁ u₂} D))
+  let _ : PreservesColimitsOfShape J e.inverse :=
+    e.symm.toAdjunction.leftAdjoint_preservesColimits.preservesColimitsOfShape
+  let _ : PreservesColimitsOfShape J (Pi.eval (finTwo
+      (liftCat.{max v₁ v₂, max u₁ u₂} C) (liftCat.{max v₁ v₂, max u₁ u₂} D)) 1) :=
+    inferInstance
+  let _ : PreservesColimitsOfShape J eD.inverse :=
+    eD.symm.toAdjunction.leftAdjoint_preservesColimits.preservesColimitsOfShape
+  -- This composite is definitionally the second projection.
+  change PreservesColimitsOfShape J (e.inverse ⋙ Pi.eval (finTwo
+    (liftCat.{max v₁ v₂, max u₁ u₂} C) (liftCat.{max v₁ v₂, max u₁ u₂} D)) 1 ⋙ eD.inverse)
+  refine ⟨fun {K} => ⟨fun {c} hc => ⟨?_⟩⟩⟩
+  let _ : PreservesColimit ((K ⋙ e.inverse) ⋙ Pi.eval (finTwo
+      (liftCat.{max v₁ v₂, max u₁ u₂} C) (liftCat.{max v₁ v₂, max u₁ u₂} D)) 1) eD.inverse :=
+    eD.symm.toAdjunction.leftAdjoint_preservesColimits.preservesColimitsOfShape.preservesColimit
+  exact isColimitOfPreserves (K := (K ⋙ e.inverse) ⋙ Pi.eval (finTwo
+      (liftCat.{max v₁ v₂, max u₁ u₂} C) (liftCat.{max v₁ v₂, max u₁ u₂} D)) 1) eD.inverse
+    (isColimitOfPreserves (K := K ⋙ e.inverse) (Pi.eval (finTwo
+      (liftCat.{max v₁ v₂, max u₁ u₂} C) (liftCat.{max v₁ v₂, max u₁ u₂} D)) 1)
+      (isColimitOfPreserves e.inverse hc))
+
+/-- The first binary-product projection is `κ`-accessible. -/
+instance Prod.fst_isCardinalAccessible {C : Type u₁} {D : Type u₂}
+    [Category.{v₁} C] [Category.{v₂} D]
+    [HasCardinalFilteredColimits C κ] [HasCardinalFilteredColimits D κ] :
+    (Prod.fst C D).IsCardinalAccessible κ where
+  preservesColimitOfShape J _ _ := by
+    let _ := HasCardinalFilteredColimits.hasColimitsOfShape C κ J
+    let _ := HasCardinalFilteredColimits.hasColimitsOfShape D κ J
+    infer_instance
+
+/-- The second binary-product projection is `κ`-accessible. -/
+instance Prod.snd_isCardinalAccessible {C : Type u₁} {D : Type u₂}
+    [Category.{v₁} C] [Category.{v₂} D]
+    [HasCardinalFilteredColimits C κ] [HasCardinalFilteredColimits D κ] :
+    (Prod.snd C D).IsCardinalAccessible κ where
+  preservesColimitOfShape J _ _ := by
+    let _ := HasCardinalFilteredColimits.hasColimitsOfShape C κ J
+    let _ := HasCardinalFilteredColimits.hasColimitsOfShape D κ J
+    infer_instance
+
+/-- The first binary-product projection preserves `κ`-presentable objects. -/
+instance Prod.fst_preservesCardinalPresentable {C : Type u₁} {D : Type u₂}
+    [Category.{v₁} C] [Category.{v₂} D]
+    [IsCardinalAccessibleCategory C κ] [IsCardinalAccessibleCategory D κ] :
+    (Prod.fst C D).PreservesCardinalPresentable κ where
+  le_inverseImage_isCardinalPresentable X hX :=
+    ((isCardinalPresentable_prod_iff X).mp hX).1
+
+/-- The second binary-product projection preserves `κ`-presentable objects. -/
+instance Prod.snd_preservesCardinalPresentable {C : Type u₁} {D : Type u₂}
+    [Category.{v₁} C] [Category.{v₂} D]
+    [IsCardinalAccessibleCategory C κ] [IsCardinalAccessibleCategory D κ] :
+    (Prod.snd C D).PreservesCardinalPresentable κ where
+  le_inverseImage_isCardinalPresentable X hX :=
+    ((isCardinalPresentable_prod_iff X).mp hX).2
+
+end BinaryProducts
 
 namespace TypeExamples
 
