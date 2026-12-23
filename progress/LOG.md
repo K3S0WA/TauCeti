@@ -6123,3 +6123,13 @@ with shared rc2 packages. A uses arbitrary localized diagrams and `desc`/inverse
 uses an independent canonical-localization/Yoneda route. Preflight:
 `checks/next-mc-3.1.2/PREFLIGHT.md`. Disk after allocation: 67 GiB free. Launch follows with zero
 accepted solutions and no coordinator replay.
+
+## MC §3.1.2 launched — 2026-12-23T12:01:00Z
+
+Launched Ultramath `smy02o2mb`: two `moonshotai/kimi-k3.1-pro` members at maximum reasoning,
+400 steps per member and a 720-minute deadline. Direction A works directly with arbitrary
+localized diagrams and `desc` inverse equations; Direction B uses canonical localization and
+universal Hom-bijection/Yoneda arguments. Both must prove levelwise-diagram invariance,
+weak-equivalence-out-of-point invariance and compatible localized uniqueness, with a meaningful
+consumer and Q5 declarations of at most 50 lines. Both are running; there are zero accepted
+submissions and no coordinator replay. `QUEUE.md` records the live run. Disk: 67 GiB free.
