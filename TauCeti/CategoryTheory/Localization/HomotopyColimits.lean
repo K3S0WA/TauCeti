@@ -52,14 +52,27 @@ def homotopyConstFac : L ⋙ homotopyConst W L LJ ≅ Functor.const J ⋙ LJ :=
   Localization.fac _ _ _
 
 /-- The legs in the localized diagram category of a candidate homotopy colimit cocone. -/
-def homotopyColimitCoconeι {F : J ⥤ C} (c : Cocone F) :
+@[expose] def homotopyColimitCoconeι {F : J ⥤ C} (c : Cocone F) :
     LJ.obj F ⟶ (homotopyConst W L LJ).obj (L.obj c.pt) :=
   LJ.map c.ι ≫ (homotopyConstFac W L LJ).inv.app c.pt
 
+/-- The defining equation for the localized legs of a cocone. -/
+lemma homotopyColimitCoconeι_eq {F : J ⥤ C} (c : Cocone F) :
+    homotopyColimitCoconeι W L LJ c =
+      LJ.map c.ι ≫ (homotopyConstFac W L LJ).inv.app c.pt :=
+  rfl
+
 /-- Postcomposition with the image of a cocone in the localized diagram category. -/
-def homotopyColimitMap {F : J ⥤ C} (c : Cocone F) {Y : D}
+@[expose] def homotopyColimitMap {F : J ⥤ C} (c : Cocone F) {Y : D}
     (f : L.obj c.pt ⟶ Y) : LJ.obj F ⟶ (homotopyConst W L LJ).obj Y :=
   homotopyColimitCoconeι W L LJ c ≫ (homotopyConst W L LJ).map f
+
+/-- The defining equation for postcomposition with a localized cocone. -/
+lemma homotopyColimitMap_eq {F : J ⥤ C} (c : Cocone F) {Y : D}
+    (f : L.obj c.pt ⟶ Y) :
+    homotopyColimitMap W L LJ c f =
+      homotopyColimitCoconeι W L LJ c ≫ (homotopyConst W L LJ).map f :=
+  rfl
 
 /-- A cocone exhibits a homotopy colimit when postcomposition with its localized legs induces all
 of the stated bijections on morphism types. -/
