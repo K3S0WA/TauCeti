@@ -5692,3 +5692,29 @@ The required accepted-result backup refresh passed pre-install and installed ver
 28 refs and 15 prerequisites, containing A at `ab40326eca` and B's current head. Upstream advanced
 to `0bb1a10d62` during the refresh; no merge has been performed for this acceptance yet.
 `QUEUE.md` records A accepted and B active. Disk: 44 GiB free.
+
+## MC §2.1.4 solved with two alternatives; A selected — 2026-12-23T06:34:18Z
+
+Accepted Direction B `a07c08d1b2bd47b48993064fa664957e1df52c3b`, ending `smxzpn69b` solved
+with two independent solutions. Its 128-line core has SHA-256
+`143594b24e03d09eec1310ab0e809431bbdda435468733f3887a360f43614f62`; the 79-line consumer
+has SHA-256 `7cef26fd63a5600b5a36fc05c4b7e1c01f1d2e1266729fb2faf63d0d012f44f9`. The
+Joyal–Tierney factorization uses the diagonal's localized inverse composites to prove it is an
+isomorphism, then saturation detects the weak equivalence and adjoint lifting proves
+`IsLeftQuillen F` directly. The exact final iff retains both source and target fibrancy. The second
+commit fixes the initial six local-instance docstrings and unused cofibration parameter;
+MISTAKES.md entry 236 records those lint findings.
+
+Independent checks passed actual `long_lines.py`, the **4,410-job** `--wfail` build, both warning-
+fatal source replays, an independent roadmap-shaped statement check, all four principal axiom
+reports, native LocalAxioms (**16 declarations, zero violations**), exact-base scoped lint
+(16 declarations/13 environment linters) and the two-module system check. Review:
+`checks/mc-2.1.4-b-coordinator-review.md`. MISTAKES.md entry 235 records the foreground replay.
+This is local acceptance, not integration, full verification or external CI.
+
+Selected A `ab40326eca34d1e077351b4e32d44582c0cda104` for integration because its 195-line proof
+is slightly shorter than B's 207-line alternative; they are not stacked. The accepted-result backup
+refresh passed: 3,565,441 bytes, SHA-256
+`780290ca6710786f93ef188418b6db543c67c5f0f3cee18a5d540d12d32a59ef`, 28 refs and 15
+prerequisites, containing both accepted heads. Integration and the upstream merge follow.
+Disk: 44 GiB free.

@@ -1375,3 +1375,12 @@ Updated: 2026-12-22T09:10:00Z
     independent review took about three minutes and passed, but `background: true` was omitted.
     Kind: tooling/workflow. Rules 16/19: inspect the actual invocation and obtain a background job
     id for multi-minute reviews; this was not a candidate or Lean failure.
+235. **The Direction B fibrant-characterization replay again ran foreground.** Its independent
+    review took about three minutes and passed, but omitted `background: true`. Kind:
+    tooling/workflow. Rules 16/19: use an actual background job for multi-minute reviews; this was
+    not a Lean or mathematical failure.
+236. **Direction B's initial fibrant candidate failed scoped lint on documentation and one binder.**
+    Six local instances lacked docstrings and its detection lemma retained an unused cofibration
+    argument. The second commit adds only the required documentation and removes the unused
+    parameter, then passes all checks. Kind: process/style/hypothesis hygiene. Rules 1/8/16/19:
+    remove unused private premises and document local instances rather than hiding the findings.

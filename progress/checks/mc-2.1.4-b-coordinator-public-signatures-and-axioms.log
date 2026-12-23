@@ -1,0 +1,112 @@
+theorem HomotopicalAlgebra.weakEquivalence_of_hasLiftingProperty_fibrant.{v, u} : ∀ {C : Type u}
+  [inst : CategoryTheory.Category.{v, u} C] [inst_1 : HomotopicalAlgebra.ModelCategory C] {A B : C} (u : A ⟶ B),
+  (∀ ⦃X Y : C⦄ (p : X ⟶ Y) [HomotopicalAlgebra.IsFibrant X] [HomotopicalAlgebra.IsFibrant Y]
+      [HomotopicalAlgebra.Fibration p], CategoryTheory.HasLiftingProperty u p) →
+    HomotopicalAlgebra.WeakEquivalence u :=
+fun {C} [CategoryTheory.Category.{v, u} C] [HomotopicalAlgebra.ModelCategory C] {A B} u hu =>
+  let j := HomotopicalAlgebra.FibrantObject.HoCat.iResolutionObj B;
+  let h :=
+    (HomotopicalAlgebra.trivialCofibrations C).factorizationData (HomotopicalAlgebra.fibrations C)
+      (CategoryTheory.CategoryStruct.comp u j);
+  let x := { mem := h.hi.left };
+  let x := { mem := h.hi.right };
+  let x_1 := { mem := h.hp };
+  let x_2 := HomotopicalAlgebra.isFibrant_of_fibration h.p;
+  let sq := { w := h.fac };
+  let x_3 := hu h.p;
+  let L := (HomotopicalAlgebra.weakEquivalences C).Q;
+  have hi := (HomotopicalAlgebra.weakEquivalence_iff_isIso_map L h.i).mp inferInstance;
+  have hj := (HomotopicalAlgebra.weakEquivalence_iff_isIso_map L j).mp inferInstance;
+  have hdi :=
+    Eq.mpr (id (congrArg (fun _a => CategoryTheory.IsIso _a) (Eq.symm (L.map_comp u sq.lift))))
+      (Eq.mpr (id (congrArg (fun _a => CategoryTheory.IsIso (L.map _a)) (CategoryTheory.CommSq.fac_left sq))) hi);
+  have hdp :=
+    Eq.mpr (id (congrArg (fun _a => CategoryTheory.IsIso _a) (Eq.symm (L.map_comp sq.lift h.p))))
+      (Eq.mpr (id (congrArg (fun _a => CategoryTheory.IsIso (L.map _a)) (CategoryTheory.CommSq.fac_right sq))) hj);
+  have hd := HomotopicalAlgebra.isIso_middle_of_isIso_composites✝ (L.map u) (L.map sq.lift) (L.map h.p) hdi hdp;
+  have hu' :=
+    let x := hd;
+    let x_4 := hdi;
+    CategoryTheory.IsIso.of_isIso_comp_right (L.map u) (L.map sq.lift);
+  (HomotopicalAlgebra.weakEquivalence_iff_isIso_map L u).mpr hu'
+theorem CategoryTheory.Adjunction.isLeftQuillen_of_cofibrations_le_and_map_fibration_of_isFibrant.{v, v', u, u'} : ∀
+  {C : Type u} [inst : CategoryTheory.Category.{v, u} C] [inst_1 : HomotopicalAlgebra.ModelCategory C] {D : Type u'}
+  [inst_2 : CategoryTheory.Category.{v', u'} D] [inst_3 : HomotopicalAlgebra.ModelCategory D]
+  {F : CategoryTheory.Functor C D} {G : CategoryTheory.Functor D C} (adj : F ⊣ G),
+  HomotopicalAlgebra.cofibrations C ≤ (HomotopicalAlgebra.cofibrations D).inverseImage F →
+    (∀ ⦃X Y : D⦄ (p : X ⟶ Y),
+        HomotopicalAlgebra.IsFibrant X →
+          HomotopicalAlgebra.IsFibrant Y → HomotopicalAlgebra.Fibration p → HomotopicalAlgebra.Fibration (G.map p)) →
+      HomotopicalAlgebra.IsLeftQuillen F :=
+fun {C} [CategoryTheory.Category.{v, u} C] [HomotopicalAlgebra.ModelCategory C] {D} [CategoryTheory.Category.{v', u'} D]
+    [HomotopicalAlgebra.ModelCategory D] {F} {G} adj hc hf =>
+  HomotopicalAlgebra.IsLeftQuillen.of F (fun ⦃A B⦄ u hu => hc u hu) fun ⦃A B⦄ u hu =>
+    have hcof :=
+      (CategoryTheory.MorphismProperty.inverseImage_iff (HomotopicalAlgebra.cofibrations D) F u).mp (hc u hu.left);
+    ⟨hcof,
+      (HomotopicalAlgebra.weakEquivalence_iff (F.map u)).mp
+        (HomotopicalAlgebra.weakEquivalence_of_hasLiftingProperty_fibrant (F.map u)
+          fun ⦃X Y⦄ p [HomotopicalAlgebra.IsFibrant X] [HomotopicalAlgebra.IsFibrant Y]
+            [HomotopicalAlgebra.Fibration p] =>
+          (CategoryTheory.Adjunction.hasLiftingProperty_iff adj u p).mpr
+            (CategoryTheory.MorphismProperty.hasLiftingProperty_of_wfs u (G.map p) hu
+              ((HomotopicalAlgebra.fibration_iff (G.map p)).mp (hf p inferInstance inferInstance inferInstance))))⟩
+theorem CategoryTheory.Adjunction.isQuillen_iff_cofibrations_le_and_map_fibration_of_isFibrant.{v, v', u, u'} : ∀
+  {C : Type u} [inst : CategoryTheory.Category.{v, u} C] [inst_1 : HomotopicalAlgebra.ModelCategory C] {D : Type u'}
+  [inst_2 : CategoryTheory.Category.{v', u'} D] [inst_3 : HomotopicalAlgebra.ModelCategory D]
+  {F : CategoryTheory.Functor C D} {G : CategoryTheory.Functor D C} (adj : F ⊣ G),
+  adj.IsQuillen ↔
+    HomotopicalAlgebra.cofibrations C ≤ (HomotopicalAlgebra.cofibrations D).inverseImage F ∧
+      ∀ ⦃X Y : D⦄ (p : X ⟶ Y),
+        HomotopicalAlgebra.IsFibrant X →
+          HomotopicalAlgebra.IsFibrant Y → HomotopicalAlgebra.Fibration p → HomotopicalAlgebra.Fibration (G.map p) :=
+fun {C} [CategoryTheory.Category.{v, u} C] [HomotopicalAlgebra.ModelCategory C] {D} [CategoryTheory.Category.{v', u'} D]
+    [HomotopicalAlgebra.ModelCategory D] {F} {G} adj =>
+  {
+    mp := fun h =>
+      let x := h;
+      let x_1 := CategoryTheory.Adjunction.isRightQuillen adj;
+      ⟨HomotopicalAlgebra.IsLeftQuillen.cofibrations_le, fun ⦃X Y⦄ p _hX _hY hp =>
+        let x := hp;
+        inferInstance⟩,
+    mpr := fun a =>
+      And.casesOn a fun hc hf =>
+        (CategoryTheory.Adjunction.isQuillen_iff_isLeftQuillen adj).mpr
+          (CategoryTheory.Adjunction.isLeftQuillen_of_cofibrations_le_and_map_fibration_of_isFibrant adj hc hf) }
+theorem HomotopicalAlgebra.QuillenFibrantConsumer.identity_adjunction_isQuillen_and_conditions : CategoryTheory.Adjunction.id.IsQuillen ∧
+  HomotopicalAlgebra.cofibrations HomotopicalAlgebra.QuillenFibrantConsumer.ConsumerC ≤
+      (HomotopicalAlgebra.cofibrations HomotopicalAlgebra.QuillenFibrantConsumer.ConsumerC).inverseImage
+        (CategoryTheory.Functor.id HomotopicalAlgebra.QuillenFibrantConsumer.ConsumerC) ∧
+    ∀ ⦃X Y : HomotopicalAlgebra.QuillenFibrantConsumer.ConsumerC⦄ (p : X ⟶ Y),
+      HomotopicalAlgebra.IsFibrant X →
+        HomotopicalAlgebra.IsFibrant Y →
+          HomotopicalAlgebra.Fibration p →
+            HomotopicalAlgebra.Fibration
+              ((CategoryTheory.Functor.id HomotopicalAlgebra.QuillenFibrantConsumer.ConsumerC).map p) :=
+have h :=
+  ⟨fun ⦃X Y⦄ f hf =>
+    Eq.mpr
+      (id
+        (HomotopicalAlgebra.QuillenFibrantConsumer.identity_adjunction_isQuillen_and_conditions._simp_1_1✝
+          (HomotopicalAlgebra.cofibrations HomotopicalAlgebra.QuillenFibrantConsumer.ConsumerC)
+          (CategoryTheory.Functor.id HomotopicalAlgebra.QuillenFibrantConsumer.ConsumerC) f))
+      hf,
+    fun ⦃X Y⦄ p _hX _hY hp => id hp⟩;
+⟨(CategoryTheory.Adjunction.isQuillen_iff_cofibrations_le_and_map_fibration_of_isFibrant
+        CategoryTheory.Adjunction.id).mpr
+    h,
+  (CategoryTheory.Adjunction.isQuillen_iff_cofibrations_le_and_map_fibration_of_isFibrant
+        CategoryTheory.Adjunction.id).mp
+    (CategoryTheory.Adjunction.isQuillen_id HomotopicalAlgebra.QuillenFibrantConsumer.ConsumerC)⟩
+'HomotopicalAlgebra.weakEquivalence_of_hasLiftingProperty_fibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.isLeftQuillen_of_cofibrations_le_and_map_fibration_of_isFibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.isQuillen_iff_cofibrations_le_and_map_fibration_of_isFibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenFibrantConsumer.identity_adjunction_isQuillen_and_conditions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
