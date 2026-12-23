@@ -6272,3 +6272,15 @@ stacked. The integrated `TauCeti/` tree equals A's accepted tree exactly. Its or
 completed **4,476 jobs** and both integrated warning-fatal replays passed. No full verifier or
 external CI is claimed. MISTAKES.md entries 267–269 record coordinator-only harness/invocation
 issues. The accepted-result backup refresh and milestone programme push follow.
+
+## MC §3.1.4 backup and publication checkpoint — 2026-12-23T15:28:34Z
+
+The accepted-result safety bundle passed pre-install and installed verification: **42 refs**, 17
+prerequisites, 5,988,387 bytes, SHA-256
+`3ff0e0a8086b35eed00ab2822574be6aad4c1ac85d7f3cad8140f87944cb207f`. It explicitly contains A
+`666e4536ac`, B `f2df732c58`, the integration `45b9c50c4e` and acceptance records `618c700675`.
+The milestone push of `618c70067508a0252410eb7f4c1aa20cf88974ed` returned
+`service_error: github_unavailable: the platform's git did not finish in time`. Direct post-push
+`git ls-remote --heads omm programme` still returns
+`c70e5c16b6c81faefde35dba3325015a8aaf8a3b`; no programme publication, PR, issue or comment is
+claimed, and no blind retry was made.
