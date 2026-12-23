@@ -1,0 +1,8 @@
+✔ [3/6] Built scripts.LocalTest (123ms)
+✔ [5/6] Built scripts.LocalTest:c.o (121ms)
+✔ [6/6] Built localTest:exe (248ms)
+scope: scoped: against 0bb1a10d622b69f3cce44c69d651ef7e03a8878b
+local-axioms: compiling the small native checker once for this toolchain
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.DerivabilityStructureBifibrant: checked 27 compiled declaration(s)
+local-axioms: checked 1 changed module(s), 27 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+module-system: all 82479 TauCeti module(s) opt into the module system.

@@ -5965,3 +5965,28 @@ rebuildable cache cleanup, the MC verifier start gate passed at **78,733,488 KiB
 shared Mathlib, the current toolchain and the protected bundle were re-verified. Cleanup record:
 `checks/mc-1.2.2-r2-preverify-cleanup.log`. The MC §1.2.2 verifier is the only full-build tree and
 runs with the same 10 GiB floor monitor. No MC result is claimed in advance.
+
+## Both requested r2 branches verified and listed; transport pending — 2026-12-23T09:56:00Z
+
+MC §1.2.2 exact head `092c800f3e86dc75270573bdb4466cf9a208efaf` passed the complete verifier:
+cache-mathlib 10s, cache-tauceti 12s, build 163s, test 50s and lint 359s. Receipt
+`092c800f3e86-20261223T093911-u08unbds` is `ok=true`, `complete=true`, `dirty=false`, with **27
+declarations/zero axiom violations** and **82,479** module-system opt-ins. Receipt/stages are in
+`checks/mc-1.2.2-r2-verifier/`; wrapper/monitor are `checks/mc-1.2.2-r2-full-{verify,monitor}.log`.
+Sixteen target artifacts/hashes were preserved in `.scratch/target-artifacts/mc-1.2.2-r2/` before
+deleting its 61 GiB build output. MISTAKES.md entry 251 records the foreground invocation.
+
+Q1/Q2 used current main and pinned-Mathlib declaration/path searches plus live GitHub open-PR
+queries. All four PR queries (`AccessibleLimits`, the exact completeness theorem, `bifibrant`, and
+`DerivabilityStructureBifibrant`) returned zero with `incomplete_results=false`; raw records are in
+`checks/r2-open-pr-search.json`. The MC quality block explicitly states that no pinned Mathlib file
+has the two bifibrant instances. Q3 is honestly `declined` where no separating counterexample was
+constructed; Q1, Q2, Q4 and Q5 are checked. Quality blocks:
+`checks/al-7.1.3-r2-quality.md` and `checks/mc-1.2.2-r2-quality.md`.
+
+SUBMISSIONS.md now lists both independent single-file branches with exact bases, heads, trees,
+receipts and scope. AL §7.1.3 is explicitly outside #7256. Both exact-head pushes returned
+`service_error: github_unavailable: the platform's git did not finish in time`; direct ref reads
+confirmed neither r2 branch is public. No PR, issue or comment was opened and no publication is
+claimed. The required bundle refresh follows this records commit. Queue order after the branches
+is MC §2.3.2, then MC §3.1.2. Disk after both full-build deletions: 75 GiB free.

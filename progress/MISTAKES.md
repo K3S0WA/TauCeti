@@ -1447,3 +1447,7 @@ Updated: 2026-12-22T09:10:00Z
     run took about eleven minutes and passed all stages with free space above the floor, but the
     tool invocation omitted `background: true`. Kind: tooling/workflow. Rule 19: inspect the actual
     invocation; the next full verifier must obtain a background job id.
+251. **The MC r2 full verifier also ran in the foreground.** It took about ten minutes and passed
+    all stages with the internal disk monitor active, but `background: true` was again omitted from
+    the tool call despite the plan. Kind: tooling/workflow. Rule 19: require a returned background
+    job id before treating a long run as backgrounded; this was not a candidate failure.

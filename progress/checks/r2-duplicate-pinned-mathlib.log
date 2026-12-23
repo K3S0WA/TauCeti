@@ -1,0 +1,67 @@
+--- pinned Mathlib exact names ---
+--- related bifibrant derivability declarations ---
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Constructor.lean:19:(`LocalizerMorphism.IsRightDerivabilityStructure.mk'`) if it satisfies the
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Constructor.lean:46:namespace IsRightDerivabilityStructure
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Constructor.lean:110:lemma mk' [Φ.IsLocalizedEquivalence] : Φ.IsRightDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Constructor.lean:117:end IsRightDerivabilityStructure
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Constructor.lean:122:lemma IsLeftDerivabilityStructure.mk' (Φ : LocalizerMorphism W₁ W₂)
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Constructor.lean:126:    Φ.IsLeftDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Constructor.lean:136:  exact IsRightDerivabilityStructure.mk' _
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/OfLocalizedEquivalences.lean:61:    [T.IsLeftDerivabilityStructure]
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/OfLocalizedEquivalences.lean:64:    B.IsLeftDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/OfLocalizedEquivalences.lean:90:    T.IsLeftDerivabilityStructure ↔ B.IsLeftDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/OfLocalizedEquivalences.lean:118:    [T.IsRightDerivabilityStructure]
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/OfLocalizedEquivalences.lean:121:    B.IsRightDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/OfLocalizedEquivalences.lean:132:    T.IsRightDerivabilityStructure ↔ B.IsRightDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/OfLocalizedEquivalences.lean:146:    [T.IsLeftDerivabilityStructure]
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/OfLocalizedEquivalences.lean:148:    B.IsLeftDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/OfLocalizedEquivalences.lean:156:    T.IsLeftDerivabilityStructure ↔ B.IsLeftDerivabilityStructure :=
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/OfLocalizedEquivalences.lean:172:    T.IsRightDerivabilityStructure ↔ B.IsRightDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/OfLocalizedEquivalences.lean:178:    [T.IsRightDerivabilityStructure]
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/OfLocalizedEquivalences.lean:180:    B.IsRightDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/DerivesTriangulated.lean:52:    [Φ.IsRightDerivabilityStructure] [Φ.arrow.HasRightResolutions]
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/DerivesTriangulated.lean:69:    [Φ.IsLeftDerivabilityStructure] [Φ.arrow.HasLeftResolutions]
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/OfFunctorialResolutions.lean:122:    Φ.IsRightDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/OfFunctorialResolutions.lean:127:  apply IsRightDerivabilityStructure.mk'
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Derives.lean:58:variable [Φ.IsRightDerivabilityStructure]
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Derives.lean:106:variable [Φ.IsLeftDerivabilityStructure]
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:35:In the field `guitartExact'` of the structure `LocalizerMorphism.IsRightDerivabilityStructure`,
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:74:class IsRightDerivabilityStructure : Prop where
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:81:attribute [instance] IsRightDerivabilityStructure.hasRightResolutions
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:82:  IsRightDerivabilityStructure.guitartExact'
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:88:    Φ.IsRightDerivabilityStructure ↔ TwoSquare.GuitartExact e.hom := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:89:  have : Φ.IsRightDerivabilityStructure ↔
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:116:instance guitartExact_of_isRightDerivabilityStructure' [h : Φ.IsRightDerivabilityStructure]
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:120:instance guitartExact_of_isRightDerivabilityStructure [Φ.IsRightDerivabilityStructure] :
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:127:instance [W₁.ContainsIdentities] : (LocalizerMorphism.id W₁).IsRightDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:136:class IsLeftDerivabilityStructure : Prop where
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:143:attribute [instance] IsLeftDerivabilityStructure.hasLeftResolutions
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:144:  IsLeftDerivabilityStructure.guitartExact'
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:147:    Φ.IsLeftDerivabilityStructure ↔
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:148:      Φ.op.IsRightDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:166:    Φ.IsLeftDerivabilityStructure ↔ TwoSquare.GuitartExact e.inv := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:172:instance guitartExact_of_isLeftDerivabilityStructure' [h : Φ.IsLeftDerivabilityStructure]
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:176:instance guitartExact_of_isLeftDerivabilityStructure [Φ.IsLeftDerivabilityStructure] :
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:183:instance [W₁.ContainsIdentities] : (LocalizerMorphism.id W₁).IsLeftDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:190:    Φ.IsRightDerivabilityStructure ↔
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:191:      Φ.op.IsLeftDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:206:instance [Φ.IsLeftDerivabilityStructure] : Φ.op.IsRightDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Basic.lean:209:instance [Φ.IsRightDerivabilityStructure] : Φ.op.IsLeftDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/BifibrantObjectHomotopy.lean:489:def ιCofibrantObjectLocalizerMorphism :
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/BifibrantObjectHomotopy.lean:498:def ιFibrantObjectLocalizerMorphism :
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/BifibrantObjectHomotopy.lean:506:instance : (ιCofibrantObjectLocalizerMorphism C).IsLocalizedEquivalence :=
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/BifibrantObjectHomotopy.lean:507:  let : CatCommSq (ιCofibrantObjectLocalizerMorphism C).functor toHoCat
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/BifibrantObjectHomotopy.lean:513:    (ιCofibrantObjectLocalizerMorphism C) BifibrantObject.toHoCat
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/BifibrantObjectHomotopy.lean:519:  inferInstanceAs (((ιCofibrantObjectLocalizerMorphism C).functor ⋙ L).IsLocalization _)
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/BifibrantObjectHomotopy.lean:522:  inferInstanceAs ((ιCofibrantObjectLocalizerMorphism C).comp
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/BifibrantObjectHomotopy.lean:530:instance : (ιFibrantObjectLocalizerMorphism C).IsLocalizedEquivalence :=
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/BifibrantObjectHomotopy.lean:532:  have : ((ιFibrantObjectLocalizerMorphism C).functor ⋙ L).IsLocalization
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/BifibrantObjectHomotopy.lean:540:  inferInstanceAs (((ιFibrantObjectLocalizerMorphism C).functor ⋙ L).IsLocalization _)
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Product.lean:54:instance [Φ₁.IsRightDerivabilityStructure] [Φ₂.IsRightDerivabilityStructure] :
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Product.lean:55:    (Φ₁.prod Φ₂).IsRightDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Product.lean:63:instance [Φ₁.IsLeftDerivabilityStructure] [Φ₂.IsLeftDerivabilityStructure] :
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/Product.lean:64:    (Φ₁.prod Φ₂).IsLeftDerivabilityStructure := by
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/PointwiseRightDerived.lean:84:variable [Φ.IsRightDerivabilityStructure]
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/DerivabilityStructure/PointwiseLeftDerived.lean:83:variable [Φ.IsLeftDerivabilityStructure]
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/DerivabilityStructureFibrant.lean:60:instance : (localizerMorphism C).IsRightDerivabilityStructure := .mk' _
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/DerivabilityStructureCofibrant.lean:60:instance : (localizerMorphism C).IsLeftDerivabilityStructure := .mk' _

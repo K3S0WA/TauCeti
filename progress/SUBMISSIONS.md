@@ -1,6 +1,6 @@
 # Submission branches
 
-Updated: 2026-12-19T10:07:31Z
+Updated: 2026-12-23T09:55:00Z
 
 Each listed branch starts from current upstream main and contains only its section's Lean files and necessary
 unmerged helpers. Requirements checked here: TauCeti/-only diff, at most 3000 added lines, at most
@@ -382,3 +382,53 @@ preparation. These are **not** additional unverified compensations:
 - Targets subsequent to those blockers and targets already supplied on upstream main are not given
   duplicate PRs. In particular AL §1.1.1 already exists upstream. Any remaining `waiting` rows lack
   their required statement, proof or dependency at submission time.
+
+
+## Requested r2 branches — 2026-12-23
+
+These two branches are independent, single-file candidates from the same newest upstream main,
+not a stacked series. Both have complete exact-head local receipts and full Q1–Q5 blocks. Their
+push attempts timed out and direct public ref reads confirm that neither branch is published.
+
+### `pr/accessibility-completeness-r2`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; AccessibleLimits §7.1.3.
+  `scope: AL §7.1.3 outside TauCetiRoadmap#7256`.
+- **Upstream base:** `0bb1a10d622b69f3cce44c69d651ef7e03a8878b` (newest main at preparation).
+- **Branch head / tree:** `71c2c0f42e5d70eefa719cc9f4b0a3cd31edc818` /
+  `d4603ad266c2345053afb36ab54272a2b96491f2`.
+- **Files:** only `TauCeti/CategoryTheory/Presentable/AccessibleLimits.lean`, 121 added lines,
+  byte-identical to the main file at `eb6bc58d03`; no Checks or Consumer file and no outside-main helper.
+- **Receipt:** [receipt/stages](checks/al-7.1.3-r2-verifier/receipt.json),
+  [full wrapper log](checks/al-7.1.3-r2-full-verify.log), [monitor](checks/al-7.1.3-r2-full-monitor.log),
+  [Q1–Q5](checks/al-7.1.3-r2-quality.md). Receipt id `71c2c0f42e5d-20261223T092322-_30rr0lq`.
+- **Result:** ALL LOCAL CHECKS PASS on exact head/base and a clean worktree: precheck,
+  cache-mathlib (14s), cache-tauceti (15s), build (161s), test (48s), lint (367s). Eight
+  declarations, zero axiom violations; 82,479 module-system opt-ins; `ok=true`, `complete=true`,
+  `dirty=false`. Live open-PR searches returned zero with complete results. Local checks only,
+  not external CI or review.
+- **Fork:** the exact-head `github_push` returned
+  `service_error: github_unavailable: the platform's git did not finish in time`; direct
+  `git ls-remote --heads omm pr/accessibility-completeness-r2` returned no branch. Not published,
+  not opened as a PR, and not altered after listing.
+
+### `pr/bifibrant-derivability-r2`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §1.2.2.
+- **Upstream base:** `0bb1a10d622b69f3cce44c69d651ef7e03a8878b` (newest main at preparation).
+- **Branch head / tree:** `092c800f3e86dc75270573bdb4466cf9a208efaf` /
+  `5de1ede569eaf200fc29e85ab63bdb523be886ca`.
+- **Files:** only `TauCeti/AlgebraicTopology/ModelCategory/DerivabilityStructureBifibrant.lean`,
+  154 added lines; no Checks or Consumer file, no direct-constructor alternative, and no outside-main helper.
+- **Receipt:** [receipt/stages](checks/mc-1.2.2-r2-verifier/receipt.json),
+  [full wrapper log](checks/mc-1.2.2-r2-full-verify.log), [monitor](checks/mc-1.2.2-r2-full-monitor.log),
+  [Q1–Q5](checks/mc-1.2.2-r2-quality.md). Receipt id `092c800f3e86-20261223T093911-u08unbds`.
+- **Result:** ALL LOCAL CHECKS PASS on exact head/base and a clean worktree: precheck,
+  cache-mathlib (10s), cache-tauceti (12s), build (163s), test (50s), lint (359s). Twenty-seven
+  declarations, zero axiom violations; 82,479 module-system opt-ins; `ok=true`, `complete=true`,
+  `dirty=false`. Q2 explicitly confirms that no pinned Mathlib file already has the two instances;
+  live open-PR searches returned zero with complete results. Local checks only, not external CI or review.
+- **Fork:** the exact-head `github_push` returned
+  `service_error: github_unavailable: the platform's git did not finish in time`; direct
+  `git ls-remote --heads omm pr/bifibrant-derivability-r2` returned no branch. Not published,
+  not opened as a PR, and not altered after listing.

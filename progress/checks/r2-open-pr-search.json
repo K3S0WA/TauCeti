@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-12-23T09:50:31Z",
+  "source": "GitHub Search Issues API, unauthenticated primary reads",
+  "queries": [
+    {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+AccessibleLimits&per_page=100",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+hasLimitsOfSize_iff_hasColimitsOfSize&per_page=100",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+bifibrant&per_page=100",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    {
+      "url": "https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+DerivabilityStructureBifibrant&per_page=100",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    }
+  ]
+}

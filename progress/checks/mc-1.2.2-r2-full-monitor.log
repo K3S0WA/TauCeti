@@ -1,0 +1,13 @@
+MC r2 verifier start 2026-12-23T09:39:11Z available_KiB=78730752
+2026-12-23T09:39:11Z available_KiB=78730748
+2026-12-23T09:40:11Z available_KiB=73520400
+2026-12-23T09:41:11Z available_KiB=48296632
+2026-12-23T09:42:11Z available_KiB=19989064
+2026-12-23T09:43:11Z available_KiB=17543220
+2026-12-23T09:44:11Z available_KiB=17543220
+2026-12-23T09:45:11Z available_KiB=16277392
+2026-12-23T09:46:11Z available_KiB=16277388
+2026-12-23T09:47:11Z available_KiB=16266904
+2026-12-23T09:48:11Z available_KiB=16266900
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  229G   17G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

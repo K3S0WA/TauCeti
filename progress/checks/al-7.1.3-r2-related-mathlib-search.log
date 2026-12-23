@@ -1,0 +1,9 @@
+--- broader accessible completeness search in pinned Mathlib ---
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Presentable/Adjunction.lean:82:    hasColimits_of_reflective G
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Monad/Limits.lean:362:theorem hasColimits_of_reflective (R : D ⥤ C) [Reflective R] [HasColimitsOfSize.{v, u} C] :
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Category/Cat/Colimit.lean:37:  hasColimits_of_reflective nerveFunctor
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/Topology/Category/Profinite/Basic.lean:225:  hasColimits_of_reflective profiniteToCompHaus
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/Topology/Category/CompHaus/Basic.lean:132:  hasColimits_of_reflective compHausToTop
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Monad/Limits.lean:362:theorem hasColimits_of_reflective (R : D ⥤ C) [Reflective R] [HasColimitsOfSize.{v, u} C] :
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Presentable/Adjunction.lean:82:    hasColimits_of_reflective G
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/CategoryTheory/Category/Cat/Colimit.lean:37:  hasColimits_of_reflective nerveFunctor
