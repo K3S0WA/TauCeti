@@ -1513,3 +1513,7 @@ Updated: 2026-12-22T09:10:00Z
 264. **The MC §3.1.3 Direction A coordinator replay again ran foreground.** It took about three
     minutes and passed all checks, but omitted `background: true`. Kind: tooling/workflow. Rule
     19: obtain a background job id for multi-minute reviews; this was not a candidate failure.
+265. **The repaired MC §3.1.3 Direction B replay also ran in the foreground.** It took about
+    three minutes and passed, but omitted `background: true`. Kind: tooling/workflow. Rule 19:
+    obtain an actual background job id for multi-minute coordinator checks; this was not a
+    candidate failure.

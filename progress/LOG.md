@@ -6202,3 +6202,19 @@ sound. The requested repair keeps the stronger generic theorem but adds an exact
 strength wrapper with `_hLcolim`, publicly exported and checked by exact-base lint. See
 `checks/mc-3.1.3-b-statement-rejection.md`. MISTAKES.md entry 264 records the foreground A replay.
 The accepted-result backup refresh follows this records commit.
+
+## MC §3.1.3 solved with two proofs — 2026-12-23T13:57:00Z
+
+Accepted repaired Direction B `ce11a3adba0eefd6b4f99471539f766d67aea0a3`. Its public
+roadmap wrapper explicitly retains the left-derived-pair instance and applies the stronger
+generic theorem, closing the earlier statement-strength rejection. The consumer uses that
+wrapper with all four absolute derived-pair instances, `Adjunction.derived`, `derivedη_fac_app`
+and a concrete colimit cocone. Independent replay passed actual long lines, all three
+warning-fatal replays, **2,232-job** build, **18** allowed axiom reports, native LocalAxioms
+(**92 declarations/zero violations**), exact-base scoped lint (**91 declarations/13 linters/no
+findings**) and Q5 (maximum 20). Review: `checks/mc-3.1.3-b-coordinator-review.md`.
+
+Ultramath `smy04vg0v` ended solved with two accepted solutions. A `b4de37ec9c` remains selected
+and integrated; B is preserved as the independent mates/Yoneda alternative, not stacked. No full
+verifier or external CI is claimed. MISTAKES.md entry 265 records the foreground repaired replay.
+The required accepted-result backup refresh follows this records commit.
