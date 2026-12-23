@@ -5839,3 +5839,25 @@ the explicit identity clause with a concrete consumer.
 Launched **MC §2.2.2** as Ultramath `smxzucjwc`: two `moonshotai/kimi-k3.1-pro` members at maximum
 reasoning effort, 400 model steps per member and a 720-minute deadline. At launch there are zero
 accepted solutions and no coordinator replay, full verifier or external result. Disk: 39 GiB free.
+
+## Second 2026-12-23 steering update applied — 2026-12-23T08:22:28Z
+
+Read the top of `NOTES.md` on fork branch `claude-notes` at
+`dca0a6e3ee27ffcae6dcc70a9e14a656b6da9477`. RULES.md section 6 now includes rules 19–21 verbatim:
+place definitions by their first explicit argument's Mathlib type, do not restate class constructors
+or fields, and state a characterization once. The branch checklist now covers all 21 rules, plus the
+general packaging rule that `...Checks.lean` and `...Consumer.lean` stay on `programme`, not in a
+`pr/` branch. Existing listed branches were not altered.
+
+`smxzucjwc` continues. After it finishes and before another target starts, the queue requires
+`pr/accessibility-completeness-r2` (AL §7.1.3, main file only, without Checks) and
+`pr/bifibrant-derivability-r2` (MC §1.2.2, one file) from newest upstream main. Each requires an
+exact-head passing receipt, Q1–Q5 block, `SUBMISSIONS.md` entry and refreshed bundle. If disk is
+insufficient for the full verifier, `SUBMISSIONS.md` must say so and the verifier must wait; do not
+start it. MC §3.3.1 is marked in library from upstream `Proper.lean` (#19281), with no new branch.
+Programme adaptation to #63040's `CategoryTheory.Functor` namespace and wrapper removals waits
+until that PR merges.
+
+Claim #7256 now also covers MC §2.1.3, §2.1.4, §2.2.1, §2.2.2, §2.3.2 and §3.1.2. After the two
+submission branches, target order is MC §2.3.2 then §3.1.2. No Lean source was edited, no run was
+interrupted, and no submission branch or verifier has been started for this update.

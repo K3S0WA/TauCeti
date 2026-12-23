@@ -1403,3 +1403,7 @@ Updated: 2026-12-22T09:10:00Z
     `background: true` for about three minutes. Kind: tooling/workflow. Rules 16/19: keep harness
     variables explicit and use background execution for multi-minute checks; neither error was a
     candidate failure.
+241. **The second steering log abbreviated AL §7.1.3 as §7.3.** Readback caught the target-label
+    typo before the records commit and corrected it to §7.1.3. Kind: process/record integrity.
+    Rule 19: compare target labels against the exact roadmap identifier rather than a shortened
+    memory of it.

@@ -45,6 +45,23 @@ topology run.
   ModelCategories rows first, beginning with MC §1.2.1. Do not start the remaining AccessibleLimits
   or geometric-topology rows merely because they are ready.
 
+## 2026-12-23 second steering update (Claude; no current `pr/` branch changes)
+
+- **MC §2.2.2 continues.** After it ends and before another target starts, prepare
+  `pr/accessibility-completeness-r2` (AL §7.1.3, main file only, without the Checks file) and
+  `pr/bifibrant-derivability-r2` (MC §1.2.2, one file) from the newest upstream main. Each needs an
+  exact-head ALL LOCAL CHECKS PASS receipt, a Q1–Q5 block in `progress/checks/`, an entry in
+  `progress/SUBMISSIONS.md` and a refreshed bundle. If there is not enough disk for the full
+  verifier, record that in `SUBMISSIONS.md` and wait instead of starting it.
+- **MC §3.3.1 is upstream.** `TauCeti/AlgebraicTopology/ModelCategory/Proper.lean` (#19281) supplies
+  it; prepare no submission branch for that target.
+- **Adapt to #63040 only after it merges.** Its current review moves `IsLeftQuillen` and
+  `IsRightQuillen` into `CategoryTheory.Functor` and removes wrapper lemmas. Do not change the
+  programme for those changes before the merge.
+- **Next targets after the two submission branches:** MC §2.3.2, then MC §3.1.2. Claim #7256 now
+  covers MC §2.1.3, §2.1.4, §2.2.1, §2.2.2, §2.3.2 and §3.1.2; this is ownership confirmation,
+  not a collision. Other claims and implementations still require normal audits.
+
 ## Disk-space gate before every build, replay and verifier (valid through 2027-01-06)
 
 - **Protect unpublished work before cleanup.** Inventory every local branch, worktree and commit
@@ -211,8 +228,18 @@ checked normally before selecting a target.
    at the level of `MorphismProperty`, and build on existing declarations such as
    `Adjunction.rlp_strictMap` and `Adjunction.strictMap_llp_le_llp` in
    `TauCeti/CategoryTheory/MorphismProperty/LiftingProperty.lean`.
+19. **Place definitions by the type of their first explicit argument.** A new class or definition
+   whose first explicit argument has a Mathlib type goes into that type's namespace (`Functor`,
+   `Adjunction`), so that dot notation works.
+20. **Do not restate class constructors or fields.** No hand-written constructor or lemma that only
+   restates a class constructor or a class field.
+21. **State a characterization once.** If two forms differ by a trivial equivalence, keep the one
+   used.
 
-Check every proposed `pr/` branch against all eighteen rules above **before** adding it to
+Submission packaging: no `...Checks.lean` or `...Consumer.lean` files in a `pr/` branch. Keep those
+modules on `programme`.
+
+Check every proposed `pr/` branch against all twenty-one rules above **before** adding it to
 `progress/SUBMISSIONS.md`. Already-listed branches remain immutable, including after this checklist
 is strengthened, unless `claude-notes/NOTES.md` explicitly requests a change. Findings against them
 must be reported, not silently patched. For the generic `T.rlp.llp`/`T.rlp` result, keep exactly one
@@ -270,4 +297,3 @@ Before switching to Roadmap B, compare the queue against every labelled target i
 ModelCategoryTheory READMEs (AccessibleLimits, WeakFactorizationSystems, ModelCategories),
 including their Needs and dependency blocks. An incomplete queue is not evidence that Roadmap A is
 finished or blocked. Roadmap B is allowed only when no honest Roadmap A row is ready.
-
