@@ -6042,3 +6042,23 @@ final equality proof must account for those data fields rather than merely asser
 irrelevance. The accepted `weakEquivalence_iff_isIso_map` and `LeftHomotopyRel.iff_map_eq` remain
 the relevant localization APIs. Details: `checks/next-mc-2.3.2/API_REVIEW.md`. No candidate source
 was edited and no duplicate run was started.
+
+## MC §2.3.2 Direction A coordinator lint rejection — 2026-12-23T11:03:00Z
+
+Reviewed exact commit `9796e90ddf216343434a7acda127a56248de7e23` and hash-pinned sources.
+The member's earlier lint used upstream `0bb1a10d62` rather than allocated base `e986486508`,
+causing an irrelevant whole-programme diff failure (MISTAKES.md entry 253). Coordinator replay
+against the correct base passed actual long lines, both warning-fatal source replays, the
+**4,288-job --wfail** build, all **18** principal axiom reports (only the allowed three), and
+native LocalAxioms (**28 declarations/zero violations**).
+
+Exact-base scoped lint then failed on three actual consumer findings:
+`synTaut ...Consumer.cofibrations_eq`, `...fibrantObjects_eq`, and `...weakEquivalences_eq`.
+The same canonical model structure is used twice, making those public statements syntactically
+reflexive. This is a consumer/style rejection, not a counterexample to the general uniqueness
+proof. MISTAKES.md entry 255 records the repair: one non-tautological consumer conjunction using
+both general conclusions with local hypotheses, rather than separate reflexive declarations.
+The redundant conjunction/standalone-theorem duplication should also be avoided. Evidence:
+`checks/mc-2.3.2-a-coordinator-{scoped-lint,public-signatures-and-axioms,native-axioms}.log` and
+`checks/mc-2.3.2-a-coordinator-lint-review.md`. No acceptance is recorded. Direction B remains
+active. MISTAKES.md entry 254 records the coordinator's foreground replay.

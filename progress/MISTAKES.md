@@ -1455,3 +1455,18 @@ Updated: 2026-12-22T09:10:00Z
     consumed the shared stdin as intended; the empty preflight was caught before launch and written
     separately with the full statement, pins, directions and checks. Kind: process/record integrity.
     Rule 19: use separate write calls for separate records, especially at target launch.
+253. **Direction A's first scoped lint used upstream main instead of the programme base.** It
+    rejected the entire integration diff and binary progress artifacts, not the candidate. The
+    coordinator rerun against exact base `e986486508` scoped the two new files correctly and found
+    the actual consumer findings. Kind: tooling/verification scope. Rules 16/19: use the allocated
+    base commit, not the upstream ancestor, for programme-integration lint.
+254. **The MC §2.3.2 Direction A coordinator replay ran in the foreground.** It took about nine
+    minutes through scoped lint, although background execution was intended. Kind:
+    tooling/workflow. Rule 19: obtain a background job id for multi-minute reviews; this was not a
+    candidate failure.
+255. **Direction A's concrete consumer contains three syntactic tautologies.** Exact-base scoped
+    lint rejects `cofibrations_eq`, `fibrantObjects_eq` and the applied `weakEquivalences_eq`
+    because both consumer structures reduce to the same canonical term. The general theorem is not
+    the problem. Kind: consumer/style/process. Rules 4/12/21: apply both conclusions in one
+    non-tautological consumer conjunction with local hypotheses, rather than separate reflexive
+    public declarations.

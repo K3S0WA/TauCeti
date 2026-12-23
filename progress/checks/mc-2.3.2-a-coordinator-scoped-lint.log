@@ -1,0 +1,13 @@
+scope: scoped: against e986486508deff72f3ed1ca546eb663a94c6f64e
+check-imports: all local imports exist and no forbidden imports in 82568 exact-candidate source(s)
+diff size: +476 / -0 across 2 files against e986486508deff72f3ed1ca546eb663a94c6f64e
+local-sources: PASS
+check-expired-mathlib-shims: 55 tracked files, 0 with available replacements (0 blocking)
+header-style: all 2 TauCeti source file(s) have conforming headers.
+lint-dot-notation: checking the 2 changed module(s) only
+lint-dot-notation: parsed context for 8801 Mathlib and 82567 TauCeti new source contents
+lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+local-lint: checked 2 changed module(s), 27 declarations; 9 documentation checks; 0 docstring terms; 13 environment linters
+synTaut HomotopicalAlgebra.ModelStructureUniquenessConsumer.cofibrations_eq: LHS equals RHS syntactically
+synTaut HomotopicalAlgebra.ModelStructureUniquenessConsumer.fibrantObjects_eq: LHS equals RHS syntactically
+synTaut HomotopicalAlgebra.ModelStructureUniquenessConsumer.weakEquivalences_eq: LHS equals RHS syntactically
