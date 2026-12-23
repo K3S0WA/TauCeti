@@ -5540,3 +5540,22 @@ three-module alternative; they are not stacked. The accepted-result backup refre
 24 refs and 14 prerequisites, containing both accepted heads. Upstream advanced to `27e94fcf61`
 during the refresh; its only ModelCategory/Localization overlap is `Proper.lean`, not this target.
 Integration and the upstream merge follow. Disk: 49 GiB free.
+
+## MC §1.3.1 A integrated; MC §2.1.3 next — 2026-12-23T04:45:47Z
+
+Integrated selected A as `a5cfac4c8c`, preserving exact source hashes `8d1527b112…5637` and
+`015ea9bbad…664d1`, then merged upstream `27e94fcf6131626839d1fdb32e3742e947da0e73` as
+`40629a13aca819a3a3f7e3a2a32187b22e63fae1`. The only conflict was add/add
+`ModelCategory/Proper.lean`. Upstream's version is the more general canonical API for categories
+with weak equivalences and (co)fibrations, supplies the same square/duality/over/under results, and
+has no competing local consumers, so it replaced the older local class-based version. The accepted
+local alternatives remain preserved on their own branches. One staged blank-line diagnostic was
+confirmed upstream-owned rather than edited locally.
+
+The integrated `Proper` plus two-variable build completed **4,482 jobs**, and all three local
+warning-fatal source replays passed. No dependency-wide `--wfail`, full verifier or external CI is
+claimed. The integration backup refresh passed pre-install and installed verification:
+3,445,169 bytes, SHA-256 `83ce235b5671b2e314cf0421a9532bc3daf8d827812eef8f469641e4df7d08ae`,
+24 refs and 15 prerequisites, containing the merged programme head and both accepted alternatives.
+`QUEUE.md` records A integrated and B accepted as an alternative. MC §2.1.3 preflight follows.
+Disk: 49 GiB free.
