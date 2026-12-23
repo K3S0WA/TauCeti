@@ -6170,3 +6170,13 @@ shared rc2 packages. A uses direct derived-adjunction Hom equivalence; B uses an
 universal-property/mates or Yoneda route. Both must prove the full iff and supply an actual
 derived-colimit consumer with unit compatibility. Preflight: `checks/next-mc-3.1.3/PREFLIGHT.md`.
 Disk after allocation: 64 GiB free. Launch follows with zero accepted solutions.
+
+## MC §3.1.3 launched — 2026-12-23T12:57:00Z
+
+Stopped two accidentally default-sized starts (`smy04slla`, `smy04ud09`, both 8 members/100
+steps) immediately without using any findings; MISTAKES.md entry 262 records the omitted fields.
+The actual run is `smy04vg0v`: two `moonshotai/kimi-k3.1-pro` members at maximum reasoning,
+**400 steps per member and 720 minutes**, confirmed in the start response. A uses direct derived-
+adjunction Hom equivalence; B uses independent universal-property/mates or Yoneda arguments.
+Both must prove the full isomorphism criterion with a unit-compatible derived-colimit consumer.
+There are zero accepted submissions and no coordinator replay. `QUEUE.md` records the actual run.

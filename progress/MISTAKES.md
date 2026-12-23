@@ -1500,3 +1500,8 @@ Updated: 2026-12-22T09:10:00Z
     harness and the full review passed. Kind: tooling/verification harness. Rules 16/19: compare
     path sets, not an assumed declaration order, and do not attribute harness failures to the
     candidate.
+262. **Two MC §3.1.3 starts omitted the limit fields and used platform defaults.** Both returned
+    8 members/100 steps (`smy04slla`, `smy04ud09`) and were stopped immediately without using any
+    findings. The corrected `smy04vg0v` response confirms 2 members/400 steps/720 minutes. Kind:
+    process/configuration. Rule 16: include and inspect `members`, `member_steps`, and `minutes` in
+    the call and response before announcing a run.
