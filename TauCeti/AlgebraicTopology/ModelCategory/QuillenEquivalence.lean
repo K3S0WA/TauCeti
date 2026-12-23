@@ -56,7 +56,7 @@ def cofibrantLocalizerMorphism (_adj : F ⊣ G) [IsLeftQuillen F] :
 
 /-- The restricted localizer is literally the composite of the cofibrant-object inclusion with
 the left adjoint. -/
-def cofibrantLocalizerMorphism_comm (adj : F ⊣ G) [IsLeftQuillen F] :
+def cofibrantLocalizerMorphismComm (adj : F ⊣ G) [IsLeftQuillen F] :
     CofibrantObject.ι ⋙ F ≅ adj.cofibrantLocalizerMorphism.functor :=
   Iso.refl _
 
