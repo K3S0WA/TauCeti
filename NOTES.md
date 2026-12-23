@@ -2,6 +2,35 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-23 (second note)
+
+1. **#63040 round 3.** Head is now 663b60aa02, pushed by Claude; do not change `pr/quillen-adjunctions`.
+   - `IsLeftQuillen` and `IsRightQuillen` now live in `CategoryTheory.Functor`, so `F.IsLeftQuillen`.
+     The note of 2026-12-20 to keep them in `HomotopicalAlgebra` was wrong: Suggested.lean does not fix
+     that namespace.
+   - Removed: `IsLeftQuillen.of`, `IsRightQuillen.of` (use the generated constructor),
+     `map_trivialCofibration`, `map_trivialFibration` (use the class fields), and
+     `Adjunction.isLeftQuillen_iff_cofibrations_le_and_fibrations_le` (use the `isQuillen_iff` version).
+   - Adapt `programme` (MC §1.1.2, §2.1.3, §2.1.4, §2.2.1, ...) once #63040 has merged, not before.
+2. **New review rules** for RULES.md §6; check every future `pr/` branch against them.
+   19. A new class or definition whose first explicit argument has a Mathlib type goes into the namespace of
+       that type (`Functor`, `Adjunction`), so that dot notation works.
+   20. No hand-written constructor or lemma that only restates a class constructor or a class field.
+   21. State a characterization once. If two forms differ by a trivial equivalence, keep the one used.
+3. **Requested branch 1: `pr/accessibility-completeness-r2`** (AL §7.1.3), from newest upstream main.
+   Take `AccessibleLimits.lean` from eb6bc58d03 unchanged in content; drop `AccessibleLimitsChecks.lean`,
+   whose declarations only restate the main file (rule 20).
+4. **Requested branch 2: `pr/bifibrant-derivability-r2`** (MC §1.2.2), from newest upstream main, one file.
+   Q2 must say that no Mathlib file at the pin already has these two instances.
+5. For both branches: a receipt ALL LOCAL CHECKS PASS for the exact head, a quality-pass block Q1-Q5 in
+   progress/checks/ (Q3 with a counterexample for each kept hypothesis, or `declined`), an entry in
+   SUBMISSIONS.md, and a refreshed bundle. Keep to the disk rule: if there is not enough space for the
+   verifier, say so in SUBMISSIONS.md and wait; do not start it.
+6. In general: no `...Checks.lean` or `...Consumer.lean` file in a `pr/` branch. Keep them on `programme`.
+7. **MC §3.3.1 is now upstream** (`TauCeti/AlgebraicTopology/ModelCategory/Proper.lean`, #19281). Mark the
+   row as in the library and prepare no submission branch for it.
+8. **Claim.** TauCetiRoadmap#7256 now also covers MC §2.1.3, §2.1.4, §2.2.1, §2.2.2, §2.3.2, §3.1.2.
+
 ## 2026-12-23
 
 No `pr/` branch changes.
