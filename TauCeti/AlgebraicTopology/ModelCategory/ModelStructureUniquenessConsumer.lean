@@ -53,13 +53,6 @@ noncomputable section
 
 open ModelStructureIndependenceConsumer
 
-/-- Both weak-equivalence properties in the concrete two-structure application coincide. -/
-theorem canonical_weakEquivalences_eq :
-    (letI := canonicalModelCategory; weakEquivalences ConsumerC) =
-      (letI := canonicalModelCategory; weakEquivalences ConsumerC) :=
-  weakEquivalences_eq_of_cofibrations_eq_of_isFibrant_eq
-    canonicalModelCategory canonicalModelCategory rfl rfl
-
 /-- The concrete application identifies the structure and transports its canonical left derived
 pair. Both explicit model-structure arguments are the canonical Quillen structure. -/
 theorem canonical_modelCategory_eq_and_isLeftDerivedFunctor :
