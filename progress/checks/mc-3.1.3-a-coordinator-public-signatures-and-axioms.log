@@ -1,0 +1,131 @@
+@Localization.derivedColimitComparison : {J : Type u_1} →
+  [inst : SmallCategory J] →
+    {C : Type u_3} →
+      [inst_1 : Category.{u_2, u_3} C] →
+        [inst_2 : HasColimitsOfShape J C] →
+          {D : Type u_5} →
+            [inst_3 : Category.{u_4, u_5} D] →
+              {DJ : Type u_7} →
+                [inst_4 : Category.{u_6, u_7} DJ] →
+                  (L : C ⥤ D) →
+                    (LJ : (J ⥤ C) ⥤ DJ) →
+                      {Lcolim : DJ ⥤ D} →
+                        (LJ ⋙ Lcolim ⟶ colim ⋙ L) → {F : J ⥤ C} → (c : Cocone F) → Lcolim.obj (LJ.obj F) ⟶ L.obj c.pt
+@Localization.homEquiv_derivedColimitComparison : ∀ {J : Type u_1} [inst : SmallCategory J] {C : Type u_3}
+  [inst_1 : Category.{u_2, u_3} C] [inst_2 : HasColimitsOfShape J C] (W : MorphismProperty C) {D : Type u_5}
+  [inst_3 : Category.{u_4, u_5} D] {DJ : Type u_7} [inst_4 : Category.{u_6, u_7} DJ] (L : C ⥤ D)
+  [inst_5 : L.IsLocalization W] (LJ : (J ⥤ C) ⥤ DJ) [inst_6 : LJ.IsLocalization (W.functorCategory J)] {Lcolim : DJ ⥤ D}
+  {α : LJ ⋙ Lcolim ⟶ colim ⋙ L} (adj : Lcolim ⊣ Localization.homotopyConst W L LJ),
+  (∀ (F : J ⥤ C),
+      adj.unit.app (LJ.obj F) ≫ (Localization.homotopyConst W L LJ).map (α.app F) =
+        LJ.map (colimConstAdj.unit.app F) ≫ (Localization.homotopyConstFac W L LJ).inv.app (colimit F)) →
+    ∀ {F : J ⥤ C} (c : Cocone F),
+      (adj.homEquiv (LJ.obj F) (L.obj c.pt)) (Localization.derivedColimitComparison L LJ α c) =
+        Localization.homotopyColimitCoconeι W L LJ c
+@Localization.homEquiv_derivedColimitComparison_comp : ∀ {J : Type u_1} [inst : SmallCategory J] {C : Type u_3}
+  [inst_1 : Category.{u_2, u_3} C] [inst_2 : HasColimitsOfShape J C] (W : MorphismProperty C) {D : Type u_5}
+  [inst_3 : Category.{u_4, u_5} D] {DJ : Type u_7} [inst_4 : Category.{u_6, u_7} DJ] (L : C ⥤ D)
+  [inst_5 : L.IsLocalization W] (LJ : (J ⥤ C) ⥤ DJ) [inst_6 : LJ.IsLocalization (W.functorCategory J)] {Lcolim : DJ ⥤ D}
+  {α : LJ ⋙ Lcolim ⟶ colim ⋙ L} (adj : Lcolim ⊣ Localization.homotopyConst W L LJ),
+  (∀ (F : J ⥤ C),
+      adj.unit.app (LJ.obj F) ≫ (Localization.homotopyConst W L LJ).map (α.app F) =
+        LJ.map (colimConstAdj.unit.app F) ≫ (Localization.homotopyConstFac W L LJ).inv.app (colimit F)) →
+    ∀ {F : J ⥤ C} (c : Cocone F) {Y : D} (f : L.obj c.pt ⟶ Y),
+      (adj.homEquiv (LJ.obj F) Y) (Localization.derivedColimitComparison L LJ α c ≫ f) =
+        Localization.homotopyColimitMap W L LJ c f
+@Localization.bijective_comp_derivedColimitComparison_iff : ∀ {J : Type u_1} [inst : SmallCategory J] {C : Type u_3}
+  [inst_1 : Category.{u_2, u_3} C] [inst_2 : HasColimitsOfShape J C] (W : MorphismProperty C) {D : Type u_5}
+  [inst_3 : Category.{u_4, u_5} D] {DJ : Type u_7} [inst_4 : Category.{u_6, u_7} DJ] (L : C ⥤ D)
+  [inst_5 : L.IsLocalization W] (LJ : (J ⥤ C) ⥤ DJ) [inst_6 : LJ.IsLocalization (W.functorCategory J)] {Lcolim : DJ ⥤ D}
+  {α : LJ ⋙ Lcolim ⟶ colim ⋙ L} (adj : Lcolim ⊣ Localization.homotopyConst W L LJ),
+  (∀ (F : J ⥤ C),
+      adj.unit.app (LJ.obj F) ≫ (Localization.homotopyConst W L LJ).map (α.app F) =
+        LJ.map (colimConstAdj.unit.app F) ≫ (Localization.homotopyConstFac W L LJ).inv.app (colimit F)) →
+    ∀ {F : J ⥤ C} (c : Cocone F) (Y : D),
+      (Function.Bijective fun f => Localization.derivedColimitComparison L LJ α c ≫ f) ↔
+        Function.Bijective (Localization.homotopyColimitMap W L LJ c)
+@Localization.isHomotopyColimitCocone_iff_isIso_derivedColimitComparison : ∀ {J : Type u_1} [inst : SmallCategory J]
+  {C : Type u_3} [inst_1 : Category.{u_2, u_3} C] [inst_2 : HasColimitsOfShape J C] (W : MorphismProperty C)
+  {D : Type u_5} [inst_3 : Category.{u_4, u_5} D] {DJ : Type u_7} [inst_4 : Category.{u_6, u_7} DJ] (L : C ⥤ D)
+  [inst_5 : L.IsLocalization W] (LJ : (J ⥤ C) ⥤ DJ) [inst_6 : LJ.IsLocalization (W.functorCategory J)] {Lcolim : DJ ⥤ D}
+  {α : LJ ⋙ Lcolim ⟶ colim ⋙ L} (adj : Lcolim ⊣ Localization.homotopyConst W L LJ),
+  (∀ (F : J ⥤ C),
+      adj.unit.app (LJ.obj F) ≫ (Localization.homotopyConst W L LJ).map (α.app F) =
+        LJ.map (colimConstAdj.unit.app F) ≫ (Localization.homotopyConstFac W L LJ).inv.app (colimit F)) →
+    ∀ [_hLcolim : Lcolim.IsLeftDerivedFunctor α (W.functorCategory J)] {F : J ⥤ C} (c : Cocone F),
+      Localization.IsHomotopyColimitCocone W L LJ c ↔ IsIso (Localization.derivedColimitComparison L LJ α c)
+@Localization.HomotopyDerivedColimitsConsumer.IdentityLocalization.derivedColimitIso : {J : Type u_3} →
+  [inst : SmallCategory J] →
+    {C : Type u_2} →
+      [inst_1 : Category.{u_1, u_2} C] → [inst_2 : HasColimitsOfShape J C] → 𝟭 (J ⥤ C) ⋙ colim ≅ colim ⋙ 𝟭 C
+@Localization.HomotopyDerivedColimitsConsumer.IdentityLocalization.derivedColimitAdjunction : {J : Type u_3} →
+  [inst : SmallCategory J] →
+    {C : Type u_2} →
+      [inst_1 : Category.{u_1, u_2} C] →
+        [inst_2 : HasColimitsOfShape J C] →
+          colim ⊣ Localization.homotopyConst (MorphismProperty.isomorphisms C) (𝟭 C) (𝟭 (J ⥤ C))
+@Localization.HomotopyDerivedColimitsConsumer.IdentityLocalization.derivedColimitAdjunction_unit_compatibility : ∀
+  {J : Type u_3} [inst : SmallCategory J] {C : Type u_2} [inst_1 : Category.{u_1, u_2} C]
+  [inst_2 : HasColimitsOfShape J C] (F : J ⥤ C),
+  Localization.HomotopyDerivedColimitsConsumer.IdentityLocalization.derivedColimitAdjunction.unit.app
+        ((𝟭 (J ⥤ C)).obj F) ≫
+      (Localization.homotopyConst (MorphismProperty.isomorphisms C) (𝟭 C) (𝟭 (J ⥤ C))).map
+        (Localization.HomotopyDerivedColimitsConsumer.IdentityLocalization.derivedColimitIso.hom.app F) =
+    (𝟭 (J ⥤ C)).map (colimConstAdj.unit.app F) ≫
+      (Localization.homotopyConstFac (MorphismProperty.isomorphisms C) (𝟭 C) (𝟭 (J ⥤ C))).inv.app (colimit F)
+@Localization.HomotopyDerivedColimitsConsumer.IdentityLocalization.isHomotopyColimitCocone_colimitCocone : ∀
+  {J : Type u_3} [inst : SmallCategory J] {C : Type u_2} [inst_1 : Category.{u_1, u_2} C]
+  [inst_2 : HasColimitsOfShape J C] (F : J ⥤ C),
+  Localization.IsHomotopyColimitCocone (MorphismProperty.isomorphisms C) (𝟭 C) (𝟭 (J ⥤ C)) (colimit.cocone F)
+Localization.HomotopyDerivedColimitsConsumer.TypeDiscretePUnit.colimitCocone_isHomotopyColimitCocone : Localization.IsHomotopyColimitCocone
+  (MorphismProperty.isomorphisms Type) (𝟭 Type) (𝟭 (Discrete PUnit.{1} ⥤ Type))
+  (colimit.cocone Localization.HomotopyDerivedColimitsConsumer.TypeDiscretePUnit.diagram)
+'CategoryTheory.Localization.homotopyColimitCoconeι_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyColimitMap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.derivedColimitComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.derivedColimitComparison_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.colimConstAdj_unit_comp_const_map_desc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homEquiv_derivedColimitComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homEquiv_derivedColimitComparison_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.bijective_comp_derivedColimitComparison_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.isHomotopyColimitCocone_iff_isIso_derivedColimitComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyDerivedColimitsConsumer.IdentityLocalization.derivedColimitIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyDerivedColimitsConsumer.IdentityLocalization.derivedColimit_isLeftDerivedFunctor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyDerivedColimitsConsumer.IdentityLocalization.homotopyConst_isRightDerivedFunctor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyDerivedColimitsConsumer.IdentityLocalization.comp_derivedColimit_isLeftDerivedFunctor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyDerivedColimitsConsumer.IdentityLocalization.comp_homotopyConst_isRightDerivedFunctor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyDerivedColimitsConsumer.IdentityLocalization.derivedColimitAdjunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyDerivedColimitsConsumer.IdentityLocalization.derivedColimitAdjunction_unit_compatibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyDerivedColimitsConsumer.IdentityLocalization.isHomotopyColimitCocone_colimitCocone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyDerivedColimitsConsumer.TypeDiscretePUnit.diagram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyDerivedColimitsConsumer.TypeDiscretePUnit.colimitCocone_isHomotopyColimitCocone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

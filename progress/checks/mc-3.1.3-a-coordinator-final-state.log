@@ -1,0 +1,8 @@
+2026-12-23T13:42:14Z
+## pr/homotopy-derived-colimit
+b4de37ec9cd085afcb685277a3b1386e677f7cde
+7ae2eae48f4446cbb99808e0d1d74d9af70bdb3a4798a7ad20207fafbdcebbeb  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-derived-colimit/TauCeti/CategoryTheory/Localization/HomotopyColimits.lean
+4631abb7e0245a452b8bf5fad2981ea5508c03fcb0913e2d3ad2f068e14b707c  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-derived-colimit/TauCeti/CategoryTheory/Localization/HomotopyDerivedColimits.lean
+3812f3233d0979aa37de3ab5bba184db5918f53c54b82721cf5c1e5f050902c0  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-derived-colimit/TauCeti/CategoryTheory/Localization/HomotopyDerivedColimitsConsumer.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  182G   64G  75% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

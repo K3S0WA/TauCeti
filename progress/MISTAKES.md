@@ -1505,3 +1505,11 @@ Updated: 2026-12-22T09:10:00Z
     findings. The corrected `smy04vg0v` response confirms 2 members/400 steps/720 minutes. Kind:
     process/configuration. Rule 16: include and inspect `members`, `member_steps`, and `minutes` in
     the call and response before announcing a run.
+263. **Direction B removed the roadmap's left-derived-pair premise instead of wrapping it.**
+    Scoped `unusedArguments` motivated the change, but the generic strengthening alone does not
+    deliver §3.1.3. Kind: statement/hypothesis. Rules 1/9: retain the exact public theorem by
+    adding a wrapper with the derived-pair instance (underscore-named), rather than proving it
+    only inside the consumer.
+264. **The MC §3.1.3 Direction A coordinator replay again ran foreground.** It took about three
+    minutes and passed all checks, but omitted `background: true`. Kind: tooling/workflow. Rule
+    19: obtain a background job id for multi-minute reviews; this was not a candidate failure.

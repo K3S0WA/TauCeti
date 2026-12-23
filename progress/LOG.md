@@ -6180,3 +6180,25 @@ The actual run is `smy04vg0v`: two `moonshotai/kimi-k3.1-pro` members at maximum
 adjunction Hom equivalence; B uses independent universal-property/mates or Yoneda arguments.
 Both must prove the full isomorphism criterion with a unit-compatible derived-colimit consumer.
 There are zero accepted submissions and no coordinator replay. `QUEUE.md` records the actual run.
+
+## MC §3.1.3 A accepted and integrated; B statement repair — 2026-12-23T13:47:00Z
+
+Accepted Direction A `b4de37ec9cd085afcb685277a3b1386e677f7cde`. Its exact public theorem
+retains `_hLcolim`, uses the actual derived-adjunction Hom equivalence and unit compatibility,
+and proves the full isomorphism criterion. The consumer supplies all four absolute derived-pair
+instances, generic `Adjunction.derived`, `derivedη_fac_app` and a concrete colimit cocone.
+Independent replay passed actual long lines, all three warning-fatal replays, **2,238-job**
+build, **19** allowed axiom reports, native LocalAxioms (**95 declarations/zero violations**),
+exact-base scoped lint (**94 declarations/13 linters/no findings**) and Q5 (maximum 29).
+Review: `checks/mc-3.1.3-a-coordinator-review.md`.
+
+Integrated A as `2349eb8c7bc89092a0c856ff1ede6249fc585322`, preserving all three source hashes.
+The integrated ordinary build completed **2,238 jobs**, and all three warning-fatal replays
+passed. No full verifier or external CI is claimed.
+
+Direction B's `2c201aa7a6` was rejected for deleting the left-derived-pair premise from the
+required generic statement (MISTAKES.md entry 263). Its mate proof and consumer otherwise look
+sound. The requested repair keeps the stronger generic theorem but adds an exact roadmap-
+strength wrapper with `_hLcolim`, publicly exported and checked by exact-base lint. See
+`checks/mc-3.1.3-b-statement-rejection.md`. MISTAKES.md entry 264 records the foreground A replay.
+The accepted-result backup refresh follows this records commit.
