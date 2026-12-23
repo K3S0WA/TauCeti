@@ -2,6 +2,16 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-23 (fourth note)
+
+1. **Part ReedyCategories belongs to fNeugebauer** (TauCetiRoadmap#8241). Do not work on any target of that
+   part, including the ones #8241 does not list. The other targets in #7256 stay ours.
+2. His open pull requests stay his: #66093, #66095, #66097, #67569 (most of AL §3.2.1) and #67588 (strict
+   pullback of categories). Left for us, last in the order and on top of his results once merged: base change
+   of isofibrations and the forgetful functors for pointed and copointed endofunctors (AL §3.2.1), and AL §3.2.2.
+3. ReedyCategories uses our MC §1.1.1, §2.1.1, §2.4.1, §3.1.4, §3.2.1, §4.1.1 and §6.1.2. Among rows that can
+   start now, take §2.4.1 and §4.1.1 early; when preparing submission branches, prefer these sections.
+
 ## 2026-12-23 (third note)
 
 No `pr/` branch changes. Model category rows still go first.
