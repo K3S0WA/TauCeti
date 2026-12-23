@@ -1,0 +1,7 @@
+2026-12-23T21:46:27Z
+## al/quillen-bifunctor
+54eef1be07f65b1b80f9f4a1b219a6f1c49ea3e0
+40b46443ac6ccf0cbcb382125f22a07ea264130892129e95d0b0f82069ed22c1  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-bifunctor-alt/TauCeti/AlgebraicTopology/ModelCategory/QuillenBifunctor.lean
+522e2633f0a0e16e361afa296a3e49fadfd5cbf8e743cf856391e1872bec0431  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-bifunctor-alt/TauCeti/AlgebraicTopology/ModelCategory/QuillenBifunctorConsumer.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  198G   48G  81% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

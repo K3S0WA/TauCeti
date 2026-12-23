@@ -1579,3 +1579,7 @@ Updated: 2026-12-22T09:10:00Z
     Restricting long lines to committed sources fixed the scope issue; all checks passed. Kind:
     tooling/workflow. Rules 16/19: keep production gates scoped and obtain background job ids for
     multi-minute reviews; these were not candidate failures.
+278. **The MC §2.4.1 B coordinator replay also ran in the foreground.** It took about three
+    minutes and passed all checks, but `background: true` was omitted. Kind: tooling/workflow.
+    Rule 19: multi-minute coordinator reviews require an actual background job id; this was not
+    a candidate failure.

@@ -6563,3 +6563,25 @@ Direction B remains active on its independent lifting-property/derived-two-varia
 report is waiting and the run has not been finished. MISTAKES.md entry 277 records the harness
 scope and foreground issues. No full verifier or external CI is claimed. The A-result backup
 refresh and milestone push follow.
+
+## MC §2.4.1 solved with two proofs — 2026-12-23T21:47:52Z
+
+Accepted Direction B `54eef1be07f65b1b80f9f4a1b219a6f1c49ea3e0` as an independent alternative.
+Its direct `CommSq` lift-transfer argument proves both fixed-variable Quillen instances without
+using A's initial-corner constructors. The exact Brown hypotheses and derived-two-variable
+wrappers are present. The nonconstant `Type 0` cartesian-product consumer names the actual derived
+product/counit and proves counit isomorphisms at every pair. Coordinator replay passed the
+**2,168-job** build, source/public warning-fatal replays, **18** allowed axiom reports, native
+LocalAxioms (**66 declarations/zero violations**), focused module-system checking, exact-base
+lint (**66 declarations/13 linters/no findings**) and Q5 (maxima 23/47). Review:
+`checks/mc-2.4.1-b-coordinator-review.md`.
+
+Ultramath `smy0lq0nr` ended solved with two accepted solutions. A remains integrated as
+`2d365e3cf4d76aba7d21545c2351ec41df570e04`; B is preserved unstacked. MISTAKES.md entry 278
+records the foreground replay. No full verifier or external CI is claimed. The accepted-result
+backup refresh and milestone push precede the MC §3.1.5 launch.
+
+The earlier A-result bundle passed with SHA-256
+`434476d27bdfd046f488b506c4fdbde3848916928a8378accccd4c3614fe0e27`; the milestone push of
+`ef86f4600c53cf195d19879de449f26c394fdba8` returned `github_unavailable`, and direct inspection
+still shows public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
