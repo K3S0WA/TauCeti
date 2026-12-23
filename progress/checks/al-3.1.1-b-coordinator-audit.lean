@@ -1,0 +1,10 @@
+import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.AccessibleLimits
+#print axioms CategoryTheory.Limits.CategoricalPullback.inversePairEquivalence
+#print axioms CategoryTheory.Limits.CategoricalPullback.isCardinalAccessibleCategory_categoricalPullback
+#print axioms CategoryTheory.Limits.CategoricalPullback.isCardinalPresentable_categoricalPullback_iff
+#print axioms CategoryTheory.Limits.CategoricalPullback.π₁_isCardinalAccessible
+#print axioms CategoryTheory.Limits.CategoricalPullback.π₂_isCardinalAccessible
+#print axioms CategoryTheory.Limits.CategoricalPullback.π₁_preservesColimitsOfShape_ord
+#print axioms CategoryTheory.Limits.CategoricalPullback.π₂_preservesColimitsOfShape_ord
+#print axioms CategoryTheory.Limits.CategoricalPullback.π₁_preservesCardinalPresentable
+#print axioms CategoryTheory.Limits.CategoricalPullback.π₂_preservesCardinalPresentable

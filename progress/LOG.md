@@ -5338,3 +5338,34 @@ prerequisites, containing accepted A at `2aa4be912d`. Upstream advanced to `a965
 refresh; no merge has been performed for this acceptance yet. `QUEUE.md` records A's acceptance and
 B's active state. MISTAKES.md entry 219 records the foreground/background mismatch. Disk: 58 GiB
 free.
+
+## AL §3.1.1 solved with two alternatives; A selected — 2026-12-23T02:34:25Z
+
+Accepted m2's independent `cardinalInd` candidate `f48c82be7ebcc3d718478c5b1c0ee4c3f597737a`,
+ending `smxzdoppv` solved with two alternatives. Its new 702-line categorical-pullback module has
+SHA-256 `5ba53bd0b53d202a94f380635d9ec0ff010950742557b52bee4aad00a665b7a1`; the 270-line
+binary-product addition gives full `Pi.lean` SHA-256
+`067f0e0ae5c30833c9cf562d96130fdc3d4eea15203d9e88f0187b87f2785410`. The `Fin 2` joint equifier
+imposes both inverse equations. B rewrites the packed joint equifier to an ordinary equifier and
+uses `equifier_eq_cardinalInd`, not §1.2.5 accessibility. Full/faithful/essSurj and the explicit
+inverse comparison give a genuine equivalence with projection compatibilities, followed by all
+required transport results. Both presentability hypotheses are retained and no pullback
+accessibility premise appears.
+
+Independent checks passed actual `long_lines.py`, both warning-fatal replays, the **2,824-job**
+build, a new coordinator consumer checking the equivalence/comparison properties and every roadmap
+conclusion, the statement replay, and nine allowlisted principal reports. Native LocalAxioms passed
+**201 declarations across two modules, zero violations**; exact-base scoped lint passed 201
+declarations/13 environment linters and the two-module system check passed. Q5 maxima are 48 in the
+target and 45 in `Pi.lean`, with width 100. Review:
+`checks/al-3.1.1-b-coordinator-review.md`. MISTAKES.md entries 220–221 record the coordinator
+consumer's `defProp` repair and the foreground continuation; neither was a candidate failure.
+
+Selected A `2aa4be912da8e79330f092fb50e3ffad772cda75` for integration because its 908-line diff and
+164 declarations are smaller than B's 972-line diff and 201 declarations while providing the same
+eight public roadmap conclusions. B remains an accepted independent alternative and they are not
+stacked. No full verifier or external CI is claimed. The required accepted-result backup refresh
+passed: 3,250,799 bytes, SHA-256 `9185bfd84b0804e121d4d4835ea020bee2b306d026e55551446578d15c3861a6`,
+20 refs and 13 prerequisites, containing both accepted heads. Upstream advanced to `5bfb6b7ff5`
+during the refresh; no merge has been performed for this acceptance yet. Integration follows.
+Disk: 57 GiB free.

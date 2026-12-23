@@ -1,0 +1,125 @@
+@isCardinalAccessibleCategory_categoricalPullback : ∀ {A : Type u_5} {B : Type u_6} {C : Type u_7}
+  [inst : Category.{u_2, u_5} A] [inst_1 : Category.{u_3, u_6} B] [inst_2 : Category.{u_4, u_7} C] (F : A ⥤ B)
+  (G : C ⥤ B) (κ lam : Cardinal.{u_1}) [inst_3 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [IsCardinalAccessibleCategory A κ] [IsCardinalAccessibleCategory B κ] [IsCardinalAccessibleCategory C κ]
+        [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ]
+        [G.PreservesCardinalPresentable κ] [HasColimitsOfShape lam.ord.ToType A] [HasColimitsOfShape lam.ord.ToType B]
+        [HasColimitsOfShape lam.ord.ToType C] [PreservesColimitsOfShape lam.ord.ToType F]
+        [PreservesColimitsOfShape lam.ord.ToType G], IsCardinalAccessibleCategory (F ⊡ G) κ
+@isCardinalPresentable_categoricalPullback_iff : ∀ {A : Type u_5} {B : Type u_6} {C : Type u_7}
+  [inst : Category.{u_2, u_5} A] [inst_1 : Category.{u_3, u_6} B] [inst_2 : Category.{u_4, u_7} C] (F : A ⥤ B)
+  (G : C ⥤ B) (κ lam : Cardinal.{u_1}) [inst_3 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [IsCardinalAccessibleCategory A κ] [IsCardinalAccessibleCategory B κ] [IsCardinalAccessibleCategory C κ]
+        [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ]
+        [G.PreservesCardinalPresentable κ] [HasColimitsOfShape lam.ord.ToType A] [HasColimitsOfShape lam.ord.ToType B]
+        [HasColimitsOfShape lam.ord.ToType C] [PreservesColimitsOfShape lam.ord.ToType F]
+        [PreservesColimitsOfShape lam.ord.ToType G] (X : F ⊡ G),
+        IsCardinalPresentable X κ ↔ IsCardinalPresentable X.fst κ ∧ IsCardinalPresentable X.snd κ
+@π₁_isCardinalAccessible : ∀ {A : Type u_5} {B : Type u_6} {C : Type u_7} [inst : Category.{u_2, u_5} A]
+  [inst_1 : Category.{u_3, u_6} B] [inst_2 : Category.{u_4, u_7} C] (F : A ⥤ B) (G : C ⥤ B) (κ lam : Cardinal.{u_1})
+  [inst_3 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [IsCardinalAccessibleCategory A κ] [IsCardinalAccessibleCategory B κ] [IsCardinalAccessibleCategory C κ]
+        [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ]
+        [G.PreservesCardinalPresentable κ] [HasColimitsOfShape lam.ord.ToType A] [HasColimitsOfShape lam.ord.ToType B]
+        [HasColimitsOfShape lam.ord.ToType C] [PreservesColimitsOfShape lam.ord.ToType F]
+        [PreservesColimitsOfShape lam.ord.ToType G], (π₁ F G).IsCardinalAccessible κ
+@π₂_isCardinalAccessible : ∀ {A : Type u_5} {B : Type u_6} {C : Type u_7} [inst : Category.{u_2, u_5} A]
+  [inst_1 : Category.{u_3, u_6} B] [inst_2 : Category.{u_4, u_7} C] (F : A ⥤ B) (G : C ⥤ B) (κ lam : Cardinal.{u_1})
+  [inst_3 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [IsCardinalAccessibleCategory A κ] [IsCardinalAccessibleCategory B κ] [IsCardinalAccessibleCategory C κ]
+        [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ]
+        [G.PreservesCardinalPresentable κ] [HasColimitsOfShape lam.ord.ToType A] [HasColimitsOfShape lam.ord.ToType B]
+        [HasColimitsOfShape lam.ord.ToType C] [PreservesColimitsOfShape lam.ord.ToType F]
+        [PreservesColimitsOfShape lam.ord.ToType G], (π₂ F G).IsCardinalAccessible κ
+@π₁_preservesColimitsOfShape_ord : ∀ {A : Type u_5} {B : Type u_6} {C : Type u_7} [inst : Category.{u_2, u_5} A]
+  [inst_1 : Category.{u_3, u_6} B] [inst_2 : Category.{u_4, u_7} C] (F : A ⥤ B) (G : C ⥤ B) (lam : Cardinal.{u_1})
+  [HasColimitsOfShape lam.ord.ToType A] [HasColimitsOfShape lam.ord.ToType C]
+  [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G],
+  PreservesColimitsOfShape lam.ord.ToType (π₁ F G)
+@π₂_preservesColimitsOfShape_ord : ∀ {A : Type u_5} {B : Type u_6} {C : Type u_7} [inst : Category.{u_2, u_5} A]
+  [inst_1 : Category.{u_3, u_6} B] [inst_2 : Category.{u_4, u_7} C] (F : A ⥤ B) (G : C ⥤ B) (lam : Cardinal.{u_1})
+  [HasColimitsOfShape lam.ord.ToType A] [HasColimitsOfShape lam.ord.ToType C]
+  [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G],
+  PreservesColimitsOfShape lam.ord.ToType (π₂ F G)
+@π₁_preservesCardinalPresentable : ∀ {A : Type u_5} {B : Type u_6} {C : Type u_7} [inst : Category.{u_2, u_5} A]
+  [inst_1 : Category.{u_3, u_6} B] [inst_2 : Category.{u_4, u_7} C] (F : A ⥤ B) (G : C ⥤ B) (κ lam : Cardinal.{u_1})
+  [inst_3 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [IsCardinalAccessibleCategory A κ] [IsCardinalAccessibleCategory B κ] [IsCardinalAccessibleCategory C κ]
+        [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ]
+        [G.PreservesCardinalPresentable κ] [HasColimitsOfShape lam.ord.ToType A] [HasColimitsOfShape lam.ord.ToType B]
+        [HasColimitsOfShape lam.ord.ToType C] [PreservesColimitsOfShape lam.ord.ToType F]
+        [PreservesColimitsOfShape lam.ord.ToType G], (π₁ F G).PreservesCardinalPresentable κ
+@π₂_preservesCardinalPresentable : ∀ {A : Type u_5} {B : Type u_6} {C : Type u_7} [inst : Category.{u_2, u_5} A]
+  [inst_1 : Category.{u_3, u_6} B] [inst_2 : Category.{u_4, u_7} C] (F : A ⥤ B) (G : C ⥤ B) (κ lam : Cardinal.{u_1})
+  [inst_3 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [IsCardinalAccessibleCategory A κ] [IsCardinalAccessibleCategory B κ] [IsCardinalAccessibleCategory C κ]
+        [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ]
+        [G.PreservesCardinalPresentable κ] [HasColimitsOfShape lam.ord.ToType A] [HasColimitsOfShape lam.ord.ToType B]
+        [HasColimitsOfShape lam.ord.ToType C] [PreservesColimitsOfShape lam.ord.ToType F]
+        [PreservesColimitsOfShape lam.ord.ToType G], (π₂ F G).PreservesCardinalPresentable κ
+@inversePairProperty_eq_cardinalInd : ∀ {A : Type u_5} {B : Type u_6} {C : Type u_7} [inst : Category.{u_2, u_5} A]
+  [inst_1 : Category.{u_3, u_6} B] [inst_2 : Category.{u_4, u_7} C] (F : A ⥤ B) (G : C ⥤ B) (κ lam : Cardinal.{u_1})
+  [inst_3 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [IsCardinalAccessibleCategory A κ] [IsCardinalAccessibleCategory B κ] [IsCardinalAccessibleCategory C κ]
+        [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] [F.PreservesCardinalPresentable κ]
+        [G.PreservesCardinalPresentable κ] [HasColimitsOfShape lam.ord.ToType A] [HasColimitsOfShape lam.ord.ToType B]
+        [HasColimitsOfShape lam.ord.ToType C] [PreservesColimitsOfShape lam.ord.ToType F]
+        [PreservesColimitsOfShape lam.ord.ToType G],
+        InversePairProperty F G =
+          (InversePairProperty F G ⊓ isCardinalPresentable (InversePairInserter F G) κ).cardinalInd κ
+@inversePairEquivalence : {A : Type u_4} →
+  {B : Type u_5} →
+    {C : Type u_6} →
+      [inst : Category.{u_1, u_4} A] →
+        [inst_1 : Category.{u_2, u_5} B] →
+          [inst_2 : Category.{u_3, u_6} C] → (F : A ⥤ B) → (G : C ⥤ B) → InversePair F G ≌ F ⊡ G
+@inversePairEquivalenceFunctorCompπ₁ : {A : Type u_4} →
+  {B : Type u_5} →
+    {C : Type u_6} →
+      [inst : Category.{u_1, u_4} A] →
+        [inst_1 : Category.{u_2, u_5} B] →
+          [inst_2 : Category.{u_3, u_6} C] →
+            (F : A ⥤ B) →
+              (G : C ⥤ B) →
+                (inversePairEquivalence F G).functor ⋙ π₁ F G ≅ (InversePairProperty F G).ι ⋙ inserterFst F G
+@inversePairEquivalenceFunctorCompπ₂ : {A : Type u_4} →
+  {B : Type u_5} →
+    {C : Type u_6} →
+      [inst : Category.{u_1, u_4} A] →
+        [inst_1 : Category.{u_2, u_5} B] →
+          [inst_2 : Category.{u_3, u_6} C] →
+            (F : A ⥤ B) →
+              (G : C ⥤ B) →
+                (inversePairEquivalence F G).functor ⋙ π₂ F G ≅ (InversePairProperty F G).ι ⋙ inserterSnd F G
+'CategoryTheory.Limits.CategoricalPullback.isCardinalAccessibleCategory_categoricalPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Limits.CategoricalPullback.isCardinalPresentable_categoricalPullback_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Limits.CategoricalPullback.π₁_isCardinalAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Limits.CategoricalPullback.π₂_isCardinalAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Limits.CategoricalPullback.π₁_preservesCardinalPresentable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Limits.CategoricalPullback.π₂_preservesCardinalPresentable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

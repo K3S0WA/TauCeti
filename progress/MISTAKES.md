@@ -1301,3 +1301,12 @@ Updated: 2026-12-22T09:10:00Z
     independent two-module review took about five minutes and passed, but the call omitted
     `background: true`. Kind: tooling/workflow. Rules 16/19: check the tool arguments themselves
     and obtain a job id for multi-minute checks; this was not a Lean or proof failure.
+220. **The Direction B coordinator consumer used `def` for a proposition.** Warning-fatal replay
+    rejected `comparison_properties_check` with `linter.defProp`; changing only that consumer
+    declaration to `theorem` fixed the harness, leaving the candidate unchanged. Kind:
+    process/verification harness. Rules 16/19: classify a consumer lint failure separately from a
+    candidate failure and replay the corrected consumer before acceptance.
+221. **The Direction B replay continuation omitted background execution.** The remaining checks
+    took about three minutes and passed, but `background: true` was absent. Kind: tooling/workflow.
+    Rules 16/19: use an actual background job for multi-minute reviews; this was not a Lean or
+    mathematical failure.
