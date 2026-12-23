@@ -6419,3 +6419,23 @@ Ultramath `smy0ecr4i` ended solved with two accepted solutions. A remains integr
 `bd93932b2f879117f61ba1f6153def03b35a3567`; B is preserved at its exact head and not stacked.
 MISTAKES.md entry 273 records the foreground replay. No full verifier or external CI is claimed.
 The accepted-result backup refresh and milestone push precede the AL §5.2.1 launch.
+
+## AL §5.2.1 launched — 2026-12-23T18:44:17Z
+
+The complete AL §4.1.1 two-proof bundle passed verification with **46 refs** and SHA-256
+`45246cb00c85fe7317b0cae818090c3231d3263bf05c5dde02690ef141ce81a5`. The milestone push of
+`8782b72f1a1f16d9e2530f1e14201cc28317304f` returned
+`service_error: github_unavailable: the platform's git did not finish in time`; direct post-push
+inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+No publication or retry is claimed.
+
+Launched Ultramath `smy0hdh8l` for AL §5.2.1 at base `8782b72f1a`: two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+A implements the canonical `(𝟭,T)` inserter and copointed/comonad joint-equifier route; B uses a
+packed ordinary-equifier or independent Eilenberg–Moore construction. Both must prove all three
+accessibility results, exact underlying-object presentability and both forgetful-colimit
+conclusions with meaningful non-vacuity. The held AL §3.2.1/§5.1.3 isofibration work must not be
+duplicated. Worktrees are `verify-coalgebra-accessible` and `verify-coalgebra-accessible-alt` on
+`pr/coalgebra-accessible` and `al/coalgebra-accessible`. Preflight:
+`checks/next-al-5.2.1/PREFLIGHT.md`. No accepted submissions yet. Records and a safety-bundle
+refresh follow. Reminder `r1457999` remains active.
