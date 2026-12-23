@@ -5779,3 +5779,28 @@ The required accepted-result backup refresh passed pre-install and installed ver
 3,769,872 bytes, SHA-256 `2f1b3d32f296b69a217a0dcda8c0b1aba6162b584d60a7ec57b49a43ddb79bfd`,
 30 refs and 16 prerequisites, containing B at `0937047fd7` and A's current head. `QUEUE.md`
 records B accepted and A active. Disk: 41 GiB free.
+
+## MC §2.2.1 solved with two complete alternatives; A selected — 2026-12-23T07:52:33Z
+
+Accepted Direction A `8518031aac1d7052666a0860fd387235f16d1366`, ending `smxzrl0qs` solved
+with two complete solutions. Its 492-line core has SHA-256
+`4e97a9d96fe7de14cc8b11d7e15ce4ed8864330ec41cb63fb5e955e2ce236ff4`; the 125-line consumer
+has SHA-256 `002cf55176b1b535b9265d73f4416e90f0e6ea30084405281391ebbf7cee9100`. Derived
+uniqueness identifies the localizer-induced functor with total left derived F. Public theorems
+cover both derived equivalences and an actual `HC ≌ HD`, the exact direct adjunct criterion,
+restricted derived unit/counit conditions and Hovey replacement composites. The identity consumer
+proves the definition by the direct criterion and applies every other formulation.
+
+Independent checks passed actual `long_lines.py`, the **4,470-job** `--wfail` build, both warning-
+fatal source replays, an independent all-formulation statement audit, all 22 principal axiom
+reports, native LocalAxioms (**60 declarations, zero violations**), exact-base scoped lint
+(60 declarations/13 environment linters) and the two-module system check. Review:
+`checks/mc-2.2.1-a-coordinator-review.md`. MISTAKES.md entries 239–240 record harness binder/log
+errors and the foreground continuation, not candidate failures. This is local acceptance, not
+integration, full verification or external CI.
+
+Selected A `8518031aac1d7052666a0860fd387235f16d1366` for integration because its 617-line proof
+is shorter than B's 704-line alternative and exposes an explicit derived adjoint equivalence.
+The accepted-result backup refresh passed: 3,761,407 bytes, SHA-256
+`e4baa39e4b3a98642adfc8dc7a83f2226147a1e0e6b7080a09958a8ba3e2b22a`, 30 refs and 16
+prerequisites, containing both accepted heads. Integration follows. Disk: 41 GiB free.

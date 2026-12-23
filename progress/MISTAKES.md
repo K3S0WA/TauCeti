@@ -1392,3 +1392,14 @@ Updated: 2026-12-22T09:10:00Z
     took about four minutes and passed, but omitted `background: true` after a background promise.
     Kind: tooling/workflow. Rules 16/19: use an actual background job for multi-minute reviews;
     this was not a Lean or mathematical failure.
+239. **The Direction A all-formulation audit put `X` in the wrong category.** Its direct-adjunct
+    statement used `{X Y : D}` instead of `{X : C} {Y : D}`, so Lean rejected the harness, not the
+    candidate. Correcting that binder passed all four statements. Kind: tooling/verification
+    harness. Rules 2/16: check category binders in independently restated targets before treating a
+    mismatch as a source error.
+240. **A final-log variable mistake and another foreground replay followed the Direction A review.**
+    The actual statement, axiom, native, lint and module-system checks all passed, but an undefined
+    `CORE` variable initially made the final hash command fail, and the continuation omitted
+    `background: true` for about three minutes. Kind: tooling/workflow. Rules 16/19: keep harness
+    variables explicit and use background execution for multi-minute checks; neither error was a
+    candidate failure.

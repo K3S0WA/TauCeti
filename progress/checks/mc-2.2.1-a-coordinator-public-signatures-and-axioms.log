@@ -1,0 +1,56 @@
+'CategoryTheory.Adjunction.cofibrantLocalizerMorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.IsQuillenEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.localizedFunctorIsoTotalLeftDerived' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.isQuillenEquivalence_iff_totalLeftDerived_isEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.isQuillenEquivalence_iff_derived_isEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.derivedEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.derivedEquivalence_functor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.derivedEquivalence_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.isQuillenEquivalence_iff_derived_unit_counit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.isQuillenEquivalence_iff_weakEquivalence_homEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.isQuillenEquivalence_iff_replacement_weakEquivalences' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceConsumer.identity_isQuillenEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceConsumer.identity_derived_isEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceConsumer.identityDerivedEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceConsumer.identityLocalizedFunctorIsoTotalLeftDerived' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceConsumer.identity_adjunct_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceConsumer.identity_derived_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceConsumer.identity_derived_counit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceConsumer.identity_replacement_weakEquivalences' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceConsumer.identity_adjunct_initial_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceConsumer.identity_derived_unit_initial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceConsumer.identity_derived_counit_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

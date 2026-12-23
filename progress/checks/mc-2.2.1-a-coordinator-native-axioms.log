@@ -1,0 +1,4 @@
+scope: scoped: against a28995accc9896c22d3b393ed2c8bed1aa355ca7
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.QuillenEquivalence: checked 37 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.QuillenEquivalenceConsumer: checked 23 compiled declaration(s)
+local-axioms: checked 2 changed module(s), 60 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
