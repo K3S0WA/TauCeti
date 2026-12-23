@@ -2,6 +2,29 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-23
+
+No `pr/` branch changes.
+
+1. **AL §3.2.1: the definition exists upstream.** `CategoryTheory.Functor.IsIsofibration` is in
+   `TauCeti/CategoryTheory/FiberedCategory/Isofibration.lean` (merged 2026-12-09), with identity,
+   composite, opposite, product and fibration instances. Use it; do not define a second one. Left to
+   prove are the cases of §3.2.1 that file lacks: isomorphisms of categories, base changes, replete full
+   subcategories, `Inserter.proj`, projections of a categorical pullback, the forgetful functors of §5.1.
+2. **Taken by others in open pull requests of TauCetiProject/TauCeti (opened 2026-12-22):**
+   #66090 = WFS §1.1.1, #66093 = WFS §1.1.3, #66095 = WFS §1.2.1, #66097 = WFS §2.1.1 and §2.1.2.
+   Keep our local proofs for use in later proofs, but prepare no submission branches for these five
+   targets, and mark the rows. When one of them merges, replace our local version by the upstream one.
+   #66097 replaces #59133 as the upstream source of the small object argument in locally presentable
+   categories: the results that waited for #59133 now wait for #66097.
+3. **GT1.5.01 is parked, not proved.** Both limitation results are correct: `IsTubularNeighborhood` is too
+   weak for uniqueness. When geometric topology resumes, state the target for smooth tubular
+   neighbourhoods, and with the endpoint law `H 1 = g ∘ Φ` on the common domain, for
+   `f : E → M`, `g : E' → M` and a linear isomorphism `Φ : E → E'` (`Φ ∘ H 1 = g` does not typecheck;
+   that is a misprint in the source notes). Model category rows go first.
+4. **Claim.** TauCetiRoadmap#7256 now also covers AL §1.2.3–1.2.5, §2.1.4–2.1.5, §3.1.1, §3.1.2, §3.2.1,
+   §3.2.2, §4.1.1, WFS §5.2.1 and MC §3.3.1.
+
 ## 2026-12-22
 
 **Review lessons from #63040 round 2 (Quillen adjunctions).** Add to RULES.md §6 as rules 15-18 and
