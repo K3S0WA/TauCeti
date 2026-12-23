@@ -6,11 +6,14 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.Basic
+public import Mathlib.AlgebraicTopology.ModelCategory.IsCofibrant
 public import Mathlib.AlgebraicTopology.ModelCategory.Opposite
 public import Mathlib.AlgebraicTopology.ModelCategory.Over
 public import Mathlib.CategoryTheory.Adjunction.Opposites
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.LiftingProperties.Adjunction
+public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
+public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 
 /-!
 # Quillen functors and Quillen adjunctions
@@ -57,6 +60,8 @@ class IsRightQuillen (G : D ⥤ C) : Prop where
 
 namespace IsLeftQuillen
 
+open CategoryTheory.Limits
+
 variable (F : C ⥤ D)
 
 /-- Construct a left Quillen functor from its two preservation properties on morphisms. -/
@@ -84,6 +89,28 @@ instance map_weakEquivalence [IsLeftQuillen F] {X Y : C} (f : X ⟶ Y)
     [Cofibration f] [WeakEquivalence f] : WeakEquivalence (F.map f) := by
   rw [weakEquivalence_iff]
   exact (IsLeftQuillen.map_trivialCofibration F f (mem_trivialCofibrations f)).2
+
+/-- A left Quillen functor which preserves the initial object preserves cofibrant objects. -/
+lemma isCofibrant_obj [IsLeftQuillen F] [PreservesColimit (Functor.empty.{0} C) F]
+    {X : C} (hX : IsCofibrant X) : IsCofibrant (F.obj X) := by
+  rw [isCofibrant_iff] at hX
+  let _ : Cofibration (initial.to X) := hX
+  rw [isCofibrant_iff_of_isInitial (F.map (initial.to X))
+    (initialIsInitial.isInitialObj F (⊥_ C))]
+  infer_instance
+
+/-- Postcomposition by a left Quillen functor preserves cofibrant diagrams when the functor
+preserves the initial object and is left Quillen on the diagram model structures. -/
+lemma isCofibrant_whiskeringRight_obj {J : Type*} [SmallCategory J]
+    [ModelCategory (J ⥤ C)] [ModelCategory (J ⥤ D)]
+    [IsLeftQuillen F] [PreservesColimit (Functor.empty.{0} C) F]
+    [IsLeftQuillen ((Functor.whiskeringRight J C D).obj F)]
+    {K : J ⥤ C} (hK : IsCofibrant K) : IsCofibrant (K ⋙ F) := by
+  let _ : PreservesColimitsOfShape (Discrete PEmpty.{1}) F :=
+    preservesColimitsOfShape_pempty_of_preservesInitial F
+  -- Postcomposition on functor categories is definitionally postcomposition of each diagram.
+  change IsCofibrant (((Functor.whiskeringRight J C D).obj F).obj K)
+  exact isCofibrant_obj _ hK
 
 end IsLeftQuillen
 

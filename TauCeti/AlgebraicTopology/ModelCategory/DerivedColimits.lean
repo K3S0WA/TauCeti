@@ -5,6 +5,7 @@ Authors: The Tau Ceti contributors
 -/
 module
 
+public import TauCeti.AlgebraicTopology.ModelCategory.Brown
 public import TauCeti.AlgebraicTopology.ModelCategory.DerivedAdjunction
 public import TauCeti.AlgebraicTopology.ModelCategory.Localization
 public import TauCeti.CategoryTheory.Localization.HomotopyDerivedColimits
@@ -22,6 +23,11 @@ specified resolution and in the equivalent some-resolution and every-resolution 
 This is ModelCategories §3.1.4. The comparison with a fixed resolution is obtained from the
 naturality square for the derived-colimit counit, §3.1.3, and saturation of weak equivalences.
 The some-resolution implication uses the standard cofibrant resolution from Mathlib.
+
+This is also ModelCategories §3.1.5: a left Quillen functor preserving the initial object and
+colimits of the indexing shape preserves homotopy-colimit cocones, under the stated diagram and
+point cofibrancy hypotheses. The proof maps a cofibrant resolution and applies Brown's lemma both
+levelwise and to its induced colimit comparison.
 -/
 
 public section
@@ -36,7 +42,7 @@ open CategoryTheory.Limits CategoryTheory.Localization
 
 namespace Quillen
 
-universe vJ uJ vC uC vD uD vDJ uDJ
+universe vJ uJ vC uC vD uD vDJ uDJ vE uE vH uH vHJ uHJ
 
 variable {J : Type uJ} [SmallCategory J]
   {C : Type uC} [Category.{vC} C] [ModelCategory C] [HasColimitsOfShape J C]
@@ -61,6 +67,15 @@ lemma isLocalization_diagram_of_levelwise
     LJ.IsLocalization (weakEquivalences (J ⥤ C)) := by
   rw [hW]
   infer_instance
+
+/-- The colimit of a cofibrant diagram is cofibrant for a Quillen colimit-constant adjunction. -/
+lemma isCofibrant_colimit [(colimConstAdj (J := J) (C := C)).IsQuillen]
+    {F : J ⥤ C} (hF : IsCofibrant F) : IsCofibrant (colimit F) := by
+  let _ : PreservesColimitsOfShape (Discrete PEmpty.{1}) (colim : (J ⥤ C) ⥤ C) :=
+    (colimConstAdj (J := J) (C := C)).leftAdjoint_preservesColimits.preservesColimitsOfShape
+  -- The object of the colimit functor is definitionally the chosen colimit.
+  change IsCofibrant ((colim : (J ⥤ C) ⥤ C).obj F)
+  exact IsLeftQuillen.isCofibrant_obj _ hF
 
 /-- The canonical left derived colimit induced by a Quillen colimit-constant adjunction. -/
 @[expose] noncomputable def derivedColimit
@@ -264,6 +279,89 @@ theorem exists_cofibrant_resolution_iff_forall_cofibrant_resolution
           WeakEquivalence (colimit.desc F' ((Cocone.precompose τ).obj c)) :=
   (isHomotopyColimitCocone_iff_exists_cofibrant_resolution L LJ hW c).symm.trans
     (isHomotopyColimitCocone_iff_forall_cofibrant_resolution L LJ hW c)
+
+section LeftQuillenPreservation
+
+variable {E : Type uE} [Category.{vE} E] [ModelCategory E] [HasColimitsOfShape J E]
+  [ModelCategory (J ⥤ E)]
+  {H : Type uH} [Category.{vH} H] {HJ : Type uHJ} [Category.{vHJ} HJ]
+  (L' : E ⥤ H) [L'.IsLocalization (weakEquivalences E)]
+  (LJ' : (J ⥤ E) ⥤ HJ) [LJ'.IsLocalization ((weakEquivalences E).functorCategory J)]
+
+omit [HasColimitsOfShape J C] [HasColimitsOfShape J E] in
+/-- Postcomposition preserves a weak-equivalence resolution between levelwise cofibrant diagrams.
+The source diagram is cofibrant in the diagram model structure, and `hCof` supplies its levelwise
+cofibrancy as in the projective structure. -/
+lemma weakEquivalence_whiskerRight_of_isCofibrant (Φ : C ⥤ E) [IsLeftQuillen Φ]
+    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
+    (hW' : weakEquivalences (J ⥤ E) = (weakEquivalences E).functorCategory J)
+    (hCof : ∀ {F' : J ⥤ C}, IsCofibrant F' → ∀ j, IsCofibrant (F'.obj j))
+    {F F' : J ⥤ C} (τ : F' ⟶ F) (hτ : WeakEquivalence τ) (hF' : IsCofibrant F')
+    (hF : ∀ j, IsCofibrant (F.obj j)) :
+    WeakEquivalence (Functor.whiskerRight τ Φ) := by
+  have hτ' : (weakEquivalences C).functorCategory J τ := by
+    rw [← hW, ← weakEquivalence_iff]
+    exact hτ
+  rw [weakEquivalence_iff, hW']
+  intro j
+  let _ : IsCofibrant (F'.obj j) := hCof hF' j
+  let _ : IsCofibrant (F.obj j) := hF j
+  let _ : WeakEquivalence (τ.app j) := (weakEquivalence_iff _).2 (hτ' j)
+  exact (weakEquivalence_iff _).1 (IsLeftQuillen.map_weakEquivalence_of_isCofibrant Φ (τ.app j))
+
+/-- **ModelCategories §3.1.5.** A left Quillen functor `Φ` preserving the initial object and
+colimits of shape `J` preserves homotopy-colimit cocones. Postcomposition is left Quillen on the
+diagram model structures, whose weak equivalences are levelwise and whose colimit-constant
+adjunctions are Quillen. As in projective structures, `hCof` and `hCof'` turn cofibrant diagrams
+into levelwise cofibrant diagrams; `hc` and `hF` are the point and diagram cofibrancy hypotheses.
+
+The target levelwise hypothesis is retained with its roadmap scope, although the sharp
+some-resolution criterion uses only cofibrancy of the postcomposed resolution itself. -/
+theorem isHomotopyColimitCocone_mapCocone
+    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
+    (hW' : weakEquivalences (J ⥤ E) = (weakEquivalences E).functorCategory J)
+    [(colimConstAdj (J := J) (C := C)).IsQuillen]
+    [(colimConstAdj (J := J) (C := E)).IsQuillen]
+    (Φ : C ⥤ E) [IsLeftQuillen Φ] [PreservesColimit (Functor.empty.{0} C) Φ]
+    [PreservesColimitsOfShape J Φ]
+    [IsLeftQuillen ((Functor.whiskeringRight J C E).obj Φ)]
+    (hCof : ∀ {F' : J ⥤ C}, IsCofibrant F' → ∀ j, IsCofibrant (F'.obj j))
+    (hCof' : ∀ {F' : J ⥤ E}, IsCofibrant F' → ∀ j, IsCofibrant (F'.obj j))
+    {F : J ⥤ C} (c : Cocone F) (hc : IsCofibrant c.pt)
+    (hF : ∀ j, IsCofibrant (F.obj j))
+    (h : IsHomotopyColimitCocone (weakEquivalences C) L LJ c) :
+    IsHomotopyColimitCocone (weakEquivalences E) L' LJ' (Φ.mapCocone c) := by
+  let F' := CofibrantObject.HoCat.resolutionObj F
+  let τ := CofibrantObject.HoCat.pResolutionObj F
+  have hF' : IsCofibrant F' := inferInstance
+  have hτ : WeakEquivalence τ := inferInstance
+  have hF'Φ : IsCofibrant (F' ⋙ Φ) := IsLeftQuillen.isCofibrant_whiskeringRight_obj Φ hF'
+  have hτΦ : WeakEquivalence (Functor.whiskerRight τ Φ) :=
+    weakEquivalence_whiskerRight_of_isCofibrant Φ hW hW' hCof τ hτ hF' hF
+  have _ : ∀ j, IsCofibrant ((F' ⋙ Φ).obj j) := hCof' hF'Φ
+  apply (isHomotopyColimitCocone_iff_weakEquivalence_colimit_desc_precompose
+    L' LJ' hW' (Functor.whiskerRight τ Φ) hτΦ hF'Φ (Φ.mapCocone c)).2
+  have hq : WeakEquivalence (colimit.desc F' ((Cocone.precompose τ).obj c)) :=
+    (isHomotopyColimitCocone_iff_weakEquivalence_colimit_desc_precompose
+      L LJ hW τ hτ hF' c).1 h
+  let _ : IsCofibrant (colimit F') := isCofibrant_colimit hF'
+  let _ : IsCofibrant ((Cocone.precompose τ).obj c).pt := hc
+  let _ : WeakEquivalence (colimit.desc F' ((Cocone.precompose τ).obj c)) := hq
+  have hΦq := IsLeftQuillen.map_weakEquivalence_of_isCofibrant Φ
+    (colimit.desc F' ((Cocone.precompose τ).obj c))
+  have comparison :
+      (preservesColimitIso Φ F').inv ≫ Φ.map (colimit.desc F' ((Cocone.precompose τ).obj c)) =
+        colimit.desc (F' ⋙ Φ)
+          ((Cocone.precompose (Functor.whiskerRight τ Φ)).obj (Φ.mapCocone c)) := by
+    rw [preservesColimitIso_inv_comp_desc]
+    apply colimit.hom_ext
+    intro j
+    simp
+  rw [← comparison]
+  let _ : WeakEquivalence (Φ.map (colimit.desc F' ((Cocone.precompose τ).obj c))) := hΦq
+  infer_instance
+
+end LeftQuillenPreservation
 
 end Quillen
 
