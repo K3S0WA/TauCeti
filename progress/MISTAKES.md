@@ -1362,3 +1362,12 @@ Updated: 2026-12-22T09:10:00Z
     independent review took about four minutes and passed, but `background: true` was omitted.
     Kind: tooling/workflow. Rules 16/19: inspect the actual invocation and obtain a background job
     id for multi-minute reviews; this was not a candidate or Lean failure.
+232. **A forbidden-construct scan matched the word “axiom” in a mathematical comment.** The
+    Direction B consumer's comment “lifting axiom” triggered a whole-word `axiom` search even
+    though no axiom declaration exists. The corrected scan anchors declaration keywords and passes.
+    Kind: tooling/check parsing. Rules 16/19: distinguish prose from declarations and do not turn a
+    scanner false positive into a candidate rejection.
+233. **The Direction B derived-adjunction replay again ran foreground.** The independent
+    three-module review took about three minutes and passed, but omitted `background: true`.
+    Kind: tooling/workflow. Rules 16/19: use an actual background job for multi-minute reviews;
+    this was not a Lean or mathematical failure.

@@ -1,0 +1,10 @@
+890893b96c18a3c76d855d3e794a05807c31b0481fd669720d9623645ba75a84  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxznlgtj-m2/src/TauCeti/CategoryTheory/Functor/Derived/Adjunction.lean
+f81d4986587f172b56488a03df74cecaca4dadcc8b08cb093b810e0799e1d43f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxznlgtj-m2/src/TauCeti/AlgebraicTopology/ModelCategory/DerivedAdjunction.lean
+0f59ddead1d52227d8943e49351491960772d202d3d3877109c578ffd1b3d4ad  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxznlgtj-m2/src/TauCeti/AlgebraicTopology/ModelCategory/DerivedAdjunctionConsumer.lean
+890893b96c18a3c76d855d3e794a05807c31b0481fd669720d9623645ba75a84  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-derived-adjunction-alt/TauCeti/CategoryTheory/Functor/Derived/Adjunction.lean
+f81d4986587f172b56488a03df74cecaca4dadcc8b08cb093b810e0799e1d43f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-derived-adjunction-alt/TauCeti/AlgebraicTopology/ModelCategory/DerivedAdjunction.lean
+0f59ddead1d52227d8943e49351491960772d202d3d3877109c578ffd1b3d4ad  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-derived-adjunction-alt/TauCeti/AlgebraicTopology/ModelCategory/DerivedAdjunctionConsumer.lean
+## al/derived-adjunction
+e6437120d7769c79590fc0551c5d39c0aa1995fb
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  200G   46G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -1,0 +1,164 @@
+@Adjunction.CompatibleDerivedAdjunction : {C₁ : Type u_5} →
+  [inst : Category.{u_1, u_5} C₁] →
+    {C₂ : Type u_6} →
+      [inst_1 : Category.{u_2, u_6} C₂] →
+        {D₁ : Type u_7} →
+          [inst_2 : Category.{u_3, u_7} D₁] →
+            {D₂ : Type u_8} →
+              [inst_3 : Category.{u_4, u_8} D₂] →
+                {F : C₁ ⥤ C₂} →
+                  {G : C₂ ⥤ C₁} →
+                    (F ⊣ G) →
+                      {LC : C₁ ⥤ D₁} →
+                        {LD : C₂ ⥤ D₂} →
+                          {LF : D₁ ⥤ D₂} →
+                            {RG : D₂ ⥤ D₁} →
+                              (LC ⋙ LF ⟶ F ⋙ LD) → (G ⋙ LC ⟶ LD ⋙ RG) → Type (max (max (max u_7 u_8) u_3) u_4)
+@Adjunction.compatibleDerivedAdjunction : {C₁ : Type u_5} →
+  [inst : Category.{u_1, u_5} C₁] →
+    {C₂ : Type u_6} →
+      [inst_1 : Category.{u_2, u_6} C₂] →
+        {D₁ : Type u_7} →
+          [inst_2 : Category.{u_3, u_7} D₁] →
+            {D₂ : Type u_8} →
+              [inst_3 : Category.{u_4, u_8} D₂] →
+                {F : C₁ ⥤ C₂} →
+                  {G : C₂ ⥤ C₁} →
+                    (adj : F ⊣ G) →
+                      {LC : C₁ ⥤ D₁} →
+                        {LD : C₂ ⥤ D₂} →
+                          {LF : D₁ ⥤ D₂} →
+                            {RG : D₂ ⥤ D₁} →
+                              (α : LC ⋙ LF ⟶ F ⋙ LD) →
+                                (β : G ⋙ LC ⟶ LD ⋙ RG) →
+                                  (W₁ : MorphismProperty C₁) →
+                                    (W₂ : MorphismProperty C₂) →
+                                      [inst_4 : LC.IsLocalization W₁] →
+                                        [inst_5 : LD.IsLocalization W₂] →
+                                          [LF.IsLeftDerivedFunctor α W₁] →
+                                            [RG.IsRightDerivedFunctor β W₂] →
+                                              [(LF ⋙ RG).IsLeftDerivedFunctor
+                                                    ((LC.associator LF RG).inv ≫ Functor.whiskerRight α RG) W₁] →
+                                                [(RG ⋙ LF).IsRightDerivedFunctor
+                                                      (Functor.whiskerRight β LF ≫ (LD.associator RG LF).hom) W₂] →
+                                                  adj.CompatibleDerivedAdjunction α β
+@Adjunction.CompatibleDerivedAdjunction.toAdjunction : {C₁ : Type u_5} →
+  [inst : Category.{u_1, u_5} C₁] →
+    {C₂ : Type u_6} →
+      [inst_1 : Category.{u_2, u_6} C₂] →
+        {D₁ : Type u_7} →
+          [inst_2 : Category.{u_3, u_7} D₁] →
+            {D₂ : Type u_8} →
+              [inst_3 : Category.{u_4, u_8} D₂] →
+                {F : C₁ ⥤ C₂} →
+                  {G : C₂ ⥤ C₁} →
+                    {adj : F ⊣ G} →
+                      {LC : C₁ ⥤ D₁} →
+                        {LD : C₂ ⥤ D₂} →
+                          {LF : D₁ ⥤ D₂} →
+                            {RG : D₂ ⥤ D₁} →
+                              {α : LC ⋙ LF ⟶ F ⋙ LD} →
+                                {β : G ⋙ LC ⟶ LD ⋙ RG} → adj.CompatibleDerivedAdjunction α β → (LF ⊣ RG)
+@Adjunction.CompatibleDerivedAdjunction.unit_fac_app : ∀ {C₁ : Type u_5} [inst : Category.{u_1, u_5} C₁] {C₂ : Type u_6}
+  [inst_1 : Category.{u_2, u_6} C₂] {D₁ : Type u_7} [inst_2 : Category.{u_3, u_7} D₁] {D₂ : Type u_8}
+  [inst_3 : Category.{u_4, u_8} D₂] {F : C₁ ⥤ C₂} {G : C₂ ⥤ C₁} {adj : F ⊣ G} {LC : C₁ ⥤ D₁} {LD : C₂ ⥤ D₂}
+  {LF : D₁ ⥤ D₂} {RG : D₂ ⥤ D₁} {α : LC ⋙ LF ⟶ F ⋙ LD} {β : G ⋙ LC ⟶ LD ⋙ RG}
+  (self : adj.CompatibleDerivedAdjunction α β) (X : C₁),
+  self.toAdjunction.unit.app (LC.obj X) ≫ RG.map (α.app X) = LC.map (adj.unit.app X) ≫ β.app (F.obj X)
+@Adjunction.CompatibleDerivedAdjunction.counit_fac_app : ∀ {C₁ : Type u_5} [inst : Category.{u_1, u_5} C₁]
+  {C₂ : Type u_6} [inst_1 : Category.{u_2, u_6} C₂] {D₁ : Type u_7} [inst_2 : Category.{u_3, u_7} D₁] {D₂ : Type u_8}
+  [inst_3 : Category.{u_4, u_8} D₂] {F : C₁ ⥤ C₂} {G : C₂ ⥤ C₁} {adj : F ⊣ G} {LC : C₁ ⥤ D₁} {LD : C₂ ⥤ D₂}
+  {LF : D₁ ⥤ D₂} {RG : D₂ ⥤ D₁} {α : LC ⋙ LF ⟶ F ⋙ LD} {β : G ⋙ LC ⟶ LD ⋙ RG}
+  (self : adj.CompatibleDerivedAdjunction α β) (Y : C₂),
+  LF.map (β.app Y) ≫ self.toAdjunction.counit.app (LD.obj Y) = α.app (G.obj Y) ≫ LD.map (adj.counit.app Y)
+@isLeftDerivedFunctor_totalLeftDerived_comp : ∀ {C : Type u_5} [inst : Category.{u_1, u_5} C] [inst_1 : ModelCategory C]
+  {D : Type u_6} [inst_2 : Category.{u_2, u_6} D] [inst_3 : ModelCategory D] {F : C ⥤ D} {G : D ⥤ C} [IsLeftQuillen F]
+  {HC : Type u_7} [inst_5 : Category.{u_3, u_7} HC] {HD : Type u_8} [inst_6 : Category.{u_4, u_8} HD] (LC : C ⥤ HC)
+  [inst_7 : LC.IsLocalization (weakEquivalences C)] (LD : D ⥤ HD) [inst_8 : LD.IsLocalization (weakEquivalences D)]
+  [inst_9 : (F ⋙ LD).HasLeftDerivedFunctor (weakEquivalences C)]
+  [inst_10 : (G ⋙ LC).HasRightDerivedFunctor (weakEquivalences D)],
+  ((F ⋙ LD).totalLeftDerived LC (weakEquivalences C) ⋙
+        (G ⋙ LC).totalRightDerived LD (weakEquivalences D)).IsLeftDerivedFunctor
+    ((LC.associator ((F ⋙ LD).totalLeftDerived LC (weakEquivalences C))
+          ((G ⋙ LC).totalRightDerived LD (weakEquivalences D))).inv ≫
+      Functor.whiskerRight ((F ⋙ LD).totalLeftDerivedCounit LC (weakEquivalences C))
+        ((G ⋙ LC).totalRightDerived LD (weakEquivalences D)))
+    (weakEquivalences C)
+@isRightDerivedFunctor_totalRightDerived_comp : ∀ {C : Type u_5} [inst : Category.{u_1, u_5} C]
+  [inst_1 : ModelCategory C] {D : Type u_6} [inst_2 : Category.{u_2, u_6} D] [inst_3 : ModelCategory D] {F : C ⥤ D}
+  {G : D ⥤ C} (adj : F ⊣ G) [IsLeftQuillen F] {HC : Type u_7} [inst_5 : Category.{u_3, u_7} HC] {HD : Type u_8}
+  [inst_6 : Category.{u_4, u_8} HD] (LC : C ⥤ HC) [inst_7 : LC.IsLocalization (weakEquivalences C)] (LD : D ⥤ HD)
+  [inst_8 : LD.IsLocalization (weakEquivalences D)] [inst_9 : (F ⋙ LD).HasLeftDerivedFunctor (weakEquivalences C)]
+  [inst_10 : (G ⋙ LC).HasRightDerivedFunctor (weakEquivalences D)],
+  ((G ⋙ LC).totalRightDerived LD (weakEquivalences D) ⋙
+        (F ⋙ LD).totalLeftDerived LC (weakEquivalences C)).IsRightDerivedFunctor
+    (Functor.whiskerRight ((G ⋙ LC).totalRightDerivedUnit LD (weakEquivalences D))
+        ((F ⋙ LD).totalLeftDerived LC (weakEquivalences C)) ≫
+      (LD.associator ((G ⋙ LC).totalRightDerived LD (weakEquivalences D))
+          ((F ⋙ LD).totalLeftDerived LC (weakEquivalences C))).hom)
+    (weakEquivalences D)
+@derivedAdjunction : {C : Type u_5} →
+  [inst : Category.{u_1, u_5} C] →
+    [inst_1 : ModelCategory C] →
+      {D : Type u_6} →
+        [inst_2 : Category.{u_2, u_6} D] →
+          [inst_3 : ModelCategory D] →
+            {F : C ⥤ D} →
+              {G : D ⥤ C} →
+                (F ⊣ G) →
+                  [IsLeftQuillen F] →
+                    {HC : Type u_7} →
+                      [inst_5 : Category.{u_3, u_7} HC] →
+                        {HD : Type u_8} →
+                          [inst_6 : Category.{u_4, u_8} HD] →
+                            (LC : C ⥤ HC) →
+                              [inst_7 : LC.IsLocalization (weakEquivalences C)] →
+                                (LD : D ⥤ HD) →
+                                  [inst_8 : LD.IsLocalization (weakEquivalences D)] →
+                                    [inst_9 : (F ⋙ LD).HasLeftDerivedFunctor (weakEquivalences C)] →
+                                      [inst_10 : (G ⋙ LC).HasRightDerivedFunctor (weakEquivalences D)] →
+                                        (F ⋙ LD).totalLeftDerived LC (weakEquivalences C) ⊣
+                                          (G ⋙ LC).totalRightDerived LD (weakEquivalences D)
+@derivedAdjunction_unit_fac_app : ∀ {C : Type u_5} [inst : Category.{u_1, u_5} C] [inst_1 : ModelCategory C]
+  {D : Type u_6} [inst_2 : Category.{u_2, u_6} D] [inst_3 : ModelCategory D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
+  [inst_4 : IsLeftQuillen F] {HC : Type u_7} [inst_5 : Category.{u_3, u_7} HC] {HD : Type u_8}
+  [inst_6 : Category.{u_4, u_8} HD] (LC : C ⥤ HC) [inst_7 : LC.IsLocalization (weakEquivalences C)] (LD : D ⥤ HD)
+  [inst_8 : LD.IsLocalization (weakEquivalences D)] [inst_9 : (F ⋙ LD).HasLeftDerivedFunctor (weakEquivalences C)]
+  [inst_10 : (G ⋙ LC).HasRightDerivedFunctor (weakEquivalences D)] (X : C),
+  (derivedAdjunction adj LC LD).unit.app (LC.obj X) ≫
+      ((G ⋙ LC).totalRightDerived LD (weakEquivalences D)).map
+        (((F ⋙ LD).totalLeftDerivedCounit LC (weakEquivalences C)).app X) =
+    LC.map (adj.unit.app X) ≫ ((G ⋙ LC).totalRightDerivedUnit LD (weakEquivalences D)).app (F.obj X)
+@derivedAdjunction_counit_fac_app : ∀ {C : Type u_5} [inst : Category.{u_1, u_5} C] [inst_1 : ModelCategory C]
+  {D : Type u_6} [inst_2 : Category.{u_2, u_6} D] [inst_3 : ModelCategory D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
+  [inst_4 : IsLeftQuillen F] {HC : Type u_7} [inst_5 : Category.{u_3, u_7} HC] {HD : Type u_8}
+  [inst_6 : Category.{u_4, u_8} HD] (LC : C ⥤ HC) [inst_7 : LC.IsLocalization (weakEquivalences C)] (LD : D ⥤ HD)
+  [inst_8 : LD.IsLocalization (weakEquivalences D)] [inst_9 : (F ⋙ LD).HasLeftDerivedFunctor (weakEquivalences C)]
+  [inst_10 : (G ⋙ LC).HasRightDerivedFunctor (weakEquivalences D)] (Y : D),
+  ((F ⋙ LD).totalLeftDerived LC (weakEquivalences C)).map
+        (((G ⋙ LC).totalRightDerivedUnit LD (weakEquivalences D)).app Y) ≫
+      (derivedAdjunction adj LC LD).counit.app (LD.obj Y) =
+    ((F ⋙ LD).totalLeftDerivedCounit LC (weakEquivalences C)).app (G.obj Y) ≫ LD.map (adj.counit.app Y)
+@exists_derived_adjunction : ∀ {C : Type u_5} [inst : Category.{u_1, u_5} C] [inst_1 : ModelCategory C] {D : Type u_6}
+  [inst_2 : Category.{u_2, u_6} D] [inst_3 : ModelCategory D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [IsLeftQuillen F]
+  {HC : Type u_7} [inst_5 : Category.{u_3, u_7} HC] {HD : Type u_8} [inst_6 : Category.{u_4, u_8} HD] (LC : C ⥤ HC)
+  [inst_7 : LC.IsLocalization (weakEquivalences C)] (LD : D ⥤ HD) [inst_8 : LD.IsLocalization (weakEquivalences D)],
+  ∃ LF RG α β,
+    LF.IsLeftDerivedFunctor α (weakEquivalences C) ∧
+      RG.IsRightDerivedFunctor β (weakEquivalences D) ∧
+        ∃ adj',
+          (∀ (X : C), adj'.unit.app (LC.obj X) ≫ RG.map (α.app X) = LC.map (adj.unit.app X) ≫ β.app (F.obj X)) ∧
+            ∀ (Y : D), LF.map (β.app Y) ≫ adj'.counit.app (LD.obj Y) = α.app (G.obj Y) ≫ LD.map (adj.counit.app Y)
+DerivedAdjunctionConsumer.setsLF : (weakEquivalences Type).Localization ⥤ (weakEquivalences Type).Localization
+DerivedAdjunctionConsumer.setsRG : (weakEquivalences Type).Localization ⥤ (weakEquivalences Type).Localization
+DerivedAdjunctionConsumer.setsDerivedAdjunction : DerivedAdjunctionConsumer.setsLF ⊣ DerivedAdjunctionConsumer.setsRG
+DerivedAdjunctionConsumer.setsUnitCompatibility : DerivedAdjunctionConsumer.setsDerivedAdjunction.unit.app
+      ((weakEquivalences Type).Q.obj PUnit.{1}) ≫
+    DerivedAdjunctionConsumer.setsRG.map (DerivedAdjunctionConsumer.setsAlpha.app PUnit.{1}) =
+  (weakEquivalences Type).Q.map (Adjunction.id.unit.app PUnit.{1}) ≫
+    DerivedAdjunctionConsumer.setsBeta.app ((𝟭 Type).obj PUnit.{1})
+DerivedAdjunctionConsumer.setsCounitCompatibility : DerivedAdjunctionConsumer.setsLF.map
+      (DerivedAdjunctionConsumer.setsBeta.app PUnit.{1}) ≫
+    DerivedAdjunctionConsumer.setsDerivedAdjunction.counit.app ((weakEquivalences Type).Q.obj PUnit.{1}) =
+  DerivedAdjunctionConsumer.setsAlpha.app ((𝟭 Type).obj PUnit.{1}) ≫
+    (weakEquivalences Type).Q.map (Adjunction.id.counit.app PUnit.{1})

@@ -5606,3 +5606,28 @@ The required accepted-result backup refresh passed pre-install and installed ver
 3,469,744 bytes, SHA-256 `7e9830db5d37c05a6b187c2b795033546f410329bf704b1b99d568b80798c891`,
 26 refs and 15 prerequisites, containing A at `5b0e671135` and B's current head. `QUEUE.md`
 records A accepted and B active. Disk: 46 GiB free.
+
+## MC §2.1.3 solved with two alternatives; A selected — 2026-12-23T05:40:37Z
+
+Accepted Direction B `e6437120d7769c79590fc0551c5d39c0aa1995fb`, ending `smxznlgtj` solved
+with two independent solutions. Its three modules total 337 lines: general compatibility API
+SHA-256 `890893b96c18a3c76d855d3e794a05807c31b0481fd669720d9623645ba75a84`, core SHA-256
+`f81d4986587f172b56488a03df74cecaca4dadcc8b08cb093b810e0799e1d43f`, and consumer SHA-256
+`0f59ddead1d52227d8943e49351491960772d202d3d3877109c578ffd1b3d4ad`. The general
+`CompatibleDerivedAdjunction` package uses `derived'`, `derivedη` and `derivedε` with their
+fac-app equations. The Quillen specialization supplies the accepted absolute-composition
+instances and actual canonical derived pairs, and the trivial-Type consumer applies both
+compatibility equations at `PUnit`.
+
+Independent checks passed actual `long_lines.py`, the **2,170-job** `--wfail` three-module build,
+all source and independent statement replays, all 20 principal axiom reports, native LocalAxioms
+(**53 declarations, zero violations**), exact-base scoped lint (53 declarations/13 environment
+linters) and the three-module system check. Review:
+`checks/mc-2.1.3-b-coordinator-review.md`. MISTAKES.md entries 232–233 record a scanner false
+positive on the word “axiom” in prose and the foreground replay; neither was a candidate failure.
+
+Selected A `5b0e6711357725cde6cf51dd2e3395e05467f63a` for integration because its direct
+309-line/two-module proof is slightly smaller than B's 337-line/three-module package; they are
+not stacked. The accepted-result backup refresh passed: 3,477,582 bytes, SHA-256
+`7e77e71e7933871dd735b85c167ad8eadd366c14fe8b29604d58d3dff78c5c3b`, 26 refs and 15
+prerequisites, containing both accepted heads. Integration follows. Disk: 46 GiB free.

@@ -1,0 +1,42 @@
+'CategoryTheory.Adjunction.compatibleDerivedAdjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.CompatibleDerivedAdjunction.toAdjunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.CompatibleDerivedAdjunction.unit_fac_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.CompatibleDerivedAdjunction.counit_fac_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isLeftDerivedFunctor_totalLeftDerived_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isRightDerivedFunctor_totalRightDerived_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.derivedAdjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.derivedAdjunction_unit_fac_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.derivedAdjunction_counit_fac_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.exists_derived_adjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.DerivedAdjunctionConsumer.setsModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.DerivedAdjunctionConsumer.setsLF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.DerivedAdjunctionConsumer.setsAlpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.DerivedAdjunctionConsumer.setsRG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.DerivedAdjunctionConsumer.setsBeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.DerivedAdjunctionConsumer.setsIsLeftDerived' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.DerivedAdjunctionConsumer.setsIsRightDerived' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.DerivedAdjunctionConsumer.setsDerivedAdjunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.DerivedAdjunctionConsumer.setsUnitCompatibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.DerivedAdjunctionConsumer.setsCounitCompatibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
