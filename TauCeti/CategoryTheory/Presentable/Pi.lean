@@ -399,6 +399,19 @@ lemma isCardinalAccessible_prod'
   have := G.preservesColimitsOfShape_of_isCardinalAccessible κ J
   exact preservesColimitsOfShape_prod' F G J
 
+/-- The diagonal functor preserves colimits of every shape. -/
+lemma preservesColimitsOfShape_diag (C : Type u₂) [Category.{v₂} C]
+    (J : Type j) [Category.{j'} J] : PreservesColimitsOfShape J (Functor.diag C) := by
+  dsimp only [Functor.diag]
+  exact preservesColimitsOfShape_prod' _ _ _
+
+/-- The diagonal functor on a `κ`-accessible category is `κ`-accessible. -/
+instance isCardinalAccessible_diag (C : Type u₂) [Category.{v₂} C]
+    (κ : Cardinal.{w}) [Fact κ.IsRegular] [IsCardinalAccessibleCategory C κ] :
+    (Functor.diag C).IsCardinalAccessible κ := by
+  dsimp only [Functor.diag]
+  exact isCardinalAccessible_prod' _ _ κ
+
 /-- A product of `κ`-accessible functors is `κ`-accessible when the component source categories
 have `κ`-filtered colimits. Preservation is checked on the component cocones. -/
 lemma isCardinalAccessible_pi {I : Type t} {C : I → Type u₁} {D : I → Type u₂}
@@ -446,6 +459,27 @@ lemma preservesCardinalPresentable_pi' {I : Type t} {C : I → Type u₂}
     apply (isCardinalPresentable_pi_iff hI _).2
     intro i
     exact Functor.le_inverseImage_isCardinalPresentable (F i) κ X hX
+
+/-- A functor into a binary product preserves `κ`-presentable objects when both components do.
+Only the target categories need to be accessible. -/
+lemma preservesCardinalPresentable_prod'
+    {K : Type u₁} {A : Type u₂} {C : Type u₃}
+    [Category.{v₁} K] [Category.{v₂} A] [Category.{v₃} C]
+    (F : K ⥤ A) (G : K ⥤ C) (κ : Cardinal.{w}) [Fact κ.IsRegular]
+    (hκ : Cardinal.aleph0 ≤ κ) [IsCardinalAccessibleCategory A κ]
+    [IsCardinalAccessibleCategory C κ] [F.PreservesCardinalPresentable κ]
+    [G.PreservesCardinalPresentable κ] : (F.prod' G).PreservesCardinalPresentable κ where
+  le_inverseImage_isCardinalPresentable X hX :=
+    (isCardinalPresentable_prod_iff κ hκ _).2
+      ⟨Functor.le_inverseImage_isCardinalPresentable F κ X hX,
+        Functor.le_inverseImage_isCardinalPresentable G κ X hX⟩
+
+/-- The diagonal functor preserves `κ`-presentable objects for infinite `κ`. -/
+lemma preservesCardinalPresentable_diag (C : Type u₂) [Category.{v₂} C]
+    (κ : Cardinal.{w}) [Fact κ.IsRegular] (hκ : Cardinal.aleph0 ≤ κ)
+    [IsCardinalAccessibleCategory C κ] : (Functor.diag C).PreservesCardinalPresentable κ where
+  le_inverseImage_isCardinalPresentable _X hX :=
+    (isCardinalPresentable_prod_iff κ hκ _).2 ⟨hX, hX⟩
 
 end Functor
 
