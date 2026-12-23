@@ -6218,3 +6218,21 @@ Ultramath `smy04vg0v` ended solved with two accepted solutions. A `b4de37ec9c` r
 and integrated; B is preserved as the independent mates/Yoneda alternative, not stacked. No full
 verifier or external CI is claimed. MISTAKES.md entry 265 records the foreground repaired replay.
 The required accepted-result backup refresh follows this records commit.
+
+## MC §3.1.4 preflight and allocation — 2026-12-23T14:07:00Z
+
+Selected MC §3.1.4 now that accepted local §1.1.4, §2.1.3 and §3.1.3 satisfy its dependencies.
+The target has both the Quillen-derived-adjunction hypothesis and the some/every cofibrant-
+resolution characterization, not merely the §3.1.3 isomorphism criterion. Live
+`colimConstAdj Quillen` search returned zero; broad hits are unrelated GeneralizedCohomology work
+and ReedyCategories #8241 is not a collision. Current pin is unchanged.
+
+**Claim notice:** #7256 does not yet name MC §3.1.4. This LOG entry explicitly names it so Claude
+can add it at the next check, as required by the third steering note. No external comment or issue
+was opened.
+
+Allocated `pr/homotopy-colimit-cofibrant` and `al/homotopy-colimit-cofibrant` at `58ee9a4397`
+with shared rc2 packages. A uses canonical Quillen total derived functors/adjunction; B uses an
+independent derived-functor-uniqueness/universal-property assembly. Both must prove both parts
+and supply a meaningful consumer. Preflight: `checks/next-mc-3.1.4/PREFLIGHT.md`. Disk after
+allocation: 61 GiB free. Launch follows with zero accepted solutions.

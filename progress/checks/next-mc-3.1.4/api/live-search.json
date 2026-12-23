@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-23T14:03:37Z",
+  "pr_searches": [
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open colimConstAdj Quillen",
+      "total_count": 0,
+      "incomplete_results": false
+    },
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open homotopy colimit cofibrant",
+      "total_count": 3,
+      "incomplete_results": false,
+      "hits": [
+        {"number": 59134, "assessment": "GeneralizedCohomology principal simplicial actions; not the generic MC §3.1.4 derived-colimit criterion."},
+        {"number": 59127, "assessment": "GeneralizedCohomology projective spectra/fibrant replacements; not MC §3.1.4."},
+        {"number": 59133, "assessment": "GeneralizedCohomology Ω-spectra stabilization; not MC §3.1.4."}
+      ]
+    }
+  ],
+  "issue_search": {
+    "query": "repo:TauCetiProject/TauCetiRoadmap is:issue is:open \"ModelCategories\" \"3.1.4\"",
+    "total_count": 1,
+    "incomplete_results": false,
+    "assessment": "Only ReedyCategories #8241, whose scope is Reedy categories and does not include MC §3.1.4. Programme-owned #7256 does not yet name this row, so it must be named in LOG.md at launch."
+  }
+}
