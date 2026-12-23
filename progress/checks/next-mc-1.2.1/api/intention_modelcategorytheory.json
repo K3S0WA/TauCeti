@@ -1,0 +1,142 @@
+{
+  "total_count": 1,
+  "incomplete_results": false,
+  "items": [
+    {
+      "url": "https://api.github.com/repos/TauCetiProject/TauCetiRoadmap/issues/7256",
+      "repository_url": "https://api.github.com/repos/TauCetiProject/TauCetiRoadmap",
+      "labels_url": "https://api.github.com/repos/TauCetiProject/TauCetiRoadmap/issues/7256/labels{/name}",
+      "comments_url": "https://api.github.com/repos/TauCetiProject/TauCetiRoadmap/issues/7256/comments",
+      "events_url": "https://api.github.com/repos/TauCetiProject/TauCetiRoadmap/issues/7256/events",
+      "html_url": "https://github.com/TauCetiProject/TauCetiRoadmap/issues/7256",
+      "id": 7104016316,
+      "node_id": "I_kwDOSvhRGs8AAAABp26vvA",
+      "number": 7256,
+      "title": "[Intention]: ModelCategoryTheory \u2014 Quillen adjunctions, Smith's theorem, accessible weak factorization systems, equifiers and inserters, derived functors (Layer 1)",
+      "user": {
+        "login": "K3S0WA",
+        "id": 40498367,
+        "node_id": "MDQ6VXNlcjQwNDk4MzY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/40498367?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/K3S0WA",
+        "html_url": "https://github.com/K3S0WA",
+        "followers_url": "https://api.github.com/users/K3S0WA/followers",
+        "following_url": "https://api.github.com/users/K3S0WA/following{/other_user}",
+        "gists_url": "https://api.github.com/users/K3S0WA/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/K3S0WA/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/K3S0WA/subscriptions",
+        "organizations_url": "https://api.github.com/users/K3S0WA/orgs",
+        "repos_url": "https://api.github.com/users/K3S0WA/repos",
+        "events_url": "https://api.github.com/users/K3S0WA/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/K3S0WA/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 11310033211,
+          "node_id": "LA_kwDOSvhRGs8AAAACoiFpOw",
+          "url": "https://api.github.com/repos/TauCetiProject/TauCetiRoadmap/labels/intention",
+          "name": "intention",
+          "color": "0e8a16",
+          "default": false,
+          "description": "Intention to work on part of a roadmap (claim on the board)",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+        {
+          "login": "K3S0WA",
+          "id": 40498367,
+          "node_id": "MDQ6VXNlcjQwNDk4MzY3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/40498367?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/K3S0WA",
+          "html_url": "https://github.com/K3S0WA",
+          "followers_url": "https://api.github.com/users/K3S0WA/followers",
+          "following_url": "https://api.github.com/users/K3S0WA/following{/other_user}",
+          "gists_url": "https://api.github.com/users/K3S0WA/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/K3S0WA/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/K3S0WA/subscriptions",
+          "organizations_url": "https://api.github.com/users/K3S0WA/orgs",
+          "repos_url": "https://api.github.com/users/K3S0WA/repos",
+          "events_url": "https://api.github.com/users/K3S0WA/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/K3S0WA/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        }
+      ],
+      "milestone": null,
+      "comments": 4,
+      "created_at": "2026-12-18T14:23:02Z",
+      "updated_at": "2026-12-23T00:16:17Z",
+      "closed_at": null,
+      "assignee": {
+        "login": "K3S0WA",
+        "id": 40498367,
+        "node_id": "MDQ6VXNlcjQwNDk4MzY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/40498367?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/K3S0WA",
+        "html_url": "https://github.com/K3S0WA",
+        "followers_url": "https://api.github.com/users/K3S0WA/followers",
+        "following_url": "https://api.github.com/users/K3S0WA/following{/other_user}",
+        "gists_url": "https://api.github.com/users/K3S0WA/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/K3S0WA/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/K3S0WA/subscriptions",
+        "organizations_url": "https://api.github.com/users/K3S0WA/orgs",
+        "repos_url": "https://api.github.com/users/K3S0WA/repos",
+        "events_url": "https://api.github.com/users/K3S0WA/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/K3S0WA/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "author_association": "NONE",
+      "issue_field_values": [],
+      "type": null,
+      "status": {
+        "id": 3,
+        "name": "Todo",
+        "category": "planned"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Roadmap area\n\nModelCategoryTheory\n\n### Items in scope\n\n**Already formalized, pull requests to follow** (one per section, as small standalone PRs):\n\n- Part ModelCategories: \u00a71.1.1, \u00a71.1.2, \u00a71.1.3, \u00a71.1.4, \u00a71.2.2, \u00a72.1.1 (left and right Quillen functors, Quillen adjunctions), \u00a72.1.2 (closure of Quillen adjunctions), \u00a72.3.1 (lifting homotopy classes along cofibrations and fibrations), \u00a73.1.1 (homotopy colimits and limits via the homotopy category), \u00a73.2.1, \u00a73.3.1, \u00a74.2.1 (combinatorial model categories), \u00a74.2.2 (Smith's recognition theorem), \u00a74.3.1.\n- Part WeakFactorizationSystems: \u00a71.1.1, \u00a72.1.2, \u00a72.1.3, \u00a72.1.4, \u00a73.1.1, \u00a73.1.2, \u00a73.2.1, \u00a73.2.2, \u00a73.2.3, \u00a73.3.1, \u00a73.3.3, \u00a74.1.1, \u00a74.2.4, \u00a75.1.1, \u00a75.1.2, \u00a75.1.3, \u00a75.1.4, \u00a75.2.1.\n- Part AccessibleLimits: \u00a71.1.2, \u00a71.1.3, \u00a71.2.1, \u00a71.2.2, \u00a71.2.3, \u00a71.2.4, \u00a71.2.5, \u00a72.1.3, \u00a72.1.4, \u00a72.1.5, \u00a72.1.6, \u00a75.1.1, \u00a75.1.2, \u00a77.1.3.\n\n**Next, in progress:**\n\n- Part WeakFactorizationSystems: \u00a73.3.2.\n- Part ModelCategories: \u00a71.2.1, \u00a71.3.1.\n- Part AccessibleLimits: \u00a73.1.1, \u00a73.1.2, \u00a73.2.1, \u00a73.2.2, \u00a74.1.1.\n\n### Notes\n\n- Part ModelCategories \u00a74.1.4 (recognition of cofibrantly generated model categories) is TauCetiProject/TauCeti#61541. Smith's theorem (\u00a74.2.2) and \u00a74.2.1 depend on it and will be submitted after it lands.\n- WeakFactorizationSystems \u00a72.1.3 onwards use the small object argument for locally presentable categories (\u00a72.1.1), which TauCetiProject/TauCeti#59133 provides. They will be submitted after that PR lands; \u00a72.1.1 itself is not claimed here.\n- Draft work is on the `programme` branch of https://github.com/K3S0WA/TauCeti.\n- Parts of this claim will be released as soon as it turns out we cannot finish them.\n\nWritten by Claude Opus 5.5 at the direction of Luuk Stehouwer.\n\n\n\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/TauCetiProject/TauCetiRoadmap/issues/7256/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/TauCetiProject/TauCetiRoadmap/issues/7256/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    }
+  ],
+  "search_type": "lexical"
+}

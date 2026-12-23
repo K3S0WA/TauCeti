@@ -5392,3 +5392,26 @@ SHA-256 `7865b28d1e24323d5f3dd0c415f09a2443a8a3c008551e515f8ed5d032255ea7`, 20 e
 and 14 prerequisites, all on fetched upstream. It contains the merged `programme` head and both
 accepted AL §3.1.1 alternatives. MISTAKES.md entry 223 records the invalid initial MC preflight
 selectors. MC §1.2.1 preflight/allocation follows. Disk: 55 GiB free.
+
+## MC §1.2.1 allocated and launched — 2026-12-23T02:53:11Z
+
+`checks/next-mc-1.2.1/PREFLIGHT.md` records canonical README §1.2.1 at roadmap `3447151dfdd4`.
+The required conclusions are weak-equivalence-only derived-functor transport, a unique natural
+isomorphism compatible with both counits, and both counits invertible at objects cofibrant under
+either model structure. Brown's arbitrary-`F` hypothesis must not be strengthened to Quillen, and
+a bare functor isomorphism or one-structure-only counit check is incomplete. This target has no
+`Suggested.lean` signature; the failed initial skill selectors are recorded in MISTAKES.md 223.
+
+Fresh primary API searches found zero `leftDerivedUnique` or `IsLeftDerivedFunctor`/`ModelCategory`
+PRs and no independence Intention. Broad PR #64598 targets DerivedModuleAlgebra derived tensor
+products, not ModelCategories. Own #7256 explicitly lists Part ModelCategories §1.2.1 and is
+assigned K3S0WA. Raw responses and PR file metadata are in `checks/next-mc-1.2.1/api/`.
+
+Allocated `pr/model-structure-independence` and `al/model-structure-independence` at `74ac7c0b60`,
+with shared rc2 packages. A uses direct weak-equivalence transport, `leftDerivedUnique`, and
+per-structure Brown/Derives criteria; B uses generic right-Kan-extension/`leftDerived_ext`
+uniqueness. Both require an ordinary concrete consumer with actual canonical derived pairs.
+
+Launched **MC §1.2.1** as Ultramath `smxzjf5nx`: two `moonshotai/kimi-k3.1-pro` members at maximum
+reasoning effort, 400 model steps per member and a 720-minute deadline. At launch there are zero
+accepted solutions and no coordinator replay, full verifier or external result. Disk: 53 GiB free.
