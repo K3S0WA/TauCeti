@@ -5667,3 +5667,28 @@ directions of the final iff.
 Launched **MC §2.1.4** as Ultramath `smxzpn69b`: two `moonshotai/kimi-k3.1-pro` members at maximum
 reasoning effort, 400 model steps per member and a 720-minute deadline. At launch there are zero
 accepted solutions and no coordinator replay, full verifier or external result. Disk: 44 GiB free.
+
+## MC §2.1.4 Direction A accepted locally — 2026-12-23T06:26:19Z
+
+Accepted Direction A `ab40326eca34d1e077351b4e32d44582c0cda104`, with a 105-line core (SHA-256
+`0bde6d1b5597cf040b269639c33388f6aceebdd759998b80c74eadb54f679622`) and 90-line consumer
+(SHA-256 `eeac1e610368c0effc21dad20a203548c9d36d5bf9c07f62f6973b1ef7df0ef6`). Fibrant
+resolution, factorization and the retract argument detect weak equivalences by restricted lifting;
+adjoint lifting then gives trivial-cofibration preservation and `IsRightQuillen G`. The final
+statement is exactly `adj.IsQuillen` iff `F` preserves cofibrations and `G` preserves fibrations
+with **both** source and target fibrant, without properness, functorial-factorization or
+accessibility premises. The identity consumer applies both directions on the cochain model category.
+
+Independent checks passed actual `long_lines.py`, the **4,438-job** `--wfail` build, both warning-
+fatal source replays, exact statement elaboration, all eight principal axiom reports, native
+LocalAxioms (**17 declarations, zero violations**), exact-base scoped lint (17 declarations/13
+environment linters) and the two-module system check. Review:
+`checks/mc-2.1.4-a-coordinator-review.md`. MISTAKES.md entry 234 records the foreground replay.
+This is local acceptance, not integration, full verification or external CI. Direction B remains
+active on its independent left-adjoint route.
+
+The required accepted-result backup refresh passed pre-install and installed verification:
+3,559,234 bytes, SHA-256 `b34e66d1b227d7a7abfe90a048ea5d38022bb14222820d51d842108d94c5a0af`,
+28 refs and 15 prerequisites, containing A at `ab40326eca` and B's current head. Upstream advanced
+to `0bb1a10d62` during the refresh; no merge has been performed for this acceptance yet.
+`QUEUE.md` records A accepted and B active. Disk: 44 GiB free.

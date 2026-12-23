@@ -1,0 +1,8 @@
+0bde6d1b5597cf040b269639c33388f6aceebdd759998b80c74eadb54f679622  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxzpn69b-m1/src/TauCeti/AlgebraicTopology/ModelCategory/QuillenFibrant.lean
+eeac1e610368c0effc21dad20a203548c9d36d5bf9c07f62f6973b1ef7df0ef6  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxzpn69b-m1/src/TauCeti/AlgebraicTopology/ModelCategory/QuillenFibrantConsumer.lean
+0bde6d1b5597cf040b269639c33388f6aceebdd759998b80c74eadb54f679622  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-quillen-fibrant-characterization/TauCeti/AlgebraicTopology/ModelCategory/QuillenFibrant.lean
+eeac1e610368c0effc21dad20a203548c9d36d5bf9c07f62f6973b1ef7df0ef6  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-quillen-fibrant-characterization/TauCeti/AlgebraicTopology/ModelCategory/QuillenFibrantConsumer.lean
+## pr/quillen-fibrant-characterization
+ab40326eca34d1e077351b4e32d44582c0cda104
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  202G   44G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

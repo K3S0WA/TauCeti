@@ -1371,3 +1371,7 @@ Updated: 2026-12-22T09:10:00Z
     three-module review took about three minutes and passed, but omitted `background: true`.
     Kind: tooling/workflow. Rules 16/19: use an actual background job for multi-minute reviews;
     this was not a Lean or mathematical failure.
+234. **The MC §2.1.4 Direction A replay again ran foreground after a background promise.** Its
+    independent review took about three minutes and passed, but `background: true` was omitted.
+    Kind: tooling/workflow. Rules 16/19: inspect the actual invocation and obtain a background job
+    id for multi-minute reviews; this was not a candidate or Lean failure.

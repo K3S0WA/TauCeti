@@ -1,0 +1,4 @@
+scope: scoped: against 97de7451744906b74a4b7816253f0fb46829d16d
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.QuillenFibrant: checked 3 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.QuillenFibrantConsumer: checked 14 compiled declaration(s)
+local-axioms: checked 2 changed module(s), 17 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

@@ -1,0 +1,44 @@
+@weakEquivalence_of_hasLiftingProperty_of_isFibrant : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C]
+  [inst_1 : ModelCategory C] {A B : C} (f : A ⟶ B),
+  (∀ ⦃X Y : C⦄ (p : X ⟶ Y), IsFibrant X → IsFibrant Y → fibrations C p → HasLiftingProperty f p) → WeakEquivalence f
+@Adjunction.isRightQuillen_of_cofibrations_le_and_fibrations_le_of_isFibrant : ∀ {C : Type u_3}
+  [inst : Category.{u_1, u_3} C] [inst_1 : ModelCategory C] {D : Type u_4} [inst_2 : Category.{u_2, u_4} D]
+  [inst_3 : ModelCategory D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G),
+  cofibrations C ≤ (cofibrations D).inverseImage F →
+    (∀ ⦃X Y : D⦄ (p : X ⟶ Y), IsFibrant X → IsFibrant Y → fibrations D p → fibrations C (G.map p)) → IsRightQuillen G
+@Adjunction.isQuillen_iff_cofibrations_le_and_fibrations_le_of_isFibrant : ∀ {C : Type u_3}
+  [inst : Category.{u_1, u_3} C] [inst_1 : ModelCategory C] {D : Type u_4} [inst_2 : Category.{u_2, u_4} D]
+  [inst_3 : ModelCategory D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G),
+  adj.IsQuillen ↔
+    cofibrations C ≤ (cofibrations D).inverseImage F ∧
+      ∀ ⦃X Y : D⦄ (p : X ⟶ Y), IsFibrant X → IsFibrant Y → fibrations D p → fibrations C (G.map p)
+QuillenFibrantConsumer.identity_quillen_of_restricted : Adjunction.id.IsQuillen
+QuillenFibrantConsumer.identity_restricted_of_quillen : cofibrations QuillenFibrantConsumer.ConsumerC ≤
+    (cofibrations QuillenFibrantConsumer.ConsumerC).inverseImage (𝟭 QuillenFibrantConsumer.ConsumerC) ∧
+  ∀ ⦃X Y : QuillenFibrantConsumer.ConsumerC⦄ (p : X ⟶ Y),
+    IsFibrant X →
+      IsFibrant Y →
+        fibrations QuillenFibrantConsumer.ConsumerC p →
+          fibrations QuillenFibrantConsumer.ConsumerC ((𝟭 QuillenFibrantConsumer.ConsumerC).map p)
+'HomotopicalAlgebra.weakEquivalence_of_hasLiftingProperty_of_isFibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.isRightQuillen_of_cofibrations_le_and_fibrations_le_of_isFibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.isQuillen_iff_cofibrations_le_and_fibrations_le_of_isFibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenFibrantConsumer.identity_cofibrations_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenFibrantConsumer.identity_fibrations_of_isFibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenFibrantConsumer.identity_quillen_of_restricted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenFibrantConsumer.identity_restricted_of_quillen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StatementAudit.exact_target' depends on axioms: [propext, Classical.choice, Quot.sound]
