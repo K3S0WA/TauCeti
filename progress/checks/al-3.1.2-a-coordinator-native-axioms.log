@@ -1,0 +1,3 @@
+local-axioms: TauCeti.CategoryTheory.Inserter.Iso.Basic: checked 88 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Inserter.Iso.AccessibleLimits: checked 92 compiled declaration(s)
+local-axioms: checked 2 changed module(s), 180 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

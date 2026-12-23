@@ -1,0 +1,45 @@
+import TauCeti.CategoryTheory.IsoInserter.AccessibleLimits
+
+#check CategoryTheory.IsoInserter
+#check CategoryTheory.IsoInserter.Hom
+#check CategoryTheory.IsoInserter.proj
+#check CategoryTheory.IsoInserter.τ
+#check CategoryTheory.IsoInserter.self
+#check CategoryTheory.IsoInserter.self_comp_proj
+#check CategoryTheory.IsoInserter.Accessible.diagonalEquivalence
+#check CategoryTheory.IsoInserter.Accessible.ofIsoInserter_comp_π₁
+#check CategoryTheory.IsoInserter.Accessible.toIsoInserter_comp_proj
+#check CategoryTheory.IsoInserter.Accessible.isCardinalAccessibleCategory_isoInserter
+#check CategoryTheory.IsoInserter.Accessible.isCardinalPresentable_isoInserter_iff
+#check CategoryTheory.IsoInserter.Accessible.proj_isCardinalAccessible
+#check CategoryTheory.IsoInserter.Accessible.proj_preservesColimitsOfShape_ord
+#check CategoryTheory.IsoInserter.Accessible.proj_preservesCardinalPresentable
+#check CategoryTheory.IsoInserter.Accessible.isCardinalPresentable_of_proj
+#check CategoryTheory.IsoInserter.Accessible.TypeWitness.typePUnit
+#check CategoryTheory.IsoInserter.Accessible.TypeWitness.isCardinalPresentable_typePUnit
+
+#check CategoryTheory.IsoInserter.mk
+#check CategoryTheory.IsoInserter.Hom.mk
+#check CategoryTheory.IsoInserter.hom_ext
+#check CategoryTheory.IsoInserter.mkIso
+#check CategoryTheory.IsoInserter.isIso_iff
+#check CategoryTheory.IsoInserter.Accessible.DiagonalModel
+#check CategoryTheory.IsoInserter.Accessible.ofIsoInserter
+#check CategoryTheory.IsoInserter.Accessible.toIsoInserter
+#check CategoryTheory.IsoInserter.Accessible.diagonalUnitIso
+#check CategoryTheory.IsoInserter.Accessible.diagonalCounitIso
+#check CategoryTheory.IsoInserter.Accessible.isCardinalAccessibleCategory_diagonalModel
+#check CategoryTheory.Functor.preservesColimitsOfShape_diag
+#check CategoryTheory.Functor.isCardinalAccessible_diag
+#check CategoryTheory.Functor.preservesCardinalPresentable_prod'
+#check CategoryTheory.Functor.preservesCardinalPresentable_diag
+#check CategoryTheory.IsoInserter.Accessible.TypeWitness.typePUnit_obj
+
+#print axioms CategoryTheory.IsoInserter.Accessible.diagonalEquivalence
+#print axioms CategoryTheory.IsoInserter.Accessible.isCardinalAccessibleCategory_isoInserter
+#print axioms CategoryTheory.IsoInserter.Accessible.isCardinalPresentable_isoInserter_iff
+#print axioms CategoryTheory.IsoInserter.Accessible.proj_isCardinalAccessible
+#print axioms CategoryTheory.IsoInserter.Accessible.proj_preservesColimitsOfShape_ord
+#print axioms CategoryTheory.IsoInserter.Accessible.proj_preservesCardinalPresentable
+#print axioms CategoryTheory.IsoInserter.Accessible.isCardinalPresentable_of_proj
+#print axioms CategoryTheory.IsoInserter.Accessible.TypeWitness.isCardinalPresentable_typePUnit

@@ -6329,3 +6329,28 @@ No publication or retry is claimed.
 Both `smy0cca8d` directions are registered and running with no reports waiting: A's explicit
 inverse-pair/joint-equifier equivalence and B's universal-property/diagonal reduction. Reminder
 `r1447687` remains scheduled and will be renewed when it fires.
+
+## AL §3.1.2 solved with two proofs; A integrated — 2026-12-23T17:09:34Z
+
+Accepted and integrated Direction A `c524217198b9f0e3047fccb872582d1d01efaa37` as
+`23847c6dd11d532155bce5b723d384cdb458a5a2`. The canonical IsoInserter API, inverse-pair/Bool
+joint-equifier equivalence, all three roadmap conclusions and concrete PUnit consumer are proved.
+Independent replay passed actual long lines, the **2,850-job** build, all three warning-fatal
+replays, **8** allowed axiom reports, native LocalAxioms (**180 declarations/zero violations**),
+focused module-system checking, exact-base lint (**180 declarations/13 linters/no findings**) and
+Q5 (maxima 18/27/11). The integrated tree matches the accepted tree exactly; its **2,850-job**
+build and all three replays also passed. Review: `checks/al-3.1.2-a-coordinator-review.md` and
+`checks/al-3.1.2-integrated-review.md`.
+
+Accepted Direction B `72e6e6b3238eabe38775237914e2c76c5df9d0c8` as an independent alternative.
+Its actual equivalence to `CategoricalPullback (P.prod' Q) (Functor.diag G)` reuses AL §3.1.1
+directly; generic diagonal/product helpers, all conclusions, reflection and Type/PUnit non-vacuity
+are proved. Independent replay passed actual long lines, the **2,860-job** build, all four
+warning-fatal replays, **12** allowed axiom reports, native LocalAxioms (**192 declarations/zero
+violations**), focused module-system checking, exact-base lint (**189 declarations/13 linters/no
+findings**) and Q5 (maxima 13/30/45). B is preserved at its exact head and not stacked. Review:
+`checks/al-3.1.2-b-coordinator-review.md`.
+
+Ultramath `smy0cca8d` ended solved with two accepted solutions. MISTAKES.md entry 271 records
+coordinator-only foreground/empty-scope issues. No full verifier or external CI is claimed. The
+accepted-result backup refresh and milestone push precede the AL §4.1.1 launch.

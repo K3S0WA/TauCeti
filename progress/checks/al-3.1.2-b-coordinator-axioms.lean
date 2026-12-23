@@ -1,0 +1,27 @@
+import TauCeti.CategoryTheory.IsoInserter.AccessibleLimits
+
+#check @CategoryTheory.IsoInserter.Accessible.diagonalEquivalence
+#check @CategoryTheory.IsoInserter.Accessible.isCardinalAccessibleCategory_isoInserter
+#check @CategoryTheory.IsoInserter.Accessible.isCardinalPresentable_isoInserter_iff
+#check @CategoryTheory.IsoInserter.Accessible.proj_isCardinalAccessible
+#check @CategoryTheory.IsoInserter.Accessible.proj_preservesColimitsOfShape_ord
+#check @CategoryTheory.IsoInserter.Accessible.proj_preservesCardinalPresentable
+#check @CategoryTheory.IsoInserter.Accessible.isCardinalPresentable_of_proj
+#check @CategoryTheory.IsoInserter.Accessible.TypeWitness.isCardinalPresentable_typePUnit
+#check @CategoryTheory.Functor.preservesColimitsOfShape_diag
+#check @CategoryTheory.Functor.isCardinalAccessible_diag
+#check @CategoryTheory.Functor.preservesCardinalPresentable_prod'
+#check @CategoryTheory.Functor.preservesCardinalPresentable_diag
+
+#print axioms CategoryTheory.IsoInserter.Accessible.diagonalEquivalence
+#print axioms CategoryTheory.IsoInserter.Accessible.isCardinalAccessibleCategory_isoInserter
+#print axioms CategoryTheory.IsoInserter.Accessible.isCardinalPresentable_isoInserter_iff
+#print axioms CategoryTheory.IsoInserter.Accessible.proj_isCardinalAccessible
+#print axioms CategoryTheory.IsoInserter.Accessible.proj_preservesColimitsOfShape_ord
+#print axioms CategoryTheory.IsoInserter.Accessible.proj_preservesCardinalPresentable
+#print axioms CategoryTheory.IsoInserter.Accessible.isCardinalPresentable_of_proj
+#print axioms CategoryTheory.IsoInserter.Accessible.TypeWitness.isCardinalPresentable_typePUnit
+#print axioms CategoryTheory.Functor.preservesColimitsOfShape_diag
+#print axioms CategoryTheory.Functor.isCardinalAccessible_diag
+#print axioms CategoryTheory.Functor.preservesCardinalPresentable_prod'
+#print axioms CategoryTheory.Functor.preservesCardinalPresentable_diag

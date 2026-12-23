@@ -1,0 +1,19 @@
+import TauCeti.CategoryTheory.Inserter.Iso.AccessibleLimits
+
+#check @CategoryTheory.IsoInserter.fullyFaithfulToInserter
+#check @CategoryTheory.IsoInserter.discreteUnit
+#check @CategoryTheory.IsoInserterAccessible.isoInserterEquivalence
+#check @CategoryTheory.IsoInserterAccessible.isCardinalAccessibleCategory_isoInserter
+#check @CategoryTheory.IsoInserterAccessible.isCardinalPresentable_isoInserter_iff
+#check @CategoryTheory.IsoInserterAccessible.proj_isCardinalAccessible
+#check @CategoryTheory.IsoInserterAccessible.proj_preservesColimitsOfShape_ord
+#check @CategoryTheory.IsoInserterAccessible.proj_preservesCardinalPresentable
+
+#print axioms CategoryTheory.IsoInserter.fullyFaithfulToInserter
+#print axioms CategoryTheory.IsoInserter.discreteUnit
+#print axioms CategoryTheory.IsoInserterAccessible.isoInserterEquivalence
+#print axioms CategoryTheory.IsoInserterAccessible.isCardinalAccessibleCategory_isoInserter
+#print axioms CategoryTheory.IsoInserterAccessible.isCardinalPresentable_isoInserter_iff
+#print axioms CategoryTheory.IsoInserterAccessible.proj_isCardinalAccessible
+#print axioms CategoryTheory.IsoInserterAccessible.proj_preservesColimitsOfShape_ord
+#print axioms CategoryTheory.IsoInserterAccessible.proj_preservesCardinalPresentable

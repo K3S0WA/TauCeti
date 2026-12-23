@@ -1544,3 +1544,10 @@ Updated: 2026-12-22T09:10:00Z
     two-hour reminder `r1447687`, recomputes ready rows, and launches AL §3.1.2 in the same turn.
     Kind: process/workflow. Rule 1 and the reminder rule: completion of a proof is not a stopping
     point; renew the reminder before every turn boundary and start the next ready target.
+271. **The AL §3.1.2 reviews repeated foreground and empty-scope harness mistakes.** The
+    final A and B coordinator replays each ran about three minutes in the foreground, and A's
+    integrated build ran there for about one minute, because `background: true` was omitted. B's
+    first span invocation also included a declarations-free `#check` consumer; removing that empty
+    scope fixed the audit. All substantive reruns passed. Kind: tooling/workflow. Rules 16/19:
+    obtain background job ids for long checks and audit declaration spans only for nonempty
+    declaration scopes; these were not candidate failures.

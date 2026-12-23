@@ -1,0 +1,3 @@
+TauCeti.CategoryTheory.IsoInserter.Basic
+TauCeti.CategoryTheory.IsoInserter.AccessibleLimits
+TauCeti.CategoryTheory.Presentable.Pi

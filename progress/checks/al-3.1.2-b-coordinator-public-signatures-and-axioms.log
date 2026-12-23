@@ -1,0 +1,119 @@
+@CategoryTheory.IsoInserter.Accessible.diagonalEquivalence : {H : Type u_3} →
+  {G : Type u_4} →
+    [inst : CategoryTheory.Category.{u_1, u_3} H] →
+      [inst_1 : CategoryTheory.Category.{u_2, u_4} G] →
+        (P Q : CategoryTheory.Functor H G) →
+          CategoryTheory.IsoInserter P Q ≌ CategoryTheory.IsoInserter.Accessible.DiagonalModel P Q
+@CategoryTheory.IsoInserter.Accessible.isCardinalAccessibleCategory_isoInserter : ∀ {H : Type u_4} {G : Type u_5}
+  [inst : CategoryTheory.Category.{u_2, u_4} H] [inst_1 : CategoryTheory.Category.{u_3, u_5} G]
+  (P Q : CategoryTheory.Functor H G) (κ lam : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [CategoryTheory.IsCardinalAccessibleCategory H κ] [CategoryTheory.IsCardinalAccessibleCategory G κ]
+        [P.IsCardinalAccessible κ] [Q.IsCardinalAccessible κ] [P.PreservesCardinalPresentable κ]
+        [Q.PreservesCardinalPresentable κ] [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType H]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType G]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType P]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType Q],
+        CategoryTheory.IsCardinalAccessibleCategory (CategoryTheory.IsoInserter P Q) κ
+@CategoryTheory.IsoInserter.Accessible.isCardinalPresentable_isoInserter_iff : ∀ {H : Type u_4} {G : Type u_5}
+  [inst : CategoryTheory.Category.{u_2, u_4} H] [inst_1 : CategoryTheory.Category.{u_3, u_5} G]
+  (P Q : CategoryTheory.Functor H G) (κ lam : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ (X : CategoryTheory.IsoInserter P Q) [CategoryTheory.IsCardinalAccessibleCategory H κ]
+        [CategoryTheory.IsCardinalAccessibleCategory G κ] [P.IsCardinalAccessible κ] [Q.IsCardinalAccessible κ]
+        [P.PreservesCardinalPresentable κ] [Q.PreservesCardinalPresentable κ]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType H]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType G]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType P]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType Q],
+        CategoryTheory.IsCardinalPresentable X κ ↔ CategoryTheory.IsCardinalPresentable X.obj κ
+@CategoryTheory.IsoInserter.Accessible.proj_isCardinalAccessible : ∀ {H : Type u_4} {G : Type u_5}
+  [inst : CategoryTheory.Category.{u_2, u_4} H] [inst_1 : CategoryTheory.Category.{u_3, u_5} G]
+  (P Q : CategoryTheory.Functor H G) (κ lam : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [CategoryTheory.IsCardinalAccessibleCategory H κ] [CategoryTheory.IsCardinalAccessibleCategory G κ]
+        [P.IsCardinalAccessible κ] [Q.IsCardinalAccessible κ] [P.PreservesCardinalPresentable κ]
+        [Q.PreservesCardinalPresentable κ] [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType H]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType G]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType P]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType Q],
+        (CategoryTheory.IsoInserter.proj P Q).IsCardinalAccessible κ
+@CategoryTheory.IsoInserter.Accessible.proj_preservesColimitsOfShape_ord : ∀ {H : Type u_4} {G : Type u_5}
+  [inst : CategoryTheory.Category.{u_2, u_4} H] [inst_1 : CategoryTheory.Category.{u_3, u_5} G]
+  (P Q : CategoryTheory.Functor H G) (lam : Cardinal.{u_1}) [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType H]
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType G]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType P]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType Q],
+  CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType (CategoryTheory.IsoInserter.proj P Q)
+@CategoryTheory.IsoInserter.Accessible.proj_preservesCardinalPresentable : ∀ {H : Type u_4} {G : Type u_5}
+  [inst : CategoryTheory.Category.{u_2, u_4} H] [inst_1 : CategoryTheory.Category.{u_3, u_5} G]
+  (P Q : CategoryTheory.Functor H G) (κ lam : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [CategoryTheory.IsCardinalAccessibleCategory H κ] [CategoryTheory.IsCardinalAccessibleCategory G κ]
+        [P.IsCardinalAccessible κ] [Q.IsCardinalAccessible κ] [P.PreservesCardinalPresentable κ]
+        [Q.PreservesCardinalPresentable κ] [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType H]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType G]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType P]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType Q],
+        (CategoryTheory.IsoInserter.proj P Q).PreservesCardinalPresentable κ
+@CategoryTheory.IsoInserter.Accessible.isCardinalPresentable_of_proj : ∀ {H : Type u_4} {G : Type u_5}
+  [inst : CategoryTheory.Category.{u_2, u_4} H] [inst_1 : CategoryTheory.Category.{u_3, u_5} G]
+  (P Q : CategoryTheory.Functor H G) (κ lam : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ (X : CategoryTheory.IsoInserter P Q) [CategoryTheory.IsCardinalAccessibleCategory H κ]
+        [CategoryTheory.IsCardinalAccessibleCategory G κ] [P.IsCardinalAccessible κ] [Q.IsCardinalAccessible κ]
+        [P.PreservesCardinalPresentable κ] [Q.PreservesCardinalPresentable κ]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType H]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType G]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType P]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType Q]
+        [CategoryTheory.IsCardinalPresentable X.obj κ], CategoryTheory.IsCardinalPresentable X κ
+CategoryTheory.IsoInserter.Accessible.TypeWitness.isCardinalPresentable_typePUnit : CategoryTheory.IsCardinalPresentable
+  CategoryTheory.IsoInserter.Accessible.TypeWitness.typePUnit (Cardinal.aleph 1)
+CategoryTheory.Functor.preservesColimitsOfShape_diag : ∀ (C : Type u_4) [inst : CategoryTheory.Category.{u_3, u_4} C]
+  (J : Type u_1) [inst_1 : CategoryTheory.Category.{u_2, u_1} J],
+  CategoryTheory.Limits.PreservesColimitsOfShape J (CategoryTheory.Functor.diag C)
+CategoryTheory.Functor.isCardinalAccessible_diag : ∀ (C : Type u_3) [inst : CategoryTheory.Category.{u_2, u_3} C]
+  (κ : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular], (CategoryTheory.Functor.diag C).IsCardinalAccessible κ
+@CategoryTheory.Functor.preservesCardinalPresentable_prod' : ∀ {K : Type u_5} {A : Type u_6} {C : Type u_7}
+  [inst : CategoryTheory.Category.{u_2, u_5} K] [inst_1 : CategoryTheory.Category.{u_3, u_6} A]
+  [inst_2 : CategoryTheory.Category.{u_4, u_7} C] (F : CategoryTheory.Functor K A) (G : CategoryTheory.Functor K C)
+  (κ : Cardinal.{u_1}) [inst_3 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ κ →
+    ∀ [CategoryTheory.IsCardinalAccessibleCategory A κ] [CategoryTheory.IsCardinalAccessibleCategory C κ]
+      [F.PreservesCardinalPresentable κ] [G.PreservesCardinalPresentable κ], (F.prod' G).PreservesCardinalPresentable κ
+CategoryTheory.Functor.preservesCardinalPresentable_diag : ∀ (C : Type u_3)
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (κ : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ κ →
+    ∀ [CategoryTheory.IsCardinalAccessibleCategory C κ], (CategoryTheory.Functor.diag C).PreservesCardinalPresentable κ
+'CategoryTheory.IsoInserter.Accessible.diagonalEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.IsoInserter.Accessible.isCardinalAccessibleCategory_isoInserter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.IsoInserter.Accessible.isCardinalPresentable_isoInserter_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.IsoInserter.Accessible.proj_isCardinalAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.IsoInserter.Accessible.proj_preservesColimitsOfShape_ord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.IsoInserter.Accessible.proj_preservesCardinalPresentable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.IsoInserter.Accessible.isCardinalPresentable_of_proj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.IsoInserter.Accessible.TypeWitness.isCardinalPresentable_typePUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Functor.preservesColimitsOfShape_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Functor.isCardinalAccessible_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Functor.preservesCardinalPresentable_prod'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Functor.preservesCardinalPresentable_diag' depends on axioms: [propext, Classical.choice, Quot.sound]

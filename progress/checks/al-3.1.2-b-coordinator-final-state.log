@@ -1,0 +1,8 @@
+2026-12-23T17:06:38Z
+## al/iso-inserter-accessible
+72e6e6b3238eabe38775237914e2c76c5df9d0c8
+fca30824c74df5d2aed3bc1ee6dc16622f5c39c5df0c85b202d569c25907ca1b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-iso-inserter-accessible-alt/TauCeti/CategoryTheory/IsoInserter/Basic.lean
+1f2ec27900247ed9beaaa749e0a577c5c98c3352c6a080d6d0c742ed526af61f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-iso-inserter-accessible-alt/TauCeti/CategoryTheory/IsoInserter/AccessibleLimits.lean
+2e28babf7e34d19d17224233d75d8e1ee5bf3967d6775440ead1ef63ec7e7f33  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-iso-inserter-accessible-alt/TauCeti/CategoryTheory/Presentable/Pi.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  188G   58G  77% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
