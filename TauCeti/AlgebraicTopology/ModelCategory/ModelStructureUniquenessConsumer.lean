@@ -54,25 +54,43 @@ noncomputable def canonicalModelCategory : ModelCategory ConsumerC :=
   CochainComplex.Plus.modelCategoryQuillen.instModelCategory
 
 /-- The first explicit model-structure argument, deliberately not a global instance. -/
-abbrev firstModelCategory : ModelCategory ConsumerC := canonicalModelCategory
+@[irreducible]
+noncomputable def firstModelCategory : ModelCategory ConsumerC := canonicalModelCategory
+
+/-- The first argument is the canonical structure by its public defining equation. -/
+theorem firstModelCategory_eq_canonical : firstModelCategory = canonicalModelCategory := by
+  unfold firstModelCategory
+  rfl
 
 /-- The second explicit model-structure argument, also not a global instance. -/
-abbrev secondModelCategory : ModelCategory ConsumerC := canonicalModelCategory
+@[irreducible]
+noncomputable def secondModelCategory : ModelCategory ConsumerC := canonicalModelCategory
+
+/-- The second argument is the canonical structure by its public defining equation. -/
+theorem secondModelCategory_eq_canonical : secondModelCategory = canonicalModelCategory := by
+  unfold secondModelCategory
+  rfl
 
 /-- The two explicit arguments have equal cofibration properties. -/
 theorem cofibrations_eq :
-    (letI := firstModelCategory; cofibrations ConsumerC) =
-      (letI := secondModelCategory; cofibrations ConsumerC) := rfl
+    @cofibrations ConsumerC _ firstModelCategory.categoryWithCofibrations =
+      @cofibrations ConsumerC _ secondModelCategory.categoryWithCofibrations := by
+  rw [firstModelCategory_eq_canonical, secondModelCategory_eq_canonical]
 
 /-- The two explicit arguments have equal fibrant-object predicates. -/
 theorem fibrantObjects_eq :
-    (letI := firstModelCategory; fibrantObjects ConsumerC) =
-      (letI := secondModelCategory; fibrantObjects ConsumerC) := rfl
+    @fibrantObjects ConsumerC _ firstModelCategory.categoryWithFibrations
+        (@hasLimitsOfShape_of_hasFiniteLimits ConsumerC _ firstModelCategory.cm1a
+          (Discrete PEmpty) _ _) =
+      @fibrantObjects ConsumerC _ secondModelCategory.categoryWithFibrations
+        (@hasLimitsOfShape_of_hasFiniteLimits ConsumerC _ secondModelCategory.cm1a
+          (Discrete PEmpty) _ _) := by
+  rw [firstModelCategory_eq_canonical, secondModelCategory_eq_canonical]
 
 /-- The weak-equivalence conclusion applied to the two explicit model-structure terms. -/
 theorem weakEquivalences_eq :
-    (letI := firstModelCategory; weakEquivalences ConsumerC) =
-      (letI := secondModelCategory; weakEquivalences ConsumerC) :=
+    @weakEquivalences ConsumerC _ firstModelCategory.categoryWithWeakEquivalences =
+      @weakEquivalences ConsumerC _ secondModelCategory.categoryWithWeakEquivalences :=
   ModelCategory.weakEquivalences_eq firstModelCategory secondModelCategory
     cofibrations_eq fibrantObjects_eq
 
@@ -83,8 +101,8 @@ theorem modelCategory_eq : firstModelCategory = secondModelCategory :=
 
 /-- Both public conclusions hold together for the explicit consumer arguments. -/
 theorem weakEquivalences_eq_and_modelCategory_eq :
-    (letI := firstModelCategory; weakEquivalences ConsumerC) =
-        (letI := secondModelCategory; weakEquivalences ConsumerC) ∧
+    @weakEquivalences ConsumerC _ firstModelCategory.categoryWithWeakEquivalences =
+        @weakEquivalences ConsumerC _ secondModelCategory.categoryWithWeakEquivalences ∧
       firstModelCategory = secondModelCategory :=
   ⟨weakEquivalences_eq, modelCategory_eq⟩
 
