@@ -60,12 +60,12 @@ namespace IsLeftQuillenBifunctor
 variable {F : C₁ ⥤ C₂ ⥤ C₃} [IsLeftQuillenBifunctor F]
 
 /-- The image of an initial object in the first variable is initial. -/
-noncomputable def isInitial_obj_left {I : C₁} (hI : IsInitial I) (Y : C₂) :
+noncomputable def isInitialObjLeft {I : C₁} (hI : IsInitial I) (Y : C₂) :
     IsInitial ((F.obj I).obj Y) :=
   (IsLeftQuillenBifunctor.nonempty_isInitial_obj_left hI Y).some
 
 /-- The image of an initial object in the second variable is initial. -/
-noncomputable def isInitial_obj_right (X : C₁) {I : C₂} (hI : IsInitial I) :
+noncomputable def isInitialObjRight (X : C₁) {I : C₂} (hI : IsInitial I) :
     IsInitial ((F.obj X).obj I) :=
   (IsLeftQuillenBifunctor.nonempty_isInitial_obj_right X hI).some
 
@@ -136,7 +136,7 @@ lemma cofibration_map_right (X : C₁) (hX : IsCofibrant X)
   intro A B p hp
   let sq := Functor.PushoutObjObj.ofHasPushout F (initial.to X) j
   exact hasLiftingProperty_map_right_of_isInitial_left (initial.to X) j sq
-    (isInitial_obj_left initialIsInitial K) (isInitial_obj_left initialIsInitial L) p
+    (isInitialObjLeft initialIsInitial K) (isInitialObjLeft initialIsInitial L) p
     (hasLiftingProperty_of_wfs sq.ι p
       (IsLeftQuillenBifunctor.cofibrations_pushoutObjObjι _ _ sq (mem_cofibrations _) hj) hp)
 
@@ -149,7 +149,7 @@ lemma trivialCofibration_map_right (X : C₁) (hX : IsCofibrant X)
   intro A B p hp
   let sq := Functor.PushoutObjObj.ofHasPushout F (initial.to X) j
   exact hasLiftingProperty_map_right_of_isInitial_left (initial.to X) j sq
-    (isInitial_obj_left initialIsInitial K) (isInitial_obj_left initialIsInitial L) p
+    (isInitialObjLeft initialIsInitial K) (isInitialObjLeft initialIsInitial L) p
     (hasLiftingProperty_of_wfs sq.ι p
       (IsLeftQuillenBifunctor.trivialCofibrations_pushoutObjObjι_right _ _ sq
         (mem_cofibrations _) hj) hp)
@@ -171,7 +171,7 @@ lemma cofibration_map_left (Y : C₂) (hY : IsCofibrant Y)
   intro A B p hp
   let sq := Functor.PushoutObjObj.ofHasPushout F j (initial.to Y)
   exact hasLiftingProperty_map_left_of_isInitial_right j (initial.to Y) sq
-    (isInitial_obj_right K initialIsInitial) (isInitial_obj_right L initialIsInitial) p
+    (isInitialObjRight K initialIsInitial) (isInitialObjRight L initialIsInitial) p
     (hasLiftingProperty_of_wfs sq.ι p
       (IsLeftQuillenBifunctor.cofibrations_pushoutObjObjι _ _ sq hj (mem_cofibrations _)) hp)
 
@@ -184,7 +184,7 @@ lemma trivialCofibration_map_left (Y : C₂) (hY : IsCofibrant Y)
   intro A B p hp
   let sq := Functor.PushoutObjObj.ofHasPushout F j (initial.to Y)
   exact hasLiftingProperty_map_left_of_isInitial_right j (initial.to Y) sq
-    (isInitial_obj_right K initialIsInitial) (isInitial_obj_right L initialIsInitial) p
+    (isInitialObjRight K initialIsInitial) (isInitialObjRight L initialIsInitial) p
     (hasLiftingProperty_of_wfs sq.ι p
       (IsLeftQuillenBifunctor.trivialCofibrations_pushoutObjObjι_left _ _ sq hj
         (mem_cofibrations _)) hp)
