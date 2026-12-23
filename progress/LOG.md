@@ -5718,3 +5718,17 @@ refresh passed: 3,565,441 bytes, SHA-256
 `780290ca6710786f93ef188418b6db543c67c5f0f3cee18a5d540d12d32a59ef`, 28 refs and 15
 prerequisites, containing both accepted heads. Integration and the upstream merge follow.
 Disk: 44 GiB free.
+
+## MC §2.1.4 A integrated; MC §2.2.1 next — 2026-12-23T06:36:18Z
+
+Integrated selected A as `4c5474335b`, preserving exact source hashes `0bde6d1b55…f622` and
+`eeac1e6103…0ef6`, then merged upstream `0bb1a10d622b69f3cce44c69d651ef7e03a8878b` cleanly as
+`bf7ec1e49d937cf664df1ec14d176d3c98681729`. The integrated Quillen-fibrant build completed
+**4,438 jobs**, and both local warning-fatal source replays passed. No dependency-wide `--wfail`,
+full verifier or external CI is claimed.
+
+The integration backup refresh passed pre-install and installed verification: 3,711,771 bytes,
+SHA-256 `ada7f85fe8074143d86a75182b7044f4d74bd77ebed87d17415e8710338d0511`, 28 refs and 16
+prerequisites, containing the merged programme head and both accepted alternatives.
+`QUEUE.md` records A integrated and B accepted as an alternative. MC §2.2.1 preflight follows.
+Disk: 44 GiB free.
