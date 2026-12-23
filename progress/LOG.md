@@ -6526,3 +6526,23 @@ Ultramath `smy0jole6` ended solved with two accepted solutions. A remains integr
 `60fdef44328561ec15afd750a90149714b77042c`; B is preserved unstacked. MISTAKES.md entry 276
 records the foreground replay. No full verifier or external CI is claimed. The accepted-result
 backup refresh and milestone push precede the MC §2.4.1 launch.
+
+## MC §2.4.1 launched — 2026-12-23T20:45:27Z
+
+The AL §5.2.2 accepted-result bundle passed verification with **50 refs** and SHA-256
+`432c4c24e2cc09fcfb95ffa025fad6fa0c4afacc0342011e19bd38a96cd86a70`, including both accepted
+algebra heads and both required r2 branches. The milestone push of
+`c85f85405a3030f2d58446004a06e89ac7b2c0f2` returned
+`service_error: github_unavailable: the platform's git did not finish in time`; direct post-push
+inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+No publication or retry is claimed.
+
+Launched Ultramath `smy0lq0nr` for MC §2.4.1 at base `c85f85405a`: two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+A uses the direct class-definition and initial-corner argument; B uses an independent
+lifting-property/pushout-product and derived-two-variable assembly. Both must expose the complete
+left-Quillen-bifunctor definition, prove both fixed-variable consequences and the exact §1.3.1
+hypothesis with a meaningful consumer. Worktrees are `verify-quillen-bifunctor` and
+`verify-quillen-bifunctor-alt` on `pr/quillen-bifunctor` and `al/quillen-bifunctor`.
+Preflight: `checks/next-mc-2.4.1/PREFLIGHT.md`. No accepted submissions yet. Records and a
+safety-bundle refresh follow. Reminder `r1460907` remains active.
