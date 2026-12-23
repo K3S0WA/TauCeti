@@ -1322,3 +1322,8 @@ Updated: 2026-12-22T09:10:00Z
     README-only. Both calls stopped before proof work. The fetched canonical README and explicit
     primary API searches were used instead. Kind: process/tooling. Rules 2/16: check the canonical
     target source and selector domain instead of treating a failed lookup as evidence of completion.
+224. **Direction A's first MC §1.2.1 submission retained a roadmap-process citation.** Its canonical
+    module docstring cited `TauCetiRoadmap` and §1.2.1 despite the documentation rule; compilation
+    and scoped lint did not reject it. The submission was rejected for this narrow documentation
+    repair, with no mathematical statement change requested. Kind: documentation/process. Rules
+    8/19: inspect module prose independently of lint before acceptance.
