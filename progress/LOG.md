@@ -5283,3 +5283,11 @@ The integration/next-target backup refresh passed pre-install and installed veri
 3,211,026 bytes, SHA-256 `e589a098d8dc47a8b43526a69abd321b416a0408169a24d20897e82d6db3e96a`,
 20 emitted refs and 13 prerequisites, all on current upstream. It contains `programme` and both new
 branches at `00c46af382`; fork comparison remains exact-head only.
+
+Launched **AL §3.1.1** as Ultramath `smxzdoppv`: two `moonshotai/kimi-k3.1-pro` members at maximum
+reasoning effort, 400 model steps per member and a 720-minute deadline. Both start at `00c46af382`.
+A uses the explicit inverse-pair inserter and joint-equifier transport; B uses the same required
+construction with an independent top-level generator. Both must prove the actual equivalence to
+CategoricalPullback, componentwise presentability and both projection-colimit results, with an
+ordinary consumer, actual `long_lines.py` and scoped lint. At launch there are zero accepted
+solutions and no coordinator replay, full verifier or external result.
