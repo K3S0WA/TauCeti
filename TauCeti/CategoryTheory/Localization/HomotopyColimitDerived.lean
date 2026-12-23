@@ -106,7 +106,7 @@ lemma bijective_homotopyColimitMap_iff_bijective_comp_derivedColimitComparison
 colimit is an isomorphism. The compatibility hypothesis is the unit equation of
 `Adjunction.derived`, with `homotopyConstFac.inv` as the right-derived comparison. -/
 theorem isHomotopyColimitCocone_iff_isIso_derivedColimitComparison
-    [Lcolim.IsLeftDerivedFunctor α (W.functorCategory J)] {F : J ⥤ C} (c : Cocone F)
+    {F : J ⥤ C} (c : Cocone F)
     (hunit : ∀ G : J ⥤ C, adj.unit.app (LJ.obj G) ≫
         (homotopyConst W L LJ).map (α.app G) =
       LJ.map ((colimConstAdj (J := J) (C := C)).unit.app G) ≫
