@@ -5817,3 +5817,25 @@ SHA-256 `5671e5b8375125536941467b6c8e420d7e2fb68daa56511703b0f89b0f1a2c45`, 30 r
 prerequisites, containing the integrated programme head and both accepted alternatives.
 `QUEUE.md` records A integrated and B accepted as an alternative. MC §2.2.2 preflight follows.
 Disk: 41 GiB free.
+
+## MC §2.2.2 allocated and launched — 2026-12-23T07:58:53Z
+
+`checks/next-mc-2.2.2/PREFLIGHT.md` records all three closure cases for composable Quillen
+adjunctions, including both cancellation directions, and the identity clause between two explicit
+model-structure terms with the same weak equivalences. A composition-only theorem is insufficient.
+The identity clause follows from the direct adjunct criterion; composition can use accepted
+`isLeftDerivedFunctor_totalLeftDerived_comp_of_preserves` plus derived-functor uniqueness.
+
+Fresh searches found no two-out-of-three or `isQuillenEquivalence comp` PR and no Quillen-
+equivalence Intention. Other hits are the already reviewed specific simplicial-action and
+infinity-operad results; related #7256 does not explicitly list §2.2.2, so the target is unclaimed.
+Raw evidence is in `checks/next-mc-2.2.2/api/`.
+
+Allocated `pr/quillen-equivalence-closure` and `al/quillen-equivalence-closure` at `82babaada0`
+with shared rc2 packages. A uses canonical total-derived composition and uniqueness; B takes an
+independent restricted-localizer/replacement route. Both must prove all three closure cases and
+the explicit identity clause with a concrete consumer.
+
+Launched **MC §2.2.2** as Ultramath `smxzucjwc`: two `moonshotai/kimi-k3.1-pro` members at maximum
+reasoning effort, 400 model steps per member and a 720-minute deadline. At launch there are zero
+accepted solutions and no coordinator replay, full verifier or external result. Disk: 39 GiB free.
