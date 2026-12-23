@@ -47,10 +47,9 @@ lemma identity_V (X : K) : (identity X).V = X :=
 lemma identity_str (X : K) : (identity X).str = 𝟙 X :=
   rfl
 
-/-- Endofunctor coalgebras have the chain colimits preserved by the endofunctor. -/
+/-- Endofunctor coalgebras have every chain colimit existing in the base category. -/
 instance hasColimitsOfShape_coalgebra (lam : Cardinal.{w})
-    [HasColimitsOfShape lam.ord.ToType K] [PreservesColimitsOfShape lam.ord.ToType T] :
-    HasColimitsOfShape lam.ord.ToType (Coalgebra T) := by
+    [HasColimitsOfShape lam.ord.ToType K] : HasColimitsOfShape lam.ord.ToType (Coalgebra T) := by
   let _ : (toInserter T).IsEquivalence := (inserterEquivalence T).isEquivalence_functor
   exact Adjunction.hasColimitsOfShape_of_equivalence (toInserter T)
 
@@ -77,16 +76,14 @@ theorem isCardinalPresentable_coalgebra_iff (κ lam : Cardinal.{w}) [Fact κ.IsR
 
 /-- The endofunctor-coalgebra forgetful functor preserves `κ`-filtered colimits. -/
 instance forget_isCardinalAccessible (κ : Cardinal.{w}) [Fact κ.IsRegular]
-    [HasCardinalFilteredColimits K κ] [T.IsCardinalAccessible κ] :
-    (forget T).IsCardinalAccessible κ := by
+    [HasCardinalFilteredColimits K κ] : (forget T).IsCardinalAccessible κ := by
   let _ : (toInserter T).IsEquivalence := (inserterEquivalence T).isEquivalence_functor
   rw [← toInserter_comp_proj]
   infer_instance
 
 /-- The endofunctor-coalgebra forgetful functor preserves the required chain colimits. -/
 instance forget_preservesColimitsOfShape_ord (lam : Cardinal.{w})
-    [HasColimitsOfShape lam.ord.ToType K] [PreservesColimitsOfShape lam.ord.ToType T] :
-    PreservesColimitsOfShape lam.ord.ToType (forget T) := by
+    [HasColimitsOfShape lam.ord.ToType K] : PreservesColimitsOfShape lam.ord.ToType (forget T) := by
   let _ : (toInserter T).IsEquivalence := (inserterEquivalence T).isEquivalence_functor
   rw [← toInserter_comp_proj]
   infer_instance
@@ -94,17 +91,15 @@ instance forget_preservesColimitsOfShape_ord (lam : Cardinal.{w})
 /-- The canonical comparison of an underlying object of a chain colimit with the underlying
 colimit. This is a downstream consumer of forgetful chain-colimit preservation. -/
 noncomputable def forgetColimitIso (lam : Cardinal.{w})
-    [HasColimitsOfShape lam.ord.ToType K] [PreservesColimitsOfShape lam.ord.ToType T]
-    (D : lam.ord.ToType ⥤ Coalgebra T) :
+    [HasColimitsOfShape lam.ord.ToType K] (D : lam.ord.ToType ⥤ Coalgebra T) :
     (forget T).obj (colimit D) ≅ colimit (D ⋙ forget T) :=
   preservesColimitIso (forget T) D
 
 @[simp]
-lemma forget_map_ι_comp_forgetColimitIso_hom (lam : Cardinal.{w})
-    [HasColimitsOfShape lam.ord.ToType K] [PreservesColimitsOfShape lam.ord.ToType T]
-    (D : lam.ord.ToType ⥤ Coalgebra T) (j : lam.ord.ToType) :
-    (forget T).map (colimit.ι D j) ≫ (forgetColimitIso T lam D).hom =
-      colimit.ι (D ⋙ forget T) j :=
+lemma underlying_ι_comp_forgetColimitIso_hom (lam : Cardinal.{w})
+    [HasColimitsOfShape lam.ord.ToType K] (D : lam.ord.ToType ⥤ Coalgebra T)
+    (j : lam.ord.ToType) :
+    (colimit.ι D j).f ≫ (forgetColimitIso T lam D).hom = colimit.ι (D ⋙ forget T) j :=
   ι_preservesColimitIso_hom (forget T) D j
 
 section Nonvacuity
@@ -131,9 +126,9 @@ namespace CopointedEndofunctor.Coalgebra
 
 variable (L : K ⥤ K) (ε : L ⟶ 𝟭 K)
 
-/-- Copointed-endofunctor coalgebras have the chain colimits preserved by the endofunctor. -/
+/-- Copointed-endofunctor coalgebras have every chain colimit existing in the base category. -/
 instance hasColimitsOfShape_coalgebra (lam : Cardinal.{w})
-    [HasColimitsOfShape lam.ord.ToType K] [PreservesColimitsOfShape lam.ord.ToType L] :
+    [HasColimitsOfShape lam.ord.ToType K] :
     HasColimitsOfShape lam.ord.ToType (CopointedEndofunctor.Coalgebra L ε) := by
   let _ : (toCounitEquifier L ε).IsEquivalence :=
     (counitEquifierEquivalence L ε).isEquivalence_functor
@@ -180,8 +175,7 @@ theorem isCardinalPresentable_coalgebra_iff (κ lam : Cardinal.{w}) [Fact κ.IsR
 
 /-- The copointed-coalgebra forgetful functor preserves `κ`-filtered colimits. -/
 instance forget_isCardinalAccessible (κ : Cardinal.{w}) [Fact κ.IsRegular]
-    [HasCardinalFilteredColimits K κ] [L.IsCardinalAccessible κ] :
-    (forget L ε).IsCardinalAccessible κ := by
+    [HasCardinalFilteredColimits K κ] : (forget L ε).IsCardinalAccessible κ := by
   let _ : (toCounitEquifier L ε).IsEquivalence :=
     (counitEquifierEquivalence L ε).isEquivalence_functor
   let _ : (counitEquifier L ε).ι.IsCardinalAccessible κ := by
@@ -196,7 +190,7 @@ instance forget_isCardinalAccessible (κ : Cardinal.{w}) [Fact κ.IsRegular]
 
 /-- The copointed-coalgebra forgetful functor preserves the required chain colimits. -/
 instance forget_preservesColimitsOfShape_ord (lam : Cardinal.{w})
-    [HasColimitsOfShape lam.ord.ToType K] [PreservesColimitsOfShape lam.ord.ToType L] :
+    [HasColimitsOfShape lam.ord.ToType K] :
     PreservesColimitsOfShape lam.ord.ToType (forget L ε) := by
   let _ : (toCounitEquifier L ε).IsEquivalence :=
     (counitEquifierEquivalence L ε).isEquivalence_functor
@@ -311,9 +305,9 @@ instance forget_isCardinalAccessible (κ : Cardinal.{w}) [Fact κ.IsRegular]
     have := HasCardinalFilteredColimits.hasColimitsOfShape K κ J
     infer_instance
 
-/-- The comonad-coalgebra forgetful functor preserves every chain colimit existing in the base. -/
-instance forget_preservesColimitsOfShape_ord (lam : Cardinal.{w})
-    [HasColimitsOfShape lam.ord.ToType K] : PreservesColimitsOfShape lam.ord.ToType T.forget := by
+/-- The comonad-coalgebra forgetful functor preserves every chain colimit. -/
+instance forget_preservesColimitsOfShape_ord (lam : Cardinal.{w}) :
+    PreservesColimitsOfShape lam.ord.ToType T.forget := by
   infer_instance
 
 section Nonvacuity
