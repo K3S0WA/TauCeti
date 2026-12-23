@@ -25,6 +25,9 @@ from `Pi`; no target functor is assumed to preserve presentable objects.
 
 * `CategoryTheory.JointEquifierAccessible.jointEquifier_eq_equifier_pi'`: the packed
   identification.
+* `CategoryTheory.JointEquifierAccessible.hasColimitsOfShape_jointEquifier` and
+  `CategoryTheory.JointEquifierAccessible.jointEquifier_ι_preservesColimitsOfShape`: existence
+  and inclusion preservation for every suitable colimit shape.
 * `CategoryTheory.JointEquifierAccessible.isCardinalAccessibleCategory_jointEquifier`:
   accessibility.
 * `CategoryTheory.JointEquifierAccessible.isCardinalPresentable_jointEquifier_iff`:
@@ -60,6 +63,23 @@ lemma jointEquifier_eq_equifier_pi' (φ ψ : ∀ i, F i ⟶ G i) :
     exact mem_equifier _ _ (funext (app_eq_of_mem_jointEquifier hX))
   · intro X hX
     exact mem_jointEquifier _ _ (fun i => congrFun (eq_of_mem_equifier hX) i)
+
+/-- A joint equifier has every colimit shape preserved by all its source functors. -/
+instance hasColimitsOfShape_jointEquifier (J : Type*) [Category* J] [HasColimitsOfShape J K]
+    (φ ψ : ∀ i, F i ⟶ G i) [∀ i, PreservesColimitsOfShape J (F i)] :
+    HasColimitsOfShape J (jointEquifier φ ψ).FullSubcategory := by
+  let _ := Functor.preservesColimitsOfShape_pi' F J
+  rw [jointEquifier_eq_equifier_pi']
+  infer_instance
+
+/-- The inclusion of a joint equifier preserves every colimit shape preserved by its sources. -/
+instance jointEquifier_ι_preservesColimitsOfShape (J : Type*) [Category* J]
+    [HasColimitsOfShape J K] (φ ψ : ∀ i, F i ⟶ G i)
+    [∀ i, PreservesColimitsOfShape J (F i)] :
+    PreservesColimitsOfShape J (jointEquifier φ ψ).ι := by
+  let _ := Functor.preservesColimitsOfShape_pi' F J
+  rw [jointEquifier_eq_equifier_pi']
+  infer_instance
 
 /-- Under the `(κ, lam)` hypotheses, a joint equifier of fewer than `κ` pairs is `κ`-accessible
 if every source functor preserves `κ`-presentable objects. -/
