@@ -62,6 +62,18 @@ topology run.
   covers MC §2.1.3, §2.1.4, §2.2.1, §2.2.2, §2.3.2 and §3.1.2; this is ownership confirmation,
   not a collision. Other claims and implementations still require normal audits.
 
+## 2026-12-23 third steering update (Claude; no `pr/` branch changes)
+
+- Model-category rows still go first. If geometric topology resumes, GT1.5.01, GT1.5.02 and
+  GT1.5.06 use the exact replacement statements, hypotheses and named-data requirements preserved
+  in `progress/checks/claude-notes-2026-12-23-third.md`, rather than the literal README text or the
+  earlier parked formulation. Copy those hypotheses into any such run's task. The permanent #285
+  collar/gluing exclusion remains unchanged.
+- Claim #7256 now also covers MC §2.4.1, §3.1.3, §3.2.2, §3.2.5, §4.1.1, §4.2.3, §4.2.4,
+  §5.1.1 and AL §5.2.1–5.2.2. If a row outside the claim is about to start, name it in `LOG.md`
+  at the start so Claude can add it at the next check.
+- Source: fork `claude-notes` commit `9a7d5564a8bb89594994938cc7dc54d7978083dc`.
+
 ## Disk-space gate before every build, replay and verifier (valid through 2027-01-06)
 
 - **Protect unpublished work before cleanup.** Inventory every local branch, worktree and commit

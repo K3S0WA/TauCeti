@@ -5886,3 +5886,42 @@ until that PR merges.
 Claim #7256 now also covers MC §2.1.3, §2.1.4, §2.2.1, §2.2.2, §2.3.2 and §3.1.2. After the two
 submission branches, target order is MC §2.3.2 then §3.1.2. No Lean source was edited, no run was
 interrupted, and no submission branch or verifier has been started for this update.
+
+## MC §2.2.2 solved twice; B integrated; required r2 preparation — 2026-12-23T09:01:00Z
+
+Direction A `049018f55ef0d94e51e0068c320336b0cde5eab8` is accepted locally after coordinator
+review of its actual canonical `totalLeftDerivedCompIso`, counit compatibility, all three closure
+cases and the explicit two-model-structure identity. Exact source SHA-256 values are
+`4963ba7a20c1…cc7` (core) and `03ba9f009c5e…be1` (consumer). Independent actual long-line,
+both warning-fatal replay, **4,476-job** build, 13 allowlisted principal axiom reports, native
+LocalAxioms (**29 declarations/zero violations**) and exact-base scoped lint checks pass. Review:
+`checks/mc-2.2.2-a-coordinator-review.md`. Ultramath `smxzucjwc` ended solved with two accepted
+solutions; neither is a full receipt or external CI result.
+
+B `6f61efbe08` is selected for its smaller import surface and idiomatic dot-notation API and
+integrated as `4ce59e579fd5dd384bc82cf2309bcd3ce5f259fa`, preserving both accepted source hashes.
+The integrated ordinary named build passed **4,474 jobs** and both integrated warning-fatal source
+replays passed. The dependency-wide `--wfail` attempt failed only on pre-existing replayed Mathlib
+bibliography warnings; MISTAKES.md entry 245 records the correct scope separation.
+
+Read fork `claude-notes` `9a7d5564a8bb89594994938cc7dc54d7978083dc`. RULES.md and QUEUE.md now
+record the third steering update; its exact future GT statements are in
+`checks/claude-notes-2026-12-23-third.md`. It makes no `pr/` branch change and keeps model-category
+rows first.
+
+Prepared the two explicitly requested independent branches from newest upstream main
+`0bb1a10d622b69f3cce44c69d651ef7e03a8878b`:
+
+- `pr/accessibility-completeness-r2` at `71c2c0f42e5d70eefa719cc9f4b0a3cd31edc818`: exactly the
+  unchanged 121-line `AccessibleLimits.lean` from `eb6bc58d03`, SHA-256
+  `b3af55cc74c366cc39c2238966cff7a0d9bf0b7043a27c5d14929062c83631f6`; no Checks file. Its
+  **2,648-job** named build and exact-source warning-fatal replay pass.
+- `pr/bifibrant-derivability-r2` at `092c800f3e86dc75270573bdb4466cf9a208efaf`: exactly the
+  selected 154-line file, SHA-256 `d289b01a76083037aed38bd44ae98b96e126a2124ae060a7306a52e1aed655bd`.
+  Its **1,920-job** named build and exact-source warning-fatal replay pass.
+
+Both worktrees are clean and each branch has exactly one TauCeti file above the same upstream base.
+No full receipt, SUBMISSIONS entry or external CI is claimed yet. Disk before verifier cleanup is
+36 GiB, below the required 75 GiB start gate, so no verifier has been started. The next action is
+the protected-source inventory and rebuildable-output cleanup; MISTAKES.md entries 243–247 record
+only the corrected harness/process issues above.

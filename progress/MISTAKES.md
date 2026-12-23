@@ -1411,3 +1411,26 @@ Updated: 2026-12-22T09:10:00Z
     independent review took about four minutes and passed, but `background: true` was omitted.
     Kind: tooling/workflow. Rules 16/19: inspect the actual invocation and obtain a background job
     id for multi-minute reviews; this was not a candidate or Lean failure.
+243. **The Direction A coordinator logs were initially copied under generic filenames.** `git status`
+    caught only new untracked files before any commit; all were renamed with the
+    `mc-2.2.2-a-coordinator-` prefix and no prior evidence was overwritten. Kind: process/record
+    hygiene. Rule 19: use target-qualified evidence paths at the write, not after inspecting status.
+244. **The first r2 shared-package symlink omitted the new worktree's `.lake` directory.** `ln`
+    failed before either link was made; creating both directories fixed the setup without touching
+    source or running Lean. Kind: tooling/setup. Rules 16/19: create and verify the parent before
+    linking caches, and classify this as setup rather than a proof failure.
+245. **The integrated closure build used dependency-wide `--wfail` in the programme checkout.**
+    Both target modules compiled, but the overall command failed on pre-existing Mathlib
+    bibliography warnings replayed from dependencies. The established ordinary named build passed
+    4,474 jobs and both changed sources separately passed warning-fatal replay. Kind:
+    tooling/verification scope. Rules 16/19: keep dependency-wide warning failure separate from
+    the changed-source warning gate and do not attribute it to the candidate.
+246. **A broad disk-usage inventory exceeded its foreground timeout.** The follow-up background
+    inventory completed and located the old-pin outputs; no cleanup was based on the partial scan.
+    Kind: tooling/workflow. Rule 19: run filesystem-wide measurements in the background and use
+    only completed inventories for cleanup decisions.
+247. **One stdin stream was incorrectly supplied to two consecutive append commands.** The first
+    `cat` consumed the combined record, putting the intended LOG section in MISTAKES.md and leaving
+    LOG.md unchanged. Readback caught it; the block was moved verbatim and entry 247 was added.
+    Kind: process/record integrity. Rule 19: use one output per stdin stream and read both targets
+    back before committing records.

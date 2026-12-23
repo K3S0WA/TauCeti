@@ -1,0 +1,7 @@
+2026-12-23T08:54:39Z
+## pr/quillen-equivalence-closure
+049018f55ef0d94e51e0068c320336b0cde5eab8
+4963ba7a20c14c4a4a626f8e3650c1b987685d3a372ecadc1f18a0ee653f3cc7  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-equivalence-closure/TauCeti/AlgebraicTopology/ModelCategory/QuillenEquivalenceClosure.lean
+03ba9f009c5e8dbf0bf147a495667bff5f1d8e105494f6501e343d5260f6dbe1  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-equivalence-closure/TauCeti/AlgebraicTopology/ModelCategory/QuillenEquivalenceClosureConsumer.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  207G   39G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
