@@ -6236,3 +6236,14 @@ with shared rc2 packages. A uses canonical Quillen total derived functors/adjunc
 independent derived-functor-uniqueness/universal-property assembly. Both must prove both parts
 and supply a meaningful consumer. Preflight: `checks/next-mc-3.1.4/PREFLIGHT.md`. Disk after
 allocation: 61 GiB free. Launch follows with zero accepted solutions.
+
+## MC §3.1.4 launched — 2026-12-23T14:13:00Z
+
+Stopped two accidentally default-sized starts (`smy07iexb`, `smy07jw2a`, both 8 members/100
+steps) immediately without using any findings; MISTAKES.md entry 266 records the configuration
+error. The actual run is `smy07lf68`: two `moonshotai/kimi-k3.1-pro` members at maximum
+reasoning, **400 steps per member and 720 minutes**, confirmed in the response. A uses canonical
+Quillen total derived functors/adjunction; B uses independent derived-functor uniqueness and the
+universal homotopy-colimit property. Both must establish the §3.1.3 hypothesis and the some/every
+cofibrant-resolution criterion with a meaningful consumer. There are zero accepted submissions
+and no coordinator replay. `QUEUE.md` records the actual run.

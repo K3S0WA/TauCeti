@@ -1517,3 +1517,8 @@ Updated: 2026-12-22T09:10:00Z
     three minutes and passed, but omitted `background: true`. Kind: tooling/workflow. Rule 19:
     obtain an actual background job id for multi-minute coordinator checks; this was not a
     candidate failure.
+266. **Two MC §3.1.4 starts again used platform defaults.** `smy07iexb` and `smy07jw2a`
+    returned 8 members/100 steps after the limit fields were omitted and were stopped unused.
+    The corrected `smy07lf68` response confirms 2 members/400 steps/720 minutes. Kind:
+    process/configuration. Rule 16: inspect every start call and response for the programme limits
+    before announcing the run.
