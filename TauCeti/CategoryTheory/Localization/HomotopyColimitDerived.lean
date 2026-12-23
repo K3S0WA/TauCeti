@@ -126,4 +126,17 @@ theorem isHomotopyColimitCocone_iff_isIso_derivedColimitComparison
       W L LJ Lcolim α adj c hunit Y).2
     exact (isIso_iff_coyoneda_map_bijective _).1 hq Y
 
+/-- The roadmap-strength characterization, retaining the left-derived universal-property premise
+for the derived-colimit pair. -/
+theorem _isHomotopyColimitCocone_iff_isIso_derivedColimitComparison
+    [Lcolim.IsLeftDerivedFunctor α (W.functorCategory J)] {F : J ⥤ C} (c : Cocone F)
+    (hunit : ∀ G : J ⥤ C, adj.unit.app (LJ.obj G) ≫
+        (homotopyConst W L LJ).map (α.app G) =
+      LJ.map ((colimConstAdj (J := J) (C := C)).unit.app G) ≫
+        (homotopyConstFac W L LJ).inv.app (colimit G)) :
+    IsHomotopyColimitCocone W L LJ c ↔
+      IsIso (α.app F ≫ L.map (colimit.desc F c)) :=
+  isHomotopyColimitCocone_iff_isIso_derivedColimitComparison
+    W L LJ Lcolim α adj c hunit
+
 end CategoryTheory.Localization

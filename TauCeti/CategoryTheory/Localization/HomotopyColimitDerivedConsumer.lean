@@ -95,7 +95,7 @@ theorem derivedColimit_unit_compatibility (F : J ⥤ Type) :
 theorem isHomotopyColimitCocone_iff {F : J ⥤ Type} (c : Cocone F) :
     IsHomotopyColimitCocone W L LJ c ↔
       IsIso ((derivedColimitCounit J).app F ≫ (L).map (colimit.desc F c)) :=
-  isHomotopyColimitCocone_iff_isIso_derivedColimitComparison W L LJ
+  _isHomotopyColimitCocone_iff_isIso_derivedColimitComparison W L LJ
     (derivedColimit J) (derivedColimitCounit J) (derivedColimitAdjunction J) c
     (derivedColimit_unit_compatibility J)
 
