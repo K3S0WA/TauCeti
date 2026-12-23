@@ -1573,3 +1573,9 @@ Updated: 2026-12-22T09:10:00Z
     minutes and passed all checks, but `background: true` was omitted. Kind: tooling/workflow.
     Rule 19: multi-minute coordinator reviews require an actual background job id; this was not
     a candidate failure.
+277. **The MC §2.4.1 replay again mixed a harness scope issue with foreground execution.** The
+    first long-line call incorrectly included the auxiliary `#check` file, then the completed
+    replay and integrated build ran in the foreground because `background: true` was omitted.
+    Restricting long lines to committed sources fixed the scope issue; all checks passed. Kind:
+    tooling/workflow. Rules 16/19: keep production gates scoped and obtain background job ids for
+    multi-minute reviews; these were not candidate failures.

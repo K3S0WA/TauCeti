@@ -6546,3 +6546,20 @@ hypothesis with a meaningful consumer. Worktrees are `verify-quillen-bifunctor` 
 `verify-quillen-bifunctor-alt` on `pr/quillen-bifunctor` and `al/quillen-bifunctor`.
 Preflight: `checks/next-mc-2.4.1/PREFLIGHT.md`. No accepted submissions yet. Records and a
 safety-bundle refresh follow. Reminder `r1460907` remains active.
+
+## MC §2.4.1 A accepted and integrated; B active — 2026-12-23T21:35:45Z
+
+Accepted and integrated Direction A `a456081cd8b39e40cf26014b2d45ad4d9067e76f` as
+`2d365e3cf4d76aba7d21545c2351ec41df570e04`. The complete left-Quillen-bifunctor class, both
+fixed-variable instances, exact §1.3.1 Brown pair, canonical derived bifunctor and initial-valued
+consumer are proved. Coordinator replay passed the named build, both source/public warning-fatal
+replays, **15** allowed axiom reports and both instance syntheses, native LocalAxioms (**30
+declarations/zero violations**), focused module-system checking, exact-base lint (**30
+declarations/13 linters/no findings**) and Q5 (maximum 20). Integrated build and all replays also
+passed. Review: `checks/mc-2.4.1-a-coordinator-review.md` and
+`checks/mc-2.4.1-integrated-review.md`.
+
+Direction B remains active on its independent lifting-property/derived-two-variable route; no B
+report is waiting and the run has not been finished. MISTAKES.md entry 277 records the harness
+scope and foreground issues. No full verifier or external CI is claimed. The A-result backup
+refresh and milestone push follow.

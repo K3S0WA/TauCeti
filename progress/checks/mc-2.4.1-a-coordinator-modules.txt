@@ -1,0 +1,2 @@
+TauCeti.AlgebraicTopology.ModelCategory.QuillenBifunctor
+TauCeti.AlgebraicTopology.ModelCategory.QuillenBifunctorConsumer

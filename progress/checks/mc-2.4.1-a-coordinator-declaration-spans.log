@@ -1,0 +1,22 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smy0lq0nr-m1/src/TauCeti/AlgebraicTopology/ModelCategory/QuillenBifunctor.lean
+  IsLeftQuillenBifunctor: lines 45-62, span 18
+  preservesInitial_left: lines 63-69, span 7
+  preservesInitial_right: lines 70-76, span 7
+  preservesColimitsOfShape_left: lines 77-81, span 5
+  preservesColimitsOfShape_right: lines 82-86, span 5
+  isLeftQuillen_obj: lines 87-104, span 18
+  isLeftQuillen_flip_obj: lines 105-123, span 19
+  brown_hypotheses: lines 124-143, span 20
+  totalLeftDerived₂: lines 144-155, span 12
+  totalLeftDerivedCounit₂: lines 156-169, span 14
+  isLeftDerivedFunctor₂_totalLeftDerived₂: lines 170-187, span 18
+  hasLeftDerivedFunctor₂: lines 188-197, span 10
+  declarations: 12; maximum span: 20
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smy0lq0nr-m1/src/TauCeti/AlgebraicTopology/ModelCategory/QuillenBifunctorConsumer.lean
+  constantInitial: lines 38-41, span 4
+  isInitialConstantInitialPushoutObjObjPt: lines 42-52, span 11
+  isIso_constantInitial_pushoutObjObjι: lines 53-63, span 11
+  without: lines 64-64, span 1
+  isLeftQuillenBifunctor_constantInitial: lines 65-80, span 16
+  isLeftDerivedFunctor₂_totalLeftDerived₂_constantInitial: lines 81-96, span 16
+  declarations: 6; maximum span: 16

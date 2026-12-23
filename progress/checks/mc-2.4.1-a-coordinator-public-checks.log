@@ -1,0 +1,178 @@
+@IsLeftQuillenBifunctor : {C₁ : Type u_4} →
+  [inst : Category.{u_1, u_4} C₁] →
+    [ModelCategory C₁] →
+      {C₂ : Type u_5} →
+        [inst_2 : Category.{u_2, u_5} C₂] →
+          [ModelCategory C₂] →
+            {C₃ : Type u_6} → [inst_4 : Category.{u_3, u_6} C₃] → [ModelCategory C₃] → C₁ ⥤ C₂ ⥤ C₃ → Prop
+@IsLeftQuillenBifunctor.preservesInitial_left : ∀ {C₁ : Type u_4} [inst : Category.{u_1, u_4} C₁]
+  [inst_1 : ModelCategory C₁] {C₂ : Type u_5} [inst_2 : Category.{u_2, u_5} C₂] [inst_3 : ModelCategory C₂]
+  {C₃ : Type u_6} [inst_4 : Category.{u_3, u_6} C₃] [inst_5 : ModelCategory C₃] (F : C₁ ⥤ C₂ ⥤ C₃)
+  [IsLeftQuillenBifunctor F] (Y : C₂), PreservesColimit (Functor.empty C₁) (F.flip.obj Y)
+@IsLeftQuillenBifunctor.preservesInitial_right : ∀ {C₁ : Type u_4} [inst : Category.{u_1, u_4} C₁]
+  [inst_1 : ModelCategory C₁] {C₂ : Type u_5} [inst_2 : Category.{u_2, u_5} C₂] [inst_3 : ModelCategory C₂]
+  {C₃ : Type u_6} [inst_4 : Category.{u_3, u_6} C₃] [inst_5 : ModelCategory C₃] (F : C₁ ⥤ C₂ ⥤ C₃)
+  [IsLeftQuillenBifunctor F] (X : C₁), PreservesColimit (Functor.empty C₂) (F.obj X)
+@IsLeftQuillenBifunctor.preservesColimitsOfShape_left : ∀ {C₁ : Type u_4} [inst : Category.{u_1, u_4} C₁]
+  [inst_1 : ModelCategory C₁] {C₂ : Type u_5} [inst_2 : Category.{u_2, u_5} C₂] [inst_3 : ModelCategory C₂]
+  {C₃ : Type u_6} [inst_4 : Category.{u_3, u_6} C₃] [inst_5 : ModelCategory C₃] (F : C₁ ⥤ C₂ ⥤ C₃)
+  [IsLeftQuillenBifunctor F] (Y : C₂), PreservesColimitsOfShape (Discrete PEmpty.{1}) (F.flip.obj Y)
+@IsLeftQuillenBifunctor.preservesColimitsOfShape_right : ∀ {C₁ : Type u_4} [inst : Category.{u_1, u_4} C₁]
+  [inst_1 : ModelCategory C₁] {C₂ : Type u_5} [inst_2 : Category.{u_2, u_5} C₂] [inst_3 : ModelCategory C₂]
+  {C₃ : Type u_6} [inst_4 : Category.{u_3, u_6} C₃] [inst_5 : ModelCategory C₃] (F : C₁ ⥤ C₂ ⥤ C₃)
+  [IsLeftQuillenBifunctor F] (X : C₁), PreservesColimitsOfShape (Discrete PEmpty.{1}) (F.obj X)
+@IsLeftQuillenBifunctor.isLeftQuillen_obj : ∀ {C₁ : Type u_4} [inst : Category.{u_1, u_4} C₁]
+  [inst_1 : ModelCategory C₁] {C₂ : Type u_5} [inst_2 : Category.{u_2, u_5} C₂] [inst_3 : ModelCategory C₂]
+  {C₃ : Type u_6} [inst_4 : Category.{u_3, u_6} C₃] [inst_5 : ModelCategory C₃] (F : C₁ ⥤ C₂ ⥤ C₃)
+  [IsLeftQuillenBifunctor F] (X : C₁) [IsCofibrant X], IsLeftQuillen (F.obj X)
+@IsLeftQuillenBifunctor.isLeftQuillen_flip_obj : ∀ {C₁ : Type u_4} [inst : Category.{u_1, u_4} C₁]
+  [inst_1 : ModelCategory C₁] {C₂ : Type u_5} [inst_2 : Category.{u_2, u_5} C₂] [inst_3 : ModelCategory C₂]
+  {C₃ : Type u_6} [inst_4 : Category.{u_3, u_6} C₃] [inst_5 : ModelCategory C₃] (F : C₁ ⥤ C₂ ⥤ C₃)
+  [IsLeftQuillenBifunctor F] (Y : C₂) [IsCofibrant Y], IsLeftQuillen (F.flip.obj Y)
+@IsLeftQuillenBifunctor.brown_hypotheses : ∀ {C₁ : Type u_4} [inst : Category.{u_1, u_4} C₁] [inst_1 : ModelCategory C₁]
+  {C₂ : Type u_5} [inst_2 : Category.{u_2, u_5} C₂] [inst_3 : ModelCategory C₂] {C₃ : Type u_6}
+  [inst_4 : Category.{u_3, u_6} C₃] [inst_5 : ModelCategory C₃] (F : C₁ ⥤ C₂ ⥤ C₃) [IsLeftQuillenBifunctor F],
+  (∀ (X : C₁),
+      IsCofibrant X →
+        ∀ ⦃K L : C₂⦄ (j : K ⟶ L),
+          IsCofibrant K → IsCofibrant L → Cofibration j → WeakEquivalence j → weakEquivalences C₃ ((F.obj X).map j)) ∧
+    ∀ (Y : C₂),
+      IsCofibrant Y →
+        ∀ ⦃K L : C₁⦄ (i : K ⟶ L),
+          IsCofibrant K → IsCofibrant L → Cofibration i → WeakEquivalence i → weakEquivalences C₃ ((F.flip.obj Y).map i)
+@IsLeftQuillenBifunctor.totalLeftDerived₂ : {C₁ : Type u_7} →
+  [inst : Category.{u_1, u_7} C₁] →
+    [inst_1 : ModelCategory C₁] →
+      {C₂ : Type u_8} →
+        [inst_2 : Category.{u_2, u_8} C₂] →
+          [inst_3 : ModelCategory C₂] →
+            {C₃ : Type u_9} →
+              [inst_4 : Category.{u_3, u_9} C₃] →
+                [inst_5 : ModelCategory C₃] →
+                  (F : C₁ ⥤ C₂ ⥤ C₃) →
+                    [IsLeftQuillenBifunctor F] →
+                      {H : Type u_10} →
+                        [inst_7 : Category.{u_4, u_10} H] →
+                          (L : C₃ ⥤ H) →
+                            [L.IsLocalization (weakEquivalences C₃)] →
+                              {D₁ : Type u_11} →
+                                [inst_9 : Category.{u_5, u_11} D₁] →
+                                  (L₁ : C₁ ⥤ D₁) →
+                                    [L₁.IsLocalization (weakEquivalences C₁)] →
+                                      {D₂ : Type u_12} →
+                                        [inst : Category.{u_6, u_12} D₂] →
+                                          (L₂ : C₂ ⥤ D₂) → [L₂.IsLocalization (weakEquivalences C₂)] → D₁ ⥤ D₂ ⥤ H
+@IsLeftQuillenBifunctor.totalLeftDerivedCounit₂ : {C₁ : Type u_7} →
+  [inst : Category.{u_1, u_7} C₁] →
+    [inst_1 : ModelCategory C₁] →
+      {C₂ : Type u_8} →
+        [inst_2 : Category.{u_2, u_8} C₂] →
+          [inst_3 : ModelCategory C₂] →
+            {C₃ : Type u_9} →
+              [inst_4 : Category.{u_3, u_9} C₃] →
+                [inst_5 : ModelCategory C₃] →
+                  (F : C₁ ⥤ C₂ ⥤ C₃) →
+                    [inst_6 : IsLeftQuillenBifunctor F] →
+                      {H : Type u_10} →
+                        [inst_7 : Category.{u_4, u_10} H] →
+                          (L : C₃ ⥤ H) →
+                            [inst_8 : L.IsLocalization (weakEquivalences C₃)] →
+                              {D₁ : Type u_11} →
+                                [inst_9 : Category.{u_5, u_11} D₁] →
+                                  (L₁ : C₁ ⥤ D₁) →
+                                    [inst_10 : L₁.IsLocalization (weakEquivalences C₁)] →
+                                      {D₂ : Type u_12} →
+                                        [inst_11 : Category.{u_6, u_12} D₂] →
+                                          (L₂ : C₂ ⥤ D₂) →
+                                            [inst_12 : L₂.IsLocalization (weakEquivalences C₂)] →
+                                              (((Functor.whiskeringLeft₂ H).obj L₁).obj L₂).obj
+                                                  (IsLeftQuillenBifunctor.totalLeftDerived₂ F L L₁ L₂) ⟶
+                                                F ⋙ (Functor.whiskeringRight C₂ C₃ H).obj L
+@IsLeftQuillenBifunctor.isLeftDerivedFunctor₂_totalLeftDerived₂ : ∀ {C₁ : Type u_7} [inst : Category.{u_1, u_7} C₁]
+  [inst_1 : ModelCategory C₁] {C₂ : Type u_8} [inst_2 : Category.{u_2, u_8} C₂] [inst_3 : ModelCategory C₂]
+  {C₃ : Type u_9} [inst_4 : Category.{u_3, u_9} C₃] [inst_5 : ModelCategory C₃] (F : C₁ ⥤ C₂ ⥤ C₃)
+  [inst_6 : IsLeftQuillenBifunctor F] {H : Type u_10} [inst_7 : Category.{u_4, u_10} H] (L : C₃ ⥤ H)
+  [inst_8 : L.IsLocalization (weakEquivalences C₃)] {D₁ : Type u_11} [inst_9 : Category.{u_5, u_11} D₁] (L₁ : C₁ ⥤ D₁)
+  [inst_10 : L₁.IsLocalization (weakEquivalences C₁)] {D₂ : Type u_12} [inst_11 : Category.{u_6, u_12} D₂]
+  (L₂ : C₂ ⥤ D₂) [inst_12 : L₂.IsLocalization (weakEquivalences C₂)],
+  (IsLeftQuillenBifunctor.totalLeftDerived₂ F L L₁ L₂).IsLeftDerivedFunctor₂
+    (IsLeftQuillenBifunctor.totalLeftDerivedCounit₂ F L L₁ L₂) (weakEquivalences C₁) (weakEquivalences C₂)
+@IsLeftQuillenBifunctor.hasLeftDerivedFunctor₂ : ∀ {C₁ : Type u_5} [inst : Category.{u_1, u_5} C₁]
+  [inst_1 : ModelCategory C₁] {C₂ : Type u_6} [inst_2 : Category.{u_2, u_6} C₂] [inst_3 : ModelCategory C₂]
+  {C₃ : Type u_7} [inst_4 : Category.{u_3, u_7} C₃] [inst_5 : ModelCategory C₃] (F : C₁ ⥤ C₂ ⥤ C₃)
+  [IsLeftQuillenBifunctor F] {H : Type u_8} [inst_7 : Category.{u_4, u_8} H] (L : C₃ ⥤ H)
+  [L.IsLocalization (weakEquivalences C₃)],
+  (F ⋙ (Functor.whiskeringRight C₂ C₃ H).obj L).HasLeftDerivedFunctor₂ (weakEquivalences C₁) (weakEquivalences C₂)
+QuillenBifunctorConsumer.constantInitial : (C₁ : Type u_4) →
+  [inst : Category.{u_1, u_4} C₁] →
+    (C₂ : Type u_5) →
+      [inst_1 : Category.{u_2, u_5} C₂] →
+        (C₃ : Type u_6) → [inst_2 : Category.{u_3, u_6} C₃] → [HasInitial C₃] → C₁ ⥤ C₂ ⥤ C₃
+QuillenBifunctorConsumer.isInitialConstantInitialPushoutObjObjPt : (C₁ : Type u_4) →
+  [inst : Category.{u_1, u_4} C₁] →
+    (C₂ : Type u_5) →
+      [inst_1 : Category.{u_2, u_5} C₂] →
+        (C₃ : Type u_6) →
+          [inst_2 : Category.{u_3, u_6} C₃] →
+            [inst_3 : HasInitial C₃] →
+              {X₁ Y₁ : C₁} →
+                (f₁ : X₁ ⟶ Y₁) →
+                  {X₂ Y₂ : C₂} →
+                    (f₂ : X₂ ⟶ Y₂) →
+                      (sq : (QuillenBifunctorConsumer.constantInitial C₁ C₂ C₃).PushoutObjObj f₁ f₂) → IsInitial sq.pt
+QuillenBifunctorConsumer.isIso_constantInitial_pushoutObjObjι : ∀ (C₁ : Type u_4) [inst : Category.{u_1, u_4} C₁]
+  (C₂ : Type u_5) [inst_1 : Category.{u_2, u_5} C₂] (C₃ : Type u_6) [inst_2 : Category.{u_3, u_6} C₃]
+  [inst_3 : HasInitial C₃] {X₁ Y₁ : C₁} (f₁ : X₁ ⟶ Y₁) {X₂ Y₂ : C₂} (f₂ : X₂ ⟶ Y₂)
+  (sq : (QuillenBifunctorConsumer.constantInitial C₁ C₂ C₃).PushoutObjObj f₁ f₂), IsIso sq.ι
+QuillenBifunctorConsumer.isLeftQuillenBifunctor_constantInitial : ∀ (C₁ : Type u_4) [inst : Category.{u_1, u_4} C₁]
+  (C₂ : Type u_5) [inst_1 : Category.{u_2, u_5} C₂] (C₃ : Type u_6) [inst_2 : Category.{u_3, u_6} C₃]
+  [inst_3 : ModelCategory C₁] [inst_4 : ModelCategory C₂] [inst_5 : ModelCategory C₃],
+  IsLeftQuillenBifunctor (QuillenBifunctorConsumer.constantInitial C₁ C₂ C₃)
+QuillenBifunctorConsumer.isLeftDerivedFunctor₂_totalLeftDerived₂_constantInitial : ∀ (C₁ : Type u_7)
+  [inst : Category.{u_1, u_7} C₁] (C₂ : Type u_8) [inst_1 : Category.{u_2, u_8} C₂] (C₃ : Type u_9)
+  [inst_2 : Category.{u_3, u_9} C₃] [inst_3 : ModelCategory C₁] [inst_4 : ModelCategory C₂] [inst_5 : ModelCategory C₃]
+  {H : Type u_10} [inst_6 : Category.{u_4, u_10} H] (L : C₃ ⥤ H) [inst_7 : L.IsLocalization (weakEquivalences C₃)]
+  {D₁ : Type u_11} [inst_8 : Category.{u_5, u_11} D₁] (L₁ : C₁ ⥤ D₁) [inst_9 : L₁.IsLocalization (weakEquivalences C₁)]
+  {D₂ : Type u_12} [inst_10 : Category.{u_6, u_12} D₂] (L₂ : C₂ ⥤ D₂)
+  [inst_11 : L₂.IsLocalization (weakEquivalences C₂)],
+  (IsLeftQuillenBifunctor.totalLeftDerived₂ (QuillenBifunctorConsumer.constantInitial C₁ C₂ C₃) L L₁
+        L₂).IsLeftDerivedFunctor₂
+    (IsLeftQuillenBifunctor.totalLeftDerivedCounit₂ (QuillenBifunctorConsumer.constantInitial C₁ C₂ C₃) L L₁ L₂)
+    (weakEquivalences C₁) (weakEquivalences C₂)
+IsLeftQuillenBifunctor.isLeftQuillen_obj F X
+IsLeftQuillenBifunctor.isLeftQuillen_flip_obj F Y
+'HomotopicalAlgebra.IsLeftQuillenBifunctor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillenBifunctor.preservesInitial_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillenBifunctor.preservesInitial_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillenBifunctor.isLeftQuillen_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillenBifunctor.isLeftQuillen_flip_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillenBifunctor.brown_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillenBifunctor.totalLeftDerived₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillenBifunctor.totalLeftDerivedCounit₂' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillenBifunctor.isLeftDerivedFunctor₂_totalLeftDerived₂' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillenBifunctor.hasLeftDerivedFunctor₂' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenBifunctorConsumer.constantInitial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.QuillenBifunctorConsumer.isInitialConstantInitialPushoutObjObjPt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenBifunctorConsumer.isIso_constantInitial_pushoutObjObjι' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenBifunctorConsumer.isLeftQuillenBifunctor_constantInitial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenBifunctorConsumer.isLeftDerivedFunctor₂_totalLeftDerived₂_constantInitial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
