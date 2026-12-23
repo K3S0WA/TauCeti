@@ -6013,3 +6013,20 @@ homotopy-category localization route. Both must prove structure equality, not on
 helper, and run the pinned scoped checks. Disk after allocation: 72 GiB free. Launch follows;
 there are zero accepted solutions and no coordinator replay. MISTAKES.md entry 252 records a
 corrected empty-preflight harness write, not a mathematical issue.
+
+## MC §2.3.2 launched; corrected GT links applied — 2026-12-23T10:22:00Z
+
+Launched Ultramath `smxzzdbve`: two `moonshotai/kimi-k3.1-pro` members at maximum reasoning,
+400 steps per member and a 720-minute deadline. Direction A (`pr/model-structure-uniqueness`) is
+the direct cylinder/Yoneda route; Direction B (`al/model-structure-uniqueness`) is the independent
+homotopy-category localization route. Both are running with zero accepted submissions and no
+coordinator replay yet. The target remains full weak-equivalence equality and `M₁ = M₂` with an
+explicit two-model-structure consumer. `QUEUE.md` now records the live run.
+
+At Claude's later steering request, linked the corrected third note from QUEUE rows GT1.5.01,
+GT1.5.02 and GT1.5.06 without changing current model-category work. The rows now explicitly point
+to the Hirsch/Wall-checked statements and repaired proofs: smooth tubes and a vector-bundle-
+isomorphism endpoint for Theorem A; compact core and closed disc bundles inside a larger tube for
+Theorem B and the compactly supported ambient diffeotopy. Any future geometric-topology task must
+copy those full hypotheses from `checks/claude-notes-2026-12-23-third.md`. Claim #7256 covers all
+model-category rows that can start now; no new claim is needed for MC §2.3.2.
