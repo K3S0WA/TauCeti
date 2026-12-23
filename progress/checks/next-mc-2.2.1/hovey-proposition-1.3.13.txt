@@ -1,0 +1,87 @@
+    1.3.3. Quillen equivalences. Sometimes L(F, U, ϕ) is an adjoint equivalence
+of categories even when (F, U, ϕ) is not. We now investigate this question.
+
+    Definition 1.3.12. A Quillen adjunction (F, U, ϕ) : C −
+                                                          → D is called a Quillen
+equivalence if and only if, for all cofibrant X in C and fibrant Y in D, a map
+f : FX −→ Y is a weak equivalence in D if and only if ϕ(f ) : X −
+                                                                → U Y is a weak
+equivalence in C.
+
+    Proposition 1.3.13. Suppose (F, U, ϕ) : C −
+                                              → D is a Quillen adjunction. Then
+the following are equivalent:
+   (a) (F, U, ϕ) is a Quillen equivalence.
+                           η         Ur
+                       → U F X −−−F−→
+   (b) The composite X −            X
+                                      U RF X is a weak equivalence for all cofi-
+                                              F qU X        ε
+       brant X, and the composite F QU X −−−−→ F QX −      → X is a weak equivalence
+       for all fibrant X.
+   (c) L(F, U, ϕ) is an adjoint equivalence of categories.
+
+    Proof. We first show that (a)⇒(b). If (F, U, ϕ) is a Quillen equivalence and
+X is cofibrant, then ϕrF X : X −  → U RF X is a weak equivalence, adjoint to the
+weak equivalence rF X : F X −→ RF X. In terms of the unit η of ϕ, we have ϕrF X =
+U rF X ◦ η. Similarly, if X is fibrant, ε ◦ F qU X = ϕ−1 qU X is a weak equivalence
+adjoint to qU X : QU X − → U X.
+    Conversely, suppose (F, U, ϕ) satisfies (b). Given a weak equivalence f : F X −
+                                                                                  →
+                                                                     η         Uf
+Y , where X is cofibrant and Y is fibrant, ϕf is the composite X −
+                                                                 → U RX −−→ U Y .
+20                                  1. MODEL CATEGORIES
+
+
+We have a commutative diagram
+                                    η                Uf
+                           X −−−−→ U F X −−−−→ U Y
+                                                  
+                                         
+                                  U rF X y
+                                                   
+                                              U rY y
+
+                                                    U Rf
+                        X −−−−→ U RF X −−−−→ U RY
+Since f is a weak equivalence, so is Rf . Since U preserves weak equivalences
+between fibrant objects, U Rf is a weak equivalence. Thus the bottom horizontal
+composite is a weak equivalence, as is the right vertical map. It follows that the
+top horizontal composite ϕf is a weak equivalence. Similarly, if ϕf : X −
+                                                                        → U Y is a
+weak equivalence, then we have a commutative diagram
+                                    F Q(ϕf )
+                          F QX −−−−−→ F QU Y −−−−→ Y
+                                           
+                             
+                        F qX y
+                                            
+                                     F qU Y y
+
+                                        F (ϕf )             ε
+                          F X −−−−→ F U Y −−−−→ Y
+The bottom horizontal composite is f , and both the top horizontal composite and
+the left vertical map are weak equivalences, so f is a weak equivalence.
+                                                                    X q −1       U rF QX ◦η
+     To see that (b)⇔(c), note that the unit of Rϕ is the map X −−   → QX −−−−−−→
+U RF QX. Thus, by Theorem 1.2.10, the unit of Rϕ is an isomorphism if and only
+if U rF QX ◦ η is a weak equivalence for all X. But this holds if and only if U rF X ◦ η
+is a weak equivalence for all cofibrant X. The proof of this uses the fact that F
+preserves weak equivalences between cofibrant objects, the fact that U preserves
+weak equivalences between fibrant objects, and the commutative diagram
+                                η                 U rF QX
+                       QX −−−−→ U F QX −−−−−→ U RF QX
+                                                  
+                         
+                      qX y
+                                      
+                               U F qX y
+                                                    
+                                            U RF qX y
+
+                                η           X      Ur
+                        X −−−−→ U F X −−−−   → U RF X
+Dually, the counit of Rϕ is an isomorphism if and only if ε ◦ F qU X is a weak
+equivalence for all fibrant X.
+     Proposition 1.3.13 has a couple of useful corollaries.

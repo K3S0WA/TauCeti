@@ -1,0 +1,28 @@
+     We now give the most useful criterion for checking when a given Quillen adjunc-
+tion is a Quillen equivalence. Recall that a functor is said to reflect some property
+of morphisms if, given a morphism f , if F f has the property so does f .
+     Corollary 1.3.16. Suppose (F, U, ϕ) : C −  → D is a Quillen adjunction. The
+following are equivalent:
+    (a) (F, U, ϕ) is a Quillen equivalence.
+    (b) F reflects weak equivalences between cofibrant objects and, for every fibrant
+        Y , the map F QU Y −  → Y is a weak equivalence.
+    (c) U reflects weak equivalences between fibrant objects and, for every cofibrant
+        X, the map X −  → U RF X is a weak equivalence.
+     Proof. Suppose first that F is a Quillen equivalence. We have already seen in
+Proposition 1.3.13 that the map X − → U RF X is a weak equivalence for all cofibrant
+X and that the map F QU Y −     → Y is a weak equivalence for all fibrant Y . Now
+suppose f − →X −  → Y is a map between cofibrant objects such that F f is a weak
+equivalence. Then, since F preserves weak equivalences between cofibrant objects,
+F Qf is also a weak equivalence. Thus (LF )f is an isomorphism. Since LF is an
+equivalence of categories, this implies that f is an isomorphism in the homotopy
+category, and hence a weak equivalence. Thus F reflects weak equivalences between
+cofibrant objects. The dual argument implies that U reflects weak equivalences
+between fibrant objects. Thus (a) implies both (b) and (c).
+     To see that (b) implies (a), we will show that L(F, U, ϕ) is an equivalence of
+categories. The counit map (LF )(RU )X −    → X is an isomorphism by hypothesis.
+We must show that the unit map X −       → (RU )(LF )X is an isomorphism. But
+(LF )X − → (LF )(RU )(LF )X is inverse to the counit map of (LF )X, so is an
+isomorphism. Since F reflects weak equivalences between cofibrant objects, this
+implies that QX − → QU RF QX is a weak equivalence for all X. Since Q reflects
+all weak equivalencs, this implies that X − → U RF QX = (RU )(LF )X is a weak
+equivalence, as required. A similar proof shows that (c) implies (a).

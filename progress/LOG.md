@@ -5732,3 +5732,26 @@ SHA-256 `ada7f85fe8074143d86a75182b7044f4d74bd77ebed87d17415e8710338d0511`, 28 r
 prerequisites, containing the merged programme head and both accepted alternatives.
 `QUEUE.md` records A integrated and B accepted as an alternative. MC §2.2.1 preflight follows.
 Disk: 44 GiB free.
+
+## MC §2.2.1 allocated and launched — 2026-12-23T06:41:27Z
+
+`checks/next-mc-2.2.1/PREFLIGHT.md` records all four required formulations: a named localizer-
+equivalence definition, derived adjoint equivalence, Hovey's direct adjunct criterion, and the
+replacement derived unit/counit conditions. Hovey Definition 1.3.12 and Proposition 1.3.13 were
+read directly in the original PDF; the excerpt is preserved in
+`checks/next-mc-2.2.1/hovey-proposition-1.3.13.txt`. A derived-only helper is not a solution.
+
+Fresh searches found no QuillenEquivalence/localized-equivalence PR or Intention. PR #63040 is our
+basic Quillen dependency; other hits are specific simplicial-action/infinity-operad work. Related
+#7256 does not explicitly list §2.2.1, so the target is unclaimed. Raw evidence is in
+`checks/next-mc-2.2.1/api/`.
+
+Allocated `pr/quillen-equivalence` and `al/quillen-equivalence` at `a28995accc` with shared rc2
+packages. A takes the localizer/derived-equivalence and replacement route, identifying the
+localizer-induced functor with total left derived F by uniqueness. B takes an adjunct-first /
+fully-faithful-plus-essential-surjectivity route. Both must prove all four formulations and give a
+concrete identity-adjunction example applying every characterization.
+
+Launched **MC §2.2.1** as Ultramath `smxzrl0qs`: two `moonshotai/kimi-k3.1-pro` members at maximum
+reasoning effort, 400 model steps per member and a 720-minute deadline. At launch there are zero
+accepted solutions and no coordinator replay, full verifier or external result. Disk: 41 GiB free.
