@@ -54,9 +54,8 @@ omit [ModelCategory C] in
 /-- The induced map factors through the colimit map and the map defined by the cocone. -/
 lemma colimitResolutionMap_eq_comp {F F' : J ⥤ C} (τ : F' ⟶ F) (c : Cocone F) :
     colimitResolutionMap τ c = colim.map τ ≫ colimit.desc F c := by
-  apply colimit.hom_ext
-  intro j
-  simp [colimitResolutionMap]
+  rw [colimitResolutionMap_eq]
+  simpa only [colimMap_eq] using (colimit.map_desc c τ).symm
 
 namespace Quillen
 
