@@ -1,0 +1,29 @@
+'HomotopicalAlgebra.isLeftDerivedFunctor_of_weakEquivalences_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isLeftDerivedFunctor_of_modelStructure_weakEquivalences_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.modelStructureLeftDerivedUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.modelStructureLeftDerivedUnique_hom_fac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.modelStructureLeftDerivedUnique_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.existsUnique_modelStructureLeftDerived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.isIso_counits_of_isCofibrant_either' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.ModelStructureIndependenceConsumer.canonicalModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelStructureIndependenceConsumer.leftDerived' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelStructureIndependenceConsumer.counit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelStructureIndependenceConsumer.comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelStructureIndependenceConsumer.existsUnique_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelStructureIndependenceConsumer.counit_isIso_initial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

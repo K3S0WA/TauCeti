@@ -1333,3 +1333,7 @@ Updated: 2026-12-22T09:10:00Z
     so the validation remains unaccepted supporting evidence rather than a second solution. Kind:
     documentation/process. Rules 8/19: apply a documentation rejection consistently to copied
     cores and do not call an unrepaired validation branch accepted.
+226. **The repaired MC §1.2.1 replay again ran foreground after a background promise.** The full
+    independent review took about six minutes and passed, including both concrete consumers, but
+    `background: true` was omitted. Kind: tooling/workflow. Rules 16/19: check the invocation
+    itself and obtain a job id for multi-minute reviews; this was not a candidate or Lean failure.

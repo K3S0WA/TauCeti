@@ -5415,3 +5415,34 @@ uniqueness. Both require an ordinary concrete consumer with actual canonical der
 Launched **MC §1.2.1** as Ultramath `smxzjf5nx`: two `moonshotai/kimi-k3.1-pro` members at maximum
 reasoning effort, 400 model steps per member and a 720-minute deadline. At launch there are zero
 accepted solutions and no coordinator replay, full verifier or external result. Disk: 53 GiB free.
+
+## MC §1.2.1 Direction A accepted locally — 2026-12-23T03:42:05Z
+
+Accepted repaired Direction A `e0b94bd11325302204ef2deaca850c199663d414`, ending `smxzjf5nx`
+solved with one accepted solution. The 180-line core has SHA-256
+`9deec7e5783a2b078b9c86e3cf58553bf6de6647eb130186228bbcd17adaeaa3`; the 168-line consumer
+has SHA-256 `9f01929c75dde5933aed114ae5962c1055bebff4932fd80be05fa218ce0988d8`. The repair
+removed exactly the rejected four-line roadmap citation. The proof gives weak-equivalence-only
+transport, a named `leftDerivedUnique` comparison with exact counit compatibility, standalone
+uniqueness/`∃!`, and both counit isomorphisms on the disjunction of the two differently
+instantiated cofibrant predicates. Both arbitrary-`F` Brown hypotheses are retained; no Quillen
+strengthening or equality of cofibrations/fibrations appears.
+
+Independent checks passed actual `long_lines.py`, warning-fatal core and candidate consumer, the
+**4,328-job** `--wfail` two-module build, and Direction B's independent trivial-Type canonical-
+derived-pair consumer against the repaired core. All 13 principal axiom reports contain only the
+allowed three; native LocalAxioms passed **41 declarations, zero violations**. Exact-base scoped
+lint passed 40 declarations/13 environment linters and the two-module system check passed. Raw
+span maxima are 28 core, 15 candidate consumer and 43 independent Type consumer, with width at
+most 100. Review: `checks/mc-1.2.1-a-coordinator-review.md`.
+
+Direction B remains an unaccepted validation alternative after its documentation rejection and
+budget exhaustion; only its consumer was used as additional downstream evidence. The two
+documentation rejections are recorded separately. MISTAKES.md entry 226 records that the
+coordinator replay again ran foreground despite a background promise. This is local acceptance,
+not integration, full verification or external CI.
+
+The required accepted-result backup refresh passed pre-install and installed verification:
+3,379,719 bytes, SHA-256 `ec38e819a1b99d0ac159df0a4fe195275d73db8a4078debb9117fffed33d22aa`,
+22 refs and 14 prerequisites, containing A at `e0b94bd113` and B's unaccepted validation head.
+`QUEUE.md` records the outcome. Integration follows. Disk: 52 GiB free.
