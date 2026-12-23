@@ -1,0 +1,8 @@
+✔ [3/6] Built scripts.LocalTest (122ms)
+✔ [5/6] Built scripts.LocalTest:c.o (104ms)
+✔ [6/6] Built localTest:exe (240ms)
+scope: scoped: against 0bb1a10d622b69f3cce44c69d651ef7e03a8878b
+local-axioms: compiling the small native checker once for this toolchain
+local-axioms: TauCeti.CategoryTheory.Presentable.AccessibleLimits: checked 8 compiled declaration(s)
+local-axioms: checked 1 changed module(s), 8 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+module-system: all 82479 TauCeti module(s) opt into the module system.

@@ -1,0 +1,14 @@
+AL r2 verifier start 2026-12-23T09:23:22Z available_KiB=78760936
+2026-12-23T09:23:22Z available_KiB=78760932
+2026-12-23T09:24:22Z available_KiB=76499616
+2026-12-23T09:25:22Z available_KiB=51212460
+2026-12-23T09:26:22Z available_KiB=22774392
+2026-12-23T09:27:22Z available_KiB=17331480
+2026-12-23T09:28:22Z available_KiB=17321852
+2026-12-23T09:29:22Z available_KiB=16056024
+2026-12-23T09:30:22Z available_KiB=16056020
+2026-12-23T09:31:22Z available_KiB=16056032
+2026-12-23T09:32:22Z available_KiB=16056032
+2026-12-23T09:33:22Z available_KiB=16056028
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  229G   17G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

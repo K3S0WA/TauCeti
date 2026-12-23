@@ -1443,3 +1443,7 @@ Updated: 2026-12-22T09:10:00Z
     caught that entry 248 and the LOG section had both gone into LOG.md. Entry 248 was moved to
     MISTAKES.md and the LOG section retained verbatim; no proof or receipt evidence changed. Kind:
     process/record integrity. Rule 19: never chain two `cat >>` commands on one stdin stream.
+250. **The AL r2 full verifier ran in the foreground despite the background plan.** The monitored
+    run took about eleven minutes and passed all stages with free space above the floor, but the
+    tool invocation omitted `background: true`. Kind: tooling/workflow. Rule 19: inspect the actual
+    invocation; the next full verifier must obtain a background job id.

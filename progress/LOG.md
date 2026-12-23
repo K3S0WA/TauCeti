@@ -5948,3 +5948,20 @@ the installed bundle. Logs: `checks/r2-preverify-cleanup{,-margin}.log`.
 
 The AL §7.1.3 r2 full verifier may now start under the 75 GiB gate. It is the only full-build tree;
 a background monitor will stop it if free space falls below 10 GiB. No result is claimed in advance.
+
+## AL §7.1.3 r2 complete receipt; MC §1.2.2 r2 next — 2026-12-23T09:36:00Z
+
+AL exact head `71c2c0f42e5d70eefa719cc9f4b0a3cd31edc818` passed the complete verifier against
+`0bb1a10d622b69f3cce44c69d651ef7e03a8878b`: cache-mathlib 14s, cache-tauceti 15s, build 161s,
+test 48s and lint 367s. Receipt `71c2c0f42e5d-20261223T092322-_30rr0lq` is `ok=true`,
+`complete=true`, `dirty=false`, with **8 declarations/zero axiom violations** and **82,479**
+module-system opt-ins. Archived receipt/stages: `checks/al-7.1.3-r2-verifier/`; wrapper/monitor:
+`checks/al-7.1.3-r2-full-{verify,monitor}.log`. These are complete local scoped checks, not
+external CI or review. MISTAKES.md entry 250 records the foreground invocation.
+
+Sixteen target artifacts and hashes were preserved in `.scratch/target-artifacts/al-7.1.3-r2/`
+before deleting the 61 GiB full-build output; the AL worktree and exact source remain clean. After
+rebuildable cache cleanup, the MC verifier start gate passed at **78,733,488 KiB available**;
+shared Mathlib, the current toolchain and the protected bundle were re-verified. Cleanup record:
+`checks/mc-1.2.2-r2-preverify-cleanup.log`. The MC §1.2.2 verifier is the only full-build tree and
+runs with the same 10 GiB floor monitor. No MC result is claimed in advance.

@@ -1,0 +1,8 @@
+2026-12-23T09:37:55Z
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 179087456  77979088      70% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 178333056  78733488      70% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  171G   76G  70% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+MC r2 75 GiB gate passes; shared Mathlib and protected bundle intact
