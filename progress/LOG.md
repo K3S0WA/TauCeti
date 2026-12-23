@@ -5559,3 +5559,26 @@ claimed. The integration backup refresh passed pre-install and installed verific
 24 refs and 15 prerequisites, containing the merged programme head and both accepted alternatives.
 `QUEUE.md` records A integrated and B accepted as an alternative. MC §2.1.3 preflight follows.
 Disk: 49 GiB free.
+
+## MC §2.1.3 allocated and launched — 2026-12-23T04:49:52Z
+
+`checks/next-mc-2.1.3/PREFLIGHT.md` records the exact Suggested `exists_derived_adjunction`
+statement: actual left/right derived pairs and an adjunction whose unit and counit satisfy both
+roadmap compatibility equations. Mathlib `Adjunction.derived` and its `derivedη_fac_app`/
+`derivedε_fac_app` match those equations exactly; the two absolute-composition instances come from
+accepted left/right Quillen postcomposition results. A bare adjunction with unrelated unit/counit
+is explicitly insufficient.
+
+Fresh searches found no exact-name or `Adjunction.derived`/ModelCategory PR and no derived-
+adjunction Intention. PR #63040 is our own basic §2.1.1–2.1.2 dependency only. Related #7256 does
+not explicitly list §2.1.3, so the target is unclaimed and no ownership collision is asserted.
+Raw evidence is in `checks/next-mc-2.1.3/api/`.
+
+Allocated `pr/derived-adjunction` and `al/derived-adjunction` at `c4dbf14f1b` with shared rc2
+packages. A directly assembles canonical total derived pairs and `Adjunction.derived`; B exposes a
+named general absolute-pair construction and equation API. Both require a concrete identity-
+adjunction consumer with actual canonical derived pairs and both compatibility equations.
+
+Launched **MC §2.1.3** as Ultramath `smxznlgtj`: two `moonshotai/kimi-k3.1-pro` members at maximum
+reasoning effort, 400 model steps per member and a 720-minute deadline. At launch there are zero
+accepted solutions and no coordinator replay, full verifier or external result. Disk: 46 GiB free.
