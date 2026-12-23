@@ -5291,3 +5291,22 @@ construction with an independent top-level generator. Both must prove the actual
 CategoricalPullback, componentwise presentability and both projection-colimit results, with an
 ordinary consumer, actual `long_lines.py` and scoped lint. At launch there are zero accepted
 solutions and no coordinator replay, full verifier or external result.
+
+## 2026-12-23 steering update applied — 2026-12-23T01:16:33Z
+
+Read current `NOTES.md` from fork branch `claude-notes` at
+`b766256dea51dfbe0e1571c15ddbacc12fb176f4`; it requires no `pr/` branch changes. `smxzdoppv`
+continues with both directions active and is not interrupted.
+
+RULES.md and QUEUE.md now record: use the existing `CategoryTheory.Functor.IsIsofibration` and prove
+only its missing cases for AL §3.2.1; WFS §1.1.1/#66090, §1.1.3/#66093, §1.2.1/#66095, and
+§2.1.1–2.1.2/#66097 are taken by others, with no submission branches and local proofs retained for
+local use until upstream replaces them; #66097 supersedes #59133 for dependent results. GT1.5.01 is
+parked, not proved, with the limitation results preserved and any later restatement using
+`H 1 = g ∘ Φ` on the common domain. Current #7256 coverage includes the newly listed AL, WFS and MC
+rows. After the current run, ready ModelCategories rows take priority, beginning with MC §1.2.1.
+
+Primary checks confirmed all four PRs open with the expected titles and current heads, and issue
+#7256's body contains every newly listed target label. Evidence and raw API responses:
+`checks/steering-2026-12-23/`. No Lean source, candidate worktree or submission branch was edited,
+and no CI, review, merge or publication is claimed.

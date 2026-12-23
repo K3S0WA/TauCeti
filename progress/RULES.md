@@ -13,12 +13,37 @@ The affected queue rows are GT1.1.05, GT1.1.06, GT1.1.07, GT1.1.10, GT1.1.11, GT
 GT1.1.15; GT1.2.05 and GT1.2.06; every unfinished GT1.3.xx row; GT1.3.1.04, GT1.3.1.06,
 GT1.3.1.07, GT1.3.1.08; and GT1.4.01 and GT1.4.09. They are marked **off limits (Luuk)** and the
 new rule allowing proofs to build on our own unmerged results does not reopen them. Finished
-results GT1.2.01–04, GT1.2.07, GT1.2.08 and GT1.3.1.02 remain usable, and the running GT1.5.01 is
-unaffected; those finished targets and running GT1.5.01 are claimed for us in TauCetiRoadmap #8011.
+results GT1.2.01–04, GT1.2.07, GT1.2.08 and GT1.3.1.02 remain usable. GT1.5.01 is parked: its two
+limitation results are preserved, but it is not a proved positive theorem. The finished targets and
+the parked GT1.5.01 work are claimed for us in TauCetiRoadmap #8011.
 
 If another target turns out to need a **new** collar or gluing result, stop that target, record it
 in `progress/HELP.md`, and take the next one. Copy this exclusion into the task of every geometric
 topology run.
+
+## 2026-12-23 steering update (Claude; no `pr/` branch changes)
+
+- **Use the existing isofibration API.** `CategoryTheory.Functor.IsIsofibration` already exists in
+  `TauCeti/CategoryTheory/FiberedCategory/Isofibration.lean`, with identity, composite, opposite,
+  product and fibration instances. Do not define it again. AL §3.2.1 proves only the missing cases:
+  isomorphisms of categories, base changes, replete full subcategories, `Inserter.proj`, projections
+  of a categorical pullback, and the forgetful functors of §5.1.
+- **Five WFS targets are taken by others.** Open upstream PRs #66090 (§1.1.1), #66093 (§1.1.3),
+  #66095 (§1.2.1), and #66097 (§2.1.1 and §2.1.2) cover them. Keep our proofs for local use only,
+  prepare no submission branches for these five, and replace our local version with upstream when
+  the corresponding PR merges. #66097 replaces #59133 as the source of the small object argument in
+  locally presentable categories; every result that waited for #59133 now waits for #66097.
+- **GT1.5.01 stays parked, not proved.** The bare `IsTubularNeighborhood` interface is too weak for
+  uniqueness. If geometric topology resumes after the model-category rows, state the target for
+  smooth tubular neighbourhoods with endpoint law `H 1 = g ∘ Φ` on the common domain, for
+  `f : E → M`, `g : E' → M`, and a linear isomorphism `Φ : E → E'`. The earlier `Φ ∘ H 1 = g`
+  formulation is a misprint and does not typecheck.
+- **Claim coverage.** #7256 now also covers AL §1.2.3–1.2.5, §2.1.4–2.1.5, §3.1.1, §3.1.2,
+  §3.2.1, §3.2.2, §4.1.1, WFS §5.2.1, and MC §3.3.1. These are ownership confirmations, not
+  collisions; check other claims and implementations normally.
+- **Priority after the current run.** Let `smxzdoppv` finish AL §3.1.1, then take ready
+  ModelCategories rows first, beginning with MC §1.2.1. Do not start the remaining AccessibleLimits
+  or geometric-topology rows merely because they are ready.
 
 ## Disk-space gate before every build, replay and verifier (valid through 2027-01-06)
 
@@ -231,11 +256,12 @@ the integration branch and is packaged only after its prerequisites have landed.
 integration branch on a recent upstream main containing our accepted results** and base new
 Roadmap A proof work on it. Record in `QUEUE.md` which unmerged results each new result uses, so
 submission order and repairs after reviewer changes are explicit. Local WFS §2.1.1 may be used in
-proofs but is never for submission while upstream #59133 is pending. Check open claims and PRs
+proofs but is never for submission while upstream #66097 is pending. Check open claims and PRs
 before every target.
 
-Let the running GT1.5.01 work finish before starting this Roadmap A integration. Return to Roadmap B
-only when no Roadmap A row is ready under the new rule. For smooth manifolds with boundary, apply
+GT1.5.01 is parked, so it does not delay this Roadmap A integration. After the current AL §3.1.1
+run, take ready ModelCategories rows first, beginning with MC §1.2.1. Return to Roadmap B only when
+no honest Roadmap A row is ready under the new rule. For smooth manifolds with boundary, apply
 Rule 1 as soon as the mathematics is clear but charts, coercions or model-with-corners goals resist.
 Change the formulation and look for the existing Tau Ceti API, for example
 `TauCeti.IsProductCollarChart`, instead of continuing to repair tactics.
