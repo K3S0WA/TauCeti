@@ -6062,3 +6062,26 @@ The redundant conjunction/standalone-theorem duplication should also be avoided.
 `checks/mc-2.3.2-a-coordinator-{scoped-lint,public-signatures-and-axioms,native-axioms}.log` and
 `checks/mc-2.3.2-a-coordinator-lint-review.md`. No acceptance is recorded. Direction B remains
 active. MISTAKES.md entry 254 records the coordinator's foreground replay.
+
+## MC §2.3.2 A accepted and integrated; B Q5 repair — 2026-12-23T11:33:00Z
+
+Accepted Direction A `695c573d828cd7147cb18f21dbe0c8f4dde7123b` after its consumer repair.
+The arbitrary-M₁/M₂ weak-equivalence and structure-equality statements are intact, and the
+non-tautological consumer applies both with public canonical equations. Independent replay
+passed actual long lines, both warning-fatal replays, **4,288-job** build, **20** allowed axiom
+reports, native LocalAxioms (**30 declarations/zero violations**), exact-base scoped lint
+(**29 declarations/13 linters/no findings**) and Q5 (maximum 50 lines). Review:
+`checks/mc-2.3.2-a-coordinator-review.md`.
+
+Integrated A as `3d1b5fcc0ba6c5983e2817840f0c9d5e4c54904e` and
+`a46313fc11de8ac846276d88dbfc9ce24c1bc0be`, preserving both accepted hashes. The integrated
+ordinary named build completed **4,288 jobs** and both warning-fatal replays passed. The first
+foreground integration command timed out during dependency jobs; the resumed command succeeded
+(MISTAKES.md entry 257). No full verifier or external CI is claimed.
+
+Direction B `60cf36bd7a` also passed independent build/replay, six axiom reports, native
+LocalAxioms (**24 declarations/zero violations**) and exact-base lint, and its raw-left-homotopy
+proof and actual left-derived-pair consumer passed mathematical review. It was rejected only for
+Q5: declarations of 77 and 53 lines. The member is splitting them and continues once with the
+verdict; see `checks/mc-2.3.2-b-q5-rejection.md`. MISTAKES.md entries 256–258 record Q5 and
+workflow issues. The required accepted-result bundle refresh follows the records commit.

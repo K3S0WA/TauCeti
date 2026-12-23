@@ -1470,3 +1470,17 @@ Updated: 2026-12-22T09:10:00Z
     the problem. Kind: consumer/style/process. Rules 4/12/21: apply both conclusions in one
     non-tautological consumer conjunction with local hypotheses, rather than separate reflexive
     public declarations.
+256. **Direction B exceeded Q5 in two declarations.** The coordinator's declaration-span audit
+    found `isIso_map_of_leftHomotopyRel_precomp` at 77 lines and
+    `weakEquivalence_of_modelStructure` at 53 lines, despite all build/lint/axiom checks passing.
+    Kind: process/style. Rules 1/14: split coherent helper lemmas before acceptance rather than
+    treating technical lint as a substitute for the 50-line proof audit.
+257. **The integrated uniqueness build hit its foreground timeout.** The ordinary named build
+    reached 4,204/4,295 jobs with the core already built, then the resumed background command
+    completed all 4,288 jobs and both warning-fatal replays. Kind: tooling/workflow. Rule 19:
+    run dependency-rebuilding integration builds in the background and distinguish timeout from
+    candidate failure.
+258. **The repaired A and Direction B coordinator replays again ran foreground.** They took
+    about four and three minutes respectively and passed, but the calls omitted `background: true`.
+    Kind: tooling/workflow. Rule 19: check the actual invocation rather than relying on the stated
+    background plan; this was not a candidate failure.

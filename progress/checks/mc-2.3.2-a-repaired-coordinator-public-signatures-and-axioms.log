@@ -1,0 +1,78 @@
+@HomotopicalAlgebra.bijective_localization_precomp_iff_rightHomotopyClass_precomp : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_1, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C] {H : Type u_4}
+  [inst_2 : CategoryTheory.Category.{u_2, u_4} H] (L : CategoryTheory.Functor C H)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)] {X Y Z : C} [HomotopicalAlgebra.IsCofibrant X]
+  [HomotopicalAlgebra.IsCofibrant Y] [HomotopicalAlgebra.IsFibrant Z] (f : X ⟶ Y),
+  (Function.Bijective fun x => CategoryTheory.CategoryStruct.comp (L.map f) x) ↔ Function.Bijective fun g => g.precomp f
+@HomotopicalAlgebra.weakEquivalence_iff_bijective_rightHomotopyClass_precomp : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] [inst_1 : HomotopicalAlgebra.ModelCategory C] {X Y : C}
+  [HomotopicalAlgebra.IsCofibrant X] [HomotopicalAlgebra.IsCofibrant Y] (f : X ⟶ Y),
+  HomotopicalAlgebra.WeakEquivalence f ↔
+    ∀ (Z : C), HomotopicalAlgebra.IsFibrant Z → Function.Bijective fun g => g.precomp f
+@HomotopicalAlgebra.ModelCategory.weakEquivalences_eq : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  (M₁ M₂ : HomotopicalAlgebra.ModelCategory C),
+  HomotopicalAlgebra.cofibrations C = HomotopicalAlgebra.cofibrations C →
+    HomotopicalAlgebra.fibrantObjects C = HomotopicalAlgebra.fibrantObjects C →
+      HomotopicalAlgebra.weakEquivalences C = HomotopicalAlgebra.weakEquivalences C
+@HomotopicalAlgebra.ModelCategory.eq_of_cofibrations_eq_of_fibrantObjects_eq : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] (M₁ M₂ : HomotopicalAlgebra.ModelCategory C),
+  HomotopicalAlgebra.cofibrations C = HomotopicalAlgebra.cofibrations C →
+    HomotopicalAlgebra.fibrantObjects C = HomotopicalAlgebra.fibrantObjects C → M₁ = M₂
+HomotopicalAlgebra.ModelStructureUniquenessConsumer.weakEquivalences_eq : HomotopicalAlgebra.weakEquivalences
+    HomotopicalAlgebra.ModelStructureUniquenessConsumer.ConsumerC =
+  HomotopicalAlgebra.weakEquivalences HomotopicalAlgebra.ModelStructureUniquenessConsumer.ConsumerC
+HomotopicalAlgebra.ModelStructureUniquenessConsumer.modelCategory_eq : HomotopicalAlgebra.ModelStructureUniquenessConsumer.firstModelCategory =
+  HomotopicalAlgebra.ModelStructureUniquenessConsumer.secondModelCategory
+HomotopicalAlgebra.ModelStructureUniquenessConsumer.weakEquivalences_eq_and_modelCategory_eq : HomotopicalAlgebra.weakEquivalences
+      HomotopicalAlgebra.ModelStructureUniquenessConsumer.ConsumerC =
+    HomotopicalAlgebra.weakEquivalences HomotopicalAlgebra.ModelStructureUniquenessConsumer.ConsumerC ∧
+  HomotopicalAlgebra.ModelStructureUniquenessConsumer.firstModelCategory =
+    HomotopicalAlgebra.ModelStructureUniquenessConsumer.secondModelCategory
+'HomotopicalAlgebra.bijective_localization_precomp_iff_rightHomotopyClass_precomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.weakEquivalence_iff_bijective_rightHomotopyClass_precomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelCategory.trivialFibrations_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.ModelCategory.leftHomotopyRel_of_cofibrations_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelCategory.isCofibrant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.ModelCategory.isFibrant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.ModelCategory.rightHomotopyRel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.ModelCategory.bijective_precomp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.ModelCategory.weakEquivalence_of_isCofibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelCategory.weakEquivalence_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.ModelCategory.weakEquivalences_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.ModelCategory.fibrations_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.ModelCategory.eq_of_cofibrations_eq_of_fibrantObjects_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelStructureUniquenessConsumer.cofibrations_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelStructureUniquenessConsumer.fibrantObjects_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelStructureUniquenessConsumer.weakEquivalences_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelStructureUniquenessConsumer.modelCategory_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelStructureUniquenessConsumer.weakEquivalences_eq_and_modelCategory_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.ModelStructureUniquenessConsumer.firstModelCategory_eq_canonical : HomotopicalAlgebra.ModelStructureUniquenessConsumer.firstModelCategory =
+  HomotopicalAlgebra.ModelStructureUniquenessConsumer.canonicalModelCategory
+HomotopicalAlgebra.ModelStructureUniquenessConsumer.secondModelCategory_eq_canonical : HomotopicalAlgebra.ModelStructureUniquenessConsumer.secondModelCategory =
+  HomotopicalAlgebra.ModelStructureUniquenessConsumer.canonicalModelCategory
+'HomotopicalAlgebra.ModelStructureUniquenessConsumer.firstModelCategory_eq_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelStructureUniquenessConsumer.secondModelCategory_eq_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,229 @@
+⚠ [1154/1577] Replayed Mathlib.Order.Heyting.Basic
+warning: Mathlib/Order/Heyting/Basic.lean:46:8: No bibliography entry `borceux-vol3` in `docs/references.bib`.
+⚠ [1156/1577] Replayed Mathlib.Order.BooleanAlgebra.Defs
+warning: Mathlib/Order/BooleanAlgebra/Defs.lean:45:6: No bibliography entry `Stone1935` in `docs/references.bib`.
+warning: Mathlib/Order/BooleanAlgebra/Defs.lean:53:8: No bibliography entry `Stone1935` in `docs/references.bib`.
+warning: Mathlib/Order/BooleanAlgebra/Defs.lean:55:8: No bibliography entry `Gratzer2011` in `docs/references.bib`.
+⚠ [1190/1577] Replayed Mathlib.Order.BooleanAlgebra.Basic
+warning: Mathlib/Order/BooleanAlgebra/Basic.lean:20:8: No bibliography entry `Stone1935` in `docs/references.bib`.
+warning: Mathlib/Order/BooleanAlgebra/Basic.lean:22:8: No bibliography entry `Gratzer2011` in `docs/references.bib`.
+warning: Mathlib/Order/BooleanAlgebra/Basic.lean:40:8: No bibliography entry `Gratzer2011` in `docs/references.bib`.
+⚠ [1255/1577] Replayed Mathlib.Order.Directed
+warning: Mathlib/Order/Directed.lean:31:8: No bibliography entry `GierzEtAl1980` in `docs/references.bib`.
+⚠ [1315/1577] Replayed Mathlib.Order.CompleteBooleanAlgebra
+warning: Mathlib/Order/CompleteBooleanAlgebra.lean:47:8: No bibliography entry `borceux-vol3` in `docs/references.bib`.
+⚠ [1491/1577] Replayed Mathlib.CategoryTheory.ConcreteCategory.Basic
+warning: Mathlib/CategoryTheory/ConcreteCategory/Basic.lean:34:10: No bibliography entry `ahrens2017` in `docs/references.bib`.
+⚠ [1531/1577] Replayed Mathlib.CategoryTheory.Limits.Shapes.StrongEpi
+warning: Mathlib/CategoryTheory/Limits/Shapes/StrongEpi.lean:36:8: No bibliography entry `borceux-vol1` in `docs/references.bib`.
+⚠ [1586/2054] Replayed Mathlib.CategoryTheory.Limits.Shapes.Equalizers
+warning: Mathlib/CategoryTheory/Limits/Shapes/Equalizers.lean:45:8: No bibliography entry `borceux-vol1` in `docs/references.bib`.
+⚠ [1720/2054] Replayed Mathlib.CategoryTheory.Elements
+warning: Mathlib/CategoryTheory/Elements.lean:29:8: No bibliography entry `riehl2017` in `docs/references.bib`.
+⚠ [1738/2054] Replayed Mathlib.CategoryTheory.Limits.Creates
+warning: Mathlib/CategoryTheory/Limits/Creates.lean:19:8: No bibliography entry `riehl2017` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Limits/Creates.lean:69:30: No bibliography entry `riehl2017` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Limits/Creates.lean:103:38: No bibliography entry `riehl2017` in `docs/references.bib`.
+⚠ [1747/2054] Replayed Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
+warning: Mathlib/CategoryTheory/Limits/Shapes/ZeroObjects.lean:19:8: No bibliography entry `borceux-vol2` in `docs/references.bib`.
+⚠ [1752/2054] Replayed Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
+warning: Mathlib/CategoryTheory/Limits/Shapes/ZeroMorphisms.lean:27:8: No bibliography entry `borceux-vol2` in `docs/references.bib`.
+⚠ [1757/2054] Replayed Mathlib.CategoryTheory.Limits.Shapes.Kernels
+warning: Mathlib/CategoryTheory/Limits/Shapes/Kernels.lean:50:8: No bibliography entry `borceux-vol2` in `docs/references.bib`.
+⚠ [1775/2054] Replayed Mathlib.CategoryTheory.Limits.Final
+warning: Mathlib/CategoryTheory/Limits/Final.lean:68:8: No bibliography entry `borceux-vol1` in `docs/references.bib`.
+⚠ [1776/2054] Replayed Mathlib.CategoryTheory.Adjunction.FullyFaithful
+warning: Mathlib/CategoryTheory/Adjunction/FullyFaithful.lean:25:30: No bibliography entry `riehl2017` in `docs/references.bib`.
+⚠ [1785/2054] Replayed Mathlib.CategoryTheory.Monad.Algebra
+warning: Mathlib/CategoryTheory/Monad/Algebra.lean:23:8: No bibliography entry `riehl2017` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Monad/Algebra.lean:40:29: No bibliography entry `riehl2017` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Monad/Algebra.lean:131:29: No bibliography entry `riehl2017` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Monad/Algebra.lean:198:35: No bibliography entry `riehl2017` in `docs/references.bib`.
+⚠ [1804/2054] Replayed Mathlib.CategoryTheory.EffectiveEpi.Basic
+warning: Mathlib/CategoryTheory/EffectiveEpi/Basic.lean:33:8: No bibliography entry `johnstone2002` in `docs/references.bib`.
+⚠ [1841/2054] Replayed Mathlib.AlgebraicTopology.ModelCategory.Basic
+warning: Mathlib/AlgebraicTopology/ModelCategory/Basic.lean:25:8: No bibliography entry `Quillen1967` in `docs/references.bib`.
+warning: Mathlib/AlgebraicTopology/ModelCategory/Basic.lean:26:8: No bibliography entry `goerss-jardine-2009` in `docs/references.bib`.
+⚠ [1845/2054] Replayed Mathlib.AlgebraicTopology.ModelCategory.Cylinder
+warning: Mathlib/AlgebraicTopology/ModelCategory/Cylinder.lean:35:8: No bibliography entry `Quillen1967` in `docs/references.bib`.
+⚠ [1857/2054] Replayed Mathlib.CategoryTheory.Localization.Construction
+warning: Mathlib/CategoryTheory/Localization/Construction.lean:34:8: No bibliography entry `gabriel-zisman-1967` in `docs/references.bib`.
+⚠ [1866/2054] Replayed Mathlib.CategoryTheory.Localization.LocalizerMorphism
+warning: Mathlib/CategoryTheory/Localization/LocalizerMorphism.lean:26:8: No bibliography entry `KahnMaltsiniotis2008` in `docs/references.bib`.
+⚠ [1871/2054] Replayed Mathlib.AlgebraicTopology.ModelCategory.LeftHomotopy
+warning: Mathlib/AlgebraicTopology/ModelCategory/LeftHomotopy.lean:25:8: No bibliography entry `Quillen1967` in `docs/references.bib`.
+⚠ [1872/2054] Replayed Mathlib.AlgebraicTopology.ModelCategory.PathObject
+warning: Mathlib/AlgebraicTopology/ModelCategory/PathObject.lean:36:8: No bibliography entry `Quillen1967` in `docs/references.bib`.
+⚠ [1875/2054] Replayed Mathlib.AlgebraicTopology.ModelCategory.RightHomotopy
+warning: Mathlib/AlgebraicTopology/ModelCategory/RightHomotopy.lean:27:8: No bibliography entry `Quillen1967` in `docs/references.bib`.
+⚠ [1876/2054] Replayed Mathlib.AlgebraicTopology.ModelCategory.BrownLemma
+warning: Mathlib/AlgebraicTopology/ModelCategory/BrownLemma.lean:30:8: No bibliography entry `brown-1973` in `docs/references.bib`.
+⚠ [1879/2054] Replayed Mathlib.AlgebraicTopology.ModelCategory.Homotopy
+warning: Mathlib/AlgebraicTopology/ModelCategory/Homotopy.lean:27:8: No bibliography entry `Quillen1967` in `docs/references.bib`.
+⚠ [1884/2054] Replayed Mathlib.AlgebraicTopology.ModelCategory.CofibrantObjectHomotopy
+warning: Mathlib/AlgebraicTopology/ModelCategory/CofibrantObjectHomotopy.lean:22:8: No bibliography entry `Quillen1967` in `docs/references.bib`.
+⚠ [1885/2054] Replayed Mathlib.AlgebraicTopology.ModelCategory.FibrantObjectHomotopy
+warning: Mathlib/AlgebraicTopology/ModelCategory/FibrantObjectHomotopy.lean:25:8: No bibliography entry `Quillen1967` in `docs/references.bib`.
+⚠ [1886/2054] Replayed Mathlib.CategoryTheory.Localization.CalculusOfFractions
+warning: Mathlib/CategoryTheory/Localization/CalculusOfFractions.lean:13:35: No bibliography entry `gabriel-zisman-1967` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Localization/CalculusOfFractions.lean:27:8: No bibliography entry `gabriel-zisman-1967` in `docs/references.bib`.
+⚠ [1898/2054] Replayed Mathlib.AlgebraicTopology.ModelCategory.FundamentalLemma
+warning: Mathlib/AlgebraicTopology/ModelCategory/FundamentalLemma.lean:22:8: No bibliography entry `Quillen1967` in `docs/references.bib`.
+⚠ [2033/2054] Replayed Mathlib.CategoryTheory.Preadditive.Basic
+warning: Mathlib/CategoryTheory/Preadditive/Basic.lean:41:8: No bibliography entry `borceux-vol2` in `docs/references.bib`.
+⚠ [2269/2600] Replayed Mathlib.Algebra.Order.Group.Lattice
+warning: Mathlib/Algebra/Order/Group/Lattice.lean:13:48: No bibliography entry `birkhoff1942` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/Lattice.lean:25:7: No bibliography entry `birkhoff1942` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/Lattice.lean:25:45: No bibliography entry `fuchs1963` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/Lattice.lean:30:8: No bibliography entry `birkhoff1942` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/Lattice.lean:31:8: No bibliography entry `bourbaki1981` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/Lattice.lean:32:8: No bibliography entry `fuchs1963` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/Lattice.lean:33:8: No bibliography entry `zaanen1966` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/Lattice.lean:34:8: No bibliography entry `banasiak` in `docs/references.bib`.
+⚠ [2357/2600] Replayed Mathlib.CategoryTheory.Abelian.NonPreadditive
+warning: Mathlib/CategoryTheory/Abelian/NonPreadditive.lean:47:8: No bibliography entry `borceux-vol2` in `docs/references.bib`.
+⚠ [2387/2600] Replayed Mathlib.CategoryTheory.Abelian.Basic
+warning: Mathlib/CategoryTheory/Abelian/Basic.lean:80:8: No bibliography entry `borceux-vol2` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Abelian/Basic.lean:81:8: No bibliography entry `aluffi2016` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Abelian/Basic.lean:643:21: No bibliography entry `aluffi2016` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Abelian/Basic.lean:644:10: No bibliography entry `borceux-vol2` in `docs/references.bib`.
+⚠ [2551/2600] Replayed Mathlib.Algebra.Order.Group.PosPart
+warning: Mathlib/Algebra/Order/Group/PosPart.lean:29:8: No bibliography entry `birkhoff1942` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/PosPart.lean:30:8: No bibliography entry `bourbaki1981` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/PosPart.lean:31:8: No bibliography entry `fuchs1963` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/PosPart.lean:32:8: No bibliography entry `zaanen1966` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/PosPart.lean:33:8: No bibliography entry `banasiak` in `docs/references.bib`.
+⚠ [2879/3247] Replayed Mathlib.GroupTheory.Subsemigroup.Center
+warning: Mathlib/GroupTheory/Subsemigroup/Center.lean:24:8: No bibliography entry `cabreragarciarodriguezpalacios2014` in `docs/references.bib`.
+⚠ [2989/3247] Replayed Mathlib.Order.WellFoundedSet
+warning: Mathlib/Order/WellFoundedSet.lean:48:8: No bibliography entry `Higman52` in `docs/references.bib`.
+warning: Mathlib/Order/WellFoundedSet.lean:49:8: No bibliography entry `Nash-Williams63` in `docs/references.bib`.
+⚠ [3116/3247] Replayed Mathlib.CategoryTheory.Shift.CommShift
+warning: Mathlib/CategoryTheory/Shift/CommShift.lean:27:8: No bibliography entry `verdier1996` in `docs/references.bib`.
+⚠ [3155/3247] Replayed Mathlib.CategoryTheory.ConcreteCategory.Forget
+warning: Mathlib/CategoryTheory/ConcreteCategory/Forget.lean:35:10: No bibliography entry `ahrens2017` in `docs/references.bib`.
+⚠ [3410/4288] Replayed Mathlib.LinearAlgebra.Finsupp.Defs
+warning: Mathlib/LinearAlgebra/Finsupp/Defs.lean:30:8: No bibliography entry `Lorenz2008` in `docs/references.bib`.
+warning: Mathlib/LinearAlgebra/Finsupp/Defs.lean:369:40: No bibliography entry `Lorenz2008` in `docs/references.bib`.
+⚠ [3452/4288] Replayed Mathlib.Order.ScottContinuity
+warning: Mathlib/Order/ScottContinuity.lean:37:8: No bibliography entry `abramsky_gabbay_maibaum_1994` in `docs/references.bib`.
+warning: Mathlib/Order/ScottContinuity.lean:38:8: No bibliography entry `GierzEtAl1980` in `docs/references.bib`.
+⚠ [3456/4288] Replayed Mathlib.Order.OmegaCompletePartialOrder
+warning: Mathlib/Order/OmegaCompletePartialOrder.lean:53:8: No bibliography entry `markowsky1976` in `docs/references.bib`.
+warning: Mathlib/Order/OmegaCompletePartialOrder.lean:54:8: No bibliography entry `cadiou1972` in `docs/references.bib`.
+warning: Mathlib/Order/OmegaCompletePartialOrder.lean:56:8: No bibliography entry `gunter1992` in `docs/references.bib`.
+warning: Mathlib/Order/OmegaCompletePartialOrder.lean:73:40: No bibliography entry `gunter1992` in `docs/references.bib`.
+warning: Mathlib/Order/OmegaCompletePartialOrder.lean:175:40: No bibliography entry `gunter1992` in `docs/references.bib`.
+⚠ [3460/4288] Replayed Mathlib.Order.CompletePartialOrder
+warning: Mathlib/Order/CompletePartialOrder.lean:30:8: No bibliography entry `davey_priestley` in `docs/references.bib`.
+⚠ [3462/4288] Replayed Mathlib.Order.BourbakiWitt
+warning: Mathlib/Order/BourbakiWitt.lean:25:37: No bibliography entry `lang2002` in `docs/references.bib`.
+warning: Mathlib/Order/BourbakiWitt.lean:27:8: No bibliography entry `lang2002` in `docs/references.bib`.
+warning: Mathlib/Order/BourbakiWitt.lean:85:33: No bibliography entry `lang2002` in `docs/references.bib`.
+⚠ [3470/4288] Replayed Mathlib.Order.ModularLattice
+warning: Mathlib/Order/ModularLattice.lean:48:8: No bibliography entry `stern2009` in `docs/references.bib`.
+⚠ [3489/4288] Replayed Mathlib.Order.CompactlyGenerated.Basic
+warning: Mathlib/Order/CompactlyGenerated/Basic.lean:55:8: No bibliography entry `calugareanu` in `docs/references.bib`.
+warning: Mathlib/Order/CompactlyGenerated/Basic.lean:691:14: No bibliography entry `calugareanu` in `docs/references.bib`.
+warning: Mathlib/Order/CompactlyGenerated/Basic.lean:786:14: No bibliography entry `calugareanu` in `docs/references.bib`.
+warning: Mathlib/Order/CompactlyGenerated/Basic.lean:793:14: No bibliography entry `calugareanu` in `docs/references.bib`.
+⚠ [3543/4288] Replayed Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
+warning: Mathlib/Algebra/Homology/HomotopyCategory/HomComplex.lean:31:6: No bibliography entry `conrad2000` in `docs/references.bib`.
+warning: Mathlib/Algebra/Homology/HomotopyCategory/HomComplex.lean:35:8: No bibliography entry `conrad2000` in `docs/references.bib`.
+⚠ [3593/4288] Replayed Mathlib.Algebra.Homology.HomotopyCategory.HomComplexShift
+warning: Mathlib/Algebra/Homology/HomotopyCategory/HomComplexShift.lean:29:6: No bibliography entry `conrad2000` in `docs/references.bib`.
+warning: Mathlib/Algebra/Homology/HomotopyCategory/HomComplexShift.lean:33:8: No bibliography entry `conrad2000` in `docs/references.bib`.
+⚠ [3607/4288] Replayed Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
+warning: Mathlib/Algebra/Homology/HomotopyCategory/Pretriangulated.lean:24:61: No bibliography entry `verdier1996` in `docs/references.bib`.
+warning: Mathlib/Algebra/Homology/HomotopyCategory/Pretriangulated.lean:26:6: No bibliography entry `conrad2000` in `docs/references.bib`.
+warning: Mathlib/Algebra/Homology/HomotopyCategory/Pretriangulated.lean:30:8: No bibliography entry `verdier1996` in `docs/references.bib`.
+warning: Mathlib/Algebra/Homology/HomotopyCategory/Pretriangulated.lean:31:8: No bibliography entry `conrad2000` in `docs/references.bib`.
+⚠ [3616/4288] Replayed Mathlib.CategoryTheory.Localization.Triangulated
+warning: Mathlib/CategoryTheory/Localization/Triangulated.lean:23:8: No bibliography entry `verdier1996` in `docs/references.bib`.
+⚠ [3620/4288] Replayed Mathlib.CategoryTheory.Triangulated.Subcategory
+warning: Mathlib/CategoryTheory/Triangulated/Subcategory.lean:38:8: No bibliography entry `verdier1996` in `docs/references.bib`.
+⚠ [3622/4288] Replayed Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
+warning: Mathlib/CategoryTheory/Triangulated/HomologicalFunctor.lean:44:8: No bibliography entry `verdier1996` in `docs/references.bib`.
+⚠ [3637/4288] Replayed Mathlib.Algebra.Homology.DerivedCategory.Basic
+warning: Mathlib/Algebra/Homology/DerivedCategory/Basic.lean:57:8: No bibliography entry `verdier1996` in `docs/references.bib`.
+warning: Mathlib/Algebra/Homology/DerivedCategory/Basic.lean:58:8: No bibliography entry `hovey-2001` in `docs/references.bib`.
+⚠ [3677/4288] Replayed Mathlib.Algebra.Homology.HomotopyCategory.KInjective
+warning: Mathlib/Algebra/Homology/HomotopyCategory/KInjective.lean:25:8: No bibliography entry `spaltenstein1988` in `docs/references.bib`.
+⚠ [3685/4288] Replayed Mathlib.Algebra.Homology.ModelCategory.Injective
+warning: Mathlib/Algebra/Homology/ModelCategory/Injective.lean:32:8: No bibliography entry `Quillen1967` in `docs/references.bib`.
+⚠ [3705/4288] Replayed Mathlib.Algebra.EuclideanDomain.Defs
+warning: Mathlib/Algebra/EuclideanDomain/Defs.lean:53:8: No bibliography entry `motzkin1949` in `docs/references.bib`.
+warning: Mathlib/Algebra/EuclideanDomain/Defs.lean:54:8: No bibliography entry `hiblot1975` in `docs/references.bib`.
+warning: Mathlib/Algebra/EuclideanDomain/Defs.lean:56:8: No bibliography entry `nagata1978` in `docs/references.bib`.
+⚠ [3753/4288] Replayed Mathlib.Algebra.Order.Kleene
+warning: Mathlib/Algebra/Order/Kleene.lean:39:8: No bibliography entry `kozen1994` in `docs/references.bib`.
+⚠ [3765/4288] Replayed Mathlib.Algebra.Algebra.Operations
+warning: Mathlib/Algebra/Algebra/Operations.lean:45:8: No bibliography entry `Weibel2013` in `docs/references.bib`.
+warning: Mathlib/Algebra/Algebra/Operations.lean:46:8: No bibliography entry `RobertsSingh1993` in `docs/references.bib`.
+warning: Mathlib/Algebra/Algebra/Operations.lean:766:32: No bibliography entry `Weibel2013` in `docs/references.bib`.
+warning: Mathlib/Algebra/Algebra/Operations.lean:767:6: No bibliography entry `RobertsSingh1993` in `docs/references.bib`.
+⚠ [3819/4288] Replayed Mathlib.Order.Filter.Defs
+warning: Mathlib/Order/Filter/Defs.lean:63:9: No bibliography entry `bourbaki1966` in `docs/references.bib`.
+⚠ [3821/4288] Replayed Mathlib.Order.Filter.Basic
+warning: Mathlib/Order/Filter/Basic.lean:60:9: No bibliography entry `bourbaki1966` in `docs/references.bib`.
+⚠ [3865/4288] Replayed Mathlib.RingTheory.Noetherian.Defs
+warning: Mathlib/RingTheory/Noetherian/Defs.lean:43:8: No bibliography entry `atiyah-macdonald` in `docs/references.bib`.
+warning: Mathlib/RingTheory/Noetherian/Defs.lean:44:8: No bibliography entry `samuel1967` in `docs/references.bib`.
+⚠ [4000/4288] Replayed Mathlib.Topology.Basic
+warning: Mathlib/Topology/Basic.lean:25:8: No bibliography entry `bourbaki1966` in `docs/references.bib`.
+warning: Mathlib/Topology/Basic.lean:26:8: No bibliography entry `james1999` in `docs/references.bib`.
+⚠ [4038/4288] Replayed Mathlib.Topology.Separation.SeparatedNhds
+warning: Mathlib/Topology/Separation/SeparatedNhds.lean:28:8: No bibliography entry `willard2004` in `docs/references.bib`.
+⚠ [4075/4288] Replayed Mathlib.Topology.Bornology.Basic
+warning: Mathlib/Topology/Bornology/Basic.lean:20:21: No bibliography entry `bourbaki1987` in `docs/references.bib`.
+✔ [4199/4288] Built Mathlib.Topology.Compactness.Lindelof (1.4s)
+⚠ [4201/4288] Built Mathlib.Topology.Separation.Basic (1.8s)
+warning: Mathlib/Topology/Separation/Basic.lean:57:8: No bibliography entry `willard2004` in `docs/references.bib`.
+✔ [4203/4288] Built Mathlib.Topology.DiscreteSubset (1.4s)
+✔ [4205/4288] Built Mathlib.Topology.Irreducible (959ms)
+⚠ [4207/4288] Built Mathlib.Topology.Separation.Hausdorff (950ms)
+warning: Mathlib/Topology/Separation/Hausdorff.lean:66:8: No bibliography entry `willard2004` in `docs/references.bib`.
+✔ [4209/4288] Built Mathlib.Topology.ContinuousMap.Basic (1.9s)
+✔ [4211/4288] Built Mathlib.Topology.Algebra.Support (1.0s)
+✔ [4213/4288] Built Mathlib.Topology.Order.OrderClosed (2.7s)
+✔ [4215/4288] Built Mathlib.Topology.Sets.Opens (2.0s)
+✔ [4217/4288] Built Mathlib.LinearAlgebra.TensorProduct.Tower (9.3s)
+✔ [4219/4288] Built Mathlib.Topology.Connected.Basic (1.9s)
+✔ [4221/4288] Built Mathlib.Topology.Connected.Clopen (1.9s)
+✔ [4223/4288] Built Mathlib.Topology.Order.Basic (4.2s)
+✔ [4225/4288] Built Mathlib.Topology.Connected.LocallyConnected (776ms)
+✔ [4227/4288] Built Mathlib.Topology.Connected.TotallyDisconnected (872ms)
+⚠ [4229/4288] Built Mathlib.Topology.Separation.Regular (1.7s)
+warning: Mathlib/Topology/Separation/Regular.lean:60:8: No bibliography entry `willard2004` in `docs/references.bib`.
+warning: Mathlib/Topology/Separation/Regular.lean:614:36: No bibliography entry `willard2004` in `docs/references.bib`.
+✔ [4231/4288] Built Mathlib.Topology.Order.LeftRightNhds (2.2s)
+✔ [4233/4288] Built Mathlib.Topology.DenseEmbedding (812ms)
+✔ [4235/4288] Built Mathlib.Topology.Algebra.Order.Group (870ms)
+✔ [4237/4288] Built Mathlib.Topology.Homeomorph.Lemmas (1.5s)
+⚠ [4239/4288] Built Mathlib.Topology.Maps.Proper.Basic (822ms)
+warning: Mathlib/Topology/Maps/Proper/Basic.lean:59:8: No bibliography entry `bourbaki1966` in `docs/references.bib`.
+✔ [4241/4288] Built Mathlib.Topology.Algebra.Constructions (1.0s)
+✔ [4243/4288] Built Mathlib.Algebra.Category.ModuleCat.ChangeOfRings (8.4s)
+✔ [4245/4288] Built Mathlib.Topology.Algebra.ConstMulAction (1.3s)
+✔ [4247/4288] Built Mathlib.Topology.Algebra.MulAction (984ms)
+✔ [4249/4288] Built Mathlib.Topology.Algebra.Monoid (1.0s)
+✔ [4251/4288] Built Mathlib.Topology.Algebra.Group.ZPow (481ms)
+✔ [4253/4288] Built Mathlib.Topology.Algebra.GroupWithZero (694ms)
+✔ [4255/4288] Built Mathlib.Topology.Algebra.Group.ContinuousInv (777ms)
+✔ [4257/4288] Built Mathlib.Topology.Algebra.Group.Basic (1.1s)
+✔ [4259/4288] Built Mathlib.Topology.Algebra.Group.GroupTopology (657ms)
+✔ [4261/4288] Built Mathlib.Topology.Algebra.Group.Subgroup (794ms)
+✔ [4263/4288] Built Mathlib.Topology.Algebra.Group.Neighborhood (1.2s)
+✔ [4265/4288] Built Mathlib.Topology.Algebra.Group.ContinuousDiv (748ms)
+✔ [4267/4288] Built Mathlib.Topology.Algebra.Ring.Basic (1.2s)
+✔ [4269/4288] Built Mathlib.Topology.Algebra.Field (831ms)
+✔ [4271/4288] Built Mathlib.Topology.Algebra.Group.Pointwise (1.6s)
+✔ [4273/4288] Built Mathlib.Topology.Algebra.Order.Field (939ms)
+✔ [4275/4288] Built Mathlib.Topology.Algebra.Group.Quotient (698ms)
+✔ [4277/4288] Built Mathlib.Topology.Algebra.OpenSubgroup (1.5s)
+✔ [4279/4288] Built Mathlib.Topology.Instances.AddCircle.Defs (1.8s)
+✔ [4281/4288] Built Mathlib.Algebra.Module.CharacterModule (1.5s)
+✔ [4283/4288] Built Mathlib.Algebra.Category.Grp.EnoughInjectives (471ms)
+✔ [4285/4288] Built Mathlib.Algebra.Category.ModuleCat.EnoughInjectives (427ms)
+✔ [4287/4288] Built TauCeti.AlgebraicTopology.ModelCategory.ModelStructureUniquenessConsumer (432ms)
+Build completed successfully (4288 jobs).
