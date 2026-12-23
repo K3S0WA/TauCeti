@@ -5238,3 +5238,25 @@ The required accepted-result backup refresh passed: 3,201,957 bytes, SHA-256
 prerequisites, containing accepted A at `90dc2a77cf`. `QUEUE.md` records A's acceptance and B's
 active state. MISTAKES.md entry 218 records the repeated foreground/background mismatch. Disk: 60
 GiB free.
+
+## AL §2.1.5 solved with two alternatives; A selected — 2026-12-23T00:04:41Z
+
+Accepted m2's packed finality/`cardinalInd` candidate `929d51beef499c0a1a8b169b12a0ea733beb286f`,
+ending `smxzbxrv4` solved with two alternatives. Its 278-line module, SHA-256
+`9e6068d0a67c6f577bd7e67a82cfce1a8ec7821787bf6622e9441fa562b647c7`, exposes the canonical
+joint abbreviation/projection and componentwise API, uses packed finality to identify top with
+presentable-underlying `cardinalInd`, and proves accessibility via the inverse-image generator and
+top equivalence. The presentability iff, both projection-colimit instances, conservativity and
+preservation/reflection are proved. Independent checks passed actual `long_lines.py`, warning-fatal
+replay, the **2,808-job** build, full consumer, 13 allowlisted principal reports and native
+LocalAxioms (**19 declarations, zero violations**). Exact-base scoped lint passed 19 declarations/
+13 environment linters and one-module system passed. Q5 maximum raw span is 44 and width 96.
+Review: `checks/al-2.1.5-b-coordinator-review.md`.
+
+Selected A `90dc2a77cf223bde0ccb3c5d226b53178d654596` for integration because its pure product
+specialization is shorter at 214 lines; B remains an accepted independent alternative and they are
+not stacked. No full verifier or external CI is claimed. The accepted-result backup refresh passed:
+3,207,051 bytes, SHA-256 `b0dfaec501b82336f684a620bd9cec27b0087a4122eee1db711ec0bb454a7046`,
+18 refs and 13 prerequisites, containing both accepted heads. AL §3.1.1 is now ready because its
+joint-equifier and ordinary-inserter dependencies are accepted. Integration and readiness preflight
+follow in this turn. Disk: 60 GiB free.

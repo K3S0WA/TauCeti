@@ -1,0 +1,25 @@
+'CategoryTheory.jointInserter' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.JointInserter.mk' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.JointInserter.homMk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.JointInserter.comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.JointInserter.proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.JointInserterAccessible.top_eq_cardinalInd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.JointInserterAccessible.isCardinalAccessibleCategory_jointInserter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.JointInserterAccessible.isCardinalPresentable_jointInserter_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.JointInserterAccessible.proj_isCardinalAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.JointInserterAccessible.proj_preservesColimitsOfShape_ord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.JointInserterAccessible.proj_conservative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.JointInserterAccessible.proj_preservesCardinalPresentable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.JointInserterAccessible.isCardinalPresentable_of_proj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
