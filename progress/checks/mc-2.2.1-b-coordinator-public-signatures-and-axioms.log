@@ -1,0 +1,43 @@
+'CategoryTheory.Adjunction.IsQuillenEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Quillen.localizerMorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Quillen.localizedFunctorIsoTotalLeftDerived' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.localizedFunctorIsoTotalLeftDerived_hom_fac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.isLocalizedEquivalence_iff_totalLeftDerived' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.isQuillenEquivalence_iff_derived_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.isQuillenEquivalence_iff_derived_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.isQuillenEquivalence_iff_derived_isIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.isQuillenEquivalence_iff_adjunct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.isQuillenEquivalence_iff_replacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.isQuillenEquivalence_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceConsumer.localizedDerivedIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceConsumer.identity_adjunct_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceConsumer.identity_derived_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceConsumer.identity_derived_counit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceConsumer.identity_replacementUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceConsumer.identity_replacementCounit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

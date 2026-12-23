@@ -5755,3 +5755,27 @@ concrete identity-adjunction example applying every characterization.
 Launched **MC §2.2.1** as Ultramath `smxzrl0qs`: two `moonshotai/kimi-k3.1-pro` members at maximum
 reasoning effort, 400 model steps per member and a 720-minute deadline. At launch there are zero
 accepted solutions and no coordinator replay, full verifier or external result. Disk: 41 GiB free.
+
+## MC §2.2.1 Direction B accepted locally — 2026-12-23T07:37:32Z
+
+Accepted Direction B `0937047fd77ffff203e818bd0140fd0823f1a072`, with a 554-line core (SHA-256
+`ad4e81845425aa92dca28f5c39c33a598c2bdaeb7d879ab28847c2c6fbdee27d`) and 150-line consumer
+(SHA-256 `60d41f294578833e54cff2ad9f40645b5959a2b104cbd7b4223aaf150d3244e8`). The named
+restricted localizer has underlying `CofibrantObject.ι ⋙ F`; `leftDerivedUnique` identifies its
+localized functor with total left derived F, with counit compatibility. Public theorems cover the
+localizer definition, both derived-left/right equivalences, the exact direct adjunct criterion,
+derived unit/counit isos and Hovey replacement composites, without properness/accessibility
+premises. The identity consumer applies every formulation and the comparison equation.
+
+Independent checks passed actual `long_lines.py`, the **4,468-job** `--wfail` two-module build,
+both warning-fatal source replays, all 17 principal axiom reports, native LocalAxioms
+(**78 declarations, zero violations**), exact-base scoped lint (77 declarations/13 environment
+linters) and the two-module system check. Review:
+`checks/mc-2.2.1-b-coordinator-review.md`. MISTAKES.md entry 238 records the foreground replay;
+entry 237 records the earlier record-ending whitespace fixes. This is local acceptance, not
+integration, full verification or external CI. Direction A remains active on its alternative proof.
+
+The required accepted-result backup refresh passed pre-install and installed verification:
+3,769,872 bytes, SHA-256 `2f1b3d32f296b69a217a0dcda8c0b1aba6162b584d60a7ec57b49a43ddb79bfd`,
+30 refs and 16 prerequisites, containing B at `0937047fd7` and A's current head. `QUEUE.md`
+records B accepted and A active. Disk: 41 GiB free.

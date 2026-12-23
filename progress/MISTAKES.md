@@ -1384,3 +1384,11 @@ Updated: 2026-12-22T09:10:00Z
     argument. The second commit adds only the required documentation and removes the unused
     parameter, then passes all checks. Kind: process/style/hypothesis hygiene. Rules 1/8/16/19:
     remove unused private premises and document local instances rather than hiding the findings.
+237. **Two record edits left extra blank lines at EOF.** `git diff --check` caught them in `LOG.md`
+    and the saved Hovey excerpt before the launch commits; only the trailing newlines were
+    normalized. Kind: process/record formatting. Rules 16/19: inspect final file endings and do not
+    edit source evidence to hide a check failure.
+238. **The MC §2.2.1 Direction B replay again ran foreground.** Its independent two-module review
+    took about four minutes and passed, but omitted `background: true` after a background promise.
+    Kind: tooling/workflow. Rules 16/19: use an actual background job for multi-minute reviews;
+    this was not a Lean or mathematical failure.
