@@ -1494,3 +1494,9 @@ Updated: 2026-12-22T09:10:00Z
     The target remains local integration work with no independent PR packaging. Kind:
     process/ownership verification. Rule 13/19: test exact ref membership and file presence before
     declaring a dependency upstream.
+261. **The Direction A coordinator file-list comparison used the wrong order.** Git's path order
+    puts `HomotopyColimitInvarianceConsumer.lean` before `HomotopyColimits.lean`; the initial
+    expected list used core-first order and stopped before replay. Sorting both lists fixed the
+    harness and the full review passed. Kind: tooling/verification harness. Rules 16/19: compare
+    path sets, not an assumed declaration order, and do not attribute harness failures to the
+    candidate.

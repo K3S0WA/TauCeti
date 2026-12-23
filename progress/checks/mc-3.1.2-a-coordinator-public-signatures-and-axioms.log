@@ -1,0 +1,67 @@
+'CategoryTheory.Localization.IsHomotopyColimitCocone.bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyColimitCocone.of_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homotopyColimitCoconeι_precompose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homotopyColimitMap_precompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.isHomotopyColimitCocone_precompose_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homotopyColimitCoconeι_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyColimitMap_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.isHomotopyColimitCocone_extend_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homotopyColimitMap_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyColimitMap_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.IsHomotopyColimitCocone.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.IsHomotopyColimitCocone.compare_comp_coconeι' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyColimitCocone.compare_comp_compare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyColimitCocone.comparisonIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyColimitCocone.comparisonIso_hom_comp_coconeι' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyColimitCocone.comparisonIso_inv_comp_coconeι' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyColimitCocone.eq_compare_of_comp_coconeι' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyColimitCocone.comparisonIso_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.precomposedComparisonIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.precomposedComparisonIso_hom_comp_coconeι' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.extendedDesc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.extendedDesc_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.DiscretePUnit.isHomotopyColimitCocone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.DiscretePUnit.diagram' depends on axioms: [propext]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.DiscretePUnit.firstCocone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.DiscretePUnit.secondCocone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.DiscretePUnit.concreteComparisonIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

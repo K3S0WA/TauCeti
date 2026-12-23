@@ -1,0 +1,7 @@
+2026-12-23T12:34:11Z
+## al/homotopy-colimit-invariance
+49be752aae83a2f7b12a001496ba6c22d8bcd3b5
+a5796add0c1fcf7ce0f1982c9ea8e17a73c9d3a8da7a8b547ab90cfff69b6214  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-colimit-invariance-alt/TauCeti/CategoryTheory/Localization/HomotopyColimitInvariance.lean
+53465ee50a5c2b51e619770247c9e2004383ed56b959288c5cf127beb9294b19  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-colimit-invariance-alt/TauCeti/CategoryTheory/Localization/HomotopyColimitInvarianceConsumer.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  180G   66G  74% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

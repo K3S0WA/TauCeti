@@ -6133,3 +6133,26 @@ universal Hom-bijection/Yoneda arguments. Both must prove levelwise-diagram inva
 weak-equivalence-out-of-point invariance and compatible localized uniqueness, with a meaningful
 consumer and Q5 declarations of at most 50 lines. Both are running; there are zero accepted
 submissions and no coordinator replay. `QUEUE.md` records the live run. Disk: 67 GiB free.
+
+## MC §3.1.2 solved with two proofs; A integrated — 2026-12-23T12:43:00Z
+
+Accepted Direction B `49be752aae83a2f7b12a001496ba6c22d8bcd3b5`: canonical-localization
+precompose/extend invariance transported to arbitrary localizations, `homotopyColimitIso` with
+both inverse equations and cocone specs, plus a discrete-PUnit witness. Independent replay passed
+actual long lines, both warning-fatal replays, **2,222-job** build, **28** allowed axiom reports,
+native LocalAxioms (**34 declarations/zero violations**), exact-base lint (**34 declarations/13
+linters/no findings**) and Q5 (maximum 21). Review: `checks/mc-3.1.2-b-coordinator-review.md`.
+
+Accepted Direction A `aecb9573c0ee3c109d9bfae7e5dc4c4cfca35b47`: arbitrary-localization
+precompose/extend invariance, desc-based comparison with both inverse equations and compatibility,
+and uniqueness of a compatible isomorphism. Independent replay passed actual long lines, both
+warning-fatal replays, **2,220-job** build, **27** allowed axiom reports, native LocalAxioms
+(**78 declarations/zero violations**), exact-base lint (**77 declarations/13 linters/no findings**)
+and Q5 (maximum 30). MISTAKES.md entry 261 records a corrected coordinator path-order harness
+error, not a candidate issue. Review: `checks/mc-3.1.2-a-coordinator-review.md`.
+
+A is integrated as `5e04fa05a03b740871696bfccbbb82edc3f72fc8` because it works directly in
+the canonical module without `import all`; B remains an independent alternative. The integrated
+ordinary build completed **2,220 jobs** and both warning-fatal replays pass. The run ended solved
+with two accepted solutions; no full verifier or external CI is claimed. The required backup
+refresh follows this records commit.

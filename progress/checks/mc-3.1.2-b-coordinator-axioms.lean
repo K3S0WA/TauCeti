@@ -1,0 +1,55 @@
+module
+
+import TauCeti.CategoryTheory.Localization.HomotopyColimitInvariance
+import TauCeti.CategoryTheory.Localization.HomotopyColimitInvarianceConsumer
+
+open CategoryTheory.Localization
+open CategoryTheory.Localization.HomotopyColimitInvarianceConsumer
+
+#check homotopyColimitCoconeι_precompose
+#check homotopyColimitCoconeι_extend
+#check homotopyColimitMap_precompose
+#check homotopyColimitMap_extend
+#check isHomotopyColimitCocone_precompose_iff_canonical
+#check isHomotopyColimitCocone_precompose_iff
+#check isHomotopyColimitCocone_extend_iff_canonical
+#check isHomotopyColimitCocone_extend_iff
+#check homotopyColimitIso
+#check homotopyColimitIso_hom_spec
+#check homotopyColimitIso_inv_spec
+#check homotopyColimitIso_hom_eq
+#check transportedIsHomotopyColimitCocone
+#check extendedIsHomotopyColimitCocone
+#check precomposedComparisonIso
+#check precomposedComparisonIso_hom_spec
+#check discretePUnitComparisonIso
+#check discretePUnitComparisonIso_hom_spec
+
+#print axioms homotopyColimitCoconeι_precompose
+#print axioms homotopyColimitCoconeι_extend
+#print axioms homotopyColimitMap_precompose
+#print axioms homotopyColimitMap_extend
+#print axioms isHomotopyColimitCocone_precompose_iff_canonical
+#print axioms isHomotopyColimitCocone_precompose_iff
+#print axioms isHomotopyColimitCocone_extend_iff_canonical
+#print axioms isHomotopyColimitCocone_extend_iff
+#print axioms homotopyColimitIso
+#print axioms homotopyColimitIso_hom_spec
+#print axioms homotopyColimitIso_inv_spec
+#print axioms homotopyColimitIso_hom_eq
+#print axioms transportedIsHomotopyColimitCocone
+#print axioms extendedIsHomotopyColimitCocone
+#print axioms precomposedComparisonIso
+#print axioms precomposedComparisonIso_hom_spec
+#print axioms discretePUnitDiagramLocalization
+#print axioms discretePUnit_isHomotopyColimitCocone
+#print axioms discretePUnitSource
+#print axioms discretePUnitTarget
+#print axioms discretePUnitDiagramMap
+#print axioms discretePUnitDiagramMap_isWeakEquivalence
+#print axioms discretePUnitCocone
+#print axioms discretePUnitExtendedCocone
+#print axioms discretePUnitCocone_isHomotopyColimit
+#print axioms discretePUnitExtendedCocone_isHomotopyColimit
+#print axioms discretePUnitComparisonIso
+#print axioms discretePUnitComparisonIso_hom_spec

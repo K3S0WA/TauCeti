@@ -1,0 +1,130 @@
+⚠ [1139/1651] Replayed Mathlib.CategoryTheory.ConcreteCategory.Basic
+warning: Mathlib/CategoryTheory/ConcreteCategory/Basic.lean:34:10: No bibliography entry `ahrens2017` in `docs/references.bib`.
+⚠ [1164/1651] Replayed Mathlib.Order.Heyting.Basic
+warning: Mathlib/Order/Heyting/Basic.lean:46:8: No bibliography entry `borceux-vol3` in `docs/references.bib`.
+⚠ [1166/1651] Replayed Mathlib.Order.BooleanAlgebra.Defs
+warning: Mathlib/Order/BooleanAlgebra/Defs.lean:45:6: No bibliography entry `Stone1935` in `docs/references.bib`.
+warning: Mathlib/Order/BooleanAlgebra/Defs.lean:53:8: No bibliography entry `Stone1935` in `docs/references.bib`.
+warning: Mathlib/Order/BooleanAlgebra/Defs.lean:55:8: No bibliography entry `Gratzer2011` in `docs/references.bib`.
+⚠ [1199/1651] Replayed Mathlib.Order.BooleanAlgebra.Basic
+warning: Mathlib/Order/BooleanAlgebra/Basic.lean:20:8: No bibliography entry `Stone1935` in `docs/references.bib`.
+warning: Mathlib/Order/BooleanAlgebra/Basic.lean:22:8: No bibliography entry `Gratzer2011` in `docs/references.bib`.
+warning: Mathlib/Order/BooleanAlgebra/Basic.lean:40:8: No bibliography entry `Gratzer2011` in `docs/references.bib`.
+⚠ [1267/1651] Replayed Mathlib.Order.Directed
+warning: Mathlib/Order/Directed.lean:31:8: No bibliography entry `GierzEtAl1980` in `docs/references.bib`.
+⚠ [1323/1651] Replayed Mathlib.Order.CompleteBooleanAlgebra
+warning: Mathlib/Order/CompleteBooleanAlgebra.lean:47:8: No bibliography entry `borceux-vol3` in `docs/references.bib`.
+⚠ [1377/1651] Replayed Mathlib.CategoryTheory.Localization.Construction
+warning: Mathlib/CategoryTheory/Localization/Construction.lean:34:8: No bibliography entry `gabriel-zisman-1967` in `docs/references.bib`.
+⚠ [1386/1651] Replayed Mathlib.CategoryTheory.Localization.LocalizerMorphism
+warning: Mathlib/CategoryTheory/Localization/LocalizerMorphism.lean:26:8: No bibliography entry `KahnMaltsiniotis2008` in `docs/references.bib`.
+⚠ [1563/1651] Replayed Mathlib.CategoryTheory.Limits.Shapes.StrongEpi
+warning: Mathlib/CategoryTheory/Limits/Shapes/StrongEpi.lean:36:8: No bibliography entry `borceux-vol1` in `docs/references.bib`.
+⚠ [1690/1762] Replayed Mathlib.CategoryTheory.Limits.Shapes.Equalizers
+warning: Mathlib/CategoryTheory/Limits/Shapes/Equalizers.lean:45:8: No bibliography entry `borceux-vol1` in `docs/references.bib`.
+⚠ [1805/1867] Replayed Mathlib.CategoryTheory.Limits.Creates
+warning: Mathlib/CategoryTheory/Limits/Creates.lean:19:8: No bibliography entry `riehl2017` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Limits/Creates.lean:69:30: No bibliography entry `riehl2017` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Limits/Creates.lean:103:38: No bibliography entry `riehl2017` in `docs/references.bib`.
+⚠ [1814/1867] Replayed Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
+warning: Mathlib/CategoryTheory/Limits/Shapes/ZeroObjects.lean:19:8: No bibliography entry `borceux-vol2` in `docs/references.bib`.
+⚠ [1819/1867] Replayed Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
+warning: Mathlib/CategoryTheory/Limits/Shapes/ZeroMorphisms.lean:27:8: No bibliography entry `borceux-vol2` in `docs/references.bib`.
+⚠ [1824/1867] Replayed Mathlib.CategoryTheory.Limits.Shapes.Kernels
+warning: Mathlib/CategoryTheory/Limits/Shapes/Kernels.lean:50:8: No bibliography entry `borceux-vol2` in `docs/references.bib`.
+✔ [1852/1875] Built Mathlib.CategoryTheory.Limits.Unit (756ms)
+✔ [1864/1900] Built Mathlib.CategoryTheory.Limits.Preorder (1.1s)
+✔ [1866/1900] Built Mathlib.Order.Interval.Set.InitialSeg (1.1s)
+⚠ [1876/1900] Replayed Mathlib.CategoryTheory.Elements
+warning: Mathlib/CategoryTheory/Elements.lean:29:8: No bibliography entry `riehl2017` in `docs/references.bib`.
+✔ [1880/1900] Built TauCeti.CategoryTheory.Localization.HomotopyColimits (1.5s)
+⚠ [1887/1900] Replayed Mathlib.CategoryTheory.Limits.Final
+warning: Mathlib/CategoryTheory/Limits/Final.lean:68:8: No bibliography entry `borceux-vol1` in `docs/references.bib`.
+✔ [1889/1916] Built Mathlib.CategoryTheory.Limits.Shapes.Preorder.Basic (460ms)
+✔ [1893/1921] Built Mathlib.CategoryTheory.Products.Bifunctor (521ms)
+✔ [1895/1925] Built Mathlib.CategoryTheory.Limits.IsConnected (624ms)
+✔ [1896/1925] Built Mathlib.CategoryTheory.Limits.Shapes.Equivalence (442ms)
+✔ [1898/1925] Built Mathlib.CategoryTheory.Adjunction.Comma (891ms)
+⚠ [1900/1925] Built Mathlib.CategoryTheory.RestrictedYoneda (627ms)
+warning: Mathlib/CategoryTheory/RestrictedYoneda.lean:21:8: No bibliography entry `maclanemoerdijk1992` in `docs/references.bib`.
+✔ [1901/1925] Built Mathlib.CategoryTheory.Limits.Comma (3.2s)
+✔ [1904/1925] Built Mathlib.CategoryTheory.Limits.Fubini (3.2s)
+✔ [1906/1925] Built Mathlib.CategoryTheory.Limits.Shapes.Preorder.HasIterationOfShape (740ms)
+⚠ [1907/1937] Built Mathlib.CategoryTheory.Comma.Presheaf.Basic (4.1s)
+warning: Mathlib/CategoryTheory/Comma/Presheaf/Basic.lean:63:8: No bibliography entry `Kashiwara2006` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Comma/Presheaf/Basic.lean:608:30: No bibliography entry `Kashiwara2006` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Comma/Presheaf/Basic.lean:618:30: No bibliography entry `Kashiwara2006` in `docs/references.bib`.
+⚠ [1909/1937] Replayed Mathlib.CategoryTheory.Adjunction.FullyFaithful
+warning: Mathlib/CategoryTheory/Adjunction/FullyFaithful.lean:25:30: No bibliography entry `riehl2017` in `docs/references.bib`.
+✔ [1915/1939] Built Mathlib.CategoryTheory.Limits.ConeCategory (2.2s)
+✔ [1920/1943] Built Mathlib.Tactic.CategoryTheory.CancelIso (571ms)
+✔ [1921/1949] Built Mathlib.CategoryTheory.Limits.Over (929ms)
+✔ [1925/1949] Built Mathlib.Tactic.CategoryTheory.Coherence.Datatypes (839ms)
+✔ [1928/1962] Built Mathlib.Tactic.CategoryTheory.MonoidalComp (736ms)
+✔ [1930/1962] Built Mathlib.CategoryTheory.Limits.Preserves.Bifunctor (2.4s)
+✔ [1931/1999] Built Mathlib.Tactic.CategoryTheory.Coherence.PureCoherence (1.7s)
+✔ [1959/2012] Built Mathlib.CategoryTheory.Functor.KanExtension.Basic (6.3s)
+✔ [1965/2012] Built Mathlib.Tactic.CategoryTheory.Monoidal.Datatypes (1.7s)
+✔ [1968/2013] Built Mathlib.Tactic.BDSimp (284ms)
+✔ [1970/2020] Built Mathlib.Tactic.CategoryTheory.Coherence.Normalize (1.7s)
+✔ [1972/2020] Built Mathlib.CategoryTheory.Adjunction.Parametrized (1.1s)
+✔ [1973/2029] Built Mathlib.Tactic.CategoryTheory.Coherence.Basic (825ms)
+✔ [1976/2030] Built Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence (1.0s)
+✔ [1980/2030] Built Mathlib.Tactic.CategoryTheory.Monoidal.Normalize (2.5s)
+✔ [1982/2038] Built Mathlib.CategoryTheory.Functor.KanExtension.Pointwise (3.3s)
+✔ [1984/2038] Built Mathlib.CategoryTheory.Comma.StructuredArrow.Functor (1.7s)
+✔ [1987/2039] Built Mathlib.CategoryTheory.Monoidal.CoherenceLemmas (563ms)
+✔ [1991/2039] Built Mathlib.CategoryTheory.Products.Associator (1.0s)
+✔ [1992/2039] Built Mathlib.CategoryTheory.Discrete.StructuredArrow (672ms)
+✔ [1993/2039] Built Mathlib.CategoryTheory.Functor.KanExtension.DenseAt (796ms)
+✔ [1997/2042] Built Mathlib.CategoryTheory.Limits.Shapes.Preorder.PrincipalSeg (540ms)
+✔ [1998/2042] Built Mathlib.CategoryTheory.Monoidal.Opposite (2.4s)
+✔ [1999/2042] Built Mathlib.Tactic.CategoryTheory.Monoidal.Basic (2.4s)
+✔ [2001/2042] Built Mathlib.CategoryTheory.Limits.Final.Connected (556ms)
+✔ [2002/2047] Built Mathlib.CategoryTheory.Functor.KanExtension.Dense (701ms)
+✔ [2006/2049] Built Mathlib.CategoryTheory.Functor.KanExtension.Adjunction (2.4s)
+✔ [2008/2049] Built Mathlib.Order.SetIsMax (290ms)
+✔ [2012/2116] Built Mathlib.Order.Interval.Set.Limit (423ms)
+✔ [2117/2168] Built Mathlib.CategoryTheory.Monoidal.Closed.Basic (1.7s)
+✔ [2125/2169] Built Mathlib.Order.SuccPred.Fin (623ms)
+⚠ [2127/2212] Built Mathlib.CategoryTheory.Functor.KanExtension.DenseAtYoneda (1.4s)
+warning: Mathlib/CategoryTheory/Functor/KanExtension/DenseAtYoneda.lean:34:8: No bibliography entry `Kashiwara2006` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Functor/KanExtension/DenseAtYoneda.lean:201:31: No bibliography entry `Kashiwara2006` in `docs/references.bib`.
+✔ [2133/2212] Built Mathlib.Order.SuccPred.InitialSeg (660ms)
+⚠ [2142/2212] Replayed Mathlib.CategoryTheory.Monad.Algebra
+warning: Mathlib/CategoryTheory/Monad/Algebra.lean:23:8: No bibliography entry `riehl2017` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Monad/Algebra.lean:40:29: No bibliography entry `riehl2017` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Monad/Algebra.lean:131:29: No bibliography entry `riehl2017` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Monad/Algebra.lean:198:35: No bibliography entry `riehl2017` in `docs/references.bib`.
+⚠ [2153/2212] Replayed Mathlib.CategoryTheory.EffectiveEpi.Basic
+warning: Mathlib/CategoryTheory/EffectiveEpi/Basic.lean:33:8: No bibliography entry `johnstone2002` in `docs/references.bib`.
+✔ [2163/2220] Built Mathlib.CategoryTheory.Limits.Shapes.Preorder.Fin (473ms)
+✔ [2166/2220] Built Mathlib.Order.Interval.Set.SuccOrder (489ms)
+✔ [2174/2220] Built Mathlib.Order.Shrink (561ms)
+✔ [2177/2220] Built Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono (518ms)
+⚠ [2179/2220] Built Mathlib.CategoryTheory.Functor.KanExtension.RestrictedYoneda (1.9s)
+warning: Mathlib/CategoryTheory/Functor/KanExtension/RestrictedYoneda.lean:29:8: No bibliography entry `maclanemoerdijk1992` in `docs/references.bib`.
+⚠ [2181/2220] Built Mathlib.CategoryTheory.Monoidal.Braided.Basic (3.4s)
+warning: Mathlib/CategoryTheory/Monoidal/Braided/Basic.lean:30:8: No bibliography entry `egno15` in `docs/references.bib`.
+✔ [2183/2220] Built Mathlib.CategoryTheory.Monoidal.Limits.Preserves (411ms)
+✔ [2185/2220] Built Mathlib.CategoryTheory.Functor.KanExtension.Yoneda (1.3s)
+✔ [2187/2220] Built Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory (1.0s)
+✔ [2189/2220] Built Mathlib.CategoryTheory.Monoidal.FunctorCategory (2.4s)
+✔ [2191/2220] Built Mathlib.CategoryTheory.Monoidal.ExternalProduct.Basic (1.1s)
+✔ [2193/2220] Built Mathlib.CategoryTheory.Monoidal.Cartesian.Basic (6.0s)
+✔ [2195/2220] Built Mathlib.CategoryTheory.Monoidal.Types.Basic (445ms)
+✔ [2197/2220] Built Mathlib.CategoryTheory.Monoidal.Closed.Cartesian (523ms)
+✔ [2199/2220] Built Mathlib.CategoryTheory.Monoidal.Cartesian.FunctorCategory (932ms)
+✔ [2201/2220] Built Mathlib.CategoryTheory.Monoidal.Closed.Types (373ms)
+⚠ [2203/2220] Built Mathlib.CategoryTheory.Limits.Sifted (738ms)
+warning: Mathlib/CategoryTheory/Limits/Sifted.lean:38:8: No bibliography entry `Adamek_Rosicky_Vitale_2010` in `docs/references.bib`.
+⚠ [2205/2220] Built Mathlib.CategoryTheory.Filtered.Final (790ms)
+warning: Mathlib/CategoryTheory/Filtered/Final.lean:36:8: No bibliography entry `Kashiwara2006` in `docs/references.bib`.
+✔ [2207/2220] Built Mathlib.Order.Interval.Set.Final (334ms)
+✔ [2209/2220] Built Mathlib.CategoryTheory.Limits.Shapes.Preorder.WellOrderContinuous (523ms)
+✔ [2211/2220] Built Mathlib.CategoryTheory.Limits.Preserves.Shapes.Preorder (386ms)
+✔ [2213/2220] Built Mathlib.CategoryTheory.Limits.Shapes.Preorder.TransfiniteCompositionOfShape (698ms)
+✔ [2215/2220] Built Mathlib.CategoryTheory.MorphismProperty.TransfiniteComposition (857ms)
+✔ [2217/2220] Built Mathlib.CategoryTheory.MorphismProperty.FunctorCategory (410ms)
+✔ [2219/2220] Built TauCeti.CategoryTheory.Localization.HomotopyColimitInvarianceConsumer (510ms)
+Build completed successfully (2220 jobs).

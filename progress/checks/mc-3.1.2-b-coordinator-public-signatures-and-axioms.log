@@ -1,0 +1,221 @@
+CategoryTheory.Localization.homotopyColimitCoconeι_precompose.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ}
+  [CategoryTheory.SmallCategory J] {C : Type uC} [CategoryTheory.Category.{vC, uC} C]
+  (W : CategoryTheory.MorphismProperty C) {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] (L : CategoryTheory.Functor C D) [L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ) [LJ.IsLocalization (W.functorCategory J)]
+  {F G : CategoryTheory.Functor J C} (τ : F ⟶ G) (c : CategoryTheory.Limits.Cocone G) :
+  homotopyColimitCoconeι W L LJ ((CategoryTheory.Limits.Cocone.precompose τ).obj c) =
+    CategoryTheory.CategoryStruct.comp (LJ.map τ) (homotopyColimitCoconeι W L LJ c)
+CategoryTheory.Localization.homotopyColimitCoconeι_extend.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ}
+  [CategoryTheory.SmallCategory J] {C : Type uC} [CategoryTheory.Category.{vC, uC} C]
+  (W : CategoryTheory.MorphismProperty C) {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] (L : CategoryTheory.Functor C D) [L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ) [LJ.IsLocalization (W.functorCategory J)]
+  {F : CategoryTheory.Functor J C} (c : CategoryTheory.Limits.Cocone F) {X : C} (f : c.pt ⟶ X) :
+  homotopyColimitCoconeι W L LJ (c.extend f) =
+    CategoryTheory.CategoryStruct.comp (homotopyColimitCoconeι W L LJ c) ((homotopyConst W L LJ).map (L.map f))
+CategoryTheory.Localization.homotopyColimitMap_precompose.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ}
+  [CategoryTheory.SmallCategory J] {C : Type uC} [CategoryTheory.Category.{vC, uC} C]
+  (W : CategoryTheory.MorphismProperty C) {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] (L : CategoryTheory.Functor C D) [L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ) [LJ.IsLocalization (W.functorCategory J)]
+  {F G : CategoryTheory.Functor J C} (τ : F ⟶ G) (c : CategoryTheory.Limits.Cocone G) {Y : D} (f : L.obj c.pt ⟶ Y) :
+  homotopyColimitMap W L LJ ((CategoryTheory.Limits.Cocone.precompose τ).obj c) f =
+    CategoryTheory.CategoryStruct.comp (LJ.map τ) (homotopyColimitMap W L LJ c f)
+CategoryTheory.Localization.homotopyColimitMap_extend.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ}
+  [CategoryTheory.SmallCategory J] {C : Type uC} [CategoryTheory.Category.{vC, uC} C]
+  (W : CategoryTheory.MorphismProperty C) {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] (L : CategoryTheory.Functor C D) [L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ) [LJ.IsLocalization (W.functorCategory J)]
+  {F : CategoryTheory.Functor J C} (c : CategoryTheory.Limits.Cocone F) {X : C} (f : c.pt ⟶ X) {Y : D}
+  (g : L.obj X ⟶ Y) :
+  homotopyColimitMap W L LJ (c.extend f) g =
+    homotopyColimitMap W L LJ c (CategoryTheory.CategoryStruct.comp (L.map f) g)
+CategoryTheory.Localization.isHomotopyColimitCocone_precompose_iff_canonical.{uJ, vC, uC} {J : Type uJ}
+  [CategoryTheory.SmallCategory J] {C : Type uC} [CategoryTheory.Category.{vC, uC} C]
+  (W : CategoryTheory.MorphismProperty C) {F G : CategoryTheory.Functor J C} (τ : F ⟶ G) (hτ : W.functorCategory J τ)
+  (c : CategoryTheory.Limits.Cocone G) :
+  IsHomotopyColimitCocone W W.Q (W.functorCategory J).Q ((CategoryTheory.Limits.Cocone.precompose τ).obj c) ↔
+    IsHomotopyColimitCocone W W.Q (W.functorCategory J).Q c
+CategoryTheory.Localization.isHomotopyColimitCocone_precompose_iff.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ}
+  [CategoryTheory.SmallCategory J] {C : Type uC} [CategoryTheory.Category.{vC, uC} C]
+  (W : CategoryTheory.MorphismProperty C) {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] (L : CategoryTheory.Functor C D) [L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ) [LJ.IsLocalization (W.functorCategory J)]
+  {F G : CategoryTheory.Functor J C} (τ : F ⟶ G) (hτ : W.functorCategory J τ) (c : CategoryTheory.Limits.Cocone G) :
+  IsHomotopyColimitCocone W L LJ ((CategoryTheory.Limits.Cocone.precompose τ).obj c) ↔ IsHomotopyColimitCocone W L LJ c
+CategoryTheory.Localization.isHomotopyColimitCocone_extend_iff_canonical.{uJ, vC, uC} {J : Type uJ}
+  [CategoryTheory.SmallCategory J] {C : Type uC} [CategoryTheory.Category.{vC, uC} C]
+  (W : CategoryTheory.MorphismProperty C) {F : CategoryTheory.Functor J C} (c : CategoryTheory.Limits.Cocone F) {X : C}
+  (f : c.pt ⟶ X) (hf : W f) :
+  IsHomotopyColimitCocone W W.Q (W.functorCategory J).Q (c.extend f) ↔
+    IsHomotopyColimitCocone W W.Q (W.functorCategory J).Q c
+CategoryTheory.Localization.isHomotopyColimitCocone_extend_iff.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ}
+  [CategoryTheory.SmallCategory J] {C : Type uC} [CategoryTheory.Category.{vC, uC} C]
+  (W : CategoryTheory.MorphismProperty C) {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] (L : CategoryTheory.Functor C D) [L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ) [LJ.IsLocalization (W.functorCategory J)]
+  {F : CategoryTheory.Functor J C} (c : CategoryTheory.Limits.Cocone F) {X : C} (f : c.pt ⟶ X) (hf : W f) :
+  IsHomotopyColimitCocone W L LJ (c.extend f) ↔ IsHomotopyColimitCocone W L LJ c
+CategoryTheory.Localization.homotopyColimitIso.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ}
+  [CategoryTheory.SmallCategory J] {C : Type uC} [CategoryTheory.Category.{vC, uC} C]
+  (W : CategoryTheory.MorphismProperty C) {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] (L : CategoryTheory.Functor C D) [L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ) [LJ.IsLocalization (W.functorCategory J)]
+  {F : CategoryTheory.Functor J C} {c c' : CategoryTheory.Limits.Cocone F} (h : IsHomotopyColimitCocone W L LJ c)
+  (h' : IsHomotopyColimitCocone W L LJ c') : L.obj c.pt ≅ L.obj c'.pt
+CategoryTheory.Localization.homotopyColimitIso_hom_spec.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ}
+  [CategoryTheory.SmallCategory J] {C : Type uC} [CategoryTheory.Category.{vC, uC} C]
+  (W : CategoryTheory.MorphismProperty C) {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] (L : CategoryTheory.Functor C D) [L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ) [LJ.IsLocalization (W.functorCategory J)]
+  {F : CategoryTheory.Functor J C} {c c' : CategoryTheory.Limits.Cocone F} (h : IsHomotopyColimitCocone W L LJ c)
+  (h' : IsHomotopyColimitCocone W L LJ c') :
+  CategoryTheory.CategoryStruct.comp (homotopyColimitCoconeι W L LJ c)
+      ((homotopyConst W L LJ).map (homotopyColimitIso W L LJ h h').hom) =
+    homotopyColimitCoconeι W L LJ c'
+CategoryTheory.Localization.homotopyColimitIso_inv_spec.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ}
+  [CategoryTheory.SmallCategory J] {C : Type uC} [CategoryTheory.Category.{vC, uC} C]
+  (W : CategoryTheory.MorphismProperty C) {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] (L : CategoryTheory.Functor C D) [L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ) [LJ.IsLocalization (W.functorCategory J)]
+  {F : CategoryTheory.Functor J C} {c c' : CategoryTheory.Limits.Cocone F} (h : IsHomotopyColimitCocone W L LJ c)
+  (h' : IsHomotopyColimitCocone W L LJ c') :
+  CategoryTheory.CategoryStruct.comp (homotopyColimitCoconeι W L LJ c')
+      ((homotopyConst W L LJ).map (homotopyColimitIso W L LJ h h').inv) =
+    homotopyColimitCoconeι W L LJ c
+CategoryTheory.Localization.homotopyColimitIso_hom_eq.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ}
+  [CategoryTheory.SmallCategory J] {C : Type uC} [CategoryTheory.Category.{vC, uC} C]
+  (W : CategoryTheory.MorphismProperty C) {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] (L : CategoryTheory.Functor C D) [L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ) [LJ.IsLocalization (W.functorCategory J)]
+  {F : CategoryTheory.Functor J C} {c c' : CategoryTheory.Limits.Cocone F} (h : IsHomotopyColimitCocone W L LJ c)
+  (h' : IsHomotopyColimitCocone W L LJ c') (f : L.obj c.pt ⟶ L.obj c'.pt)
+  (hf :
+    CategoryTheory.CategoryStruct.comp (homotopyColimitCoconeι W L LJ c) ((homotopyConst W L LJ).map f) =
+      homotopyColimitCoconeι W L LJ c') :
+  f = (homotopyColimitIso W L LJ h h').hom
+CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.transportedIsHomotopyColimitCocone.{uJ, vC, uC, vD, uD,
+    vDJ, uDJ}
+  {J : Type uJ} [CategoryTheory.SmallCategory J] {C : Type uC} [CategoryTheory.Category.{vC, uC} C]
+  (W : CategoryTheory.MorphismProperty C) {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] (L : CategoryTheory.Functor C D) [L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ) [LJ.IsLocalization (W.functorCategory J)]
+  {F G : CategoryTheory.Functor J C} (τ : F ⟶ G) (hτ : W.functorCategory J τ) (c : CategoryTheory.Limits.Cocone G)
+  (h : IsHomotopyColimitCocone W L LJ c) :
+  IsHomotopyColimitCocone W L LJ ((CategoryTheory.Limits.Cocone.precompose τ).obj c)
+CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.extendedIsHomotopyColimitCocone.{uJ, vC, uC, vD, uD, vDJ,
+    uDJ}
+  {J : Type uJ} [CategoryTheory.SmallCategory J] {C : Type uC} [CategoryTheory.Category.{vC, uC} C]
+  (W : CategoryTheory.MorphismProperty C) {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] (L : CategoryTheory.Functor C D) [L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ) [LJ.IsLocalization (W.functorCategory J)]
+  {F : CategoryTheory.Functor J C} (c : CategoryTheory.Limits.Cocone F) {X : C} (f : c.pt ⟶ X) (hf : W f)
+  (h : IsHomotopyColimitCocone W L LJ c) : IsHomotopyColimitCocone W L LJ (c.extend f)
+CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.precomposedComparisonIso.{uJ, vC, uC, vD, uD, vDJ, uDJ}
+  {J : Type uJ} [CategoryTheory.SmallCategory J] {C : Type uC} [CategoryTheory.Category.{vC, uC} C]
+  (W : CategoryTheory.MorphismProperty C) {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] (L : CategoryTheory.Functor C D) [L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ) [LJ.IsLocalization (W.functorCategory J)]
+  {F G : CategoryTheory.Functor J C} (τ : F ⟶ G) (hτ : W.functorCategory J τ) (c c' : CategoryTheory.Limits.Cocone G)
+  (h : IsHomotopyColimitCocone W L LJ c) (h' : IsHomotopyColimitCocone W L LJ c') : L.obj c.pt ≅ L.obj c'.pt
+CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.precomposedComparisonIso_hom_spec.{uJ, vC, uC, vD, uD,
+    vDJ, uDJ}
+  {J : Type uJ} [CategoryTheory.SmallCategory J] {C : Type uC} [CategoryTheory.Category.{vC, uC} C]
+  (W : CategoryTheory.MorphismProperty C) {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] (L : CategoryTheory.Functor C D) [L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ) [LJ.IsLocalization (W.functorCategory J)]
+  {F G : CategoryTheory.Functor J C} (τ : F ⟶ G) (hτ : W.functorCategory J τ) (c c' : CategoryTheory.Limits.Cocone G)
+  (h : IsHomotopyColimitCocone W L LJ c) (h' : IsHomotopyColimitCocone W L LJ c') :
+  CategoryTheory.CategoryStruct.comp (homotopyColimitCoconeι W L LJ ((CategoryTheory.Limits.Cocone.precompose τ).obj c))
+      ((homotopyConst W L LJ).map (precomposedComparisonIso W L LJ τ hτ c c' h h').hom) =
+    homotopyColimitCoconeι W L LJ ((CategoryTheory.Limits.Cocone.precompose τ).obj c')
+CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.discretePUnitComparisonIso.{u_1} :
+  (CategoryTheory.Functor.id (CategoryTheory.Discrete PUnit.{u_1 + 1})).obj discretePUnitCocone.pt ≅
+    (CategoryTheory.Functor.id (CategoryTheory.Discrete PUnit.{u_1 + 1})).obj discretePUnitExtendedCocone.pt
+CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.discretePUnitComparisonIso_hom_spec.{u_1} :
+  CategoryTheory.CategoryStruct.comp
+      (homotopyColimitCoconeι (CategoryTheory.MorphismProperty.isomorphisms (CategoryTheory.Discrete PUnit.{u_1 + 1}))
+        (CategoryTheory.Functor.id (CategoryTheory.Discrete PUnit.{u_1 + 1}))
+        (CategoryTheory.Functor.id
+          (CategoryTheory.Functor (CategoryTheory.Discrete PUnit.{u_1 + 1}) (CategoryTheory.Discrete PUnit.{u_1 + 1})))
+        ((CategoryTheory.Limits.Cocone.precompose discretePUnitDiagramMap).obj discretePUnitCocone))
+      ((homotopyConst (CategoryTheory.MorphismProperty.isomorphisms (CategoryTheory.Discrete PUnit.{u_1 + 1}))
+            (CategoryTheory.Functor.id (CategoryTheory.Discrete PUnit.{u_1 + 1}))
+            (CategoryTheory.Functor.id
+              (CategoryTheory.Functor (CategoryTheory.Discrete PUnit.{u_1 + 1})
+                (CategoryTheory.Discrete PUnit.{u_1 + 1})))).map
+        discretePUnitComparisonIso.hom) =
+    homotopyColimitCoconeι (CategoryTheory.MorphismProperty.isomorphisms (CategoryTheory.Discrete PUnit.{u_1 + 1}))
+      (CategoryTheory.Functor.id (CategoryTheory.Discrete PUnit.{u_1 + 1}))
+      (CategoryTheory.Functor.id
+        (CategoryTheory.Functor (CategoryTheory.Discrete PUnit.{u_1 + 1}) (CategoryTheory.Discrete PUnit.{u_1 + 1})))
+      ((CategoryTheory.Limits.Cocone.precompose discretePUnitDiagramMap).obj discretePUnitExtendedCocone)
+'CategoryTheory.Localization.homotopyColimitCoconeι_precompose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homotopyColimitCoconeι_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyColimitMap_precompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyColimitMap_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.isHomotopyColimitCocone_precompose_iff_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.isHomotopyColimitCocone_precompose_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.isHomotopyColimitCocone_extend_iff_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.isHomotopyColimitCocone_extend_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homotopyColimitIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyColimitIso_hom_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyColimitIso_inv_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyColimitIso_hom_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.transportedIsHomotopyColimitCocone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.extendedIsHomotopyColimitCocone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.precomposedComparisonIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.precomposedComparisonIso_hom_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.discretePUnitDiagramLocalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.discretePUnit_isHomotopyColimitCocone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.discretePUnitSource' depends on axioms: [propext]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.discretePUnitTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.discretePUnitDiagramMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.discretePUnitDiagramMap_isWeakEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.discretePUnitCocone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.discretePUnitExtendedCocone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.discretePUnitCocone_isHomotopyColimit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.discretePUnitExtendedCocone_isHomotopyColimit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.discretePUnitComparisonIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.HomotopyColimitInvarianceConsumer.discretePUnitComparisonIso_hom_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

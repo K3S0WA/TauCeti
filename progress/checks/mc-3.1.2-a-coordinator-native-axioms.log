@@ -1,0 +1,3 @@
+local-axioms: TauCeti.CategoryTheory.Localization.HomotopyColimits: checked 62 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Localization.HomotopyColimitInvarianceConsumer: checked 16 compiled declaration(s)
+local-axioms: checked 2 changed module(s), 78 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
