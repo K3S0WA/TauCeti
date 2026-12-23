@@ -5,7 +5,8 @@ Authors: The Tau Ceti contributors
 -/
 module
 
-public import TauCeti.CategoryTheory.Presentable.JointEquifierAccessible
+public import TauCeti.CategoryTheory.Presentable.EquifierAccessible
+public import TauCeti.CategoryTheory.Presentable.Pi
 public import TauCeti.CategoryTheory.Inserter.AccessibleLimits
 public import Mathlib.CategoryTheory.Comma.CardinalArrow
 public import TauCeti.SetTheory.Cardinal.AlephOne
@@ -13,16 +14,17 @@ public import TauCeti.SetTheory.Cardinal.AlephOne
 /-!
 # Accessible functor categories
 
-A packed presentation of `C ⥤ K` uses one inserter for the action on arrows and one joint
-equifier for all identity and composition equations. The composition indices are actual triples
+A packed presentation of `C ⥤ K` uses one inserter for the action on arrows and one ordinary
+equifier of packed transformations for all identity and composition equations. The composition
+indices are actual triples
 of objects and composable morphisms, so no endpoint transport is needed.
 
 ## Main constructions
 
 * `CategoryTheory.FunctorCategoryAccessible.PreFunctor`: object families equipped with an
   unrestricted action on arrows.
-* `CategoryTheory.FunctorCategoryAccessible.Model`: the single joint equifier imposing all
-  functor laws simultaneously.
+* `CategoryTheory.FunctorCategoryAccessible.Model`: the single ordinary equifier
+  imposing all functor laws simultaneously.
 * `CategoryTheory.FunctorCategoryAccessible.functorModelEquivalence`: the equivalence with the
   functor category, strictly compatible with evaluation.
 
@@ -113,9 +115,31 @@ def lawComposite : ∀ i, lawSource (C := C) (K := K) i ⟶ lawTarget (C := C) (
   | Sum.inl p => preMapNat p.2.2.2.1 ≫ preMapNat p.2.2.2.2
   | Sum.inr _ => 𝟙 _
 
-/-- The property imposing every functor law in one joint equifier. -/
+/-- All law sources, packed into one product-valued functor. -/
+def packedLawSource : PreFunctor C K ⥤ (∀ _ : LawIndex C, K) :=
+  Functor.pi' (lawSource (C := C) (K := K))
+
+/-- All law targets, packed into one product-valued functor. -/
+def packedLawTarget : PreFunctor C K ⥤ (∀ _ : LawIndex C, K) :=
+  Functor.pi' (lawTarget (C := C) (K := K))
+
+/-- The direct and identity sides, packed into one natural transformation. -/
+def packedLawDirect : packedLawSource (C := C) (K := K) ⟶ packedLawTarget (C := C) (K := K) :=
+  NatTrans.pi' (fun i => lawDirect (C := C) (K := K) i)
+
+/-- The composite and identity sides, packed into one natural transformation. -/
+def packedLawComposite : packedLawSource (C := C) (K := K) ⟶ packedLawTarget (C := C) (K := K) :=
+  NatTrans.pi' (fun i => lawComposite (C := C) (K := K) i)
+
+@[simp] lemma packedLawDirect_app (F : PreFunctor C K) (i : LawIndex C) :
+    (packedLawDirect (C := C) (K := K)).app F i = (lawDirect (C := C) (K := K) i).app F := rfl
+
+@[simp] lemma packedLawComposite_app (F : PreFunctor C K) (i : LawIndex C) :
+    (packedLawComposite (C := C) (K := K)).app F i = (lawComposite (C := C) (K := K) i).app F := rfl
+
+/-- The property imposing every functor law in one ordinary equifier. -/
 def functorProperty : ObjectProperty (PreFunctor C K) :=
-  jointEquifier (lawDirect (C := C) (K := K)) (lawComposite (C := C) (K := K))
+  equifier (packedLawDirect (C := C) (K := K)) (packedLawComposite (C := C) (K := K))
 
 /-- The packed model of the functor category. -/
 abbrev Model (C : Type uC) [Category.{vC} C] (K : Type uK) [Category.{vK} K] :=
@@ -145,11 +169,11 @@ def toPreFunctorMap {F G : C ⥤ K} (α : F ⟶ G) :
 
 /-- Every actual functor satisfies the packed law. -/
 lemma toPreFunctorObj_mem (F : C ⥤ K) : functorProperty (C := C) (K := K) (toPreFunctorObj F) := by
-  -- Expose the packed property and use the joint-equifier introduction rule.
-  change jointEquifier (lawDirect (C := C) (K := K)) (lawComposite (C := C) (K := K))
-    (toPreFunctorObj F)
-  apply mem_jointEquifier
-  intro i
+  -- Expose the packed property and use the ordinary-equifier introduction rule.
+  change equifier (packedLawDirect (C := C) (K := K))
+    (packedLawComposite (C := C) (K := K)) (toPreFunctorObj F)
+  apply mem_equifier
+  funext i
   cases i with
   | inl p => exact F.map_comp _ _
   | inr c => exact F.map_id c
@@ -178,9 +202,14 @@ def toModel : (C ⥤ K) ⥤ Model C K where
 def ofModelObj (M : Model C K) : C ⥤ K where
   obj := M.obj.obj
   map := preMap M.obj
-  map_id c := app_eq_of_mem_jointEquifier M.property (Sum.inr c)
-  map_comp f g := app_eq_of_mem_jointEquifier M.property
-    (Sum.inl ⟨_, _, _, f, g⟩)
+  map_id c := by
+    have h : equifier (packedLawDirect (C := C) (K := K))
+      (packedLawComposite (C := C) (K := K)) M.obj := M.property
+    exact congrFun (eq_of_mem_equifier h) (Sum.inr c)
+  map_comp f g := by
+    have h : equifier (packedLawDirect (C := C) (K := K))
+      (packedLawComposite (C := C) (K := K)) M.obj := M.property
+    exact congrFun (eq_of_mem_equifier h) (Sum.inl ⟨_, _, _, f, g⟩)
 
 @[simp] lemma ofModelObj_obj (M : Model C K) (c : C) :
     (ofModelObj M).obj c = M.obj.obj c := rfl
@@ -367,6 +396,16 @@ lemma preEval_preservesColimitsOfShape_ord (lam : Cardinal.{w})
   infer_instance
 
 
+/-- Chain colimits in the prefunctor inserter are computed on object families. -/
+lemma hasColimitsOfShape_preFunctor_ord (lam : Cardinal.{w})
+    [HasColimitsOfShape lam.ord.ToType K] :
+    HasColimitsOfShape lam.ord.ToType (PreFunctor C K) := by
+  let _ : HasColimitsOfShape lam.ord.ToType (∀ _ : C, K) :=
+    ⟨fun _ => Pi.hasColimitOfHasColimitCompEval⟩
+  let _ : PreservesColimitsOfShape lam.ord.ToType (arrowSource (C := C) (K := K)) :=
+    arrowReindex_preservesColimitsOfShape_ord (K := K) (fun a : ArrowIndex C => a.1) lam
+  infer_instance
+
 section PackedAccessibility
 
 variable (κ lam : Cardinal.{w}) [Fact κ.IsRegular]
@@ -424,25 +463,8 @@ theorem isCardinalPresentable_preFunctor_iff (F : PreFunctor C K) :
 
 /-- The single packed-equifier model is accessible. -/
 theorem isCardinalAccessibleCategory_model : IsCardinalAccessibleCategory (Model C K) κ := by
-  let _ : IsCardinalAccessibleCategory (∀ _ : C, K) κ :=
-    isCardinalAccessibleCategory_pi (hasCardinalLT_of_hasCardinalLT_arrow hC)
-  let _ : IsCardinalAccessibleCategory (∀ _ : ArrowIndex C, K) κ :=
-    isCardinalAccessibleCategory_pi (hasCardinalLT_arrowIndex κ hC)
-  let _ : (arrowSource (C := C) (K := K)).IsCardinalAccessible κ :=
-    arrowReindex_isCardinalAccessible (K := K) (fun a : ArrowIndex C => a.1) κ
-  let _ : (arrowTarget (C := C) (K := K)).IsCardinalAccessible κ :=
-    arrowReindex_isCardinalAccessible (K := K) (fun a : ArrowIndex C => a.2.1) κ
-  let _ : (arrowSource (C := C) (K := K)).PreservesCardinalPresentable κ :=
-    arrowReindex_preservesCardinalPresentable (K := K) (fun a : ArrowIndex C => a.1) κ hC
-  let _ : HasColimitsOfShape lam.ord.ToType (∀ _ : C, K) :=
-    ⟨fun _ => Pi.hasColimitOfHasColimitCompEval⟩
-  let _ : HasColimitsOfShape lam.ord.ToType (∀ _ : ArrowIndex C, K) :=
-    ⟨fun _ => Pi.hasColimitOfHasColimitCompEval⟩
-  let _ : PreservesColimitsOfShape lam.ord.ToType (arrowSource (C := C) (K := K)) :=
-    arrowReindex_preservesColimitsOfShape_ord (K := K) (fun a : ArrowIndex C => a.1) lam
-  let _ : PreservesColimitsOfShape lam.ord.ToType (arrowTarget (C := C) (K := K)) :=
-    arrowReindex_preservesColimitsOfShape_ord (K := K) (fun a : ArrowIndex C => a.2.1) lam
   let _ := isCardinalAccessibleCategory_preFunctor (K := K) κ lam hlam₀ hlamκ hC
+  let _ := hasColimitsOfShape_preFunctor_ord (C := C) (K := K) lam
   let _ : ∀ i, (lawSource (C := C) (K := K) i).IsCardinalAccessible κ := fun i => by
     cases i with
     | inl p => exact preEval_isCardinalAccessible (K := K) κ hC p.1
@@ -465,31 +487,32 @@ theorem isCardinalAccessibleCategory_model : IsCardinalAccessibleCategory (Model
     cases i with
     | inl p => exact preEval_preservesColimitsOfShape_ord (K := K) lam p.2.2.1
     | inr c => exact preEval_preservesColimitsOfShape_ord (K := K) lam c
-  exact JointEquifierAccessible.isCardinalAccessibleCategory_jointEquifier
-    κ lam hlam₀ hlamκ (hasCardinalLT_lawIndex κ hC) _ _
+  let _ : IsCardinalAccessibleCategory (∀ _ : LawIndex C, K) κ :=
+    isCardinalAccessibleCategory_pi (hasCardinalLT_lawIndex κ hC)
+  let _ : HasColimitsOfShape lam.ord.ToType (∀ _ : LawIndex C, K) :=
+    ⟨fun _ => Pi.hasColimitOfHasColimitCompEval⟩
+  let _ : (packedLawSource (C := C) (K := K)).IsCardinalAccessible κ := by
+    change (Functor.pi' (lawSource (C := C) (K := K))).IsCardinalAccessible κ
+    exact Functor.isCardinalAccessible_pi' _ κ
+  let _ : (packedLawTarget (C := C) (K := K)).IsCardinalAccessible κ := by
+    change (Functor.pi' (lawTarget (C := C) (K := K))).IsCardinalAccessible κ
+    exact Functor.isCardinalAccessible_pi' _ κ
+  let _ : (packedLawSource (C := C) (K := K)).PreservesCardinalPresentable κ := by
+    change (Functor.pi' (lawSource (C := C) (K := K))).PreservesCardinalPresentable κ
+    exact Functor.preservesCardinalPresentable_pi' _ κ (hasCardinalLT_lawIndex κ hC)
+  let _ : PreservesColimitsOfShape lam.ord.ToType (packedLawSource (C := C) (K := K)) := by
+    change PreservesColimitsOfShape lam.ord.ToType (Functor.pi' (lawSource (C := C) (K := K)))
+    exact Functor.preservesColimitsOfShape_pi' _ _
+  let _ : PreservesColimitsOfShape lam.ord.ToType (packedLawTarget (C := C) (K := K)) := by
+    change PreservesColimitsOfShape lam.ord.ToType (Functor.pi' (lawTarget (C := C) (K := K)))
+    exact Functor.preservesColimitsOfShape_pi' _ _
+  exact EquifierAccessible.isCardinalAccessibleCategory_equifier κ lam hlam₀ hlamκ _ _
 
 /-- Presentability in the packed model is detected in the prefunctor inserter. -/
 theorem isCardinalPresentable_model_iff (M : Model C K) :
     IsCardinalPresentable M κ ↔ IsCardinalPresentable M.obj κ := by
-  let _ : IsCardinalAccessibleCategory (∀ _ : C, K) κ :=
-    isCardinalAccessibleCategory_pi (hasCardinalLT_of_hasCardinalLT_arrow hC)
-  let _ : IsCardinalAccessibleCategory (∀ _ : ArrowIndex C, K) κ :=
-    isCardinalAccessibleCategory_pi (hasCardinalLT_arrowIndex κ hC)
-  let _ : (arrowSource (C := C) (K := K)).IsCardinalAccessible κ :=
-    arrowReindex_isCardinalAccessible (K := K) (fun a : ArrowIndex C => a.1) κ
-  let _ : (arrowTarget (C := C) (K := K)).IsCardinalAccessible κ :=
-    arrowReindex_isCardinalAccessible (K := K) (fun a : ArrowIndex C => a.2.1) κ
-  let _ : (arrowSource (C := C) (K := K)).PreservesCardinalPresentable κ :=
-    arrowReindex_preservesCardinalPresentable (K := K) (fun a : ArrowIndex C => a.1) κ hC
-  let _ : HasColimitsOfShape lam.ord.ToType (∀ _ : C, K) :=
-    ⟨fun _ => Pi.hasColimitOfHasColimitCompEval⟩
-  let _ : HasColimitsOfShape lam.ord.ToType (∀ _ : ArrowIndex C, K) :=
-    ⟨fun _ => Pi.hasColimitOfHasColimitCompEval⟩
-  let _ : PreservesColimitsOfShape lam.ord.ToType (arrowSource (C := C) (K := K)) :=
-    arrowReindex_preservesColimitsOfShape_ord (K := K) (fun a : ArrowIndex C => a.1) lam
-  let _ : PreservesColimitsOfShape lam.ord.ToType (arrowTarget (C := C) (K := K)) :=
-    arrowReindex_preservesColimitsOfShape_ord (K := K) (fun a : ArrowIndex C => a.2.1) lam
   let _ := isCardinalAccessibleCategory_preFunctor (K := K) κ lam hlam₀ hlamκ hC
+  let _ := hasColimitsOfShape_preFunctor_ord (C := C) (K := K) lam
   let _ : ∀ i, (lawSource (C := C) (K := K) i).IsCardinalAccessible κ := fun i => by
     cases i with
     | inl p => exact preEval_isCardinalAccessible (K := K) κ hC p.1
@@ -512,8 +535,26 @@ theorem isCardinalPresentable_model_iff (M : Model C K) :
     cases i with
     | inl p => exact preEval_preservesColimitsOfShape_ord (K := K) lam p.2.2.1
     | inr c => exact preEval_preservesColimitsOfShape_ord (K := K) lam c
-  exact JointEquifierAccessible.isCardinalPresentable_jointEquifier_iff
-    κ lam hlam₀ hlamκ (hasCardinalLT_lawIndex κ hC) _ _ M
+  let _ : IsCardinalAccessibleCategory (∀ _ : LawIndex C, K) κ :=
+    isCardinalAccessibleCategory_pi (hasCardinalLT_lawIndex κ hC)
+  let _ : HasColimitsOfShape lam.ord.ToType (∀ _ : LawIndex C, K) :=
+    ⟨fun _ => Pi.hasColimitOfHasColimitCompEval⟩
+  let _ : (packedLawSource (C := C) (K := K)).IsCardinalAccessible κ := by
+    change (Functor.pi' (lawSource (C := C) (K := K))).IsCardinalAccessible κ
+    exact Functor.isCardinalAccessible_pi' _ κ
+  let _ : (packedLawTarget (C := C) (K := K)).IsCardinalAccessible κ := by
+    change (Functor.pi' (lawTarget (C := C) (K := K))).IsCardinalAccessible κ
+    exact Functor.isCardinalAccessible_pi' _ κ
+  let _ : (packedLawSource (C := C) (K := K)).PreservesCardinalPresentable κ := by
+    change (Functor.pi' (lawSource (C := C) (K := K))).PreservesCardinalPresentable κ
+    exact Functor.preservesCardinalPresentable_pi' _ κ (hasCardinalLT_lawIndex κ hC)
+  let _ : PreservesColimitsOfShape lam.ord.ToType (packedLawSource (C := C) (K := K)) := by
+    change PreservesColimitsOfShape lam.ord.ToType (Functor.pi' (lawSource (C := C) (K := K)))
+    exact Functor.preservesColimitsOfShape_pi' _ _
+  let _ : PreservesColimitsOfShape lam.ord.ToType (packedLawTarget (C := C) (K := K)) := by
+    change PreservesColimitsOfShape lam.ord.ToType (Functor.pi' (lawTarget (C := C) (K := K)))
+    exact Functor.preservesColimitsOfShape_pi' _ _
+  exact EquifierAccessible.isCardinalPresentable_equifier_iff κ lam hlam₀ hlamκ _ _ M
 
 /-- AccessibleLimits §4.1.1: a `κ`-small diagram category in `K` is `κ`-accessible. -/
 theorem isCardinalAccessibleCategory_functorCategory :
