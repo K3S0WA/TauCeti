@@ -250,6 +250,34 @@ theorem isCardinalAccessibleCategory_pi {I : Type t} {C : I → Type u}
   exact { exists_generator :=
     ⟨Pi.generator Q, inferInstance, isCardinalFilteredGenerator_piGenerator hI hQ⟩ }
 
+namespace Pi
+
+variable {I : Type t} {C : I → Type u} [∀ i, Category.{v} (C i)]
+
+/-- Evaluation on a product preserves any colimits possessed by every component. -/
+lemma eval_preservesColimitsOfShape (J : Type w) [SmallCategory J]
+    [∀ i, HasColimitsOfShape J (C i)] (i : I) :
+    PreservesColimitsOfShape J (Pi.eval C i) := by
+  refine ⟨fun {F} => ⟨fun {c} hc => ?_⟩⟩
+  exact ⟨Pi.isColimitComponentCocone c hc i⟩
+
+/-- Evaluation on a product of accessible categories is accessible. -/
+lemma eval_isCardinalAccessible (κ : Cardinal.{w}) [Fact κ.IsRegular]
+    [∀ i, IsCardinalAccessibleCategory (C i) κ] (i : I) :
+    (Pi.eval C i).IsCardinalAccessible κ := by
+  refine ⟨fun J _ _ => ?_⟩
+  let _ : ∀ i, HasColimitsOfShape J (C i) := fun i =>
+    HasCardinalFilteredColimits.hasColimitsOfShape (C i) κ J
+  exact eval_preservesColimitsOfShape J i
+
+/-- Evaluation on a small product preserves presentable objects. -/
+lemma eval_preservesCardinalPresentable (κ : Cardinal.{w}) [Fact κ.IsRegular]
+    (hI : HasCardinalLT I κ) [∀ i, IsCardinalAccessibleCategory (C i) κ] (i : I) :
+    (Pi.eval C i).PreservesCardinalPresentable κ where
+  le_inverseImage_isCardinalPresentable X hX := (isCardinalPresentable_pi_iff hI X).1 hX i
+
+end Pi
+
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
