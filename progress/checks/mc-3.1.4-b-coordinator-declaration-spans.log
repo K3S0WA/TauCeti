@@ -1,0 +1,25 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smy07lf68-m2/src/TauCeti/AlgebraicTopology/ModelCategory/DerivedColimits.lean
+  colimitResolutionMap: lines 43-48, span 6
+  colimitResolutionMap_eq: lines 49-54, span 6
+  colimitResolutionMap_eq_comp: lines 55-67, span 13
+  diagramWeakEquivalenceLocalization: lines 68-75, span 8
+  derivedColimit: lines 76-80, span 5
+  derivedColimitCounit: lines 81-86, span 6
+  derivedColimit_isLeftDerivedFunctor: lines 87-97, span 11
+  homotopyConst_isRightDerivedFunctor: lines 98-104, span 7
+  derivedColimitConst_isLeftDerivedFunctor: lines 105-124, span 20
+  constDerivedColimit_isRightDerivedFunctor: lines 125-137, span 13
+  derivedColimitAdjunction: lines 138-148, span 11
+  derivedColimitAdjunction_unit_compatibility: lines 149-164, span 16
+  isIso_derivedColimitComparison_resolution_iff: lines 165-193, span 29
+  isHomotopyColimitCocone_iff_weakEquivalence_colimitResolutionMap: lines 194-210, span 17
+  pResolutionObj_mem_functorCategory_weakEquivalences: lines 211-217, span 7
+  isHomotopyColimitCocone_iff_forall_weakEquivalence_colimitResolutionMap: lines 218-236, span 19
+  isHomotopyColimitCocone_iff_exists_weakEquivalence_colimitResolutionMap: lines 237-256, span 20
+  exists_weakEquivalence_colimitResolutionMap_iff_forall: lines 257-271, span 15
+  declarations: 18; maximum span: 29
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smy07lf68-m2/src/TauCeti/AlgebraicTopology/ModelCategory/DerivedColimitsConsumer.lean
+  id_mem_functorCategory_weakEquivalences: lines 45-52, span 8
+  colimitCocone_isHomotopyColimitCocone: lines 53-67, span 15
+  colimitCocone_some_and_every_resolution: lines 68-81, span 14
+  declarations: 3; maximum span: 15

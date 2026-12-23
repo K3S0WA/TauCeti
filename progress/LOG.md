@@ -6247,3 +6247,28 @@ Quillen total derived functors/adjunction; B uses independent derived-functor un
 universal homotopy-colimit property. Both must establish the §3.1.3 hypothesis and the some/every
 cofibrant-resolution criterion with a meaningful consumer. There are zero accepted submissions
 and no coordinator replay. `QUEUE.md` records the actual run.
+
+## MC §3.1.4 solved with two proofs; A integrated — 2026-12-23T15:20:47Z
+
+Accepted Direction B `f2df732c587d630d061c2fff280ef42cfd52bce4` after an independent exact-source
+review. It establishes the actual Quillen-derived adjunction and unit, public fixed/every/existing
+cofibrant-resolution forms and their direct equivalence, and a cofibrant-colimit consumer.
+Coordinator replay passed actual long lines, both warning-fatal replays, the **2,186-job** named
+build, **21** allowed axiom reports, native LocalAxioms (**23 declarations/zero violations**), a
+focused two-module system audit, exact-base scoped lint (**23 declarations/13 linters/no
+findings**) and Q5 (maximum 29/15). Review: `checks/mc-3.1.4-b-coordinator-review.md`.
+
+Accepted Direction A `666e4536ac1edea5edf764dd66ddf44a70f73598` independently. Its naturality-
+square fixed-resolution proof, standard-resolution some/every forms, resolution-transfer consumer
+and transported PUnit-diagram cochain non-vacuity example all check. Coordinator replay passed
+actual long lines, both warning-fatal replays, the **4,476-job** named build, **19** allowed axiom
+reports, native LocalAxioms (**35 declarations/zero violations**), the focused module-system audit,
+exact-base scoped lint (**35 declarations/13 linters/no findings**) and Q5 (conservative maxima
+35/18; member doc-boundary maxima 33/15). Review: `checks/mc-3.1.4-a-coordinator-review.md`.
+
+Ultramath `smy07lf68` ended solved with two accepted solutions. A is selected and integrated as
+`45b9c50c4e1c4a3088448896a554bf4a850dc1c4`; B remains preserved at its exact accepted head, not
+stacked. The integrated `TauCeti/` tree equals A's accepted tree exactly. Its ordinary named build
+completed **4,476 jobs** and both integrated warning-fatal replays passed. No full verifier or
+external CI is claimed. MISTAKES.md entries 267–269 record coordinator-only harness/invocation
+issues. The accepted-result backup refresh and milestone programme push follow.

@@ -1,0 +1,7 @@
+2026-12-23T15:15:31Z
+## pr/homotopy-colimit-cofibrant
+666e4536ac1edea5edf764dd66ddf44a70f73598
+43873b0e2ed8dcf0bc2e24996189b27431b8f38b8e96e2b7a1b92203ab800f55  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-colimit-cofibrant/TauCeti/AlgebraicTopology/ModelCategory/DerivedColimits.lean
+02f4deb6ddb532b09be4b03b65440a035c55678dda1a46ef32a54e67d070859f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-colimit-cofibrant/TauCeti/AlgebraicTopology/ModelCategory/DerivedColimitsConsumer.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  185G   61G  76% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -1522,3 +1522,20 @@ Updated: 2026-12-22T09:10:00Z
     The corrected `smy07lf68` response confirms 2 members/400 steps/720 minutes. Kind:
     process/configuration. Rule 16: inspect every start call and response for the programme limits
     before announcing the run.
+267. **The MC §3.1.4 focused module-system harness initially used the stock root audit.** The
+    first attempt had not built the executable; after building it, changing directories still
+    audited `TauCeti` itself and reported a missing root `.olean`, not a candidate violation. An
+    exact two-module copy of the checker inspected the same compiled `isModule` flags and passed.
+    Kind: tooling/verification scope. Rules 16/19: scope the audit list explicitly and preserve
+    harness failures separately from candidate failures.
+268. **The MC §3.1.4 final replay invocations repeated background/timeout mistakes.** One call had
+    `background: true` but a mistyped 1,000 ms limit and was killed before elaboration; the final
+    complete A/B replays and the 19-second integrated build then ran in the foreground because
+    `background: true` was omitted. All completed reruns passed. Kind: tooling/workflow. Rule 19:
+    obtain a background job id with a multi-minute limit for long reviews; these were not proof
+    failures.
+269. **The Direction A span audit initially asserted a different auditor's exact maxima.** The
+    member's doc-boundary audit gives 33/15 lines, while the independent conservative audit,
+    including following docstrings, gives 35/18. Both are below Q5's 50-line limit. The final
+    record names both conventions rather than treating the boundary difference as a proof issue.
+    Kind: tooling/verification harness. Rule 19: enforce the limit and state the span convention.

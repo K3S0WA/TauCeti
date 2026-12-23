@@ -1,0 +1,4 @@
+module-system: no `.olean` for TauCeti (did `lake build` run?)
+module-system: 1 of 3 TauCeti module(s) do not opt into the module system (their compiled `.olean` has isModule = false):
+  TauCeti
+Add `module` as the first line of each (after the copyright header), and make imports `public import` where the import's contents appear in this file's public API.

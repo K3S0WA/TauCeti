@@ -1,0 +1,15 @@
+TauCeti/AlgebraicTopology/ModelCategory/DerivedColimits.lean: 16 declarations; maximum span 33
+   33 lines  172  theorem isHomotopyColimitCocone_iff_weakEquivalence_colimit_desc_precompose
+   23 lines  133  theorem derivedColimitAdjunction_unit_compatibility
+   21 lines  111  @[expose] noncomputable def derivedColimitAdjunction
+   17 lines  238  theorem isHomotopyColimitCocone_iff_exists_cofibrant_resolution
+   16 lines  219  theorem isHomotopyColimitCocone_iff_forall_cofibrant_resolution
+   14 lines  257  theorem exists_cofibrant_resolution_iff_forall_cofibrant_resolution
+   13 lines  157  lemma derivedColimitComparison_precompose
+   13 lines   97  local instance homotopyConstCompRightDerived
+   10 lines   81  theorem derivedColimit_isLeftDerivedFunctor
+TauCeti/AlgebraicTopology/ModelCategory/DerivedColimitsConsumer.lean: 14 declarations; maximum span 15
+   15 lines   45  theorem isHomotopyColimitCocone_colimitCocone_of_isCofibrant
+   14 lines   63  theorem weakEquivalence_colimit_desc_precompose_of_cofibrant_resolution
+   12 lines  108  theorem diagram_weakEquivalences_eq_levelwise :
+   11 lines  121  local instance constIsRightQuillen :

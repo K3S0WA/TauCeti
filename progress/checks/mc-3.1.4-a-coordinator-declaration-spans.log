@@ -1,0 +1,34 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smy07lf68-m1/src/TauCeti/AlgebraicTopology/ModelCategory/DerivedColimits.lean
+  isLeftQuillenColim: lines 48-51, span 4
+  isRightQuillenConst: lines 52-58, span 7
+  isLocalization_diagram_of_levelwise: lines 59-65, span 7
+  derivedColimit: lines 66-72, span 7
+  derivedColimitCounit: lines 73-80, span 8
+  derivedColimit_isLeftDerivedFunctor: lines 81-90, span 10
+  homotopyConstRightDerived: lines 91-96, span 6
+  homotopyConstCompRightDerived: lines 97-110, span 14
+  derivedColimitAdjunction: lines 111-132, span 22
+  derivedColimitAdjunction_unit_compatibility: lines 133-156, span 24
+  derivedColimitComparison_precompose: lines 157-171, span 15
+  isHomotopyColimitCocone_iff_weakEquivalence_colimit_desc_precompose: lines 172-206, span 35
+  weakEquivalence_colimit_desc_cofibrant_resolution: lines 207-218, span 12
+  isHomotopyColimitCocone_iff_forall_cofibrant_resolution: lines 219-237, span 19
+  isHomotopyColimitCocone_iff_exists_cofibrant_resolution: lines 238-256, span 19
+  exists_cofibrant_resolution_iff_forall_cofibrant_resolution: lines 257-270, span 14
+  declarations: 16; maximum span: 35
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smy07lf68-m1/src/TauCeti/AlgebraicTopology/ModelCategory/DerivedColimitsConsumer.lean
+  isHomotopyColimitCocone_colimitCocone_of_isCofibrant: lines 45-62, span 18
+  weakEquivalence_colimit_desc_precompose_of_cofibrant_resolution: lines 63-77, span 15
+  ConsumerC: lines 78-80, span 3
+  consumerModelCategory: lines 81-84, span 4
+  diagramCofibrations: lines 85-88, span 4
+  diagramFibrations: lines 89-92, span 4
+  diagramWeakEquivalences: lines 93-99, span 7
+  diagramModelCategory: lines 100-103, span 4
+  consumerDiagramModelCategory: lines 104-107, span 4
+  diagram_weakEquivalences_eq_levelwise: lines 108-120, span 13
+  constIsRightQuillen: lines 121-132, span 12
+  colimConstAdjIsQuillen: lines 133-138, span 6
+  colimitCocone_isHomotopyColimit: lines 139-149, span 11
+  standardResolution_colimitCocone_isHomotopyColimit: lines 150-158, span 9
+  declarations: 14; maximum span: 18
