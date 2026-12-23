@@ -71,18 +71,13 @@ theorem identity_cancel_first_isQuillenEquivalence : (adj).IsQuillenEquivalence 
     QuillenEquivalenceConsumer.identity_isQuillenEquivalence
     identity_comp_isQuillenEquivalence
 
-/-- The equality of weak equivalences for the two explicit canonical model-structure terms. -/
-theorem canonical_weakEquivalences_eq :
-    (letI := MC; weakEquivalences ConsumerC) = (letI := MC; weakEquivalences ConsumerC) :=
-  rfl
-
 /-- The explicit two-model-structure identity theorem applied to the canonical model structure. -/
 theorem identity_twoModelStructures_isQuillenEquivalence :
     @Adjunction.IsQuillenEquivalence ConsumerC _ MC ConsumerC _ MC
       (𝟭 ConsumerC) (𝟭 ConsumerC) Adjunction.id
       (Adjunction.isQuillen_id ConsumerC).isLeftQuillen :=
-  Adjunction.isQuillenEquivalence_id_of_weakEquivalences_eq MC MC
-    canonical_weakEquivalences_eq (Adjunction.isQuillen_id ConsumerC)
+  Adjunction.isQuillenEquivalence_id_of_weakEquivalences_eq MC MC rfl
+    (Adjunction.isQuillen_id ConsumerC)
 
 end
 
