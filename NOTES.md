@@ -15,19 +15,21 @@ No `pr/` branch changes. Model category rows still go first.
 ### Uniqueness of tubular neighbourhoods
 
 Written by Claude, 2026-12-23. Source checked: C. T. C. Wall, *Differential Topology* (2016), §2.5
-(Lemma 2.5.2, Lemma 2.5.4, Theorem 2.5.5). Hirsch 4.5.3, which the roadmap cites, was not available to check.
+(Lemma 2.5.2, Lemma 2.5.4, Theorem 2.5.5), and M. W. Hirsch, *Differential Topology*, Theorems 4.5.3 and 4.6.5.
 The proof below is not formalized.
 
-#### What is wrong with the roadmap text
-1. "Isotopic" must allow a linear isomorphism of the bundles at the end. Identity and reflection of the
-   line bundle over a point are not isotopic through tubes. Wall builds this into his definition.
-2. The tubes must be smooth. `TauCeti.IsTubularNeighborhood` is purely topological and too weak.
-3. "The diffeomorphism type of (M, tube) does not depend on the metric or the radius" is false for open
-   tubes at the maximal radius. For the unit circle in the plane (the roadmap's own check) the tube of
-   radius 1 is a punctured disc, and those of radius < 1 are annuli. True for compact S and closed disc
-   bundles inside a larger tube.
-4. "Realized by a diffeotopy of M" is false for whole open tubes: S a point, M = R^n, tubes R^n and the
-   open unit ball. True for compact S on closed disc bundles.
+#### How to read the roadmap text (Hirsch checked 2026-12-23)
+Hirsch, Chapter 4, section 5 (pp. 111-113): an isotopy of tubular neighbourhoods is DEFINED to be rel the core,
+through open embeddings of the bundle, and to end at f_1 composed with a vector bundle isomorphism. With that
+definition Theorem 5.3 is correct as cited, without compactness, and is Theorem A below.
+1. So the endpoint is g o Phi, never g itself: identity and reflection of the line over a point.
+2. The tubes are smooth. `TauCeti.IsTubularNeighborhood` is purely topological and too weak.
+3. Theorem 6.5 concerns closed disc bundles and gives an isotopy of tubes, not a diffeotopy of M. "Independent of
+   the radius" and "realized by a diffeotopy of M" need S compact and closed disc bundles inside a larger tube:
+   Theorem B. For open tubes they fail (unit circle, radius 1 versus < 1; a point in R^n, tube R^n versus ball).
+4. Two slips in Hirsch's printed proof of 5.3 (p. 113). The shrinking map h(y) = delta y / (1 + y^2) is not
+   injective (same value at |y| and 1/|y|); use the square root, as in step 1 below. And F = f_1^{-1} H should be
+   F = f_1 o H.
 
 #### Theorem A (isotopy; replaces GT1.5.01)
 S a smooth boundaryless manifold, Hausdorff and second countable, not nec. compact. E, E' smooth
