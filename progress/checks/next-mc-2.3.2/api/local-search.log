@@ -1,0 +1,19 @@
+--- upstream main possible duplicate declarations ---
+--- accepted programme dependency and related files ---
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/FundamentalLemma.lean:54:lemma bijective_leftHomotopyClassToHom_iff_bijective_rightHomotopyClassToHom
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/FundamentalLemma.lean:75:    simp only [← bijective_leftHomotopyClassToHom_iff_bijective_rightHomotopyClassToHom] at hY' ⊢
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/FundamentalLemma.lean:111:lemma bijective_leftHomotopyClassToHom :
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/FundamentalLemma.lean:113:  rw [bijective_leftHomotopyClassToHom_iff_bijective_rightHomotopyClassToHom]
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/FundamentalLemma.lean:119:  obtain ⟨⟨f⟩, rfl⟩ := (bijective_leftHomotopyClassToHom L X Y).2 f
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/FundamentalLemma.lean:134:  exact (bijective_leftHomotopyClassToHom L X Y).1 (by simpa)
+TauCeti/AlgebraicTopology/ModelCategory/Localization.lean:110:theorem weakEquivalence_iff_isIso_map {H : Type u''} [Category.{v''} H]
+TauCeti/AlgebraicTopology/ModelCategory/QuillenEquivalence.lean:307:  let _ : IsIso (LD.map f) := (weakEquivalence_iff_isIso_map LD f).1 hf
+TauCeti/AlgebraicTopology/ModelCategory/QuillenEquivalence.lean:316:  exact (weakEquivalence_iff_isIso_map LC _).2 (IsIso.of_isIso_comp_right
+TauCeti/AlgebraicTopology/ModelCategory/QuillenEquivalence.lean:335:    (weakEquivalence_iff_isIso_map LC _).1 hf
+TauCeti/AlgebraicTopology/ModelCategory/QuillenEquivalence.lean:349:  exact (weakEquivalence_iff_isIso_map LD f).2 (IsIso.of_isIso_comp_left
+TauCeti/AlgebraicTopology/ModelCategory/QuillenEquivalence.lean:367:  let _ : IsIso (LD.map r) := (weakEquivalence_iff_isIso_map LD r).1 inferInstance
+TauCeti/AlgebraicTopology/ModelCategory/QuillenEquivalence.lean:369:    (weakEquivalence_iff_isIso_map LC _).1 (hu X hX)
+TauCeti/AlgebraicTopology/ModelCategory/QuillenEquivalence.lean:401:    (weakEquivalence_iff_isIso_map LC _).1 inferInstance
+TauCeti/AlgebraicTopology/ModelCategory/QuillenEquivalence.lean:403:    (weakEquivalence_iff_isIso_map LD _).1 (hc Y hY)
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Basic.lean:43:class ModelCategory where
+TauCeti/AlgebraicTopology/ModelCategory/HomotopyExtension.lean:102:  obtain ⟨q, hq⟩ := (bijective_leftHomotopyClassToHom L A E).2 h

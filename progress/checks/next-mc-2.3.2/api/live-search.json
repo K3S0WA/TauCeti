@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-12-23T10:13:58Z",
+  "pr_searches": [
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open \"same fibrant objects\"",
+      "total_count": 1,
+      "incomplete_results": false,
+      "assessment": "Only #66560, unrelated GeneralizedCohomology localization work."
+    },
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open model structures cofibrations fibrant",
+      "total_count": 0,
+      "incomplete_results": false
+    }
+  ],
+  "issue_searches": [
+    {
+      "query": "repo:TauCetiProject/TauCetiRoadmap is:issue is:open \"ModelCategories\" \"2.3.2\"",
+      "total_count": 1,
+      "incomplete_results": false,
+      "assessment": "Only programme-owned #7256, whose Next, in progress list explicitly includes MC §2.3.2."
+    },
+    {
+      "query": "repo:TauCetiProject/TauCetiRoadmap is:issue is:open \"[Intention]\" \"ModelCategories\"",
+      "total_count": 1,
+      "incomplete_results": false,
+      "assessment": "Only programme-owned #7256."
+    }
+  ],
+  "pr_66560_file_check": {
+    "url": "https://api.github.com/repos/TauCetiProject/TauCeti/pulls/66560/files?per_page=100",
+    "title": "feat: localization of a full subcategory with a coresolution functor",
+    "roadmap": "GeneralizedCohomology",
+    "files": [
+      "TauCeti/AlgebraicTopology/Quasicategory/Localization/Resolution.lean",
+      "TauCeti/AlgebraicTopology/Quasicategory/PointwiseEquivalence.lean"
+    ],
+    "assessment": "No ModelCategory file or model-structure uniqueness declaration; not a collision."
+  }
+}

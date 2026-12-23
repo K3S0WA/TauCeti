@@ -1451,3 +1451,7 @@ Updated: 2026-12-22T09:10:00Z
     all stages with the internal disk monitor active, but `background: true` was again omitted from
     the tool call despite the plan. Kind: tooling/workflow. Rule 19: require a returned background
     job id before treating a long run as backgrounded; this was not a candidate failure.
+252. **A repeated two-`cat` setup left the MC §2.3.2 preflight empty.** The live-search JSON
+    consumed the shared stdin as intended; the empty preflight was caught before launch and written
+    separately with the full statement, pins, directions and checks. Kind: process/record integrity.
+    Rule 19: use separate write calls for separate records, especially at target launch.

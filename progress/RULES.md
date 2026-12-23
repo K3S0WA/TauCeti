@@ -72,7 +72,7 @@ topology run.
 - Claim #7256 now also covers MC §2.4.1, §3.1.3, §3.2.2, §3.2.5, §4.1.1, §4.2.3, §4.2.4,
   §5.1.1 and AL §5.2.1–5.2.2. If a row outside the claim is about to start, name it in `LOG.md`
   at the start so Claude can add it at the next check.
-- Source: fork `claude-notes` commit `9a7d5564a8bb89594994938cc7dc54d7978083dc`.
+- Source: fork `claude-notes` commit `8980d3505caa31ee87ace2dca4f0ef0981c04f93`.
 
 ## Disk-space gate before every build, replay and verifier (valid through 2027-01-06)
 

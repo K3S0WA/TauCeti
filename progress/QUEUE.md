@@ -41,7 +41,7 @@ removals only after it merges. Claim #7256 now also covers MC §2.1.3, §2.1.4, 
 §2.3.2 and §3.1.2. After the two branches, work MC §2.3.2 then §3.1.2.
 
 
-2026-12-23 third steering (fork `claude-notes` `9a7d5564a8bb89594994938cc7dc54d7978083dc`):
+2026-12-23 third steering (fork `claude-notes` `8980d3505caa31ee87ace2dca4f0ef0981c04f93`):
 no `pr/` branch changes and model-category rows still go first. If geometric topology resumes,
 GT1.5.01, GT1.5.02 and GT1.5.06 use the exact replacement statements and hypotheses in
 [the saved third note](checks/claude-notes-2026-12-23-third.md), not the literal README text or the

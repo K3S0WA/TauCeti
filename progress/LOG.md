@@ -5990,3 +5990,26 @@ receipts and scope. AL §7.1.3 is explicitly outside #7256. Both exact-head push
 confirmed neither r2 branch is public. No PR, issue or comment was opened and no publication is
 claimed. The required bundle refresh follows this records commit. Queue order after the branches
 is MC §2.3.2, then MC §3.1.2. Disk after both full-build deletions: 75 GiB free.
+
+## MC §2.3.2 preflight and allocation — 2026-12-23T10:18:00Z
+
+The verified-r2 bundle refresh passed: 5,803,554 bytes, SHA-256
+`bfb352b0d4044ef95532021e10b2881d7710a99b45f344a75094f6f9a37bb7e8`, 34 refs and 16
+prerequisites, with both complete receipt ids recorded. A programme push attempt at `e986486508`
+returned `service_error: github_unavailable: the platform's git did not finish in time`; direct
+ref read remains `c70e5c16b6`, so no programme publication is claimed.
+
+Read latest steering-note revision `8980d3505caa31ee87ace2dca4f0ef0981c04f93`; it changes no
+`pr/` branch and keeps model-category rows first. The future GT note is updated in RULES/QUEUE and
+`checks/claude-notes-2026-12-23-third.md`.
+
+MC §2.3.2 preflight is in `checks/next-mc-2.3.2/PREFLIGHT.md`: two arbitrary model structures with
+the same cofibrations and fibrant objects must have the same weak equivalences and be equal, with
+an explicit two-term consumer. Live PR/issue checks found no collision; #66560 is unrelated
+quasicategory localization and #7256 is our own claim. Accepted local §1.1.4 is available.
+Allocated `pr/model-structure-uniqueness` and `al/model-structure-uniqueness` at `e986486508`
+with shared rc2 packages. A takes the direct cylinder/Yoneda route; B takes an independent
+homotopy-category localization route. Both must prove structure equality, not only a map-level
+helper, and run the pinned scoped checks. Disk after allocation: 72 GiB free. Launch follows;
+there are zero accepted solutions and no coordinator replay. MISTAKES.md entry 252 records a
+corrected empty-preflight harness write, not a mathematical issue.
