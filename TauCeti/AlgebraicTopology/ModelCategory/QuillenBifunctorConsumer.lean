@@ -39,7 +39,7 @@ noncomputable def constantInitial : C₁ ⥤ C₂ ⥤ C₃ :=
   (Functor.const C₁).obj ((Functor.const C₂).obj (⊥_ C₃))
 
 /-- The point of a pushout-product for the initial-valued bifunctor is initial. -/
-noncomputable def isInitial_constantInitial_pushoutObjObj_pt {X₁ Y₁ : C₁} (f₁ : X₁ ⟶ Y₁)
+noncomputable def isInitialConstantInitialPushoutObjObjPt {X₁ Y₁ : C₁} (f₁ : X₁ ⟶ Y₁)
     {X₂ Y₂ : C₂} (f₂ : X₂ ⟶ Y₂) (sq : (constantInitial C₁ C₂ C₃).PushoutObjObj f₁ f₂) :
     IsInitial sq.pt := by
   haveI : IsIso (((constantInitial C₁ C₂ C₃).obj X₁).map f₂) := by
@@ -53,7 +53,7 @@ noncomputable def isInitial_constantInitial_pushoutObjObj_pt {X₁ Y₁ : C₁} 
 instance isIso_constantInitial_pushoutObjObjι {X₁ Y₁ : C₁} (f₁ : X₁ ⟶ Y₁)
     {X₂ Y₂ : C₂} (f₂ : X₂ ⟶ Y₂) (sq : (constantInitial C₁ C₂ C₃).PushoutObjObj f₁ f₂) :
     IsIso sq.ι :=
-  isIso_of_isInitial (isInitial_constantInitial_pushoutObjObj_pt C₁ C₂ C₃ f₁ f₂ sq)
+  isIso_of_isInitial (isInitialConstantInitialPushoutObjObjPt C₁ C₂ C₃ f₁ f₂ sq)
     initialIsInitial sq.ι
 
 end InitialObject
