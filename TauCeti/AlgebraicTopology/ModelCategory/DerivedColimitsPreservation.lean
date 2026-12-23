@@ -68,7 +68,7 @@ lemma isCofibrant_colimit [(colimConstAdj (J := J) (C := C)).IsQuillen]
 omit [HasColimitsOfShape J C] [HasColimitsOfShape J C'] in
 /-- Left-Quillen postcomposition preserves cofibrant diagrams when the underlying functor
 preserves the initial object. -/
-lemma isCofibrant_postcomp (Φ : C ⥤ C') [IsLeftQuillen Φ]
+lemma isCofibrant_postcomp (Φ : C ⥤ C')
     [PreservesColimit (Functor.empty.{0} C) Φ]
     [IsLeftQuillen ((Functor.whiskeringRight J C C').obj Φ)]
     {F : J ⥤ C} (hF : IsCofibrant F) : IsCofibrant (F ⋙ Φ) := by

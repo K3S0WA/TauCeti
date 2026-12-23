@@ -61,23 +61,29 @@ open DerivedColimitsConsumer DerivedColimitsConsumer.PUnitDiagram
 /-- Bounded-below cochain complexes of abelian groups are the concrete base model category. -/
 abbrev ConsumerC := DerivedColimitsConsumer.PUnitDiagram.ConsumerC
 
+/-- The concrete base model structure. -/
 local instance consumerModelCategory : ModelCategory ConsumerC :=
   DerivedAdjunctionConsumer.canonicalModelCategory
 
+/-- Cofibrations on one-object diagrams are detected by the canonical evaluation equivalence. -/
 local instance diagramCofibrations : CategoryWithCofibrations (Discrete PUnit ⥤ ConsumerC) where
   cofibrations := (cofibrations ConsumerC).inverseImage (Functor.equiv (C := ConsumerC)).functor
 
+/-- Fibrations on one-object diagrams are detected by the canonical evaluation equivalence. -/
 local instance diagramFibrations : CategoryWithFibrations (Discrete PUnit ⥤ ConsumerC) where
   fibrations := (fibrations ConsumerC).inverseImage (Functor.equiv (C := ConsumerC)).functor
 
+/-- Weak equivalences on one-object diagrams are detected by evaluation. -/
 local instance diagramWeakEquivalences :
     CategoryWithWeakEquivalences (Discrete PUnit ⥤ ConsumerC) where
   weakEquivalences :=
     (weakEquivalences ConsumerC).inverseImage (Functor.equiv (C := ConsumerC)).functor
 
+/-- The transported model structure on one-object diagrams. -/
 local instance consumerDiagramModelCategory : ModelCategory (Discrete PUnit ⥤ ConsumerC) :=
   DerivedColimitsConsumer.PUnitDiagram.diagramModelCategory
 
+/-- The constant-diagram functor is right Quillen for the transported structure. -/
 local instance constIsRightQuillen :
     IsRightQuillen (Functor.const (Discrete PUnit) : ConsumerC ⥤ (Discrete PUnit ⥤ ConsumerC)) := by
   apply IsRightQuillen.of
@@ -88,6 +94,7 @@ local instance constIsRightQuillen :
     change trivialFibrations ConsumerC f
     exact hf
 
+/-- The concrete colimit-constant adjunction is Quillen. -/
 local instance colimConstAdjIsQuillen :
     (colimConstAdj (J := Discrete PUnit) (C := ConsumerC)).IsQuillen := by
   rw [Adjunction.isQuillen_iff_isRightQuillen]
