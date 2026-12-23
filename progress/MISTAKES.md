@@ -1407,3 +1407,7 @@ Updated: 2026-12-22T09:10:00Z
     typo before the records commit and corrected it to §7.1.3. Kind: process/record integrity.
     Rule 19: compare target labels against the exact roadmap identifier rather than a shortened
     memory of it.
+242. **The MC §2.2.2 Direction B replay again ran foreground after a background promise.** Its
+    independent review took about four minutes and passed, but `background: true` was omitted.
+    Kind: tooling/workflow. Rules 16/19: inspect the actual invocation and obtain a background job
+    id for multi-minute reviews; this was not a candidate or Lean failure.

@@ -5840,6 +5840,31 @@ Launched **MC §2.2.2** as Ultramath `smxzucjwc`: two `moonshotai/kimi-k3.1-pro`
 reasoning effort, 400 model steps per member and a 720-minute deadline. At launch there are zero
 accepted solutions and no coordinator replay, full verifier or external result. Disk: 39 GiB free.
 
+## MC §2.2.2 Direction B accepted locally — 2026-12-23T08:45:02Z
+
+Accepted Direction B `6f61efbe089ceaec2ffb810425577f5d6033e5a1`, with a 226-line core (SHA-256
+`bd7671ead438b95c4ce86229204f138b21015f3891530afe4c4d3ad45fd33f9a`) and 85-line consumer
+(SHA-256 `472b9c779518979314fb2a74f6aecb83aa4de94ebeea089c45caf84016c97652`). The
+cofibrant-to-cofibrant localizer and localization-lift comparison prove composition and both
+cancellation cases without invoking `DerivedComposition`. The identity theorem retains both
+explicit model structures, transports weakness along `hW` and preserves the Quillen premise.
+The consumer applies all three closure cases, the restricted-cofibrant formulation and the
+identity theorem, then obtains the actual canonical derived equivalence of the composite.
+
+Independent checks passed actual `long_lines.py`, the **4,474-job** `--wfail` two-module build,
+both warning-fatal source replays, all 16 principal axiom reports, native LocalAxioms
+(**29 declarations, zero violations**), exact-base scoped lint (29 declarations/13 environment
+linters) and the two-module system check. Review:
+`checks/mc-2.2.2-b-coordinator-review.md`. MISTAKES.md entry 242 records the foreground replay.
+This is local acceptance, not integration, full verification or external CI. Direction A remains
+active on its derived-composition alternative.
+
+The required accepted-result backup refresh passed pre-install and installed verification:
+3,703,754 bytes, SHA-256 `a3c7f706938dbf90a8fc084e38e450bb0d39719b2a5ba9b9500c7bcdb809d13a`,
+32 refs and 16 prerequisites, containing B at `6f61efbe08` and A's current head. `QUEUE.md`
+records B accepted and A active. Disk: 39 GiB free.
+
+
 ## Second 2026-12-23 steering update applied — 2026-12-23T08:22:28Z
 
 Read the top of `NOTES.md` on fork branch `claude-notes` at

@@ -1,0 +1,44 @@
+'CategoryTheory.Adjunction.cofibrantLocalizerMorphismToCofibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.cofibrantLocalizerMorphismToCofibrant_comp_localizerMorphism' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.cofibrantLocalizerMorphismToCofibrant_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.IsQuillenEquivalence.isLocalizedEquivalence_toCofibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.isQuillenEquivalence_of_isLocalizedEquivalence_toCofibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.IsQuillenEquivalence.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.IsQuillenEquivalence.of_comp_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.IsQuillenEquivalence.of_comp_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.isQuillenEquivalence_id_of_weakEquivalences_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceClosureConsumer.identity_isQuillenEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceClosureConsumer.composite_isQuillenEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceClosureConsumer.of_composite_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceClosureConsumer.of_composite_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceClosureConsumer.composite_derived_isEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceClosureConsumer.identity_isLocalizedEquivalence_toCofibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.QuillenEquivalenceClosureConsumer.explicit_two_model_structure_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
