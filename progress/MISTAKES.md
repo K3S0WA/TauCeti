@@ -1297,3 +1297,7 @@ Updated: 2026-12-22T09:10:00Z
     be a background job. Kind: tooling/workflow. Rules 16/19: use the actual background-job field
     for multi-minute reviews and do not infer it from the commentary; no Lean or mathematical check
     failed as a result.
+219. **The categorical-pullback replay again ran foreground after a background promise.** The
+    independent two-module review took about five minutes and passed, but the call omitted
+    `background: true`. Kind: tooling/workflow. Rules 16/19: check the tool arguments themselves
+    and obtain a job id for multi-minute checks; this was not a Lean or proof failure.

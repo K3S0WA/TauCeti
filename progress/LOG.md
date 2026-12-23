@@ -5310,3 +5310,31 @@ Primary checks confirmed all four PRs open with the expected titles and current 
 #7256's body contains every newly listed target label. Evidence and raw API responses:
 `checks/steering-2026-12-23/`. No Lean source, candidate worktree or submission branch was edited,
 and no CI, review, merge or publication is claimed.
+
+## AL §3.1.1 Direction A accepted locally — 2026-12-23T01:46:57Z
+
+Accepted m1's explicit inverse-pair/joint-equifier candidate
+`2aa4be912da8e79330f092fb50e3ffad772cda75`, with a new 741-line
+`Limits/Shapes/Pullback/Categorical/AccessibleLimits.lean` (SHA-256
+`7edc42957ae7b24c1c4dd4d6fec750b17c5a0b133c24e721fc00c5e67347e4de`) and binary-product
+additions in `Presentable/Pi.lean` (full-file SHA-256
+`92fa04980f18d2c18a809529106b67109706a58809c22174a4659ccec0c1b25b`). The Boolean joint equifier
+imposes exactly the two inverse equations, and the actual equivalence has unit/counit and projection
+compatibilities. Joint §1.2.5 gives accessibility; ordinary inserter and binary-product facts give
+componentwise presentability, and `invFunIdAssoc` transports both projection-colimit results. Both
+functors preserve presentables, and no pullback-accessibility premise appears.
+
+Independent checks passed actual `long_lines.py`, both warning-fatal replays, the **2,856-job**
+build, full consumer and nine allowlisted principal reports. Native LocalAxioms passed **164
+declarations across the two modules, zero violations**; exact-base scoped lint passed 164
+declarations/13 environment linters and the two-module system check passed. Q5 maxima are 35 in the
+target and 45 in `Pi.lean`, with width 100. Review: `checks/al-3.1.1-a-coordinator-review.md`.
+This is selected local acceptance, not integration, delivery selection, full verification or
+external CI. Direction B remains active.
+
+The required accepted-result backup refresh passed: 3,237,696 bytes, SHA-256
+`6943010f576ce869e1e410df73bc5a35b2eafcde17af1dd65a3bf7f1ac560898`, 20 refs and 13
+prerequisites, containing accepted A at `2aa4be912d`. Upstream advanced to `a965049989` during the
+refresh; no merge has been performed for this acceptance yet. `QUEUE.md` records A's acceptance and
+B's active state. MISTAKES.md entry 219 records the foreground/background mismatch. Disk: 58 GiB
+free.

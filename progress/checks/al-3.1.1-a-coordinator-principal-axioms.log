@@ -1,0 +1,27 @@
+'CategoryTheory.CategoricalPullbackAccessible.categoricalPullbackEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.CategoricalPullbackAccessible.isCardinalAccessibleCategory_categoricalPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.CategoricalPullbackAccessible.isCardinalPresentable_categoricalPullback_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.CategoricalPullbackAccessible.π₁_isCardinalAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.CategoricalPullbackAccessible.π₂_isCardinalAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.CategoricalPullbackAccessible.π₁_preservesColimitsOfShape_ord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.CategoricalPullbackAccessible.π₂_preservesColimitsOfShape_ord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.CategoricalPullbackAccessible.π₁_preservesCardinalPresentable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.CategoricalPullbackAccessible.π₂_preservesCardinalPresentable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

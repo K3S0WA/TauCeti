@@ -1,0 +1,13 @@
+   Building tauceti-tools @ git+https://github.com/TauCetiProject/TauCetiTools@757eb4bfd3f623bb705d6e0d0dfaa3d3cab016d7
+      Built tauceti-tools @ git+https://github.com/TauCetiProject/TauCetiTools@757eb4bfd3f623bb705d6e0d0dfaa3d3cab016d7
+Installed 1 package in 3ms
+scope: scoped: against 00c46af382e862281f8504af40f6ee375628790a
+check-imports: all local imports exist and no forbidden imports in 81676 exact-candidate source(s)
+diff size: +908 / -4 across 2 files against 00c46af382e862281f8504af40f6ee375628790a
+local-sources: PASS
+check-expired-mathlib-shims: 55 tracked files, 0 with available replacements (0 blocking)
+header-style: all 2 TauCeti source file(s) have conforming headers.
+lint-dot-notation: checking the 2 changed module(s) only
+lint-dot-notation: parsed context for 8801 Mathlib and 81676 TauCeti new source contents
+lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+local-lint: checked 2 changed module(s), 164 declarations; 24 documentation checks; 0 docstring terms; 13 environment linters
