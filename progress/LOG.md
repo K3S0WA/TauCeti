@@ -6030,3 +6030,15 @@ isomorphism endpoint for Theorem A; compact core and closed disc bundles inside 
 Theorem B and the compactly supported ambient diffeotopy. Any future geometric-topology task must
 copy those full hypotheses from `checks/claude-notes-2026-12-23-third.md`. Claim #7256 covers all
 model-category rows that can start now; no new claim is needed for MC §2.3.2.
+
+## MC §2.3.2 coordinator API watchpoints — 2026-12-23T10:29:00Z
+
+Both directions remain active with no submissions. Coordinator inspection found the exact
+structure-equality route to audit later: `trivialCofibrations_rlp` identifies fibrations as the
+right-lifting class of weak-equivalence cofibrations, so equal cofibrations and weak equivalences
+determine fibrations; `trivialFibrations_llp`/`cofibrations_rlp` are the corresponding good-
+cylinder APIs. `ModelCategory` has three data-class fields followed by proposition fields, so a
+final equality proof must account for those data fields rather than merely assert proof
+irrelevance. The accepted `weakEquivalence_iff_isIso_map` and `LeftHomotopyRel.iff_map_eq` remain
+the relevant localization APIs. Details: `checks/next-mc-2.3.2/API_REVIEW.md`. No candidate source
+was edited and no duplicate run was started.
