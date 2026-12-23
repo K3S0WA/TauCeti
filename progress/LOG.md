@@ -6461,3 +6461,24 @@ findings**) and Q5 pass (conservative maximum 29; member 28). B is preserved uns
 Ultramath `smy0hdh8l` ended solved with two accepted solutions. MISTAKES.md entry 274 records
 coordinator-only foreground/span issues. No full verifier or external CI is claimed. The
 accepted-result backup refresh and milestone push precede the AL §5.2.2 launch.
+
+## AL §5.2.2 launched — 2026-12-23T19:48:26Z
+
+The AL §5.2.1 accepted-result bundle passed verification with **48 refs** and SHA-256
+`e7a0bd419518a882c9462d6b04cb4ac4d9b613dbd64d00ea28daad58e798f76f`, including both accepted
+coalgebra heads and both required r2 branches. The milestone push of
+`a349025b38e306981174944c4ab3f80653a5665f` returned
+`service_error: github_unavailable: the platform's git did not finish in time`; direct post-push
+inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+No publication or retry is claimed.
+
+Launched Ultramath `smy0jole6` for AL §5.2.2 at base `a349025b38`: two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+A implements the canonical `(T,𝟭)` inserter and unit/associativity joint-equifier route; B uses a
+packed ordinary-equifier or independent Eilenberg–Moore construction. Both must retain the
+hypothesis that `T` preserves κ-presentable objects, prove all three accessibility results, exact
+underlying-object presentability and both forgetful-colimit conclusions with meaningful
+non-vacuity. Worktrees are `verify-algebra-accessible` and `verify-algebra-accessible-alt` on
+`pr/algebra-accessible` and `al/algebra-accessible`. Preflight:
+`checks/next-al-5.2.2/PREFLIGHT.md`. No accepted submissions yet. Records and a safety-bundle
+refresh follow. Reminder `r1457999` remains active.
