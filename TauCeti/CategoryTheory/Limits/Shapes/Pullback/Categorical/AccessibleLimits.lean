@@ -374,26 +374,24 @@ instance backwardEndo_preservesColimitsOfShape_ord (lam : Cardinal.{w})
   dsimp only [backwardEndo]
   infer_instance
 
-/-- The forward endofunctor is `κ`-accessible under the standing `(κ, lam)` hypotheses. -/
+/-- The forward endofunctor is `κ`-accessible when `A` and `C` are accessible. The `(κ, lam)`
+arguments are used only to obtain `Cardinal.aleph0 ≤ κ`; no chain hypotheses are needed. -/
 theorem forwardEndo_isCardinalAccessible (κ lam : Cardinal.{w}) [Fact κ.IsRegular]
     (hlam₀ : Cardinal.aleph0 ≤ lam) (hlamκ : lam < κ)
-    [IsCardinalAccessibleCategory A κ] [IsCardinalAccessibleCategory B κ]
-    [IsCardinalAccessibleCategory C κ] [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ]
-    [HasColimitsOfShape lam.ord.ToType A] [HasColimitsOfShape lam.ord.ToType C]
-    [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G] :
+    [IsCardinalAccessibleCategory A κ]
+    [IsCardinalAccessibleCategory C κ] [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] :
     (forwardEndo F G).IsCardinalAccessible κ := by
   let _ := isCardinalAccessibleCategory_prod κ (hlam₀.trans hlamκ.le) (C := A) (D := C)
   -- The instances are exactly composition of the three accessible functors.
   dsimp only [forwardEndo]
   infer_instance
 
-/-- The backward endofunctor is `κ`-accessible under the standing `(κ, lam)` hypotheses. -/
+/-- The backward endofunctor is `κ`-accessible when `A` and `C` are accessible. The `(κ, lam)`
+arguments are used only to obtain `Cardinal.aleph0 ≤ κ`; no chain hypotheses are needed. -/
 theorem backwardEndo_isCardinalAccessible (κ lam : Cardinal.{w}) [Fact κ.IsRegular]
     (hlam₀ : Cardinal.aleph0 ≤ lam) (hlamκ : lam < κ)
-    [IsCardinalAccessibleCategory A κ] [IsCardinalAccessibleCategory B κ]
-    [IsCardinalAccessibleCategory C κ] [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ]
-    [HasColimitsOfShape lam.ord.ToType A] [HasColimitsOfShape lam.ord.ToType C]
-    [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G] :
+    [IsCardinalAccessibleCategory A κ]
+    [IsCardinalAccessibleCategory C κ] [F.IsCardinalAccessible κ] [G.IsCardinalAccessible κ] :
     (backwardEndo F G).IsCardinalAccessible κ := by
   let _ := isCardinalAccessibleCategory_prod κ (hlam₀.trans hlamκ.le) (C := A) (D := C)
   -- The instances are exactly composition of the three accessible functors.
