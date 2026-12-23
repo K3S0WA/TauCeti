@@ -6651,3 +6651,16 @@ local independent checkout without network access and is preserved on
 `al/homotopy-colimit-preservation`; the original alternate worktree remains unchanged. MISTAKES.md
 entry 280 records the foreground replay. No full verifier or external CI is claimed. The
 accepted-result backup refresh and milestone push precede the MC §3.2.2 launch.
+
+## MC §3.2.2 launched — 2026-12-23T23:23:12Z
+
+Ultramath `smy0rd186` started on exact base `49ab60578ab2e21d1b38417077876ea8d0ddf1a7` with two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+Direction A uses `verify-homotopy-cocartesian` on `pr/homotopy-cocartesian` for the direct
+homotopy-colimit definition and opposite dual; Direction B uses `verify-homotopy-cocartesian-alt`
+on `al/homotopy-cocartesian` for an independent universal-property/duality formulation. Both must
+retain the actual span cocone/cone, public APIs and meaningful identity/dual witnesses, rather
+than substitute the later pushout theorem or isomorphic-pushout characterization. Preflight:
+`checks/next-mc-3.2.2/PREFLIGHT.md` and `canonical-excerpt.md`. Launch disk reading: **42 GiB
+free**. No accepted submissions yet. Records and a safety-bundle refresh follow. Reminder
+`r1463186` remains active.
