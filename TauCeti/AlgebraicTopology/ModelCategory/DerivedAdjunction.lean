@@ -60,6 +60,7 @@ theorem isLeftDerivedFunctor_totalLeftDerived (F : C ⥤ D) [IsLeftQuillen F] :
       (totalLeftDerivedCounit LC LD F) (weakEquivalences C) := by
   let _ : (F ⋙ LD).HasLeftDerivedFunctor (weakEquivalences C) :=
     hasLeftDerivedFunctor_of_isLeftQuillen F LD
+  -- Expose the canonical Mathlib pair after installing its Quillen existence witness.
   dsimp only [totalLeftDerived, totalLeftDerivedCounit]
   infer_instance
 
@@ -85,6 +86,7 @@ theorem isRightDerivedFunctor_totalRightDerived (adj : F ⊣ G) [IsLeftQuillen F
   let _ : IsRightQuillen G := (adj.isLeftQuillen_iff_isRightQuillen).1 inferInstance
   let _ : (G ⋙ LC).HasRightDerivedFunctor (weakEquivalences D) :=
     hasRightDerivedFunctor_of_isRightQuillen G LC
+  -- Expose the canonical Mathlib pair after installing its Quillen existence witness.
   dsimp only [totalRightDerived, totalRightDerivedUnit]
   infer_instance
 
