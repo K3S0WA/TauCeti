@@ -1327,3 +1327,9 @@ Updated: 2026-12-22T09:10:00Z
     and scoped lint did not reject it. The submission was rejected for this narrow documentation
     repair, with no mathematical statement change requested. Kind: documentation/process. Rules
     8/19: inspect module prose independently of lint before acceptance.
+225. **Direction B copied the same prohibited citation into its validation branch.** Its independent
+    trivial-Type consumer and Q3 audit were complete, but the core still contained the roadmap
+    reference. It was rejected on the same documentation ground; its model budget was then spent,
+    so the validation remains unaccepted supporting evidence rather than a second solution. Kind:
+    documentation/process. Rules 8/19: apply a documentation rejection consistently to copied
+    cores and do not call an unrepaired validation branch accepted.
