@@ -1,0 +1,9 @@
+2026-12-23T22:46:26Z
+## pr/homotopy-colimit-quillen
+23f866cf48a31756b86991400a8fc435be84c4ee
+fee7c6917e4045a55b7ae61143efd34ef31bb7cbc91242768a6a96d06c9c8120  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-colimit-quillen/TauCeti/AlgebraicTopology/ModelCategory/Brown.lean
+839e7b059e5d4c1f98c0548d3c4c9b6cad4a5ea6487df51ef44d9eea9737be8a  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-colimit-quillen/TauCeti/AlgebraicTopology/ModelCategory/DerivedColimits.lean
+4ecface09c12da413ee3c8e3d4627c5fe2e77f9a132caeea426cfedebcd2c32b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-colimit-quillen/TauCeti/AlgebraicTopology/ModelCategory/DerivedColimitsConsumer.lean
+7aa90734bd2c0dbf62d39ee1e8e4e8f6f59d98ac1369771a316fd1c162ea8794  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-colimit-quillen/TauCeti/AlgebraicTopology/ModelCategory/Quillen.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  202G   44G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

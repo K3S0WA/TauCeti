@@ -6605,3 +6605,19 @@ provide a meaningful identity-functor consumer. Worktrees are `verify-homotopy-c
 and `verify-homotopy-colimit-quillen-alt` on `pr/homotopy-colimit-quillen` and
 `al/homotopy-colimit-quillen`. Preflight: `checks/next-mc-3.1.5/PREFLIGHT.md`. No accepted
 submissions yet. Records and a safety-bundle refresh follow. Reminder `r1460907` remains active.
+
+## MC §3.1.5 A accepted and integrated; B active — 2026-12-23T22:48:17Z
+
+Accepted and integrated Direction A `23f866cf48a31756b86991400a8fc435be84c4ee` as
+`d0dcc723f0f6786166bfe6ff0b69f93162c0d051`. The complete preservation theorem retains every
+roadmap hypothesis, including target `hCof'`, and has identity and concrete PUnit standard-
+resolution consumers. Coordinator replay passed actual long lines, the **4,476-job** build, all
+four warning-fatal replays, **9** allowed axiom reports, native LocalAxioms (**113 declarations/
+zero violations**), focused module-system checking, exact-base lint (**113 declarations/13
+linters/no findings**) and Q5 (maxima 27/27/49/18). Integrated build and all replays also passed.
+Review: `checks/mc-3.1.5-a-coordinator-review.md` and `checks/mc-3.1.5-integrated-review.md`.
+
+Direction B remains active on its independent derived-functor/localization or universal-property
+route; no B report is waiting and the run has not been finished. MISTAKES.md entry 279 records
+the foreground invocation. No full verifier or external CI is claimed. The A-result backup
+refresh and milestone push follow.

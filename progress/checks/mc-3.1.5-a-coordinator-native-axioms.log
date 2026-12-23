@@ -1,0 +1,5 @@
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.DerivedColimitsConsumer: checked 20 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Quillen: checked 67 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.DerivedColimits: checked 21 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Brown: checked 5 compiled declaration(s)
+local-axioms: checked 4 changed module(s), 113 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

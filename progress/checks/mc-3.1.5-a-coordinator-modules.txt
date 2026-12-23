@@ -1,0 +1,4 @@
+TauCeti.AlgebraicTopology.ModelCategory.Brown
+TauCeti.AlgebraicTopology.ModelCategory.DerivedColimits
+TauCeti.AlgebraicTopology.ModelCategory.DerivedColimitsConsumer
+TauCeti.AlgebraicTopology.ModelCategory.Quillen

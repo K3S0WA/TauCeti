@@ -1,0 +1,137 @@
+@HomotopicalAlgebra.IsLeftQuillen.isCofibrant_obj : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_1, u_3} C]
+  [inst_1 : HomotopicalAlgebra.ModelCategory C] {D : Type u_4} [inst_2 : CategoryTheory.Category.{u_2, u_4} D]
+  [inst_3 : HomotopicalAlgebra.ModelCategory D] (F : CategoryTheory.Functor C D) [HomotopicalAlgebra.IsLeftQuillen F]
+  [CategoryTheory.Limits.PreservesColimit (CategoryTheory.Functor.empty C) F] {X : C},
+  HomotopicalAlgebra.IsCofibrant X → HomotopicalAlgebra.IsCofibrant (F.obj X)
+@HomotopicalAlgebra.IsLeftQuillen.isCofibrant_whiskeringRight_obj : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_1, u_3} C] [HomotopicalAlgebra.ModelCategory C] {D : Type u_4}
+  [inst_2 : CategoryTheory.Category.{u_2, u_4} D] (F : CategoryTheory.Functor C D) {J : Type u_5}
+  [inst_3 : CategoryTheory.SmallCategory J] [inst_4 : HomotopicalAlgebra.ModelCategory (CategoryTheory.Functor J C)]
+  [inst_5 : HomotopicalAlgebra.ModelCategory (CategoryTheory.Functor J D)]
+  [CategoryTheory.Limits.PreservesColimit (CategoryTheory.Functor.empty C) F]
+  [HomotopicalAlgebra.IsLeftQuillen ((CategoryTheory.Functor.whiskeringRight J C D).obj F)]
+  {K : CategoryTheory.Functor J C}, HomotopicalAlgebra.IsCofibrant K → HomotopicalAlgebra.IsCofibrant (K.comp F)
+@HomotopicalAlgebra.IsLeftQuillen.map_weakEquivalence_of_isCofibrant : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_1, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C] {D : Type u_4}
+  [inst_2 : CategoryTheory.Category.{u_2, u_4} D] (F : CategoryTheory.Functor C D)
+  [inst_3 : HomotopicalAlgebra.ModelCategory D] [HomotopicalAlgebra.IsLeftQuillen F] {X Y : C} (f : X ⟶ Y)
+  [HomotopicalAlgebra.IsCofibrant X] [HomotopicalAlgebra.IsCofibrant Y] [HomotopicalAlgebra.WeakEquivalence f],
+  HomotopicalAlgebra.WeakEquivalence (F.map f)
+@HomotopicalAlgebra.Quillen.isCofibrant_colimit : ∀ {J : Type u_1} [inst : CategoryTheory.SmallCategory J]
+  {C : Type u_3} [inst_1 : CategoryTheory.Category.{u_2, u_3} C] [inst_2 : HomotopicalAlgebra.ModelCategory C]
+  [inst_3 : CategoryTheory.Limits.HasColimitsOfShape J C]
+  [inst_4 : HomotopicalAlgebra.ModelCategory (CategoryTheory.Functor J C)]
+  [CategoryTheory.Limits.colimConstAdj.IsQuillen] {F : CategoryTheory.Functor J C},
+  HomotopicalAlgebra.IsCofibrant F → HomotopicalAlgebra.IsCofibrant (CategoryTheory.Limits.colimit F)
+@HomotopicalAlgebra.Quillen.weakEquivalence_whiskerRight_of_isCofibrant : ∀ {J : Type u_1}
+  [inst : CategoryTheory.SmallCategory J] {C : Type u_3} [inst_1 : CategoryTheory.Category.{u_2, u_3} C]
+  [inst_2 : HomotopicalAlgebra.ModelCategory C] [inst_3 : HomotopicalAlgebra.ModelCategory (CategoryTheory.Functor J C)]
+  {E : Type u_5} [inst_4 : CategoryTheory.Category.{u_4, u_5} E] [inst_5 : HomotopicalAlgebra.ModelCategory E]
+  [inst_6 : HomotopicalAlgebra.ModelCategory (CategoryTheory.Functor J E)] (Φ : CategoryTheory.Functor C E)
+  [HomotopicalAlgebra.IsLeftQuillen Φ],
+  HomotopicalAlgebra.weakEquivalences (CategoryTheory.Functor J C) =
+      (HomotopicalAlgebra.weakEquivalences C).functorCategory J →
+    HomotopicalAlgebra.weakEquivalences (CategoryTheory.Functor J E) =
+        (HomotopicalAlgebra.weakEquivalences E).functorCategory J →
+      (∀ {F' : CategoryTheory.Functor J C},
+          HomotopicalAlgebra.IsCofibrant F' → ∀ (j : J), HomotopicalAlgebra.IsCofibrant (F'.obj j)) →
+        ∀ {F F' : CategoryTheory.Functor J C} (τ : F' ⟶ F),
+          HomotopicalAlgebra.WeakEquivalence τ →
+            HomotopicalAlgebra.IsCofibrant F' →
+              (∀ (j : J), HomotopicalAlgebra.IsCofibrant (F.obj j)) →
+                HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Functor.whiskerRight τ Φ)
+@HomotopicalAlgebra.Quillen.isHomotopyColimitCocone_mapCocone : ∀ {J : Type u_1} [inst : CategoryTheory.SmallCategory J]
+  {C : Type u_3} [inst_1 : CategoryTheory.Category.{u_2, u_3} C] [inst_2 : HomotopicalAlgebra.ModelCategory C]
+  [inst_3 : CategoryTheory.Limits.HasColimitsOfShape J C]
+  [inst_4 : HomotopicalAlgebra.ModelCategory (CategoryTheory.Functor J C)] {D : Type u_5}
+  [inst_5 : CategoryTheory.Category.{u_4, u_5} D] {DJ : Type u_7} [inst_6 : CategoryTheory.Category.{u_6, u_7} DJ]
+  (L : CategoryTheory.Functor C D) [inst_7 : L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ)
+  [inst_8 : LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory J)] {E : Type u_9}
+  [inst_9 : CategoryTheory.Category.{u_8, u_9} E] [inst_10 : HomotopicalAlgebra.ModelCategory E]
+  [inst_11 : CategoryTheory.Limits.HasColimitsOfShape J E]
+  [inst_12 : HomotopicalAlgebra.ModelCategory (CategoryTheory.Functor J E)] {H : Type u_11}
+  [inst_13 : CategoryTheory.Category.{u_10, u_11} H] {HJ : Type u_13}
+  [inst_14 : CategoryTheory.Category.{u_12, u_13} HJ] (L' : CategoryTheory.Functor E H)
+  [inst_15 : L'.IsLocalization (HomotopicalAlgebra.weakEquivalences E)]
+  (LJ' : CategoryTheory.Functor (CategoryTheory.Functor J E) HJ)
+  [inst_16 : LJ'.IsLocalization ((HomotopicalAlgebra.weakEquivalences E).functorCategory J)],
+  HomotopicalAlgebra.weakEquivalences (CategoryTheory.Functor J C) =
+      (HomotopicalAlgebra.weakEquivalences C).functorCategory J →
+    HomotopicalAlgebra.weakEquivalences (CategoryTheory.Functor J E) =
+        (HomotopicalAlgebra.weakEquivalences E).functorCategory J →
+      ∀ [CategoryTheory.Limits.colimConstAdj.IsQuillen] [CategoryTheory.Limits.colimConstAdj.IsQuillen]
+        (Φ : CategoryTheory.Functor C E) [HomotopicalAlgebra.IsLeftQuillen Φ]
+        [CategoryTheory.Limits.PreservesColimit (CategoryTheory.Functor.empty C) Φ]
+        [CategoryTheory.Limits.PreservesColimitsOfShape J Φ]
+        [HomotopicalAlgebra.IsLeftQuillen ((CategoryTheory.Functor.whiskeringRight J C E).obj Φ)],
+        (∀ {F' : CategoryTheory.Functor J C},
+            HomotopicalAlgebra.IsCofibrant F' → ∀ (j : J), HomotopicalAlgebra.IsCofibrant (F'.obj j)) →
+          (∀ {F' : CategoryTheory.Functor J E},
+              HomotopicalAlgebra.IsCofibrant F' → ∀ (j : J), HomotopicalAlgebra.IsCofibrant (F'.obj j)) →
+            ∀ {F : CategoryTheory.Functor J C} (c : CategoryTheory.Limits.Cocone F),
+              HomotopicalAlgebra.IsCofibrant c.pt →
+                (∀ (j : J), HomotopicalAlgebra.IsCofibrant (F.obj j)) →
+                  CategoryTheory.Localization.IsHomotopyColimitCocone (HomotopicalAlgebra.weakEquivalences C) L LJ c →
+                    CategoryTheory.Localization.IsHomotopyColimitCocone (HomotopicalAlgebra.weakEquivalences E) L' LJ'
+                      (Φ.mapCocone c)
+@HomotopicalAlgebra.DerivedColimitsConsumer.isHomotopyColimitCocone_mapCocone_id : ∀ {J : Type u_1}
+  [inst : CategoryTheory.SmallCategory J] {C : Type u_3} [inst_1 : CategoryTheory.Category.{u_2, u_3} C]
+  [inst_2 : HomotopicalAlgebra.ModelCategory C] [inst_3 : CategoryTheory.Limits.HasColimitsOfShape J C]
+  [inst_4 : HomotopicalAlgebra.ModelCategory (CategoryTheory.Functor J C)] {D : Type u_5}
+  [inst_5 : CategoryTheory.Category.{u_4, u_5} D] {DJ : Type u_7} [inst_6 : CategoryTheory.Category.{u_6, u_7} DJ]
+  (L : CategoryTheory.Functor C D) [inst_7 : L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ)
+  [inst_8 : LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory J)],
+  HomotopicalAlgebra.weakEquivalences (CategoryTheory.Functor J C) =
+      (HomotopicalAlgebra.weakEquivalences C).functorCategory J →
+    ∀ [CategoryTheory.Limits.colimConstAdj.IsQuillen],
+      (∀ {F' : CategoryTheory.Functor J C},
+          HomotopicalAlgebra.IsCofibrant F' → ∀ (j : J), HomotopicalAlgebra.IsCofibrant (F'.obj j)) →
+        ∀ {F : CategoryTheory.Functor J C} (c : CategoryTheory.Limits.Cocone F),
+          HomotopicalAlgebra.IsCofibrant c.pt →
+            (∀ (j : J), HomotopicalAlgebra.IsCofibrant (F.obj j)) →
+              CategoryTheory.Localization.IsHomotopyColimitCocone (HomotopicalAlgebra.weakEquivalences C) L LJ c →
+                CategoryTheory.Localization.IsHomotopyColimitCocone (HomotopicalAlgebra.weakEquivalences C) L LJ
+                  ((CategoryTheory.Functor.id C).mapCocone c)
+@HomotopicalAlgebra.DerivedColimitsConsumer.PUnitDiagram.isCofibrant_levelwise : ∀
+  {F :
+    CategoryTheory.Functor (CategoryTheory.Discrete PUnit.{u_1 + 1})
+      HomotopicalAlgebra.DerivedColimitsConsumer.PUnitDiagram.ConsumerC},
+  HomotopicalAlgebra.IsCofibrant F →
+    ∀ (j : CategoryTheory.Discrete PUnit.{u_1 + 1}), HomotopicalAlgebra.IsCofibrant (F.obj j)
+HomotopicalAlgebra.DerivedColimitsConsumer.PUnitDiagram.standardResolution_mapCocone_id_isHomotopyColimit : ∀
+  (F :
+    CategoryTheory.Functor (CategoryTheory.Discrete PUnit.{u_1 + 1})
+      HomotopicalAlgebra.DerivedColimitsConsumer.PUnitDiagram.ConsumerC),
+  CategoryTheory.Localization.IsHomotopyColimitCocone
+    (HomotopicalAlgebra.weakEquivalences HomotopicalAlgebra.DerivedColimitsConsumer.PUnitDiagram.ConsumerC)
+    (HomotopicalAlgebra.weakEquivalences HomotopicalAlgebra.DerivedColimitsConsumer.PUnitDiagram.ConsumerC).Q
+    ((HomotopicalAlgebra.weakEquivalences
+            HomotopicalAlgebra.DerivedColimitsConsumer.PUnitDiagram.ConsumerC).functorCategory
+        (CategoryTheory.Discrete PUnit.{u_1 + 1})).Q
+    ((CategoryTheory.Functor.id HomotopicalAlgebra.DerivedColimitsConsumer.PUnitDiagram.ConsumerC).mapCocone
+      (CategoryTheory.Limits.colimit.cocone (HomotopicalAlgebra.CofibrantObject.HoCat.resolutionObj F)))
+'HomotopicalAlgebra.IsLeftQuillen.isCofibrant_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillen.isCofibrant_whiskeringRight_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillen.map_weakEquivalence_of_isCofibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.isCofibrant_colimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Quillen.weakEquivalence_whiskerRight_of_isCofibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.isHomotopyColimitCocone_mapCocone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.DerivedColimitsConsumer.isHomotopyColimitCocone_mapCocone_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.DerivedColimitsConsumer.PUnitDiagram.isCofibrant_levelwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.DerivedColimitsConsumer.PUnitDiagram.standardResolution_mapCocone_id_isHomotopyColimit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
