@@ -6498,3 +6498,31 @@ and replay also passed. Review: `checks/al-5.2.2-a-coordinator-review.md` and
 Direction B remains active on its packed ordinary-equifier/Eilenberg–Moore route; no B report is
 waiting and the run has not been finished. MISTAKES.md entry 275 records the foreground replay.
 No full verifier or external CI is claimed. The A-result backup refresh and milestone push follow.
+
+## AL §5.2.2 A-result publication checkpoint — 2026-12-23T20:30:29Z
+
+The A-result bundle passed verification with **50 refs** and SHA-256
+`025a05f5dfbddfa007ccc09c0564ecc3c800cd3dae159485b854441f5e7cc7b2`, including A at
+`6ddbcac98cc18e1803aefeb7f9bc39f5210f7394` and both required r2 branches. The milestone push of
+`f5ee6552ffec94858e3dcadf7fffd4bf376d6eee` returned
+`service_error: github_unavailable: the platform's git did not finish in time`; direct post-push
+inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+No publication or retry is claimed. Direction B remains active, so no additional two-member run
+is started on the shared VM. Reminder `r1460907` has been scheduled for the next two hours.
+
+## AL §5.2.2 solved with two proofs — 2026-12-23T20:36:02Z
+
+Accepted Direction B `9b2e6e4fae9e5614035f52161fa8046f27de4202` as the independent packed
+ordinary-equifier alternative. Its monad construction proves the packed ordinary-equifier
+identification and applies ordinary-equifier accessibility directly. All three accessibility
+results, exact underlying-object presentability, explicit chain colimits and all six
+forgetful-preservation instances are proved with `T.PreservesCardinalPresentable` retained.
+Coordinator replay passed actual long lines, the **2,824-job** build, warning-fatal replay, **32**
+allowed axiom reports, native LocalAxioms (**35 declarations/zero violations**), focused
+module-system checking, exact-base lint (**34 declarations/13 linters/no findings**) and Q5
+(maximum 32). Review: `checks/al-5.2.2-b-coordinator-review.md`.
+
+Ultramath `smy0jole6` ended solved with two accepted solutions. A remains integrated as
+`60fdef44328561ec15afd750a90149714b77042c`; B is preserved unstacked. MISTAKES.md entry 276
+records the foreground replay. No full verifier or external CI is claimed. The accepted-result
+backup refresh and milestone push precede the MC §2.4.1 launch.

@@ -1569,3 +1569,7 @@ Updated: 2026-12-22T09:10:00Z
     took about four minutes and the integrated build about six seconds; both passed, but
     `background: true` was omitted. Kind: tooling/workflow. Rule 19: obtain a background job id
     for multi-minute reviews; this was not a candidate failure.
+276. **The AL §5.2.2 B coordinator replay also ran in the foreground.** It took about three
+    minutes and passed all checks, but `background: true` was omitted. Kind: tooling/workflow.
+    Rule 19: multi-minute coordinator reviews require an actual background job id; this was not
+    a candidate failure.

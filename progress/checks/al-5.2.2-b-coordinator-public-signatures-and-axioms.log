@@ -1,0 +1,279 @@
+@CategoryTheory.Endofunctor.Algebra.isCardinalAccessibleCategory : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (T : CategoryTheory.Functor K K) (κ lam : Cardinal.{u_1})
+  [inst_1 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [CategoryTheory.IsCardinalAccessibleCategory K κ] [T.IsCardinalAccessible κ] [T.PreservesCardinalPresentable κ]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType T],
+        CategoryTheory.IsCardinalAccessibleCategory (CategoryTheory.Endofunctor.Algebra T) κ
+@CategoryTheory.Endofunctor.Algebra.isCardinalPresentable_iff : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (T : CategoryTheory.Functor K K) (κ lam : Cardinal.{u_1})
+  [inst_1 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ (X : CategoryTheory.Endofunctor.Algebra T) [CategoryTheory.IsCardinalAccessibleCategory K κ]
+        [T.IsCardinalAccessible κ] [T.PreservesCardinalPresentable κ]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType T],
+        CategoryTheory.IsCardinalPresentable X κ ↔
+          CategoryTheory.IsCardinalPresentable ((CategoryTheory.Endofunctor.Algebra.forget T).obj X) κ
+@CategoryTheory.Endofunctor.Algebra.hasColimitsOfShape_ord : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (T : CategoryTheory.Functor K K) (lam : Cardinal.{u_1})
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType T],
+  CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType (CategoryTheory.Endofunctor.Algebra T)
+@CategoryTheory.Endofunctor.Algebra.forget_isCardinalAccessible : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (T : CategoryTheory.Functor K K) (κ : Cardinal.{u_1})
+  [inst_1 : Fact κ.IsRegular] [CategoryTheory.HasCardinalFilteredColimits K κ] [T.IsCardinalAccessible κ],
+  (CategoryTheory.Endofunctor.Algebra.forget T).IsCardinalAccessible κ
+@CategoryTheory.Endofunctor.Algebra.forget_preservesColimitsOfShape_ord : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (T : CategoryTheory.Functor K K) (lam : Cardinal.{u_1})
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType T],
+  CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType (CategoryTheory.Endofunctor.Algebra.forget T)
+@CategoryTheory.PointedEndofunctor.Algebra.isCardinalAccessibleCategory_unitEquifier : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (R : CategoryTheory.Functor K K) (η : CategoryTheory.Functor.id K ⟶ R)
+  (κ lam : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [CategoryTheory.IsCardinalAccessibleCategory K κ] [R.IsCardinalAccessible κ] [R.PreservesCardinalPresentable κ]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType R],
+        CategoryTheory.IsCardinalAccessibleCategory
+          (CategoryTheory.PointedEndofunctor.Algebra.unitEquifier R η).FullSubcategory κ
+@CategoryTheory.PointedEndofunctor.Algebra.isCardinalAccessibleCategory : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (R : CategoryTheory.Functor K K) (η : CategoryTheory.Functor.id K ⟶ R)
+  (κ lam : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [CategoryTheory.IsCardinalAccessibleCategory K κ] [R.IsCardinalAccessible κ] [R.PreservesCardinalPresentable κ]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType R],
+        CategoryTheory.IsCardinalAccessibleCategory (CategoryTheory.PointedEndofunctor.Algebra R η) κ
+@CategoryTheory.PointedEndofunctor.Algebra.isCardinalPresentable_unitEquifier_iff : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (R : CategoryTheory.Functor K K) (η : CategoryTheory.Functor.id K ⟶ R)
+  (κ lam : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ (X : (CategoryTheory.PointedEndofunctor.Algebra.unitEquifier R η).FullSubcategory)
+        [CategoryTheory.IsCardinalAccessibleCategory K κ] [R.IsCardinalAccessible κ] [R.PreservesCardinalPresentable κ]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType R],
+        CategoryTheory.IsCardinalPresentable X κ ↔ CategoryTheory.IsCardinalPresentable X.obj.obj κ
+@CategoryTheory.PointedEndofunctor.Algebra.isCardinalPresentable_iff : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (R : CategoryTheory.Functor K K) (η : CategoryTheory.Functor.id K ⟶ R)
+  (κ lam : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ (X : CategoryTheory.PointedEndofunctor.Algebra R η) [CategoryTheory.IsCardinalAccessibleCategory K κ]
+        [R.IsCardinalAccessible κ] [R.PreservesCardinalPresentable κ]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType R],
+        CategoryTheory.IsCardinalPresentable X κ ↔
+          CategoryTheory.IsCardinalPresentable ((CategoryTheory.PointedEndofunctor.Algebra.forget R η).obj X) κ
+@CategoryTheory.PointedEndofunctor.Algebra.hasColimitsOfShape_ord : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (R : CategoryTheory.Functor K K) (η : CategoryTheory.Functor.id K ⟶ R)
+  (lam : Cardinal.{u_1}) [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType R],
+  CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType (CategoryTheory.PointedEndofunctor.Algebra R η)
+@CategoryTheory.PointedEndofunctor.Algebra.forget_isCardinalAccessible : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (R : CategoryTheory.Functor K K) (η : CategoryTheory.Functor.id K ⟶ R)
+  (κ : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular] [CategoryTheory.HasCardinalFilteredColimits K κ]
+  [R.IsCardinalAccessible κ], (CategoryTheory.PointedEndofunctor.Algebra.forget R η).IsCardinalAccessible κ
+@CategoryTheory.PointedEndofunctor.Algebra.forget_preservesColimitsOfShape_ord : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (R : CategoryTheory.Functor K K) (η : CategoryTheory.Functor.id K ⟶ R)
+  (lam : Cardinal.{u_1}) [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType R],
+  CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType (CategoryTheory.PointedEndofunctor.Algebra.forget R η)
+@CategoryTheory.Monad.packedAlgebraSource : {K : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} K] →
+    (T : CategoryTheory.Monad K) →
+      CategoryTheory.Functor (CategoryTheory.Inserter T.toFunctor (CategoryTheory.Functor.id K)) (Bool → K)
+@CategoryTheory.Monad.packedAlgebraTarget : {K : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} K] →
+    (T : CategoryTheory.Monad K) →
+      CategoryTheory.Functor (CategoryTheory.Inserter T.toFunctor (CategoryTheory.Functor.id K)) (Bool → K)
+@CategoryTheory.Monad.packedAlgebraLeft : {K : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} K] →
+    (T : CategoryTheory.Monad K) → T.packedAlgebraSource ⟶ T.packedAlgebraTarget
+@CategoryTheory.Monad.packedAlgebraRight : {K : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} K] →
+    (T : CategoryTheory.Monad K) → T.packedAlgebraSource ⟶ T.packedAlgebraTarget
+@CategoryTheory.Monad.algebraEquifier_eq_packedOrdinary : ∀ {K : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} K]
+  (T : CategoryTheory.Monad K), T.algebraEquifier = CategoryTheory.equifier T.packedAlgebraLeft T.packedAlgebraRight
+@CategoryTheory.Monad.packedAlgebraSource_isCardinalAccessible : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (T : CategoryTheory.Monad K) (κ : Cardinal.{u_1})
+  [inst_1 : Fact κ.IsRegular] [CategoryTheory.HasCardinalFilteredColimits K κ] [T.IsCardinalAccessible κ],
+  T.packedAlgebraSource.IsCardinalAccessible κ
+@CategoryTheory.Monad.packedAlgebraTarget_isCardinalAccessible : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (T : CategoryTheory.Monad K) (κ : Cardinal.{u_1})
+  [inst_1 : Fact κ.IsRegular] [CategoryTheory.HasCardinalFilteredColimits K κ] [T.IsCardinalAccessible κ],
+  T.packedAlgebraTarget.IsCardinalAccessible κ
+@CategoryTheory.Monad.packedAlgebraSource_preservesCardinalPresentable : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (T : CategoryTheory.Monad K) (κ : Cardinal.{u_1})
+  [inst_1 : Fact κ.IsRegular],
+  HasCardinalLT Bool κ →
+    ∀ [CategoryTheory.IsCardinalAccessibleCategory K κ] [T.PreservesCardinalPresentable κ]
+      [(CategoryTheory.Inserter.proj T.toFunctor (CategoryTheory.Functor.id K)).PreservesCardinalPresentable κ],
+      T.packedAlgebraSource.PreservesCardinalPresentable κ
+@CategoryTheory.Monad.packedAlgebraSource_preservesColimitsOfShape_ord : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (T : CategoryTheory.Monad K) (lam : Cardinal.{u_1})
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType T.toFunctor],
+  CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType T.packedAlgebraSource
+@CategoryTheory.Monad.packedAlgebraTarget_preservesColimitsOfShape_ord : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (T : CategoryTheory.Monad K) (lam : Cardinal.{u_1})
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType T.toFunctor],
+  CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType T.packedAlgebraTarget
+@CategoryTheory.Monad.isCardinalAccessibleCategory_algebraEquifier : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (T : CategoryTheory.Monad K) (κ lam : Cardinal.{u_1})
+  [inst_1 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [CategoryTheory.IsCardinalAccessibleCategory K κ] [T.IsCardinalAccessible κ] [T.PreservesCardinalPresentable κ]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType T.toFunctor],
+        CategoryTheory.IsCardinalAccessibleCategory T.algebraEquifier.FullSubcategory κ
+@CategoryTheory.Monad.isCardinalPresentable_algebraEquifier_iff : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (T : CategoryTheory.Monad K) (κ lam : Cardinal.{u_1})
+  [inst_1 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ (X : T.algebraEquifier.FullSubcategory) [CategoryTheory.IsCardinalAccessibleCategory K κ]
+        [T.IsCardinalAccessible κ] [T.PreservesCardinalPresentable κ]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType T.toFunctor],
+        CategoryTheory.IsCardinalPresentable X κ ↔ CategoryTheory.IsCardinalPresentable X.obj.obj κ
+@CategoryTheory.Monad.isCardinalPresentable_iff : ∀ {K : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} K]
+  (T : CategoryTheory.Monad K) (κ lam : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ (X : T.Algebra) [CategoryTheory.IsCardinalAccessibleCategory K κ] [T.IsCardinalAccessible κ]
+        [T.PreservesCardinalPresentable κ] [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType T.toFunctor],
+        CategoryTheory.IsCardinalPresentable X κ ↔ CategoryTheory.IsCardinalPresentable (T.forget.obj X) κ
+@CategoryTheory.Monad.hasColimitsOfShape_ord : ∀ {K : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} K]
+  (T : CategoryTheory.Monad K) (lam : Cardinal.{u_1}) [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType T.toFunctor],
+  CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType T.Algebra
+@CategoryTheory.Monad.forget_isCardinalAccessible : ∀ {K : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} K]
+  (T : CategoryTheory.Monad K) (κ : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular]
+  [CategoryTheory.HasCardinalFilteredColimits K κ] [T.IsCardinalAccessible κ], T.forget.IsCardinalAccessible κ
+@CategoryTheory.Monad.forget_preservesColimitsOfShape_ord : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (T : CategoryTheory.Monad K) (lam : Cardinal.{u_1})
+  [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+  [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType T.toFunctor],
+  CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType T.forget
+@CategoryTheory.Monad.isCardinalAccessibleCategory : ∀ {K : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} K]
+  (T : CategoryTheory.Monad K) (κ lam : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      ∀ [CategoryTheory.IsCardinalAccessibleCategory K κ] [T.IsCardinalAccessible κ] [T.PreservesCardinalPresentable κ]
+        [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+        [CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType T.toFunctor],
+        CategoryTheory.IsCardinalAccessibleCategory T.Algebra κ
+CategoryTheory.type_identity_endofunctor_nonvacuity : CategoryTheory.IsCardinalAccessibleCategory
+    (CategoryTheory.Endofunctor.Algebra (CategoryTheory.Functor.id Type)) (Cardinal.aleph 1) ∧
+  CategoryTheory.Limits.HasColimitsOfShape Cardinal.aleph0.ord.ToType
+      (CategoryTheory.Endofunctor.Algebra (CategoryTheory.Functor.id Type)) ∧
+    CategoryTheory.IsCardinalPresentable { a := PUnit.{1}, str := CategoryTheory.CategoryStruct.id PUnit.{1} }
+        (Cardinal.aleph 1) ∧
+      (CategoryTheory.Endofunctor.Algebra.forget (CategoryTheory.Functor.id Type)).IsCardinalAccessible
+          (Cardinal.aleph 1) ∧
+        CategoryTheory.Limits.PreservesColimitsOfShape Cardinal.aleph0.ord.ToType
+          (CategoryTheory.Endofunctor.Algebra.forget (CategoryTheory.Functor.id Type))
+CategoryTheory.type_identity_pointed_nonvacuity : CategoryTheory.IsCardinalAccessibleCategory
+    (CategoryTheory.PointedEndofunctor.Algebra (CategoryTheory.Functor.id Type)
+      (CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id Type)))
+    (Cardinal.aleph 1) ∧
+  CategoryTheory.Limits.HasColimitsOfShape Cardinal.aleph0.ord.ToType
+      (CategoryTheory.PointedEndofunctor.Algebra (CategoryTheory.Functor.id Type)
+        (CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id Type))) ∧
+    CategoryTheory.IsCardinalPresentable (CategoryTheory.PointedEndofunctor.Algebra.identity PUnit.{1})
+        (Cardinal.aleph 1) ∧
+      (CategoryTheory.PointedEndofunctor.Algebra.forget (CategoryTheory.Functor.id Type)
+              (CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id Type))).IsCardinalAccessible
+          (Cardinal.aleph 1) ∧
+        CategoryTheory.Limits.PreservesColimitsOfShape Cardinal.aleph0.ord.ToType
+          (CategoryTheory.PointedEndofunctor.Algebra.forget (CategoryTheory.Functor.id Type)
+            (CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id Type)))
+CategoryTheory.type_identity_monad_nonvacuity : CategoryTheory.IsCardinalAccessibleCategory
+    (CategoryTheory.Monad.id Type).Algebra (Cardinal.aleph 1) ∧
+  CategoryTheory.Limits.HasColimitsOfShape Cardinal.aleph0.ord.ToType (CategoryTheory.Monad.id Type).Algebra ∧
+    CategoryTheory.IsCardinalPresentable
+        { A := PUnit.{1}, a := CategoryTheory.CategoryStruct.id PUnit.{1},
+          unit := CategoryTheory.type_identity_monad_nonvacuity._proof_1,
+          assoc := CategoryTheory.type_identity_monad_nonvacuity._proof_2 }
+        (Cardinal.aleph 1) ∧
+      (CategoryTheory.Monad.id Type).forget.IsCardinalAccessible (Cardinal.aleph 1) ∧
+        CategoryTheory.Limits.PreservesColimitsOfShape Cardinal.aleph0.ord.ToType (CategoryTheory.Monad.id Type).forget
+'CategoryTheory.Endofunctor.Algebra.isCardinalAccessibleCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.isCardinalPresentable_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.hasColimitsOfShape_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.forget_isCardinalAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.forget_preservesColimitsOfShape_ord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.PointedEndofunctor.Algebra.isCardinalAccessibleCategory_unitEquifier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.PointedEndofunctor.Algebra.isCardinalAccessibleCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.PointedEndofunctor.Algebra.isCardinalPresentable_unitEquifier_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.PointedEndofunctor.Algebra.isCardinalPresentable_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.PointedEndofunctor.Algebra.hasColimitsOfShape_ord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.PointedEndofunctor.Algebra.forget_isCardinalAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.PointedEndofunctor.Algebra.forget_preservesColimitsOfShape_ord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Monad.packedAlgebraSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.packedAlgebraTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.packedAlgebraLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.packedAlgebraRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.algebraEquifier_eq_packedOrdinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.packedAlgebraSource_isCardinalAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Monad.packedAlgebraTarget_isCardinalAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Monad.packedAlgebraSource_preservesCardinalPresentable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Monad.packedAlgebraSource_preservesColimitsOfShape_ord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Monad.packedAlgebraTarget_preservesColimitsOfShape_ord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Monad.isCardinalAccessibleCategory_algebraEquifier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Monad.isCardinalPresentable_algebraEquifier_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Monad.isCardinalPresentable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.hasColimitsOfShape_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.forget_isCardinalAccessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.forget_preservesColimitsOfShape_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.isCardinalAccessibleCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.type_identity_endofunctor_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.type_identity_pointed_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.type_identity_monad_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
