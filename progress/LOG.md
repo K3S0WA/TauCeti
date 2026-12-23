@@ -6315,3 +6315,17 @@ projection conclusions with a meaningful consumer. Worktrees are
 `pr/iso-inserter-accessible` and `al/iso-inserter-accessible` respectively.
 Preflight: `checks/next-al-3.1.2/PREFLIGHT.md`. No accepted submissions yet. A records commit and
 backup refresh follow.
+
+## AL §3.1.2 launch checkpoint — 2026-12-23T16:36:26Z
+
+The refreshed safety bundle passed verification with **44 refs**, 17 prerequisites and SHA-256
+`179b773dd544de1f99aafab7b85296ca670f9926dbc7d6a45561db81d27e37b2`. It includes both new
+iso-inserter branches and still includes the two r2 heads/receipts required for tomorrow's fetch.
+The launch-milestone push of `ad6afab12269821b645883176e3d7967f7dd828c` returned
+`service_error: github_unavailable: the platform's git did not finish in time`; direct post-push
+inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+No publication or retry is claimed.
+
+Both `smy0cca8d` directions are registered and running with no reports waiting: A's explicit
+inverse-pair/joint-equifier equivalence and B's universal-property/diagonal reduction. Reminder
+`r1447687` remains scheduled and will be renewed when it fires.
