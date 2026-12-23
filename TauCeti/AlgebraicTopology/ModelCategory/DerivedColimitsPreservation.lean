@@ -66,6 +66,7 @@ lemma isCofibrant_colimit [(colimConstAdj (J := J) (C := C)).IsQuillen]
   exact isCofibrant_obj_of_preservesInitial (colim : (J ⥤ C) ⥤ C) hF
 
 omit [HasColimitsOfShape J C] [HasColimitsOfShape J C'] in
+omit [ModelCategory C'] in
 /-- Left-Quillen postcomposition preserves cofibrant diagrams when the underlying functor
 preserves the initial object. -/
 lemma isCofibrant_postcomp (Φ : C ⥤ C')
