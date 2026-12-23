@@ -6632,3 +6632,22 @@ The A-result bundle passed verification with **54 refs** and SHA-256
 inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
 No publication or retry is claimed. Direction B remains active, so no additional two-member run
 is started on the shared VM. Reminder `r1463186` remains scheduled.
+
+## MC §3.1.5 solved with two proofs — 2026-12-23T23:10:14Z
+
+Accepted Direction B `80ce10ee2be236090f4c61c3f6e96f6525084301` as the derived-functor
+alternative. Its `derivedColimitPostcompIso` compares the two derived compositions using
+`leftDerivedNatIso` and `preservesColimitNatIso`, then transports comparison invertibility using
+the levelwise postcomposition and point derived counits. The target `_hCof'` premise is retained.
+Identity and concrete one-object cochain standard-resolution consumers are present. Coordinator
+replay passed actual long lines, the **4,482-job** build, both warning-fatal replays, **15**
+allowed axiom reports, native LocalAxioms (**23 declarations/zero violations**), focused
+module-system checking, exact-base lint (**23 declarations/13 linters/no findings**) and Q5
+(maxima 50/22). Review: `checks/mc-3.1.5-b-coordinator-review.md`.
+
+Ultramath `smy0o9c2c` ended solved with two accepted solutions. A remains integrated as
+`d0dcc723f0f6786166bfe6ff0b69f93162c0d051`. B's exact commit was imported from the member's
+local independent checkout without network access and is preserved on
+`al/homotopy-colimit-preservation`; the original alternate worktree remains unchanged. MISTAKES.md
+entry 280 records the foreground replay. No full verifier or external CI is claimed. The
+accepted-result backup refresh and milestone push precede the MC §3.2.2 launch.

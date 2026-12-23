@@ -1,0 +1,26 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smy0o9c2c-m2/src/TauCeti/AlgebraicTopology/ModelCategory/DerivedColimitsPreservation.lean
+  isCofibrant_obj_of_preservesInitial: lines 37-60, span 24
+  isCofibrant_colimit: lines 61-71, span 11
+  isCofibrant_postcomp: lines 72-82, span 11
+  isIso_totalLeftDerivedCounit_postcomp_of_levelwise: lines 83-122, span 40
+  derivedColimit_comp_isLeftDerivedFunctor: lines 123-153, span 31
+  postcomp_comp_derivedColimit_isLeftDerivedFunctor: lines 154-190, span 37
+  derivedColimitPostcompIso: lines 191-218, span 28
+  derivedColimitPostcompIso_hom_app_comp: lines 219-245, span 27
+  preservesColimitIso_hom_comp_mapCocone_desc: lines 246-255, span 10
+  isIso_derivedColimitComparison_postcomp: lines 256-305, span 50
+  isHomotopyColimitCocone_postcomp: lines 306-333, span 28
+  declarations: 11; maximum span: 50
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smy0o9c2c-m2/src/TauCeti/AlgebraicTopology/ModelCategory/DerivedColimitsPreservationConsumer.lean
+  isHomotopyColimitCocone_id: lines 40-61, span 22
+  ConsumerC: lines 62-64, span 3
+  consumerModelCategory: lines 65-68, span 4
+  diagramCofibrations: lines 69-72, span 4
+  diagramFibrations: lines 73-76, span 4
+  diagramWeakEquivalences: lines 77-82, span 6
+  consumerDiagramModelCategory: lines 83-86, span 4
+  constIsRightQuillen: lines 87-97, span 11
+  colimConstAdjIsQuillen: lines 98-103, span 6
+  isCofibrant_obj_of_isCofibrant_diagram: lines 104-118, span 15
+  standardResolution_colimitCocone_isHomotopyColimit_id: lines 119-135, span 17
+  declarations: 11; maximum span: 22
