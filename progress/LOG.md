@@ -5463,3 +5463,26 @@ prerequisites, containing the integrated programme head and accepted A. `QUEUE.m
 integrated and B unaccepted. MC §1.3.1 is the next ready ModelCategories row; its contradictory
 historical readiness/waiting prose requires a fresh dependency and claim audit before launch.
 Disk: 51 GiB free.
+
+## MC §1.3.1 allocated and launched — 2026-12-23T03:55:04Z
+
+`checks/next-mc-1.3.1/PREFLIGHT.md` records canonical README §1.3.1 at roadmap `3447151dfdd4`.
+The target includes the product `LocalizerMorphism.Derives` witness, `HasLeftDerivedFunctor₂`,
+and the exact criterion that a candidate is left derived iff its counit is invertible at every
+pair of cofibrant objects. Existence alone is insufficient. Arbitrary `F`, identity containment,
+two-out-of-three and genuine localization are retained without a two-variable Quillen strengthening.
+
+The old queue note that `isLeftDerivedFunctor₂_comp` was absent upstream is stale: the declaration is
+on current `tauceti/main`. Fresh API searches found no competing two-variable Intention or derived-
+bifunctor PR. The broad hit #59133 is unrelated GeneralizedCohomology spectra work; own #7256
+explicitly covers Part ModelCategories §1.3.1. Raw evidence is in `checks/next-mc-1.3.1/api/`.
+
+Allocated `pr/model-category-two-variable` and `al/model-category-two-variable` at `fba1d1f3e8`
+with shared rc2 packages. A gives the direct product-arrow factorization; B packages fixed-variable
+Derives witnesses and assembles by functoriality/naturality. Both need a concrete cochain consumer
+with actual canonical derived pairs. The separate negative/dual Hom and two-set-structure Checks
+are explicitly deferred, not silently dropped.
+
+Launched **MC §1.3.1** as Ultramath `smxzlmwis`: two `moonshotai/kimi-k3.1-pro` members at maximum
+reasoning effort, 400 model steps per member and a 720-minute deadline. At launch there are zero
+accepted solutions and no coordinator replay, full verifier or external result. Disk: 49 GiB free.
