@@ -99,6 +99,7 @@ lemma isCofibrant_obj [IsLeftQuillen F] [PreservesColimit (Functor.empty.{0} C) 
     (initialIsInitial.isInitialObj F (⊥_ C))]
   infer_instance
 
+omit [ModelCategory D] in
 /-- Postcomposition by a left Quillen functor preserves cofibrant diagrams when the functor
 preserves the initial object and is left Quillen on the diagram model structures. -/
 lemma isCofibrant_whiskeringRight_obj {J : Type*} [SmallCategory J]
