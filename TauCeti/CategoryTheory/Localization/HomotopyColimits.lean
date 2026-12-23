@@ -52,9 +52,15 @@ def homotopyConstFac : L ⋙ homotopyConst W L LJ ≅ Functor.const J ⋙ LJ :=
   Localization.fac _ _ _
 
 /-- The legs in the localized diagram category of a candidate homotopy colimit cocone. -/
-def homotopyColimitCoconeι {F : J ⥤ C} (c : Cocone F) :
+@[expose] def homotopyColimitCoconeι {F : J ⥤ C} (c : Cocone F) :
     LJ.obj F ⟶ (homotopyConst W L LJ).obj (L.obj c.pt) :=
   LJ.map c.ι ≫ (homotopyConstFac W L LJ).inv.app c.pt
+
+/-- Eliminate the localized cocone legs into their defining composite. -/
+lemma homotopyColimitCoconeι_eq {F : J ⥤ C} (c : Cocone F) :
+    homotopyColimitCoconeι W L LJ c =
+      LJ.map c.ι ≫ (homotopyConstFac W L LJ).inv.app c.pt :=
+  rfl
 
 /-- Postcomposition with the image of a cocone in the localized diagram category. -/
 def homotopyColimitMap {F : J ⥤ C} (c : Cocone F) {Y : D}
