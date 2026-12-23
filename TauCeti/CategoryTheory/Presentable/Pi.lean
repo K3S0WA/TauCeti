@@ -405,10 +405,9 @@ lemma preservesColimitsOfShape_diag (C : Type u₂) [Category.{v₂} C]
   dsimp only [Functor.diag]
   exact preservesColimitsOfShape_prod' _ _ _
 
-/-- The diagonal functor on a `κ`-accessible category is `κ`-accessible. -/
+/-- The diagonal functor is `κ`-accessible. -/
 instance isCardinalAccessible_diag (C : Type u₂) [Category.{v₂} C]
-    (κ : Cardinal.{w}) [Fact κ.IsRegular] [IsCardinalAccessibleCategory C κ] :
-    (Functor.diag C).IsCardinalAccessible κ := by
+    (κ : Cardinal.{w}) [Fact κ.IsRegular] : (Functor.diag C).IsCardinalAccessible κ := by
   dsimp only [Functor.diag]
   exact isCardinalAccessible_prod' _ _ κ
 
