@@ -114,7 +114,7 @@ noncomputable def separateLifting₂ (h₁ : ∀ X₂, W₁.IsInvertedBy (F.flip
 
 /-- Separate inversion in the two variables implies inversion of the product morphism property.
 The proof transports inversion from the product localization along `separateLifting₂`. -/
-theorem isInvertedBy₂_of_separate [W₁.ContainsIdentities] [W₂.ContainsIdentities]
+theorem isInvertedBy₂_of_separate
     (h₁ : ∀ X₂, W₁.IsInvertedBy (F.flip.obj X₂))
     (h₂ : ∀ X₁, W₂.IsInvertedBy (F.obj X₁)) :
     IsInvertedBy₂ W₁ W₂ F := by
