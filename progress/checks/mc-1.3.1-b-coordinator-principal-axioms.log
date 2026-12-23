@@ -1,0 +1,45 @@
+'CategoryTheory.Localization.liftRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.liftRight_map_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.liftRight_inverts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.separateLift₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.separateLifting₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.isInvertedBy₂_of_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.CofibrantObject.prod_localizerMorphism_derives_uncurry_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.CofibrantObject.prod_localizerMorphism_derives_postcomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.CofibrantObject.leftDerived₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.CofibrantObject.leftDerivedCounit₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.CofibrantObject.leftDerived₂_isLeftDerivedFunctor₂' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.CofibrantObject.hasLeftDerivedFunctor₂_postcomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.CofibrantObject.isLeftDerivedFunctor₂_iff_isIso_of_isCofibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.isCofibrant_of_consumer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.firstProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.brown_firstProjection_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.brown_firstProjection_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.derives_firstProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.hasLeftDerivedFunctor₂_firstProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.leftDerived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.counit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.leftDerived_isLeftDerivedFunctor₂' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.isIso_counit_app_app' depends on axioms: [propext, Classical.choice, Quot.sound]

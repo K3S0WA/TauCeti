@@ -1,0 +1,27 @@
+import TauCeti.AlgebraicTopology.ModelCategory.TwoVariableConsumer
+
+#print axioms CategoryTheory.Localization.liftRight
+#print axioms CategoryTheory.Localization.liftRight_map_app
+#print axioms CategoryTheory.Localization.liftRight_inverts
+#print axioms CategoryTheory.Localization.separateLift₂
+#print axioms CategoryTheory.Localization.separateLifting₂
+#print axioms CategoryTheory.Localization.isInvertedBy₂_of_separate
+
+#print axioms HomotopicalAlgebra.CofibrantObject.prod_localizerMorphism_derives_uncurry_comp
+#print axioms HomotopicalAlgebra.CofibrantObject.prod_localizerMorphism_derives_postcomp
+#print axioms HomotopicalAlgebra.CofibrantObject.leftDerived₂
+#print axioms HomotopicalAlgebra.CofibrantObject.leftDerivedCounit₂
+#print axioms HomotopicalAlgebra.CofibrantObject.leftDerived₂_isLeftDerivedFunctor₂
+#print axioms HomotopicalAlgebra.CofibrantObject.hasLeftDerivedFunctor₂_postcomp
+#print axioms HomotopicalAlgebra.CofibrantObject.isLeftDerivedFunctor₂_iff_isIso_of_isCofibrant
+
+#print axioms HomotopicalAlgebra.TwoVariableConsumer.isCofibrant_of_consumer
+#print axioms HomotopicalAlgebra.TwoVariableConsumer.firstProjection
+#print axioms HomotopicalAlgebra.TwoVariableConsumer.brown_firstProjection_right
+#print axioms HomotopicalAlgebra.TwoVariableConsumer.brown_firstProjection_left
+#print axioms HomotopicalAlgebra.TwoVariableConsumer.derives_firstProjection
+#print axioms HomotopicalAlgebra.TwoVariableConsumer.hasLeftDerivedFunctor₂_firstProjection
+#print axioms HomotopicalAlgebra.TwoVariableConsumer.leftDerived
+#print axioms HomotopicalAlgebra.TwoVariableConsumer.counit
+#print axioms HomotopicalAlgebra.TwoVariableConsumer.leftDerived_isLeftDerivedFunctor₂
+#print axioms HomotopicalAlgebra.TwoVariableConsumer.isIso_counit_app_app

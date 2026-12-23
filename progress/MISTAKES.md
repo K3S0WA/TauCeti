@@ -1349,3 +1349,12 @@ Updated: 2026-12-22T09:10:00Z
     foreground for about seven minutes after a background promise. Kind: tooling/verification
     workflow. Rules 16/19: reproduce module-local instances in external consumers and actually
     use background execution for multi-minute checks; neither was a candidate failure.
+229. **The Direction B coordinator replay again ran foreground.** The independent three-module
+    review took about three minutes and passed, but omitted `background: true` after the background
+    plan was stated. Kind: tooling/workflow. Rules 16/19: inspect the actual tool arguments and use
+    a background job for multi-minute reviews; this was not a Lean or mathematical failure.
+230. **Direction B's generic separate-inversion theorem retained two redundant identity premises.**
+    Exact-base scoped lint found `W₁.ContainsIdentities` and `W₂.ContainsIdentities` unused in
+    `isInvertedBy₂_of_separate`. The submitted revision removes only those binders and passes the
+    replay. Kind: hypothesis hygiene/process. Rules 1/16/19: remove unused private/generic premises
+    rather than hiding them, while preserving the public mathematical statement.

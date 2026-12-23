@@ -5512,3 +5512,31 @@ The required accepted-result backup refresh passed pre-install and installed ver
 3,428,502 bytes, SHA-256 `04cc86e9890b893e320dc2c0a4cf18d2decafd472941b431aeb2a59e68a031b4`,
 24 refs and 14 prerequisites, containing A at `80eceed808` and B's current independent head.
 `QUEUE.md` records A accepted and B active. Disk: 49 GiB free.
+
+## MC §1.3.1 solved with two alternatives; A selected — 2026-12-23T04:42:24Z
+
+Accepted Direction B `aca3ccfbfe19b4adc6c2cdc39f91a3f824626592`, ending `smxzlmwis` solved
+with two independent solutions. Its three modules total 467 lines: `SeparateBifunctor.lean`
+SHA-256 `114ce292d1f4af3707506c02193db2066a132becf60d0f30d5e17e996e4be186`, core SHA-256
+`a4099c56855d5b2f8b0c3ab4ffbd76bb1ea4b5d5de6c834f373c4ce33eb566c3`, and consumer SHA-256
+`a88cafbdec87c9110c4bd1a6af4d1702ac0acaa73a4cdfeb1baa797e073f4c6c`. The proof constructs
+separate two-stage localization lifts and `Lifting₂`, then transports product inversion by natural
+isomorphism rather than factoring a product arrow. Cofibrant restriction and Brown/Derives give
+all three required conclusions, including the exact arbitrary-candidate pair criterion and named
+canonical derived pair. The final revision removes the two redundant identity premises found by
+scoped lint; MISTAKES.md entry 230 records that repair.
+
+Independent checks passed actual `long_lines.py`, the **4,342-job** `--wfail` build, all three
+warning-fatal source replays, added postcomp and reverse-criterion checks, all 23 principal axiom
+reports, native LocalAxioms (**49 declarations, zero violations**), exact-base scoped lint
+(46 declarations/13 environment linters) and the three-module system check. Review:
+`checks/mc-1.3.1-b-coordinator-review.md`. MISTAKES.md entry 229 records the foreground replay.
+This is local acceptance, not integration, full verification or external CI.
+
+Selected A `80eceed808539c562bb0f1753934f32bcf338d82` for integration because its 312-line,
+two-module proof supplies the same required conclusions more directly than B's 467-line,
+three-module alternative; they are not stacked. The accepted-result backup refresh passed:
+3,436,114 bytes, SHA-256 `6ec4af54e8e33a0cbbf96652ef0b8f92d81227074edcd0946ade2eeabcee0b03`,
+24 refs and 14 prerequisites, containing both accepted heads. Upstream advanced to `27e94fcf61`
+during the refresh; its only ModelCategory/Localization overlap is `Proper.lean`, not this target.
+Integration and the upstream merge follow. Disk: 49 GiB free.

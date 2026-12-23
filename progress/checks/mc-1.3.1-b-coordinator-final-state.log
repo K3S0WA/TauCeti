@@ -1,0 +1,10 @@
+114ce292d1f4af3707506c02193db2066a132becf60d0f30d5e17e996e4be186  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxzlmwis-m2/src/TauCeti/CategoryTheory/Localization/SeparateBifunctor.lean
+a4099c56855d5b2f8b0c3ab4ffbd76bb1ea4b5d5de6c834f373c4ce33eb566c3  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxzlmwis-m2/src/TauCeti/AlgebraicTopology/ModelCategory/TwoVariable.lean
+a88cafbdec87c9110c4bd1a6af4d1702ac0acaa73a4cdfeb1baa797e073f4c6c  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smxzlmwis-m2/src/TauCeti/AlgebraicTopology/ModelCategory/TwoVariableConsumer.lean
+114ce292d1f4af3707506c02193db2066a132becf60d0f30d5e17e996e4be186  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-model-category-two-variable-alt/TauCeti/CategoryTheory/Localization/SeparateBifunctor.lean
+a4099c56855d5b2f8b0c3ab4ffbd76bb1ea4b5d5de6c834f373c4ce33eb566c3  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-model-category-two-variable-alt/TauCeti/AlgebraicTopology/ModelCategory/TwoVariable.lean
+a88cafbdec87c9110c4bd1a6af4d1702ac0acaa73a4cdfeb1baa797e073f4c6c  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-model-category-two-variable-alt/TauCeti/AlgebraicTopology/ModelCategory/TwoVariableConsumer.lean
+## al/model-category-two-variable
+aca3ccfbfe19b4adc6c2cdc39f91a3f824626592
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  197G   49G  81% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
