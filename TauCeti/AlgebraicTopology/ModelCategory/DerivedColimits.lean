@@ -16,9 +16,10 @@ public import Mathlib.CategoryTheory.Functor.Derived.PointwiseRightDerived
 
 For a diagram model structure whose weak equivalences are levelwise, a Quillen
 colimit-constant adjunction has a left derived colimit adjoint to the localized constant-diagram
-functor. The premise is stated as `IsLeftQuillen colim`; `Adjunction.isQuillen_iff_isLeftQuillen` identifies it
-with the Quillen property of `colimConstAdj`. Cofibrant resolutions compute homotopy-colimit
-cocones, for one such resolution or for all of them equivalently.
+functor. The premise is stated as `IsLeftQuillen colim`;
+`Adjunction.isQuillen_iff_isLeftQuillen` identifies it with the Quillen property of
+`colimConstAdj`. Cofibrant resolutions compute homotopy-colimit cocones, for one such resolution
+or for all of them equivalently.
 -/
 
 public section
