@@ -1,0 +1,26 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smy0jole6-m1/src/TauCeti/CategoryTheory/Presentable/AlgebraAccessible.lean
+  isCardinalAccessibleCategory: lines 50-60, span 11
+  isCardinalPresentable_iff: lines 61-75, span 15
+  hasColimitsOfShape_ord: lines 76-82, span 7
+  forget_isCardinalAccessible: lines 83-91, span 9
+  forget_preservesColimitsOfShape_ord: lines 92-100, span 9
+  forgetColimitIso: lines 101-106, span 6
+  underlying_ι_comp_forgetColimitIso_hom: lines 107-119, span 13
+  isCardinalAccessibleCategory_unitEquifier: lines 120-132, span 13
+  isCardinalAccessibleCategory: lines 133-142, span 10
+  isCardinalPresentable_unitEquifier_iff: lines 143-160, span 18
+  isCardinalPresentable_iff: lines 161-175, span 15
+  hasColimitsOfShape_ord: lines 176-186, span 11
+  forget_isCardinalAccessible: lines 187-203, span 17
+  forget_preservesColimitsOfShape_ord: lines 204-221, span 18
+  isCardinalAccessibleCategory_algebraEquifier: lines 222-260, span 39
+  isCardinalAccessibleCategory: lines 261-271, span 11
+  isCardinalPresentable_algebraEquifier_iff: lines 272-314, span 43
+  isCardinalPresentable_iff: lines 315-330, span 16
+  hasColimitsOfShape_ord: lines 331-347, span 17
+  forget_isCardinalAccessible: lines 348-374, span 27
+  forget_preservesColimitsOfShape_ord: lines 375-400, span 26
+  type_identity_endofunctor_nonvacuity: lines 401-420, span 20
+  type_identity_pointed_nonvacuity: lines 421-442, span 22
+  type_identity_monad_nonvacuity: lines 443-474, span 32
+  declarations: 24; maximum span: 43

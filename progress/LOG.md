@@ -6482,3 +6482,19 @@ non-vacuity. Worktrees are `verify-algebra-accessible` and `verify-algebra-acces
 `pr/algebra-accessible` and `al/algebra-accessible`. Preflight:
 `checks/next-al-5.2.2/PREFLIGHT.md`. No accepted submissions yet. Records and a safety-bundle
 refresh follow. Reminder `r1457999` remains active.
+
+## AL §5.2.2 A accepted and integrated; B active — 2026-12-23T20:23:52Z
+
+Accepted and integrated Direction A `6ddbcac98cc18e1803aefeb7f9bc39f5210f7394` as
+`60fdef44328561ec15afd750a90149714b77042c`. All three accessibility results, exact
+underlying-object presentability, explicit chain colimits and all six forgetful-preservation
+instances are proved with `T.PreservesCardinalPresentable` retained. Coordinator replay passed
+actual long lines, the **2,824-job** build, warning-fatal replay, **24** allowed axiom reports,
+native LocalAxioms (**31 declarations/zero violations**), focused module-system checking,
+exact-base lint (**30 declarations/13 linters/no findings**) and Q5 (maximum 43). Integrated build
+and replay also passed. Review: `checks/al-5.2.2-a-coordinator-review.md` and
+`checks/al-5.2.2-integrated-review.md`.
+
+Direction B remains active on its packed ordinary-equifier/Eilenberg–Moore route; no B report is
+waiting and the run has not been finished. MISTAKES.md entry 275 records the foreground replay.
+No full verifier or external CI is claimed. The A-result backup refresh and milestone push follow.

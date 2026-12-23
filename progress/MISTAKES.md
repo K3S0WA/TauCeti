@@ -1565,3 +1565,7 @@ Updated: 2026-12-22T09:10:00Z
     conservative coordinator audit includes following docstrings and gives 29; the first exact
     assertion used the member value. Both are below 50. Kind: tooling/workflow. Rule 19: use
     background jobs for long reviews and state the span convention; neither was a proof failure.
+275. **The AL §5.2.2 A replay again ran in the foreground.** The complete coordinator replay
+    took about four minutes and the integrated build about six seconds; both passed, but
+    `background: true` was omitted. Kind: tooling/workflow. Rule 19: obtain a background job id
+    for multi-minute reviews; this was not a candidate failure.

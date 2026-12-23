@@ -1,0 +1,51 @@
+import TauCeti.CategoryTheory.Presentable.AlgebraAccessible
+
+#check @CategoryTheory.Endofunctor.Algebra.isCardinalAccessibleCategory
+#check @CategoryTheory.Endofunctor.Algebra.isCardinalPresentable_iff
+#check @CategoryTheory.Endofunctor.Algebra.hasColimitsOfShape_ord
+#check @CategoryTheory.Endofunctor.Algebra.forget_isCardinalAccessible
+#check @CategoryTheory.Endofunctor.Algebra.forget_preservesColimitsOfShape_ord
+#check @CategoryTheory.Endofunctor.Algebra.forgetColimitIso
+#check @CategoryTheory.Endofunctor.Algebra.underlying_ι_comp_forgetColimitIso_hom
+#check @CategoryTheory.PointedEndofunctor.Algebra.isCardinalAccessibleCategory_unitEquifier
+#check @CategoryTheory.PointedEndofunctor.Algebra.isCardinalAccessibleCategory
+#check @CategoryTheory.PointedEndofunctor.Algebra.isCardinalPresentable_unitEquifier_iff
+#check @CategoryTheory.PointedEndofunctor.Algebra.isCardinalPresentable_iff
+#check @CategoryTheory.PointedEndofunctor.Algebra.hasColimitsOfShape_ord
+#check @CategoryTheory.PointedEndofunctor.Algebra.forget_isCardinalAccessible
+#check @CategoryTheory.PointedEndofunctor.Algebra.forget_preservesColimitsOfShape_ord
+#check @CategoryTheory.Monad.isCardinalAccessibleCategory_algebraEquifier
+#check @CategoryTheory.Monad.isCardinalAccessibleCategory
+#check @CategoryTheory.Monad.isCardinalPresentable_algebraEquifier_iff
+#check @CategoryTheory.Monad.isCardinalPresentable_iff
+#check @CategoryTheory.Monad.hasColimitsOfShape_ord
+#check @CategoryTheory.Monad.forget_isCardinalAccessible
+#check @CategoryTheory.Monad.forget_preservesColimitsOfShape_ord
+#check @CategoryTheory.type_identity_endofunctor_nonvacuity
+#check @CategoryTheory.type_identity_pointed_nonvacuity
+#check @CategoryTheory.type_identity_monad_nonvacuity
+
+#print axioms CategoryTheory.Endofunctor.Algebra.isCardinalAccessibleCategory
+#print axioms CategoryTheory.Endofunctor.Algebra.isCardinalPresentable_iff
+#print axioms CategoryTheory.Endofunctor.Algebra.hasColimitsOfShape_ord
+#print axioms CategoryTheory.Endofunctor.Algebra.forget_isCardinalAccessible
+#print axioms CategoryTheory.Endofunctor.Algebra.forget_preservesColimitsOfShape_ord
+#print axioms CategoryTheory.Endofunctor.Algebra.forgetColimitIso
+#print axioms CategoryTheory.Endofunctor.Algebra.underlying_ι_comp_forgetColimitIso_hom
+#print axioms CategoryTheory.PointedEndofunctor.Algebra.isCardinalAccessibleCategory_unitEquifier
+#print axioms CategoryTheory.PointedEndofunctor.Algebra.isCardinalAccessibleCategory
+#print axioms CategoryTheory.PointedEndofunctor.Algebra.isCardinalPresentable_unitEquifier_iff
+#print axioms CategoryTheory.PointedEndofunctor.Algebra.isCardinalPresentable_iff
+#print axioms CategoryTheory.PointedEndofunctor.Algebra.hasColimitsOfShape_ord
+#print axioms CategoryTheory.PointedEndofunctor.Algebra.forget_isCardinalAccessible
+#print axioms CategoryTheory.PointedEndofunctor.Algebra.forget_preservesColimitsOfShape_ord
+#print axioms CategoryTheory.Monad.isCardinalAccessibleCategory_algebraEquifier
+#print axioms CategoryTheory.Monad.isCardinalAccessibleCategory
+#print axioms CategoryTheory.Monad.isCardinalPresentable_algebraEquifier_iff
+#print axioms CategoryTheory.Monad.isCardinalPresentable_iff
+#print axioms CategoryTheory.Monad.hasColimitsOfShape_ord
+#print axioms CategoryTheory.Monad.forget_isCardinalAccessible
+#print axioms CategoryTheory.Monad.forget_preservesColimitsOfShape_ord
+#print axioms CategoryTheory.type_identity_endofunctor_nonvacuity
+#print axioms CategoryTheory.type_identity_pointed_nonvacuity
+#print axioms CategoryTheory.type_identity_monad_nonvacuity
