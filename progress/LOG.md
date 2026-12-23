@@ -5486,3 +5486,29 @@ are explicitly deferred, not silently dropped.
 Launched **MC §1.3.1** as Ultramath `smxzlmwis`: two `moonshotai/kimi-k3.1-pro` members at maximum
 reasoning effort, 400 model steps per member and a 720-minute deadline. At launch there are zero
 accepted solutions and no coordinator replay, full verifier or external result. Disk: 49 GiB free.
+
+## MC §1.3.1 Direction A accepted locally — 2026-12-23T04:26:23Z
+
+Accepted Direction A `80eceed808539c562bb0f1753934f32bcf338d82`, with a 134-line core (SHA-256
+`8d1527b112fd57d39c42beb8698abee12ae1810106f01f81f1450268f36a5637`) and 178-line consumer
+(SHA-256 `015ea9bbadc61c0eaecae97a2639b8f568d4e95757f9587ae83c658d295664d1`). The direct
+uncurry factorization applies Brown at both cofibrant intermediate objects and composes the
+inverted maps. Product left derivability gives existence, and the public theorem is the exact
+arbitrary-`(LF,α)` cofibrant-pair iff. Arbitrary `F`, identity containment, two-out-of-three and
+localization are retained without Quillen/all-object strengthening. The cochain consumer uses
+actual canonical derived pairs and also proves the positive self-derived Check; the separate dual
+Hom and two-set-structure Checks remain explicitly deferred.
+
+Independent checks passed actual `long_lines.py`, the **4,338-job** `--wfail` build, both warning-
+fatal source replays, and a new downstream check of the postcomposed Derives form and reverse
+criterion direction. All 15 principal axiom reports contain only the allowed three. Native
+LocalAxioms passed **35 declarations, zero violations**; exact-base scoped lint passed 34
+declarations/13 environment linters and the two-module system check passed. Review:
+`checks/mc-1.3.1-a-coordinator-review.md`. MISTAKES.md entry 228 records the scratch-instance
+repairs and the foreground continuation; neither was a candidate failure. This is local acceptance,
+not integration, full verification or external CI. Direction B remains active.
+
+The required accepted-result backup refresh passed pre-install and installed verification:
+3,428,502 bytes, SHA-256 `04cc86e9890b893e320dc2c0a4cf18d2decafd472941b431aeb2a59e68a031b4`,
+24 refs and 14 prerequisites, containing A at `80eceed808` and B's current independent head.
+`QUEUE.md` records A accepted and B active. Disk: 49 GiB free.

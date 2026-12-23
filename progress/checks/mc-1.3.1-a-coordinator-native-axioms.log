@@ -1,0 +1,4 @@
+scope: scoped: against fba1d1f3e8742a9d5fe4b0307d90b341a9df23c2
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.TwoVariableConsumer: checked 30 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.TwoVariable: checked 5 compiled declaration(s)
+local-axioms: checked 2 changed module(s), 35 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

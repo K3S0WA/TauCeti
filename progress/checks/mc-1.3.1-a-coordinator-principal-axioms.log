@@ -1,0 +1,33 @@
+'HomotopicalAlgebra.CofibrantObject.prod_localizerMorphism_derives_uncurry_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.CofibrantObject.prod_localizerMorphism_derives_uncurry_postcompose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.hasLeftDerivedFunctor₂_of_cofibrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.isLeftDerivedFunctor₂_iff_isIso_app_app_of_isCofibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.canonicalModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.every_isCofibrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.isIso_map_of_weakEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.selfLeftDerived_of_brown' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.derives_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.hasLeftDerived_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.leftDerived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.counit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.leftDerived_isLeftDerivedFunctor₂' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.leftDerived_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.TwoVariableConsumer.counit_isIso' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1343,3 +1343,9 @@ Updated: 2026-12-22T09:10:00Z
     that multi-minute continuation also omitted `background: true`. Kind: tooling/verification
     workflow. Rules 16/19: order dependency build before source replay, classify setup failures
     separately from proof failures, and actually use background execution.
+228. **The MC §1.3.1 coordinator check omitted the consumer's local instances and section kind.**
+    The first added downstream check could not synthesize the model structure, then needed a
+    `noncomputable section`; both were harness-only repairs. The remaining replay passed but ran
+    foreground for about seven minutes after a background promise. Kind: tooling/verification
+    workflow. Rules 16/19: reproduce module-local instances in external consumers and actually
+    use background execution for multi-minute checks; neither was a candidate failure.
