@@ -6374,3 +6374,20 @@ consumer. Worktrees are `verify-functor-category-accessible` and
 `verify-functor-category-accessible-alt` on `pr/functor-category-accessible` and
 `al/functor-category-accessible`. Preflight: `checks/next-al-4.1.1/PREFLIGHT.md`. No accepted
 submissions yet. Records and a safety-bundle refresh follow. Reminder `r1447687` remains active.
+
+## AL §4.1.1 A accepted and integrated; B active — 2026-12-23T18:09:50Z
+
+Accepted and integrated Direction A `052b9640188cc38bee20806c9cecd168a3f9f5ab` as
+`bd93932b2f879117f61ba1f6153def03b35a3567`. Its canonical joint-inserter/joint-equifier model,
+strict evaluation-compatible equivalence, exact pointwise-presentability theorem, evaluation and
+discrete consumers and Type/PUnit non-vacuity all check. Coordinator replay passed actual long
+lines, the **2,820-job** build, both warning-fatal replays, **12** allowed axiom reports, native
+LocalAxioms (**122 declarations/zero violations**), focused module-system checking, exact-base
+lint (**122 declarations/13 linters/no findings**) and Q5 (maxima 35/45). The integrated tree
+matches exactly; its **2,820-job** build and both replays also passed. Review:
+`checks/al-4.1.1-a-coordinator-review.md` and `checks/al-4.1.1-integrated-review.md`.
+
+Direction B remains active on its independent packed/final-presentation or limit-sketch route;
+no B report is waiting and the run has not been finished. MISTAKES.md entry 272 records the
+foreground coordinator invocation. No full verifier or external CI is claimed. The A-result
+backup refresh and milestone push follow.

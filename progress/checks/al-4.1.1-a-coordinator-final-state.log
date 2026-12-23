@@ -1,0 +1,7 @@
+2026-12-23T18:07:15Z
+## pr/functor-category-accessible
+052b9640188cc38bee20806c9cecd168a3f9f5ab
+0e326efba523b04b8592817e438657b32458a2093897484c566dbffd89af2ee3  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-functor-category-accessible/TauCeti/CategoryTheory/Presentable/FunctorCategory.lean
+0a0e3ac2dcd7dab2a9f527bb7331905c9c112e5d70aac05c83f5642059d17270  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-functor-category-accessible/TauCeti/CategoryTheory/Presentable/Pi.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  190G   56G  78% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

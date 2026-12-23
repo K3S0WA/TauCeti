@@ -1,0 +1,104 @@
+CategoryTheory.FunctorCategoryAccessible.functorCategoryEquivalence : (C : Type u_2) →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    (K : Type u_4) →
+      [inst_1 : CategoryTheory.Category.{u_3, u_4} K] →
+        CategoryTheory.FunctorCategoryAccessible.FunctorModel C K ≌ CategoryTheory.Functor C K
+CategoryTheory.FunctorCategoryAccessible.toFunctor_comp_evaluation : ∀ (C : Type u_2)
+  [inst : CategoryTheory.Category.{u_1, u_2} C] (K : Type u_4) [inst_1 : CategoryTheory.Category.{u_3, u_4} K] (c : C),
+  (CategoryTheory.FunctorCategoryAccessible.toFunctor C K).comp ((CategoryTheory.evaluation C K).obj c) =
+    CategoryTheory.FunctorCategoryAccessible.modelEvaluation C K c
+CategoryTheory.FunctorCategoryAccessible.ofFunctor_comp_modelEvaluation : ∀ (C : Type u_2)
+  [inst : CategoryTheory.Category.{u_1, u_2} C] (K : Type u_4) [inst_1 : CategoryTheory.Category.{u_3, u_4} K] (c : C),
+  (CategoryTheory.FunctorCategoryAccessible.ofFunctor C K).comp
+      (CategoryTheory.FunctorCategoryAccessible.modelEvaluation C K c) =
+    (CategoryTheory.evaluation C K).obj c
+CategoryTheory.FunctorCategoryAccessible.functorModel_accessible_and_presentable : ∀ (C : Type u_3)
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (K : Type u_5) [inst_1 : CategoryTheory.Category.{u_4, u_5} K]
+  (κ lam : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      HasCardinalLT (CategoryTheory.Arrow C) κ →
+        ∀ [CategoryTheory.IsCardinalAccessibleCategory K κ] [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K],
+          CategoryTheory.IsCardinalAccessibleCategory (CategoryTheory.FunctorCategoryAccessible.FunctorModel C K) κ ∧
+            ∀ (X : CategoryTheory.FunctorCategoryAccessible.FunctorModel C K),
+              CategoryTheory.IsCardinalPresentable X κ ↔ ∀ (c : C), CategoryTheory.IsCardinalPresentable (X.obj.obj c) κ
+CategoryTheory.FunctorCategoryAccessible.isCardinalAccessibleCategory_functor : ∀ (C : Type u_3)
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (K : Type u_5) [inst_1 : CategoryTheory.Category.{u_4, u_5} K]
+  (κ lam : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      HasCardinalLT (CategoryTheory.Arrow C) κ →
+        ∀ [CategoryTheory.IsCardinalAccessibleCategory K κ] [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K],
+          CategoryTheory.IsCardinalAccessibleCategory (CategoryTheory.Functor C K) κ
+CategoryTheory.FunctorCategoryAccessible.isCardinalPresentable_functor_iff : ∀ (C : Type u_3)
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (K : Type u_5) [inst_1 : CategoryTheory.Category.{u_4, u_5} K]
+  (κ lam : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      HasCardinalLT (CategoryTheory.Arrow C) κ →
+        ∀ [CategoryTheory.IsCardinalAccessibleCategory K κ] [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+          (F : CategoryTheory.Functor C K),
+          CategoryTheory.IsCardinalPresentable F κ ↔ ∀ (c : C), CategoryTheory.IsCardinalPresentable (F.obj c) κ
+CategoryTheory.FunctorCategoryAccessible.evaluation_preservesCardinalPresentable : ∀ (C : Type u_3)
+  [inst : CategoryTheory.Category.{u_2, u_3} C] (K : Type u_5) [inst_1 : CategoryTheory.Category.{u_4, u_5} K]
+  (κ lam : Cardinal.{u_1}) [inst_2 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      HasCardinalLT (CategoryTheory.Arrow C) κ →
+        ∀ [CategoryTheory.IsCardinalAccessibleCategory K κ] [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+          (c : C), ((CategoryTheory.evaluation C K).obj c).PreservesCardinalPresentable κ
+CategoryTheory.FunctorCategoryAccessible.isCardinalPresentable_discreteFunctor_iff : ∀ (K : Type u_4)
+  [inst : CategoryTheory.Category.{u_3, u_4} K] {I : Type u_2} (κ lam : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular],
+  Cardinal.aleph0 ≤ lam →
+    lam < κ →
+      HasCardinalLT I κ →
+        ∀ [CategoryTheory.IsCardinalAccessibleCategory K κ] [CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType K]
+          (X : I → K),
+          CategoryTheory.IsCardinalPresentable ((CategoryTheory.piEquivalenceFunctorDiscrete I K).functor.obj X) κ ↔
+            CategoryTheory.IsCardinalPresentable X κ
+CategoryTheory.FunctorCategoryAccessible.type_discrete_pUnit_nonvacuity : CategoryTheory.IsCardinalAccessibleCategory
+    (CategoryTheory.Functor (CategoryTheory.Discrete PUnit.{1}) Type) (Cardinal.aleph 1) ∧
+  CategoryTheory.IsCardinalPresentable (CategoryTheory.Discrete.functor fun x => PUnit.{1}) (Cardinal.aleph 1)
+@CategoryTheory.Pi.eval_preservesColimitsOfShape : ∀ {I : Type u_4} {C : I → Type u_3}
+  [inst : (i : I) → CategoryTheory.Category.{u_2, u_3} (C i)] (J : Type u_1) [inst_1 : CategoryTheory.SmallCategory J]
+  [∀ (i : I), CategoryTheory.Limits.HasColimitsOfShape J (C i)] (i : I),
+  CategoryTheory.Limits.PreservesColimitsOfShape J (CategoryTheory.Pi.eval C i)
+@CategoryTheory.Pi.eval_isCardinalAccessible : ∀ {I : Type u_4} {C : I → Type u_3}
+  [inst : (i : I) → CategoryTheory.Category.{u_2, u_3} (C i)] (κ : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular]
+  [∀ (i : I), CategoryTheory.IsCardinalAccessibleCategory (C i) κ] (i : I),
+  (CategoryTheory.Pi.eval C i).IsCardinalAccessible κ
+@CategoryTheory.Pi.eval_preservesCardinalPresentable : ∀ {I : Type u_4} {C : I → Type u_3}
+  [inst : (i : I) → CategoryTheory.Category.{u_2, u_3} (C i)] (κ : Cardinal.{u_1}) [inst_1 : Fact κ.IsRegular],
+  HasCardinalLT I κ →
+    ∀ [∀ (i : I), CategoryTheory.IsCardinalAccessibleCategory (C i) κ] (i : I),
+      (CategoryTheory.Pi.eval C i).PreservesCardinalPresentable κ
+'CategoryTheory.FunctorCategoryAccessible.functorCategoryEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.FunctorCategoryAccessible.toFunctor_comp_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.FunctorCategoryAccessible.ofFunctor_comp_modelEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.FunctorCategoryAccessible.functorModel_accessible_and_presentable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.FunctorCategoryAccessible.isCardinalAccessibleCategory_functor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.FunctorCategoryAccessible.isCardinalPresentable_functor_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.FunctorCategoryAccessible.evaluation_preservesCardinalPresentable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.FunctorCategoryAccessible.isCardinalPresentable_discreteFunctor_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.FunctorCategoryAccessible.type_discrete_pUnit_nonvacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Pi.eval_preservesColimitsOfShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Pi.eval_isCardinalAccessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Pi.eval_preservesCardinalPresentable' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1551,3 +1551,7 @@ Updated: 2026-12-22T09:10:00Z
     scope fixed the audit. All substantive reruns passed. Kind: tooling/workflow. Rules 16/19:
     obtain background job ids for long checks and audit declaration spans only for nonempty
     declaration scopes; these were not candidate failures.
+272. **The AL §4.1.1 A replay and integrated build again ran in the foreground.** The complete
+    coordinator replay took about three and a half minutes and the integrated build about nine
+    seconds; both passed, but `background: true` was omitted. Kind: tooling/workflow. Rule 19:
+    use a returned background job id for multi-minute reviews; this was not a candidate failure.
