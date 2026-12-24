@@ -140,7 +140,7 @@ lemma weakEquivalence_factorizationRectangleCompositeMap {sq : Square C}
 
 lemma isCofibrantPushout_factorizationRectangle_left {sq : Square C}
     (h : IsPushout sq.f₁₂ sq.f₁₃ sq.f₂₄ sq.f₃₄)
-    [IsCofibrant sq.X₁] [IsCofibrant sq.X₂] [Cofibration sq.f₁₃] :
+    [IsCofibrant sq.X₁] [Cofibration sq.f₁₃] :
     IsCofibrantPushout (leftSquare (factorizationRectangle h)) := by
   let R := factorizationRectangle h
   let hl := factorizationRectangle_left h
