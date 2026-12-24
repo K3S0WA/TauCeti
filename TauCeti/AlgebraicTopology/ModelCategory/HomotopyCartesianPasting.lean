@@ -30,10 +30,12 @@ namespace HomotopicalAlgebra.Projective.CommutativeSquare
 variable {C : Type u} [Category.{v} C]
   {D : Type uD} [Category.{vD} D] {DJ : Type uDJ} [Category.{vDJ} DJ]
 
-local instance [ModelCategory C] : ModelCategory (WalkingSpanᵒᵖ ⥤ C) :=
+/-- The transported injective model structure on cospans, used locally. -/
+local instance modelCategoryCospan [ModelCategory C] : ModelCategory (WalkingSpanᵒᵖ ⥤ C) :=
   Injective.ModelCategory.cospan
 
-local instance [ModelCategory C] [HasLimitsOfShape WalkingSpanᵒᵖ C] :
+/-- The limit/constant adjunction is Quillen for the local cospan model structure. -/
+local instance cospanConstLimAdjIsQuillen [ModelCategory C] [HasLimitsOfShape WalkingSpanᵒᵖ C] :
     (constLimAdj (J := WalkingSpanᵒᵖ) (C := C)).IsQuillen :=
   Injective.limitConstAdjIsQuillen
 

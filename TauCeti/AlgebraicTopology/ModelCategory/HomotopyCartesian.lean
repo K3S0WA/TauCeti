@@ -38,31 +38,26 @@ variable {C : Type u} [Category.{v} C]
 abbrev cospan (S : CommutativeSquare C) : WalkingSpanᵒᵖ ⥤ C :=
   (span (op S)).leftOp
 
-@[simp]
 lemma cospan_obj_zero (S : CommutativeSquare C) :
     (cospan S).obj (Opposite.op WalkingSpan.zero) = S.right.right := by
   cases S
   rfl
 
-@[simp]
 lemma cospan_obj_left (S : CommutativeSquare C) :
     (cospan S).obj (Opposite.op WalkingSpan.left) = S.right.left := by
   cases S
   rfl
 
-@[simp]
 lemma cospan_obj_right (S : CommutativeSquare C) :
     (cospan S).obj (Opposite.op WalkingSpan.right) = S.left.right := by
   cases S
   rfl
 
-@[simp]
 lemma cospan_map_op_fst (S : CommutativeSquare C) :
     (cospan S).map (Quiver.Hom.op WalkingSpan.Hom.fst) = S.right.hom := by
   cases S
   rfl
 
-@[simp]
 lemma cospan_map_op_snd (S : CommutativeSquare C) :
     (cospan S).map (Quiver.Hom.op WalkingSpan.Hom.snd) = S.hom.right := by
   cases S
@@ -77,7 +72,6 @@ def spanConePtIso (S : CommutativeSquare C) : (spanCone S).pt ≅ S.left.left :=
   cases S
   exact Iso.refl _
 
-@[simp]
 lemma spanConePtIso_inv (S : CommutativeSquare C) :
     (spanConePtIso S).inv = 𝟙 S.left.left := by
   cases S
@@ -102,7 +96,7 @@ lemma spanConePtIso_inv_comp_π_left (S : CommutativeSquare C) :
     Quiver.Hom.unop_op]
 
 /-- A square is a pullback exactly when its actual left-opposite cone is limiting. -/
-def isLimit_spanCone_of_isPullback {S : CommutativeSquare C}
+def isLimitSpanConeOfIsPullback {S : CommutativeSquare C}
     (h : IsPullback S.left.hom S.hom.left S.hom.right S.right.hom) :
     IsLimit (spanCone S) := by
   exact isLimitConeLeftOpOfCocone (span (op S)) h.op.isColimit
@@ -161,7 +155,7 @@ theorem IsFibrantPullback.isHomotopyCartesian [ModelCategory C]
     Injective.limitConstAdjIsQuillen
   unfold IsHomotopyCartesian
   exact Quillen.isHomotopyLimitCone_of_isLimit L LJ Injective.weakEquivalences_cospan_def
-    h.isFibrant_cospan (spanCone S) (isLimit_spanCone_of_isPullback h.isPullback)
+    h.isFibrant_cospan (spanCone S) (isLimitSpanConeOfIsPullback h.isPullback)
 
 /-- The opposite of a morphism of commutative squares. -/
 def opMap {S T : CommutativeSquare C} (φ : S ⟶ T) : op T ⟶ op S := by
@@ -354,12 +348,14 @@ theorem isHomotopyCartesian_iff_pullbackSquareMap [ModelCategory C]
   exact Quillen.isHomotopyLimitCone_iff_weakEquivalence_limit_lift_postcompose
     L LJ Injective.weakEquivalences_cospan_def τ hτ hF (spanCone S)
 
+/-- The standard fibrant resolution of a square's noninitial cospan. -/
 noncomputable abbrev standardCospanResolution [ModelCategory C]
     (S : CommutativeSquare C) : WalkingSpan ⥤ Cᵒᵖ := by
   let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) := Injective.ModelCategory.cospan
   let R : WalkingSpanᵒᵖ ⥤ C := FibrantObject.HoCat.resolutionObj (cospan S)
   exact R.rightOp
 
+/-- The levelwise weak equivalence to the standard fibrant cospan resolution. -/
 noncomputable abbrev standardCospanResolutionMap [ModelCategory C]
     (S : CommutativeSquare C) : cospan S ⟶ (standardCospanResolution S).leftOp := by
   let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) := Injective.ModelCategory.cospan
