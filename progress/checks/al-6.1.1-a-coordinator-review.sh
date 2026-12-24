@@ -5,7 +5,7 @@ WT=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ac
 REVIEW="$ROOT/.scratch/coordinator-review-smy0vgrsm-m1"
 WRAP="$ROOT/.skill/tauceti-contribute/scripts/tauceti.py"
 BASE=c444a7adfe2e54e33b086c00d3ec8a8e5a851e48
-HEAD=492bfcf5699475a96805eedf6c7a119ced1fa853
+HEAD=6aebb05153bda318e837d9a58312434080420ee2
 FILES=(
   TauCeti/CategoryTheory/Inserter/AccessibleLimits.lean
   TauCeti/CategoryTheory/Presentable/EquifierAccessible.lean
@@ -17,7 +17,7 @@ FILES=(
 HASHES=(
   3a314b1be620af5e2047004a9245aa3217ec091031b563f7566be9993f2c12fa
   6577b3aef68b58d591c33f294f430b8cd25e7b214aaacb3d0dbdea8fa5bc854d
-  997fce13ddff867be5bfc955a7e7477f4580b5bd1af6fd2711ecf7bfaa2e5be7
+  22a70b340abf5ff450d1cf44783bf9f7650e018445968a857dc95dfc3689db22
   ecccb8cd24388709e9bf70a7b8745642682f6622acd3c1a8ae6b8e0b972e4b5a
   c8d0b2a4dca31450b9ce1ecbe4f6777ec931d9926cd3711de0486aefc13df9b1
   8f3e45b292b7a2d361e776072694c17220d059994d893b003cbe6c5ac115227c
@@ -42,7 +42,8 @@ cd "$ROOT"
   git -C "$WT" rev-parse HEAD
 } > "$REVIEW/logs/df-before.log"
 test "$(git -C "$WT" rev-parse HEAD)" = "$HEAD"
-test "$(git -C "$WT" rev-parse HEAD^)" = "$BASE"
+test "$(git -C "$WT" rev-list --count "$BASE..$HEAD")" -eq 2
+test -z "$(git -C "$WT" rev-list --merges "$BASE..$HEAD")"
 test "$(git -C "$WT" merge-base "$BASE" "$HEAD")" = "$BASE"
 test -z "$(git -C "$WT" status --porcelain=v1)"
 test "$(df -Pk "$WT" | awk 'NR==2 {print $4}')" -ge $((15 * 1024 * 1024))

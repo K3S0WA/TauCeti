@@ -1609,3 +1609,7 @@ Updated: 2026-12-22T09:10:00Z
     lines) in A, which were returned for correction. Kind: tooling/workflow plus a candidate Q5
     correction, not a mathematical refutation. Rule 19: use a background job with no short timeout;
     keep the 50-line conservative gate unchanged rather than editing the auditor to pass.
+284. **The corrected AL §6.1.1 A replay again began with a one-second invocation.** It was killed
+    before the build; the sufficient foreground rerun passed every check, including the repaired
+    conservative spans and exact-base lint. Kind: tooling/workflow. Rule 19: use a background job
+    with no short timeout; this was not a proof failure.

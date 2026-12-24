@@ -1,0 +1,6 @@
+TauCeti.CategoryTheory.Inserter.AccessibleLimits
+TauCeti.CategoryTheory.Presentable.EquifierAccessible
+TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.AccessibleLimits
+TauCeti.CategoryTheory.Presentable.AlgebraAccessible
+TauCeti.CategoryTheory.Presentable.CoalgebraAccessible
+TauCeti.CategoryTheory.Presentable.AccessibleLimitTheoremChecks

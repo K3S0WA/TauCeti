@@ -6782,3 +6782,20 @@ and focused module-system audit; corrected-head lint/final checks are pending. R
 resumed without losing either report. MISTAKES.md entries 282–283 record coordinator launch
 issues, not proof failures. No integration is selected; no downstream readiness changes are
 claimed yet. Reminder `r1475702` remains active and the bundle is refreshed.
+
+## AL §6.1.1 A accepted after Q5 repair — 2026-12-24T02:26:51Z
+
+Accepted corrected Direction A `6aebb05153bda318e837d9a58312434080420ee2`, two linear commits
+above base `c444a7adfe2e54e33b086c00d3ec8a8e5a851e48`. The correction removes only six lines
+in the pseudopullback module, leaving the other five source hashes and all 19 results/nine
+consumers unchanged. Conservative spans are now **48/49/48** there and at most **49** overall.
+The direct uniformization proof retains full scope and no held dependencies.
+
+Corrected-head coordinator replay passed actual long lines, the **2,896-job --wfail** build,
+all six replays, **28** allowed ordinary-import axiom reports and all consumers, native
+LocalAxioms (**216 declarations/zero violations**), focused module-system checking, exact-base
+lint (**214 declarations/13 linters/no findings**) and final hash/diff checks. Review:
+`checks/al-6.1.1-a-coordinator-review.md`. MISTAKES.md entry 284 records the short coordinator
+launch, not a proof failure. Ultramath `smy0vgrsm` ended solved with two accepted solutions;
+A is selected for integration and B remains the alternative. Integration checks precede the
+solved-result bundle and milestone push. Reminder `r1475702` remains active.
