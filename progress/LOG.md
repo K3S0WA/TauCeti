@@ -6913,3 +6913,14 @@ ready** because §2.1.3 and §3.2.4 are integrated; §3.3.4 retains §3.2.7, §3
 §3.3.5 retains §3.3.2. No new run starts while B is active. MC §3.2.5 follows B, then §3.2.6,
 §3.3.2 and §3.3.3 in roadmap order. The A-result backup refresh and milestone push follow.
 Reminder `r1484325` remains active.
+
+## MC §3.2.4 A-result publication checkpoint — 2026-12-24T05:20:30Z
+
+The A-result bundle passed verification with **63 refs**, **17 prerequisites** and SHA-256
+`192a2cafbde5be8161434568849230512fe019374ad0e5d9586e2fac6cde9ec4`, including A
+`68cf8e4f24df6c39f64b0c188893c6be406e0007`, integration `43553d81f0` and both required r2
+branches. The milestone push of `57c16da9cbc54a29071840f245d4914a6955e198` returned
+`service_error: github_unavailable: the platform's git did not finish in time`; direct post-push
+inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+No publication or blind retry is claimed. Direction B remains active, so no additional two-member
+run is started on the shared VM. Reminder `r1484325` remains scheduled.
