@@ -6894,3 +6894,22 @@ Preflight: `checks/next-mc-3.2.4/PREFLIGHT.md` and `canonical-excerpt.md`. Alloc
 **34 GiB free**. No accepted submissions yet. MISTAKES.md entry 288 records seven accidental
 default allocations, all stopped unused before the correct launch. Records and a safety-bundle
 refresh follow. Reminder `r1484325` replaces `r1481805` and remains active.
+
+## MC §3.2.4 A integrated; B active — 2026-12-24T05:14:34Z
+
+Accepted and integrated Direction A `68cf8e4f24df6c39f64b0c188893c6be406e0007` as
+`43553d81f0`. It proves both parallel-edge results, both cancellations and the explicit
+rectangle pasting law using ordinary pushout pasting, a pasted-colimit isomorphism and
+two-out-of-three, not later gluing or dual assertions. Coordinator replay passed the
+**4,536-job --wfail** build, both replays, **22** allowed axiom reports, native LocalAxioms
+(**118 declarations/zero violations**), focused module-system checking, exact-base lint (**117
+declarations/13 linters/no findings**) and Q5 (**39/19**). Integrated tree/build/replays/API
+match and pass. Reviews: `checks/mc-3.2.4-a-coordinator-review.md` and
+`checks/mc-3.2.4-integrated-review.md`. MISTAKES.md entry 289 records the coordinator launch.
+No full verifier or external CI is claimed.
+
+All dependent rows were recomputed: §3.2.7 waits only on §3.2.5; **§3.3.2 and §3.3.3 are newly
+ready** because §2.1.3 and §3.2.4 are integrated; §3.3.4 retains §3.2.7, §3.3.2 and §3.3.3;
+§3.3.5 retains §3.3.2. No new run starts while B is active. MC §3.2.5 follows B, then §3.2.6,
+§3.3.2 and §3.3.3 in roadmap order. The A-result backup refresh and milestone push follow.
+Reminder `r1484325` remains active.

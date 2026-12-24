@@ -1,0 +1,7 @@
+2026-12-24T05:12:35Z
+## pr/cocartesian-pasting
+68cf8e4f24df6c39f64b0c188893c6be406e0007
+d92bf85b74cda60e76cf9938fb353bd7a0ac78ee6be6868b7b34144bcc7231fb  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cocartesian-pasting/TauCeti/AlgebraicTopology/ModelCategory/HomotopyCocartesianPasting.lean
+93d46bb4c4ef9c4a83ac7244ee76178d67916f48ded200e4dab35e23d96829c4  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cocartesian-pasting/TauCeti/AlgebraicTopology/ModelCategory/HomotopyCocartesianPastingConsumer.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  212G   34G  87% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
