@@ -6,7 +6,6 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.ModelCategory.CofibrantSpanGluing
-public import TauCeti.AlgebraicTopology.ModelCategory.HomotopyCocartesianPasting
 public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Pullbacks
 public import Mathlib.AlgebraicTopology.ModelCategory.Opposite
 
@@ -360,28 +359,26 @@ abbrev cospanUnopMap {S T : WalkingSpan ⥤ Cᵒᵖ} (φ : S ⟶ T) :
     cospanUnop T ⟶ cospanUnop S :=
   Functor.whiskerLeft walkingSpanOpEquiv.inverse (NatTrans.leftOp φ)
 
-/-- The opposite-span form of fibrant-cospan gluing. -/
+/-- The opposite-span form of one-sided fibrant-cospan gluing. -/
 theorem weakEquivalence_colim_map_cospanOp [ModelCategory C]
     [HasLimitsOfShape WalkingCospan C] {S T : WalkingCospan ⥤ C} (φ : S ⟶ T)
     (hS₀ : IsFibrant (S.obj WalkingCospan.one))
     (hSₗ : IsFibrant (S.obj WalkingCospan.left))
     (hSᵣ : IsFibrant (S.obj WalkingCospan.right))
     (hSinl : Fibration (S.map WalkingCospan.Hom.inl))
-    (hSinr : Fibration (S.map WalkingCospan.Hom.inr))
     (hT₀ : IsFibrant (T.obj WalkingCospan.one))
     (hTₗ : IsFibrant (T.obj WalkingCospan.left))
     (hTᵣ : IsFibrant (T.obj WalkingCospan.right))
     (hTinl : Fibration (T.map WalkingCospan.Hom.inl))
-    (hTinr : Fibration (T.map WalkingCospan.Hom.inr))
     (hφ₀ : WeakEquivalence (φ.app WalkingCospan.one))
     (hφₗ : WeakEquivalence (φ.app WalkingCospan.left))
     (hφᵣ : WeakEquivalence (φ.app WalkingCospan.right)) :
     WeakEquivalence (colim.map (cospanOpMap φ)) := by
   refine weakEquivalence_colim_map_of_cofibrant_span (cospanOpMap φ)
     (isCofibrant_op hT₀) (isCofibrant_op hTₗ) (isCofibrant_op hTᵣ)
-    ((cofibration_op_iff _).2 hTinl) ((cofibration_op_iff _).2 hTinr)
+    ((cofibration_op_iff _).2 hTinl)
     (isCofibrant_op hS₀) (isCofibrant_op hSₗ) (isCofibrant_op hSᵣ)
-    ((cofibration_op_iff _).2 hSinl) ((cofibration_op_iff _).2 hSinr)
+    ((cofibration_op_iff _).2 hSinl)
     ((weakEquivalences_op_iff _).2 hφ₀) ((weakEquivalences_op_iff _).2 hφₗ)
     ((weakEquivalences_op_iff _).2 hφᵣ)
 
@@ -420,29 +417,27 @@ lemma weakEquivalence_lim_map_of_colim_map_cospanOp [ModelCategory C]
     (weakEquivalences Cᵒᵖ).arrow_mk_iso_iff (CategoryTheory.Arrow.isoMk eT eS he.symm)
   exact (weakEquivalence_iff _).2 (hi.1 ((weakEquivalence_iff _).1 h))
 
-/-- **Gluing lemma for fibrant cospans**, ModelCategories §3.2.7.
+/-- **One-sided gluing lemma for fibrant cospans.**
 
-If all three objects in each cospan are fibrant, both legs in each cospan are fibrations, and
-all three components of a map of cospans are weak equivalences, then the actual induced limit
-morphism `lim.map` is a weak equivalence. -/
+If all three objects in each cospan are fibrant, the `inl` legs are fibrations, and all three
+components of a map of cospans are weak equivalences, then the actual induced limit morphism
+`lim.map` is a weak equivalence. No fibration condition is imposed on the `inr` legs. -/
 theorem weakEquivalence_lim_map_of_fibrant_cospan [ModelCategory C]
     [HasLimitsOfShape WalkingCospan C] {S T : WalkingCospan ⥤ C} (φ : S ⟶ T)
     (hS₀ : IsFibrant (S.obj WalkingCospan.one))
     (hSₗ : IsFibrant (S.obj WalkingCospan.left))
     (hSᵣ : IsFibrant (S.obj WalkingCospan.right))
     (hSinl : Fibration (S.map WalkingCospan.Hom.inl))
-    (hSinr : Fibration (S.map WalkingCospan.Hom.inr))
     (hT₀ : IsFibrant (T.obj WalkingCospan.one))
     (hTₗ : IsFibrant (T.obj WalkingCospan.left))
     (hTᵣ : IsFibrant (T.obj WalkingCospan.right))
     (hTinl : Fibration (T.map WalkingCospan.Hom.inl))
-    (hTinr : Fibration (T.map WalkingCospan.Hom.inr))
     (hφ₀ : WeakEquivalence (φ.app WalkingCospan.one))
     (hφₗ : WeakEquivalence (φ.app WalkingCospan.left))
     (hφᵣ : WeakEquivalence (φ.app WalkingCospan.right)) :
     WeakEquivalence (lim.map φ) :=
   weakEquivalence_lim_map_of_colim_map_cospanOp φ
-    (weakEquivalence_colim_map_cospanOp φ hS₀ hSₗ hSᵣ hSinl hSinr
-      hT₀ hTₗ hTᵣ hTinl hTinr hφ₀ hφₗ hφᵣ)
+    (weakEquivalence_colim_map_cospanOp φ hS₀ hSₗ hSᵣ hSinl
+      hT₀ hTₗ hTᵣ hTinl hφ₀ hφₗ hφᵣ)
 
 end HomotopicalAlgebra.Projective

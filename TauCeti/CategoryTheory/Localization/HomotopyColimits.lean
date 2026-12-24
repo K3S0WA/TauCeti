@@ -508,6 +508,23 @@ lemma comparisonIso_unique (h : IsHomotopyColimitCocone W L LJ c)
   apply Iso.ext
   exact eq_compare_of_comp_coconeι W L LJ h c' e.hom he
 
+/-- A map compatible with two exhibited homotopy colimits under an objectwise weak
+equivalence becomes an isomorphism after localization. Here `τ` is objectwise in `W`, `c` and
+`d` are exhibited homotopy colimits, and `q` identifies the precomposed cocone with
+`d.extend q`. -/
+lemma isIso_map_precompose {F G : J ⥤ C} (τ : G ⟶ F) (hτ : ∀ j, W (τ.app j))
+    (c : Cocone F) (hc : IsHomotopyColimitCocone W L LJ c)
+    (d : Cocone G) (hd : IsHomotopyColimitCocone W L LJ d) (q : d.pt ⟶ c.pt)
+    (hq : (Cocone.precompose τ).obj c = d.extend q) : IsIso (L.map q) := by
+  have hpre : IsHomotopyColimitCocone W L LJ ((Cocone.precompose τ).obj c) :=
+    (isHomotopyColimitCocone_precompose_iff W L LJ τ hτ c).2 hc
+  rw [hq] at hpre
+  have he : L.map q = compare W L LJ hd (d.extend q) :=
+    eq_compare_of_comp_coconeι W L LJ hd (d.extend q) (L.map q)
+      (homotopyColimitCoconeι_extend W L LJ d q).symm
+  rw [he]
+  exact inferInstanceAs (IsIso (comparisonIso W L LJ hd hpre).hom)
+
 end IsHomotopyColimitCocone
 
 end CategoryTheory.Localization

@@ -96,6 +96,25 @@ noncomputable abbrev pushoutSquareMap [HasColimitsOfShape WalkingSpan C]
       · exact (colimit.ι_desc ((Cocone.precompose τ).obj (cocone S))
           WalkingSpan.right).symm)
 
+/-- The actual map of pushout squares induced by a natural transformation of spans. -/
+noncomputable abbrev pushoutSquareNatMap [HasColimitsOfShape WalkingSpan C]
+    {S T : WalkingSpan ⥤ C} (φ : S ⟶ T) : pushoutSquare S ⟶ pushoutSquare T := by
+  simp only [pushoutSquare]
+  exact CategoryTheory.Arrow.homMk
+    (CategoryTheory.Arrow.homMk (φ.app WalkingSpan.zero) (φ.app WalkingSpan.right)
+      (φ.naturality WalkingSpan.Hom.snd).symm)
+    (CategoryTheory.Arrow.homMk (φ.app WalkingSpan.left) (colim.map φ)
+      (colimit.ι_map φ WalkingSpan.left).symm)
+    (by
+      apply CategoryTheory.Arrow.hom_ext
+      · exact (φ.naturality WalkingSpan.Hom.fst).symm
+      · exact (colimit.ι_map φ WalkingSpan.right).symm)
+
+/-- The terminal component of `pushoutSquareNatMap` is the actual induced colimit map. -/
+lemma pushoutSquareNatMap_right_right [HasColimitsOfShape WalkingSpan C]
+    {S T : WalkingSpan ⥤ C} (φ : S ⟶ T) :
+    (pushoutSquareNatMap φ).right.right = colim.map φ := rfl
+
 private lemma weakEquivalence_spanMap_of_components [ModelCategory C]
     {Q S : CommutativeSquare C} (φ : Q ⟶ S)
     (h₁ : WeakEquivalence φ.left.left) (h₂ : WeakEquivalence φ.left.right)
