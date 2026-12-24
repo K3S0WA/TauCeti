@@ -1715,3 +1715,9 @@ Updated: 2026-12-22T09:10:00Z
     tooling/workflow. Rule: align Lake outputs with the verified candidate or refresh the cache,
     rather than treating dependency-replay warnings as candidate failures. Several complete reviews
     also again ran in the foreground; use `background: true` with no short timeout as required.
+
+303. **The MC §3.3.5 integrated native-axiom regex expected the wrong module count.** The harness
+    still checked for two changed modules after all six builds, replays, public consumers and the
+    native 260/0 audit had passed. Correcting the expected count to six made the complete replay
+    pass; no candidate source was changed. Kind: tooling/workflow. Rule: derive module counts from
+    `modules.txt` when adapting integrated review scripts.

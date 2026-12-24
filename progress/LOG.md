@@ -7562,3 +7562,28 @@ upstream-only positive refs, is **6,831,693 bytes**, and has SHA-256
 at `d90caa10bd` with the launch record. Verification: `checks/mc-3.3.5-launch-backup-refresh.log`;
 manifest: `backup/tauceti-unpushed.txt`. Disk is **16 GiB free**. No full verifier, push or PR was
 made. The reminder is renewed for `smy1yh3n5`.
+
+## MC §3.3.5 solved with two proofs — 2026-12-24T20:39:09Z
+
+Accepted Direction A `9b76bcb1883ca1d56637613f03b5a8aa8426161f` and integrated it unchanged as
+`740823cbd303eac652ae356f416bad0294ce0350`; accepted Direction B
+`f8da6463706fcfd1505ce30600cad908cb5b5702` as an independent direct-resolution alternative and
+ended `smy1yh3n5` solved with two proofs. A uses the canonical two-homotopy-cocartesian-square
+argument and opposite dualization; B uses projective resolutions and actual colimit maps. Both
+preserve all six object hypotheses, only the designated legs and all three component weak
+equivalences, concluding actual `colim.map`/`lim.map` weak equivalences without #66083.
+
+A passed the **4,586-job --wfail** build, all six replays, **13** allowlisted axiom reports,
+independent one-sided consumers and retained two-sided API, native LocalAxioms **260/0**, focused
+isModule, exact-base lint **257 declarations/13 linters/no findings**, and spans max **42**. B passed
+the **4,588-job** build, all three replays, **22** allowed reports, independent arbitrary consumers,
+native LocalAxioms **36/0**, exact-base lint **36 declarations/no findings**, and spans max **48**.
+Integrated A passed the six-module build/replays/consumers and **260/0** with identical sources.
+Reviews: `checks/mc-3.3.5-a-coordinator-review.md`, `checks/mc-3.3.5-b-coordinator-review.md`, and
+`checks/mc-3.3.5-integrated-review.md`. MISTAKES.md entry 303 records only a regex harness issue.
+
+A is selected for integration as the smaller canonical strengthening; B is not stacked. The next
+target is the scheduled MC §3.2.6 resume from Direction B `19f8f97619`, using
+`checks/mc-3.2.6-resume-plan.md` with a model-structure-plus-consumer vertical slice first. Disk is
+**16 GiB free**. No full verifier, external CI, push or PR is claimed. Refresh the backup before
+reusing worktrees and keep the two-hour reminder active.
