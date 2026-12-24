@@ -7224,3 +7224,14 @@ equivalences supplied by left properness. Neither may use §3.3.2 or later gluin
 statement must conclude actual `IsHomotopyCocartesian` for an arbitrary pushout square with a
 cofibration leg. The successor order remains B, then §3.3.2, §3.3.3 and §3.3.4. No new run, build,
 full verifier, push or PR was started. The two-hour reminder is renewed.
+
+
+## MC §3.3.3 preflight backup refresh — 2026-12-24T14:10:28Z
+
+Committed the §3.3.3 preflight as `d64092b815d649a38fd71244bc90e26d99f92b6e` and refreshed the
+safety bundle. It passes `git bundle verify`, emits **7 refs** with **15 prerequisites** and two
+upstream-only positive refs, is **6,664,031 bytes**, and has SHA-256
+`9eaa4566a3b9b7b4db180f513cabf3ef73c2fe9fa054843f020e4e08bc1c39ec`. It includes accepted A,
+`programme` at `d64092b815`, B's current `7d2007d330`, and both §3.2.6 WIP commits. Verification:
+`checks/mc-3.3.3-preflight-backup-refresh.log`; manifest: `backup/tauceti-unpushed.txt`. Disk is
+**23 GiB free**. No new run, full verifier, push or PR was started. The two-hour reminder is renewed.
