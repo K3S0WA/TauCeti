@@ -7466,3 +7466,13 @@ verified bundle; old branches and sources remain preserved. The exact-target PR 
 zero; #59123 is unrelated and #7256 covers the target. No new source checkout, setup or full
 verifier was used. Allocation disk reading: **16 GiB free**. No accidental default allocations were
 made. Refresh the launch backup and keep the two-hour reminder active.
+
+## MC §3.3.4 launch backup refresh — 2026-12-24T18:07:59Z
+
+The launch bundle passes `git bundle verify`, emits **14 refs** with **16 prerequisites** and two
+upstream-only positive refs, is **6,797,273 bytes**, and has SHA-256
+`a7d4725413766e13933d71fbe24a3ca24a9df24974b3650b1393313eb571a45f`. It includes both accepted
+§3.3.3 proofs, integrated A, r3, both new §3.3.4 base branches at `9633cdbbf5`, and `programme`
+at `90410c7f6f` with the launch record. Verification: `checks/mc-3.3.4-launch-backup-refresh.log`;
+manifest: `backup/tauceti-unpushed.txt`. Disk is **16 GiB free**. No full verifier, push or PR was
+made. The reminder is renewed for `smy1vhj7g`.
