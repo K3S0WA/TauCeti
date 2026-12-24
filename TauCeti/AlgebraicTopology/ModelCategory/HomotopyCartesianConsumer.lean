@@ -118,8 +118,8 @@ def terminalLegCospanMap {X Y : C} [HasTerminal C] (f : X ⟶ Y) :
   cospanHomMk (𝟙 _) f f (by apply terminalIsTerminal.hom_ext)
     (by apply terminalIsTerminal.hom_ext)
 
-/-- Fibrant-cospan gluing applies with explicit fibrancy and fibration data to an arbitrary
-weak equivalence `f`, and concludes weakness of the actual induced limit map. -/
+/-- One-sided fibrant-cospan gluing applies with explicit fibrancy and `inl` fibration data to
+an arbitrary weak equivalence `f`, and concludes weakness of the actual induced limit map. -/
 theorem weakEquivalence_lim_map_terminalLegCospanMap [ModelCategory C]
     [HasLimitsOfShape WalkingCospan C] {X Y : C} (f : X ⟶ Y)
     [IsFibrant X] [IsFibrant Y] [WeakEquivalence f] :
@@ -128,8 +128,6 @@ theorem weakEquivalence_lim_map_terminalLegCospanMap [ModelCategory C]
     rw [isFibrant_iff_of_isTerminal (𝟙 (⊤_ C)) terminalIsTerminal]
     infer_instance
   refine weakEquivalence_lim_map_of_fibrant_cospan (terminalLegCospanMap f)
-    (by dsimp [terminalLegCospan]; infer_instance)
-    (by dsimp [terminalLegCospan]; infer_instance)
     (by dsimp [terminalLegCospan]; infer_instance)
     (by dsimp [terminalLegCospan]; infer_instance)
     (by dsimp [terminalLegCospan]; infer_instance)

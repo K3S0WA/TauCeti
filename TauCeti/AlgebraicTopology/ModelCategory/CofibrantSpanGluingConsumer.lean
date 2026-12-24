@@ -59,14 +59,15 @@ lemma isCofibrant_initialLegSpan (X : C) [IsCofibrant X] :
     show IsCofibrant X from inferInstance⟩, ?_, ?_⟩ <;>
     change Cofibration (initial.to X) <;> infer_instance
 
-/-- Gluing applies to the induced comparison of binary coproducts associated to an arbitrary
-weak equivalence between cofibrant objects. -/
+/-- One-sided gluing applies to the induced comparison of binary coproducts associated to an
+arbitrary weak equivalence between cofibrant objects. Only the first leg proof is supplied. -/
 theorem weakEquivalence_colim_map_initialLegSpanMap {X Y : C} (f : X ⟶ Y)
     [IsCofibrant X] [IsCofibrant Y] [WeakEquivalence f] :
     WeakEquivalence (colim.map (initialLegSpanMap f)) := by
-  refine weakEquivalence_colim_map (initialLegSpanMap f)
-    (isCofibrant_initialLegSpan X) (isCofibrant_initialLegSpan Y) ?_
-  rintro (_ | _ | _)
+  have hS := (isCofibrant_span_iff _).1 (isCofibrant_initialLegSpan X)
+  have hT := (isCofibrant_span_iff _).1 (isCofibrant_initialLegSpan Y)
+  refine weakEquivalence_colim_map_of_cofibrant_span (initialLegSpanMap f)
+    hS.1.1 hS.1.2.1 hS.1.2.2 hS.2.1 hT.1.1 hT.1.2.1 hT.1.2.2 hT.2.1 ?_ ?_ ?_
   · change WeakEquivalence (𝟙 (⊥_ C))
     infer_instance
   · change WeakEquivalence f

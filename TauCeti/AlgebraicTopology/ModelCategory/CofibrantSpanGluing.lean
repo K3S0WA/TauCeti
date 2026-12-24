@@ -6,15 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.ModelCategory.Brown
+public import TauCeti.AlgebraicTopology.ModelCategory.CofibrantPushout
 public import TauCeti.AlgebraicTopology.ModelCategory.Projective.Span
 
 /-!
 # Gluing weak equivalences along cofibrant spans
 
-This file proves ModelCategories §3.2.5. Both legs of each span are cofibrations and all three
-objects of each span are cofibrant. Thus both spans are cofibrant in the projective model
-structure, and the left Quillen colimit functor preserves a levelwise weak equivalence between
-them by Brown's lemma. The conclusion concerns the actual induced morphism `colim.map`.
+The projective form assumes that both legs are cofibrations and uses Brown's lemma. The
+one-sided gluing theorem assumes only that the legs toward `WalkingSpan.left` are cofibrations.
+Its two actual pushout squares are homotopy cocartesian, and their actual comparison is identified
+with the canonical isomorphism between homotopy colimits. All conclusions concern `colim.map`.
 -/
 
 @[expose] public section
@@ -22,10 +23,13 @@ them by Brown's lemma. The conclusion concerns the actual induced morphism `coli
 noncomputable section
 
 open CategoryTheory Limits MorphismProperty
+open CategoryTheory.Localization
 
 universe v u
 
 namespace HomotopicalAlgebra.Projective
+
+open CommutativeSquare
 
 variable {C : Type u} [Category.{v} C]
 
@@ -58,31 +62,51 @@ theorem weakEquivalence_colim_map [ModelCategory C] [HasColimitsOfShape WalkingS
   exact IsLeftQuillen.map_weakEquivalence_of_isCofibrant
     (colim : (WalkingSpan ⥤ C) ⥤ C) φ
 
-/-- **Gluing lemma for cofibrant spans**, ModelCategories §3.2.5.
+/-- **One-sided gluing lemma for cofibrant spans.**
 
-If all three objects in each span are cofibrant, both legs in each span are cofibrations, and
-all three components of a map of spans are weak equivalences, then its induced pushout morphism
-is a weak equivalence. No one-sided leg hypothesis is omitted. -/
+Suppose that all three objects in each span are cofibrant, the legs toward `WalkingSpan.left` are
+cofibrations, and all three components of `φ` are weak equivalences. Then the actual induced
+pushout morphism `colim.map φ` is a weak equivalence. No cofibration condition is imposed on the
+legs toward `WalkingSpan.right`. -/
 theorem weakEquivalence_colim_map_of_cofibrant_span [ModelCategory C]
     [HasColimitsOfShape WalkingSpan C] {S T : WalkingSpan ⥤ C} (φ : S ⟶ T)
     (hS₀ : IsCofibrant (S.obj WalkingSpan.zero))
     (hSₗ : IsCofibrant (S.obj WalkingSpan.left))
     (hSᵣ : IsCofibrant (S.obj WalkingSpan.right))
     (hSfst : Cofibration (S.map WalkingSpan.Hom.fst))
-    (hSsnd : Cofibration (S.map WalkingSpan.Hom.snd))
     (hT₀ : IsCofibrant (T.obj WalkingSpan.zero))
     (hTₗ : IsCofibrant (T.obj WalkingSpan.left))
     (hTᵣ : IsCofibrant (T.obj WalkingSpan.right))
     (hTfst : Cofibration (T.map WalkingSpan.Hom.fst))
-    (hTsnd : Cofibration (T.map WalkingSpan.Hom.snd))
     (hφ₀ : WeakEquivalence (φ.app WalkingSpan.zero))
     (hφₗ : WeakEquivalence (φ.app WalkingSpan.left))
     (hφᵣ : WeakEquivalence (φ.app WalkingSpan.right)) :
     WeakEquivalence (colim.map φ) := by
-  refine weakEquivalence_colim_map φ
-    ((isCofibrant_span_iff S).2 ⟨⟨hS₀, hSₗ, hSᵣ⟩, hSfst, hSsnd⟩)
-    ((isCofibrant_span_iff T).2 ⟨⟨hT₀, hTₗ, hTᵣ⟩, hTfst, hTsnd⟩) ?_
-  rintro (_ | _ | _)
-  exacts [hφ₀, hφₗ, hφᵣ]
+  let L := (weakEquivalences C).Q
+  let LJ := ((weakEquivalences C).functorCategory WalkingSpan).Q
+  let _ : IsCofibrant (S.obj WalkingSpan.zero) := hS₀
+  let _ : IsCofibrant (S.obj WalkingSpan.left) := hSₗ
+  let _ : IsCofibrant (S.obj WalkingSpan.right) := hSᵣ
+  let _ : Cofibration (S.map WalkingSpan.Hom.fst) := hSfst
+  let _ : IsCofibrant (T.obj WalkingSpan.zero) := hT₀
+  let _ : IsCofibrant (T.obj WalkingSpan.left) := hTₗ
+  let _ : IsCofibrant (T.obj WalkingSpan.right) := hTᵣ
+  let _ : Cofibration (T.map WalkingSpan.Hom.fst) := hTfst
+  have hcS : IsHomotopyCocartesian (weakEquivalences C) L LJ (pushoutSquare S) := by
+    apply isHomotopyCocartesian_of_isPushout_of_isCofibrant L LJ
+    exact (IsPushout.of_isColimit_cocone (colimit.isColimit S)).flip
+  have hcT : IsHomotopyCocartesian (weakEquivalences C) L LJ (pushoutSquare T) := by
+    apply isHomotopyCocartesian_of_isPushout_of_isCofibrant L LJ
+    exact (IsPushout.of_isColimit_cocone (colimit.isColimit T)).flip
+  have hΦ : ∀ j, weakEquivalences C ((spanMap (pushoutSquareNatMap φ)).app j) := by
+    rintro (_ | _ | _)
+    · exact (weakEquivalence_iff _).1 hφ₀
+    · exact (weakEquivalence_iff _).1 hφₗ
+    · exact (weakEquivalence_iff _).1 hφᵣ
+  rw [← pushoutSquareNatMap_right_right φ]
+  apply (weakEquivalence_iff_isIso_map L _).2
+  exact IsHomotopyColimitCocone.isIso_map_precompose (weakEquivalences C) L LJ
+    (spanMap (pushoutSquareNatMap φ)) hΦ (cocone (pushoutSquare T)) hcT
+    (cocone (pushoutSquare S)) hcS _ (cocone_precompose_spanMap _)
 
 end HomotopicalAlgebra.Projective
