@@ -6682,3 +6682,14 @@ linters/no findings**) and Q5 (coordinator maxima **32/11**). Review:
 Direction A remains active and no integration is selected. No full verifier or external CI is
 claimed. The accepted-result backup refresh and milestone push follow; no additional run is
 started while A is active. Reminder `r1463186` remains scheduled.
+
+## MC §3.2.2 B-result publication checkpoint — 2026-12-24T00:20:26Z
+
+The accepted-B safety bundle passed verification with **57 refs**, **17 prerequisites** and
+SHA-256 `4a3ed79fd6906a339916618e5ae16ef9762742d24d7f7f656373a43d89e7be87`, including
+Direction B at `7e7bd5e20d80f7594d52142c1744fc03675a58f9` and both required r2 branches.
+The milestone push of `91b313e7501b09e39dddf7872cb7a4d0890bf8d7` returned
+`service_error: github_unavailable: the platform's git did not finish in time`; direct post-push
+inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+No publication or blind retry is claimed. Direction A remains active, so no additional two-member
+run is started on the shared VM. Reminder `r1463186` remains scheduled.
