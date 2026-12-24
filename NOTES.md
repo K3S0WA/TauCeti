@@ -2,6 +2,44 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-24 (second note)
+
+1. **Two items of the first note of 2026-12-24 are still open** (17:15): `pr/accessibility-completeness-r3` (item 2)
+   and rules 22-24 in RULES.md (item 3). Do them after the verdict on MC §3.3.2, before or beside MC §3.3.3; the
+   branch is the next pull request. A full verifier needs 75 GB free and there are about 19 GB, so first delete
+   build outputs of worktrees whose results are accepted and backed up (sources and commits stay). If 75 GB cannot
+   be reached, make the branch with named build, lint and axiom check, and write in SUBMISSIONS.md that there is no
+   full receipt.
+2. **MC §3.2.6 (diagrams on a well-ordered set `T`): how to finish from Direction B (19f8f97619).** Proof in words,
+   not formalized; check it before use. Notation: `L_t X` is the colimit of `X s` over `s < t`; for `f : X ⟶ Y` the
+   relative latching map at `t` is `X_t ⊔_{L_t X} L_t Y ⟶ Y_t`. Cofibrations are the maps all of whose relative
+   latching maps are cofibrations; weak equivalences and fibrations are levelwise.
+   a. *One lifting lemma.* If the relative latching maps of `f` have the left lifting property against all `p_t`,
+      then `f` has it against `p` (induction on `t`). State it for every well-ordered set, the empty one included.
+   b. *Colimits without transfinite composition.* Suppose the relative latching maps of `f` are trivial
+      cofibrations. For a fibration `p : E ⟶ B` of `C`, a lift of `colim f` against `p` is, by `colim ⊣ const`, a lift
+      of `f` against `const p`, which exists by (a). So `colim f` is a trivial cofibration. The same with
+      cofibrations and trivial fibrations.
+   c. Apply (b) to the restriction of `f` to `{s | s < t}`, which has the same relative latching maps: `L_t f` is a
+      trivial cofibration. `f_t` is a pushout of `L_t f` followed by the relative latching map, so it is one too.
+   d. *Converse.* Let `f` be a cofibration and a levelwise weak equivalence. By strong induction the relative
+      latching maps at all `s < t` are trivial, so `L_t f` is a trivial cofibration by (b), so is its pushout
+      `X_t ⟶ X_t ⊔_{L_t X} L_t Y`, and two out of three makes the relative latching map at `t` trivial.
+      So trivial cofibrations = maps whose relative latching maps are trivial cofibrations.
+   e. *Factorization.* By recursion on `t`, factor `X_t ⊔_{L_t X} L_t E ⟶ Y_t` in `C` and call the middle object
+      `E_t`. With (a) and (d) this gives both factorizations and both lifting axioms. Limits, colimits, two out of
+      three and retracts are levelwise, except retracts of cofibrations: the relative latching map of a retract is a
+      retract of the relative latching map. Then `ModelCategory.mk'`.
+   f. *Cofibrant objects.* For `X` initial, `L_t X` and `X_t` are initial, so the relative latching map of
+      `∅ ⟶ Y` is `L_t Y ⟶ Y_t` up to isomorphism.
+   g. *Colimits of weak equivalences.* `const` preserves fibrations and trivial fibrations, so `colim ⊣ const` is a
+      Quillen adjunction, and Brown's lemma (a left Quillen functor preserves weak equivalences between cofibrant
+      objects) is the last claim. No separate induction.
+   Suggested order: (a), (b), (d) with statements fixed first, then (e), then the instance, then (f), (g). Take it
+   again after MC §3.3.3, §3.3.4 and §3.3.5.
+3. **Claim #7256** now also covers MC §3.3.5 and §3.3.4. Nobody else has them; TauCetiProject/TauCeti#66083 is about
+   simplicial sets only.
+
 ## 2026-12-24
 
 1. **pr/bifibrant-derivability-r2 is open** as TauCetiProject/TauCeti#68591 (MC §1.2.2). Do not change that branch.
