@@ -6746,3 +6746,17 @@ SHA-256 `6b52b08e113623ed5a00f6c4de71651866a06b44e8e0f47fd0efcc3195ddc4bd`, incl
 inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
 No publication or blind retry is claimed. AL §6.1.1 is launched next under the steering order.
 Reminder `r1470429` remains scheduled.
+
+## AL §6.1.1 launched — 2026-12-24T01:18:10Z
+
+Ultramath `smy0vgrsm` started on exact base `c444a7adfe2e54e33b086c00d3ec8a8e5a851e48` with two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+Direction A uses `verify-accessible-limit-theorem` on `pr/accessible-limit-theorem` for direct
+uniformization and assembly; Direction B uses `verify-accessible-limit-theorem-alt` on
+`al/accessible-limit-theorem` for an independent common-`(κ,λ)`/finite-family formulation. Both
+must cover the inserter, equifier, categorical pseudopullback and all six Layer-5 algebra/coalgebra
+families, with cardinal-free `IsAccessibleCategory`/`Functor.IsAccessible` conclusions and every
+projection/forgetful functor. Held AL §3.2.1–§3.2.2 are not dependencies. Preflight:
+`checks/next-al-6.1.1/PREFLIGHT.md` and `canonical-excerpt.md`. Allocation disk reading: **39 GiB
+free**. No accepted submissions yet. Records and a safety-bundle refresh follow. Reminder
+`r1475702` replaces `r1470429` and remains active.

@@ -4,6 +4,9 @@
   categorical pseudopullback, and all six Layer-5 categories of (co)algebras for accessible
   (co)pointed endofunctors and (co)monads are accessible, and that their projections and forgetful
   functors are accessible. (Pos, Cor. 9.2, p. 28; Makkai–Paré, Thm 5.1.6.)
+- **Base.** `c444a7adfe2e54e33b086c00d3ec8a8e5a851e48`, including integrated MC §3.2.2 and
+  all statement-checked AL prerequisites. Pins: Lean 4.38.0-rc2, Mathlib
+  `3b556f815b813d7d43e156c4ffc2c07abb413ce0`. Allocation disk reading: 39 GiB free.
 - **Full scope.** Ordinary inserter and projection; ordinary equifier and inclusion; the actual
   `CategoricalPullback` and both projections; endofunctor algebras and coalgebras; pointed-endofunctor
   algebras and copointed-endofunctor coalgebras; monad algebras and comonad coalgebras; and all six
