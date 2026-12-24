@@ -6867,3 +6867,16 @@ records coordinator launch issues. No full verifier or external CI is claimed.
 All dependent rows were recomputed: MC §3.2.4 is ready; MC §3.2.7 waits on §3.2.4–§3.2.5;
 MC §3.3.2 waits on §2.1.3 and §3.2.4; MC §3.3.3 waits only on §3.2.4. The solved-result backup
 refresh and milestone push precede the MC §3.2.4 launch. Reminder `r1481805` remains active.
+
+## MC §3.2.3 publication checkpoint — 2026-12-24T03:59:21Z
+
+The solved-result bundle passed verification with **61 refs**, **17 prerequisites** and SHA-256
+`2d09ae1a3de9a8dbeb54b643e40d224b87fd0b6ff016855bd2e5c67cdf6923da`, including A
+`dd7af077b2fdef1c556992f21bfa81728a7356d2`, B
+`707779ef6f8321db7948efac2c3178831618268f`, integration
+`043cf55ef7bac57a0f2085a92a3a98a31e0ce72d` and both required r2 branches. The milestone push of
+`55222ab100a6320be5e3e165ab8729c43aa788cd` returned
+`service_error: github_unavailable: the platform's git did not finish in time`; direct post-push
+inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+No publication or blind retry is claimed. MC §3.2.4 is launched next. Reminder `r1481805`
+remains scheduled.
