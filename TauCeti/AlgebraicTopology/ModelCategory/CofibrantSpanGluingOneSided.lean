@@ -82,6 +82,7 @@ lemma weakEquivalence_spanResolutionToPushout [ModelCategory C] (S : WalkingSpan
     (weakEquivalence_span_iff _).1 inferInstance j
   have hi : WeakEquivalence ((diagramIsoSpan S).hom.app j) :=
     (weakEquivalence_iff _).2 ((weakEquivalences C).of_isIso _)
+  -- Expose the two components of the standard resolution map.
   change WeakEquivalence ((CofibrantObject.HoCat.pResolutionObj S).app j ≫
     (diagramIsoSpan S).hom.app j)
   rw [weakEquivalence_iff] at hp hi ⊢
@@ -115,6 +116,7 @@ lemma colimitι_spanResolutionPushoutMap [ModelCategory C] (S : WalkingSpan ⥤ 
   with_unfolding_all
     change colimit.ι _ j ≫ colimit.desc _ _ = _
     rw [colimit.ι_desc]
+    -- Precomposition acts by composition on each cocone leg.
     change (spanResolutionToPushout S).app j ≫
       (cocone (pushoutSquare S)).ι.app j = _
     rw [spanResolutionToPushout_app]
