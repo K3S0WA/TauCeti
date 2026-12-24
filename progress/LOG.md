@@ -7519,3 +7519,18 @@ review: `checks/mc-3.3.4-integrated-review.md`. `smy1vhj7g` ended solved with tw
 B is preserved as an independent alternative and is not stacked. No full verifier, external CI,
 push or PR is claimed. MC §3.3.5 is next, followed by the scheduled §3.2.6 resume. Disk is **16 GiB
 free**. Refresh the backup before reusing the accepted worktrees.
+
+## MC §3.3.4 solved-result backup and §3.3.5 launch refresh — 2026-12-24T19:27:47Z
+
+The solved-result bundle passes `git bundle verify`, emits **14 refs** with **16 prerequisites** and
+two upstream-only positive refs, is **6,826,066 bytes**, and has SHA-256
+`73165fe4197df7d35bf94af162f5d358cdb12232e5c003bb6d705e5f81fac71e`. It includes A
+`62156e1612`, B `43a51bbf00`, integrated A `99d97c8099` in `programme` history, and `programme` at
+`14d92c93c3`. Verification: `checks/mc-3.3.4-solved-backup-refresh.log`; manifest:
+`backup/tauceti-unpushed.txt`. Accepted worktrees may now be reused sequentially.
+
+Refreshed roadmap to `721a307d2d76e4b95b1e4b4f0e49d4be730de5fa`, with no target-file diff from
+`51b99d60fd`; upstream TauCeti remains `4cab27443e`. Exact open-target PR search again returned
+zero, and only #7256 matches the Intention search. Updated `checks/next-mc-3.3.5/PREFLIGHT.md`,
+`canonical-excerpt.md`, `AUDIT.md` and raw API files. #66083 remains merged, simplicial-set-specific
+and no dependency. The shared two-member slot is free; no new run has been started in this section.

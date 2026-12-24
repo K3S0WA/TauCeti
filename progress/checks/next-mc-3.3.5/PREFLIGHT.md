@@ -32,15 +32,16 @@
 - **Base.** Record the exact post-§3.3.4 `programme` head in the launch log and task. Pins remain
   Lean 4.38.0-rc2 and Mathlib `3b556f815b813d7d43e156c4ffc2c07abb413ce0`; read the checkout's
   `lean-toolchain` before building.
-- **Readiness audit.** Canonical roadmap `51b99d60fd15fae0e158b22d55da50fce828d2f7` preserves the
+- **Readiness audit.** Canonical roadmap `721a307d2d76e4b95b1e4b4f0e49d4be730de5fa` preserves the
   statement, canonical route and Needs. Upstream TauCeti `4cab27443e99d25fbc06aed4485251807c6ffd71`
   has no `ModelCategory/CofibrantSpanGluing.lean` or `FibrantCospanGluing.lean`. Exact open PR
   search is zero. #66083 was merged at 2026-12-24T18:08:24Z; its 16 files contain no ModelCategory
   path and its body expressly disclaims the general model-category §3.3.2/§3.3.5 results. It is
   neither a collision nor a dependency. Live #7256 covers the target. See `AUDIT.md` and `api/`.
-- **Launch constraint.** Do not start while `smy1vhj7g` still needs the shared slot. After §3.3.4
-  is accepted and backed up, reuse its two worktrees sequentially with exactly two
-  `moonshotai/kimi-k3.1-pro` members, 400 steps each and 720 minutes.
+- **Launch constraint.** `smy1vhj7g` ended solved with both directions accepted and both heads
+  backed up. Reuse its two worktrees sequentially with exactly two `moonshotai/kimi-k3.1-pro`
+  members, 400 steps each and 720 minutes. The 2026-12-24T19:22Z launch refresh again returned zero
+  exact open-target PRs and only this programme's #7256 Intention.
 - **Checks.** Exact hashes and clean TauCeti-only diff; named builds; all warning-fatal source
   replays; actual `long_lines.py`; exact-base lint; native LocalAxioms; ordinary-import principal
   signatures/axioms limited to propext, Classical.choice and Quot.sound; focused `isModule`;

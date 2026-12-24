@@ -1,4 +1,4 @@
-Canonical source: TauCetiRoadmap origin/main 51b99d60fd15fae0e158b22d55da50fce828d2f7,
+Canonical source: TauCetiRoadmap origin/main 721a307d2d76e4b95b1e4b4f0e49d4be730de5fa,
 TauCetiRoadmap/ModelCategoryTheory/ModelCategories/README.md lines 443–454.
 
 **3.3.5.** Prove the gluing lemma: a map of spans of cofibrant objects whose legs toward one side are

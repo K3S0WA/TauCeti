@@ -2,7 +2,7 @@
 
 ## Canonical statement and local dependencies
 
-- Fetched TauCetiRoadmap `origin/main` is `51b99d60fd15fae0e158b22d55da50fce828d2f7`; its
+- Fetched TauCetiRoadmap `origin/main` is `721a307d2d76e4b95b1e4b4f0e49d4be730de5fa`; its
   statement, canonical two-homotopy-cocartesian-square route and Needs are unchanged.
 - Fetched TauCeti `tauceti/main` is `4cab27443e99d25fbc06aed4485251807c6ffd71`; it has no
   `ModelCategory/CofibrantSpanGluing.lean` or `ModelCategory/FibrantCospanGluing.lean`.
@@ -24,3 +24,14 @@ Raw public API responses are in `api/`; searches have `incomplete_results=false`
 
 This is a bounded audit, not CI or reviewer approval. Do not start until `smy1vhj7g` has finished
 and its accepted heads are backed up; refresh upstream and PR state again at launch.
+
+## Launch refresh — 2026-12-24T19:27:47Z
+
+- `smy1vhj7g` ended solved with two accepted proofs; A is integrated and both heads are backed up.
+- Roadmap `origin/main` is now `721a307d2d76e4b95b1e4b4f0e49d4be730de5fa`; there is no diff in
+  `ModelCategories/README.md` from `51b99d60fd`, so the target statement, route and Needs are
+  unchanged. TauCeti `tauceti/main` remains `4cab27443e99d25fbc06aed4485251807c6ffd71`.
+- The exact open PR search again returned **0**, and the Intention search returned only #7256,
+  open and assigned to `K3S0WA`. Raw responses were replaced after validation in `api/`.
+- #66083 remains a merged simplicial-set specialization with zero ModelCategory paths and an
+  explicit disclaimer of the general result. It is not a dependency.
