@@ -42,7 +42,7 @@ open HorizontalRectangle
 variable {D : Type uD} [Category.{vD} D] {DJ : Type uDJ} [Category.{vDJ} DJ]
 
 /-- The intermediate span which has received the left resolution component. -/
-private noncomputable abbrev twoCofibrantIntermediateSpan [ModelCategory C]
+private noncomputable abbrev twoCofibrantIntermediateSpan
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     WalkingSpan ⥤ C :=
   Limits.span (τ.app WalkingSpan.zero ≫ S.hom.left) (F.map WalkingSpan.Hom.snd)
@@ -366,15 +366,15 @@ private lemma weakEquivalence_pushoutSquareMap_of_isPushout [ModelCategory C] [I
   rw [weakEquivalence_iff] at h₁ h₂ ⊢
   exact (weakEquivalences C).comp_mem _ _ h₁ h₂
 
-/-- A pushout square whose two span maps are cofibrations is homotopy cocartesian. -/
-private theorem isHomotopyCocartesian_of_two_cofibrations
+/-- Auxiliary localized characterization of an actual pushout with a cofibration leg. -/
+private theorem isHomotopyCocartesian_of_isLeftProper_auxiliary
     [ModelCategory C] [IsLeftProper C] [HasColimitsOfShape WalkingSpan C]
     (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
     (LJ : (WalkingSpan ⥤ C) ⥤ DJ)
     [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpan)]
     {S : CommutativeSquare C}
     (hS : IsPushout S.left.hom S.hom.left S.hom.right S.right.hom)
-    [Cofibration S.left.hom] [Cofibration S.hom.left] :
+    [Cofibration S.hom.left] :
     IsHomotopyCocartesian (weakEquivalences C) L LJ S := by
   let F := CofibrantObject.HoCat.resolutionObj (span S)
   let τ := CofibrantObject.HoCat.pResolutionObj (span S)
@@ -537,16 +537,12 @@ theorem isHomotopyCocartesian_of_isPushout_of_isLeftProper
     IsHomotopyCocartesian (weakEquivalences C) L LJ
       (Square.toArrowArrowFunctor'.obj sq) := by
   let R := leftProperFactorizationRectangle h
-  let _ : Cofibration (leftSquare R).left.hom := by
-    -- The top map of the left factorization square is the cofibration factor.
-    change Cofibration (leftProperFactorizationData sq.f₁₂).i
-    exact (cofibration_iff _).2 (leftProperFactorizationData sq.f₁₂).hi
   let _ : Cofibration (leftSquare R).hom.left := by
     -- The left vertical map of the factorization rectangle is the designated cofibration.
     change Cofibration sq.f₁₃
     infer_instance
   have hL : IsHomotopyCocartesian (weakEquivalences C) L LJ (leftSquare R) :=
-    isHomotopyCocartesian_of_two_cofibrations L LJ
+    isHomotopyCocartesian_of_isLeftProper_auxiliary L LJ
       (leftProperFactorizationRectangle_left h)
   have hc := (isHomotopyCocartesian_leftProperFactorization_of_left L LJ h hL).2
   exact (isHomotopyCocartesian_iff_of_weakEquivalence L LJ
