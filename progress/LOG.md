@@ -7621,3 +7621,13 @@ The exact-target PR search returned zero; #66336 is unrelated abelian/homologica
 covers the target. Both preserved worktrees are clean at the shared WIP with existing packages and
 configuration; no new source checkout, setup or full verifier was used. Allocation disk reading:
 **16 GiB free**. Refresh the launch backup and keep the two-hour reminder active.
+
+## MC §3.2.6 resume backup refresh — 2026-12-24T20:43:48Z
+
+The resume bundle passes `git bundle verify`, emits **18 refs** with **16 prerequisites** and two
+upstream-only positive refs, is **6,884,849 bytes**, and has SHA-256
+`cbc6a0ebcf4a5de1f639c017781d924077a8908f95e3c5df8b156719d31ec52b`. It includes both accepted
+§3.3.5 proofs, integrated A, r3, the original §3.2.6 WIP heads, both resume branches at `19f8f97619`,
+and `programme` at `6336bf57bc` with the resume record. Verification:
+`checks/mc-3.2.6-resume-backup-refresh.log`; manifest: `backup/tauceti-unpushed.txt`. Disk is **16 GiB
+free**. No full verifier, push or PR was made. The reminder is renewed for `smy2136q9`.
