@@ -1639,3 +1639,10 @@ Updated: 2026-12-22T09:10:00Z
 290. **The MC §3.2.4 B coordinator replay began with a one-second invocation.** It was killed
     before the build; the sufficient foreground rerun passed every check. Kind: tooling/workflow.
     Rule 19: use a background job with no short timeout; this was not a proof failure.
+291. **Fifteen accidental default Ultramath allocations were made before MC §3.2.5.** Each used
+    8 members and 100 steps and was stopped unused (`smy14f3xg`, `smy14frau`, `smy14ganp`,
+    `smy14gxbj`, `smy14hgws`, `smy14hxie`, `smy14ifx7`, `smy14j1pa`, `smy14jkcu`,
+    `smy14k546`, `smy14kn7h`, `smy14l6ff`, `smy14lmgp`, `smy14m3xx`, `smy14mm00`). The intended
+    run was then started explicitly as `smy14n68b` with 2 members, 400 steps and 720 minutes.
+    Kind: tooling/workflow. Rule 19: verify `members`, `member_steps` and `minutes` in the
+    arguments before every `ultramath_start`; no candidate work was lost or duplicated.

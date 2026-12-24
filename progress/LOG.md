@@ -6952,3 +6952,17 @@ of `abc3e0a7534896c3df47f69f639a641c77ddfa31` returned
 post-push inspection still returns public `programme` at
 `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`. No publication or blind retry is claimed.
 MC §3.2.5 is launched next. Reminder `r1484325` remains scheduled.
+
+## MC §3.2.5 launched — 2026-12-24T05:35:29Z
+
+Ultramath `smy14n68b` started on exact base `c445fbb8cd809698f6d9f094f149227349b031c0` with two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+Direction A uses `verify-cofibrant-span-gluing` on `pr/cofibrant-span-gluing` for direct
+left-Quillen-colimit/Brown preservation; Direction B uses `verify-cofibrant-span-gluing-alt` on
+`al/cofibrant-span-gluing` for an independent projective-resolution/arrow proof. Both must prove
+the full two-sided cofibrant-span gluing lemma and its actual induced pushout morphism, not the
+later one-sided form or §3.2.4 pasting. Preflight: `checks/next-mc-3.2.5/PREFLIGHT.md` and
+`canonical-excerpt.md`. Allocation disk reading: **31 GiB free**. No accepted submissions yet.
+MISTAKES.md entry 291 records fifteen accidental default allocations, all stopped unused before
+the correct launch. Records and a safety-bundle refresh follow. Reminder `r1486778` replaces
+`r1484325` and remains active.
