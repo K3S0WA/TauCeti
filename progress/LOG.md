@@ -6733,3 +6733,16 @@ All dependent queue labels were recomputed: MC §3.2.3 is now ready; MC §3.2.4 
 waits on §3.2.7, §3.3.2 and §3.3.3. AL §6.1.1 is next under the current steering, with preflight
 at `checks/next-al-6.1.1/PREFLIGHT.md`. The accepted-result backup refresh and milestone push
 precede its launch. Reminder `r1470429` remains active.
+
+## MC §3.2.2 publication checkpoint — 2026-12-24T01:16:30Z
+
+The solved-result safety bundle passed verification with **57 refs**, **17 prerequisites** and
+SHA-256 `6b52b08e113623ed5a00f6c4de71651866a06b44e8e0f47fd0efcc3195ddc4bd`, including A
+`5e849e602535bc3f7df6d614cf9fb10aee5d00ef`, B
+`7e7bd5e20d80f7594d52142c1744fc03675a58f9`, integration
+`e3f82f66447adde615cf142024a6f2c68e3d5641` and both required r2 branches. The milestone push of
+`e43f6809c10de9613e47d9118aa2b8b4bcd3bb4f` returned
+`service_error: github_unavailable: the platform's git did not finish in time`; direct post-push
+inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+No publication or blind retry is claimed. AL §6.1.1 is launched next under the steering order.
+Reminder `r1470429` remains scheduled.
