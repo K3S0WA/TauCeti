@@ -48,13 +48,13 @@ private noncomputable abbrev twoCofibrantIntermediateSpan
   Limits.span (τ.app WalkingSpan.zero ≫ S.hom.left) (F.map WalkingSpan.Hom.snd)
 
 /-- The actual pushout square of the intermediate span. -/
-private noncomputable abbrev twoCofibrantIntermediateSquare [ModelCategory C]
+private noncomputable abbrev twoCofibrantIntermediateSquare [HasColimitsOfShape WalkingSpan C]
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     CommutativeSquare C :=
   pushoutSquare (twoCofibrantIntermediateSpan τ)
 
 /-- The identity at the centre and right, and the resolution map at the left. -/
-private noncomputable abbrev twoCofibrantIntermediateMap [ModelCategory C]
+private noncomputable abbrev twoCofibrantIntermediateMap
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     F ⟶ twoCofibrantIntermediateSpan τ :=
   spanHomMk (𝟙 _) (τ.app WalkingSpan.left) (𝟙 _)
@@ -63,7 +63,7 @@ private noncomputable abbrev twoCofibrantIntermediateMap [ModelCategory C]
     (by simp [twoCofibrantIntermediateSpan])
 
 /-- The remaining resolution map from the intermediate span to the input span. -/
-private noncomputable abbrev twoCofibrantTargetMap [ModelCategory C]
+private noncomputable abbrev twoCofibrantTargetMap
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     twoCofibrantIntermediateSpan τ ⟶ span S :=
   spanHomMk (τ.app WalkingSpan.zero) (𝟙 _) (τ.app WalkingSpan.right)
@@ -72,43 +72,43 @@ private noncomputable abbrev twoCofibrantTargetMap [ModelCategory C]
       τ.naturality WalkingSpan.Hom.snd)
 
 @[simp]
-private lemma twoCofibrantIntermediateMap_app_zero [ModelCategory C]
+private lemma twoCofibrantIntermediateMap_app_zero
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     (twoCofibrantIntermediateMap τ).app WalkingSpan.zero = 𝟙 _ := by
   with_unfolding_all rfl
 
 @[simp]
-private lemma twoCofibrantIntermediateMap_app_left [ModelCategory C]
+private lemma twoCofibrantIntermediateMap_app_left
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     (twoCofibrantIntermediateMap τ).app WalkingSpan.left = τ.app WalkingSpan.left := by
   with_unfolding_all rfl
 
 @[simp]
-private lemma twoCofibrantIntermediateMap_app_right [ModelCategory C]
+private lemma twoCofibrantIntermediateMap_app_right
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     (twoCofibrantIntermediateMap τ).app WalkingSpan.right = 𝟙 _ := by
   with_unfolding_all rfl
 
 @[simp]
-private lemma twoCofibrantTargetMap_app_zero [ModelCategory C]
+private lemma twoCofibrantTargetMap_app_zero
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     (twoCofibrantTargetMap τ).app WalkingSpan.zero = τ.app WalkingSpan.zero := by
   with_unfolding_all rfl
 
 @[simp]
-private lemma twoCofibrantTargetMap_app_left [ModelCategory C]
+private lemma twoCofibrantTargetMap_app_left
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     (twoCofibrantTargetMap τ).app WalkingSpan.left = 𝟙 _ := by
   with_unfolding_all rfl
 
 @[simp]
-private lemma twoCofibrantTargetMap_app_right [ModelCategory C]
+private lemma twoCofibrantTargetMap_app_right
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     (twoCofibrantTargetMap τ).app WalkingSpan.right = τ.app WalkingSpan.right := by
   with_unfolding_all rfl
 
 /-- The first square map between the two explicit pushouts. -/
-private noncomputable abbrev twoCofibrantIntermediateSquareMap [ModelCategory C]
+private noncomputable abbrev twoCofibrantIntermediateSquareMap [HasColimitsOfShape WalkingSpan C]
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     pushoutSquare F ⟶ twoCofibrantIntermediateSquare τ := by
   let σ := twoCofibrantIntermediateMap τ
@@ -128,7 +128,7 @@ private noncomputable abbrev twoCofibrantIntermediateSquareMap [ModelCategory C]
           WalkingSpan.right).symm)
 
 /-- The two resolution stages compose to the given map of spans. -/
-private lemma twoCofibrantIntermediateMap_comp_targetMap [ModelCategory C]
+private lemma twoCofibrantIntermediateMap_comp_targetMap
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     twoCofibrantIntermediateMap τ ≫ twoCofibrantTargetMap τ = τ := by
   apply NatTrans.ext
@@ -141,7 +141,7 @@ private lemma twoCofibrantIntermediateMap_comp_targetMap [ModelCategory C]
       twoCofibrantTargetMap_app_right, Category.id_comp]
 
 @[reassoc]
-private lemma twoCofibrantIntermediateSquareMap_fac_right [ModelCategory C]
+private lemma twoCofibrantIntermediateSquareMap_fac_right [HasColimitsOfShape WalkingSpan C]
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     (pushoutSquare F).hom.right ≫ (twoCofibrantIntermediateSquareMap τ).right.right =
       (twoCofibrantIntermediateMap τ).app WalkingSpan.right ≫
@@ -150,7 +150,7 @@ private lemma twoCofibrantIntermediateSquareMap_fac_right [ModelCategory C]
     k.right) (twoCofibrantIntermediateSquareMap τ).w).symm
 
 @[reassoc]
-private lemma twoCofibrantIntermediateSquareMap_fac_bottom [ModelCategory C]
+private lemma twoCofibrantIntermediateSquareMap_fac_bottom [HasColimitsOfShape WalkingSpan C]
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     (pushoutSquare F).right.hom ≫ (twoCofibrantIntermediateSquareMap τ).right.right =
       (twoCofibrantIntermediateMap τ).app WalkingSpan.left ≫
@@ -195,7 +195,7 @@ private lemma weakEquivalence_twoCofibrantIntermediateMap [ModelCategory C] [IsL
     ((Projective.weakEquivalence_span_iff τ).1 hτ WalkingSpan.left)
 
 /-- The map comparing the auxiliary pushout with the input square's upper-right corner. -/
-private noncomputable abbrev twoCofibrantAuxiliaryMap [ModelCategory C]
+private noncomputable abbrev twoCofibrantAuxiliaryMap [HasColimitsOfShape WalkingSpan C]
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     pushout (τ.app WalkingSpan.zero) (F.map WalkingSpan.Hom.snd) ⟶ S.left.right :=
   (IsPushout.of_hasPushout (τ.app WalkingSpan.zero)
@@ -203,7 +203,7 @@ private noncomputable abbrev twoCofibrantAuxiliaryMap [ModelCategory C]
       (τ.naturality WalkingSpan.Hom.snd).symm
 
 /-- The lift from the auxiliary pushout to the intermediate actual pushout. -/
-private noncomputable abbrev twoCofibrantIntermediateLift [ModelCategory C]
+private noncomputable abbrev twoCofibrantIntermediateLift [HasColimitsOfShape WalkingSpan C]
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     pushout (τ.app WalkingSpan.zero) (F.map WalkingSpan.Hom.snd) ⟶
       (twoCofibrantIntermediateSquare τ).right.right :=
@@ -236,7 +236,7 @@ private lemma weakEquivalence_twoCofibrantAuxiliaryMap [ModelCategory C] [IsLeft
     ((Projective.weakEquivalence_span_iff τ).1 hτ WalkingSpan.right)
 
 /-- Actual pushout pasting exhibits the intermediate lift as a pushout of the cofibration. -/
-private lemma isPushout_twoCofibrantIntermediateLift [ModelCategory C]
+private lemma isPushout_twoCofibrantIntermediateLift [HasColimitsOfShape WalkingSpan C]
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     IsPushout S.hom.left
       (pushout.inl (τ.app WalkingSpan.zero) (F.map WalkingSpan.Hom.snd))
@@ -317,7 +317,7 @@ private lemma weakEquivalence_twoCofibrantTargetMap [ModelCategory C] [IsLeftPro
   exact IsLeftProper.weakEquivalence_of_isPushout hlast.flip
 
 /-- The terminal component of the resolution is the composite of its two stages. -/
-private lemma pushoutSquareMap_eq_twoCofibrantStages [ModelCategory C]
+private lemma pushoutSquareMap_eq_twoCofibrantStages [HasColimitsOfShape WalkingSpan C]
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     (pushoutSquareMap τ).right.right =
       (twoCofibrantIntermediateSquareMap τ).right.right ≫
