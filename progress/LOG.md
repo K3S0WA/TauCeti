@@ -7631,3 +7631,15 @@ upstream-only positive refs, is **6,884,849 bytes**, and has SHA-256
 and `programme` at `6336bf57bc` with the resume record. Verification:
 `checks/mc-3.2.6-resume-backup-refresh.log`; manifest: `backup/tauceti-unpushed.txt`. Disk is **16 GiB
 free**. No full verifier, push or PR was made. The reminder is renewed for `smy2136q9`.
+
+## MC §3.2.6 Direction A accepted — 2026-12-24T22:29:02Z
+
+Accepted Direction A `e877537175ab15527b889f98348b633c8f1662e6` as a complete vertical slice,
+not another helper draft. It constructs `ModelCategory.wellOrder` for every nonempty small well
+order, both WFS classes, actual relative-latching (trivial) cofibrations, canonical-latching
+cofibrant objects, recursive factorization and final Brown colimit invariance. Coordinator replay
+passed the **2,364-job --wfail** build, all seven replays, **14** allowlisted axiom reports,
+independent concrete Fin 2 and empty-order consumers, native LocalAxioms **306/0**, focused
+isModule 7/7, exact-base lint **305 declarations/13 linters/no findings**, and spans max **47**.
+Review: `checks/mc-3.2.6-a-coordinator-review.md`. Direction B remains active; no integration is
+selected and no full verifier, external CI, push or PR is claimed. Refresh the backup with A.
