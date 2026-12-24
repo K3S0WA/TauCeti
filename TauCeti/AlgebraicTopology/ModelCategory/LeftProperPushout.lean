@@ -46,6 +46,15 @@ noncomputable abbrev leftProperIntermediateSquare [ModelCategory C]
     CommutativeSquare C :=
   pushoutSquare (leftProperIntermediateSpan τ)
 
+/-- The intermediate square is an actual pushout with the standard orientation. -/
+lemma isPushout_leftProperIntermediateSquare [ModelCategory C]
+    {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
+    IsPushout (leftProperIntermediateSquare τ).left.hom
+      (leftProperIntermediateSquare τ).hom.left (leftProperIntermediateSquare τ).hom.right
+      (leftProperIntermediateSquare τ).right.hom :=
+  (IsPushout.of_isColimit_cocone
+    (colimit.isColimit (leftProperIntermediateSpan τ))).flip
+
 /-- The identity at the centre and right, and the resolution map at the left. -/
 noncomputable abbrev leftProperIntermediateMap
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
@@ -153,7 +162,7 @@ lemma leftProperIntermediateSquareMap_fac_bottom [ModelCategory C]
 /- The explicit noncomputable pushout abbreviations need full unfolding in the following
 componentwise pasting calculations. -/
 /-- Left properness proves the first terminal comparison for a projectively cofibrant span. -/
-lemma weakEquivalence_leftProperIntermediateMap [ModelCategory C] [IsLeftProper C]
+lemma weakEquivalence_leftProperIntermediateSquareMap_right_right [ModelCategory C] [IsLeftProper C]
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (hF : IsCofibrant F)
     (τ : F ⟶ span S) (hτ : WeakEquivalence τ) :
     WeakEquivalence (leftProperIntermediateSquareMap τ).right.right := by
@@ -162,8 +171,7 @@ lemma weakEquivalence_leftProperIntermediateMap [ModelCategory C] [IsLeftProper 
   let φ := leftProperIntermediateSquareMap τ
   have hP := isCofibrantPushout_pushoutSquare hF
   have hT : IsPushout T.left.hom T.hom.left T.hom.right T.right.hom :=
-    (IsPushout.of_isColimit_cocone
-      (colimit.isColimit (leftProperIntermediateSpan τ))).flip
+    isPushout_leftProperIntermediateSquare τ
   have ho : IsPushout (F.map WalkingSpan.Hom.snd)
       (F.map WalkingSpan.Hom.fst ≫ σ.app WalkingSpan.left)
       ((pushoutSquare F).hom.right ≫ φ.right.right) T.right.hom := by
@@ -202,8 +210,7 @@ noncomputable abbrev leftProperIntermediateLift [ModelCategory C]
       (leftProperIntermediateSquare τ).right.right :=
   let T := leftProperIntermediateSquare τ
   have hT : IsPushout T.left.hom T.hom.left T.hom.right T.right.hom :=
-    (IsPushout.of_isColimit_cocone
-      (colimit.isColimit (leftProperIntermediateSpan τ))).flip
+    isPushout_leftProperIntermediateSquare τ
   (IsPushout.of_hasPushout (τ.app WalkingSpan.zero)
     (F.map WalkingSpan.Hom.snd)).desc (S.hom.left ≫ T.right.hom) T.hom.right
       ((Category.assoc _ _ _).symm.trans hT.w.symm)
@@ -236,8 +243,7 @@ lemma isPushout_leftProperIntermediateLift [ModelCategory C]
       (leftProperIntermediateSquare τ).right.hom (leftProperIntermediateLift τ) := by
   let T := leftProperIntermediateSquare τ
   have hT : IsPushout T.left.hom T.hom.left T.hom.right T.right.hom :=
-    (IsPushout.of_isColimit_cocone
-      (colimit.isColimit (leftProperIntermediateSpan τ))).flip
+    isPushout_leftProperIntermediateSquare τ
   let hE := IsPushout.of_hasPushout (τ.app WalkingSpan.zero) (F.map WalkingSpan.Hom.snd)
   have hj₀ : pushout.inl (τ.app WalkingSpan.zero) (F.map WalkingSpan.Hom.snd) ≫
       leftProperIntermediateLift τ = S.hom.left ≫ T.right.hom := hE.inl_desc _ _ _
@@ -260,7 +266,7 @@ lemma cofibration_leftProperIntermediateLift [ModelCategory C]
       ((cofibration_iff _).1 (show Cofibration S.hom.left from inferInstance)))
 
 /-- Left properness and actual pushout pasting prove the second terminal comparison. -/
-lemma weakEquivalence_leftProperTargetMap [ModelCategory C] [IsLeftProper C]
+lemma weakEquivalence_leftProperTargetSquareMap_right_right [ModelCategory C] [IsLeftProper C]
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (hF : IsCofibrant F)
     (τ : F ⟶ span S) (hτ : WeakEquivalence τ)
     (hS : IsPushout S.left.hom S.hom.left S.hom.right S.right.hom)
@@ -310,7 +316,7 @@ lemma weakEquivalence_leftProperTargetMap [ModelCategory C] [IsLeftProper C]
   exact IsLeftProper.weakEquivalence_of_isPushout hlast.flip
 
 /-- The terminal component of the resolution is the composite of its two stages. -/
-lemma pushoutSquareMap_eq_leftProperStages [ModelCategory C]
+lemma pushoutSquareMap_right_right_eq_leftProperStages [ModelCategory C]
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     (pushoutSquareMap τ).right.right =
       (leftProperIntermediateSquareMap τ).right.right ≫
@@ -353,9 +359,9 @@ lemma weakEquivalence_pushoutSquareMap_right_right_of_isPushout [ModelCategory C
     (hS : IsPushout S.left.hom S.hom.left S.hom.right S.right.hom)
     [Cofibration S.hom.left] :
     WeakEquivalence (pushoutSquareMap τ).right.right := by
-  have h₁ := weakEquivalence_leftProperIntermediateMap hF τ hτ
-  have h₂ := weakEquivalence_leftProperTargetMap hF τ hτ hS
-  rw [pushoutSquareMap_eq_leftProperStages]
+  have h₁ := weakEquivalence_leftProperIntermediateSquareMap_right_right hF τ hτ
+  have h₂ := weakEquivalence_leftProperTargetSquareMap_right_right hF τ hτ hS
+  rw [pushoutSquareMap_right_right_eq_leftProperStages]
   rw [weakEquivalence_iff] at h₁ h₂ ⊢
   exact (weakEquivalences C).comp_mem _ _ h₁ h₂
 
