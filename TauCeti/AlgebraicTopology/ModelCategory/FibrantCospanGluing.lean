@@ -77,7 +77,8 @@ theorem weakEquivalence_lim_map_of_fibrant [ModelCategory C]
     exact hτ
   let _ : WeakEquivalence τ := hτ'
   let _ : IsIso (LJ.map τ) :=
-    Localization.inverts LJ (weakEquivalences (WalkingSpanᵒᵖ ⥤ C)) τ (mem_weakEquivalences τ)
+    Localization.inverts LJ (weakEquivalences (WalkingSpanᵒᵖ ⥤ C)) τ
+      (mem_weakEquivalences τ)
   let _ : IsIso ((Quillen.derivedLimit L LJ Injective.weakEquivalences_cospan_def).map
     (LJ.map τ)) := inferInstance
   let _ : IsIso ((Quillen.derivedLimitUnit L LJ

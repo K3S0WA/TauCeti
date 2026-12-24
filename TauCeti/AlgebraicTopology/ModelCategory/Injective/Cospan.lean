@@ -35,12 +35,15 @@ def cospanEquivalence : (WalkingSpanᵒᵖ ⥤ C) ≌ (WalkingSpan ⥤ Cᵒᵖ)�
   (functorLeftOpEquivalence (J := WalkingSpan) (C := C)).symm
 
 instance categoryWithCofibrationsCospan : CategoryWithCofibrations (WalkingSpanᵒᵖ ⥤ C) where
-  cofibrations := (cofibrations ((WalkingSpan ⥤ Cᵒᵖ)ᵒᵖ)).inverseImage cospanEquivalence.functor
+  cofibrations :=
+    (cofibrations ((WalkingSpan ⥤ Cᵒᵖ)ᵒᵖ)).inverseImage cospanEquivalence.functor
 
 instance categoryWithFibrationsCospan : CategoryWithFibrations (WalkingSpanᵒᵖ ⥤ C) where
-  fibrations := (fibrations ((WalkingSpan ⥤ Cᵒᵖ)ᵒᵖ)).inverseImage cospanEquivalence.functor
+  fibrations :=
+    (fibrations ((WalkingSpan ⥤ Cᵒᵖ)ᵒᵖ)).inverseImage cospanEquivalence.functor
 
-instance categoryWithWeakEquivalencesCospan : CategoryWithWeakEquivalences (WalkingSpanᵒᵖ ⥤ C) where
+instance categoryWithWeakEquivalencesCospan :
+    CategoryWithWeakEquivalences (WalkingSpanᵒᵖ ⥤ C) where
   weakEquivalences :=
     (weakEquivalences ((WalkingSpan ⥤ Cᵒᵖ)ᵒᵖ)).inverseImage cospanEquivalence.functor
 
@@ -52,7 +55,8 @@ def ModelCategory.cospan : ModelCategory (WalkingSpanᵒᵖ ⥤ C) :=
 attribute [local instance] ModelCategory.cospan
 
 lemma weakEquivalences_cospan_def :
-    weakEquivalences (WalkingSpanᵒᵖ ⥤ C) = (weakEquivalences C).functorCategory WalkingSpanᵒᵖ := by
+    weakEquivalences (WalkingSpanᵒᵖ ⥤ C) =
+      (weakEquivalences C).functorCategory WalkingSpanᵒᵖ := by
   ext F G φ
   change (weakEquivalences (WalkingSpan ⥤ Cᵒᵖ)).op
     (cospanEquivalence.functor.map φ) ↔ _
@@ -131,7 +135,8 @@ lemma cofibration_cospan_iff {F G : WalkingSpanᵒᵖ ⥤ C} (φ : F ⟶ G) :
     simpa [cospanEquivalence, functorLeftOpEquivalence, diagramRightOp] using hj
 
 /-- The constant-cospan functor is left Quillen for the injective model structure. -/
-lemma constIsLeftQuillen : IsLeftQuillen (Functor.const WalkingSpanᵒᵖ : C ⥤ (WalkingSpanᵒᵖ ⥤ C)) := by
+lemma constIsLeftQuillen :
+    IsLeftQuillen (Functor.const WalkingSpanᵒᵖ : C ⥤ (WalkingSpanᵒᵖ ⥤ C)) := by
   apply IsLeftQuillen.of
   · intro X Y f hf
     rw [← cofibration_iff, cofibration_cospan_iff]

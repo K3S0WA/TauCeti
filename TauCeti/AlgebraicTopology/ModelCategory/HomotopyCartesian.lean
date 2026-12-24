@@ -38,6 +38,36 @@ variable {C : Type u} [Category.{v} C]
 abbrev cospan (S : CommutativeSquare C) : WalkingSpanᵒᵖ ⥤ C :=
   (span (op S)).leftOp
 
+@[simp]
+lemma cospan_obj_zero (S : CommutativeSquare C) :
+    (cospan S).obj (Opposite.op WalkingSpan.zero) = S.right.right := by
+  cases S
+  rfl
+
+@[simp]
+lemma cospan_obj_left (S : CommutativeSquare C) :
+    (cospan S).obj (Opposite.op WalkingSpan.left) = S.right.left := by
+  cases S
+  rfl
+
+@[simp]
+lemma cospan_obj_right (S : CommutativeSquare C) :
+    (cospan S).obj (Opposite.op WalkingSpan.right) = S.left.right := by
+  cases S
+  rfl
+
+@[simp]
+lemma cospan_map_op_fst (S : CommutativeSquare C) :
+    (cospan S).map (Quiver.Hom.op WalkingSpan.Hom.fst) = S.right.hom := by
+  cases S
+  rfl
+
+@[simp]
+lemma cospan_map_op_snd (S : CommutativeSquare C) :
+    (cospan S).map (Quiver.Hom.op WalkingSpan.Hom.snd) = S.hom.right := by
+  cases S
+  rfl
+
 /-- The actual cone of a commutative square on its noninitial cospan. -/
 abbrev pullbackCone (S : CommutativeSquare C) : Cone (cospan S) :=
   spanCone S
@@ -46,6 +76,12 @@ abbrev pullbackCone (S : CommutativeSquare C) : Cone (cospan S) :=
 def spanConePtIso (S : CommutativeSquare C) : (spanCone S).pt ≅ S.left.left := by
   cases S
   exact Iso.refl _
+
+@[simp]
+lemma spanConePtIso_inv (S : CommutativeSquare C) :
+    (spanConePtIso S).inv = 𝟙 S.left.left := by
+  cases S
+  rfl
 
 @[simp]
 lemma spanConePtIso_inv_comp_π_right (S : CommutativeSquare C) :
@@ -134,13 +170,15 @@ def opMap {S T : CommutativeSquare C} (φ : S ⟶ T) : op T ⟶ op S := by
       (Quiver.Hom.unop_inj (by
         simpa only [op, Square.op, Square.toArrowArrowFunctor', Square.fromArrowArrowFunctor',
           unop_comp, Quiver.Hom.unop_op, Arrow.comp_right, CategoryTheory.Arrow.mk_left,
-          CategoryTheory.Arrow.mk_right, CategoryTheory.Arrow.mk_hom, CategoryTheory.Arrow.homMk_left, CategoryTheory.Arrow.homMk_right] using
+          CategoryTheory.Arrow.mk_right, CategoryTheory.Arrow.mk_hom,
+          CategoryTheory.Arrow.homMk_left, CategoryTheory.Arrow.homMk_right] using
           (congrArg (fun k : S.left ⟶ T.right ↦ k.right) φ.w).symm)))
     (CategoryTheory.Arrow.homMk φ.right.left.op φ.left.left.op
       (Quiver.Hom.unop_inj (by
         simpa only [op, Square.op, Square.toArrowArrowFunctor', Square.fromArrowArrowFunctor',
           unop_comp, Quiver.Hom.unop_op, Arrow.comp_left, CategoryTheory.Arrow.mk_left,
-          CategoryTheory.Arrow.mk_right, CategoryTheory.Arrow.mk_hom, CategoryTheory.Arrow.homMk_left, CategoryTheory.Arrow.homMk_right] using
+          CategoryTheory.Arrow.mk_right, CategoryTheory.Arrow.mk_hom,
+          CategoryTheory.Arrow.homMk_left, CategoryTheory.Arrow.homMk_right] using
           (congrArg (fun k : S.left ⟶ T.right ↦ k.left) φ.w).symm))) ?_
   apply CategoryTheory.Arrow.hom_ext
   · apply Quiver.Hom.unop_inj
@@ -223,7 +261,7 @@ noncomputable abbrev pullbackSquare [HasColimitsOfShape WalkingSpan Cᵒᵖ]
         apply Quiver.Hom.op_inj
         simp }
 
-private lemma isFibrant_of_iso [ModelCategory C] {X Y : C} (e : X ≅ Y)
+lemma isFibrant_of_iso [ModelCategory C] {X Y : C} (e : X ≅ Y)
     (hX : IsFibrant X) : IsFibrant Y := by
   rw [isFibrant_iff] at hX ⊢
   let _ : Fibration (terminal.from X) := hX
@@ -316,25 +354,25 @@ theorem isHomotopyCartesian_iff_pullbackSquareMap [ModelCategory C]
   exact Quillen.isHomotopyLimitCone_iff_weakEquivalence_limit_lift_postcompose
     L LJ Injective.weakEquivalences_cospan_def τ hτ hF (spanCone S)
 
-private noncomputable abbrev standardCospanResolution [ModelCategory C]
+noncomputable abbrev standardCospanResolution [ModelCategory C]
     (S : CommutativeSquare C) : WalkingSpan ⥤ Cᵒᵖ := by
   let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) := Injective.ModelCategory.cospan
   let R : WalkingSpanᵒᵖ ⥤ C := FibrantObject.HoCat.resolutionObj (cospan S)
   exact R.rightOp
 
-private noncomputable abbrev standardCospanResolutionMap [ModelCategory C]
+noncomputable abbrev standardCospanResolutionMap [ModelCategory C]
     (S : CommutativeSquare C) : cospan S ⟶ (standardCospanResolution S).leftOp := by
   let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) := Injective.ModelCategory.cospan
   let R : WalkingSpanᵒᵖ ⥤ C := FibrantObject.HoCat.resolutionObj (cospan S)
   exact FibrantObject.HoCat.iResolutionObj (cospan S) ≫ (Functor.rightOpLeftOpIso R).inv
 
-private lemma weakEquivalence_standardCospanResolutionMap [ModelCategory C]
+lemma weakEquivalence_standardCospanResolutionMap [ModelCategory C]
     (S : CommutativeSquare C) : WeakEquivalence (standardCospanResolutionMap S) := by
   let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) := Injective.ModelCategory.cospan
   dsimp [standardCospanResolutionMap]
   infer_instance
 
-private lemma weakEquivalence_standardCospanResolutionMap_app [ModelCategory C]
+lemma weakEquivalence_standardCospanResolutionMap_app [ModelCategory C]
     (S : CommutativeSquare C) (j : WalkingSpanᵒᵖ) :
     WeakEquivalence ((standardCospanResolutionMap S).app j) := by
   let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) := Injective.ModelCategory.cospan
