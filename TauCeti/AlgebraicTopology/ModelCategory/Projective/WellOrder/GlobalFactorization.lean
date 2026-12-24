@@ -30,20 +30,67 @@ noncomputable section
 
 variable {J : Type w} [LinearOrder J] {C : Type u} [Category.{v} C]
 
+/-- The object of the colimit-extended diagram at an index of `WithTop J`. -/
+@[implicit_reducible]
+def withTopObj (X : J ⥤ C) [HasColimit X] : WithTop J → C :=
+  WithTop.recTopCoe (colimit X) X.obj
+
+/-- A map of the colimit-extended diagram between two indices of `WithTop J`. -/
+@[implicit_reducible]
+def withTopDiagramMap (X : J ⥤ C) [HasColimit X] {i j : WithTop J} (f : i ⟶ j) :
+    withTopObj X i ⟶ withTopObj X j := by
+  induction i using WithTop.recTopCoe with
+  | top =>
+    induction j using WithTop.recTopCoe with
+    | top => exact 𝟙 _
+    | coe j => exact (not_le_of_gt (WithTop.coe_lt_top j) (leOfHom f)).elim
+  | coe i =>
+    induction j using WithTop.recTopCoe with
+    | top => exact colimit.ι X i
+    | coe j => exact X.map (homOfLE (WithTop.coe_le_coe.1 (leOfHom f)))
+
+/-- Composition of maps in the colimit-extended diagram. -/
+lemma withTopDiagramMap_comp (X : J ⥤ C) [HasColimit X] {i j k : WithTop J}
+    (f : i ⟶ j) (g : j ⟶ k) : withTopDiagramMap X (f ≫ g) =
+      withTopDiagramMap X f ≫ withTopDiagramMap X g := by
+  induction i using WithTop.recTopCoe with
+  | top =>
+    induction j using WithTop.recTopCoe with
+    | top =>
+      induction k using WithTop.recTopCoe with
+      | top =>
+        change 𝟙 _ = 𝟙 _ ≫ 𝟙 _
+        simp
+      | coe k => exact (not_le_of_gt (WithTop.coe_lt_top k) (leOfHom g)).elim
+    | coe j => exact (not_le_of_gt (WithTop.coe_lt_top j) (leOfHom f)).elim
+  | coe i =>
+    induction j using WithTop.recTopCoe with
+    | top =>
+      induction k using WithTop.recTopCoe with
+      | top =>
+        change colimit.ι X i = colimit.ι X i ≫ 𝟙 _
+        simp
+      | coe k => exact (not_le_of_gt (WithTop.coe_lt_top k) (leOfHom g)).elim
+    | coe j =>
+      induction k using WithTop.recTopCoe with
+      | top =>
+        -- The two maps to the new top are the cocone legs.
+        change colimit.ι X i = X.map (homOfLE (WithTop.coe_le_coe.1 (leOfHom f))) ≫
+          colimit.ι X j
+        exact (colimit.w X _).symm
+      | coe k =>
+        -- The coe/coe/coe branch is functoriality of the original diagram.
+        change X.map (homOfLE (WithTop.coe_le_coe.1 (leOfHom (f ≫ g)))) =
+          X.map (homOfLE (WithTop.coe_le_coe.1 (leOfHom f))) ≫
+            X.map (homOfLE (WithTop.coe_le_coe.1 (leOfHom g)))
+        rw [← X.map_comp]
+        congr 1
+
 /-- Extend a diagram to `WithTop J` by its colimit at the new top. -/
 @[implicit_reducible]
 def withTopDiagram (X : J ⥤ C) [HasColimit X] : WithTop J ⥤ C where
-  obj := WithTop.recTopCoe (colimit X) X.obj
-  map {i j} f := by
-    induction i using WithTop.recTopCoe with
-    | top =>
-      induction j using WithTop.recTopCoe with
-      | top => exact 𝟙 _
-      | coe j => exact (not_le_of_gt (WithTop.coe_lt_top j) (leOfHom f)).elim
-    | coe i =>
-      induction j using WithTop.recTopCoe with
-      | top => exact colimit.ι X i
-      | coe j => exact X.map (homOfLE (WithTop.coe_le_coe.1 (leOfHom f)))
+  obj := withTopObj X
+  map := withTopDiagramMap X
   map_id i := by
     induction i using WithTop.recTopCoe with
     | top => rfl
@@ -51,39 +98,7 @@ def withTopDiagram (X : J ⥤ C) [HasColimit X] : WithTop J ⥤ C where
       -- The coe/coe branch is the original diagram map.
       change X.map (homOfLE (le_refl i)) = 𝟙 _
       convert X.map_id i
-  map_comp {i j k} f g := by
-    induction i using WithTop.recTopCoe with
-    | top =>
-      induction j using WithTop.recTopCoe with
-      | top =>
-        induction k using WithTop.recTopCoe with
-        | top =>
-          change 𝟙 _ = 𝟙 _ ≫ 𝟙 _
-          simp
-        | coe k => exact (not_le_of_gt (WithTop.coe_lt_top k) (leOfHom g)).elim
-      | coe j => exact (not_le_of_gt (WithTop.coe_lt_top j) (leOfHom f)).elim
-    | coe i =>
-      induction j using WithTop.recTopCoe with
-      | top =>
-        induction k using WithTop.recTopCoe with
-        | top =>
-          change colimit.ι X i = colimit.ι X i ≫ 𝟙 _
-          simp
-        | coe k => exact (not_le_of_gt (WithTop.coe_lt_top k) (leOfHom g)).elim
-      | coe j =>
-        induction k using WithTop.recTopCoe with
-        | top =>
-          -- The two maps to the new top are the cocone legs.
-          change colimit.ι X i = X.map (homOfLE (WithTop.coe_le_coe.1 (leOfHom f))) ≫
-            colimit.ι X j
-          exact (colimit.w X _).symm
-        | coe k =>
-          -- The coe/coe/coe branch is functoriality of the original diagram.
-          change X.map (homOfLE (WithTop.coe_le_coe.1 (leOfHom (f ≫ g)))) =
-            X.map (homOfLE (WithTop.coe_le_coe.1 (leOfHom f))) ≫
-              X.map (homOfLE (WithTop.coe_le_coe.1 (leOfHom g)))
-          rw [← X.map_comp]
-          congr 1
+  map_comp f g := withTopDiagramMap_comp X f g
 
 /-- Extend a natural transformation by the induced map on colimits. -/
 @[implicit_reducible]
