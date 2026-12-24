@@ -32,7 +32,6 @@ variable {J : Type w} [LinearOrder J] {C : Type u} [Category.{v} C]
 abbrev subsetDiagram (X : J ⥤ C) (s : Set J) : s ⥤ C :=
   s.subtypeVal_monotone.functor ⋙ X
 
-@[simp]
 lemma subsetDiagram_map (X : J ⥤ C) (s : Set J) {a b : s} (f : a ⟶ b) :
     (subsetDiagram X s).map f = X.map (homOfLE (leOfHom f)) := by
   apply congrArg (fun q ↦ X.map q)
@@ -46,9 +45,13 @@ abbrev subsetMap {X Y : J ⥤ C} (φ : X ⟶ Y) (s : Set J) :
 /-- A two-stage factorization of a natural transformation on a subset. -/
 @[ext]
 structure FactorizationOn {X Y : J ⥤ C} (φ : X ⟶ Y) (s : Set J) where
+  /-- The intermediate diagram. -/
   Z : s ⥤ C
+  /-- The first factor. -/
   i : subsetDiagram X s ⟶ Z
+  /-- The second factor. -/
   p : Z ⟶ subsetDiagram Y s
+  /-- The composite of the two factors is `φ`. -/
   fac : i ≫ p = subsetMap φ s
 
 namespace FactorizationOn
@@ -156,7 +159,6 @@ noncomputable abbrev extendP (d : FactorizationOn φ (Set.Iio j))
     (hf : MapFactorizationData I J' (corner d)) :=
   fromLast d.p (newCocone d hf) hf.p (compatible_p d hf)
 
-@[simp]
 lemma extendI_app_of_lt (d : FactorizationOn φ (Set.Iio j))
     [HasColimit (restriction X j)] [HasColimit d.Z]
     [HasPushout (latchingMap X j) (colimMap d.i)]
@@ -165,7 +167,6 @@ lemma extendI_app_of_lt (d : FactorizationOn φ (Set.Iio j))
       (ofCoconeObjIso (newCocone d hf) s hs).inv :=
   toLast_app_of_lt _ _ _ _ _ _
 
-@[simp]
 lemma extendP_app_of_lt (d : FactorizationOn φ (Set.Iio j))
     [HasColimit (restriction X j)] [HasColimit d.Z]
     [HasPushout (latchingMap X j) (colimMap d.i)]
@@ -174,7 +175,6 @@ lemma extendP_app_of_lt (d : FactorizationOn φ (Set.Iio j))
       d.p.app ⟨s, hs⟩ :=
   fromLast_app_of_lt _ _ _ _ _ _
 
-@[simp]
 lemma extendI_app_top (d : FactorizationOn φ (Set.Iio j))
     [HasColimit (restriction X j)] [HasColimit d.Z]
     [HasPushout (latchingMap X j) (colimMap d.i)]
@@ -184,7 +184,6 @@ lemma extendI_app_top (d : FactorizationOn φ (Set.Iio j))
         (ofCoconeObjIsoPt (newCocone d hf)).inv :=
   toLast_app_top _ _ _ _
 
-@[simp]
 lemma extendP_app_top (d : FactorizationOn φ (Set.Iio j))
     [HasColimit (restriction X j)] [HasColimit d.Z]
     [HasPushout (latchingMap X j) (colimMap d.i)]

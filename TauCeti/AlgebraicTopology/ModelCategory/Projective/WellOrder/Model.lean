@@ -31,8 +31,11 @@ namespace HomotopicalAlgebra.Projective.WellOrder
 variable {J : Type w} [LinearOrder J] [WellFoundedLT J] [Nonempty J]
   {C : Type u} [Category.{v} C] [ModelCategory C] [HasColimitsOfSize.{w, w} C]
 
-local instance : OrderBot J := WellFoundedLT.toOrderBot J
-local instance : SuccOrder J := SuccOrder.ofLinearWellFoundedLT J
+/-- The least element of a nonempty well order. -/
+local instance orderBotWellFoundedLT : OrderBot J := WellFoundedLT.toOrderBot J
+
+/-- The successor structure determined by a well order. -/
+local instance succOrderLinearWellFoundedLT : SuccOrder J := SuccOrder.ofLinearWellFoundedLT J
 
 /-- Levelwise weak equivalences on a nonempty well order. -/
 instance categoryWithWeakEquivalencesWellOrder : CategoryWithWeakEquivalences (J ⥤ C) where

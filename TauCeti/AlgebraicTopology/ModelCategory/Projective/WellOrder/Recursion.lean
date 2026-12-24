@@ -247,15 +247,15 @@ def reindexSucc [SuccOrder J] {j : J} (hj : ¬IsMax j)
     exact congr_app d.fac_right ((iicIioSuccEquiv hj).symm k)
 
 /-- The base partial lift at the least stage. -/
-noncomputable def initial [OrderBot J] [HasColimitsOfSize.{w, w} C] [HasPushouts C]
+noncomputable def initial [OrderBot J] [HasColimitsOfSize.{w, w} C]
     (hφ : Relative I φ)
     (hlift : HasLiftingProperty (hφ (⊥ : J)).choose.corner (π.app (⊥ : J))) :
     LiftOn φ π a b sq (Set.Iic (⊥ : J)) :=
   empty.extend (hφ (⊥ : J)).choose hlift
 
 /-- Successor and limit data for constructing a lift by transfinite recursion. -/
-noncomputable def inductionData [OrderBot J] [SuccOrder J] [WellFoundedLT J]
-    [HasColimitsOfSize.{w, w} C] [HasPushouts C]
+noncomputable def inductionData [SuccOrder J]
+    [HasColimitsOfSize.{w, w} C]
     (hφ : Relative I φ)
     (hlift : ∀ {A B X' Y' : C} (i : A ⟶ B) (p : X' ⟶ Y'),
       I i → K p → HasLiftingProperty i p)
@@ -286,7 +286,7 @@ noncomputable def inductionData [OrderBot J] [SuccOrder J] [WellFoundedLT J]
 /-- A relative-latching map on a nonempty well order has the left lifting property against
 every levelwise map. -/
 lemma hasLiftingProperty_of_relative_nonempty [OrderBot J] [SuccOrder J] [WellFoundedLT J]
-    [HasColimitsOfSize.{w, w} C] [HasPushouts C]
+    [HasColimitsOfSize.{w, w} C]
     (hφ : Relative I φ)
     (hlift : ∀ {A B X' Y' : C} (i : A ⟶ B) (p : X' ⟶ Y'),
       I i → K p → HasLiftingProperty i p)
@@ -305,7 +305,7 @@ lemma hasLiftingProperty_of_relative_nonempty [OrderBot J] [SuccOrder J] [WellFo
 /-- A relative-latching map has the left lifting property against every levelwise map.
 The well order may be empty. -/
 lemma hasLiftingProperty_of_relative [WellFoundedLT J]
-    [HasColimitsOfSize.{w, w} C] [HasPushouts C]
+    [HasColimitsOfSize.{w, w} C]
     (hφ : Relative I φ)
     (hlift : ∀ {A B X' Y' : C} (i : A ⟶ B) (p : X' ⟶ Y'),
       I i → K p → HasLiftingProperty i p)

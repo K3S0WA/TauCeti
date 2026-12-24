@@ -39,7 +39,6 @@ noncomputable abbrev initialSegIioIso (f : K ≤i J) (k : K) : Set.Iio k ≃o Se
     (f.exists_eq_iff_rel.1 b.property)).1
   map_rel_iff' {_a _b} := f.le_iff_le
 
-@[simp]
 lemma restriction_initialSegIioIso_obj (f : K ≤i J) (S : J ⥤ C) (k : K)
     (a : Set.Iio k) :
     (restriction S (f k)).obj ((initialSegIioIso f k).equivalence.functor.obj a) =
@@ -117,7 +116,7 @@ lemma relative_whisker_initialSeg [HasColimitsOfSize.{w, w} C]
 
 /-- The LLP of a relative map against a levelwise class passes to its restricted colimit. -/
 lemma colimMap_mem_of_relative [WellFoundedLT K]
-    [HasColimitsOfSize.{w, w} C] [HasPushouts C]
+    [HasColimitsOfSize.{w, w} C]
     (I K' : MorphismProperty C) {S T : K ⥤ C} (φ : S ⟶ T)
     (hφ : Relative I φ) (hI : I = K'.llp) : I (colimMap φ) := by
   have hlift : ∀ {A B X' Y' : C} (i : A ⟶ B) (p : X' ⟶ Y'),
