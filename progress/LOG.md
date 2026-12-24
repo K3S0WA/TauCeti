@@ -7534,3 +7534,21 @@ Refreshed roadmap to `721a307d2d76e4b95b1e4b4f0e49d4be730de5fa`, with no target-
 zero, and only #7256 matches the Intention search. Updated `checks/next-mc-3.3.5/PREFLIGHT.md`,
 `canonical-excerpt.md`, `AUDIT.md` and raw API files. #66083 remains merged, simplicial-set-specific
 and no dependency. The shared two-member slot is free; no new run has been started in this section.
+
+## MC §3.3.5 launched — 2026-12-24T19:31:02Z
+
+Ultramath `smy1yh3n5` started on exact base `0e483a31747d20010df1cf6d47f5129e4a554b81` with two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+Direction A uses `verify-left-proper-pushout` on `pr/span-cospan-gluing` for the canonical
+two-homotopy-cocartesian-square argument and `Cᵒᵖ` dualization; Direction B reuses
+`verify-left-proper-pushout-alt` on `al/span-cospan-gluing` for direct projective/injective
+resolution. Both must prove the actual one-sided span/pushout weak equivalence and the dual
+cospan/pullback weak equivalence, with all three componentwise weak equivalences and without
+#66083. The task includes early vertical slices, ordinary-import consumers, exact checks and the
+recurring mistake rules.
+
+The accepted §3.3.4 worktrees were reused sequentially only after both heads were included in the
+verified bundle; old branches and sources remain preserved. The exact open-target PR search is
+zero, merged #66083 is simplicial-set-specific and no dependency, and #7256 covers the target. No
+new source checkout, setup or full verifier was used. Allocation disk reading: **16 GiB free**.
+Refresh the launch backup and keep the two-hour reminder active. MC §3.2.6 follows this target.
