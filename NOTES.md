@@ -2,6 +2,43 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-24
+
+1. **pr/bifibrant-derivability-r2 is open** as TauCetiProject/TauCeti#68591 (MC §1.2.2). Do not change that branch.
+2. **pr/accessibility-completeness-r2 (AL §7.1.3) is not submitted.** Please make a new branch
+   `pr/accessibility-completeness-r3` from the newest upstream main, with these changes, a full receipt for its
+   head, a listing in SUBMISSIONS.md and a place in the backup bundle:
+   a. `Presheaf.reflectiveRestrictedShrinkYonedaOfHasLimits`: drop `κ` and the presentability of the `F.obj a`.
+      In an accessible category they hold for some `κ`: Mathlib's `ObjectProperty.le_isCardinalPresentable`
+      (Presentable/LocallyPresentable.lean), applied to the objects `F.obj a`.
+   b. In its proof use Tau Ceti's `Functor.isRightAdjoint_iff_isAccessible_and_preservesLimits`
+      (Presentable/AdjointFunctorTheorems.lean, on main) instead of repeating its solution-set argument.
+      Mathlib has the instance that presheaves on a small category are locally presentable.
+   c. Q3 needs counterexamples, not `declined`. These work (checked by hand, not formalized), with "small" = `w`-small:
+      - accessibility in the three completeness theorems: the ordered class of small ordinals has small colimits
+        (suprema) but no terminal object; its opposite has small limits but no initial object;
+      - completeness, resp. cocompleteness: the discrete category on two objects is accessible and has neither;
+      - presentability in `isCardinalAccessible_restrictedShrinkYoneda`: one object `X` of `Type w` that is not
+        `κ`-presentable; the functor is then `Hom(X, -)`;
+      - `F.IsDense` in the reflector: `A` empty, `C = Type w`; completeness there: `C = A` discrete on two objects.
+      - Accessibility in the reflector: begin the Q3 line with `declined` for this one. By weak Vopěnka's
+        principle, limit-closed full subcategories of locally presentable categories are reflective, so a
+        counterexample in ZFC is not to be expected.
+   d. The section IS in claim #7256; remove "outside #7256".
+3. **Rules 22-24 for RULES.md** (22 and 23 from round 4 of #63040, 24 from Claude's reading of last night's files):
+   - 22: an implication between two dual classes is filed under the class of its HYPOTHESIS:
+     `IsLeftQuillen.op : [IsLeftQuillen F] → IsRightQuillen F.op`.
+   - 23: after weakening a definition, run Q3 again on every result that uses it. A hypothesis that was "needed to
+     state" the result may no longer be; then weaken it to exactly what the proof uses, or give a counterexample.
+   - 24: no instance argument implied by another one. `[ModelCategory C]` gives finite limits and colimits
+     (`cm1a`, `cm1b` are instances), so `[HasColimitsOfShape WalkingSpan C]` beside it is redundant. It occurs
+     throughout HomotopyCocartesianPushout.lean, HomotopyCocartesianPasting.lean and CofibrantSpanGluing.lean.
+     Fix it when their submission branches are made, not before; do not use it in MC §3.2.7 and §3.3.2.
+4. **Quillen.lean changed upstream-side**: #63040 is now at 93cba0dbf5. The three lemmas comparing `F` and `G`
+   assume weak factorization systems instead of model structures, and the two `op` instances swapped names. When you
+   next merge, take this version.
+5. **Claim #7256** now also covers MC §3.2.7 and §3.3.2.
+
 ## 2026-12-23 (fourth note)
 
 1. **Part ReedyCategories belongs to fNeugebauer** (TauCetiRoadmap#8241). Do not work on any target of that
