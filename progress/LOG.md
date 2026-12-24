@@ -7166,3 +7166,27 @@ includes unaccepted A `44dcb23a19`, B `19f8f97619`, both §3.2.7 base branches a
 `16ddf0f2cb`; uncommitted active-member work may follow later. Verification output:
 `checks/mc-3.2.6-exhausted-backup-refresh.log`; manifest: `backup/tauceti-unpushed.txt`. Disk is
 **25 GiB free**. No full verifier or GitHub operation was run. Reminder is scheduled for two hours.
+
+
+## MC §3.2.7 A accepted and integrated; B active — 2026-12-24T12:05:00Z
+
+Accepted Direction A `60eeb5267c05aad0c540571c6677d0c24b6f54e7` and integrated its exact two files
+unchanged as `dd374a593e3ebfc89dd5b001d473e0a8d8ba2168`. The statement audit confirms every
+canonical clause: all four fibrant-pullback data, actual left-opposite-cone `IsHomotopyCartesian`,
+transpose, both parallel/cancellation forms, terminal-right-square pasting both ways, levelwise
+invariance, and fibrant-cospan `WeakEquivalence (lim.map φ)` through an explicit `Arrow.iso`.
+Coordinator replay passed exact hashes/scope, actual long lines, **4,540-job --wfail** build, both
+source replays, **16** allowed ordinary-import axiom reports, native LocalAxioms (**71/0**), focused
+module-system checking, exact-base lint (**70 declarations/13 linters/no findings**) and Q5 max
+**27**. Additional coordinator-only forward/backward rectangle and op/unop consumers passed.
+Review: `checks/mc-3.2.7-a-coordinator-review.md`.
+
+The dedicated integrated worktree independently passed the same checks plus the independent
+rectangle consumers and printed `COORDINATOR REVIEW CHECKS PASS`; its exact-base lint also passed.
+Integrated tree and source hashes match A exactly. Review: `checks/mc-3.2.7-integrated-review.md`.
+MISTAKES.md entries 296–297 record only coordinator consumer/harness errors; no candidate source
+was changed to satisfy them. No full verifier, external CI, push or PR is claimed.
+
+All dependent rows were recomputed: §3.3.4 still waits on §3.3.2 and §3.3.3; §3.3.5 still waits on
+§3.3.2. B remains active on its independent homotopy-limit proof, so no additional run starts.
+MC §3.3.2 follows B, then §3.3.3. The A-result backup refresh and two-hour reminder follow.

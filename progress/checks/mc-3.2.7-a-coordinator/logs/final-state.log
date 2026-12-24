@@ -1,0 +1,7 @@
+2026-12-24T11:53:14Z
+## pr/homotopy-cartesian
+60eeb5267c05aad0c540571c6677d0c24b6f54e7
+ee47a027e611bd409d491becee15e616d2bad41b8ee76d74d65f1611fb813870  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-cartesian/TauCeti/AlgebraicTopology/ModelCategory/HomotopyCartesian.lean
+3c2038b96821f81ab6a9f44eb9df68a5a1ca1e6f0805a7ed139097220946d698  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-cartesian/TauCeti/AlgebraicTopology/ModelCategory/HomotopyCartesianConsumer.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  221G   25G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -1,0 +1,2 @@
+TauCeti.AlgebraicTopology.ModelCategory.HomotopyCartesian
+TauCeti.AlgebraicTopology.ModelCategory.HomotopyCartesianConsumer

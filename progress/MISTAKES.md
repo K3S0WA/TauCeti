@@ -1666,3 +1666,16 @@ Updated: 2026-12-22T09:10:00Z
     Kind: process/target decomposition. Rule: for a large construction, require a minimal
     model-structure-plus-consumer skeleton before expanding the helper API; commit WIP before the
     final budget segment. This is not a mathematical counterexample.
+
+296. **The first MC §3.2.7 coordinator-only rectangle consumer had namespace/section errors.** It
+    omitted `open HorizontalRectangle` and closed an unnamed section incorrectly, causing unknown
+    identifiers, heartbeat timeouts and an `end` mismatch. Adding the namespace and balancing the
+    section made the independent forward/backward pasting and op/unop consumers pass. Kind:
+    tooling/workflow. Rule: check the surrounding namespace and section structure before treating a
+    new consumer failure as candidate evidence; this was not a proof failure.
+297. **The MC §3.2.7 integrated replay repeated several launch mistakes.** The first stopped on a
+    deliberately uncommitted evidence directory, so a clean dedicated worktree was created. An
+    accidental one-millisecond invocation then did not execute, and two foreground 25-second runs
+    timed out during lint; the complete 3,600-second run passed every integrated check. Kind:
+    tooling/workflow. Rule: isolate evidence writes from the checked tree and use a background job
+    with no short timeout for multi-minute integrated reviews. These were not proof failures.
