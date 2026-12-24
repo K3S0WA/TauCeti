@@ -7282,3 +7282,15 @@ and upstream `f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92`; #66083 still has 16 fil
 ModelCategory path and an explicit disclaimer. Existing shared packages/config/build outputs were
 reused; no setup or full verifier was run. Allocation disk reading: **21 GiB free**. No accepted
 submissions yet and no accidental default allocations were made. A two-hour reminder will remain.
+
+
+## MC §3.3.2 launch backup refresh — 2026-12-24T14:27:54Z
+
+Committed the launch records as `ef002ce458d49d69d58723fd375e092fafe8253a` and refreshed the
+safety bundle. It passes `git bundle verify`, emits **9 refs** with **15 prerequisites** and two
+upstream-only positive refs, is **6,696,768 bytes**, and has SHA-256
+`05dcfc5a09abe1cb4e5be24874f53c437b7674f2fe5e09d16d195066e98b6ede`. It includes both accepted
+§3.2.7 proofs, both new §3.3.2 base branches, `programme` at `ef002ce458`, and both §3.2.6 WIP
+commits. Verification: `checks/mc-3.3.2-launch-backup-refresh.log`; manifest:
+`backup/tauceti-unpushed.txt`. Disk is **21 GiB free**. No full verifier, push or PR was made.
+The two-hour reminder is renewed.
