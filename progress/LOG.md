@@ -6799,3 +6799,19 @@ lint (**214 declarations/13 linters/no findings**) and final hash/diff checks. R
 launch, not a proof failure. Ultramath `smy0vgrsm` ended solved with two accepted solutions;
 A is selected for integration and B remains the alternative. Integration checks precede the
 solved-result bundle and milestone push. Reminder `r1475702` remains active.
+
+## AL §6.1.1 solved and integrated; MC §3.2.3 next — 2026-12-24T02:29:24Z
+
+Integrated corrected Direction A `6aebb05153bda318e837d9a58312434080420ee2` as
+`b6daf0449b`. The integrated TauCeti tree is byte-identical to the accepted candidate. The
+ordinary integrated **2,896-job** build, all six warning-fatal replays, and the integrated
+ordinary-import audit with **28** allowed axiom reports and all nine consumers passed. Review:
+`checks/al-6.1.1-integrated-review.md`. Direction B
+`b625bc20a4c28da7cd16be5d8dc29216e1f4434e` remains the accepted common-cardinal alternative,
+not stacked. No full verifier or external CI is claimed.
+
+All rows depending on AL §6.1.1 were recomputed. AL §6.2.1 now waits only on held AL §3.2.2;
+WFS §3.3.2 and §5.2.2 retain AL §5.1.3 as their named blocker; WFS §4.1.2 and §4.1.3 retain
+held AL §3.2.2 and WFS §3.3.2. No dependent row is newly ready, so no hold is bypassed. The
+next target is MC §3.2.3, followed by MC §3.2.4. The solved-result backup refresh and milestone
+push precede launch. Reminder `r1475702` remains active.

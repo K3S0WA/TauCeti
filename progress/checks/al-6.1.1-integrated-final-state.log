@@ -1,0 +1,9 @@
+b6daf0449b8ad803c7b4bd229e9ca5e58a39ac4f
+3a314b1be620af5e2047004a9245aa3217ec091031b563f7566be9993f2c12fa  TauCeti/CategoryTheory/Inserter/AccessibleLimits.lean
+6577b3aef68b58d591c33f294f430b8cd25e7b214aaacb3d0dbdea8fa5bc854d  TauCeti/CategoryTheory/Presentable/EquifierAccessible.lean
+22a70b340abf5ff450d1cf44783bf9f7650e018445968a857dc95dfc3689db22  TauCeti/CategoryTheory/Limits/Shapes/Pullback/Categorical/AccessibleLimits.lean
+ecccb8cd24388709e9bf70a7b8745642682f6622acd3c1a8ae6b8e0b972e4b5a  TauCeti/CategoryTheory/Presentable/AlgebraAccessible.lean
+c8d0b2a4dca31450b9ce1ecbe4f6777ec931d9926cd3711de0486aefc13df9b1  TauCeti/CategoryTheory/Presentable/CoalgebraAccessible.lean
+8f3e45b292b7a2d361e776072694c17220d059994d893b003cbe6c5ac115227c  TauCeti/CategoryTheory/Presentable/AccessibleLimitTheoremChecks.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  207G   39G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

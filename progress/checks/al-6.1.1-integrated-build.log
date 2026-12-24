@@ -1,0 +1,140 @@
+⚠ [1158/1731] Replayed Mathlib.Order.Heyting.Basic
+warning: Mathlib/Order/Heyting/Basic.lean:46:8: No bibliography entry `borceux-vol3` in `docs/references.bib`.
+⚠ [1160/1731] Replayed Mathlib.Order.BooleanAlgebra.Defs
+warning: Mathlib/Order/BooleanAlgebra/Defs.lean:45:6: No bibliography entry `Stone1935` in `docs/references.bib`.
+warning: Mathlib/Order/BooleanAlgebra/Defs.lean:53:8: No bibliography entry `Stone1935` in `docs/references.bib`.
+warning: Mathlib/Order/BooleanAlgebra/Defs.lean:55:8: No bibliography entry `Gratzer2011` in `docs/references.bib`.
+⚠ [1213/1731] Replayed Mathlib.Order.BooleanAlgebra.Basic
+warning: Mathlib/Order/BooleanAlgebra/Basic.lean:20:8: No bibliography entry `Stone1935` in `docs/references.bib`.
+warning: Mathlib/Order/BooleanAlgebra/Basic.lean:22:8: No bibliography entry `Gratzer2011` in `docs/references.bib`.
+warning: Mathlib/Order/BooleanAlgebra/Basic.lean:40:8: No bibliography entry `Gratzer2011` in `docs/references.bib`.
+⚠ [1362/1731] Replayed Mathlib.Order.Directed
+warning: Mathlib/Order/Directed.lean:31:8: No bibliography entry `GierzEtAl1980` in `docs/references.bib`.
+⚠ [1438/1731] Replayed Mathlib.CategoryTheory.ConcreteCategory.Basic
+warning: Mathlib/CategoryTheory/ConcreteCategory/Basic.lean:34:10: No bibliography entry `ahrens2017` in `docs/references.bib`.
+⚠ [1491/1731] Replayed Mathlib.Order.CompleteBooleanAlgebra
+warning: Mathlib/Order/CompleteBooleanAlgebra.lean:47:8: No bibliography entry `borceux-vol3` in `docs/references.bib`.
+⚠ [1529/1731] Replayed Mathlib.CategoryTheory.Limits.Shapes.StrongEpi
+warning: Mathlib/CategoryTheory/Limits/Shapes/StrongEpi.lean:36:8: No bibliography entry `borceux-vol1` in `docs/references.bib`.
+⚠ [1583/1731] Replayed Mathlib.CategoryTheory.Limits.Shapes.Equalizers
+warning: Mathlib/CategoryTheory/Limits/Shapes/Equalizers.lean:45:8: No bibliography entry `borceux-vol1` in `docs/references.bib`.
+⚠ [1721/2255] Replayed Mathlib.CategoryTheory.Elements
+warning: Mathlib/CategoryTheory/Elements.lean:29:8: No bibliography entry `riehl2017` in `docs/references.bib`.
+⚠ [1738/2255] Replayed Mathlib.CategoryTheory.Limits.Creates
+warning: Mathlib/CategoryTheory/Limits/Creates.lean:19:8: No bibliography entry `riehl2017` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Limits/Creates.lean:69:30: No bibliography entry `riehl2017` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Limits/Creates.lean:103:38: No bibliography entry `riehl2017` in `docs/references.bib`.
+⚠ [1747/2255] Replayed Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
+warning: Mathlib/CategoryTheory/Limits/Shapes/ZeroObjects.lean:19:8: No bibliography entry `borceux-vol2` in `docs/references.bib`.
+⚠ [1752/2255] Replayed Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
+warning: Mathlib/CategoryTheory/Limits/Shapes/ZeroMorphisms.lean:27:8: No bibliography entry `borceux-vol2` in `docs/references.bib`.
+⚠ [1757/2255] Replayed Mathlib.CategoryTheory.Limits.Shapes.Kernels
+warning: Mathlib/CategoryTheory/Limits/Shapes/Kernels.lean:50:8: No bibliography entry `borceux-vol2` in `docs/references.bib`.
+⚠ [1773/2255] Replayed Mathlib.CategoryTheory.Limits.Final
+warning: Mathlib/CategoryTheory/Limits/Final.lean:68:8: No bibliography entry `borceux-vol1` in `docs/references.bib`.
+⚠ [1817/2255] Replayed Mathlib.CategoryTheory.Comma.Presheaf.Basic
+warning: Mathlib/CategoryTheory/Comma/Presheaf/Basic.lean:63:8: No bibliography entry `Kashiwara2006` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Comma/Presheaf/Basic.lean:608:30: No bibliography entry `Kashiwara2006` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Comma/Presheaf/Basic.lean:618:30: No bibliography entry `Kashiwara2006` in `docs/references.bib`.
+⚠ [1821/2255] Replayed Mathlib.CategoryTheory.Functor.KanExtension.DenseAtYoneda
+warning: Mathlib/CategoryTheory/Functor/KanExtension/DenseAtYoneda.lean:34:8: No bibliography entry `Kashiwara2006` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Functor/KanExtension/DenseAtYoneda.lean:201:31: No bibliography entry `Kashiwara2006` in `docs/references.bib`.
+⚠ [1822/2255] Replayed Mathlib.CategoryTheory.RestrictedYoneda
+warning: Mathlib/CategoryTheory/RestrictedYoneda.lean:21:8: No bibliography entry `maclanemoerdijk1992` in `docs/references.bib`.
+⚠ [1825/2255] Replayed Mathlib.CategoryTheory.Functor.KanExtension.RestrictedYoneda
+warning: Mathlib/CategoryTheory/Functor/KanExtension/RestrictedYoneda.lean:29:8: No bibliography entry `maclanemoerdijk1992` in `docs/references.bib`.
+⚠ [1826/2255] Replayed Mathlib.CategoryTheory.Adjunction.FullyFaithful
+warning: Mathlib/CategoryTheory/Adjunction/FullyFaithful.lean:25:30: No bibliography entry `riehl2017` in `docs/references.bib`.
+⚠ [1860/2255] Replayed Mathlib.CategoryTheory.Monoidal.Braided.Basic
+warning: Mathlib/CategoryTheory/Monoidal/Braided/Basic.lean:30:8: No bibliography entry `egno15` in `docs/references.bib`.
+⚠ [1929/2255] Replayed Mathlib.CategoryTheory.Limits.Sifted
+warning: Mathlib/CategoryTheory/Limits/Sifted.lean:38:8: No bibliography entry `Adamek_Rosicky_Vitale_2010` in `docs/references.bib`.
+⚠ [1938/2255] Replayed Mathlib.CategoryTheory.Filtered.Final
+warning: Mathlib/CategoryTheory/Filtered/Final.lean:36:8: No bibliography entry `Kashiwara2006` in `docs/references.bib`.
+⚠ [2066/2255] Replayed Mathlib.CategoryTheory.Preadditive.Basic
+warning: Mathlib/CategoryTheory/Preadditive/Basic.lean:41:8: No bibliography entry `borceux-vol2` in `docs/references.bib`.
+⚠ [2079/2255] Replayed Mathlib.CategoryTheory.Monad.Algebra
+warning: Mathlib/CategoryTheory/Monad/Algebra.lean:23:8: No bibliography entry `riehl2017` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Monad/Algebra.lean:40:29: No bibliography entry `riehl2017` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Monad/Algebra.lean:131:29: No bibliography entry `riehl2017` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Monad/Algebra.lean:198:35: No bibliography entry `riehl2017` in `docs/references.bib`.
+⚠ [2146/2255] Replayed Mathlib.CategoryTheory.Generator.StrongGenerator
+warning: Mathlib/CategoryTheory/Generator/StrongGenerator.lean:30:8: No bibliography entry `Adamek_Rosicky_1994` in `docs/references.bib`.
+⚠ [2531/2644] Replayed Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers
+warning: Mathlib/CategoryTheory/Limits/Shapes/WideEqualizers.lean:43:8: No bibliography entry `borceux-vol1` in `docs/references.bib`.
+⚠ [2535/2644] Replayed Mathlib.CategoryTheory.Presentable.IsCardinalFiltered
+warning: Mathlib/CategoryTheory/Presentable/IsCardinalFiltered.lean:26:8: No bibliography entry `Adamek_Rosicky_1994` in `docs/references.bib`.
+⚠ [2540/2644] Replayed Mathlib.CategoryTheory.Presentable.Basic
+warning: Mathlib/CategoryTheory/Presentable/Basic.lean:27:8: No bibliography entry `Adamek_Rosicky_1994` in `docs/references.bib`.
+⚠ [2547/2644] Replayed Mathlib.CategoryTheory.Limits.Filtered
+warning: Mathlib/CategoryTheory/Limits/Filtered.lean:21:8: No bibliography entry `Kashiwara2006` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Limits/Filtered.lean:43:25: No bibliography entry `Kashiwara2006` in `docs/references.bib`.
+⚠ [2592/2644] Replayed Mathlib.CategoryTheory.ConcreteCategory.Forget
+warning: Mathlib/CategoryTheory/ConcreteCategory/Forget.lean:35:10: No bibliography entry `ahrens2017` in `docs/references.bib`.
+⚠ [2600/2719] Replayed Mathlib.CategoryTheory.Presentable.CardinalFilteredPresentation
+warning: Mathlib/CategoryTheory/Presentable/CardinalFilteredPresentation.lean:30:8: No bibliography entry `Adamek_Rosicky_1994` in `docs/references.bib`.
+⚠ [2602/2719] Replayed Mathlib.CategoryTheory.Presentable.LocallyPresentable
+warning: Mathlib/CategoryTheory/Presentable/LocallyPresentable.lean:23:8: No bibliography entry `Adamek_Rosicky_1994` in `docs/references.bib`.
+⚠ [2610/2719] Replayed Mathlib.CategoryTheory.Inserter.Accessible
+warning: Mathlib/CategoryTheory/Inserter/Accessible.lean:29:14: No bibliography entry `positselski2024` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Inserter/Accessible.lean:34:8: No bibliography entry `positselski2024` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Inserter/Accessible.lean:145:21: No bibliography entry `positselski2024` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Inserter/Accessible.lean:814:6: No bibliography entry `positselski2024` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Inserter/Accessible.lean:1089:27: No bibliography entry `positselski2024` in `docs/references.bib`.
+⚠ [2613/2719] Replayed Mathlib.CategoryTheory.Presentable.StrongGenerator
+warning: Mathlib/CategoryTheory/Presentable/StrongGenerator.lean:23:8: No bibliography entry `Adamek_Rosicky_1994` in `docs/references.bib`.
+✔ [2617/2719] Built Mathlib.CategoryTheory.MorphismProperty.HasCardinalLT (1.3s)
+✔ [2618/2719] Built Mathlib.CategoryTheory.ObjectProperty.HasCardinalLT (1.2s)
+⚠ [2626/2719] Replayed Mathlib.CategoryTheory.Limits.FilteredColimitCommutesProduct
+warning: Mathlib/CategoryTheory/Limits/FilteredColimitCommutesProduct.lean:45:8: No bibliography entry `Kashiwara2006` in `docs/references.bib`.
+⚠ [2631/2719] Replayed Mathlib.CategoryTheory.ObjectProperty.IsClosedUnderCardinalFilteredColimits
+warning: Mathlib/CategoryTheory/ObjectProperty/IsClosedUnderCardinalFilteredColimits.lean:27:8: No bibliography entry `Adamek_Rosicky_1994` in `docs/references.bib`.
+⚠ [2633/2719] Replayed Mathlib.CategoryTheory.EffectiveEpi.Basic
+warning: Mathlib/CategoryTheory/EffectiveEpi/Basic.lean:33:8: No bibliography entry `johnstone2002` in `docs/references.bib`.
+⚠ [2646/2719] Replayed Mathlib.CategoryTheory.Abelian.NonPreadditive
+warning: Mathlib/CategoryTheory/Abelian/NonPreadditive.lean:47:8: No bibliography entry `borceux-vol2` in `docs/references.bib`.
+✔ [2672/2810] Built Mathlib.Order.Category.Preord (1.4s)
+⚠ [2696/2810] Replayed Mathlib.CategoryTheory.Abelian.Basic
+warning: Mathlib/CategoryTheory/Abelian/Basic.lean:80:8: No bibliography entry `borceux-vol2` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Abelian/Basic.lean:81:8: No bibliography entry `aluffi2016` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Abelian/Basic.lean:643:21: No bibliography entry `aluffi2016` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Abelian/Basic.lean:644:10: No bibliography entry `borceux-vol2` in `docs/references.bib`.
+⚠ [2785/2851] Replayed Mathlib.CategoryTheory.Shift.CommShift
+warning: Mathlib/CategoryTheory/Shift/CommShift.lean:27:8: No bibliography entry `verdier1996` in `docs/references.bib`.
+⚠ [2802/2851] Replayed Mathlib.CategoryTheory.Monad.Adjunction
+warning: Mathlib/CategoryTheory/Monad/Adjunction.lean:400:23: No bibliography entry `riehl2017` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Monad/Adjunction.lean:408:41: No bibliography entry `riehl2017` in `docs/references.bib`.
+✔ [2821/2885] Built TauCeti.CategoryTheory.Presentable.OrdinalChains (842ms)
+⚠ [2832/2885] Replayed Mathlib.Algebra.Order.Group.Lattice
+warning: Mathlib/Algebra/Order/Group/Lattice.lean:13:48: No bibliography entry `birkhoff1942` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/Lattice.lean:25:7: No bibliography entry `birkhoff1942` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/Lattice.lean:25:45: No bibliography entry `fuchs1963` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/Lattice.lean:30:8: No bibliography entry `birkhoff1942` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/Lattice.lean:31:8: No bibliography entry `bourbaki1981` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/Lattice.lean:32:8: No bibliography entry `fuchs1963` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/Lattice.lean:33:8: No bibliography entry `zaanen1966` in `docs/references.bib`.
+warning: Mathlib/Algebra/Order/Group/Lattice.lean:34:8: No bibliography entry `banasiak` in `docs/references.bib`.
+✔ [2861/2896] Built Mathlib.Order.Category.PartOrd (1.1s)
+✔ [2863/2896] Built Mathlib.Order.Category.PartOrdEmb (1.5s)
+✔ [2865/2896] Built Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer (4.8s)
+⚠ [2867/2896] Built Mathlib.CategoryTheory.Presentable.CardinalDirectedPoset (1.3s)
+warning: Mathlib/CategoryTheory/Presentable/CardinalDirectedPoset.lean:33:8: No bibliography entry `Adamek_Rosicky_1994` in `docs/references.bib`.
+✔ [2869/2896] Built Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.CatCospanTransform (4.2s)
+⚠ [2871/2896] Built Mathlib.CategoryTheory.Presentable.Directed (1.5s)
+warning: Mathlib/CategoryTheory/Presentable/Directed.lean:32:8: No bibliography entry `sga-4-tome-1` in `docs/references.bib`.
+warning: Mathlib/CategoryTheory/Presentable/Directed.lean:33:8: No bibliography entry `Adamek_Rosicky_1994` in `docs/references.bib`.
+⚠ [2873/2896] Built Mathlib.CategoryTheory.Presentable.SharplyLT.Basic (2.0s)
+warning: Mathlib/CategoryTheory/Presentable/SharplyLT/Basic.lean:36:8: No bibliography entry `Adamek_Rosicky_1994` in `docs/references.bib`.
+⚠ [2875/2896] Built Mathlib.CategoryTheory.Presentable.SharplyLT.Lemmas (590ms)
+warning: Mathlib/CategoryTheory/Presentable/SharplyLT/Lemmas.lean:22:8: No bibliography entry `Adamek_Rosicky_1994` in `docs/references.bib`.
+⚠ [2877/2896] Built Mathlib.CategoryTheory.Presentable.Uniformization (514ms)
+warning: Mathlib/CategoryTheory/Presentable/Uniformization.lean:22:8: No bibliography entry `Adamek_Rosicky_1994` in `docs/references.bib`.
+✔ [2879/2896] Built TauCeti.CategoryTheory.Presentable.EquifierAccessible (701ms)
+✔ [2881/2896] Built TauCeti.CategoryTheory.Inserter.AccessibleLimits (829ms)
+✔ [2883/2896] Built TauCeti.CategoryTheory.Presentable.JointEquifierAccessible (522ms)
+✔ [2885/2896] Built TauCeti.CategoryTheory.Presentable.CoalgebraAccessible (904ms)
+✔ [2887/2896] Built Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic (5.9s)
+✔ [2891/2896] Built TauCeti.CategoryTheory.Presentable.AlgebraAccessible (979ms)
+✔ [2893/2896] Built TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.AccessibleLimits (1.4s)
+✔ [2895/2896] Built TauCeti.CategoryTheory.Presentable.AccessibleLimitTheoremChecks (401ms)
+Build completed successfully (2896 jobs).
