@@ -7020,3 +7020,18 @@ of `eecb2b3d759c66c3621b5444459bf08f863d2f29` returned
 inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
 No publication or blind retry is claimed. MC §3.2.6 is launched next, followed by the newly
 ready §3.2.7, §3.3.2 and §3.3.3. Reminder `r1486778` remains scheduled.
+
+## MC §3.2.6 launched — 2026-12-24T07:18:51Z
+
+Ultramath `smy18c875` started on exact base `5e244262d4b844e9bae2b2cd71868cb7226209eb` with two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+Direction A uses `verify-transfinite-projective` on `pr/transfinite-projective` for direct
+projective/Reedy induction and transfinite composition; Direction B uses
+`verify-transfinite-projective-alt` on `al/transfinite-projective` for independent latching-map
+and gluing induction. Both must prove the arbitrary small nonempty well-ordered projective model
+structure, the latching-map characterization and weak-equivalence preservation by final colimits,
+not a finite-only or gluing-only result. Preflight: `checks/next-mc-3.2.6/PREFLIGHT.md` and
+`canonical-excerpt.md`. Allocation disk reading: **27 GiB free**. No accepted submissions yet.
+MISTAKES.md entry 294 records 148 accidental default allocations, all stopped unused before the
+correct launch. Records and a safety-bundle refresh follow. Reminder `r1492213` replaces
+`r1486778` and remains active.
