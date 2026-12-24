@@ -88,7 +88,6 @@ lemma weakEquivalence_spanResolutionToPushout [ModelCategory C] (S : WalkingSpan
   rw [weakEquivalence_iff] at hp hi ⊢
   exact (weakEquivalences C).comp_mem _ _ hp hi
 
-@[simp]
 lemma diagramIsoSpan_hom_cocone [ModelCategory C] (S : WalkingSpan ⥤ C)
     (j : WalkingSpan) : (diagramIsoSpan S).hom.app j ≫
       (cocone (pushoutSquare S)).ι.app j = colimit.ι S j := by
