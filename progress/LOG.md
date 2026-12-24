@@ -7190,3 +7190,16 @@ was changed to satisfy them. No full verifier, external CI, push or PR is claime
 All dependent rows were recomputed: §3.3.4 still waits on §3.3.2 and §3.3.3; §3.3.5 still waits on
 §3.3.2. B remains active on its independent homotopy-limit proof, so no additional run starts.
 MC §3.3.2 follows B, then §3.3.3. The A-result backup refresh and two-hour reminder follow.
+
+
+## MC §3.2.7 A-result backup refresh — 2026-12-24T12:05:29Z
+
+Committed the acceptance/integration evidence as `0508102523167500f05864aed107c2f1dbf3007c` and
+refreshed the required solved-result bundle. It passes `git bundle verify`, emits **7 refs** with
+**15 prerequisites** and two upstream-only positive refs, is **6,640,825 bytes**, and has SHA-256
+`60dc808a5fe82964315a3367746edbe0f7a65a0fed8adce829789324e47aafac`. The bundle includes accepted
+A `60eeb5267c`, integrated `programme` `0508102523`, active B `620a08f2a8`, and both preserved
+§3.2.6 WIP commits. Verification: `checks/mc-3.2.7-a-backup-refresh.log`; manifest:
+`backup/tauceti-unpushed.txt`. Disk is **23 GiB free**, below the cleanup threshold but above the
+15 GiB small-build start and 10 GiB floor; no full verifier was started. B remains active, and the
+two-hour reminder is renewed. No push or PR was made.
