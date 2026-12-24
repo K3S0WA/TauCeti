@@ -398,7 +398,7 @@ attribute [local instance] TauCeti.fact_isRegular_aleph_one
 
 /-- The identity endofunctor on `Type` gives a non-vacuous `(ℵ₁, ℵ₀)` instance of all three main
 conclusions: accessibility, chain colimits, and exact presentability. -/
-theorem type_identity_endofunctor_nonvacuity :
+theorem type_identity_endofunctor_algebra_nonvacuity :
     IsCardinalAccessibleCategory (Endofunctor.Algebra (𝟭 (Type))) (Cardinal.aleph.{0} 1) ∧
       HasColimitsOfShape (Cardinal.aleph0.{0}).ord.ToType
         (Endofunctor.Algebra (𝟭 (Type))) ∧
