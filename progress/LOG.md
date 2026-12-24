@@ -7395,3 +7395,14 @@ The note's unformalized Direction B proof for MC §3.2.6 is preserved as
 `checks/mc-3.2.6-resume-plan.md`, and its queue row is now scheduled **after §3.3.3, §3.3.4 and
 §3.3.5**. It is not accepted or restarted now. `smy1ruehy` continues. The two-hour reminder stays
 active; refresh the backup with r3 and these records.
+
+## R3 safety backup refresh — 2026-12-24T16:49:10Z
+
+The safety bundle now includes `pr/accessibility-completeness-r3` at exact head `eaf25b75ec` and
+`programme` at `c91aa33f3c` with its Q1–Q5, submission and rules records. It passes
+`git bundle verify`, emits **12 refs** with **16 prerequisites** and two upstream-only positive refs,
+is **6,751,451 bytes**, and has SHA-256
+`83c1913eb960199dc95a20b74153cf60812bc1577ffbb89cba998a0ee11c3074`.
+Verification: `checks/al-7.1.3-r3-backup-refresh.log`; manifest: `backup/tauceti-unpushed.txt`.
+The manifest correctly records `no full receipt`. Disk is **17 GiB free**. No full verifier, push or
+PR was made. `smy1ruehy` remains active with no report awaiting verdict; the reminder is renewed.
