@@ -7009,3 +7009,14 @@ Ultramath `smy14n68b` ended solved with two accepted solutions. A remains integr
 `1a123fab79`; B is not stacked. MISTAKES.md entry 293 records the coordinator launch. No full
 verifier or external CI is claimed. The solved-result backup refresh and milestone push precede
 MC §3.2.6, then §3.2.7, §3.3.2 and §3.3.3. Reminder `r1486778` remains active.
+
+## MC §3.2.5 solved-result publication checkpoint — 2026-12-24T06:23:25Z
+
+The solved-result bundle passed verification with **65 refs**, **17 prerequisites** and SHA-256
+`97d42a4c12f690e1f8336b70d3192aac79d482ccc4bf156fffa2e89103091d84`, including B
+`26738b252f28b2fed6ec8e1c37748b1a4566fabd` and both required r2 branches. The milestone push
+of `eecb2b3d759c66c3621b5444459bf08f863d2f29` returned
+`service_error: github_unavailable: the platform's git did not finish in time`; direct post-push
+inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+No publication or blind retry is claimed. MC §3.2.6 is launched next, followed by the newly
+ready §3.2.7, §3.3.2 and §3.3.3. Reminder `r1486778` remains scheduled.
