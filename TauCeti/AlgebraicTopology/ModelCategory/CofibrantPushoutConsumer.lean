@@ -82,7 +82,8 @@ theorem isHomotopyCocartesian_actualPushout
     (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
     (LJ : (WalkingSpan ⥤ C) ⥤ DJ)
     [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpan)]
-    {S : HomotopicalAlgebra.Projective.CommutativeSquare C} (h : IsPushout S.hom.left S.left.hom S.right.hom S.hom.right)
+    {S : HomotopicalAlgebra.Projective.CommutativeSquare C}
+    (h : IsPushout S.hom.left S.left.hom S.right.hom S.hom.right)
     [IsCofibrant S.left.left] [IsCofibrant S.left.right] [Cofibration S.hom.left] :
     IsHomotopyCocartesian (weakEquivalences C) L LJ S :=
   isHomotopyCocartesian_of_isPushout_of_isCofibrant L LJ h
