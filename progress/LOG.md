@@ -7501,3 +7501,21 @@ upstream-only positive refs, is **6,815,861 bytes**, and has SHA-256
 `62156e1612`, the §3.3.5 preflight, and `programme` at `90422faa77`. Verification:
 `checks/mc-3.3.4-a-backup-refresh.log`; manifest: `backup/tauceti-unpushed.txt`. Disk is **16 GiB
 free**. No full verifier, push or PR was made. Direction B remains active; the reminder stays live.
+
+## MC §3.3.4 solved with two proofs — 2026-12-24T19:26:24Z
+
+Accepted Direction B `43a51bbf00c1f167c283bb8cd6bce1c11395cd17` after independently checking its
+standard fibrant-cospan resolution, two right-proper/pullback-pasting comparisons, full levelwise
+square weak equivalence, actual input-square conclusion and transpose forms. Coordinator replay
+passed the **4,586-job --wfail** build, both replays, **16** allowlisted axiom reports, independent
+standard-resolution and arbitrary-model consumers, native LocalAxioms **104/0**, focused isModule,
+exact-base lint **104 declarations/13 linters/no findings**, and spans max **43**. Review:
+`checks/mc-3.3.4-b-coordinator-review.md`.
+
+Direction A `62156e1612` is integrated unchanged as `99d97c80992c262e86191d65fbd81dff295e30a4`
+because it is the much smaller fully verified proof. Its integrated replay passed the **4,588-job**
+build, both replays, public API, independent consumers and native LocalAxioms **17/0**. Integrated
+review: `checks/mc-3.3.4-integrated-review.md`. `smy1vhj7g` ended solved with two accepted proofs;
+B is preserved as an independent alternative and is not stacked. No full verifier, external CI,
+push or PR is claimed. MC §3.3.5 is next, followed by the scheduled §3.2.6 resume. Disk is **16 GiB
+free**. Refresh the backup before reusing the accepted worktrees.

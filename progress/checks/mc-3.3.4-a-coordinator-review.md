@@ -16,4 +16,5 @@ both source replays, **14** ordinary-import allowlisted axiom reports, independe
 and right-proper-transpose consumers, native LocalAxioms (**17 declarations/zero violations**),
 focused two-module `isModule`, exact-base lint (**17 declarations/13 linters/no findings**) and
 conservative spans at most **26**. No full verifier, external CI, push or PR is claimed. A is
-accepted while Direction B continues; integration is not yet selected.
+selected for integration as the much smaller fully verified proof; B remains an accepted
+independent alternative.
