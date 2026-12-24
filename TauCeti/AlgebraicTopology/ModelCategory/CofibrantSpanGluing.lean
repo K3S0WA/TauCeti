@@ -5,9 +5,7 @@ Authors: The Tau Ceti contributors
 -/
 module
 
-public import TauCeti.AlgebraicTopology.ModelCategory.Brown
 public import TauCeti.AlgebraicTopology.ModelCategory.CofibrantPushout
-public import TauCeti.AlgebraicTopology.ModelCategory.Projective.Span
 
 /-!
 # Gluing weak equivalences along cofibrant spans

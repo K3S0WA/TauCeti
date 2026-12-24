@@ -6,7 +6,6 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.ModelCategory.CofibrantSpanGluing
-public import TauCeti.AlgebraicTopology.ModelCategory.HomotopyCocartesianPasting
 public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Pullbacks
 public import Mathlib.AlgebraicTopology.ModelCategory.Opposite
 
