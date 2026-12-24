@@ -1,0 +1,2 @@
+TauCeti.AlgebraicTopology.ModelCategory.CofibrantSpanGluing
+TauCeti.AlgebraicTopology.ModelCategory.CofibrantSpanGluingConsumer

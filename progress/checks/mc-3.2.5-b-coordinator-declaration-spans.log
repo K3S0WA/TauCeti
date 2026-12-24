@@ -1,0 +1,12 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smy14n68b-m2/src/TauCeti/AlgebraicTopology/ModelCategory/CofibrantSpanGluing.lean
+  weakEquivalence_colim_map_of_isCofibrant: lines 33-72, span 40
+  weakEquivalence_colim_map: lines 73-96, span 24
+  weakEquivalence_pushout_map: lines 97-115, span 19
+  declarations: 3; maximum span: 40
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smy14n68b-m2/src/TauCeti/AlgebraicTopology/ModelCategory/CofibrantSpanGluingConsumer.lean
+  weakEquivalence_colim_map_id_span: lines 34-55, span 22
+  initial_isCofibrant: lines 56-60, span 5
+  initial_weakEquivalence_colim_map_id_span: lines 61-68, span 8
+  weakEquivalence_pushout_map_of_initial: lines 69-89, span 21
+  weakEquivalence_pushout_map_standardResolution: lines 90-101, span 12
+  declarations: 5; maximum span: 22

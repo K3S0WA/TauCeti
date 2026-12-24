@@ -6993,3 +6993,19 @@ branches. The milestone push of `c31c15a9f2037add568880164198a0e321ef3c0e` retur
 inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
 No publication or blind retry is claimed. Direction B remains active, so no additional two-member
 run is started on the shared VM. Reminder `r1486778` remains scheduled.
+
+## MC §3.2.5 solved with two proofs — 2026-12-24T06:17:23Z
+
+Accepted Direction B `26738b252f28b2fed6ec8e1c37748b1a4566fabd` as the explicit Brown-
+factorization alternative. It retains all six object/four leg/three component hypotheses and
+proves the actual `colim.map` weak by left-Quillen preservation and the section law. The chosen
+`pushout.map` wrapper and identity, initial-centred coproduct and standard-resolution consumers
+are present. Coordinator replay passed the **2,336-job --wfail** build, both replays, **7**
+allowed axiom reports, native LocalAxioms (**10 declarations/zero violations**), focused
+module-system checking, exact-base lint (**10 declarations/13 linters/no findings**) and Q5
+(**40/22**). Review: `checks/mc-3.2.5-b-coordinator-review.md`.
+
+Ultramath `smy14n68b` ended solved with two accepted solutions. A remains integrated as
+`1a123fab79`; B is not stacked. MISTAKES.md entry 293 records the coordinator launch. No full
+verifier or external CI is claimed. The solved-result backup refresh and milestone push precede
+MC §3.2.6, then §3.2.7, §3.3.2 and §3.3.3. Reminder `r1486778` remains active.
