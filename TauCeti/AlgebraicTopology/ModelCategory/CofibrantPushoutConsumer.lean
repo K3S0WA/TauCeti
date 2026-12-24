@@ -66,12 +66,15 @@ trivial fibration, gives two actual pushout squares, and pastes to the original 
 theorem factorizationRectangle_pasting {S : HomotopicalAlgebra.Projective.CommutativeSquare C}
     (h : IsPushout S.hom.left S.left.hom S.right.hom S.hom.right) :
     let R := factorizationRectangle S.left.hom S.hom.left S.hom.right S.right.hom h.flip
-    R.f₁₂ ≫ R.f₂₃ = S.left.hom ∧
+    Cofibration R.f₁₂ ∧ WeakEquivalence R.f₂₃ ∧
+      R.f₁₂ ≫ R.f₂₃ = S.left.hom ∧
       R.f₄₅ ≫ R.f₅₆ = S.right.hom ∧
       IsPushout R.f₁₂ R.f₁₄ R.f₂₅ R.f₄₅ ∧
       IsPushout R.f₂₃ R.f₂₅ R.f₃₆ R.f₅₆ ∧
       HorizontalRectangle.compositeSquare R = S := by
-  exact ⟨factorizationRectangle_f₁₂_comp_f₂₃ _ _ _ _ _,
+  exact ⟨factorizationRectangle_cofibration_f₁₂ _ _ _ _ _,
+    factorizationRectangle_weakEquivalence_f₂₃ _ _ _ _ _,
+    factorizationRectangle_f₁₂_comp_f₂₃ _ _ _ _ _,
     factorizationRectangle_f₄₅_comp_f₅₆ _ _ _ _ _,
     factorizationRectangle_left_isPushout _ _ _ _ _,
     factorizationRectangle_right_isPushout _ _ _ _ _,

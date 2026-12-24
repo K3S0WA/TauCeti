@@ -97,6 +97,20 @@ lemma factorizationRectangle_f₁₂_comp_f₂₃ {A B X Y : C} (f : A ⟶ B) (l
       (factorizationRectangle f l r b h).f₂₃ = f :=
   (MorphismProperty.factorizationData (cofibrations C) (trivialFibrations C) f).fac
 
+/-- The first map in the factorization rectangle is a cofibration. -/
+lemma factorizationRectangle_cofibration_f₁₂ {A B X Y : C} (f : A ⟶ B) (l : A ⟶ X)
+    (r : B ⟶ Y) (b : X ⟶ Y) (h : IsPushout f l r b) :
+    Cofibration (factorizationRectangle f l r b h).f₁₂ :=
+  (cofibration_iff _).2
+    (MorphismProperty.factorizationData (cofibrations C) (trivialFibrations C) f).hi
+
+/-- The second map in the factorization rectangle is a weak equivalence. -/
+lemma factorizationRectangle_weakEquivalence_f₂₃ {A B X Y : C} (f : A ⟶ B) (l : A ⟶ X)
+    (r : B ⟶ Y) (b : X ⟶ Y) (h : IsPushout f l r b) :
+    WeakEquivalence (factorizationRectangle f l r b h).f₂₃ :=
+  (weakEquivalence_iff _).2
+    (MorphismProperty.factorizationData (cofibrations C) (trivialFibrations C) f).hp.2
+
 /-- The composite bottom map of the factorization rectangle is the original bottom map. -/
 lemma factorizationRectangle_f₄₅_comp_f₅₆ {A B X Y : C} (f : A ⟶ B) (l : A ⟶ X)
     (r : B ⟶ Y) (b : X ⟶ Y) (h : IsPushout f l r b) :
