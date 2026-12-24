@@ -1,0 +1,4 @@
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.HomotopySquareConsumer: checked 8 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Localization.HomotopyColimitsOpposite: checked 45 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.HomotopySquare: checked 30 compiled declaration(s)
+local-axioms: checked 3 changed module(s), 83 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

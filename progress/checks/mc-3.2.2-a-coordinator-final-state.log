@@ -1,0 +1,8 @@
+2026-12-24T01:05:56Z
+## pr/homotopy-cocartesian
+5e849e602535bc3f7df6d614cf9fb10aee5d00ef
+58d80ff9dc93bc6a16e235b8677f5be449dfe3e36491c0fe91551e7d281ab531  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-cocartesian/TauCeti/CategoryTheory/Localization/HomotopyColimitsOpposite.lean
+be50341c197f937655601a4ce1e83d27442881bfff76e421bf4206391fe9b5a1  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-cocartesian/TauCeti/AlgebraicTopology/ModelCategory/HomotopySquare.lean
+95740f798aa9773350aea7c18fd99a890d11c5345e5d0b210c98575ef683fdf9  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-cocartesian/TauCeti/AlgebraicTopology/ModelCategory/HomotopySquareConsumer.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  205G   42G  84% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

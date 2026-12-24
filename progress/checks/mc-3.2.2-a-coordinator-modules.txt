@@ -1,0 +1,3 @@
+TauCeti.CategoryTheory.Localization.HomotopyColimitsOpposite
+TauCeti.AlgebraicTopology.ModelCategory.HomotopySquare
+TauCeti.AlgebraicTopology.ModelCategory.HomotopySquareConsumer

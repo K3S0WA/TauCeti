@@ -1591,3 +1591,10 @@ Updated: 2026-12-22T09:10:00Z
     minutes and passed all checks, but `background: true` was omitted. Kind: tooling/workflow.
     Rule 19: multi-minute coordinator reviews require an actual background job id; this was not
     a candidate failure.
+281. **The first MC §3.2.2 integrated build used `--wfail` across replayed dependencies.** It
+    stopped on pre-existing Mathlib bibliography warnings, with no TauCeti error; the accepted
+    candidate's own three-module `--wfail` build had already passed. The integration check was
+    corrected to the established ordinary named build plus warning-fatal replays of exactly the
+    three changed sources, with the dependency-warning log preserved. Kind: tooling/workflow.
+    Rule 19: keep warning-fatal integration gates scoped to changed sources; this was not a proof
+    failure.

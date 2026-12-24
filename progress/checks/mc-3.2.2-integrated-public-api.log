@@ -1,0 +1,332 @@
+@[reducible] def CategoryTheory.Localization.diagramLocalizationLeftOp.{uJ, vC, uC, vDJ, uDJ} : {J : Type uJ} →
+  [inst : SmallCategory J] →
+    {C : Type uC} →
+      [inst_1 : Category.{vC, uC} C] →
+        {DJ : Type uDJ} →
+          [inst_2 : Category.{vDJ, uDJ} DJ] → MorphismProperty Cᵒᵖ → (J ⥤ Cᵒᵖ) ⥤ DJ → (Jᵒᵖ ⥤ C) ⥤ DJᵒᵖ :=
+fun {J} [SmallCategory J] {C} [Category.{vC, uC} C] {DJ} [Category.{vDJ, uDJ} DJ] _W LJ =>
+  diagramRightOp.rightOp ⋙ LJ.op
+def HomotopicalAlgebra.Projective.CommutativeSquare.op.{v, u} : {C : Type u} →
+  [inst : Category.{v, u} C] → CommutativeSquare C → CommutativeSquare Cᵒᵖ :=
+fun {C} [Category.{v, u} C] S => Square.toArrowArrowFunctor'.obj (Square.fromArrowArrowFunctor'.obj S).op
+def HomotopicalAlgebra.Projective.CommutativeSquare.unop.{v, u} : {C : Type u} →
+  [inst : Category.{v, u} C] → CommutativeSquare Cᵒᵖ → CommutativeSquare C :=
+fun {C} [Category.{v, u} C] S => Square.toArrowArrowFunctor'.obj (Square.fromArrowArrowFunctor'.obj S).unop
+def HomotopicalAlgebra.Projective.CommutativeSquare.span.{v, u} : {C : Type u} →
+  [inst : Category.{v, u} C] → CommutativeSquare C → WalkingSpan ⥤ C :=
+fun {C} [Category.{v, u} C] S => Limits.span (Arrow.Hom.left (Arrow.hom S)) (Arrow.left S).hom
+def HomotopicalAlgebra.Projective.CommutativeSquare.cocone.{v, u} : {C : Type u} →
+  [inst : Category.{v, u} C] → (S : CommutativeSquare C) → Cocone S.span :=
+fun {C} [Category.{v, u} C] S => PushoutCocone.mk (Arrow.right S).hom (Arrow.Hom.right (Arrow.hom S)) ⋯
+def HomotopicalAlgebra.Projective.CommutativeSquare.spanCone.{v, u} : {C : Type u} →
+  [inst : Category.{v, u} C] → (S : CommutativeSquare C) → Cone S.op.span.leftOp :=
+fun {C} [Category.{v, u} C] S => coneLeftOpOfCocone S.op.cocone
+def HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian.{v, u, vD, uD, vDJ, uDJ} : {C : Type u} →
+  [inst : Category.{v, u} C] →
+    {D : Type uD} →
+      [inst_1 : Category.{vD, uD} D] →
+        {DJ : Type uDJ} →
+          [inst_2 : Category.{vDJ, uDJ} DJ] →
+            (W : MorphismProperty C) →
+              (L : C ⥤ D) →
+                [L.IsLocalization W] →
+                  (LJ : (WalkingSpan ⥤ C) ⥤ DJ) →
+                    [LJ.IsLocalization (W.functorCategory WalkingSpan)] → CommutativeSquare C → Prop :=
+fun {C} [Category.{v, u} C] {D} [Category.{vD, uD} D] {DJ} [Category.{vDJ, uDJ} DJ] W L [L.IsLocalization W] LJ
+    [LJ.IsLocalization (W.functorCategory WalkingSpan)] S =>
+  IsHomotopyColimitCocone W L LJ S.cocone
+def HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian.{v, u, vD, uD, vDJ, uDJ} : {C : Type u} →
+  [inst : Category.{v, u} C] →
+    {D : Type uD} →
+      [inst_1 : Category.{vD, uD} D] →
+        {DJ : Type uDJ} →
+          [inst_2 : Category.{vDJ, uDJ} DJ] →
+            (W : MorphismProperty C) →
+              (L : C ⥤ D) →
+                [L.IsLocalization W] →
+                  (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ) →
+                    [LJ.IsLocalization (W.functorCategory WalkingSpanᵒᵖ)] → CommutativeSquare C → Prop :=
+fun {C} [Category.{v, u} C] {D} [Category.{vD, uD} D] {DJ} [Category.{vDJ, uDJ} DJ] W L [L.IsLocalization W] LJ
+    [LJ.IsLocalization (W.functorCategory WalkingSpanᵒᵖ)] S =>
+  IsHomotopyLimitCone W L LJ S.spanCone
+def HomotopicalAlgebra.Projective.CommutativeSquare.id.{v, u} : {C : Type u} →
+  [inst : Category.{v, u} C] → C → CommutativeSquare C :=
+fun {C} [Category.{v, u} C] X =>
+  Square.toArrowArrowFunctor'.obj
+    { X₁ := X, X₂ := X, X₃ := X, X₄ := X, f₁₂ := 𝟙 X, f₁₃ := 𝟙 X, f₂₄ := 𝟙 X, f₃₄ := 𝟙 X, fac := ⋯ }
+CategoryTheory.Localization.diagramRightOp.{uJ, vC, uC} {J : Type uJ} [SmallCategory J] {C : Type uC}
+  [Category.{vC, uC} C] : (Jᵒᵖ ⥤ C)ᵒᵖ ⥤ J ⥤ Cᵒᵖ
+'CategoryTheory.Localization.diagramRightOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Localization.diagramLeftOpOp.{uJ, vC, uC} {J : Type uJ} [SmallCategory J] {C : Type uC}
+  [Category.{vC, uC} C] : (J ⥤ Cᵒᵖ) ⥤ (Jᵒᵖ ⥤ C)ᵒᵖ
+'CategoryTheory.Localization.diagramLeftOpOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Localization.functorLeftOpEquivalence.{uJ, vC, uC} {J : Type uJ} [SmallCategory J] {C : Type uC}
+  [Category.{vC, uC} C] : (J ⥤ Cᵒᵖ)ᵒᵖ ≌ Jᵒᵖ ⥤ C
+'CategoryTheory.Localization.functorLeftOpEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Localization.diagramLocalizationLeftOp.{uJ, vC, uC, vDJ, uDJ} {J : Type uJ} [SmallCategory J]
+  {C : Type uC} [Category.{vC, uC} C] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ] (_W : MorphismProperty Cᵒᵖ)
+  (LJ : (J ⥤ Cᵒᵖ) ⥤ DJ) : (Jᵒᵖ ⥤ C) ⥤ DJᵒᵖ
+'CategoryTheory.Localization.diagramLocalizationLeftOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Localization.diagramLocalizationLeftOp_isLocalization.{uJ, vC, uC, vDJ, uDJ} {J : Type uJ}
+  [SmallCategory J] {C : Type uC} [Category.{vC, uC} C] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  (W : MorphismProperty Cᵒᵖ) (LJ : (J ⥤ Cᵒᵖ) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)] :
+  (diagramLocalizationLeftOp W LJ).IsLocalization (W.unop.functorCategory Jᵒᵖ)
+'CategoryTheory.Localization.diagramLocalizationLeftOp_isLocalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CategoryTheory.Localization.natIsoRightOp.{vC, uC, v_1, u_1} {C : Type uC} [Category.{vC, uC} C] {E : Type u_1}
+  [Category.{v_1, u_1} E] {F G : Cᵒᵖ ⥤ E} (e : F ≅ G) : G.rightOp ≅ F.rightOp
+'CategoryTheory.Localization.natIsoRightOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Localization.homotopyConstLeftOpFac.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ} [SmallCategory J]
+  {C : Type uC} [Category.{vC, uC} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  (W : MorphismProperty Cᵒᵖ) (LJ : (J ⥤ Cᵒᵖ) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)] (L : Cᵒᵖ ⥤ D)
+  [L.IsLocalization W] : L.rightOp ⋙ (homotopyConst W L LJ).op ≅ Functor.const Jᵒᵖ ⋙ diagramLocalizationLeftOp W LJ
+'CategoryTheory.Localization.homotopyConstLeftOpFac' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Localization.homotopyConstLeftOpIso.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ} [SmallCategory J]
+  {C : Type uC} [Category.{vC, uC} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  (W : MorphismProperty Cᵒᵖ) (LJ : (J ⥤ Cᵒᵖ) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)] (L : Cᵒᵖ ⥤ D)
+  [L.IsLocalization W] : homotopyConst W.unop L.rightOp (diagramLocalizationLeftOp W LJ) ≅ (homotopyConst W L LJ).op
+'CategoryTheory.Localization.homotopyConstLeftOpIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Localization.homotopyConstLeftOpIso_hom_app.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ}
+  [SmallCategory J] {C : Type uC} [Category.{vC, uC} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ}
+  [Category.{vDJ, uDJ} DJ] (W : MorphismProperty Cᵒᵖ) (LJ : (J ⥤ Cᵒᵖ) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)]
+  (L : Cᵒᵖ ⥤ D) [L.IsLocalization W] (X : C) :
+  (homotopyConstLeftOpIso W LJ L).hom.app (L.rightOp.obj X) =
+    (homotopyConstFac W.unop L.rightOp (diagramLocalizationLeftOp W LJ)).hom.app X ≫
+      (homotopyConstLeftOpFac W LJ L).inv.app X
+'CategoryTheory.Localization.homotopyConstLeftOpIso_hom_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Localization.homotopyLimitConeπ_leftOp.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ} [SmallCategory J]
+  {C : Type uC} [Category.{vC, uC} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  (W : MorphismProperty Cᵒᵖ) (LJ : (J ⥤ Cᵒᵖ) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)] (L : Cᵒᵖ ⥤ D)
+  [L.IsLocalization W] {F : J ⥤ Cᵒᵖ} (c : Cocone F) :
+  homotopyLimitConeπ W.unop L.rightOp (diagramLocalizationLeftOp W LJ) (coneLeftOpOfCocone c) =
+    (homotopyConstLeftOpIso W LJ L).hom.app (Opposite.op (L.obj c.pt)) ≫ (homotopyColimitCoconeι W L LJ c).op
+'CategoryTheory.Localization.homotopyLimitConeπ_leftOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Localization.homotopyLimitMap_leftOp.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ} [SmallCategory J]
+  {C : Type uC} [Category.{vC, uC} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  (W : MorphismProperty Cᵒᵖ) (LJ : (J ⥤ Cᵒᵖ) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)] (L : Cᵒᵖ ⥤ D)
+  [L.IsLocalization W] {F : J ⥤ Cᵒᵖ} (c : Cocone F) {Y : D} (f : L.obj c.pt ⟶ Y) :
+  homotopyLimitMap W.unop L.rightOp (diagramLocalizationLeftOp W LJ) (coneLeftOpOfCocone c) f.op =
+    (homotopyConstLeftOpIso W LJ L).hom.app (Opposite.op Y) ≫ (homotopyColimitMap W L LJ c f).op
+'CategoryTheory.Localization.homotopyLimitMap_leftOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Localization.homotopyColimitObjLeftOpEquiv.{vC, uC, vD, uD} {C : Type uC} [Category.{vC, uC} C]
+  {D : Type uD} [Category.{vD, uD} D] (L : Cᵒᵖ ⥤ D) {X : Cᵒᵖ} (Y : D) :
+  (L.obj X ⟶ Y) ≃ (Opposite.op Y ⟶ L.rightOp.obj (Opposite.unop X))
+'CategoryTheory.Localization.homotopyColimitObjLeftOpEquiv' depends on axioms: [propext]
+CategoryTheory.Localization.diagramLocalizationLeftOpObjIso.{uJ, vC, uC, vDJ, uDJ} {J : Type uJ} [SmallCategory J]
+  {C : Type uC} [Category.{vC, uC} C] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ] (W : MorphismProperty Cᵒᵖ)
+  (LJ : (J ⥤ Cᵒᵖ) ⥤ DJ) (F : J ⥤ Cᵒᵖ) : Opposite.op (LJ.obj F) ≅ (diagramLocalizationLeftOp W LJ).obj F.leftOp
+'CategoryTheory.Localization.diagramLocalizationLeftOpObjIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Localization.diagramOpEquiv.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ} [SmallCategory J] {C : Type uC}
+  [Category.{vC, uC} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  (W : MorphismProperty Cᵒᵖ) (LJ : (J ⥤ Cᵒᵖ) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)] (L : Cᵒᵖ ⥤ D)
+  [L.IsLocalization W] (F : J ⥤ Cᵒᵖ) (Y : D) :
+  (LJ.obj F ⟶ (homotopyConst W L LJ).obj Y) ≃ (Opposite.op ((homotopyConst W L LJ).obj Y) ⟶ Opposite.op (LJ.obj F))
+'CategoryTheory.Localization.diagramOpEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Localization.homotopyColimitDiagramLeftOpEquiv.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ}
+  [SmallCategory J] {C : Type uC} [Category.{vC, uC} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ}
+  [Category.{vDJ, uDJ} DJ] (W : MorphismProperty Cᵒᵖ) (LJ : (J ⥤ Cᵒᵖ) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)]
+  (L : Cᵒᵖ ⥤ D) [L.IsLocalization W] {F : J ⥤ Cᵒᵖ} (Y : D) :
+  (LJ.obj F ⟶ (homotopyConst W L LJ).obj Y) ≃
+    ((homotopyConst W.unop L.rightOp (diagramLocalizationLeftOp W LJ)).obj (Opposite.op Y) ⟶
+      (diagramLocalizationLeftOp W LJ).obj F.leftOp)
+'CategoryTheory.Localization.homotopyColimitDiagramLeftOpEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CategoryTheory.Localization.bijective_homotopyLimitMap_leftOp_iff.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ}
+  [SmallCategory J] {C : Type uC} [Category.{vC, uC} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ}
+  [Category.{vDJ, uDJ} DJ] (W : MorphismProperty Cᵒᵖ) (LJ : (J ⥤ Cᵒᵖ) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)]
+  (L : Cᵒᵖ ⥤ D) [L.IsLocalization W] {F : J ⥤ Cᵒᵖ} (c : Cocone F) (Y : D) :
+  Function.Bijective (homotopyColimitMap W L LJ c) ↔
+    Function.Bijective (homotopyLimitMap W.unop L.rightOp (diagramLocalizationLeftOp W LJ) (coneLeftOpOfCocone c))
+'CategoryTheory.Localization.bijective_homotopyLimitMap_leftOp_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CategoryTheory.Localization.isHomotopyColimitCocone_leftOp_iff.{uJ, vC, uC, vD, uD, vDJ, uDJ} {J : Type uJ}
+  [SmallCategory J] {C : Type uC} [Category.{vC, uC} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ}
+  [Category.{vDJ, uDJ} DJ] (W : MorphismProperty Cᵒᵖ) (LJ : (J ⥤ Cᵒᵖ) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)]
+  (L : Cᵒᵖ ⥤ D) [L.IsLocalization W] {F : J ⥤ Cᵒᵖ} (c : Cocone F) :
+  IsHomotopyColimitCocone W L LJ c ↔
+    IsHomotopyLimitCone W.unop L.rightOp (diagramLocalizationLeftOp W LJ) (coneLeftOpOfCocone c)
+'CategoryTheory.Localization.isHomotopyColimitCocone_leftOp_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CategoryTheory.Localization.Functor.IsLocalization.rightOp.{vC, uC, vD, uD} {C : Type uC} [Category.{vC, uC} C]
+  {D : Type uD} [Category.{vD, uD} D] (W : MorphismProperty Cᵒᵖ) (L : Cᵒᵖ ⥤ D) [L.IsLocalization W] :
+  L.rightOp.IsLocalization W.unop
+'CategoryTheory.Localization.Functor.IsLocalization.rightOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.op.{v, u} {C : Type u} [Category.{v, u} C] (S : CommutativeSquare C) :
+  CommutativeSquare Cᵒᵖ
+'HomotopicalAlgebra.Projective.CommutativeSquare.op' depends on axioms: [propext, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.unop.{v, u} {C : Type u} [Category.{v, u} C]
+  (S : CommutativeSquare Cᵒᵖ) : CommutativeSquare C
+'HomotopicalAlgebra.Projective.CommutativeSquare.unop' depends on axioms: [propext, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.unop_op.{v, u} {C : Type u} [Category.{v, u} C]
+  (S : CommutativeSquare C) : S.op.unop = S
+'HomotopicalAlgebra.Projective.CommutativeSquare.unop_op' depends on axioms: [propext, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.op_unop.{v, u} {C : Type u} [Category.{v, u} C]
+  (S : CommutativeSquare Cᵒᵖ) : S.unop.op = S
+'HomotopicalAlgebra.Projective.CommutativeSquare.op_unop' depends on axioms: [propext, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.span.{v, u} {C : Type u} [Category.{v, u} C] (S : CommutativeSquare C) :
+  WalkingSpan ⥤ C
+'HomotopicalAlgebra.Projective.CommutativeSquare.span' depends on axioms: [propext, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.cocone.{v, u} {C : Type u} [Category.{v, u} C]
+  (S : CommutativeSquare C) : Cocone S.span
+'HomotopicalAlgebra.Projective.CommutativeSquare.cocone' depends on axioms: [propext, Classical.choice, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.span_obj_zero.{v, u} {C : Type u} [Category.{v, u} C]
+  (S : CommutativeSquare C) : S.span.obj WalkingSpan.zero = (Arrow.left S).left
+'HomotopicalAlgebra.Projective.CommutativeSquare.span_obj_zero' depends on axioms: [propext, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.span_obj_left.{v, u} {C : Type u} [Category.{v, u} C]
+  (S : CommutativeSquare C) : S.span.obj WalkingSpan.left = (Arrow.right S).left
+'HomotopicalAlgebra.Projective.CommutativeSquare.span_obj_left' depends on axioms: [propext, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.span_obj_right.{v, u} {C : Type u} [Category.{v, u} C]
+  (S : CommutativeSquare C) : S.span.obj WalkingSpan.right = (Arrow.left S).right
+'HomotopicalAlgebra.Projective.CommutativeSquare.span_obj_right' depends on axioms: [propext, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.cocone_pt.{v, u} {C : Type u} [Category.{v, u} C]
+  (S : CommutativeSquare C) : S.cocone.pt = (Arrow.right S).right
+'HomotopicalAlgebra.Projective.CommutativeSquare.cocone_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.spanCone.{v, u} {C : Type u} [Category.{v, u} C]
+  (S : CommutativeSquare C) : Cone S.op.span.leftOp
+'HomotopicalAlgebra.Projective.CommutativeSquare.spanCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.spanCone_π_app.{v, u} {C : Type u} [Category.{v, u} C]
+  (S : CommutativeSquare C) (j : WalkingSpanᵒᵖ) : S.spanCone.π.app j = (S.op.cocone.ι.app (Opposite.unop j)).unop
+'HomotopicalAlgebra.Projective.CommutativeSquare.spanCone_π_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  (W : MorphismProperty C) (L : C ⥤ D) [L.IsLocalization W] (LJ : (WalkingSpan ⥤ C) ⥤ DJ)
+  [LJ.IsLocalization (W.functorCategory WalkingSpan)] (S : CommutativeSquare C) : Prop
+'HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  (W : MorphismProperty C) (L : C ⥤ D) [L.IsLocalization W] (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
+  [LJ.IsLocalization (W.functorCategory WalkingSpanᵒᵖ)] (S : CommutativeSquare C) : Prop
+'HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_unop_iff.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  (W : MorphismProperty Cᵒᵖ) (LJ : (WalkingSpan ⥤ Cᵒᵖ) ⥤ DJ) [LJ.IsLocalization (W.functorCategory WalkingSpan)]
+  (L : Cᵒᵖ ⥤ D) [L.IsLocalization W] (S : CommutativeSquare Cᵒᵖ) :
+  IsHomotopyCocartesian W L LJ S ↔ IsHomotopyCartesian W.unop L.rightOp (diagramLocalizationLeftOp W LJ) S.unop
+'HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_unop_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCartesian_op_iff.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  (W : MorphismProperty Cᵒᵖ) (LJ : (WalkingSpan ⥤ Cᵒᵖ) ⥤ DJ) [LJ.IsLocalization (W.functorCategory WalkingSpan)]
+  (L : Cᵒᵖ ⥤ D) [L.IsLocalization W] (S : CommutativeSquare C) :
+  IsHomotopyCartesian W.unop L.rightOp (diagramLocalizationLeftOp W LJ) S ↔ IsHomotopyCocartesian W L LJ S.op
+'HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCartesian_op_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.id.{v, u} {C : Type u} [Category.{v, u} C] (X : C) : CommutativeSquare C
+'HomotopicalAlgebra.Projective.CommutativeSquare.id' depends on axioms: [propext, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.op_id.{v, u} {C : Type u} [Category.{v, u} C] (X : C) :
+  (CommutativeSquare.id X).op = CommutativeSquare.id (Opposite.op X)
+'HomotopicalAlgebra.Projective.CommutativeSquare.op_id' depends on axioms: [propext, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian.of_bijective.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  {W : MorphismProperty C} {L : C ⥤ D} [L.IsLocalization W] {LJ : (WalkingSpan ⥤ C) ⥤ DJ}
+  [LJ.IsLocalization (W.functorCategory WalkingSpan)] {S : CommutativeSquare C}
+  (h : ∀ (Y : D), Function.Bijective (homotopyColimitMap W L LJ S.cocone)) : IsHomotopyCocartesian W L LJ S
+'HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian.of_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian.bijective.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  {W : MorphismProperty C} {L : C ⥤ D} [L.IsLocalization W] {LJ : (WalkingSpan ⥤ C) ⥤ DJ}
+  [LJ.IsLocalization (W.functorCategory WalkingSpan)] {S : CommutativeSquare C} (h : IsHomotopyCocartesian W L LJ S)
+  (Y : D) : Function.Bijective (homotopyColimitMap W L LJ S.cocone)
+'HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian.bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian.desc.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  {W : MorphismProperty C} {L : C ⥤ D} [L.IsLocalization W] {LJ : (WalkingSpan ⥤ C) ⥤ DJ}
+  [LJ.IsLocalization (W.functorCategory WalkingSpan)] {S : CommutativeSquare C} (h : IsHomotopyCocartesian W L LJ S)
+  {Y : D} (τ : LJ.obj S.span ⟶ (homotopyConst W L LJ).obj Y) : L.obj S.cocone.pt ⟶ Y
+'HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian.desc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian.desc_spec.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  {W : MorphismProperty C} {L : C ⥤ D} [L.IsLocalization W] {LJ : (WalkingSpan ⥤ C) ⥤ DJ}
+  [LJ.IsLocalization (W.functorCategory WalkingSpan)] {S : CommutativeSquare C} (h : IsHomotopyCocartesian W L LJ S)
+  {Y : D} (τ : LJ.obj S.span ⟶ (homotopyConst W L LJ).obj Y) : homotopyColimitMap W L LJ S.cocone (h.desc τ) = τ
+'HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian.desc_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian.of_bijective.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  {W : MorphismProperty C} {L : C ⥤ D} [L.IsLocalization W] {LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ}
+  [LJ.IsLocalization (W.functorCategory WalkingSpanᵒᵖ)] {S : CommutativeSquare C}
+  (h : ∀ (Y : D), Function.Bijective (homotopyLimitMap W L LJ S.spanCone)) : IsHomotopyCartesian W L LJ S
+'HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian.of_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian.bijective.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  {W : MorphismProperty C} {L : C ⥤ D} [L.IsLocalization W] {LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ}
+  [LJ.IsLocalization (W.functorCategory WalkingSpanᵒᵖ)] {S : CommutativeSquare C} (h : IsHomotopyCartesian W L LJ S)
+  (Y : D) : Function.Bijective (homotopyLimitMap W L LJ S.spanCone)
+'HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian.bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian.lift.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  {W : MorphismProperty C} {L : C ⥤ D} [L.IsLocalization W] {LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ}
+  [LJ.IsLocalization (W.functorCategory WalkingSpanᵒᵖ)] {S : CommutativeSquare C} (h : IsHomotopyCartesian W L LJ S)
+  {Y : D} (τ : (homotopyConst W L LJ).obj Y ⟶ LJ.obj S.op.span.leftOp) : Y ⟶ L.obj S.spanCone.pt
+'HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian.lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian.lift_spec.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  {W : MorphismProperty C} {L : C ⥤ D} [L.IsLocalization W] {LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ}
+  [LJ.IsLocalization (W.functorCategory WalkingSpanᵒᵖ)] {S : CommutativeSquare C} (h : IsHomotopyCartesian W L LJ S)
+  {Y : D} (τ : (homotopyConst W L LJ).obj Y ⟶ LJ.obj S.op.span.leftOp) :
+  homotopyLimitMap W L LJ S.spanCone (h.lift τ) = τ
+'HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian.lift_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.idIsColimit.{v, u} {C : Type u} [Category.{v, u} C] (X : C) :
+  IsColimit (CommutativeSquare.id X).cocone
+'HomotopicalAlgebra.Projective.CommutativeSquare.idIsColimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.id_isHomotopyCocartesian.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ] [ModelCategory C]
+  (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)] (LJ : (WalkingSpan ⥤ C) ⥤ DJ)
+  [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpan)] (X : C) [IsCofibrant X] :
+  IsHomotopyCocartesian (weakEquivalences C) L LJ (CommutativeSquare.id X)
+'HomotopicalAlgebra.Projective.CommutativeSquare.id_isHomotopyCocartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.id_isHomotopyCartesian.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ] [ModelCategory C]
+  (L : Cᵒᵖ ⥤ D) [L.IsLocalization (weakEquivalences Cᵒᵖ)] (LJ : (WalkingSpan ⥤ Cᵒᵖ) ⥤ DJ)
+  [LJ.IsLocalization ((weakEquivalences Cᵒᵖ).functorCategory WalkingSpan)] (X : C) [IsFibrant X] :
+  IsHomotopyCartesian (weakEquivalences Cᵒᵖ).unop L.rightOp (diagramLocalizationLeftOp (weakEquivalences Cᵒᵖ) LJ)
+    (CommutativeSquare.id X)
+'HomotopicalAlgebra.Projective.CommutativeSquare.id_isHomotopyCartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.initial_isHomotopyCocartesian.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ] [ModelCategory C]
+  (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)] (LJ : (WalkingSpan ⥤ C) ⥤ DJ)
+  [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpan)] :
+  IsHomotopyCocartesian (weakEquivalences C) L LJ (CommutativeSquare.id (⊥_ C))
+'HomotopicalAlgebra.Projective.CommutativeSquare.initial_isHomotopyCocartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.terminal_isHomotopyCartesian.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ] [ModelCategory C]
+  (L : Cᵒᵖ ⥤ D) [L.IsLocalization (weakEquivalences Cᵒᵖ)] (LJ : (WalkingSpan ⥤ Cᵒᵖ) ⥤ DJ)
+  [LJ.IsLocalization ((weakEquivalences Cᵒᵖ).functorCategory WalkingSpan)] :
+  IsHomotopyCartesian (weakEquivalences Cᵒᵖ).unop L.rightOp (diagramLocalizationLeftOp (weakEquivalences Cᵒᵖ) LJ)
+    (CommutativeSquare.id (⊤_ C))
+'HomotopicalAlgebra.Projective.CommutativeSquare.terminal_isHomotopyCartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

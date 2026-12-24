@@ -6708,3 +6708,28 @@ remain startable. AL §6.2.1, WFS §3.3.2, §4.1.2, §4.1.3 and §5.2.2 remain w
 unfinished prerequisites, including held AL §3.2.x rows where applicable. AL §3.2.1 and
 §3.2.2 stay last and held. Reminder `r1470429` replaces `r1463186` for two hours; the bundle
 refresh follows for its approximately 08:00 UTC collection.
+
+## MC §3.2.2 solved and integrated; AL §6.1.1 next — 2026-12-24T01:10:19Z
+
+Ultramath `smy0rd186` ended solved with two accepted solutions. Direction A
+`5e849e602535bc3f7df6d614cf9fb10aee5d00ef` is integrated as
+`e3f82f66447adde615cf142024a6f2c68e3d5641`. It uses the actual span/cocone and proves the
+genuine leftOp homotopy-limit dual via explicit localized Hom equivalences. Its cofibrant and
+fibrant identity witnesses specialize to initial and terminal objects. Independent replay passed
+actual long lines, the **4,532-job --wfail** build, all three warning-fatal replays, **49**
+ordinary-import allowed axiom reports and canonical consumers, native LocalAxioms (**83
+declarations/zero violations**), focused module-system checking, exact-base lint (**83
+declarations/13 environment linters/no findings**) and Q5 (maxima **29/14/23**). The integrated
+TauCeti tree equals A exactly; its ordinary **4,532-job** build, all three replays and integrated
+API replay passed. Reviews: `checks/mc-3.2.2-a-coordinator-review.md` and
+`checks/mc-3.2.2-integrated-review.md`.
+
+Direction B `7e7bd5e20d80f7594d52142c1744fc03675a58f9` remains the accepted smaller alternative,
+not stacked. MISTAKES.md entry 281 records the integrated `--wfail` dependency-warning scope
+issue, not a proof failure. No full verifier or external CI is claimed.
+
+All dependent queue labels were recomputed: MC §3.2.3 is now ready; MC §3.2.4 waits only on
+§3.2.3; MC §3.2.7 waits on §3.2.3–§3.2.5; MC §3.3.3 waits on §3.2.3–§3.2.4; and MC §3.3.4
+waits on §3.2.7, §3.3.2 and §3.3.3. AL §6.1.1 is next under the current steering, with preflight
+at `checks/next-al-6.1.1/PREFLIGHT.md`. The accepted-result backup refresh and milestone push
+precede its launch. Reminder `r1470429` remains active.
