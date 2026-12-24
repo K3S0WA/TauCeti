@@ -1,0 +1,106 @@
+{
+  "total_count": 1,
+  "incomplete_results": false,
+  "items": [
+    {
+      "url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/59123",
+      "repository_url": "https://api.github.com/repos/TauCetiProject/TauCeti",
+      "labels_url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/59123/labels{/name}",
+      "comments_url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/59123/comments",
+      "events_url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/59123/events",
+      "html_url": "https://github.com/TauCetiProject/TauCeti/pull/59123",
+      "id": 6971730161,
+      "node_id": "PR_kwDOSup8rs8AAAABWY-fYQ",
+      "number": 59123,
+      "title": "feat: compare the straightening simplices with standard simplices",
+      "user": {
+        "login": "fNeugebauer",
+        "id": 49565074,
+        "node_id": "MDQ6VXNlcjQ5NTY1MDc0",
+        "avatar_url": "https://avatars.githubusercontent.com/u/49565074?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/fNeugebauer",
+        "html_url": "https://github.com/fNeugebauer",
+        "followers_url": "https://api.github.com/users/fNeugebauer/followers",
+        "following_url": "https://api.github.com/users/fNeugebauer/following{/other_user}",
+        "gists_url": "https://api.github.com/users/fNeugebauer/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/fNeugebauer/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/fNeugebauer/subscriptions",
+        "organizations_url": "https://api.github.com/users/fNeugebauer/orgs",
+        "repos_url": "https://api.github.com/users/fNeugebauer/repos",
+        "events_url": "https://api.github.com/users/fNeugebauer/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/fNeugebauer/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 11599543517,
+          "node_id": "LA_kwDOSup8rs8AAAACs2L83Q",
+          "url": "https://api.github.com/repos/TauCetiProject/TauCeti/labels/awaiting-author",
+          "name": "awaiting-author",
+          "color": "e99695",
+          "default": false,
+          "description": "A review requested changes; author action needed",
+          "archived_at": null,
+          "archived_by": null
+        },
+        {
+          "id": 12723167599,
+          "node_id": "LA_kwDOSup8rs8AAAAC9lwhbw",
+          "url": "https://api.github.com/repos/TauCetiProject/TauCeti/labels/roadmap/GeneralizedCohomology",
+          "name": "roadmap/GeneralizedCohomology",
+          "color": "1d76db",
+          "default": false,
+          "description": "PR declares the GeneralizedCohomology roadmap as its primary association",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 2,
+      "created_at": "2026-12-12T22:02:37Z",
+      "updated_at": "2026-12-20T19:58:15Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "CONTRIBUTOR",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "active_lock_reason": null,
+      "draft": false,
+      "pull_request": {
+        "url": "https://api.github.com/repos/TauCetiProject/TauCeti/pulls/59123",
+        "html_url": "https://github.com/TauCetiProject/TauCeti/pull/59123",
+        "diff_url": "https://github.com/TauCetiProject/TauCeti/pull/59123.diff",
+        "patch_url": "https://github.com/TauCetiProject/TauCeti/pull/59123.patch",
+        "merged_at": null
+      },
+      "body": "Roadmap: GeneralizedCohomology\n\nFor [G2.11, unmarked straightening](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/GeneralizedCohomology/README.md#L1331-L1343), construct the cosimplicial quotient Q of barycentric subdivision by identifying chains sharing a vertex and agreeing above that vertex at every stage. The last-vertex map descends to Qⁿ → Δ[n]. A section by initial segments and an explicit simplicial homotopy prove this is a weak homotopy equivalence in every degree.\n\nConstruct the realization–singular adjunction, the monoidal structure on Sing_Q and the natural embedding K → Sing_Q K, with a simplex formula for products. The identification with the rigidified mapping spaces and the construction of unstraightening are separate steps.\n\nQuality pass:\n- Q1 Mathlib duplicates: checked — Reused subdivision, NonemptyFiniteChains, restrictedULiftYoneda and Functor.Monoidal.ofChosenFiniteProducts.\n- Q2 Tau Ceti duplicates, on main and in open PRs: checked — Reused sdLastVertex and nerve homotopies. Checked straightening, rigidification, Sing_Q and largest-element comparisons. #59058 and #59076 concern edge criteria.\n- Q3 Hypotheses: checked — No fibrancy conditions. Descent must respect the collapse. In Δ[1] the identity on the subdivision distinguishes the vertices {1} and {0,1} identified by the quotient. Conversely {0} and {1} have different maxima, so the last-vertex map cannot identify arbitrary pairs.\n- Q4 Section variables: checked — Kept the universe arbitrary. The section and homotopy are degreewise.\n- Q5 Proofs of at most 50 lines: checked — The relation, homotopy and product computations are split into proofs of fewer than 30 lines.\n\nThe quotient now lives under `TauCeti.straighteningSimplex`. The general enlargement lemma lives in Mathlib’s existing `SimplexCategory` namespace.\n\n[Revision 82b01d9dfd](https://github.com/fNeugebauer/TauCeti/commit/82b01d9dfdced1f8a3055ff15be0a77353464a13) passed a local build of 5 changed modules with Lean 4.37.0-rc2, a separate import test, axiom checks, module checks and scoped environment and documentation lint. Full integration is left to CI.",
+      "reactions": {
+        "url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/59123/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/59123/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "score": 1.0
+    }
+  ],
+  "search_type": "lexical"
+}

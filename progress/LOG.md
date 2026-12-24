@@ -7429,3 +7429,23 @@ A is integrated because it is smaller and includes the transpose API; B is not s
 is now dependency-ready and next, followed by §3.3.5 and the scheduled §3.2.6 resume. Disk is
 **16 GiB free**. No full verifier, external CI, push or PR is claimed. Refresh the backup before
 reusing the accepted worktrees for the next run; keep the two-hour reminder active.
+
+## MC §3.3.3 solved-result backup refresh — 2026-12-24T18:04:54Z
+
+The solved-result bundle passes `git bundle verify`, emits **12 refs** with **16 prerequisites** and
+two upstream-only positive refs, is **6,789,170 bytes**, and has SHA-256
+`74ed97d56704d0940513b3c8339e2cd56852f1a28903e11667d57fd5a486195f`. It includes A
+`7927041cebfd`, B `ee28389694`, integrated A `b69eacc69e` in `programme` history, and `programme`
+at `ae6284cc4e`. Verification: `checks/mc-3.3.3-solved-backup-refresh.log`; manifest:
+`backup/tauceti-unpushed.txt`. Accepted worktrees may now be reused sequentially without allocating
+new source checkouts. Disk is **16 GiB free**. No full verifier, push or PR was made.
+
+## MC §3.3.4 preflight — 2026-12-24T18:04:54Z
+
+Refreshed upstream TauCeti to `4cab27443e99d25fbc06aed4485251807c6ffd71` and roadmap to
+`35142669f7ace3659b01b2e7e985dc85d41e90d0`; the target statement is unchanged. The exact-target
+open-PR search returned zero. The broader proper/homotopy-cartesian hit #59123 concerns
+straightening simplices and is unrelated. #7256 covers §3.3.4. Prepared
+`checks/next-mc-3.3.4/PREFLIGHT.md`, `canonical-excerpt.md`, `AUDIT.md` and raw API files. Direction
+A uses opposite-category transport; B uses direct derived-limit/injective-cospan resolution. No run
+has been started yet in this record section.
