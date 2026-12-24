@@ -7203,3 +7203,24 @@ A `60eeb5267c`, integrated `programme` `0508102523`, active B `620a08f2a8`, and 
 `backup/tauceti-unpushed.txt`. Disk is **23 GiB free**, below the cleanup threshold but above the
 15 GiB small-build start and 10 GiB floor; no full verifier was started. B remains active, and the
 two-hour reminder is renewed. No push or PR was made.
+
+
+## Queue checkpoint and MC §3.3.3 preflight — 2026-12-24T14:10:02Z
+
+The post-acceptance bundle still verifies with seven refs and SHA-256
+`061494bd1f5343833d785b904ed3e423bd323dfe3ea889d6af415170ddf80a51`; the working tree is clean
+and disk is **23 GiB free**. Direction A of `smy1gghzg` remains accepted/integrated as
+`60eeb5267c`/`dd374a593e`. B has committed full direct pasting, actual-limit gluing, consumers and
+lint cleanup (`7d2007d330`), with a clean worktree, but has not submitted a report. No new verdict
+or integration was made.
+
+Prepared `checks/next-mc-3.3.3/PREFLIGHT.md`, canonical excerpt, readiness audit and raw API
+responses without allocating another run. Roadmap `b1a671daa64a50df8b5e757a9624fbf61ad202c7`
+preserves the target; upstream TauCeti remains `f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92` and
+supplies generic properness only. Live #7256 covers §3.3.3. Exact-target PR search and the proper/
+homotopy-cocartesian search both returned zero complete results. Direction A uses projective-span
+resolution and the genuine localized-square characterization; B uses factor-and-paste with weak
+equivalences supplied by left properness. Neither may use §3.3.2 or later gluing results. The core
+statement must conclude actual `IsHomotopyCocartesian` for an arbitrary pushout square with a
+cofibration leg. The successor order remains B, then §3.3.2, §3.3.3 and §3.3.4. No new run, build,
+full verifier, push or PR was started. The two-hour reminder is renewed.
