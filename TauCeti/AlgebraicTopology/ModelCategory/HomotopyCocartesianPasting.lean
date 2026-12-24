@@ -111,7 +111,7 @@ noncomputable abbrev pushoutSquareNatMap [HasColimitsOfShape WalkingSpan C]
       · exact (colimit.ι_map φ WalkingSpan.right).symm)
 
 /-- The terminal component of `pushoutSquareNatMap` is the actual induced colimit map. -/
-@[simp] lemma pushoutSquareNatMap_right_right [HasColimitsOfShape WalkingSpan C]
+lemma pushoutSquareNatMap_right_right [HasColimitsOfShape WalkingSpan C]
     {S T : WalkingSpan ⥤ C} (φ : S ⟶ T) :
     (pushoutSquareNatMap φ).right.right = colim.map φ := rfl
 
