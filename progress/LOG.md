@@ -7406,3 +7406,26 @@ is **6,751,451 bytes**, and has SHA-256
 Verification: `checks/al-7.1.3-r3-backup-refresh.log`; manifest: `backup/tauceti-unpushed.txt`.
 The manifest correctly records `no full receipt`. Disk is **17 GiB free**. No full verifier, push or
 PR was made. `smy1ruehy` remains active with no report awaiting verdict; the reminder is renewed.
+
+## MC §3.3.3 solved with two proofs — 2026-12-24T18:01:42Z
+
+Accepted Direction A `7927041cebfd8dd573e5299ba77a56066272e996` and integrated it unchanged as
+`b69eacc69ed506833a8419e08ffe302403782437`; accepted Direction B
+`ee28389694aa922e10c9c4ed2540c75cfc2acd2d` as an independent alternative and ended `smy1ruehy`
+solved with two proofs. A proves the full resolution comparison and both cofibration-leg forms;
+B independently adds a public factorization rectangle and actual pasting. Neither uses §3.3.2 or
+later gluing target theorems.
+
+A's coordinator replay passed the **4,574-job --wfail** build, both replays, **7** allowed principal
+axiom reports, independent full-resolution/both-leg consumers, native LocalAxioms **50/0**, focused
+isModule, exact-base lint **50 declarations/13 linters/no findings**, and spans max **50**. B passed
+the same build, both replays, **14** allowed reports, independent bundled/commutative/orientation
+consumers, native LocalAxioms **75/0**, exact-base lint **75 declarations/no findings**, and spans
+max **50**. Integrated A passed the build/replays/consumers and **50/0** with byte-identical sources.
+Reviews: `checks/mc-3.3.3-a-coordinator-review.md`, `checks/mc-3.3.3-b-coordinator-review.md`, and
+`checks/mc-3.3.3-integrated-review.md`. MISTAKES.md entries 301–302 record harness/cache issues only.
+
+A is integrated because it is smaller and includes the transpose API; B is not stacked. MC §3.3.4
+is now dependency-ready and next, followed by §3.3.5 and the scheduled §3.2.6 resume. Disk is
+**16 GiB free**. No full verifier, external CI, push or PR is claimed. Refresh the backup before
+reusing the accepted worktrees for the next run; keep the two-hour reminder active.

@@ -1701,3 +1701,17 @@ Updated: 2026-12-22T09:10:00Z
     than through the required background mechanism. Every complete final check passed. Kind:
     tooling/workflow. Rule: use `background: true` with no short timeout for every potentially
     multi-minute review and integrated replay; these were not candidate or mathematical failures.
+
+301. **The MC §3.3.3 B orientation consumer inherited an unused left-properness instance.** The
+    warning-fatal coordinator harness failed even though the candidate had passed. Adding
+    `omit [IsLeftProper C] in` before the docstring fixed the scratch consumer; no source changed.
+    Kind: tooling/workflow. Rule: omit section instances not used by an orientation-only consumer
+    and place the `omit` command before its documentation.
+
+302. **The first MC §3.3.3 integrated build used the main checkout's stale incomplete Lake cache.**
+    It replayed dependencies with bibliography warnings under `--wfail`, unlike A's verified build
+    environment. The corrected harness asserts that integrated and candidate TauCeti trees are
+    byte-identical, then replays in A's environment; every integrated check passed. Kind:
+    tooling/workflow. Rule: align Lake outputs with the verified candidate or refresh the cache,
+    rather than treating dependency-replay warnings as candidate failures. Several complete reviews
+    also again ran in the foreground; use `background: true` with no short timeout as required.
