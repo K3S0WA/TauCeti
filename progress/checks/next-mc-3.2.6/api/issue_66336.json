@@ -1,0 +1,99 @@
+{
+  "url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/66336",
+  "repository_url": "https://api.github.com/repos/TauCetiProject/TauCeti",
+  "labels_url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/66336/labels{/name}",
+  "comments_url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/66336/comments",
+  "events_url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/66336/events",
+  "html_url": "https://github.com/TauCetiProject/TauCeti/pull/66336",
+  "id": 7188726997,
+  "node_id": "PR_kwDOSup8rs8AAAABZGW-AQ",
+  "number": 66336,
+  "title": "feat: Auslander's lemma on well-ordered filtrations",
+  "user": {
+    "login": "haruhisa-enomoto",
+    "id": 73296681,
+    "node_id": "MDQ6VXNlcjczMjk2Njgx",
+    "avatar_url": "https://avatars.githubusercontent.com/u/73296681?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/haruhisa-enomoto",
+    "html_url": "https://github.com/haruhisa-enomoto",
+    "followers_url": "https://api.github.com/users/haruhisa-enomoto/followers",
+    "following_url": "https://api.github.com/users/haruhisa-enomoto/following{/other_user}",
+    "gists_url": "https://api.github.com/users/haruhisa-enomoto/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/haruhisa-enomoto/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/haruhisa-enomoto/subscriptions",
+    "organizations_url": "https://api.github.com/users/haruhisa-enomoto/orgs",
+    "repos_url": "https://api.github.com/users/haruhisa-enomoto/repos",
+    "events_url": "https://api.github.com/users/haruhisa-enomoto/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/haruhisa-enomoto/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 11599543517,
+      "node_id": "LA_kwDOSup8rs8AAAACs2L83Q",
+      "url": "https://api.github.com/repos/TauCetiProject/TauCeti/labels/awaiting-author",
+      "name": "awaiting-author",
+      "color": "e99695",
+      "default": false,
+      "description": "A review requested changes; author action needed",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 13221417329,
+      "node_id": "LA_kwDOSup8rs8AAAADFA7RcQ",
+      "url": "https://api.github.com/repos/TauCetiProject/TauCeti/labels/roadmap/NoncommutativeFlatness",
+      "name": "roadmap/NoncommutativeFlatness",
+      "color": "1d76db",
+      "default": false,
+      "description": "PR declares the NoncommutativeFlatness roadmap as its primary association",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 1,
+  "created_at": "2026-12-22T15:14:14Z",
+  "updated_at": "2026-12-24T14:57:48Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "CONTRIBUTOR",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "active_lock_reason": null,
+  "draft": false,
+  "pull_request": {
+    "url": "https://api.github.com/repos/TauCetiProject/TauCeti/pulls/66336",
+    "html_url": "https://github.com/TauCetiProject/TauCeti/pull/66336",
+    "diff_url": "https://github.com/TauCetiProject/TauCeti/pull/66336.diff",
+    "patch_url": "https://github.com/TauCetiProject/TauCeti/pull/66336.patch",
+    "merged_at": null
+  },
+  "body": "This PR proves Auslander's lemma on well-ordered filtrations [Au, Prop. 3]. Let `(A i)` be an increasing family of subobjects of `X`, indexed by a well-ordered type, with union `X`. If every quotient `A i / ⋃_{j < i} A j` has projective dimension at most `n`, then so does `X`. Following the roadmap's category-first convention, nothing is proved for rings directly. The statement holds in abelian and Grothendieck abelian categories, so it applies to `ModCat C` for an essentially small preadditive `C` and to `ModuleCat A` at once. Both instances resolve by `inferInstance`.\n\nIn `TauCeti/Algebra/Homology/Ext/Basic.lean`, next to the existing short-exact lifting criteria, for a short exact `0 ⟶ K ⟶ M ⟶ L ⟶ 0` in an abelian category:\n- `ShortComplex.ShortExact.hasLiftingProperty_of_subsingleton_ext_one`: a monomorphism whose cokernel `Q` has `Ext¹(Q, K) = 0` has the left lifting property against `M ⟶ L`. `M` need not be injective. This generalises Mathlib's `epiWithInjectiveKernel.hasLiftingProperty`, which is the case of injective `K`.\n- `ShortComplex.ShortExact.subsingleton_ext_one_of_hasLiftingProperty`: conversely, a morphism with that lifting property whose cokernel `Q` has `Ext¹(Q, M) = 0` satisfies `Ext¹(Q, K) = 0`.\n- `ShortComplex.ShortExact.exists_mk₀_comp_extClass_eq` (existing) is generalised from `[Injective S.X₂]` to `[Subsingleton (Ext X S.X₂ 1)]`, so that `subsingleton_ext_one_of_hasLiftingProperty` can call it. Its two injective consumers, in `Ext/Copresentation.lean` and `Ext/Coproduct.lean`, now supply `Ext.subsingleton_of_injective`.\n\nNew file `TauCeti/Algebra/Homology/Ext/TransfiniteComposition.lean`:\n- `MorphismProperty.TransfiniteCompositionOfShape.subsingleton_ext_cokernel` (**Eklof's lemma**, with `[EnoughInjectives C]`): if `f` is a transfinite composition of monomorphisms whose successor cokernels `Q` satisfy `Extⁿ⁺¹(Q, K) = 0`, then `Extⁿ⁺¹(cokernel f, K) = 0`. Mathlib's stability of `W.llp` under transfinite composition (`isStableUnderTransfiniteCompositionOfShape_llp`) gives the degree-one case. Higher degrees follow by dimension shifting along the chosen injective presentation.\n\nNew file `TauCeti/CategoryTheory/Abelian/Projective/Dimension/TransfiniteComposition.lean`, in an abelian category `C` with enough injectives:\n- `MorphismProperty.TransfiniteCompositionOfShape.hasProjectiveDimensionLE_cokernel`: if `f` is a transfinite composition of monomorphisms whose successor cokernels have projective dimension `≤ n`, then `cokernel f` has projective dimension `≤ n`. `MorphismProperty.TransfiniteCompositionOfShape.hasProjectiveDimensionLE` is the case where the chain starts at a zero object. Both are used with dot notation on the composition witness `t`.\n\nNew file `TauCeti/CategoryTheory/Abelian/GrothendieckCategory/Subobject.lean`:\n- `IsGrothendieckAbelian.isWellOrderContinuous_of_subobjectMk_eq_iSup`: a chain `F : J ⥤ MonoOver X` in a Grothendieck abelian category whose value at each limit element `m` is the supremum of its values at `k < m` has a well-order-continuous underlying functor. Its proof follows Mathlib's continuity instance for `generatingMonomorphisms.functor` (Joël Riou), credited in the file. It replaces the two copies of this argument already on main, for `IsEnlargeable` in `GrothendieckCategory/TransfiniteComposition.lean` and for `KInjectiveCriterion` in `ModelCategory/KInjective/Criterion.lean`, and is used for the chain below.\n\nNew file `TauCeti/CategoryTheory/Abelian/GrothendieckCategory/ProjectiveDimension.lean`:\n- `IsGrothendieckAbelian.hasProjectiveDimensionLE_of_iSup_eq_top`: Auslander's Proposition 3 as stated, for a monotone `A : J → Subobject X` with `⨆ i, A i = ⊤` and no continuity hypothesis. The chain `B i = ⋃_{j < i} A j` is continuous starting at `0`, because directed unions of subobjects are colimits in a Grothendieck category (Mathlib's `isColimitMapCoconeOfSubobjectMkEqISup`), and `B (succ i) = A i`. If `J` has no largest element, `X` is the colimit of this chain. Continuity is `isWellOrderContinuous_of_subobjectMk_eq_iSup`. If `J` has a largest element `m`, the chain ends at `B m`, and `X = A m` is an extension of `A m / B m` by `B m`.\n\nRoadmap target: `NoncommutativeFlatness/README.md`, Layer 3, §3.5 *Kernels of flat modules and countably presented flat modules*, **Checks**: \"Pierce's free Boolean ring `B = 𝔽₂[x_j : j ∈ J] ⧸ (x_j² - x_j)` for `|J| = ℵ₂` is von Neumann regular (`wgldim B = 0`) with `gldim B = 3`\". The milestone statement that will consume this lemma is the upper bound `gldim B ≤ 3` in that check. Pierce proves it (Lemma 2.1 and Corollary 2.2, p. 92) by applying exactly this lemma, Auslander's Proposition 3, to the chain `B_η = [x_ξ : ξ < η]` of a left ideal generated by `ℵ_n` elements. His route uses Kaplansky's theorem that countably generated left ideals of a regular ring are projective. It does not use the bounds for `ℵ_n`-presented flat modules that §3.5 declares out of scope. After this PR, the Pierce check still needs Pierce's Lemma 2.1, Kaplansky's theorem and the lower bound of Pierce §§3–5. The other open item in this roadmap, the ring Morita assembly `isMoritaEquivalent_tfae` (§0.10), waits on my open #64968. I checked the remaining §3.5 checks, Layer 4 checks and the 3.2 refactor, which STATUS.md still lists as open: they are already on main.\n\nLiterature, checked in the local copies:\n- M. Auslander, *On the dimension of modules and algebras III. Global dimension*, Nagoya Math. J. 9 (1955), Proposition 3, p. 68 (Benson copy). It is stated for a well-ordered family of submodules with `A'_i = ⋃_{j<i} A_j`, without continuity, which is the form of `hasProjectiveDimensionLE_of_iSup_eq_top`.\n- P. C. Eklof and J. Trlifaj, *How to make Ext vanish*, Bull. London Math. Soc. 33 (2001), Lemma 1, p. 41, and Lemma 17, p. 50 (Benson copy). These give Eklof's lemma for continuous chains and direct systems of monomorphisms. The transfinite argument here is Mathlib's lifting-property version of their splitting construction.\n- R. S. Pierce, *The global dimension of Boolean rings*, J. Algebra 7 (1967), Lemma 2.1 and Corollary 2.2, p. 92 (local extracted text). This is the consumer described above.\n\nThe two projective-dimension files cite Auslander, and the Ext file cites Eklof–Trlifaj.\n\nRoadmap: NoncommutativeFlatness\n\nQuality pass:\n- Q1 Mathlib duplicates: checked — no change. Mathlib has no Eklof or Auslander filtration lemma and no projective-dimension bound along transfinite compositions. Its only `Ext`-type lifting lemma, `epiWithInjectiveKernel.hasLiftingProperty`, is the special case of `hasLiftingProperty_of_subsingleton_ext_one` with injective kernel. Its `postcomp_extClass_surjective_of_projective_X₂` is specific to `ModuleCat` and is a surjectivity statement only. The proofs reuse Mathlib's `isStableUnderTransfiniteCompositionOfShape_llp`, `llp_ofHoms_iff_hasLiftingProperty`, `Ext.contravariant_sequence_exact₂`, `Ext.covariant_sequence_exact₁`, `Ext.subsingleton_of_injective`, `hasProjectiveDimensionLT_of_enoughInjectives`, `isColimitMapCoconeOfSubobjectMkEqISup`, `Functor.isTerminalConst`, `Over.mkIdTerminal`, `biSup_lt_eq_iSup`, `biSup_le_eq_of_monotone` and `ShortExact.hasProjectiveDimensionLT_X₂`. Mathlib proves continuity of chains of subobjects only inside its instance for the specific functor `generatingMonomorphisms.functor`; it has no general statement like `isWellOrderContinuous_of_subobjectMk_eq_iSup`.\n- Q2 Tau Ceti duplicates, on main and in open PRs: changed — Following review, the Grothendieck file now calls `Subobject.cokernelOfLEIsoOfEq` and `TauCeti.cokernelSequence_shortExact` instead of rebuilding them, and the new `Ext` lemmas call `ShortExact.mk₀_comp_extClass_eq_zero_iff`, `ShortExact.exists_f_comp_eq_of_ext_eq_zero`, `injectiveCokernelSequence_shortExact` and `extClass_postcomp_bijective_of_injective`. An earlier draft's `subsingleton_ext_one_iff`, `subsingleton_ext_succ_iff` and injective-presentation sequence were already deleted in favour of `TauCeti/Algebra/Homology/Ext/Basic.lean`. The `subsingleton_ext_cokernel*` lemmas elsewhere in Tau Ceti (`subsingleton_ext_cokernel_congr`, `ModuleCat.subsingleton_ext_cokernel_iff`, `subsingleton_ext_cokernel_pushout_inl`) are unrelated statements. `IsGrothendieckAbelian.IsEnlargeable.exists_transfiniteCompositionOfShape`, `ModCat.Flat.hasProjectiveDimensionLE_one` and `hasProjectiveDimensionLT_of_isColimit_cofan` are not reusable here. Following the second reuse review, the continuity argument repeated in `GrothendieckCategory/TransfiniteComposition.lean`, `KInjective/Criterion.lean` and this PR is now the single lemma `isWellOrderContinuous_of_subobjectMk_eq_iSup`, the successor and top equalities in the Grothendieck file use Mathlib's `biSup_le_eq_of_monotone`, and the converse lifting lemma calls the generalised `exists_mk₀_comp_extClass_eq` instead of repeating it. In open PRs, I searched for Eklof, Auslander's lemma, transfinite projective dimension and well-ordered unions and found nothing related.\n- Q3 Hypotheses: declined — not run\n- Q4 Section variables: declined — not run\n- Q5 Proofs of at most 50 lines: checked — no change. The longest proofs are `hasProjectiveDimensionLE_of_iSup_eq_top` (about 26 lines) and `hasLiftingProperty_of_subsingleton_ext_one` (about 22 lines); `isWellOrderContinuous_of_subobjectMk_eq_iSup` is 7 lines, and the two refactored instances shrank.\n\n<!--tauceti-target:v1 {\"focus\":\"NoncommutativeFlatness\",\"id\":\"hasprojectivedimensionle-of-isup-eq-top\",\"partial\":true}-->\n\n🤖 Prepared with Claude Code\n\n\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/66336/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/66336/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null
+}

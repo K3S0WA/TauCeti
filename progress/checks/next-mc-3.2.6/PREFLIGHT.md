@@ -1,32 +1,57 @@
-# MC §3.2.6 preflight — projective transfinite diagrams
+# MC §3.2.6 preflight — transfinite projective model structure, resume
 
-- **Target.** For a model category `C` with small colimits and a small nonempty well-ordered set
-  `T`, prove that `T ⥤ C` has the projective model structure with levelwise weak equivalences and
-  fibrations. Characterize its cofibrant diagrams `X` by the condition that, for every `t`, the
-  canonical map from the colimit of `X` restricted to `s < t` into `X t` is a cofibration. Prove
-  that a levelwise weak equivalence between such cofibrant diagrams induces a weak equivalence of
-  their colimits. (Cisinski, Prop. 2.3.13, Cors 2.3.18–2.3.19; Hovey, Thm 5.1.3 for direct
-  categories.)
-- **Full scope.** Keep `C` cocomplete and `T` arbitrary small, nonempty and well-ordered; do not
-  prove only finite chains, a successor-only model structure, or a gluing lemma without the model
-  structure and latching characterization. The final theorem must concern the actual induced map
-  between the two chosen colimits of the diagrams.
-- **Dependencies.** Use accepted MC §1.1.1 Brown preservation, §3.1.4 homotopy-colimit/resolution
-  calculus, and Mathlib `ModelCategory.mk'` and transfinite-composition APIs as appropriate. Do
-  not substitute §3.2.7 dual assertions or an unproved appeal to a different projective structure.
-- **Direction A.** `verify-transfinite-projective`, branch `pr/transfinite-projective`: direct
-  projective/Reedy induction and transfinite-composition proof.
-- **Direction B.** `verify-transfinite-projective-alt`, branch `al/transfinite-projective`:
-  independent latching-map/gluing induction proof with the same full model-structure and final
-  colimit conclusions.
-- **Consumers.** Ordinary-import finite nonempty well-order instances with explicit latching data,
-  an actual levelwise weak-equivalence comparison, and non-vacuity or precise deferral. Include
-  identity/initial diagrams where useful, but do not make the main result finite-only.
-- **Base.** `5e244262d4b844e9bae2b2cd71868cb7226209eb`, including integrated MC §3.2.5. Pins:
-  Lean 4.38.0-rc2, Mathlib `3b556f815b813d7d43e156c4ffc2c07abb413ce0`.
+- **Full target.** For a model category `C` with small colimits and a small **nonempty** well-ordered
+  set `T`, construct the projective model structure on `T ⥤ C`; characterize its cofibrations by
+  relative latching maps and cofibrant objects by the canonical latching maps; and prove that a
+  levelwise weak equivalence between these cofibrant diagrams induces a weak equivalence of
+  colimits. Preserve smallness, nonemptiness, every well-order and actual relative latching map.
+  The lifting helper may be generalized to every well order, including the empty one, but the
+  final theorem may not drop the roadmap's nonempty premise.
+- **Starting point, not a new proof from zero.** Both directions start from Direction B WIP
+  `19f8f97619839db9d1c9a7d7820332ad1b5ad56f`, whose seven modules pass a 2,230-job warning-fatal
+  build. Reuse `LiftOn`, `hasLiftingProperty_of_relative`, `FactorizationOn`, `transfiniteSection`,
+  interval/reindexing and `colimMap_mem_of_relative`. Do not reuse Direction A's elaboration-failing
+  `44dcb23a19` sources and do not restart an infrastructure-first expansion.
+- **Proof in words to check.** `checks/mc-3.2.6-resume-plan.md` supplies the second 2026-12-24
+  note's seven steps: one lifting lemma; colimits without transfinite composition; restriction to
+  initial segments; trivial-latching converse by strong induction; recursive factorization and
+  `ModelCategory.mk'`; cofibrant objects; and Brown preservation for `colim ⊣ const`. This plan is
+  unformalized and must be checked before use, not treated as an accepted proof.
+- **Direction A.** Reuse `verify-transfinite-projective` on new branch `pr/transfinite-projective-r2`
+  from exact WIP `19f8f97619`: lifting-first completion without transfinite composition. Fix the
+  statements for every well order first (empty included), prove (a), (b), and (d), then recursive
+  factorization, `ModelCategory.mk'`, cofibrant objects and Brown preservation. Deliver a minimal
+  model-structure-plus-consumer vertical slice before any further helper API.
+- **Direction B.** Reuse `verify-transfinite-projective-alt` on new branch `al/transfinite-projective-r2`
+  from the same WIP: independent transfinite-composition implementation. Use the existing
+  transfinite-composition stability API to assemble relative-latching trivial cofibrations and the
+  model structure, with recursive factorization and lifting discharged in an early end-to-end
+  skeleton. Then prove cofibrant objects and final Brown preservation. Do not merely copy A's
+  no-transfinite-composition proof or stop after helper modules.
+- **Consumers.** Ordinary-import consumers must exercise a nonempty finite well order, a genuine
+  model-category instance, latching/cofibrant-object characterization, both factorization/lifting
+  classes, and the final colimit weak-equivalence result. Include an empty-order helper witness if
+  that generality is used, but do not make it the main roadmap example.
+- **Size plan.** Complete the target in small modules and reusing the seven existing files. New
+  files below 1,250 lines, declarations at most 50 conservative lines, total target additions kept
+  within the 3,000-line contribution budget or split into independent pieces before packaging.
+  No stacked contribution or copied helper branch.
+- **Base.** Exact shared WIP base `19f8f97619839db9d1c9a7d7820332ad1b5ad56f`; the older A WIP is
+  historical only. Pins remain Lean 4.38.0-rc2 and Mathlib
+  `3b556f815b813d7d43e156c4ffc2c07abb413ce0`; read the worktree's `lean-toolchain`.
+- **Readiness audit.** Canonical roadmap `66626b19b0dd0aeaee7f74f4e68da709c6ed1dd1` preserves the
+  statement and Needs. Upstream TauCeti `4cab27443e99d25fbc06aed4485251807c6ffd71` has no target
+  projective-well-order implementation. Exact open-target PR search is zero. #66336 concerns
+  Auslander's lemma/projective dimension in abelian categories, has nine files with no ModelCategory
+  path, and is unrelated. Live #7256 covers the target. See `AUDIT.md` and `api/`.
+- **Launch constraint.** `smy1yh3n5` ended solved with both directions accepted. Reuse the two
+  preserved worktrees with exactly two `moonshotai/kimi-k3.1-pro` members, 400 steps each and 720
+  minutes. Do not allocate a new source checkout.
 - **Checks.** Exact hashes and clean TauCeti-only diff; named builds; all warning-fatal source
-  replays; actual long_lines.py; exact-base scoped lint; native LocalAxioms; ordinary-import public
-  signatures/principal axioms; focused isModule; conservative spans at most 50 and new files below
-  1250 lines. No full verifier, push, PR, issue or comment.
-- **Successor.** Recompute all dependent waiting labels, then take MC §3.2.7 followed by §3.3.2
-  and §3.3.3. Keep reminder and backup bundle fresh for 08:00 UTC collection.
+  replays; actual `long_lines.py`; exact-base lint; native LocalAxioms; ordinary-import principal
+  signatures/axioms limited to propext, Classical.choice and Quot.sound; focused `isModule`;
+  conservative spans and actual consumers. Record `df` before every build/replay, 15 GiB start/10
+  floor. No full verifier, push, PR, issue or comment in member tasks. Coordinator acceptance
+  requires independent statement audit and replay.
+- **Successor.** Recompute every dependent waiting label after acceptance and continue the queue as
+  planned. Keep the two-hour reminder and safety bundle current.

@@ -7587,3 +7587,20 @@ target is the scheduled MC §3.2.6 resume from Direction B `19f8f97619`, using
 `checks/mc-3.2.6-resume-plan.md` with a model-structure-plus-consumer vertical slice first. Disk is
 **16 GiB free**. No full verifier, external CI, push or PR is claimed. Refresh the backup before
 reusing worktrees and keep the two-hour reminder active.
+
+## MC §3.3.5 solved-result backup and §3.2.6 resume preflight — 2026-12-24T20:41:47Z
+
+The solved-result bundle passes `git bundle verify`, emits **16 refs** with **16 prerequisites** and
+two upstream-only positive refs, is **6,843,160 bytes**, and has SHA-256
+`c602fc32ba13455d716afcedd244435f8a804714e5f0165c108583cf2dee4611`. It includes A
+`9b76bcb188`, B `f8da646370`, integrated A `740823cbd3` in `programme` history, both §3.2.6 WIP
+commits, and `programme` at `66d98b3b8d`. Verification: `checks/mc-3.3.5-solved-backup-refresh.log`;
+manifest: `backup/tauceti-unpushed.txt`. Accepted worktrees may now be reused sequentially.
+
+Prepared `checks/next-mc-3.2.6/PREFLIGHT.md`, canonical excerpt, audit and raw API responses. Both
+new directions start from Direction B WIP `19f8f97619`, whose seven modules already compile, not
+from the elaboration-failing A WIP. Direction A is lifting-first without transfinite composition;
+Direction B uses transfinite-composition stability with an early model-structure skeleton. The
+second note's seven-step plan remains unformalized and must be checked before use. Exact-target PR
+search is zero; #66336 is unrelated abelian/homological algebra with no ModelCategory path; #7256
+covers the target. No new run has been started in this record section.
