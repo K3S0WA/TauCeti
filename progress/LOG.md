@@ -6844,3 +6844,26 @@ Allocation disk reading: **36 GiB free**. No accepted submissions yet.
 MISTAKES.md entry 286 records the eight accidental default 8-member/100-step allocations, all
 stopped unused before the correct launch. Records and a safety-bundle refresh follow. Reminder
 `r1481805` replaces `r1475702` and remains active.
+
+## MC §3.2.3 solved and integrated; MC §3.2.4 next — 2026-12-24T03:53:10Z
+
+Ultramath `smy0ygp1s` ended solved with two accepted proofs. Direction A
+`dd7af077b2fdef1c556992f21bfa81728a7356d2` is integrated as
+`043cf55ef7bac57a0f2085a92a3a98a31e0ce72d`. Its direct resolution proves cofibrant pushouts
+homotopy cocartesian, constructs the genuine localized-square `Iso` characterization, and gives
+actual transpose equivalence. The reverse uses projective cofibrancy, fibrant replacement and
+saturation, not an assumed weak-equivalence representative. Coordinator replay passed the
+**4,534-job --wfail** build, both replays, **27** allowed axiom reports, native LocalAxioms
+(**76 declarations/zero violations**), focused module-system checking, exact-base lint (**75
+declarations/13 linters/no findings**) and Q5 (**40/16**). Integrated tree, ordinary **4,534-job**
+build, both replays and API all match and pass. Review: `checks/mc-3.2.3-a-coordinator-review.md`
+and `checks/mc-3.2.3-integrated-review.md`.
+
+Direction B `707779ef6f8321db7948efac2c3178831618268f` remains the accepted localization/
+transpose alternative: **29** allowed axiom reports, **55** native declarations/zero violations,
+exact-base lint (**54 declarations**) and Q5 (**50/15**), not stacked. MISTAKES.md entry 287
+records coordinator launch issues. No full verifier or external CI is claimed.
+
+All dependent rows were recomputed: MC §3.2.4 is ready; MC §3.2.7 waits on §3.2.4–§3.2.5;
+MC §3.3.2 waits on §2.1.3 and §3.2.4; MC §3.3.3 waits only on §3.2.4. The solved-result backup
+refresh and milestone push precede the MC §3.2.4 launch. Reminder `r1481805` remains active.

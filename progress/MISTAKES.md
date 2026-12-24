@@ -1623,3 +1623,7 @@ Updated: 2026-12-22T09:10:00Z
     started explicitly as `smy0ygp1s` with 2 members, 400 steps and 720 minutes. Kind:
     tooling/workflow. Rule 19: verify `members`, `member_steps` and `minutes` in the arguments
     before every `ultramath_start`; no candidate work was lost or duplicated.
+287. **Both MC §3.2.3 coordinator replays began with one-second invocations.** They were killed
+    before the builds; sufficient foreground reruns passed all checks for both candidates. Kind:
+    tooling/workflow. Rule 19: use background jobs with no short timeout; these were not proof
+    failures.

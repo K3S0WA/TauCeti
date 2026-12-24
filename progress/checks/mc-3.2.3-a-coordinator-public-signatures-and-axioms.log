@@ -1,0 +1,217 @@
+HomotopicalAlgebra.Projective.CommutativeSquare.spanMap.{v, u} {C : Type u} [Category.{v, u} C]
+  {S T : HomotopicalAlgebra.Projective.CommutativeSquare C} (φ : S ⟶ T) : S.span ⟶ T.span
+HomotopicalAlgebra.Projective.CommutativeSquare.transpose.{v, u} {C : Type u} [Category.{v, u} C]
+  (S : HomotopicalAlgebra.Projective.CommutativeSquare C) : HomotopicalAlgebra.Projective.CommutativeSquare C
+HomotopicalAlgebra.Projective.CommutativeSquare.transpose_transpose.{v, u} {C : Type u} [Category.{v, u} C]
+  (S : HomotopicalAlgebra.Projective.CommutativeSquare C) : S.transpose.transpose = S
+HomotopicalAlgebra.Projective.CommutativeSquare.transposeFunctor.{v, u} {C : Type u} [Category.{v, u} C] :
+  HomotopicalAlgebra.Projective.CommutativeSquare C ⥤ HomotopicalAlgebra.Projective.CommutativeSquare C
+HomotopicalAlgebra.Projective.CommutativeSquare.IsCofibrantPushout.{v, u} {C : Type u} [Category.{v, u} C]
+  (S : HomotopicalAlgebra.Projective.CommutativeSquare C) [HomotopicalAlgebra.ModelCategory C] : Prop
+HomotopicalAlgebra.Projective.CommutativeSquare.IsCofibrantPushout.isCofibrant_span.{v, u} {C : Type u}
+  [Category.{v, u} C] [HomotopicalAlgebra.ModelCategory C] {S : HomotopicalAlgebra.Projective.CommutativeSquare C}
+  (h : S.IsCofibrantPushout) : HomotopicalAlgebra.IsCofibrant S.span
+HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_of_isColimit.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  [HomotopicalAlgebra.ModelCategory C] [HasColimitsOfShape WalkingSpan C] (L : C ⥤ D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)] (LJ : (WalkingSpan ⥤ C) ⥤ DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory WalkingSpan)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C} (hc : IsColimit S.cocone)
+  (hS : HomotopicalAlgebra.IsCofibrant S.span) : IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S
+HomotopicalAlgebra.Projective.CommutativeSquare.IsCofibrantPushout.isHomotopyCocartesian.{v, u, vD, uD, vDJ, uDJ}
+  {C : Type u} [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  [HomotopicalAlgebra.ModelCategory C] [HasColimitsOfShape WalkingSpan C] (L : C ⥤ D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)] (LJ : (WalkingSpan ⥤ C) ⥤ DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory WalkingSpan)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C} (h : S.IsCofibrantPushout) :
+  IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S
+HomotopicalAlgebra.Projective.CommutativeSquare.weakEquivalence_spanMap.{v, u} {C : Type u} [Category.{v, u} C]
+  [HomotopicalAlgebra.ModelCategory C] {S T : HomotopicalAlgebra.Projective.CommutativeSquare C} (φ : S ⟶ T)
+  (hφ : HomotopicalAlgebra.WeakEquivalence φ) : HomotopicalAlgebra.WeakEquivalence (spanMap φ)
+HomotopicalAlgebra.Projective.CommutativeSquare.cocone_precompose_spanMap.{v, u} {C : Type u} [Category.{v, u} C]
+  {S T : HomotopicalAlgebra.Projective.CommutativeSquare C} (φ : S ⟶ T) :
+  (Cocone.precompose (spanMap φ)).obj T.cocone = S.cocone.extend (Arrow.Hom.right (Arrow.Hom.right φ))
+HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_iff_of_weakEquivalence.{v, u, vD, uD, vDJ, uDJ}
+  {C : Type u} [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  [HomotopicalAlgebra.ModelCategory C] (L : C ⥤ D) [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : (WalkingSpan ⥤ C) ⥤ DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory WalkingSpan)]
+  {S T : HomotopicalAlgebra.Projective.CommutativeSquare C} (φ : S ⟶ T) (hφ : HomotopicalAlgebra.WeakEquivalence φ) :
+  IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S ↔
+    IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ T
+HomotopicalAlgebra.Projective.CommutativeSquare.exists_cofibrantPushout_weakEquivalence.{v, u, vD, uD, vDJ, uDJ}
+  {C : Type u} [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  [HomotopicalAlgebra.ModelCategory C] [HasColimitsOfShape WalkingSpan C] (L : C ⥤ D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)] (LJ : (WalkingSpan ⥤ C) ⥤ DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory WalkingSpan)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C}
+  (hS : IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S) :
+  ∃ P, P.IsCofibrantPushout ∧ ∃ φ, HomotopicalAlgebra.WeakEquivalence φ
+HomotopicalAlgebra.Projective.CommutativeSquare.IsCofibrantPushout.transpose.{v, u} {C : Type u} [Category.{v, u} C]
+  [HomotopicalAlgebra.ModelCategory C] {S : HomotopicalAlgebra.Projective.CommutativeSquare C}
+  (h : S.IsCofibrantPushout) : S.transpose.IsCofibrantPushout
+HomotopicalAlgebra.Projective.CommutativeSquare.transposeFunctor_obj.{v, u} {C : Type u} [Category.{v, u} C]
+  (S : HomotopicalAlgebra.Projective.CommutativeSquare C) : transposeFunctor.obj S = S.transpose
+HomotopicalAlgebra.Projective.CommutativeSquare.weakEquivalence_transposeFunctor_map.{v, u} {C : Type u}
+  [Category.{v, u} C] [HomotopicalAlgebra.ModelCategory C] {S T : HomotopicalAlgebra.Projective.CommutativeSquare C}
+  (φ : S ⟶ T) (hφ : HomotopicalAlgebra.WeakEquivalence φ) : HomotopicalAlgebra.WeakEquivalence (transposeFunctor.map φ)
+HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_transpose.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  [HomotopicalAlgebra.ModelCategory C] [HasColimitsOfShape WalkingSpan C] (L : C ⥤ D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)] (LJ : (WalkingSpan ⥤ C) ⥤ DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory WalkingSpan)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C}
+  (hS : IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S) :
+  IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S.transpose
+HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_transpose_iff.{v, u, vD, uD, vDJ, uDJ}
+  {C : Type u} [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  [HomotopicalAlgebra.ModelCategory C] [HasColimitsOfShape WalkingSpan C] (L : C ⥤ D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)] (LJ : (WalkingSpan ⥤ C) ⥤ DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory WalkingSpan)]
+  (S : HomotopicalAlgebra.Projective.CommutativeSquare C) :
+  IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S ↔
+    IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S.transpose
+HomotopicalAlgebra.Projective.CommutativeSquare.IsCofibrantPushout.isCofibrant_projective.{v, u} {C : Type u}
+  [Category.{v, u} C] [HomotopicalAlgebra.ModelCategory C] {S : HomotopicalAlgebra.Projective.CommutativeSquare C}
+  (h : S.IsCofibrantPushout) : HomotopicalAlgebra.IsCofibrant S
+HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_iff_iso_cofibrantPushout.{v, u, vD, uD, vDJ, uDJ,
+    vDS, uDS}
+  {C : Type u} [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  {DS : Type uDS} [Category.{vDS, uDS} DS] [HomotopicalAlgebra.ModelCategory C] [HasColimitsOfShape WalkingSpan C]
+  (L : C ⥤ D) [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)] (LJ : (WalkingSpan ⥤ C) ⥤ DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory WalkingSpan)]
+  (LS : HomotopicalAlgebra.Projective.CommutativeSquare C ⥤ DS)
+  [LS.IsLocalization (HomotopicalAlgebra.weakEquivalences (HomotopicalAlgebra.Projective.CommutativeSquare C))]
+  (S : HomotopicalAlgebra.Projective.CommutativeSquare C) :
+  IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S ↔
+    ∃ P, P.IsCofibrantPushout ∧ Nonempty (LS.obj S ≅ LS.obj P)
+HomotopicalAlgebra.Projective.CommutativeSquare.id_isCofibrantPushout.{v, u} {C : Type u} [Category.{v, u} C]
+  [HomotopicalAlgebra.ModelCategory C] (X : C) [HomotopicalAlgebra.IsCofibrant X] :
+  (HomotopicalAlgebra.Projective.CommutativeSquare.id X).IsCofibrantPushout
+HomotopicalAlgebra.Projective.CommutativeSquare.id_isHomotopyCocartesian_of_cofibrantPushout.{v, u, vD, uD, vDJ, uDJ}
+  {C : Type u} [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  [HomotopicalAlgebra.ModelCategory C] [HasColimitsOfShape WalkingSpan C] (L : C ⥤ D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)] (LJ : (WalkingSpan ⥤ C) ⥤ DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory WalkingSpan)] (X : C)
+  [HomotopicalAlgebra.IsCofibrant X] :
+  IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+    (HomotopicalAlgebra.Projective.CommutativeSquare.id X)
+HomotopicalAlgebra.Projective.CommutativeSquare.initial_isCofibrantPushout.{v, u} {C : Type u} [Category.{v, u} C]
+  [HomotopicalAlgebra.ModelCategory C] : (HomotopicalAlgebra.Projective.CommutativeSquare.id (⊥_ C)).IsCofibrantPushout
+HomotopicalAlgebra.Projective.CommutativeSquare.initial_isHomotopyCocartesian_of_cofibrantPushout.{v, u, vD, uD, vDJ,
+    uDJ}
+  {C : Type u} [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  [HomotopicalAlgebra.ModelCategory C] [HasColimitsOfShape WalkingSpan C] (L : C ⥤ D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)] (LJ : (WalkingSpan ⥤ C) ⥤ DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory WalkingSpan)] :
+  IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+    (HomotopicalAlgebra.Projective.CommutativeSquare.id (⊥_ C))
+HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_of_localized_iso.{v, u, vD, uD, vDJ, uDJ, vDS,
+    uDS}
+  {C : Type u} [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  {DS : Type uDS} [Category.{vDS, uDS} DS] [HomotopicalAlgebra.ModelCategory C] [HasColimitsOfShape WalkingSpan C]
+  (L : C ⥤ D) [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)] (LJ : (WalkingSpan ⥤ C) ⥤ DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory WalkingSpan)]
+  (LS : HomotopicalAlgebra.Projective.CommutativeSquare C ⥤ DS)
+  [LS.IsLocalization (HomotopicalAlgebra.weakEquivalences (HomotopicalAlgebra.Projective.CommutativeSquare C))]
+  {S T : HomotopicalAlgebra.Projective.CommutativeSquare C}
+  (hS : IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S) (e : LS.obj T ≅ LS.obj S) :
+  IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ T
+HomotopicalAlgebra.Projective.CommutativeSquare.initial_isHomotopyCocartesian_of_localized_iso.{v, u, vD, uD, vDJ, uDJ,
+    vDS, uDS}
+  {C : Type u} [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  {DS : Type uDS} [Category.{vDS, uDS} DS] [HomotopicalAlgebra.ModelCategory C] [HasColimitsOfShape WalkingSpan C]
+  (L : C ⥤ D) [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)] (LJ : (WalkingSpan ⥤ C) ⥤ DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory WalkingSpan)]
+  (LS : HomotopicalAlgebra.Projective.CommutativeSquare C ⥤ DS)
+  [LS.IsLocalization (HomotopicalAlgebra.weakEquivalences (HomotopicalAlgebra.Projective.CommutativeSquare C))] :
+  IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+    (HomotopicalAlgebra.Projective.CommutativeSquare.id (⊥_ C))
+HomotopicalAlgebra.Projective.CommutativeSquare.transpose_initial_isCofibrantPushout.{v, u} {C : Type u}
+  [Category.{v, u} C] [HomotopicalAlgebra.ModelCategory C] :
+  (HomotopicalAlgebra.Projective.CommutativeSquare.id (⊥_ C)).transpose.IsCofibrantPushout
+HomotopicalAlgebra.Projective.CommutativeSquare.initial_transpose_roundTrip_and_isHomotopyCocartesian.{v, u, vD, uD,
+    vDJ, uDJ}
+  {C : Type u} [Category.{v, u} C] {D : Type uD} [Category.{vD, uD} D] {DJ : Type uDJ} [Category.{vDJ, uDJ} DJ]
+  [HomotopicalAlgebra.ModelCategory C] [HasColimitsOfShape WalkingSpan C] (L : C ⥤ D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)] (LJ : (WalkingSpan ⥤ C) ⥤ DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory WalkingSpan)] :
+  (HomotopicalAlgebra.Projective.CommutativeSquare.id (⊥_ C)).transpose.transpose =
+      HomotopicalAlgebra.Projective.CommutativeSquare.id (⊥_ C) ∧
+    IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+      (HomotopicalAlgebra.Projective.CommutativeSquare.id (⊥_ C)).transpose
+'HomotopicalAlgebra.Projective.CommutativeSquare.spanMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.transpose' depends on axioms: [propext, Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.transpose_transpose' depends on axioms: [propext, Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.transposeFunctor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.IsCofibrantPushout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.IsCofibrantPushout.isCofibrant_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_of_isColimit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.IsCofibrantPushout.isHomotopyCocartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.weakEquivalence_spanMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.cocone_precompose_spanMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_iff_of_weakEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.exists_cofibrantPushout_weakEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.IsCofibrantPushout.transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.transposeFunctor_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.weakEquivalence_transposeFunctor_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_transpose_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.IsCofibrantPushout.isCofibrant_projective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_iff_iso_cofibrantPushout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.id_isCofibrantPushout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.id_isHomotopyCocartesian_of_cofibrantPushout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.initial_isCofibrantPushout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.initial_isHomotopyCocartesian_of_cofibrantPushout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_of_localized_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.initial_isHomotopyCocartesian_of_localized_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.transpose_initial_isCofibrantPushout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.initial_transpose_roundTrip_and_isHomotopyCocartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

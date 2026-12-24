@@ -1,0 +1,7 @@
+2026-12-24T03:50:07Z
+## pr/cocartesian-pushout
+dd7af077b2fdef1c556992f21bfa81728a7356d2
+6543c3276883fe208df085526152ab08939712e3f1ad954de79abaa58fa0a58d  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cocartesian-pushout/TauCeti/AlgebraicTopology/ModelCategory/HomotopyCocartesianPushout.lean
+9ca7a607b587279db06379450c91710c1ff1c9f01902c2d1e2459228304cd4d3  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cocartesian-pushout/TauCeti/AlgebraicTopology/ModelCategory/HomotopyCocartesianPushoutConsumer.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  210G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

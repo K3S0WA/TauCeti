@@ -1,0 +1,61 @@
+import TauCeti.AlgebraicTopology.ModelCategory.HomotopyCocartesianPushoutConsumer
+
+open CategoryTheory Limits MorphismProperty
+open CategoryTheory.Localization
+open HomotopicalAlgebra.Projective.CommutativeSquare
+
+#check spanMap
+#check transpose
+#check transpose_transpose
+#check transposeFunctor
+#check IsCofibrantPushout
+#check IsCofibrantPushout.isCofibrant_span
+#check isHomotopyCocartesian_of_isColimit
+#check IsCofibrantPushout.isHomotopyCocartesian
+#check weakEquivalence_spanMap
+#check cocone_precompose_spanMap
+#check isHomotopyCocartesian_iff_of_weakEquivalence
+#check exists_cofibrantPushout_weakEquivalence
+#check IsCofibrantPushout.transpose
+#check transposeFunctor_obj
+#check weakEquivalence_transposeFunctor_map
+#check isHomotopyCocartesian_transpose
+#check isHomotopyCocartesian_transpose_iff
+#check IsCofibrantPushout.isCofibrant_projective
+#check isHomotopyCocartesian_iff_iso_cofibrantPushout
+#check id_isCofibrantPushout
+#check id_isHomotopyCocartesian_of_cofibrantPushout
+#check initial_isCofibrantPushout
+#check initial_isHomotopyCocartesian_of_cofibrantPushout
+#check isHomotopyCocartesian_of_localized_iso
+#check initial_isHomotopyCocartesian_of_localized_iso
+#check transpose_initial_isCofibrantPushout
+#check initial_transpose_roundTrip_and_isHomotopyCocartesian
+
+#print axioms spanMap
+#print axioms transpose
+#print axioms transpose_transpose
+#print axioms transposeFunctor
+#print axioms IsCofibrantPushout
+#print axioms IsCofibrantPushout.isCofibrant_span
+#print axioms isHomotopyCocartesian_of_isColimit
+#print axioms IsCofibrantPushout.isHomotopyCocartesian
+#print axioms weakEquivalence_spanMap
+#print axioms cocone_precompose_spanMap
+#print axioms isHomotopyCocartesian_iff_of_weakEquivalence
+#print axioms exists_cofibrantPushout_weakEquivalence
+#print axioms IsCofibrantPushout.transpose
+#print axioms transposeFunctor_obj
+#print axioms weakEquivalence_transposeFunctor_map
+#print axioms isHomotopyCocartesian_transpose
+#print axioms isHomotopyCocartesian_transpose_iff
+#print axioms IsCofibrantPushout.isCofibrant_projective
+#print axioms isHomotopyCocartesian_iff_iso_cofibrantPushout
+#print axioms id_isCofibrantPushout
+#print axioms id_isHomotopyCocartesian_of_cofibrantPushout
+#print axioms initial_isCofibrantPushout
+#print axioms initial_isHomotopyCocartesian_of_cofibrantPushout
+#print axioms isHomotopyCocartesian_of_localized_iso
+#print axioms initial_isHomotopyCocartesian_of_localized_iso
+#print axioms transpose_initial_isCofibrantPushout
+#print axioms initial_transpose_roundTrip_and_isHomotopyCocartesian

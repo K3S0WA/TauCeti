@@ -1,0 +1,37 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smy0ygp1s-m2/src/TauCeti/AlgebraicTopology/ModelCategory/HomotopyCocartesianPushout.lean
+  spanMap: lines 38-42, span 5
+  transposeFunctor: lines 43-46, span 4
+  transpose: lines 47-49, span 3
+  transpose_transpose: lines 50-54, span 5
+  pushoutSquare: lines 55-69, span 15
+  pushoutSquareIsColimit: lines 70-78, span 9
+  isHomotopyCocartesian_iff_of_weakEquivalence: lines 79-128, span 50
+  IsCofibrantPushout: lines 129-140, span 12
+  isQuillen_colimConstAdj_span: lines 141-155, span 15
+  isHomotopyColimitCocone_of_isColimit: lines 156-175, span 20
+  isHomotopyCocartesian_of_isCofibrantPushout: lines 176-189, span 14
+  isCofibrantPushout_pushoutSquare: lines 190-214, span 25
+  pushoutSquareMap: lines 215-244, span 30
+  weakEquivalence_pushoutSquareMap: lines 245-261, span 17
+  iff_of_weakInvariant_of_localized_iso: lines 262-297, span 36
+  isHomotopyCocartesian_iff_of_localized_iso: lines 298-310, span 13
+  isHomotopyCocartesian_iff_exists_isCofibrantPushout_iso: lines 311-335, span 25
+  weakEquivalence_transpose: lines 336-341, span 6
+  IsCofibrantPushout.transpose: lines 342-353, span 12
+  isInvertedBy_transpose: lines 354-361, span 8
+  localizedTranspose: lines 362-366, span 5
+  localizedTransposeFac: lines 367-372, span 6
+  localizedTransposeIso: lines 373-378, span 6
+  isHomotopyCocartesian_transpose_of: lines 379-393, span 15
+  isHomotopyCocartesian_transpose_iff: lines 394-408, span 15
+  declarations: 25; maximum span: 50
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-smy0ygp1s-m2/src/TauCeti/AlgebraicTopology/ModelCategory/HomotopyCocartesianPushoutConsumer.lean
+  isCofibrantPushout_id: lines 34-48, span 15
+  initial_isCofibrantPushout_id: lines 49-55, span 7
+  id_isHomotopyCocartesian_cofibrantPushout: lines 56-65, span 10
+  isHomotopyCocartesian_of_localizedIso_cofibrantPushout: lines 66-79, span 14
+  initial_exists_localized_cofibrantPushoutIso: lines 80-93, span 14
+  transpose_roundtrip_consumer: lines 94-97, span 4
+  initial_transpose_isHomotopyCocartesian: lines 98-108, span 11
+  initial_of_transpose_isHomotopyCocartesian: lines 109-118, span 10
+  declarations: 8; maximum span: 15

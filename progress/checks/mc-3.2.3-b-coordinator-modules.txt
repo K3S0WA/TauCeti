@@ -1,0 +1,2 @@
+TauCeti.AlgebraicTopology.ModelCategory.HomotopyCocartesianPushout
+TauCeti.AlgebraicTopology.ModelCategory.HomotopyCocartesianPushoutConsumer
