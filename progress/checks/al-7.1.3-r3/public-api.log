@@ -1,0 +1,39 @@
+@Functor.isCardinalAccessible_restrictedShrinkYoneda : ∀ {C : Type u_4} [inst : Category.{u_2, u_4} C] {A : Type u_5}
+  [inst_1 : Category.{u_3, u_5} A] [inst_2 : LocallySmall.{u_1, u_2, u_4} C] (F : A ⥤ C) (κ : Cardinal.{u_1})
+  [inst_3 : Fact κ.IsRegular] [∀ (a : A), IsCardinalPresentable (F.obj a) κ],
+  (Presheaf.restrictedShrinkYoneda F).IsCardinalAccessible κ
+@Presheaf.reflectiveRestrictedShrinkYonedaOfHasLimits : {C : Type u_3} →
+  [inst : Category.{u_2, u_3} C] →
+    {A : Type u_1} →
+      [inst_1 : SmallCategory A] →
+        (F : A ⥤ C) →
+          [inst_2 : IsAccessibleCategory.{u_1, u_2, u_3} C] →
+            [Limits.HasLimitsOfSize.{u_1, u_1, u_2, u_3} C] →
+              [F.IsDense] → Reflective (Presheaf.restrictedShrinkYoneda F)
+IsAccessibleCategory.hasColimitsOfSize : ∀ (C : Type u_3) [inst : Category.{u_2, u_3} C]
+  [IsAccessibleCategory.{u_1, u_2, u_3} C] [Limits.HasLimitsOfSize.{u_1, u_1, u_2, u_3} C],
+  Limits.HasColimitsOfSize.{u_1, u_1, u_2, u_3} C
+IsAccessibleCategory.hasLimitsOfSize : ∀ (C : Type u_3) [inst : Category.{u_2, u_3} C]
+  [IsAccessibleCategory.{u_1, u_2, u_3} C] [Limits.HasColimitsOfSize.{u_1, u_1, u_2, u_3} C],
+  Limits.HasLimitsOfSize.{u_1, u_1, u_2, u_3} C
+@hasLimitsOfSize_iff_hasColimitsOfSize : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [IsAccessibleCategory.{u_1, u_2, u_3} C],
+  Limits.HasLimitsOfSize.{u_1, u_1, u_2, u_3} C ↔ Limits.HasColimitsOfSize.{u_1, u_1, u_2, u_3} C
+@reflective_consumer : {C : Type u_3} →
+  [inst : Category.{u_2, u_3} C] →
+    {A : Type u_1} →
+      [inst_1 : SmallCategory A] →
+        (F : A ⥤ C) →
+          [inst_2 : IsAccessibleCategory.{u_1, u_2, u_3} C] →
+            [Limits.HasLimitsOfSize.{u_1, u_1, u_2, u_3} C] →
+              [F.IsDense] → Reflective (Presheaf.restrictedShrinkYoneda F)
+'CategoryTheory.Functor.isCardinalAccessible_restrictedShrinkYoneda' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Presheaf.reflectiveRestrictedShrinkYonedaOfHasLimits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.IsAccessibleCategory.hasColimitsOfSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.IsAccessibleCategory.hasLimitsOfSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.hasLimitsOfSize_iff_hasColimitsOfSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.reflective_consumer' depends on axioms: [propext, Classical.choice, Quot.sound]

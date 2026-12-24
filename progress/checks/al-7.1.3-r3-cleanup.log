@@ -1,0 +1,41 @@
+Deleted only .lake/build and .lake/dot-notation-context from explicitly accepted, clean, backed-up worktrees. No source, branch, commit, worktree, shared package cache, or active §3.3.3 output was deleted.
+verify-accessibility-completeness-r2 | absent (no action)
+verify-accessible-completeness-4.38 | head=eb6bc58d03943e29d0094434b7c376233f4388e8 | clean=yes | backed_up=yes | removed_MiB=7
+verify-cofibrant-pushout | head=40ee42054fb4b026080b0659d1555226808a48be | clean=yes | backed_up=yes | removed_MiB=91
+verify-cofibrant-pushout-alt | head=d3cfec59308937e842b5de4722e1e7fdd34841cb | clean=yes | backed_up=yes | removed_MiB=7
+integrated-cofibrant-pushout | head=b7337f924e500764bee7107af237fd938266c821 | clean=yes | backed_up=yes | removed_MiB=0
+verify-homotopy-cartesian | head=60eeb5267c05aad0c540571c6677d0c24b6f54e7 | clean=yes | backed_up=yes | removed_MiB=7
+verify-homotopy-cartesian-alt | head=7d2007d330310d350db499a73a5600d475545fb3 | clean=yes | backed_up=yes | removed_MiB=7
+integrated-homotopy-cartesian | head=dd374a593e3ebfc89dd5b001d473e0a8d8ba2168 | clean=yes | backed_up=yes | removed_MiB=7
+verify-accessible-limit-theorem | head=6aebb05153bda318e837d9a58312434080420ee2 | clean=yes | backed_up=yes | removed_MiB=35
+verify-accessible-limit-theorem-alt | head=b625bc20a4c28da7cd16be5d8dc29216e1f4434e | clean=yes | backed_up=yes | removed_MiB=36
+verify-homotopy-cocartesian | head=5e849e602535bc3f7df6d614cf9fb10aee5d00ef | clean=yes | backed_up=yes | removed_MiB=37
+verify-homotopy-cocartesian-alt | head=7e7bd5e20d80f7594d52142c1744fc03675a58f9 | clean=yes | backed_up=yes | removed_MiB=18
+verify-cocartesian-pasting | head=68cf8e4f24df6c39f64b0c188893c6be406e0007 | clean=yes | backed_up=yes | removed_MiB=35
+verify-cocartesian-pasting-alt | head=1b0dd03b7b6bc0c6eea350330c95b23309a2318e | clean=yes | backed_up=yes | removed_MiB=36
+verify-cocartesian-pushout | head=dd7af077b2fdef1c556992f21bfa81728a7356d2 | clean=yes | backed_up=yes | removed_MiB=34
+verify-cocartesian-pushout-alt | head=707779ef6f8321db7948efac2c3178831618268f | clean=yes | backed_up=yes | removed_MiB=33
+verify-algebra-accessible | head=6ddbcac98cc18e1803aefeb7f9bc39f5210f7394 | clean=yes | backed_up=yes | removed_MiB=29
+verify-algebra-accessible-alt | head=9b2e6e4fae9e5614035f52161fa8046f27de4202 | clean=yes | backed_up=yes | removed_MiB=29
+verify-coalgebra-accessible | head=e165e644411e9d40a79567ffa95e7c8fee65bf18 | clean=yes | backed_up=yes | removed_MiB=35
+verify-coalgebra-accessible-alt | head=3bcee3aeeb831410acee9813276d91a6c54e4017 | clean=yes | backed_up=yes | removed_MiB=29
+verify-categorical-pullback-accessible | head=2aa4be912da8e79330f092fb50e3ffad772cda75 | clean=yes | backed_up=yes | removed_MiB=7
+verify-categorical-pullback-accessible-alt | head=f48c82be7ebcc3d718478c5b1c0ee4c3f597737a | clean=yes | backed_up=yes | removed_MiB=7
+verify-iso-inserter-accessible | head=c524217198b9f0e3047fccb872582d1d01efaa37 | clean=yes | backed_up=yes | removed_MiB=28
+verify-iso-inserter-accessible-alt | head=72e6e6b3238eabe38775237914e2c76c5df9d0c8 | clean=yes | backed_up=yes | removed_MiB=30
+verify-functor-category-accessible | head=052b9640188cc38bee20806c9cecd168a3f9f5ab | clean=yes | backed_up=yes | removed_MiB=27
+verify-functor-category-accessible-alt | head=fd818d46043cbd945cec19daccdd0d26b8b1586d | clean=yes | backed_up=yes | removed_MiB=26
+verify-equifier-accessible | head=3622f4bbb6561370f8ccb8f4366abc280de45c7e | clean=yes | backed_up=yes | removed_MiB=0
+verify-equifier-accessible-alt | head=58b8ddd4e657f0b9491c0cc44c45193a3bef48bf | clean=yes | backed_up=yes | removed_MiB=7
+verify-equifier-presentable | head=bd6dc323762c944e2d155c7db0f1e83159b2da93 | clean=yes | backed_up=yes | removed_MiB=0
+verify-equifier-presentable-alt | head=f80c8028a67007e14edf70257a075bedb6a3a5e9 | clean=yes | backed_up=yes | removed_MiB=0
+verify-joint-equifier-accessible | head=433f7c1b7c5ed4380c973afe2aab994ccd8d7ddc | clean=yes | backed_up=yes | removed_MiB=7
+verify-joint-equifier-accessible-alt | head=a1401f1aa0ffd0a2d13b577db81e2cdb58244a26 | clean=yes | backed_up=yes | removed_MiB=7
+verify-inserter-accessible | head=ce288ae6b13dffe001a5bc5dfdc10da3b1c01b7a | clean=yes | backed_up=yes | removed_MiB=7
+verify-inserter-accessible-alt | head=1d4dd0f297eafbf47ab1bc16180338e82f489d7d | clean=yes | backed_up=yes | removed_MiB=7
+verify-joint-inserter-accessible | head=90dc2a77cf223bde0ccb3c5d226b53178d654596 | clean=yes | backed_up=yes | removed_MiB=7
+verify-joint-inserter-accessible-alt | head=929d51beef499c0a1a8b169b12a0ea733beb286f | clean=yes | backed_up=yes | removed_MiB=7
+verify-inserter-universal | head=2762dcd8dadca3b0a42af6e5da2f30e6a90cb398 | clean=yes | backed_up=yes | removed_MiB=7
+TOTAL_removed_MiB=693
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  229G   17G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

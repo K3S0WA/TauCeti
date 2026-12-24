@@ -1,6 +1,6 @@
 # Submission branches
 
-Updated: 2026-12-23T09:55:00Z
+Updated: 2026-12-24T16:47:48Z
 
 Each listed branch starts from current upstream main and contains only its section's Lean files and necessary
 unmerged helpers. Requirements checked here: TauCeti/-only diff, at most 3000 added lines, at most
@@ -451,3 +451,32 @@ The entries above record the failed push attempts as observed on 2026-12-23. A l
 
 These observations do not alter either exact-head local receipt and do not claim upstream CI or
 review. No new push, PR, issue or comment was made during this reconciliation.
+
+
+## Requested r3 branch — 2026-12-24
+
+### `pr/accessibility-completeness-r3`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; AccessibleLimits §7.1.3. This is the **next
+  pull-request branch** and is inside TauCetiRoadmap#7256.
+- **Upstream base:** `f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92` (newest main at preparation).
+- **Branch head:** `eaf25b75ecc3c6544e7e478e260ad03250b669cc`.
+- **Files:** only `TauCeti/CategoryTheory/Presentable/AccessibleLimits.lean`, 125 added lines;
+  SHA-256 `b13371be42945712db710230b11e17b6c8a8897e597bd3a9e85c6e9e5e6aa7c2`.
+  No Checks/Consumer module, outside-main helper or stacked dependency.
+- **Requested changes:** `Presheaf.reflectiveRestrictedShrinkYonedaOfHasLimits` drops `κ`,
+  regularity and value presentability, obtains a common cardinal internally with
+  `ObjectProperty.le_isCardinalPresentable`, and uses
+  `Functor.isRightAdjoint_iff_isAccessible_and_preservesLimits` rather than duplicating the
+  solution-set proof. Q3 now has the required counterexamples; “outside #7256” is removed.
+- **Checks:** named **2,652-job `--wfail` build**, warning-fatal source replay, actual long-line
+  check, ordinary-import consumer and **six** principal axiom reports (only propext,
+  Classical.choice and Quot.sound), native LocalAxioms **11 declarations/zero violations**, focused
+  `isModule`, exact-base lint **11 declarations/13 environment linters/no findings**, and
+  conservative spans at most **27** all pass. [Q1–Q5](checks/al-7.1.3-r3-quality.md).
+- **Full receipt:** **none**. A full verifier requires 75 GiB. Only 693 MiB could be recovered from
+  accepted, clean, backed-up build outputs; approximately 16 GiB remained free. The second note of
+  2026-12-24 at `29ecd420af` explicitly authorizes this named-build/lint/axiom fallback. No full
+  verifier was run and no complete-receipt claim is made. This is not external CI or review.
+- **Publication:** preserved on the local branch and in the safety bundle. Not pushed; no PR,
+  issue or comment has been opened. The older r2 branch and its full receipt remain unchanged.

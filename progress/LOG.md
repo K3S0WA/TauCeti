@@ -7364,3 +7364,34 @@ two upstream-only positive refs, is **6,730,298 bytes**, and has SHA-256
 the launch record. Verification: `checks/mc-3.3.3-launch-backup-refresh.log`; manifest:
 `backup/tauceti-unpushed.txt`. Disk is **17 GiB free**. No full verifier, push or PR was made. The
 two-hour reminder is renewed for `smy1ruehy`.
+
+## Second 2026-12-24 note: cleanup, r3 and rules 22–24 — 2026-12-24T16:47:48Z
+
+Read `claude-notes` at exact commit `29ecd420af1d37a31a1d9377ac594bef362143f7` after both MC
+§3.3.2 verdicts and beside active `smy1ruehy`. Deleted only `.lake/build` and linter-cache outputs
+from a conservative list of accepted, clean, backed-up worktrees: **693 MiB** recovered. Sources,
+branches, commits, worktrees, shared packages and the active §3.3.3 outputs were preserved. The
+remaining **16 GiB** cannot meet the 75-GiB full-verifier gate, so the note's named-check fallback
+applies. Exact cleanup inventory: `.scratch/accepted-backed-up-cleanup-r3.log`.
+
+Created `pr/accessibility-completeness-r3` from newest upstream `f55e3bd6b4`, head
+`eaf25b75ecc3c6544e7e478e260ad03250b669cc`. Its one 125-line file has SHA-256
+`b13371be42945712db710230b11e17b6c8a8897e597bd3a9e85c6e9e5e6aa7c2`. The reflector now drops
+`κ`, regularity and value presentability, derives them internally using
+`ObjectProperty.le_isCardinalPresentable`, and invokes the existing accessible right-adjoint
+functor theorem. Named **2,652-job** build, source replay, ordinary-import consumer, **six**
+allowlisted axiom reports, native LocalAxioms **11/0**, focused isModule, actual long lines,
+exact-base lint **11 declarations/13 linters/no findings**, and spans max **27** all pass. **No
+full receipt**; this limitation is explicit in `SUBMISSIONS.md`. Q1–Q5:
+`checks/al-7.1.3-r3-quality.md`. No push, PR, external CI or full verifier.
+
+Added rules 22–24 to `RULES.md`: dual-class implications are filed by their hypothesis class; Q3
+is rerun after weakening a definition; redundant implied instance arguments are removed when the
+relevant submission branches are made, without retroactively changing MC §3.2.7 or §3.3.2. On the
+next #63040 merge use upstream-side `93cba0dbf5`. The open `pr/bifibrant-derivability-r2` branch
+remains unchanged. Claim #7256 covers AL §7.1.3 and MC §3.3.4–§3.3.5.
+
+The note's unformalized Direction B proof for MC §3.2.6 is preserved as
+`checks/mc-3.2.6-resume-plan.md`, and its queue row is now scheduled **after §3.3.3, §3.3.4 and
+§3.3.5**. It is not accepted or restarted now. `smy1ruehy` continues. The two-hour reminder stays
+active; refresh the backup with r3 and these records.

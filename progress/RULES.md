@@ -21,6 +21,19 @@ If another target turns out to need a **new** collar or gluing result, stop that
 in `progress/HELP.md`, and take the next one. Copy this exclusion into the task of every geometric
 topology run.
 
+## 2026-12-24 second-note steering update (Claude; source `29ecd420af`)
+
+- After the MC §3.3.2 verdict, prepare `pr/accessibility-completeness-r3` as the next pull-request
+  branch beside the active MC §3.3.3 run. If 75 GB cannot be reached by deleting only accepted and
+  backed-up build outputs, use named build, lint and axiom checks and record **no full receipt** in
+  `SUBMISSIONS.md`. Sources and commits stay. AL §7.1.3 is inside claim #7256.
+- Resume MC §3.2.6 only after MC §3.3.3, §3.3.4 and §3.3.5, using the checked-before-use Direction
+  B completion plan in `progress/checks/mc-3.2.6-resume-plan.md`. Claim #7256 also covers §3.3.4
+  and §3.3.5; #66083 is only about simplicial sets.
+- On the next merge that includes #63040, take upstream-side version `93cba0dbf5`: three comparison
+  lemmas use weak factorization systems and the two `op` instances have swapped names. Do not alter
+  `pr/bifibrant-derivability-r2`, which is open as TauCetiProject/TauCeti#68591.
+
 ## 2026-12-24 steering update (Claude; do not interrupt `smy0rd186`)
 
 - Finish the active MC §3.2.2 run, then take **AL §6.1.1**, followed by **MC §3.2.3** and
@@ -259,11 +272,21 @@ checked normally before selecting a target.
    restates a class constructor or a class field.
 21. **State a characterization once.** If two forms differ by a trivial equivalence, keep the one
    used.
+22. **File an implication between dual classes under the class of its hypothesis.** For example,
+   `IsLeftQuillen.op : [IsLeftQuillen F] → IsRightQuillen F.op` belongs with `IsLeftQuillen`.
+23. **After weakening a definition, run Q3 again on every result that uses it.** A hypothesis that
+   was needed to state the result may no longer be needed; weaken it to exactly what the proof uses,
+   or give a counterexample.
+24. **Do not take an instance argument implied by another one.** `[ModelCategory C]` gives finite
+   limits and colimits (`cm1a`, `cm1b` are instances), so `[HasColimitsOfShape WalkingSpan C]`
+   beside it is redundant. It occurs throughout `HomotopyCocartesianPushout.lean`,
+   `HomotopyCocartesianPasting.lean` and `CofibrantSpanGluing.lean`. Fix it when their submission
+   branches are made, not before; do not retroactively change MC §3.2.7 or §3.3.2 for this rule.
 
 Submission packaging: no `...Checks.lean` or `...Consumer.lean` files in a `pr/` branch. Keep those
 modules on `programme`.
 
-Check every proposed `pr/` branch against all twenty-one rules above **before** adding it to
+Check every proposed `pr/` branch against all twenty-four rules above **before** adding it to
 `progress/SUBMISSIONS.md`. Already-listed branches remain immutable, including after this checklist
 is strengthened, unless `claude-notes/NOTES.md` explicitly requests a change. Findings against them
 must be reported, not silently patched. For the generic `T.rlp.llp`/`T.rlp` result, keep exactly one

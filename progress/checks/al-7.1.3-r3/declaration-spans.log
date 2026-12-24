@@ -1,0 +1,7 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessibility-completeness-r3/TauCeti/CategoryTheory/Presentable/AccessibleLimits.lean
+  isCardinalAccessible_restrictedShrinkYoneda: lines 52-74, span 23
+  reflectiveRestrictedShrinkYonedaOfHasLimits: lines 75-101, span 27
+  hasColimitsOfSize: lines 102-111, span 10
+  hasLimitsOfSize: lines 112-119, span 8
+  hasLimitsOfSize_iff_hasColimitsOfSize: lines 120-125, span 6
+  declarations: 5; maximum span: 27
