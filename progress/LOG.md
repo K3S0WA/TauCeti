@@ -7235,3 +7235,22 @@ upstream-only positive refs, is **6,664,031 bytes**, and has SHA-256
 `programme` at `d64092b815`, B's current `7d2007d330`, and both §3.2.6 WIP commits. Verification:
 `checks/mc-3.3.3-preflight-backup-refresh.log`; manifest: `backup/tauceti-unpushed.txt`. Disk is
 **23 GiB free**. No new run, full verifier, push or PR was started. The two-hour reminder is renewed.
+
+
+## MC §3.2.7 solved with two proofs — 2026-12-24T14:23:34Z
+
+Accepted Direction B `7d2007d330310d350db499a73a5600d475545fb3` as an independent direct-
+derived-limit alternative and ended `smy1gghzg` solved with two accepted proofs. B's eight files
+and 2,034 additions construct derived-limit comparison/invariance, transported injective cospans,
+fibrant-pullback resolutions, actual `spanCone` and `lim.map`, and terminal-corner pasting by
+ordinary pullback pasting. No Direction A theorem or later properness result is used. Coordinator
+replay passed exact hashes/scope, **4,550-job --wfail** build, all eight source replays, **23**
+allowed ordinary-import axiom reports, independent forward/backward rectangle consumers, native
+LocalAxioms (**221/0**), focused eight-module checking, exact-base lint (**220 declarations/13
+linters/no findings**) and Q5 max **39**. Review: `checks/mc-3.2.7-b-coordinator-review.md`.
+MISTAKES.md entry 298 records the two foreground lint launches, not a proof failure.
+
+A remains integrated as `dd374a593e`; B is preserved on `al/homotopy-cartesian` and is not stacked.
+All dependent rows were recomputed: §3.3.4 still waits on §3.3.2–§3.3.3; §3.3.5 still waits on
+§3.3.2. The B-result backup refresh precedes the MC §3.3.2 launch, then §3.3.3. No full verifier,
+external CI, push or PR is claimed. A two-hour reminder will remain active.

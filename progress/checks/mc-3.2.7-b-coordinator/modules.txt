@@ -1,0 +1,8 @@
+TauCeti.CategoryTheory.Localization.HomotopyDerivedLimits
+TauCeti.CategoryTheory.Localization.HomotopyLimitInvariance
+TauCeti.AlgebraicTopology.ModelCategory.DerivedLimits
+TauCeti.AlgebraicTopology.ModelCategory.Injective.Cospan
+TauCeti.AlgebraicTopology.ModelCategory.HomotopyCartesian
+TauCeti.AlgebraicTopology.ModelCategory.FibrantCospanGluing
+TauCeti.AlgebraicTopology.ModelCategory.HomotopyCartesianPasting
+TauCeti.AlgebraicTopology.ModelCategory.HomotopyCartesianConsumer

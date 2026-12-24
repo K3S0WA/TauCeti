@@ -1,0 +1,318 @@
+@CategoryTheory.Localization.isHomotopyLimitCone_iff_isIso_derivedLimitComparison : ∀ {J : Type u_1}
+  [inst : CategoryTheory.SmallCategory J] {C : Type u_3} [inst_1 : CategoryTheory.Category.{u_2, u_3} C]
+  [inst_2 : CategoryTheory.Limits.HasLimitsOfShape J C] (W : CategoryTheory.MorphismProperty C) {D : Type u_5}
+  [inst_3 : CategoryTheory.Category.{u_4, u_5} D] {DJ : Type u_7} [inst_4 : CategoryTheory.Category.{u_6, u_7} DJ]
+  (L : CategoryTheory.Functor C D) [inst_5 : L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ) [inst_6 : LJ.IsLocalization (W.functorCategory J)]
+  {Rlim : CategoryTheory.Functor DJ D} {α : CategoryTheory.Limits.lim.comp L ⟶ LJ.comp Rlim}
+  (adj : CategoryTheory.Localization.homotopyConst W L LJ ⊣ Rlim),
+  (∀ (F : CategoryTheory.Functor J C),
+      CategoryTheory.CategoryStruct.comp ((CategoryTheory.Localization.homotopyConst W L LJ).map (α.app F))
+          (adj.counit.app (LJ.obj F)) =
+        CategoryTheory.CategoryStruct.comp
+          ((CategoryTheory.Localization.homotopyConstFac W L LJ).hom.app (CategoryTheory.Limits.limit F))
+          (LJ.map (CategoryTheory.Limits.constLimAdj.counit.app F))) →
+    ∀ [_hRlim : Rlim.IsRightDerivedFunctor α (W.functorCategory J)] {F : CategoryTheory.Functor J C}
+      (c : CategoryTheory.Limits.Cone F),
+      CategoryTheory.Localization.IsHomotopyLimitCone W L LJ c ↔
+        CategoryTheory.IsIso (CategoryTheory.Localization.derivedLimitComparison L LJ α c)
+@HomotopicalAlgebra.Quillen.isHomotopyLimitCone_iff_weakEquivalence_limit_lift_postcompose : ∀ {J : Type u_1}
+  [inst : CategoryTheory.SmallCategory J] {C : Type u_3} [inst_1 : CategoryTheory.Category.{u_2, u_3} C]
+  [inst_2 : HomotopicalAlgebra.ModelCategory C] [inst_3 : CategoryTheory.Limits.HasLimitsOfShape J C]
+  [inst_4 : HomotopicalAlgebra.ModelCategory (CategoryTheory.Functor J C)] {D : Type u_5}
+  [inst_5 : CategoryTheory.Category.{u_4, u_5} D] {DJ : Type u_7} [inst_6 : CategoryTheory.Category.{u_6, u_7} DJ]
+  (L : CategoryTheory.Functor C D) [inst_7 : L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor J C) DJ)
+  [inst_8 : LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory J)],
+  HomotopicalAlgebra.weakEquivalences (CategoryTheory.Functor J C) =
+      (HomotopicalAlgebra.weakEquivalences C).functorCategory J →
+    ∀ [CategoryTheory.Limits.constLimAdj.IsQuillen] {F F' : CategoryTheory.Functor J C} (τ : F ⟶ F'),
+      HomotopicalAlgebra.WeakEquivalence τ →
+        HomotopicalAlgebra.IsFibrant F' →
+          ∀ (c : CategoryTheory.Limits.Cone F),
+            CategoryTheory.Localization.IsHomotopyLimitCone (HomotopicalAlgebra.weakEquivalences C) L LJ c ↔
+              HomotopicalAlgebra.WeakEquivalence
+                (CategoryTheory.Limits.limit.lift F' ((CategoryTheory.Limits.Cone.postcompose τ).obj c))
+@HomotopicalAlgebra.Injective.isFibrant_cospan_iff : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  [inst_1 : HomotopicalAlgebra.ModelCategory C] (F : CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C),
+  HomotopicalAlgebra.IsFibrant F ↔
+    (HomotopicalAlgebra.IsFibrant (F.obj (Opposite.op CategoryTheory.Limits.WalkingSpan.zero)) ∧
+        HomotopicalAlgebra.IsFibrant (F.obj (Opposite.op CategoryTheory.Limits.WalkingSpan.left)) ∧
+          HomotopicalAlgebra.IsFibrant (F.obj (Opposite.op CategoryTheory.Limits.WalkingSpan.right))) ∧
+      HomotopicalAlgebra.Fibration (F.map CategoryTheory.Limits.WalkingSpan.Hom.fst.op) ∧
+        HomotopicalAlgebra.Fibration (F.map CategoryTheory.Limits.WalkingSpan.Hom.snd.op)
+@HomotopicalAlgebra.Injective.limitConstAdjIsQuillen : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  [inst_1 : HomotopicalAlgebra.ModelCategory C]
+  [inst_2 : CategoryTheory.Limits.HasLimitsOfShape CategoryTheory.Limits.WalkingSpanᵒᵖ C],
+  CategoryTheory.Limits.constLimAdj.IsQuillen
+@HomotopicalAlgebra.Projective.CommutativeSquare.IsFibrantPullback.isHomotopyCartesian : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] [inst_3 : HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasLimitsOfShape CategoryTheory.Limits.WalkingSpanᵒᵖ C] (L : CategoryTheory.Functor C D)
+  [inst_5 : L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C) DJ)
+  [inst_6 :
+    LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpanᵒᵖ)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C},
+  S.IsFibrantPullback →
+    HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S
+@HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCartesian_iff_of_weakEquivalence : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] [inst_3 : HomotopicalAlgebra.ModelCategory C]
+  (L : CategoryTheory.Functor C D) [inst_4 : L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C) DJ)
+  [inst_5 :
+    LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpanᵒᵖ)]
+  {S T : HomotopicalAlgebra.Projective.CommutativeSquare C} (φ : S ⟶ T),
+  HomotopicalAlgebra.WeakEquivalence φ →
+    (HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+        S ↔
+      HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+        T)
+@HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCartesian_transpose_iff : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] [inst_3 : HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan Cᵒᵖ] (L : CategoryTheory.Functor C D)
+  [inst_5 : L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C) DJ)
+  [inst_6 :
+    LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpanᵒᵖ)]
+  (S : HomotopicalAlgebra.Projective.CommutativeSquare C),
+  HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S ↔
+    HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+      S.transpose
+@HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCartesian_of_weakEquivalence_horizontal : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] [inst_3 : HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan Cᵒᵖ] (L : CategoryTheory.Functor C D)
+  [inst_5 : L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C) DJ)
+  [inst_6 :
+    LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpanᵒᵖ)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C},
+  HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.left S).hom →
+    HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.right S).hom →
+      HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S
+@HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCartesian_of_weakEquivalence_vertical : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] [inst_3 : HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan Cᵒᵖ] (L : CategoryTheory.Functor C D)
+  [inst_5 : L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C) DJ)
+  [inst_6 :
+    LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpanᵒᵖ)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C},
+  HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.Hom.left (CategoryTheory.Arrow.hom S)) →
+    HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.Hom.right (CategoryTheory.Arrow.hom S)) →
+      HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S
+@HomotopicalAlgebra.Projective.CommutativeSquare.weakEquivalence_top_of_isHomotopyCartesian : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] [inst_3 : HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan Cᵒᵖ] (L : CategoryTheory.Functor C D)
+  [inst_5 : L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C) DJ)
+  [inst_6 :
+    LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpanᵒᵖ)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C},
+  HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S →
+    HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.right S).hom →
+      HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.left S).hom
+@HomotopicalAlgebra.Projective.CommutativeSquare.weakEquivalence_left_of_isHomotopyCartesian : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] [inst_3 : HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan Cᵒᵖ] (L : CategoryTheory.Functor C D)
+  [inst_5 : L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C) DJ)
+  [inst_6 :
+    LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpanᵒᵖ)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C},
+  HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S →
+    HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.Hom.right (CategoryTheory.Arrow.hom S)) →
+      HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.Hom.left (CategoryTheory.Arrow.hom S))
+@HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.isHomotopyCartesian_left_iff_composite : ∀
+  {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4}
+  [inst_1 : CategoryTheory.Category.{u_3, u_4} D] {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ]
+  [inst_3 : HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan Cᵒᵖ] (L : CategoryTheory.Functor C D)
+  [inst_5 : L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C) DJ)
+  [inst_6 :
+    LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpanᵒᵖ)]
+  (R : HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle C),
+  HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+      R.rightSquare →
+    (HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+        R.leftSquare ↔
+      HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+        R.compositeSquare)
+@HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.isHomotopyCartesian_composite_of_left : ∀
+  {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4}
+  [inst_1 : CategoryTheory.Category.{u_3, u_4} D] {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ]
+  [inst_3 : HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan Cᵒᵖ] (L : CategoryTheory.Functor C D)
+  [inst_5 : L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C) DJ)
+  [inst_6 :
+    LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpanᵒᵖ)]
+  (R : HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle C),
+  HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+      R.rightSquare →
+    HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+        R.leftSquare →
+      HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+        R.compositeSquare
+@HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.isHomotopyCartesian_left_of_composite : ∀
+  {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4}
+  [inst_1 : CategoryTheory.Category.{u_3, u_4} D] {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ]
+  [inst_3 : HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan Cᵒᵖ] (L : CategoryTheory.Functor C D)
+  [inst_5 : L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C) DJ)
+  [inst_6 :
+    LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpanᵒᵖ)]
+  (R : HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle C),
+  HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+      R.rightSquare →
+    HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+        R.compositeSquare →
+      HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+        R.leftSquare
+@HomotopicalAlgebra.weakEquivalence_lim_map_of_fibrant : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D] {DJ : Type u_6}
+  [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] [inst_3 : HomotopicalAlgebra.ModelCategory C]
+  [inst_4 : CategoryTheory.Limits.HasLimitsOfShape CategoryTheory.Limits.WalkingSpanᵒᵖ C]
+  (L : CategoryTheory.Functor C D) [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C) DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpanᵒᵖ)]
+  {F G : CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C} (τ : F ⟶ G),
+  (∀ (j : CategoryTheory.Limits.WalkingSpanᵒᵖ), HomotopicalAlgebra.weakEquivalences C (τ.app j)) →
+    HomotopicalAlgebra.IsFibrant F →
+      HomotopicalAlgebra.IsFibrant G → HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Limits.lim.map τ)
+@HomotopicalAlgebra.Projective.CommutativeSquare.id_isFibrantPullback : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] [inst_1 : HomotopicalAlgebra.ModelCategory C] (X : C)
+  [HomotopicalAlgebra.IsFibrant X], (HomotopicalAlgebra.Projective.CommutativeSquare.id X).IsFibrantPullback
+@HomotopicalAlgebra.Projective.CommutativeSquare.terminal_isHomotopyCartesian_of_fibrantPullback : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] [inst_3 : HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasLimitsOfShape CategoryTheory.Limits.WalkingSpanᵒᵖ C] (L : CategoryTheory.Functor C D)
+  [inst_5 : L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C) DJ)
+  [inst_6 :
+    LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpanᵒᵖ)],
+  HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+    (HomotopicalAlgebra.Projective.CommutativeSquare.id (⊤_ C))
+@HomotopicalAlgebra.Projective.CommutativeSquare.id_transpose_roundTrip_and_isHomotopyCartesian : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] [inst_3 : HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasLimitsOfShape CategoryTheory.Limits.WalkingSpanᵒᵖ C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan Cᵒᵖ] (L : CategoryTheory.Functor C D)
+  [inst_6 : L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C) DJ)
+  [inst_7 :
+    LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpanᵒᵖ)]
+  (X : C) [HomotopicalAlgebra.IsFibrant X],
+  (HomotopicalAlgebra.Projective.CommutativeSquare.id X).transpose.transpose =
+      HomotopicalAlgebra.Projective.CommutativeSquare.id X ∧
+    HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+      (HomotopicalAlgebra.Projective.CommutativeSquare.id X).transpose
+@HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCartesian_transpose_iff_of_weakEquivalence : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] [inst_3 : HomotopicalAlgebra.ModelCategory C]
+  (L : CategoryTheory.Functor C D) [inst_4 : L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C) DJ)
+  [inst_5 :
+    LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpanᵒᵖ)]
+  {S T : HomotopicalAlgebra.Projective.CommutativeSquare C} (φ : S ⟶ T),
+  HomotopicalAlgebra.WeakEquivalence φ →
+    (HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+        S.transpose ↔
+      HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+        T.transpose)
+@HomotopicalAlgebra.Projective.CommutativeSquare.terminalLegCospan : {C : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    [CategoryTheory.Limits.HasTerminal C] → C → CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C
+@HomotopicalAlgebra.Projective.CommutativeSquare.terminalLegCospanMap : {C : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    [inst_1 : CategoryTheory.Limits.HasTerminal C] →
+      {X Y : C} →
+        (X ⟶ Y) →
+          (HomotopicalAlgebra.Projective.CommutativeSquare.terminalLegCospan X ⟶
+            HomotopicalAlgebra.Projective.CommutativeSquare.terminalLegCospan Y)
+@HomotopicalAlgebra.Projective.CommutativeSquare.isFibrant_terminalLegCospan : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] [inst_1 : HomotopicalAlgebra.ModelCategory C] (X : C)
+  [HomotopicalAlgebra.IsFibrant X],
+  HomotopicalAlgebra.IsFibrant (HomotopicalAlgebra.Projective.CommutativeSquare.terminalLegCospan X)
+@HomotopicalAlgebra.Projective.CommutativeSquare.weakEquivalence_lim_map_terminalLegCospanMap : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] [inst_3 : HomotopicalAlgebra.ModelCategory C]
+  [inst_4 : CategoryTheory.Limits.HasLimitsOfShape CategoryTheory.Limits.WalkingSpanᵒᵖ C]
+  (L : CategoryTheory.Functor C D) [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpanᵒᵖ C) DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpanᵒᵖ)]
+  {X Y : C} (f : X ⟶ Y) [HomotopicalAlgebra.IsFibrant X] [HomotopicalAlgebra.IsFibrant Y]
+  [HomotopicalAlgebra.WeakEquivalence f],
+  HomotopicalAlgebra.WeakEquivalence
+    (CategoryTheory.Limits.lim.map (HomotopicalAlgebra.Projective.CommutativeSquare.terminalLegCospanMap f))
+'CategoryTheory.Localization.isHomotopyLimitCone_iff_isIso_derivedLimitComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.isHomotopyLimitCone_iff_weakEquivalence_limit_lift_postcompose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Injective.isFibrant_cospan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Injective.limitConstAdjIsQuillen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.IsFibrantPullback.isHomotopyCartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCartesian_iff_of_weakEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCartesian_transpose_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCartesian_of_weakEquivalence_horizontal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCartesian_of_weakEquivalence_vertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.weakEquivalence_top_of_isHomotopyCartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.weakEquivalence_left_of_isHomotopyCartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.isHomotopyCartesian_left_iff_composite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.isHomotopyCartesian_composite_of_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.isHomotopyCartesian_left_of_composite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.weakEquivalence_lim_map_of_fibrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.id_isFibrantPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.terminal_isHomotopyCartesian_of_fibrantPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.id_transpose_roundTrip_and_isHomotopyCartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCartesian_transpose_iff_of_weakEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.terminalLegCospan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.terminalLegCospanMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.isFibrant_terminalLegCospan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CommutativeSquare.weakEquivalence_lim_map_terminalLegCospanMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

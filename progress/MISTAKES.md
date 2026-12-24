@@ -1679,3 +1679,9 @@ Updated: 2026-12-22T09:10:00Z
     timed out during lint; the complete 3,600-second run passed every integrated check. Kind:
     tooling/workflow. Rule: isolate evidence writes from the checked tree and use a background job
     with no short timeout for multi-minute integrated reviews. These were not proof failures.
+
+298. **The MC §3.2.7 B coordinator replay twice ran the complete review in the foreground.** Both
+    25-second launches were killed during scoped lint after the eight-module build, all replays,
+    the 23 axiom reports, the independent rectangle consumer and native checks had passed. The
+    complete 3,600-second rerun then passed every check. Kind: tooling/workflow. Rule: launch the
+    complete review with `background: true` and no short timeout; these were not candidate failures.

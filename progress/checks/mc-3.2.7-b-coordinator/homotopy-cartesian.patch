@@ -1,0 +1,2082 @@
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/DerivedLimits.lean b/TauCeti/AlgebraicTopology/ModelCategory/DerivedLimits.lean
+new file mode 100644
+index 0000000000..99e2429495
+--- /dev/null
++++ b/TauCeti/AlgebraicTopology/ModelCategory/DerivedLimits.lean
+@@ -0,0 +1,271 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.AlgebraicTopology.ModelCategory.DerivedColimits
++public import TauCeti.CategoryTheory.Localization.HomotopyDerivedLimits
++public import Mathlib.AlgebraicTopology.ModelCategory.FibrantObjectHomotopy
++
++/-!
++# Derived limits and fibrant resolutions
++
++For a diagram model structure whose weak equivalences are levelwise, a Quillen
++constant-limit adjunction has a canonical right derived limit adjoint to the localized
++constant-diagram functor. Fibrant resolutions compute homotopy-limit cones, in specified,
++some-resolution and every-resolution forms. Ordinary limit cones on fibrant diagrams are
++homotopy limits.
++-/
++
++public section
++
++noncomputable section
++
++open CategoryTheory MorphismProperty
++
++namespace HomotopicalAlgebra
++
++open CategoryTheory.Limits CategoryTheory.Localization
++
++namespace Quillen
++
++universe vJ uJ vC uC vD uD vDJ uDJ
++
++variable {J : Type uJ} [SmallCategory J]
++  {C : Type uC} [Category.{vC} C] [ModelCategory C] [HasLimitsOfShape J C]
++  [ModelCategory (J ⥤ C)]
++  {D : Type uD} [Category.{vD} D] {DJ : Type uDJ} [Category.{vDJ} DJ]
++  (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++  (LJ : (J ⥤ C) ⥤ DJ) [LJ.IsLocalization ((weakEquivalences C).functorCategory J)]
++
++local instance isRightQuillenLim [(constLimAdj (J := J) (C := C)).IsQuillen] :
++    IsRightQuillen (lim : (J ⥤ C) ⥤ C) :=
++  (constLimAdj (J := J) (C := C)).isRightQuillen
++
++local instance isLeftQuillenConst [(constLimAdj (J := J) (C := C)).IsQuillen] :
++    IsLeftQuillen (Functor.const J : C ⥤ (J ⥤ C)) :=
++  (constLimAdj (J := J) (C := C)).isLeftQuillen
++
++/-- The limit of a fibrant diagram is fibrant for a Quillen constant-limit adjunction. -/
++lemma isFibrant_limit [(constLimAdj (J := J) (C := C)).IsQuillen]
++    {F : J ⥤ C} (hF : IsFibrant F) : IsFibrant (limit F) := by
++  let _ : PreservesLimitsOfShape (Discrete PEmpty.{1}) (lim : (J ⥤ C) ⥤ C) :=
++    (constLimAdj (J := J) (C := C)).rightAdjoint_preservesLimits.preservesLimitsOfShape
++  rw [isFibrant_iff] at hF
++  let _ : Fibration (terminal.from F) := hF
++  -- The object of the limit functor is definitionally the chosen limit.
++  change IsFibrant ((lim : (J ⥤ C) ⥤ C).obj F)
++  rw [isFibrant_iff_of_isTerminal ((lim : (J ⥤ C) ⥤ C).map (terminal.from F))
++    (terminalIsTerminal.isTerminalObj (lim : (J ⥤ C) ⥤ C) (⊤_ (J ⥤ C)))]
++  infer_instance
++
++/-- The canonical right derived limit induced by a Quillen constant-limit adjunction. -/
++@[expose] noncomputable def derivedLimit
++    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
++    [(constLimAdj (J := J) (C := C)).IsQuillen] : DJ ⥤ D := by
++  letI := isLocalization_diagram_of_levelwise LJ hW
++  exact Quillen.totalRightDerived L LJ (constLimAdj (J := J) (C := C))
++
++/-- The unit of the canonical right derived limit. -/
++@[expose] noncomputable def derivedLimitUnit
++    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
++    [(constLimAdj (J := J) (C := C)).IsQuillen] :
++    lim ⋙ L ⟶ LJ ⋙ derivedLimit L LJ hW := by
++  letI := isLocalization_diagram_of_levelwise LJ hW
++  exact Quillen.totalRightDerivedUnit L LJ (constLimAdj (J := J) (C := C))
++
++/-- The canonical derived-limit pair is right derived for levelwise weak equivalences. -/
++theorem derivedLimit_isRightDerivedFunctor
++    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
++    [(constLimAdj (J := J) (C := C)).IsQuillen] :
++    (derivedLimit L LJ hW).IsRightDerivedFunctor
++      (derivedLimitUnit L LJ hW) ((weakEquivalences C).functorCategory J) := by
++  rw [Functor.isRightDerivedFunctor_iff_isLeftKanExtension]
++  let _ := isLocalization_diagram_of_levelwise LJ hW
++  have h := Quillen.isRightDerivedFunctor_totalRightDerived L LJ
++    (constLimAdj (J := J) (C := C))
++  exact h.isLeftKanExtension
++
++local instance homotopyConstLeftDerived :
++    (homotopyConst (weakEquivalences C) L LJ).IsLeftDerivedFunctor
++      (homotopyConstFac (weakEquivalences C) L LJ).hom (weakEquivalences C) :=
++  Functor.isLeftDerivedFunctor_of_inverts (weakEquivalences C) _
++    (homotopyConstFac (weakEquivalences C) L LJ)
++
++local instance homotopyConstCompLeftDerived
++    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
++    [(constLimAdj (J := J) (C := C)).IsQuillen] :
++    ((homotopyConst (weakEquivalences C) L LJ) ⋙ derivedLimit L LJ hW).IsLeftDerivedFunctor
++      ((Functor.associator L (homotopyConst (weakEquivalences C) L LJ)
++        (derivedLimit L LJ hW)).inv ≫
++        Functor.whiskerRight (homotopyConstFac (weakEquivalences C) L LJ).hom
++          (derivedLimit L LJ hW)) (weakEquivalences C) := by
++  let _ := isLocalization_diagram_of_levelwise LJ hW
++  exact isLeftDerivedFunctor_comp_of_isLeftQuillen (Functor.const J : C ⥤ (J ⥤ C)) L LJ
++    (homotopyConst (weakEquivalences C) L LJ) (homotopyConstFac (weakEquivalences C) L LJ).hom
++    (derivedLimit L LJ hW)
++
++/-- The derived adjunction between localized constant diagrams and canonical derived limits. -/
++@[expose] noncomputable def derivedLimitAdjunction
++    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
++    [(constLimAdj (J := J) (C := C)).IsQuillen] :
++    homotopyConst (weakEquivalences C) L LJ ⊣ derivedLimit L LJ hW := by
++  let _ := isLocalization_diagram_of_levelwise LJ hW
++  let _ : (derivedLimit L LJ hW).IsRightDerivedFunctor
++      (derivedLimitUnit L LJ hW) (weakEquivalences (J ⥤ C)) :=
++    Quillen.isRightDerivedFunctor_totalRightDerived L LJ (constLimAdj (J := J) (C := C))
++  let _ : ((derivedLimit L LJ hW) ⋙
++      homotopyConst (weakEquivalences C) L LJ).IsRightDerivedFunctor
++      (Functor.whiskerRight (derivedLimitUnit L LJ hW)
++        (homotopyConst (weakEquivalences C) L LJ) ≫
++        (Functor.associator LJ (derivedLimit L LJ hW)
++          (homotopyConst (weakEquivalences C) L LJ)).hom) (weakEquivalences (J ⥤ C)) :=
++    isRightDerivedFunctor_comp_of_isRightQuillen (lim : (J ⥤ C) ⥤ C) LJ L
++      (derivedLimit L LJ hW) (derivedLimitUnit L LJ hW)
++      (homotopyConst (weakEquivalences C) L LJ)
++  exact (constLimAdj (J := J) (C := C)).derived (weakEquivalences C)
++    (weakEquivalences (J ⥤ C)) (homotopyConstFac (weakEquivalences C) L LJ).hom
++    (derivedLimitUnit L LJ hW)
++
++/-- The derived-limit counit is compatible with the ordinary constant-limit counit. -/
++theorem derivedLimitAdjunction_counit_compatibility
++    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
++    [(constLimAdj (J := J) (C := C)).IsQuillen] (F : J ⥤ C) :
++    (homotopyConst (weakEquivalences C) L LJ).map ((derivedLimitUnit L LJ hW).app F) ≫
++        (derivedLimitAdjunction L LJ hW).counit.app (LJ.obj F) =
++      (homotopyConstFac (weakEquivalences C) L LJ).hom.app (limit F) ≫
++        LJ.map ((constLimAdj (J := J) (C := C)).counit.app F) := by
++  let _ := isLocalization_diagram_of_levelwise LJ hW
++  let _ : (derivedLimit L LJ hW).IsRightDerivedFunctor
++      (derivedLimitUnit L LJ hW) (weakEquivalences (J ⥤ C)) :=
++    Quillen.isRightDerivedFunctor_totalRightDerived L LJ (constLimAdj (J := J) (C := C))
++  let _ : ((derivedLimit L LJ hW) ⋙
++      homotopyConst (weakEquivalences C) L LJ).IsRightDerivedFunctor
++      (Functor.whiskerRight (derivedLimitUnit L LJ hW)
++        (homotopyConst (weakEquivalences C) L LJ) ≫
++        (Functor.associator LJ (derivedLimit L LJ hW)
++          (homotopyConst (weakEquivalences C) L LJ)).hom) (weakEquivalences (J ⥤ C)) :=
++    isRightDerivedFunctor_comp_of_isRightQuillen (lim : (J ⥤ C) ⥤ C) LJ L
++      (derivedLimit L LJ hW) (derivedLimitUnit L LJ hW)
++      (homotopyConst (weakEquivalences C) L LJ)
++  exact (constLimAdj (J := J) (C := C)).derivedε_fac_app (weakEquivalences (J ⥤ C))
++    (homotopyConstFac (weakEquivalences C) L LJ).hom (derivedLimitUnit L LJ hW) F
++
++/-- Naturality of the derived-limit comparison under postcomposition by a diagram map. -/
++lemma derivedLimitComparison_postcompose
++    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
++    [(constLimAdj (J := J) (C := C)).IsQuillen]
++    {F F' : J ⥤ C} (τ : F ⟶ F') (c : Cone F) :
++    derivedLimitComparison L LJ (derivedLimitUnit L LJ hW)
++        ((Cone.postcompose τ).obj c) =
++      derivedLimitComparison L LJ (derivedLimitUnit L LJ hW) c ≫
++        (derivedLimit L LJ hW).map (LJ.map τ) := by
++  simp only [derivedLimitComparison_eq, ← limit.lift_map, L.map_comp, limMap_eq,
++    Category.assoc]
++  have hnat := (derivedLimitUnit L LJ hW).naturality τ
++  simp only [Functor.comp_map] at hnat
++  rw [hnat]
++
++/-- A cone is a homotopy limit exactly when its induced map to one specified fibrant resolution
++is a weak equivalence. -/
++theorem isHomotopyLimitCone_iff_weakEquivalence_limit_lift_postcompose
++    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
++    [(constLimAdj (J := J) (C := C)).IsQuillen]
++    {F F' : J ⥤ C} (τ : F ⟶ F') (hτ : WeakEquivalence τ) (hF' : IsFibrant F')
++    (c : Cone F) :
++    IsHomotopyLimitCone (weakEquivalences C) L LJ c ↔
++      WeakEquivalence (limit.lift F' ((Cone.postcompose τ).obj c)) := by
++  let _ := isLocalization_diagram_of_levelwise LJ hW
++  let _ : WeakEquivalence τ := hτ
++  let _ : IsIso (LJ.map τ) :=
++    Localization.inverts LJ (weakEquivalences (J ⥤ C)) τ (mem_weakEquivalences τ)
++  let _ : IsIso ((derivedLimit L LJ hW).map (LJ.map τ)) := inferInstance
++  let _ : IsIso ((derivedLimitUnit L LJ hW).app F') :=
++    (isRightDerivedFunctor_iff_isIso_app_of_isFibrant (lim : (J ⥤ C) ⥤ C)
++      LJ L (derivedLimit L LJ hW) (derivedLimitUnit L LJ hW)).1
++      (Quillen.isRightDerivedFunctor_totalRightDerived L LJ
++        (constLimAdj (J := J) (C := C))) F' hF'
++  let _ : (derivedLimit L LJ hW).IsRightDerivedFunctor
++      (derivedLimitUnit L LJ hW) ((weakEquivalences C).functorCategory J) :=
++    derivedLimit_isRightDerivedFunctor L LJ hW
++  calc
++    IsHomotopyLimitCone (weakEquivalences C) L LJ c ↔
++        IsIso (derivedLimitComparison L LJ (derivedLimitUnit L LJ hW) c) :=
++      isHomotopyLimitCone_iff_isIso_derivedLimitComparison
++        (weakEquivalences C) L LJ (derivedLimitAdjunction L LJ hW)
++        (derivedLimitAdjunction_counit_compatibility L LJ hW) c
++    _ ↔ IsIso (derivedLimitComparison L LJ (derivedLimitUnit L LJ hW)
++        ((Cone.postcompose τ).obj c)) := by
++      rw [derivedLimitComparison_postcompose L LJ hW τ c, isIso_comp_right_iff]
++    _ ↔ IsIso (L.map (limit.lift F' ((Cone.postcompose τ).obj c))) := by
++      rw [derivedLimitComparison_eq, isIso_comp_right_iff]
++    _ ↔ WeakEquivalence (limit.lift F' ((Cone.postcompose τ).obj c)) :=
++      (weakEquivalence_iff_isIso_map L _).symm
++
++/-- The standard fibrant resolution computes a weak-equivalence representative of every exhibited
++homotopy limit. -/
++theorem weakEquivalence_limit_lift_fibrant_resolution
++    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
++    [(constLimAdj (J := J) (C := C)).IsQuillen]
++    {F : J ⥤ C} (c : Cone F) (h : IsHomotopyLimitCone (weakEquivalences C) L LJ c) :
++    WeakEquivalence (limit.lift (FibrantObject.HoCat.resolutionObj F)
++      ((Cone.postcompose (FibrantObject.HoCat.iResolutionObj F)).obj c)) :=
++  (isHomotopyLimitCone_iff_weakEquivalence_limit_lift_postcompose L LJ hW
++    (FibrantObject.HoCat.iResolutionObj F) inferInstance inferInstance c).1 h
++
++/-- A cone exhibits a homotopy limit exactly when its induced map to every fibrant
++weak-equivalence resolution is a weak equivalence. -/
++theorem isHomotopyLimitCone_iff_forall_fibrant_resolution
++    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
++    [(constLimAdj (J := J) (C := C)).IsQuillen]
++    {F : J ⥤ C} (c : Cone F) :
++    IsHomotopyLimitCone (weakEquivalences C) L LJ c ↔
++      ∀ {F' : J ⥤ C} (τ : F ⟶ F'), IsFibrant F' → WeakEquivalence τ →
++        WeakEquivalence (limit.lift F' ((Cone.postcompose τ).obj c)) := by
++  constructor
++  · intro h F' τ hF' hτ
++    exact (isHomotopyLimitCone_iff_weakEquivalence_limit_lift_postcompose L LJ hW
++      τ hτ hF' c).1 h
++  · intro h
++    apply (isHomotopyLimitCone_iff_weakEquivalence_limit_lift_postcompose L LJ hW
++      (FibrantObject.HoCat.iResolutionObj F) inferInstance inferInstance c).2
++    exact h _ inferInstance inferInstance
++
++/-- A cone exhibits a homotopy limit exactly when its induced map to some fibrant
++weak-equivalence resolution is a weak equivalence. -/
++theorem isHomotopyLimitCone_iff_exists_fibrant_resolution
++    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
++    [(constLimAdj (J := J) (C := C)).IsQuillen]
++    {F : J ⥤ C} (c : Cone F) :
++    IsHomotopyLimitCone (weakEquivalences C) L LJ c ↔
++      ∃ (F' : J ⥤ C) (τ : F ⟶ F'), IsFibrant F' ∧ WeakEquivalence τ ∧
++        WeakEquivalence (limit.lift F' ((Cone.postcompose τ).obj c)) := by
++  constructor
++  · intro h
++    exact ⟨FibrantObject.HoCat.resolutionObj F, FibrantObject.HoCat.iResolutionObj F,
++      inferInstance, inferInstance, weakEquivalence_limit_lift_fibrant_resolution L LJ hW c h⟩
++  · rintro ⟨F', τ, hF', hτ, hq⟩
++    exact (isHomotopyLimitCone_iff_weakEquivalence_limit_lift_postcompose L LJ hW
++      τ hτ hF' c).2 hq
++
++/-- An ordinary limit cone on a fibrant diagram is a homotopy limit. -/
++theorem isHomotopyLimitCone_of_isLimit
++    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
++    [(constLimAdj (J := J) (C := C)).IsQuillen]
++    {F : J ⥤ C} (hF : IsFibrant F) (c : Cone F) (hc : IsLimit c) :
++    IsHomotopyLimitCone (weakEquivalences C) L LJ c := by
++  apply (isHomotopyLimitCone_iff_weakEquivalence_limit_lift_postcompose
++    L LJ hW (𝟙 F) inferInstance hF c).2
++  have hq : limit.lift F ((Cone.postcompose (𝟙 F)).obj c) =
++      (limit.isoLimitCone ⟨c, hc⟩).inv := by
++    apply limit.hom_ext
++    intro j
++    simp
++  rw [hq, weakEquivalence_iff]
++  exact (weakEquivalences C).of_isIso _
++
++end Quillen
++
++end HomotopicalAlgebra
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/FibrantCospanGluing.lean b/TauCeti/AlgebraicTopology/ModelCategory/FibrantCospanGluing.lean
+new file mode 100644
+index 0000000000..a4b2c867b0
+--- /dev/null
++++ b/TauCeti/AlgebraicTopology/ModelCategory/FibrantCospanGluing.lean
+@@ -0,0 +1,99 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.AlgebraicTopology.ModelCategory.DerivedLimits
++public import TauCeti.AlgebraicTopology.ModelCategory.Injective.Cospan
++
++/-!
++# Gluing fibrant cospans
++
++A levelwise weak equivalence of fibrant cospans induces a weak equivalence of their actual
++limits. The proof uses the right-Quillen limit functor and naturality of its right derived unit;
++it concludes for `lim.map`, not merely for a derived-limit assertion.
++-/
++
++@[expose] public section
++
++noncomputable section
++
++open CategoryTheory Limits MorphismProperty
++open CategoryTheory.Localization
++
++universe v u vD uD vDJ uDJ
++
++namespace HomotopicalAlgebra
++
++variable {C : Type u} [Category.{v} C]
++  {D : Type uD} [Category.{vD} D] {DJ : Type uDJ} [Category.{vDJ} DJ]
++
++/-- The transported injective model structure on cospans, used locally. -/
++local instance modelCategoryCospan [ModelCategory C] : ModelCategory (WalkingSpanᵒᵖ ⥤ C) :=
++  Injective.ModelCategory.cospan
++
++/-- The limit/constant adjunction is Quillen for the local cospan model structure. -/
++local instance cospanConstLimAdjIsQuillen [ModelCategory C] [HasLimitsOfShape WalkingSpanᵒᵖ C] :
++    (constLimAdj (J := WalkingSpanᵒᵖ) (C := C)).IsQuillen :=
++  Injective.limitConstAdjIsQuillen
++
++private lemma isIso_derivedLimitUnit_of_isFibrant [ModelCategory C]
++    [HasLimitsOfShape WalkingSpanᵒᵖ C]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    {F : WalkingSpanᵒᵖ ⥤ C} (hF : IsFibrant F) :
++    IsIso ((Quillen.derivedLimitUnit L LJ Injective.weakEquivalences_cospan_def).app F) := by
++  let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) := Injective.ModelCategory.cospan
++  let _ : (constLimAdj (J := WalkingSpanᵒᵖ) (C := C)).IsQuillen :=
++    Injective.limitConstAdjIsQuillen
++  let _ : IsRightQuillen (lim : (WalkingSpanᵒᵖ ⥤ C) ⥤ C) :=
++    (constLimAdj (J := WalkingSpanᵒᵖ) (C := C)).isRightQuillen
++  let _ : IsLeftQuillen (Functor.const WalkingSpanᵒᵖ : C ⥤ (WalkingSpanᵒᵖ ⥤ C)) :=
++    (constLimAdj (J := WalkingSpanᵒᵖ) (C := C)).isLeftQuillen
++  let _ := Quillen.isLocalization_diagram_of_levelwise LJ Injective.weakEquivalences_cospan_def
++  exact (isRightDerivedFunctor_iff_isIso_app_of_isFibrant (lim : (WalkingSpanᵒᵖ ⥤ C) ⥤ C)
++    LJ L (Quillen.derivedLimit L LJ Injective.weakEquivalences_cospan_def)
++    (Quillen.derivedLimitUnit L LJ Injective.weakEquivalences_cospan_def)).1
++    (Quillen.isRightDerivedFunctor_totalRightDerived L LJ
++      (constLimAdj (J := WalkingSpanᵒᵖ) (C := C))) F hF
++
++/-- A levelwise weak equivalence between fibrant cospans induces a weak equivalence of their
++actual limits. -/
++theorem weakEquivalence_lim_map_of_fibrant [ModelCategory C]
++    [HasLimitsOfShape WalkingSpanᵒᵖ C]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    {F G : WalkingSpanᵒᵖ ⥤ C} (τ : F ⟶ G)
++    (hτ : ∀ j, weakEquivalences C (τ.app j)) (hF : IsFibrant F) (hG : IsFibrant G) :
++    WeakEquivalence (lim.map τ) := by
++  let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) := Injective.ModelCategory.cospan
++  let _ : (constLimAdj (J := WalkingSpanᵒᵖ) (C := C)).IsQuillen :=
++    Injective.limitConstAdjIsQuillen
++  let _ := Quillen.isLocalization_diagram_of_levelwise LJ Injective.weakEquivalences_cospan_def
++  have hτ' : WeakEquivalence τ := by
++    rw [weakEquivalence_iff, Injective.weakEquivalences_cospan_def]
++    exact hτ
++  let _ : WeakEquivalence τ := hτ'
++  let _ : IsIso (LJ.map τ) :=
++    Localization.inverts LJ (weakEquivalences (WalkingSpanᵒᵖ ⥤ C)) τ
++      (mem_weakEquivalences τ)
++  let _ : IsIso ((Quillen.derivedLimit L LJ Injective.weakEquivalences_cospan_def).map
++    (LJ.map τ)) := inferInstance
++  let _ : IsIso ((Quillen.derivedLimitUnit L LJ
++    Injective.weakEquivalences_cospan_def).app F) := isIso_derivedLimitUnit_of_isFibrant L LJ hF
++  let _ : IsIso ((Quillen.derivedLimitUnit L LJ
++    Injective.weakEquivalences_cospan_def).app G) := isIso_derivedLimitUnit_of_isFibrant L LJ hG
++  rw [weakEquivalence_iff_isIso_map L (lim.map τ)]
++  apply (isIso_comp_right_iff (L.map (lim.map τ)) ((Quillen.derivedLimitUnit L LJ
++    Injective.weakEquivalences_cospan_def).app G)).1
++  have hnat := (Quillen.derivedLimitUnit L LJ
++    Injective.weakEquivalences_cospan_def).naturality τ
++  simp only [Functor.comp_map] at hnat
++  rw [hnat]
++  infer_instance
++
++end HomotopicalAlgebra
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/HomotopyCartesian.lean b/TauCeti/AlgebraicTopology/ModelCategory/HomotopyCartesian.lean
+new file mode 100644
+index 0000000000..61518820a0
+--- /dev/null
++++ b/TauCeti/AlgebraicTopology/ModelCategory/HomotopyCartesian.lean
+@@ -0,0 +1,548 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.AlgebraicTopology.ModelCategory.DerivedLimits
++public import TauCeti.AlgebraicTopology.ModelCategory.HomotopyCocartesianPasting
++public import TauCeti.AlgebraicTopology.ModelCategory.Injective.Cospan
++public import TauCeti.CategoryTheory.Localization.HomotopyLimitInvariance
++
++import all TauCeti.AlgebraicTopology.ModelCategory.HomotopySquare
++
++/-!
++# Homotopy-cartesian pullback squares
++
++The actual cone of a commutative square is identified with its pullback cone. A pullback square
++whose four objects are fibrant and whose four sides are fibrations is therefore homotopy
++cartesian, by the direct derived-limit criterion for a fibrant cospan.
++-/
++
++@[expose] public section
++
++noncomputable section
++
++open CategoryTheory Limits MorphismProperty
++open CategoryTheory.Localization
++
++universe v u vD uD vDJ uDJ
++
++namespace HomotopicalAlgebra.Projective.CommutativeSquare
++
++variable {C : Type u} [Category.{v} C]
++  {D : Type uD} [Category.{vD} D] {DJ : Type uDJ} [Category.{vDJ} DJ]
++
++/-- The cospan formed by the three noninitial corners of a commutative square. -/
++abbrev cospan (S : CommutativeSquare C) : WalkingSpanᵒᵖ ⥤ C :=
++  (span (op S)).leftOp
++
++lemma cospan_obj_zero (S : CommutativeSquare C) :
++    (cospan S).obj (Opposite.op WalkingSpan.zero) = S.right.right := by
++  cases S
++  rfl
++
++lemma cospan_obj_left (S : CommutativeSquare C) :
++    (cospan S).obj (Opposite.op WalkingSpan.left) = S.right.left := by
++  cases S
++  rfl
++
++lemma cospan_obj_right (S : CommutativeSquare C) :
++    (cospan S).obj (Opposite.op WalkingSpan.right) = S.left.right := by
++  cases S
++  rfl
++
++lemma cospan_map_op_fst (S : CommutativeSquare C) :
++    (cospan S).map (Quiver.Hom.op WalkingSpan.Hom.fst) = S.right.hom := by
++  cases S
++  rfl
++
++lemma cospan_map_op_snd (S : CommutativeSquare C) :
++    (cospan S).map (Quiver.Hom.op WalkingSpan.Hom.snd) = S.hom.right := by
++  cases S
++  rfl
++
++/-- The actual cone of a commutative square on its noninitial cospan. -/
++abbrev pullbackCone (S : CommutativeSquare C) : Cone (cospan S) :=
++  spanCone S
++
++/-- The cone point of the actual left-opposite cone is the square's initial corner. -/
++def spanConePtIso (S : CommutativeSquare C) : (spanCone S).pt ≅ S.left.left := by
++  cases S
++  exact Iso.refl _
++
++lemma spanConePtIso_inv (S : CommutativeSquare C) :
++    (spanConePtIso S).inv = 𝟙 S.left.left := by
++  cases S
++  rfl
++
++@[simp]
++lemma spanConePtIso_inv_comp_π_right (S : CommutativeSquare C) :
++    (spanConePtIso S).inv ≫ (spanCone S).π.app (Opposite.op WalkingSpan.right) =
++      S.left.hom := by
++  cases S
++  simp [spanConePtIso, spanCone, coneLeftOpOfCocone, cocone, op, span,
++    Square.toArrowArrowFunctor', Square.fromArrowArrowFunctor', Square.op,
++    Quiver.Hom.unop_op]
++
++@[simp]
++lemma spanConePtIso_inv_comp_π_left (S : CommutativeSquare C) :
++    (spanConePtIso S).inv ≫ (spanCone S).π.app (Opposite.op WalkingSpan.left) =
++      S.hom.left := by
++  cases S
++  simp [spanConePtIso, spanCone, coneLeftOpOfCocone, cocone, op, span,
++    Square.toArrowArrowFunctor', Square.fromArrowArrowFunctor', Square.op,
++    Quiver.Hom.unop_op]
++
++/-- A square is a pullback exactly when its actual left-opposite cone is limiting. -/
++def isLimitSpanConeOfIsPullback {S : CommutativeSquare C}
++    (h : IsPullback S.left.hom S.hom.left S.hom.right S.right.hom) :
++    IsLimit (spanCone S) := by
++  exact isLimitConeLeftOpOfCocone (span (op S)) h.op.isColimit
++
++/-- A square is a pullback if its actual left-opposite cone is limiting. -/
++theorem isPullback_of_isLimit_spanCone {S : CommutativeSquare C}
++    (hc : IsLimit (spanCone S)) :
++    IsPullback S.left.hom S.hom.left S.hom.right S.right.hom := by
++  have hpo : IsPushout (op S).hom.left (op S).left.hom (op S).right.hom
++      (op S).hom.right :=
++    IsPushout.of_isColimit (isColimitOfConeLeftOpOfCocone (span (op S)) hc)
++  exact hpo.unop
++
++private lemma isCofibrant_of_iso [ModelCategory C] {X Y : C} (e : X ≅ Y)
++    (hY : IsCofibrant Y) : IsCofibrant X := by
++  rw [isCofibrant_iff] at hY ⊢
++  let _ : Cofibration (initial.to Y) := hY
++  rw [show initial.to X = initial.to Y ≫ e.inv from by simp]
++  infer_instance
++
++/-- A pullback square whose sides are fibrations between fibrant objects. -/
++structure IsFibrantPullback (S : CommutativeSquare C) [ModelCategory C] : Prop where
++  isPullback : IsPullback S.left.hom S.hom.left S.hom.right S.right.hom
++  fibrant₁ : IsFibrant S.left.left
++  fibrant₂ : IsFibrant S.left.right
++  fibrant₃ : IsFibrant S.right.left
++  fibrant₄ : IsFibrant S.right.right
++  fibration₁₂ : Fibration S.left.hom
++  fibration₁₃ : Fibration S.hom.left
++  fibration₂₄ : Fibration S.hom.right
++  fibration₃₄ : Fibration S.right.hom
++
++lemma IsFibrantPullback.isFibrant_cospan [ModelCategory C] {S : CommutativeSquare C}
++    (h : IsFibrantPullback S) : IsFibrant (cospan S) := by
++  let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) := Injective.ModelCategory.cospan
++  apply (Injective.isFibrant_cospan_iff_rightOp (cospan S)).2
++  apply isCofibrant_of_iso (Functor.leftOpRightOpIso (span (op S)))
++  rw [Projective.isCofibrant_span_iff]
++  refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_⟩
++  · exact (Injective.isCofibrant_op_iff_isFibrant_unop).2 h.fibrant₄
++  · exact (Injective.isCofibrant_op_iff_isFibrant_unop).2 h.fibrant₃
++  · exact (Injective.isCofibrant_op_iff_isFibrant_unop).2 h.fibrant₂
++  · exact (cofibration_op_iff _).2 h.fibration₃₄
++  · exact (cofibration_op_iff _).2 h.fibration₂₄
++
++/-- A pullback square with fibrant corners and fibration sides is homotopy cartesian. -/
++theorem IsFibrantPullback.isHomotopyCartesian [ModelCategory C]
++    [HasLimitsOfShape WalkingSpanᵒᵖ C]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    {S : CommutativeSquare C} (h : IsFibrantPullback S) :
++    IsHomotopyCartesian (weakEquivalences C) L LJ S := by
++  let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) := Injective.ModelCategory.cospan
++  let _ : (constLimAdj (J := WalkingSpanᵒᵖ) (C := C)).IsQuillen :=
++    Injective.limitConstAdjIsQuillen
++  unfold IsHomotopyCartesian
++  exact Quillen.isHomotopyLimitCone_of_isLimit L LJ Injective.weakEquivalences_cospan_def
++    h.isFibrant_cospan (spanCone S) (isLimitSpanConeOfIsPullback h.isPullback)
++
++/-- The opposite of a morphism of commutative squares. -/
++def opMap {S T : CommutativeSquare C} (φ : S ⟶ T) : op T ⟶ op S := by
++  refine CategoryTheory.Arrow.homMk
++    (CategoryTheory.Arrow.homMk φ.right.right.op φ.left.right.op
++      (Quiver.Hom.unop_inj (by
++        simpa only [op, Square.op, Square.toArrowArrowFunctor', Square.fromArrowArrowFunctor',
++          unop_comp, Quiver.Hom.unop_op, Arrow.comp_right, CategoryTheory.Arrow.mk_left,
++          CategoryTheory.Arrow.mk_right, CategoryTheory.Arrow.mk_hom,
++          CategoryTheory.Arrow.homMk_left, CategoryTheory.Arrow.homMk_right] using
++          (congrArg (fun k : S.left ⟶ T.right ↦ k.right) φ.w).symm)))
++    (CategoryTheory.Arrow.homMk φ.right.left.op φ.left.left.op
++      (Quiver.Hom.unop_inj (by
++        simpa only [op, Square.op, Square.toArrowArrowFunctor', Square.fromArrowArrowFunctor',
++          unop_comp, Quiver.Hom.unop_op, Arrow.comp_left, CategoryTheory.Arrow.mk_left,
++          CategoryTheory.Arrow.mk_right, CategoryTheory.Arrow.mk_hom,
++          CategoryTheory.Arrow.homMk_left, CategoryTheory.Arrow.homMk_right] using
++          (congrArg (fun k : S.left ⟶ T.right ↦ k.left) φ.w).symm))) ?_
++  apply CategoryTheory.Arrow.hom_ext
++  · apply Quiver.Hom.unop_inj
++    -- The outer left compatibility is the bottom square of the cube.
++    change S.right.hom ≫ φ.right.right = φ.right.left ≫ T.right.hom
++    exact φ.right.w.symm
++  · apply Quiver.Hom.unop_inj
++    -- The outer right compatibility is the top square of the cube.
++    change S.left.hom ≫ φ.left.right = φ.left.left ≫ T.left.hom
++    exact φ.left.w.symm
++
++/-- The map of noninitial cospans induced by a map of commutative squares. -/
++abbrev cospanMap {S T : CommutativeSquare C} (φ : S ⟶ T) : cospan S ⟶ cospan T :=
++  NatTrans.leftOp (spanMap (opMap φ))
++
++lemma cone_postcompose_cospanMap {S T : CommutativeSquare C} (φ : S ⟶ T) :
++    (Cone.postcompose (cospanMap φ)).obj (spanCone S) =
++      (spanCone T).extend φ.left.left := by
++  have htop : S.left.hom ≫ φ.left.right = φ.left.left ≫ T.left.hom := φ.left.w.symm
++  have hleft₀ := congrArg (fun k : S.left ⟶ T.right ↦ k.left) φ.w
++  have hleft : S.hom.left ≫ φ.right.left = φ.left.left ≫ T.hom.left := by
++    simpa only [Arrow.comp_left] using hleft₀.symm
++  simp only [spanCone, Cone.postcompose, Cone.extend, Cone.mk.injEq]
++  refine ⟨rfl, heq_of_eq ?_⟩
++  apply NatTrans.ext
++  funext j
++  rcases j with ⟨(_ | _ | _)⟩
++  · change (S.hom.left ≫ S.right.hom) ≫ φ.right.right =
++      φ.left.left ≫ (T.hom.left ≫ T.right.hom)
++    rw [Category.assoc, φ.right.w.symm, ← Category.assoc, hleft, Category.assoc]
++  · change S.hom.left ≫ φ.right.left = φ.left.left ≫ T.hom.left
++    exact hleft
++  · change S.left.hom ≫ φ.left.right = φ.left.left ≫ T.left.hom
++    exact htop
++
++lemma weakEquivalence_cospanMap_app [ModelCategory C] {S T : CommutativeSquare C}
++    (φ : S ⟶ T) (hφ : WeakEquivalence φ) (j : WalkingSpanᵒᵖ) :
++    WeakEquivalence ((cospanMap φ).app j) := by
++  rw [Projective.weakEquivalence_square_iff] at hφ
++  rcases hφ with ⟨⟨_h₁, h₃⟩, h₂, h₄⟩
++  rcases j with ⟨(_ | _ | _)⟩
++  · change WeakEquivalence φ.right.right
++    exact h₄
++  · change WeakEquivalence φ.right.left
++    exact h₂
++  · change WeakEquivalence φ.left.right
++    exact h₃
++
++/-- Homotopy-cartesianness is invariant under a levelwise weak equivalence of squares. -/
++theorem isHomotopyCartesian_iff_of_weakEquivalence [ModelCategory C]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    {S T : CommutativeSquare C} (φ : S ⟶ T) (hφ : WeakEquivalence φ) :
++    IsHomotopyCartesian (weakEquivalences C) L LJ S ↔
++      IsHomotopyCartesian (weakEquivalences C) L LJ T := by
++  have hinitial : weakEquivalences C φ.left.left :=
++    (weakEquivalence_iff _).1 ((Projective.weakEquivalence_square_iff φ).1 hφ).1.1
++  unfold IsHomotopyCartesian
++  rw [← isHomotopyLimitCone_extend_iff (weakEquivalences C) L LJ
++    (spanCone T) φ.left.left hinitial]
++  rw [← cone_postcompose_cospanMap φ]
++  exact (isHomotopyLimitCone_postcompose_iff (weakEquivalences C) L LJ
++    (cospanMap φ) (fun j ↦ (weakEquivalence_iff _).1
++      (weakEquivalence_cospanMap_app φ hφ j)) (spanCone S)).symm
++
++/-- The pullback square obtained from a span in the opposite category. -/
++noncomputable abbrev pullbackSquare [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    (G : WalkingSpan ⥤ Cᵒᵖ) : CommutativeSquare C :=
++  Square.toArrowArrowFunctor'.obj
++    { X₁ := (colimit G).unop
++      X₂ := (G.obj WalkingSpan.right).unop
++      X₃ := (G.obj WalkingSpan.left).unop
++      X₄ := (G.obj WalkingSpan.zero).unop
++      f₁₂ := (colimit.ι G WalkingSpan.right).unop
++      f₁₃ := (colimit.ι G WalkingSpan.left).unop
++      f₂₄ := (G.map WalkingSpan.Hom.snd).unop
++      f₃₄ := (G.map WalkingSpan.Hom.fst).unop
++      fac := by
++        apply Quiver.Hom.op_inj
++        simp }
++
++lemma isFibrant_of_iso [ModelCategory C] {X Y : C} (e : X ≅ Y)
++    (hX : IsFibrant X) : IsFibrant Y := by
++  rw [isFibrant_iff] at hX ⊢
++  let _ : Fibration (terminal.from X) := hX
++  rw [show terminal.from Y = e.inv ≫ terminal.from X from by simp]
++  infer_instance
++
++lemma isFibrantPullback_pullbackSquare [ModelCategory C]
++    [HasColimitsOfShape WalkingSpan Cᵒᵖ] {G : WalkingSpan ⥤ Cᵒᵖ}
++    (hF : IsFibrant G.leftOp) : IsFibrantPullback (pullbackSquare G) := by
++  let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) := Injective.ModelCategory.cospan
++  let _ : (constLimAdj (J := WalkingSpanᵒᵖ) (C := C)).IsQuillen :=
++    Injective.limitConstAdjIsQuillen
++  have hR := (Injective.isFibrant_cospan_iff G.leftOp).1 hF
++  have hpo : IsPullback (pullbackSquare G).left.hom (pullbackSquare G).hom.left
++      (pullbackSquare G).hom.right (pullbackSquare G).right.hom := by
++    exact (IsPushout.of_isColimit_cocone (colimit.isColimit G)).unop
++  refine
++    { isPullback := hpo
++      fibrant₁ := isFibrant_of_iso (limitLeftOpIsoUnopColimit G) (Quillen.isFibrant_limit hF)
++      fibrant₂ := hR.1.2.2
++      fibrant₃ := hR.1.2.1
++      fibrant₄ := hR.1.1
++      fibration₁₂ := ?_
++      fibration₁₃ := ?_
++      fibration₂₄ := hR.2.2
++      fibration₃₄ := hR.2.1 }
++  · exact (fibration_iff _).2
++      (MorphismProperty.of_isPullback hpo.flip ((fibration_iff _).1 hR.2.1))
++  · exact (fibration_iff _).2
++      (MorphismProperty.of_isPullback hpo ((fibration_iff _).1 hR.2.2))
++
++/-- The map to the pullback square of a resolution of the noninitial cospan. -/
++noncomputable abbrev pullbackSquareMap [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    {S : CommutativeSquare C} {G : WalkingSpan ⥤ Cᵒᵖ} (τ : cospan S ⟶ G.leftOp) :
++    S ⟶ pullbackSquare G := by
++  exact CategoryTheory.Arrow.homMk
++    (CategoryTheory.Arrow.homMk
++      (show S.left.left ⟶ (pullbackSquare G).left.left from
++        ((spanConePtIso S).inv ≫ limit.lift G.leftOp ((Cone.postcompose τ).obj (spanCone S))) ≫
++          (limitLeftOpIsoUnopColimit G).hom)
++      (τ.app (Opposite.op WalkingSpan.right)) (by
++        change (((spanConePtIso S).inv ≫
++          limit.lift G.leftOp ((Cone.postcompose τ).obj (spanCone S))) ≫
++            (limitLeftOpIsoUnopColimit G).hom) ≫ (colimit.ι G WalkingSpan.right).unop =
++          S.left.hom ≫ τ.app (Opposite.op WalkingSpan.right)
++        simp only [Category.assoc, limitLeftOpIsoUnopColimit_hom_comp_ι, limit.lift_π]
++        change (spanConePtIso S).inv ≫
++          ((spanCone S).π.app (Opposite.op WalkingSpan.right) ≫
++            τ.app (Opposite.op WalkingSpan.right)) = _
++        rw [← Category.assoc, spanConePtIso_inv_comp_π_right]
++        rfl))
++    (CategoryTheory.Arrow.homMk (τ.app (Opposite.op WalkingSpan.left))
++      (τ.app (Opposite.op WalkingSpan.zero))
++      (τ.naturality (Quiver.Hom.op WalkingSpan.Hom.fst)).symm)
++    (by
++      apply CategoryTheory.Arrow.hom_ext
++      · simp only [Arrow.comp_left]
++        change (((spanConePtIso S).inv ≫
++          limit.lift G.leftOp ((Cone.postcompose τ).obj (spanCone S))) ≫
++            (limitLeftOpIsoUnopColimit G).hom) ≫ (colimit.ι G WalkingSpan.left).unop =
++          S.hom.left ≫ τ.app (Opposite.op WalkingSpan.left)
++        simp only [Category.assoc, limitLeftOpIsoUnopColimit_hom_comp_ι, limit.lift_π]
++        change (spanConePtIso S).inv ≫
++          ((spanCone S).π.app (Opposite.op WalkingSpan.left) ≫
++            τ.app (Opposite.op WalkingSpan.left)) = _
++        rw [← Category.assoc, spanConePtIso_inv_comp_π_left]
++        rfl
++      · exact (τ.naturality (Quiver.Hom.op WalkingSpan.Hom.snd)).symm)
++
++/-- A square is homotopy cartesian exactly when the initial component of its explicit
++fibrant-pullback resolution is a weak equivalence. -/
++theorem isHomotopyCartesian_iff_pullbackSquareMap [ModelCategory C]
++    [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    {S : CommutativeSquare C} {G : WalkingSpan ⥤ Cᵒᵖ} (hF : IsFibrant G.leftOp)
++    (τ : cospan S ⟶ G.leftOp) (hτ : WeakEquivalence τ) :
++    IsHomotopyCartesian (weakEquivalences C) L LJ S ↔
++      WeakEquivalence (pullbackSquareMap τ).left.left := by
++  let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) := Injective.ModelCategory.cospan
++  let _ : (constLimAdj (J := WalkingSpanᵒᵖ) (C := C)).IsQuillen :=
++    Injective.limitConstAdjIsQuillen
++  -- The initial component is the induced lift followed by the limit/colimit comparison.
++  change IsHomotopyLimitCone (weakEquivalences C) L LJ (spanCone S) ↔
++    WeakEquivalence (((spanConePtIso S).inv ≫
++      limit.lift G.leftOp ((Cone.postcompose τ).obj (spanCone S))) ≫
++      (limitLeftOpIsoUnopColimit G).hom)
++  rw [weakEquivalence_postcomp_iff, weakEquivalence_precomp_iff]
++  exact Quillen.isHomotopyLimitCone_iff_weakEquivalence_limit_lift_postcompose
++    L LJ Injective.weakEquivalences_cospan_def τ hτ hF (spanCone S)
++
++/-- The standard fibrant resolution of a square's noninitial cospan. -/
++noncomputable abbrev standardCospanResolution [ModelCategory C]
++    (S : CommutativeSquare C) : WalkingSpan ⥤ Cᵒᵖ := by
++  let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) := Injective.ModelCategory.cospan
++  let R : WalkingSpanᵒᵖ ⥤ C := FibrantObject.HoCat.resolutionObj (cospan S)
++  exact R.rightOp
++
++/-- The levelwise weak equivalence to the standard fibrant cospan resolution. -/
++noncomputable abbrev standardCospanResolutionMap [ModelCategory C]
++    (S : CommutativeSquare C) : cospan S ⟶ (standardCospanResolution S).leftOp := by
++  let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) := Injective.ModelCategory.cospan
++  let R : WalkingSpanᵒᵖ ⥤ C := FibrantObject.HoCat.resolutionObj (cospan S)
++  exact FibrantObject.HoCat.iResolutionObj (cospan S) ≫ (Functor.rightOpLeftOpIso R).inv
++
++lemma weakEquivalence_standardCospanResolutionMap [ModelCategory C]
++    (S : CommutativeSquare C) : WeakEquivalence (standardCospanResolutionMap S) := by
++  let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) := Injective.ModelCategory.cospan
++  dsimp [standardCospanResolutionMap]
++  infer_instance
++
++lemma weakEquivalence_standardCospanResolutionMap_app [ModelCategory C]
++    (S : CommutativeSquare C) (j : WalkingSpanᵒᵖ) :
++    WeakEquivalence ((standardCospanResolutionMap S).app j) := by
++  let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) := Injective.ModelCategory.cospan
++  have h := weakEquivalence_standardCospanResolutionMap S
++  rw [weakEquivalence_iff, Injective.weakEquivalences_cospan_def] at h
++  exact (weakEquivalence_iff _).2 (h j)
++
++/-- A homotopy-cartesian square has an actual weak-equivalence resolution by a fibrant
++pullback square. -/
++theorem exists_fibrantPullback_weakEquivalence [ModelCategory C]
++    [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    {S : CommutativeSquare C} (hS : IsHomotopyCartesian (weakEquivalences C) L LJ S) :
++    ∃ P : CommutativeSquare C, IsFibrantPullback P ∧ ∃ φ : S ⟶ P, WeakEquivalence φ := by
++  let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) :=
++    Injective.ModelCategory.cospan
++  let R : WalkingSpanᵒᵖ ⥤ C := FibrantObject.HoCat.resolutionObj (cospan S)
++  let G := standardCospanResolution S
++  let τ := standardCospanResolutionMap S
++  have hR : IsFibrant R := by dsimp [R]; infer_instance
++  have hG : IsFibrant G.leftOp := isFibrant_of_iso (Functor.rightOpLeftOpIso R).symm hR
++  have hτ := weakEquivalence_standardCospanResolutionMap S
++  refine ⟨pullbackSquare G, isFibrantPullback_pullbackSquare hG,
++    pullbackSquareMap τ, ?_⟩
++  rw [Projective.weakEquivalence_square_iff]
++  exact ⟨⟨(isHomotopyCartesian_iff_pullbackSquareMap L LJ hG τ hτ).1 hS,
++    weakEquivalence_standardCospanResolutionMap_app S (Opposite.op WalkingSpan.right)⟩,
++    weakEquivalence_standardCospanResolutionMap_app S (Opposite.op WalkingSpan.left),
++    weakEquivalence_standardCospanResolutionMap_app S (Opposite.op WalkingSpan.zero)⟩
++
++lemma IsFibrantPullback.transpose [ModelCategory C] {S : CommutativeSquare C}
++    (h : IsFibrantPullback S) : IsFibrantPullback (transpose S) := by
++  exact
++    { isPullback := h.isPullback.flip
++      fibrant₁ := h.fibrant₁
++      fibrant₂ := h.fibrant₃
++      fibrant₃ := h.fibrant₂
++      fibrant₄ := h.fibrant₄
++      fibration₁₂ := h.fibration₁₃
++      fibration₁₃ := h.fibration₁₂
++      fibration₂₄ := h.fibration₃₄
++      fibration₃₄ := h.fibration₂₄ }
++
++/-- Homotopy-cartesianness passes to the actual transpose of a square. -/
++theorem isHomotopyCartesian_transpose [ModelCategory C]
++    [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    {S : CommutativeSquare C} (hS : IsHomotopyCartesian (weakEquivalences C) L LJ S) :
++    IsHomotopyCartesian (weakEquivalences C) L LJ (transpose S) := by
++  obtain ⟨P, hP, φ, hφ⟩ := exists_fibrantPullback_weakEquivalence L LJ hS
++  have hφ' := weakEquivalence_transposeFunctor_map φ hφ
++  apply (isHomotopyCartesian_iff_of_weakEquivalence L LJ
++    (transposeFunctor.map φ) hφ').2
++  exact hP.transpose.isHomotopyCartesian L LJ
++
++/-- A square is homotopy cartesian exactly when its actual transpose is. -/
++theorem isHomotopyCartesian_transpose_iff [ModelCategory C]
++    [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    (S : CommutativeSquare C) :
++    IsHomotopyCartesian (weakEquivalences C) L LJ S ↔
++      IsHomotopyCartesian (weakEquivalences C) L LJ (transpose S) :=
++  ⟨isHomotopyCartesian_transpose L LJ, fun h ↦ by
++    simpa only [transpose_transpose] using isHomotopyCartesian_transpose L LJ h⟩
++
++@[reassoc]
++lemma pullbackSquareMap_fac_top [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    {S : CommutativeSquare C} {G : WalkingSpan ⥤ Cᵒᵖ} (τ : cospan S ⟶ G.leftOp) :
++    (pullbackSquareMap τ).left.left ≫ (pullbackSquare G).left.hom =
++      S.left.hom ≫ τ.app (Opposite.op WalkingSpan.right) :=
++  (pullbackSquareMap τ).left.w
++
++private lemma weakEquivalence_pullbackTop_of_bottom [ModelCategory C]
++    [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    {S : CommutativeSquare C} (h₃₄ : WeakEquivalence S.right.hom) :
++    WeakEquivalence (pullbackSquare (standardCospanResolution S)).left.hom := by
++  let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) :=
++    Injective.ModelCategory.cospan
++  let G := standardCospanResolution S
++  let τ := standardCospanResolutionMap S
++  have hP := isFibrantPullback_pullbackSquare
++    (G := G) (isFibrant_of_iso (Functor.rightOpLeftOpIso
++      (FibrantObject.HoCat.resolutionObj (cospan S))).symm (by infer_instance))
++  have hτ := weakEquivalence_standardCospanResolutionMap_app S
++  have h₁ : WeakEquivalence (G.leftOp.map (Quiver.Hom.op WalkingSpan.Hom.fst)) := by
++    rw [weakEquivalence_iff]
++    apply (weakEquivalences C).of_precomp _ _
++      ((weakEquivalence_iff _).1 (hτ (Opposite.op WalkingSpan.left)))
++    rw [← τ.naturality]
++    exact (weakEquivalences C).comp_mem _ _ ((weakEquivalence_iff _).1 h₃₄)
++      ((weakEquivalence_iff _).1 (hτ (Opposite.op WalkingSpan.zero)))
++  have ht : trivialFibrations C (pullbackSquare G).left.hom :=
++    MorphismProperty.of_isPullback hP.isPullback.flip
++      ((mem_trivialFibrations_iff _).2 ⟨hP.fibration₃₄, h₁⟩)
++  exact (weakEquivalence_iff _).2 ht.2
++
++/-- A square whose horizontal maps are weak equivalences is homotopy cartesian. -/
++theorem isHomotopyCartesian_of_weakEquivalence_horizontal [ModelCategory C]
++    [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    {S : CommutativeSquare C} (h₁₂ : WeakEquivalence S.left.hom)
++    (h₃₄ : WeakEquivalence S.right.hom) :
++    IsHomotopyCartesian (weakEquivalences C) L LJ S := by
++  let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) :=
++    Injective.ModelCategory.cospan
++  let G := standardCospanResolution S
++  let τ := standardCospanResolutionMap S
++  have hG : IsFibrant G.leftOp := isFibrant_of_iso (Functor.rightOpLeftOpIso
++    (FibrantObject.HoCat.resolutionObj (cospan S))).symm (by infer_instance)
++  have hτ := weakEquivalence_standardCospanResolutionMap S
++  apply (isHomotopyCartesian_iff_pullbackSquareMap L LJ hG τ hτ).2
++  rw [weakEquivalence_iff]
++  apply (weakEquivalences C).of_postcomp _ _
++    ((weakEquivalence_iff _).1 (weakEquivalence_pullbackTop_of_bottom h₃₄))
++  rw [pullbackSquareMap_fac_top]
++  exact (weakEquivalences C).comp_mem _ _ ((weakEquivalence_iff _).1 h₁₂)
++    ((weakEquivalence_iff _).1
++      (weakEquivalence_standardCospanResolutionMap_app S (Opposite.op WalkingSpan.right)))
++
++/-- A square whose vertical maps are weak equivalences is homotopy cartesian. -/
++theorem isHomotopyCartesian_of_weakEquivalence_vertical [ModelCategory C]
++    [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    {S : CommutativeSquare C} (h₁₃ : WeakEquivalence S.hom.left)
++    (h₂₄ : WeakEquivalence S.hom.right) :
++    IsHomotopyCartesian (weakEquivalences C) L LJ S := by
++  apply (isHomotopyCartesian_transpose_iff L LJ S).2
++  exact isHomotopyCartesian_of_weakEquivalence_horizontal L LJ h₁₃ h₂₄
++
++/-- In a homotopy-cartesian square, weakness of the bottom map implies weakness of the top. -/
++theorem weakEquivalence_top_of_isHomotopyCartesian [ModelCategory C]
++    [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    {S : CommutativeSquare C}
++    (hS : IsHomotopyCartesian (weakEquivalences C) L LJ S)
++    (h₃₄ : WeakEquivalence S.right.hom) : WeakEquivalence S.left.hom := by
++  let _ : ModelCategory (WalkingSpanᵒᵖ ⥤ C) :=
++    Injective.ModelCategory.cospan
++  let G := standardCospanResolution S
++  let τ := standardCospanResolutionMap S
++  have hG : IsFibrant G.leftOp := isFibrant_of_iso (Functor.rightOpLeftOpIso
++    (FibrantObject.HoCat.resolutionObj (cospan S))).symm (by infer_instance)
++  have hτ := weakEquivalence_standardCospanResolutionMap S
++  have hq := (isHomotopyCartesian_iff_pullbackSquareMap L LJ hG τ hτ).1 hS
++  rw [weakEquivalence_iff]
++  apply (weakEquivalences C).of_postcomp _ _
++    ((weakEquivalence_iff _).1
++      (weakEquivalence_standardCospanResolutionMap_app S (Opposite.op WalkingSpan.right)))
++  have hc := (weakEquivalences C).comp_mem _ _ ((weakEquivalence_iff _).1 hq)
++    ((weakEquivalence_iff _).1 (weakEquivalence_pullbackTop_of_bottom h₃₄))
++  rwa [pullbackSquareMap_fac_top (G := standardCospanResolution S) τ] at hc
++
++/-- In a homotopy-cartesian square, weakness of the right map implies weakness of the left. -/
++theorem weakEquivalence_left_of_isHomotopyCartesian [ModelCategory C]
++    [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    {S : CommutativeSquare C}
++    (hS : IsHomotopyCartesian (weakEquivalences C) L LJ S)
++    (h₂₄ : WeakEquivalence S.hom.right) : WeakEquivalence S.hom.left := by
++  exact weakEquivalence_top_of_isHomotopyCartesian L LJ
++    ((isHomotopyCartesian_transpose_iff L LJ S).1 hS) h₂₄
++
++end HomotopicalAlgebra.Projective.CommutativeSquare
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/HomotopyCartesianConsumer.lean b/TauCeti/AlgebraicTopology/ModelCategory/HomotopyCartesianConsumer.lean
+new file mode 100644
+index 0000000000..c5cffe690f
+--- /dev/null
++++ b/TauCeti/AlgebraicTopology/ModelCategory/HomotopyCartesianConsumer.lean
+@@ -0,0 +1,129 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.AlgebraicTopology.ModelCategory.FibrantCospanGluing
++public import TauCeti.AlgebraicTopology.ModelCategory.HomotopyCartesianPasting
++
++/-!
++# Consumers of homotopy-cartesian squares and fibrant cospans
++
++The terminal identity square is an explicit fibrant pullback. Further consumers check the
++transpose round trip, transport across an actual levelwise weak equivalence of squares, and gluing
++of cospans with two terminal legs. In the last example both outer components are an arbitrary weak
++equivalence between fibrant objects, and all object-fibrancy and leg-fibration inputs are explicit.
++-/
++
++@[expose] public section
++
++noncomputable section
++
++open CategoryTheory Limits MorphismProperty
++open CategoryTheory.Localization
++
++universe v u vD uD vDJ uDJ
++
++namespace HomotopicalAlgebra.Projective.CommutativeSquare
++
++variable {C : Type u} [Category.{v} C]
++  {D : Type uD} [Category.{vD} D] {DJ : Type uDJ} [Category.{vDJ} DJ]
++
++/-- The identity square on a fibrant object is a fibrant pullback square. -/
++theorem id_isFibrantPullback [ModelCategory C] (X : C) [IsFibrant X] :
++    IsFibrantPullback (id X) := by
++  simp only [id]
++  exact
++    { isPullback := CategoryTheory.IsPullback.of_id_fst
++      fibrant₁ := by change IsFibrant X; infer_instance
++      fibrant₂ := by change IsFibrant X; infer_instance
++      fibrant₃ := by change IsFibrant X; infer_instance
++      fibrant₄ := by change IsFibrant X; infer_instance
++      fibration₁₂ := by change Fibration (𝟙 X); infer_instance
++      fibration₁₃ := by change Fibration (𝟙 X); infer_instance
++      fibration₂₄ := by change Fibration (𝟙 X); infer_instance
++      fibration₃₄ := by change Fibration (𝟙 X); infer_instance }
++
++/-- Explicit non-vacuity: the terminal identity square is homotopy cartesian. -/
++theorem terminal_isHomotopyCartesian_of_fibrantPullback [ModelCategory C]
++    [HasLimitsOfShape WalkingSpanᵒᵖ C]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)] :
++    IsHomotopyCartesian (weakEquivalences C) L LJ (id (⊤_ C)) := by
++  let _ : IsFibrant (⊤_ C) := by
++    rw [isFibrant_iff_of_isTerminal (𝟙 (⊤_ C)) terminalIsTerminal]
++    infer_instance
++  exact (id_isFibrantPullback (⊤_ C)).isHomotopyCartesian L LJ
++
++/-- A transpose round trip and the transpose equivalence at an identity fibrant pullback. -/
++theorem id_transpose_roundTrip_and_isHomotopyCartesian [ModelCategory C]
++    [HasLimitsOfShape WalkingSpanᵒᵖ C] [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    (X : C) [IsFibrant X] :
++    transpose (transpose (id X)) = id X ∧
++      IsHomotopyCartesian (weakEquivalences C) L LJ (transpose (id X)) := by
++  refine ⟨transpose_transpose _, ?_⟩
++  apply (isHomotopyCartesian_transpose_iff L LJ (id X)).1
++  exact (id_isFibrantPullback X).isHomotopyCartesian L LJ
++
++/-- Transposes compare along an actual levelwise weak equivalence of commutative squares. -/
++theorem isHomotopyCartesian_transpose_iff_of_weakEquivalence [ModelCategory C]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    {S T : CommutativeSquare C} (φ : S ⟶ T) (hφ : WeakEquivalence φ) :
++    IsHomotopyCartesian (weakEquivalences C) L LJ (transpose S) ↔
++      IsHomotopyCartesian (weakEquivalences C) L LJ (transpose T) :=
++  isHomotopyCartesian_iff_of_weakEquivalence L LJ (transposeFunctor.map φ)
++    (weakEquivalence_transposeFunctor_map φ hφ)
++
++/-- The cospan with vertex the terminal object and both outer objects `X`. -/
++abbrev terminalLegCospan [HasTerminal C] (X : C) : WalkingSpanᵒᵖ ⥤ C :=
++  walkingSpanOpEquiv.functor ⋙ Limits.cospan (terminal.from X) (terminal.from X)
++
++/-- A morphism induces a map between cospans with two terminal legs. -/
++def terminalLegCospanMap [HasTerminal C] {X Y : C} (f : X ⟶ Y) :
++    terminalLegCospan X ⟶ terminalLegCospan Y :=
++  cospanHomMk (𝟙 _) f f
++    (by apply terminalIsTerminal.hom_ext) (by apply terminalIsTerminal.hom_ext)
++
++/-- A terminal-leg cospan on a fibrant object has explicit fibrant objects and fibration legs. -/
++lemma isFibrant_terminalLegCospan [ModelCategory C] (X : C) [IsFibrant X] :
++    IsFibrant (terminalLegCospan X) := by
++  have hT : IsFibrant (⊤_ C) := by
++    rw [isFibrant_iff_of_isTerminal (𝟙 (⊤_ C)) terminalIsTerminal]
++    infer_instance
++  rw [Injective.isFibrant_cospan_iff]
++  with_unfolding_all
++  change (IsFibrant (⊤_ C) ∧ IsFibrant X ∧ IsFibrant X) ∧
++    Fibration (terminal.from X) ∧ Fibration (terminal.from X)
++  exact ⟨⟨hT, inferInstance, inferInstance⟩,
++    (isFibrant_iff _).1 inferInstance, (isFibrant_iff _).1 inferInstance⟩
++
++/-- Gluing applies to an arbitrary weak equivalence between terminal-leg cospans. -/
++theorem weakEquivalence_lim_map_terminalLegCospanMap [ModelCategory C]
++    [HasLimitsOfShape WalkingSpanᵒᵖ C]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    {X Y : C} (f : X ⟶ Y) [IsFibrant X] [IsFibrant Y] [WeakEquivalence f] :
++    WeakEquivalence (lim.map (terminalLegCospanMap f)) := by
++  refine weakEquivalence_lim_map_of_fibrant L LJ (terminalLegCospanMap f) ?_
++    (isFibrant_terminalLegCospan X) (isFibrant_terminalLegCospan Y)
++  rintro ⟨(_ | _ | _)⟩
++  · with_unfolding_all
++    change weakEquivalences C (𝟙 (⊤_ C))
++    exact (weakEquivalences C).of_isIso _
++  · with_unfolding_all
++    change weakEquivalences C f
++    exact (weakEquivalence_iff _).1 inferInstance
++  · with_unfolding_all
++    change weakEquivalences C f
++    exact (weakEquivalence_iff _).1 inferInstance
++
++end HomotopicalAlgebra.Projective.CommutativeSquare
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/HomotopyCartesianPasting.lean b/TauCeti/AlgebraicTopology/ModelCategory/HomotopyCartesianPasting.lean
+new file mode 100644
+index 0000000000..991272ec3a
+--- /dev/null
++++ b/TauCeti/AlgebraicTopology/ModelCategory/HomotopyCartesianPasting.lean
+@@ -0,0 +1,519 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.AlgebraicTopology.ModelCategory.HomotopyCartesian
++
++/-!
++# Pasting homotopy-cartesian squares
++
++Given two horizontally adjacent squares, with the square containing the terminal corner of the
++composite homotopy cartesian, the other square is homotopy cartesian exactly when the actual
++composite rectangle is. The proof resolves the terminal square, factors the left bottom map,
++and uses ordinary pullback pasting on the resulting fibrant resolutions.
++-/
++
++@[expose] public section
++
++noncomputable section
++
++open CategoryTheory Limits MorphismProperty
++open CategoryTheory.Localization
++
++universe v u vD uD vDJ uDJ
++
++namespace HomotopicalAlgebra.Projective.CommutativeSquare
++
++variable {C : Type u} [Category.{v} C]
++  {D : Type uD} [Category.{vD} D] {DJ : Type uDJ} [Category.{vDJ} DJ]
++
++/-- The transported injective model structure on cospans, used locally. -/
++local instance modelCategoryCospan [ModelCategory C] : ModelCategory (WalkingSpanᵒᵖ ⥤ C) :=
++  Injective.ModelCategory.cospan
++
++/-- The limit/constant adjunction is Quillen for the local cospan model structure. -/
++local instance cospanConstLimAdjIsQuillen [ModelCategory C] [HasLimitsOfShape WalkingSpanᵒᵖ C] :
++    (constLimAdj (J := WalkingSpanᵒᵖ) (C := C)).IsQuillen :=
++  Injective.limitConstAdjIsQuillen
++
++/-- Constructor for natural transformations between cospans. -/
++def cospanHomMk {F G : WalkingSpanᵒᵖ ⥤ C}
++    (z : F.obj (Opposite.op WalkingSpan.zero) ⟶ G.obj (Opposite.op WalkingSpan.zero))
++    (l : F.obj (Opposite.op WalkingSpan.left) ⟶ G.obj (Opposite.op WalkingSpan.left))
++    (r : F.obj (Opposite.op WalkingSpan.right) ⟶ G.obj (Opposite.op WalkingSpan.right))
++    (hl : F.map (Quiver.Hom.op WalkingSpan.Hom.fst) ≫ z = l ≫ G.map
++      (Quiver.Hom.op WalkingSpan.Hom.fst) := by cat_disch)
++    (hr : F.map (Quiver.Hom.op WalkingSpan.Hom.snd) ≫ z = r ≫ G.map
++      (Quiver.Hom.op WalkingSpan.Hom.snd) := by cat_disch) : F ⟶ G where
++  app := by
++    rintro ⟨(_ | _ | _)⟩
++    exacts [z, l, r]
++  naturality := by
++    rintro ⟨j⟩ ⟨j'⟩ ⟨f⟩
++    rcases j with (_ | _ | _) <;> rcases j' with (_ | _ | _) <;> cases f
++    case none.none.id =>
++      dsimp
++      change F.map (𝟙 _) ≫ _ = _ ≫ G.map (𝟙 _)
++      simp
++    case some.left.none.init => exact hl
++    case some.left.some.left.id =>
++      dsimp
++      change F.map (𝟙 _) ≫ _ = _ ≫ G.map (𝟙 _)
++      simp
++    case some.right.none.init => exact hr
++    case some.right.some.right.id =>
++      dsimp
++      change F.map (𝟙 _) ≫ _ = _ ≫ G.map (𝟙 _)
++      simp
++
++namespace HorizontalRectangle
++
++variable (R : HorizontalRectangle C)
++
++/-- The explicit fibrant-pullback resolution of the terminal square. -/
++noncomputable abbrev rightPullbackSquare [ModelCategory C] :=
++  pullbackSquare (standardCospanResolution (rightSquare R))
++
++/-- The weak-equivalence map to the terminal resolution. -/
++noncomputable abbrev rightPullbackMap [ModelCategory C] :
++    rightSquare R ⟶ rightPullbackSquare R :=
++  pullbackSquareMap (standardCospanResolutionMap (rightSquare R))
++
++/-- Factor the left bottom map to the resolved shared corner. -/
++noncomputable abbrev leftFactorization [ModelCategory C] :=
++  MorphismProperty.factorizationData (trivialCofibrations C) (fibrations C)
++    (R.f₄₅ ≫ (standardCospanResolutionMap (rightSquare R)).app
++      (Opposite.op WalkingSpan.left))
++
++/-- The resolved cospan of the left square, with its right edge in the right pullback. -/
++noncomputable abbrev leftPullbackSpan [ModelCategory C] : WalkingSpanᵒᵖ ⥤ C :=
++  walkingSpanOpEquiv.functor ⋙ Limits.cospan (leftFactorization R).p
++    (rightPullbackSquare R).hom.left
++
++/-- The resolved cospan of the outer rectangle. -/
++noncomputable abbrev outerPullbackSpan [ModelCategory C] : WalkingSpanᵒᵖ ⥤ C :=
++  walkingSpanOpEquiv.functor ⋙ Limits.cospan
++    ((leftFactorization R).p ≫ (rightPullbackSquare R).right.hom)
++    (rightPullbackSquare R).hom.right
++
++/-- The raw resolution map of the left square. -/
++noncomputable abbrev leftPullbackMapCore [ModelCategory C] :
++    cospan (leftSquare R) ⟶ leftPullbackSpan R := by
++  with_unfolding_all
++  exact cospanHomMk
++    ((standardCospanResolutionMap (rightSquare R)).app (Opposite.op WalkingSpan.left))
++    (leftFactorization R).i (rightPullbackMap R).left.left
++    (leftFactorization R).fac.symm
++    (by
++      with_unfolding_all
++      change R.f₂₅ ≫ (standardCospanResolutionMap (rightSquare R)).app
++        (Opposite.op WalkingSpan.left) =
++        (rightPullbackMap R).left.left ≫ (rightPullbackSquare R).hom.left
++      exact (congrArg (fun k : (rightSquare R).left ⟶ (rightPullbackSquare R).right ↦ k.left)
++        (rightPullbackMap R).w).symm)
++
++/-- The weak-equivalence resolution of the left square over the right resolution. -/
++noncomputable abbrev leftPullbackMap [ModelCategory C] :
++    cospan (leftSquare R) ⟶ (leftPullbackSpan R).rightOp.leftOp :=
++  leftPullbackMapCore R ≫ (Functor.rightOpLeftOpIso (leftPullbackSpan R)).inv
++
++/-- The raw resolution map of the outer rectangle. -/
++noncomputable abbrev outerPullbackMapCore [ModelCategory C] :
++    cospan (compositeSquare R) ⟶ outerPullbackSpan R := by
++  with_unfolding_all
++  exact cospanHomMk
++    ((standardCospanResolutionMap (rightSquare R)).app (Opposite.op WalkingSpan.zero))
++    (leftFactorization R).i
++    ((standardCospanResolutionMap (rightSquare R)).app (Opposite.op WalkingSpan.right))
++    (by
++      with_unfolding_all exact
++        (Category.assoc R.f₄₅ R.f₅₆ (rightPullbackMap R).right.right).trans <|
++          (congrArg (fun k ↦ R.f₄₅ ≫ k) (rightPullbackMap R).right.w.symm).trans <|
++          (Category.assoc _ _ _).symm.trans <|
++          (congrArg (fun k ↦ k ≫ (rightPullbackSquare R).right.hom)
++            (leftFactorization R).fac.symm).trans (Category.assoc _ _ _))
++    (by
++      with_unfolding_all
++      change R.f₃₆ ≫ (standardCospanResolutionMap (rightSquare R)).app
++        (Opposite.op WalkingSpan.zero) =
++        (standardCospanResolutionMap (rightSquare R)).app (Opposite.op WalkingSpan.right) ≫
++          (rightPullbackSquare R).hom.right
++      exact (congrArg (fun k : (rightSquare R).left ⟶ (rightPullbackSquare R).right ↦ k.right)
++        (rightPullbackMap R).w).symm)
++
++/-- The weak-equivalence resolution of the outer rectangle. -/
++noncomputable abbrev outerPullbackMap [ModelCategory C] :
++    cospan (compositeSquare R) ⟶ (outerPullbackSpan R).rightOp.leftOp :=
++  outerPullbackMapCore R ≫ (Functor.rightOpLeftOpIso (outerPullbackSpan R)).inv
++
++lemma weakEquivalence_rightPullbackMap_initial [ModelCategory C]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    (hR : IsHomotopyCartesian (weakEquivalences C) L LJ (rightSquare R)) :
++    WeakEquivalence (rightPullbackMap R).left.left := by
++  have hG : IsFibrant (standardCospanResolution (rightSquare R)).leftOp :=
++    isFibrant_of_iso (Functor.rightOpLeftOpIso
++      (FibrantObject.HoCat.resolutionObj (cospan (rightSquare R)))).symm (by infer_instance)
++  exact (isHomotopyCartesian_iff_pullbackSquareMap L LJ hG
++    (standardCospanResolutionMap (rightSquare R))
++    (weakEquivalence_standardCospanResolutionMap (rightSquare R))).1 hR
++
++lemma weakEquivalence_leftPullbackMap [ModelCategory C]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    (hR : IsHomotopyCartesian (weakEquivalences C) L LJ (rightSquare R)) :
++    WeakEquivalence (leftPullbackMap R) := by
++  have h₁ : WeakEquivalence (leftPullbackMapCore R) := by
++    rw [weakEquivalence_iff, Injective.weakEquivalences_cospan_def]
++    rintro ⟨(_ | _ | _)⟩
++    · change weakEquivalences C
++        ((standardCospanResolutionMap (rightSquare R)).app (Opposite.op WalkingSpan.left))
++      exact (weakEquivalence_iff _).1
++        (weakEquivalence_standardCospanResolutionMap_app (rightSquare R)
++          (Opposite.op WalkingSpan.left))
++    · change weakEquivalences C (leftFactorization R).i
++      simpa only [leftPullbackMapCore, outerPullbackMapCore,
++        cospan_obj_zero, cospan_obj_left, cospan_obj_right] using (leftFactorization R).hi.2
++    · change weakEquivalences C (rightPullbackMap R).left.left
++      exact (weakEquivalence_iff _).1 (weakEquivalence_rightPullbackMap_initial (R := R) L LJ hR)
++  let _ : WeakEquivalence (leftPullbackMapCore R) := h₁
++  dsimp [leftPullbackMap]
++  infer_instance
++
++lemma weakEquivalence_outerPullbackMap [ModelCategory C] (R : HorizontalRectangle C) :
++    WeakEquivalence (outerPullbackMap R) := by
++  have h₁ : WeakEquivalence (outerPullbackMapCore R) := by
++    rw [weakEquivalence_iff, Injective.weakEquivalences_cospan_def]
++    rintro ⟨(_ | _ | _)⟩
++    · change weakEquivalences C (rightPullbackMap R).right.right
++      exact (weakEquivalence_iff _).1
++        (weakEquivalence_standardCospanResolutionMap_app (rightSquare R)
++          (Opposite.op WalkingSpan.zero))
++    · change weakEquivalences C (leftFactorization R).i
++      simpa only [leftPullbackMapCore, outerPullbackMapCore,
++        cospan_obj_zero, cospan_obj_left, cospan_obj_right] using (leftFactorization R).hi.2
++    · change weakEquivalences C
++        ((standardCospanResolutionMap (rightSquare R)).app (Opposite.op WalkingSpan.right))
++      exact (weakEquivalence_iff _).1
++        (weakEquivalence_standardCospanResolutionMap_app (rightSquare R)
++          (Opposite.op WalkingSpan.right))
++  let _ : WeakEquivalence (outerPullbackMapCore R) := h₁
++  dsimp [outerPullbackMap]
++  infer_instance
++
++lemma isFibrant_leftPullbackSpan [ModelCategory C] (R : HorizontalRectangle C) :
++    IsFibrant (leftPullbackSpan R) := by
++  have hP := isFibrantPullback_pullbackSquare
++    (G := standardCospanResolution (rightSquare R))
++    (isFibrant_of_iso (Functor.rightOpLeftOpIso
++      (FibrantObject.HoCat.resolutionObj (cospan (rightSquare R)))).symm (by infer_instance))
++  have _hP24 : Fibration (rightPullbackSquare R).hom.right := by
++    simpa only [rightPullbackSquare] using hP.fibration₂₄
++  let _ : IsFibrant (rightPullbackSquare R).right.left := hP.fibrant₃
++  let _ : Fibration (leftFactorization R).p :=
++    (fibration_iff _).2 (leftFactorization R).hp
++  have hZ : IsFibrant (leftFactorization R).Z :=
++    isFibrant_of_fibration (leftFactorization R).p (hY := hP.fibrant₃)
++  rw [Injective.isFibrant_cospan_iff]
++  change (IsFibrant (rightPullbackSquare R).right.left ∧
++      IsFibrant (leftFactorization R).Z ∧ IsFibrant (rightPullbackSquare R).left.left) ∧
++    Fibration (leftFactorization R).p ∧ Fibration (rightPullbackSquare R).hom.left
++  exact ⟨⟨hP.fibrant₃, hZ, hP.fibrant₁⟩,
++    (fibration_iff _).2 (leftFactorization R).hp, hP.fibration₁₃⟩
++
++lemma isFibrant_outerPullbackSpan [ModelCategory C] (R : HorizontalRectangle C) :
++    IsFibrant (outerPullbackSpan R) := by
++  have hP := isFibrantPullback_pullbackSquare
++    (G := standardCospanResolution (rightSquare R))
++    (isFibrant_of_iso (Functor.rightOpLeftOpIso
++      (FibrantObject.HoCat.resolutionObj (cospan (rightSquare R)))).symm (by infer_instance))
++  have hP34 : Fibration (rightPullbackSquare R).right.hom := by
++    simpa only [rightPullbackSquare] using hP.fibration₃₄
++  let _ : IsFibrant (rightPullbackSquare R).right.left := hP.fibrant₃
++  let _ : Fibration (leftFactorization R).p :=
++    (fibration_iff _).2 (leftFactorization R).hp
++  have hZ : IsFibrant (leftFactorization R).Z :=
++    isFibrant_of_fibration (leftFactorization R).p (hY := hP.fibrant₃)
++  rw [Injective.isFibrant_cospan_iff]
++  change (IsFibrant (rightPullbackSquare R).right.right ∧
++      IsFibrant (leftFactorization R).Z ∧ IsFibrant (rightPullbackSquare R).left.right) ∧
++    Fibration ((leftFactorization R).p ≫ (rightPullbackSquare R).right.hom) ∧
++      Fibration (rightPullbackSquare R).hom.right
++  refine ⟨⟨hP.fibrant₄, hZ, hP.fibrant₂⟩, ?_, hP.fibration₂₄⟩
++  exact (fibration_iff _).2 ((fibrations C).comp_mem (leftFactorization R).p
++    (rightPullbackSquare R).right.hom (leftFactorization R).hp
++    ((fibration_iff _).1 hP34))
++
++@[reassoc]
++lemma pullbackSquareMap_fac_left [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    {S : CommutativeSquare C} {G : WalkingSpan ⥤ Cᵒᵖ} (τ : cospan S ⟶ G.leftOp) :
++    (pullbackSquareMap τ).left.left ≫ (pullbackSquare G).hom.left =
++      S.hom.left ≫ τ.app (Opposite.op WalkingSpan.left) := by
++  exact congrArg (fun k : S.left ⟶ (pullbackSquare G).right ↦ k.left) (pullbackSquareMap τ).w
++
++@[reassoc]
++lemma pullbackSquareMap_fac_right [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    {S : CommutativeSquare C} {G : WalkingSpan ⥤ Cᵒᵖ} (τ : cospan S ⟶ G.leftOp) :
++    (pullbackSquareMap τ).left.right ≫ (pullbackSquare G).hom.right =
++      S.hom.right ≫ τ.app (Opposite.op WalkingSpan.zero) := by
++  exact congrArg (fun k : S.left ⟶ (pullbackSquare G).right ↦ k.right) (pullbackSquareMap τ).w
++
++@[reassoc]
++lemma pullbackSquareMap_fac_bottom [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    {S : CommutativeSquare C} {G : WalkingSpan ⥤ Cᵒᵖ} (τ : cospan S ⟶ G.leftOp) :
++    (pullbackSquareMap τ).right.left ≫ (pullbackSquare G).right.hom =
++      S.right.hom ≫ τ.app (Opposite.op WalkingSpan.zero) :=
++  (pullbackSquareMap τ).right.w
++
++/-- The left explicit fibrant-pullback resolution. -/
++noncomputable abbrev leftPullbackSquare [ModelCategory C] :=
++  pullbackSquare (leftPullbackSpan R).rightOp
++
++/-- The outer explicit fibrant-pullback resolution. -/
++noncomputable abbrev outerPullbackSquare [ModelCategory C] :=
++  pullbackSquare (outerPullbackSpan R).rightOp
++
++end HorizontalRectangle
++
++namespace HorizontalRectangle
++
++/-- The pasted cone of the left and right pullback resolutions. -/
++noncomputable abbrev rectanglePastePullbackCone [ModelCategory C] (R : HorizontalRectangle C) :
++    Cone (outerPullbackSpan R).rightOp.leftOp := by
++  have hL := isFibrantPullback_pullbackSquare
++    (G := (leftPullbackSpan R).rightOp)
++    (isFibrant_of_iso (Functor.rightOpLeftOpIso (leftPullbackSpan R)).symm
++      (isFibrant_leftPullbackSpan R))
++  have hR := isFibrantPullback_pullbackSquare
++    (G := standardCospanResolution (rightSquare R))
++    (isFibrant_of_iso (Functor.rightOpLeftOpIso
++      (FibrantObject.HoCat.resolutionObj (cospan (rightSquare R)))).symm (by infer_instance))
++  let cL : PullbackCone (rightPullbackSquare R).hom.left (leftFactorization R).p :=
++    hL.isPullback.cone
++  let cR : PullbackCone (rightPullbackSquare R).right.hom
++      (rightPullbackSquare R).hom.right := hR.isPullback.cone.flip
++  let c : PullbackCone ((leftFactorization R).p ≫ (rightPullbackSquare R).right.hom)
++      (rightPullbackSquare R).hom.right := cR.pasteHoriz cL.flip rfl
++  exact Cone.whisker walkingSpanOpEquiv.functor c
++
++/-- The pasted resolution cone is limiting, by ordinary pullback pasting. -/
++noncomputable def rectanglePasteIsLimit [ModelCategory C] (R : HorizontalRectangle C) :
++    IsLimit (rectanglePastePullbackCone R) := by
++  have hL := isFibrantPullback_pullbackSquare
++    (G := (leftPullbackSpan R).rightOp)
++    (isFibrant_of_iso (Functor.rightOpLeftOpIso (leftPullbackSpan R)).symm
++      (isFibrant_leftPullbackSpan R))
++  have hR := isFibrantPullback_pullbackSquare
++    (G := standardCospanResolution (rightSquare R))
++    (isFibrant_of_iso (Functor.rightOpLeftOpIso
++      (FibrantObject.HoCat.resolutionObj (cospan (rightSquare R)))).symm (by infer_instance))
++  apply (IsLimit.whiskerEquivalenceEquiv walkingSpanOpEquiv).toFun
++  exact pasteHorizIsPullback (by with_unfolding_all rfl)
++    hR.isPullback.flip.isLimit hL.isPullback.flip.isLimit
++
++/-- The canonical isomorphism from the outer chosen limit to the pasted pullback. -/
++noncomputable def rectangleResolutionLimitIso [ModelCategory C] (R : HorizontalRectangle C) :
++    (rectanglePastePullbackCone R).pt ≅ (outerPullbackSquare R).left.left :=
++  (limit.isoLimitCone ⟨rectanglePastePullbackCone R, rectanglePasteIsLimit R⟩).symm ≪≫
++    limitLeftOpIsoUnopColimit (outerPullbackSpan R).rightOp
++
++/-- The initial map of the left explicit resolution. -/
++noncomputable abbrev leftInitialMap [ModelCategory C] (R : HorizontalRectangle C) :
++    (leftSquare R).left.left ⟶ (leftPullbackSquare R).left.left :=
++  (pullbackSquareMap (leftPullbackMap R)).left.left
++
++/-- The initial map of the outer explicit resolution. -/
++noncomputable abbrev outerInitialMap [ModelCategory C] (R : HorizontalRectangle C) :
++    (compositeSquare R).left.left ⟶ (outerPullbackSquare R).left.left :=
++  (pullbackSquareMap (outerPullbackMap R)).left.left
++
++private lemma leftPullbackMap_app_left [ModelCategory C] (R : HorizontalRectangle C) :
++    (leftPullbackMap R).app (Opposite.op WalkingSpan.left) = (leftFactorization R).i := by
++  with_unfolding_all simp only [Functor.leftOp_obj, span_obj_left, Functor.rightOp_obj,
++    Functor.comp_obj, NatTrans.comp_app, Functor.rightOpLeftOpIso_inv_app]
++  with_unfolding_all exact Category.comp_id _
++
++private lemma leftPullbackMap_app_right [ModelCategory C] (R : HorizontalRectangle C) :
++    (leftPullbackMap R).app (Opposite.op WalkingSpan.right) =
++      (rightPullbackMap R).left.left := by
++  with_unfolding_all simp only [Functor.leftOp_obj, span_obj_right, Functor.rightOp_obj,
++    Functor.comp_obj, NatTrans.comp_app, span_obj_left, Functor.rightOpLeftOpIso_inv_app,
++    Arrow.homMk_left]
++  with_unfolding_all exact Category.comp_id _
++
++private lemma rectangleResolution_zero [ModelCategory C] (R : HorizontalRectangle C) :
++    (R.f₁₄ ≫ R.f₄₅ ≫ R.f₅₆) ≫ (rightPullbackMap R).right.right =
++      leftInitialMap R ≫ (leftPullbackSquare R).hom.left ≫
++        ((leftFactorization R).p ≫ (rightPullbackSquare R).right.hom) := by
++  have h₀ : leftInitialMap R ≫ (leftPullbackSquare R).hom.left =
++      R.f₁₄ ≫ (leftFactorization R).i := by
++    with_unfolding_all rw [pullbackSquareMap_fac_left, leftPullbackMap_app_left]
++    with_unfolding_all rfl
++  have h₁ : (rightPullbackMap R).right.left ≫ (rightPullbackSquare R).right.hom =
++      R.f₅₆ ≫ (rightPullbackMap R).right.right := by
++    with_unfolding_all exact
++      (pullbackSquareMap_fac_bottom (standardCospanResolutionMap (rightSquare R)))
++  have h₂ : (R.f₁₄ ≫ R.f₄₅ ≫ R.f₅₆) ≫ (rightPullbackMap R).right.right =
++      (R.f₁₄ ≫ (leftFactorization R).i) ≫ (leftFactorization R).p ≫
++        (rightPullbackSquare R).right.hom := by
++    calc
++      _ = R.f₁₄ ≫ (R.f₄₅ ≫ R.f₅₆) ≫ (rightPullbackMap R).right.right :=
++        Category.assoc _ _ _
++      _ = R.f₁₄ ≫ R.f₄₅ ≫ R.f₅₆ ≫ (rightPullbackMap R).right.right :=
++        congrArg (fun k ↦ R.f₁₄ ≫ k) (Category.assoc _ _ _)
++      _ = R.f₁₄ ≫ R.f₄₅ ≫ (rightPullbackMap R).right.left ≫
++          (rightPullbackSquare R).right.hom :=
++        congrArg (fun k ↦ R.f₁₄ ≫ R.f₄₅ ≫ k) h₁.symm
++      _ = R.f₁₄ ≫ (R.f₄₅ ≫ (rightPullbackMap R).right.left) ≫
++          (rightPullbackSquare R).right.hom :=
++        congrArg (fun k ↦ R.f₁₄ ≫ k) (Category.assoc _ _ _).symm
++      _ = R.f₁₄ ≫ ((leftFactorization R).i ≫ (leftFactorization R).p) ≫
++          (rightPullbackSquare R).right.hom :=
++        congrArg (fun k ↦ R.f₁₄ ≫ k ≫ _) (leftFactorization R).fac.symm
++      _ = R.f₁₄ ≫ (leftFactorization R).i ≫ (leftFactorization R).p ≫
++          (rightPullbackSquare R).right.hom :=
++        congrArg (fun k ↦ R.f₁₄ ≫ k) (Category.assoc _ _ _)
++      _ = (R.f₁₄ ≫ (leftFactorization R).i) ≫ (leftFactorization R).p ≫
++          (rightPullbackSquare R).right.hom := (Category.assoc _ _ _).symm
++  with_unfolding_all exact h₂.trans <|
++    (congrArg (fun k ↦ k ≫ _) h₀.symm).trans (Category.assoc _ _ _)
++
++private lemma rectangleResolution_right [ModelCategory C] (R : HorizontalRectangle C) :
++    (R.f₁₂ ≫ R.f₂₃) ≫ (rightPullbackMap R).left.right =
++      leftInitialMap R ≫ (leftPullbackSquare R).left.hom ≫
++        (rightPullbackSquare R).left.hom := by
++  have h₀ : leftInitialMap R ≫ (leftPullbackSquare R).left.hom =
++      R.f₁₂ ≫ (rightPullbackMap R).left.left := by
++    with_unfolding_all rw [pullbackSquareMap_fac_top, leftPullbackMap_app_right]
++    with_unfolding_all rfl
++  have h₁ : (rightPullbackMap R).left.left ≫ (rightPullbackSquare R).left.hom =
++      R.f₂₃ ≫ (rightPullbackMap R).left.right := by
++    with_unfolding_all exact
++      (pullbackSquareMap_fac_top (standardCospanResolutionMap (rightSquare R)))
++  have h₂ : (R.f₁₂ ≫ R.f₂₃) ≫ (rightPullbackMap R).left.right =
++      (R.f₁₂ ≫ (rightPullbackMap R).left.left) ≫ (rightPullbackSquare R).left.hom := by
++    calc
++      _ = R.f₁₂ ≫ R.f₂₃ ≫ (rightPullbackMap R).left.right := Category.assoc _ _ _
++      _ = R.f₁₂ ≫ (rightPullbackMap R).left.left ≫ (rightPullbackSquare R).left.hom :=
++        congrArg (fun k ↦ R.f₁₂ ≫ k) h₁.symm
++      _ = (R.f₁₂ ≫ (rightPullbackMap R).left.left) ≫
++          (rightPullbackSquare R).left.hom := (Category.assoc _ _ _).symm
++  with_unfolding_all exact h₂.trans <|
++    (congrArg (fun k ↦ k ≫ _) h₀.symm).trans (Category.assoc _ _ _)
++
++lemma rectanglePaste_lift [ModelCategory C] (R : HorizontalRectangle C) :
++    (rectanglePasteIsLimit R).lift
++      ((Cone.postcompose (outerPullbackMap R)).obj (spanCone (compositeSquare R))) =
++      leftInitialMap R := by
++  apply (rectanglePasteIsLimit R).hom_ext
++  rintro ⟨(_ | _ | _)⟩
++  · rw [IsLimit.fac]
++    with_unfolding_all
++    change ((leftSquare R).hom.left ≫ (leftSquare R).right.hom ≫
++      (rightSquare R).right.hom) ≫ (rightPullbackMap R).right.right ≫ 𝟙 _ =
++      leftInitialMap R ≫ (leftPullbackSquare R).hom.left ≫
++        ((leftFactorization R).p ≫ (rightPullbackSquare R).right.hom)
++    with_unfolding_all rw [Category.comp_id]
++    with_unfolding_all exact rectangleResolution_zero R
++  · rw [IsLimit.fac]
++    with_unfolding_all exact (pullbackSquareMap_fac_left (leftPullbackMap R)).symm
++  · rw [IsLimit.fac]
++    with_unfolding_all
++    change ((leftSquare R).left.hom ≫ (rightSquare R).left.hom) ≫
++      (rightPullbackMap R).left.right ≫ 𝟙 _ =
++      leftInitialMap R ≫ (leftPullbackSquare R).left.hom ≫
++        (rightPullbackSquare R).left.hom
++    with_unfolding_all rw [Category.comp_id]
++    with_unfolding_all exact rectangleResolution_right R
++
++private lemma outerInitialMap_eq [ModelCategory C] (R : HorizontalRectangle C) :
++    outerInitialMap R = ((spanConePtIso (compositeSquare R)).inv ≫
++      limit.lift (outerPullbackSpan R).rightOp.leftOp
++        ((Cone.postcompose (outerPullbackMap R)).obj (spanCone (compositeSquare R)))) ≫
++      (limitLeftOpIsoUnopColimit (outerPullbackSpan R).rightOp).hom := by
++  with_unfolding_all rfl
++
++private lemma rectangleResolutionLimitIso_hom [ModelCategory C] (R : HorizontalRectangle C) :
++    (rectangleResolutionLimitIso R).hom =
++      ((limit.isLimit (outerPullbackSpan R).rightOp.leftOp).conePointUniqueUpToIso
++        (rectanglePasteIsLimit R)).inv ≫
++        (limitLeftOpIsoUnopColimit (outerPullbackSpan R).rightOp).hom := by
++  with_unfolding_all rfl
++
++/-- The outer initial map is the left initial map followed by the pasting isomorphism. -/
++lemma rectangleResolution_initialMap [ModelCategory C] (R : HorizontalRectangle C) :
++    outerInitialMap R = leftInitialMap R ≫ (rectangleResolutionLimitIso R).hom := by
++  have h₁ := IsLimit.lift_comp_conePointUniqueUpToIso_inv
++    (limit.isLimit (outerPullbackSpan R).rightOp.leftOp)
++    (rectanglePasteIsLimit R)
++    (r := (Cone.postcompose (outerPullbackMap R)).obj (spanCone (compositeSquare R)))
++  rw [rectanglePaste_lift] at h₁
++  have h₂ := congrArg
++    (fun k ↦ k ≫ (limitLeftOpIsoUnopColimit (outerPullbackSpan R).rightOp).hom) h₁
++  rw [outerInitialMap_eq, spanConePtIso_inv, rectangleResolutionLimitIso_hom]
++  with_unfolding_all exact
++    (congrArg (fun k ↦ k ≫ (limitLeftOpIsoUnopColimit
++      (outerPullbackSpan R).rightOp).hom) (Category.id_comp _)).trans <|
++      (h₂.symm.trans (Category.assoc _ _ _))
++
++lemma weakEquivalence_rectangle_initial_iff [ModelCategory C] (R : HorizontalRectangle C) :
++    WeakEquivalence (outerInitialMap R) ↔ WeakEquivalence (leftInitialMap R) := by
++  rw [rectangleResolution_initialMap]
++  with_unfolding_all exact
++    weakEquivalence_postcomp_iff (leftInitialMap R) (rectangleResolutionLimitIso R).hom
++
++/-- The full horizontal pasting law: with the terminal square homotopy cartesian, the other
++square is homotopy cartesian exactly when the outer rectangle is. -/
++theorem isHomotopyCartesian_left_iff_composite [ModelCategory C]
++    [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    (R : HorizontalRectangle C)
++    (hR : IsHomotopyCartesian (weakEquivalences C) L LJ (rightSquare R)) :
++    IsHomotopyCartesian (weakEquivalences C) L LJ (leftSquare R) ↔
++      IsHomotopyCartesian (weakEquivalences C) L LJ (compositeSquare R) := by
++  have hFL : IsFibrant (leftPullbackSpan R).rightOp.leftOp :=
++    isFibrant_of_iso (Functor.rightOpLeftOpIso (leftPullbackSpan R)).symm
++      (isFibrant_leftPullbackSpan R)
++  have hFO : IsFibrant (outerPullbackSpan R).rightOp.leftOp :=
++    isFibrant_of_iso (Functor.rightOpLeftOpIso (outerPullbackSpan R)).symm
++      (isFibrant_outerPullbackSpan R)
++  rw [isHomotopyCartesian_iff_pullbackSquareMap L LJ hFL (leftPullbackMap R)
++    (weakEquivalence_leftPullbackMap (R := R) L LJ hR)]
++  rw [isHomotopyCartesian_iff_pullbackSquareMap L LJ hFO (outerPullbackMap R)
++    (weakEquivalence_outerPullbackMap R)]
++  with_unfolding_all exact (weakEquivalence_rectangle_initial_iff R).symm
++
++/-- Pasting homotopy-cartesian squares horizontally. -/
++theorem isHomotopyCartesian_composite_of_left [ModelCategory C]
++    [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    (R : HorizontalRectangle C)
++    (hR : IsHomotopyCartesian (weakEquivalences C) L LJ (rightSquare R))
++    (hL : IsHomotopyCartesian (weakEquivalences C) L LJ (leftSquare R)) :
++    IsHomotopyCartesian (weakEquivalences C) L LJ (compositeSquare R) :=
++  (isHomotopyCartesian_left_iff_composite L LJ R hR).1 hL
++
++/-- Cancelling the terminal square in horizontal pasting. -/
++theorem isHomotopyCartesian_left_of_composite [ModelCategory C]
++    [HasColimitsOfShape WalkingSpan Cᵒᵖ]
++    (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
++    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ)
++    [LJ.IsLocalization ((weakEquivalences C).functorCategory WalkingSpanᵒᵖ)]
++    (R : HorizontalRectangle C)
++    (hR : IsHomotopyCartesian (weakEquivalences C) L LJ (rightSquare R))
++    (hL : IsHomotopyCartesian (weakEquivalences C) L LJ (compositeSquare R)) :
++    IsHomotopyCartesian (weakEquivalences C) L LJ (leftSquare R) :=
++  (isHomotopyCartesian_left_iff_composite L LJ R hR).2 hL
++
++end HorizontalRectangle
++
++end HomotopicalAlgebra.Projective.CommutativeSquare
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/Injective/Cospan.lean b/TauCeti/AlgebraicTopology/ModelCategory/Injective/Cospan.lean
+new file mode 100644
+index 0000000000..85afe35a8a
+--- /dev/null
++++ b/TauCeti/AlgebraicTopology/ModelCategory/Injective/Cospan.lean
+@@ -0,0 +1,160 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.AlgebraicTopology.ModelCategory.Projective.Span
++public import TauCeti.CategoryTheory.Localization.HomotopyColimitsOpposite
++public import Mathlib.AlgebraicTopology.ModelCategory.Transport
++
++/-!
++# The injective model structure on cospans
++
++The model structure is transported along the explicit equivalence between cospans in a category
++and opposites of spans in its opposite category. Its weak equivalences are levelwise. A cospan is
++fibrant when its three objects are fibrant and its two legs are fibrations.
++-/
++
++@[expose] public section
++
++noncomputable section
++
++open CategoryTheory Limits MorphismProperty
++open CategoryTheory.Localization
++
++universe v u
++
++namespace HomotopicalAlgebra.Injective
++
++variable {C : Type u} [Category.{v} C] [ModelCategory C]
++
++/-- The equivalence from cospans to opposites of spans in the opposite category. -/
++def cospanEquivalence : (WalkingSpanᵒᵖ ⥤ C) ≌ (WalkingSpan ⥤ Cᵒᵖ)ᵒᵖ :=
++  (functorLeftOpEquivalence (J := WalkingSpan) (C := C)).symm
++
++instance categoryWithCofibrationsCospan : CategoryWithCofibrations (WalkingSpanᵒᵖ ⥤ C) where
++  cofibrations :=
++    (cofibrations ((WalkingSpan ⥤ Cᵒᵖ)ᵒᵖ)).inverseImage cospanEquivalence.functor
++
++instance categoryWithFibrationsCospan : CategoryWithFibrations (WalkingSpanᵒᵖ ⥤ C) where
++  fibrations :=
++    (fibrations ((WalkingSpan ⥤ Cᵒᵖ)ᵒᵖ)).inverseImage cospanEquivalence.functor
++
++instance categoryWithWeakEquivalencesCospan :
++    CategoryWithWeakEquivalences (WalkingSpanᵒᵖ ⥤ C) where
++  weakEquivalences :=
++    (weakEquivalences ((WalkingSpan ⥤ Cᵒᵖ)ᵒᵖ)).inverseImage cospanEquivalence.functor
++
++/-- The transported injective model structure on cospans. -/
++@[instance_reducible]
++def ModelCategory.cospan : ModelCategory (WalkingSpanᵒᵖ ⥤ C) :=
++  ModelCategory.transport cospanEquivalence rfl rfl rfl
++
++attribute [local instance] ModelCategory.cospan
++
++lemma weakEquivalences_cospan_def :
++    weakEquivalences (WalkingSpanᵒᵖ ⥤ C) =
++      (weakEquivalences C).functorCategory WalkingSpanᵒᵖ := by
++  ext F G φ
++  change (weakEquivalences (WalkingSpan ⥤ Cᵒᵖ)).op
++    (cospanEquivalence.functor.map φ) ↔ _
++  rw [Projective.weakEquivalences_span_def]
++  constructor
++  · intro h j
++    apply (weakEquivalence_iff _).1
++    have hj := (weakEquivalence_iff _).2 (h j.unop)
++    have hj' := (weakEquivalences_unop_iff _).2 hj
++    simpa [cospanEquivalence, functorLeftOpEquivalence, diagramRightOp] using hj'
++  · intro h j
++    apply (weakEquivalence_iff _).1
++    have hj := (weakEquivalence_iff _).2 (h (Opposite.op j))
++    have hj' : WeakEquivalence (φ.app (Opposite.op j)).op := inferInstance
++    simpa [cospanEquivalence, functorLeftOpEquivalence, diagramRightOp] using hj'
++
++/-- Fibrancy of a cospan is projective cofibrancy of its associated opposite span. -/
++lemma isFibrant_cospan_iff_rightOp (F : WalkingSpanᵒᵖ ⥤ C) :
++    IsFibrant F ↔ IsCofibrant F.rightOp := by
++  let hT : IsTerminal (cospanEquivalence.functor.obj (⊤_ (WalkingSpanᵒᵖ ⥤ C))) :=
++    terminalIsTerminal.isTerminalObj cospanEquivalence.functor _
++  let hI : IsInitial (cospanEquivalence.functor.obj (⊤_ (WalkingSpanᵒᵖ ⥤ C))).unop :=
++    initialUnopOfTerminal hT
++  have he : (cospanEquivalence.functor.obj F).unop = F.rightOp := rfl
++  rw [isFibrant_iff, ← he]
++  rw [fibration_iff]
++  -- Transport detects fibrations after applying the equivalence.
++  change fibrations ((WalkingSpan ⥤ Cᵒᵖ)ᵒᵖ)
++    (cospanEquivalence.functor.map (terminal.from F)) ↔ _
++  rw [← fibration_iff, ← cofibration_unop_iff]
++  exact (isCofibrant_iff_of_isInitial
++    (cospanEquivalence.functor.map (terminal.from F)).unop hI).symm
++
++/-- Cofibrancy in an opposite model category is fibrancy of the unopposed object. -/
++lemma isCofibrant_op_iff_isFibrant_unop {X : Cᵒᵖ} :
++    IsCofibrant X ↔ IsFibrant X.unop := by
++  rw [isCofibrant_iff_of_isInitial (terminal.from X.unop).op
++    (initialOpOfTerminal terminalIsTerminal), isFibrant_iff, cofibration_op_iff]
++
++/-- A cospan is fibrant exactly when its objects are fibrant and its legs are fibrations. -/
++lemma isFibrant_cospan_iff (F : WalkingSpanᵒᵖ ⥤ C) :
++    IsFibrant F ↔
++      (IsFibrant (F.obj (Opposite.op WalkingSpan.zero)) ∧
++        IsFibrant (F.obj (Opposite.op WalkingSpan.left)) ∧
++        IsFibrant (F.obj (Opposite.op WalkingSpan.right))) ∧
++      Fibration (F.map (Quiver.Hom.op WalkingSpan.Hom.fst)) ∧
++      Fibration (F.map (Quiver.Hom.op WalkingSpan.Hom.snd)) := by
++  rw [isFibrant_cospan_iff_rightOp, Projective.isCofibrant_span_iff]
++  constructor
++  · rintro ⟨⟨h0, hL, hR⟩, hf, hs⟩
++    rw [isCofibrant_op_iff_isFibrant_unop] at h0 hL hR
++    refine ⟨⟨h0, hL, hR⟩, ?_, ?_⟩
++    · exact (cofibration_op_iff _).1 hf
++    · exact (cofibration_op_iff _).1 hs
++  · rintro ⟨⟨h0, hL, hR⟩, hf, hs⟩
++    refine ⟨⟨?_, ?_, ?_⟩, (cofibration_op_iff _).2 hf, (cofibration_op_iff _).2 hs⟩
++    · exact (isCofibrant_op_iff_isFibrant_unop).2 h0
++    · exact (isCofibrant_op_iff_isFibrant_unop).2 hL
++    · exact (isCofibrant_op_iff_isFibrant_unop).2 hR
++
++/-- Injective cofibrations of cospans are exactly the levelwise cofibrations. -/
++lemma cofibration_cospan_iff {F G : WalkingSpanᵒᵖ ⥤ C} (φ : F ⟶ G) :
++    Cofibration φ ↔ ∀ j, Cofibration (φ.app j) := by
++  rw [cofibration_iff]
++  change (fibrations (WalkingSpan ⥤ Cᵒᵖ)).op (cospanEquivalence.functor.map φ) ↔ _
++  rw [Projective.fibrations_span_def]
++  constructor
++  · intro h j
++    have hj := (fibration_iff _).2 (h j.unop)
++    exact (cofibration_unop_iff (φ.app j).op).2 (by
++      simpa [cospanEquivalence, functorLeftOpEquivalence, diagramRightOp] using hj)
++  · intro h j
++    apply (fibration_iff _).1
++    have hj0 : Cofibration ((φ.app (Opposite.op j)).op.unop) := by simpa using h _
++    have hj := (cofibration_unop_iff (φ.app (Opposite.op j)).op).1 hj0
++    simpa [cospanEquivalence, functorLeftOpEquivalence, diagramRightOp] using hj
++
++/-- The constant-cospan functor is left Quillen for the injective model structure. -/
++lemma constIsLeftQuillen :
++    IsLeftQuillen (Functor.const WalkingSpanᵒᵖ : C ⥤ (WalkingSpanᵒᵖ ⥤ C)) := by
++  apply IsLeftQuillen.of
++  · intro X Y f hf
++    rw [← cofibration_iff, cofibration_cospan_iff]
++    intro j
++    exact (cofibration_iff _).2 hf
++  · intro X Y f hf
++    constructor
++    · rw [← cofibration_iff, cofibration_cospan_iff]
++      intro j
++      exact (cofibration_iff _).2 hf.1
++    · rw [weakEquivalences_cospan_def]
++      intro _
++      exact hf.2
++
++/-- The limit-constant adjunction on cospans is Quillen. -/
++lemma limitConstAdjIsQuillen [HasLimitsOfShape WalkingSpanᵒᵖ C] :
++    (constLimAdj (J := WalkingSpanᵒᵖ) (C := C)).IsQuillen := by
++  rw [Adjunction.isQuillen_iff_isLeftQuillen]
++  exact constIsLeftQuillen
++
++end HomotopicalAlgebra.Injective
+diff --git a/TauCeti/CategoryTheory/Localization/HomotopyDerivedLimits.lean b/TauCeti/CategoryTheory/Localization/HomotopyDerivedLimits.lean
+new file mode 100644
+index 0000000000..3306635127
+--- /dev/null
++++ b/TauCeti/CategoryTheory/Localization/HomotopyDerivedLimits.lean
+@@ -0,0 +1,118 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.CategoryTheory.Localization.HomotopyColimits
++public import Mathlib.CategoryTheory.Functor.Derived.Adjunction
++public import Mathlib.CategoryTheory.Limits.HasLimits
++public import Mathlib.CategoryTheory.Yoneda
++
++import all TauCeti.CategoryTheory.Localization.HomotopyColimits
++
++/-!
++# Derived limits and homotopy-limit cones
++
++A right derived limit functor which is right adjoint to the localized constant-diagram functor
++detects homotopy-limit cones. The comparison associated to a cone is invertible exactly when the
++cone has the homotopy-limit universal property, provided the derived counit is compatible with
++the ordinary limit-constant counit.
++-/
++
++public section
++
++noncomputable section
++
++namespace CategoryTheory.Localization
++
++open CategoryTheory Category Limits
++
++universe vJ uJ vC uC vD uD vDJ uDJ
++
++variable {J : Type uJ} [SmallCategory J]
++variable {C : Type uC} [Category.{vC} C] [HasLimitsOfShape J C]
++variable (W : MorphismProperty C)
++variable {D : Type uD} [Category.{vD} D] {DJ : Type uDJ} [Category.{vDJ} DJ]
++variable (L : C ⥤ D) [L.IsLocalization W]
++variable (LJ : (J ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)]
++
++/-- The comparison from the localized point of a cone to the value of a right derived limit. -/
++@[expose] def derivedLimitComparison {Rlim : DJ ⥤ D} (α : lim ⋙ L ⟶ LJ ⋙ Rlim)
++    {F : J ⥤ C} (c : Cone F) : L.obj c.pt ⟶ Rlim.obj (LJ.obj F) :=
++  L.map (limit.lift F c) ≫ α.app F
++
++/-- The defining equation for the derived-limit comparison of a cone. -/
++lemma derivedLimitComparison_eq {Rlim : DJ ⥤ D} (α : lim ⋙ L ⟶ LJ ⋙ Rlim)
++    {F : J ⥤ C} (c : Cone F) :
++    derivedLimitComparison L LJ α c = L.map (limit.lift F c) ≫ α.app F :=
++  rfl
++
++/-- The constant image of a cone's induced map followed by the limit counit is the cone. -/
++lemma constLimAdj_const_map_lift_comp_counit {F : J ⥤ C} (c : Cone F) :
++    (Functor.const J).map (limit.lift F c) ≫
++      (constLimAdj (J := J) (C := C)).counit.app F = c.π := by
++  ext j
++  exact limit.lift_π c j
++
++variable {Rlim : DJ ⥤ D} {α : lim ⋙ L ⟶ LJ ⋙ Rlim}
++variable (adj : homotopyConst W L LJ ⊣ Rlim)
++variable (hcounit : ∀ F : J ⥤ C,
++  (homotopyConst W L LJ).map (α.app F) ≫ adj.counit.app (LJ.obj F) =
++    (homotopyConstFac W L LJ).hom.app (limit F) ≫
++      LJ.map ((constLimAdj (J := J) (C := C)).counit.app F))
++
++include hcounit
++
++/-- The inverse derived-adjunction Hom equivalence sends the derived-limit comparison to the
++localized cone legs. -/
++lemma homEquiv_symm_derivedLimitComparison {F : J ⥤ C} (c : Cone F) :
++    (adj.homEquiv (L.obj c.pt) (LJ.obj F)).symm (derivedLimitComparison L LJ α c) =
++      homotopyLimitConeπ W L LJ c := by
++  rw [Adjunction.homEquiv_counit]
++  simp only [derivedLimitComparison, Functor.map_comp, Category.assoc]
++  rw [hcounit F]
++  have hfac := (homotopyConstFac W L LJ).hom.naturality (limit.lift F c)
++  simp only [Functor.comp_map] at hfac
++  rw [← Category.assoc, hfac]
++  simp only [Category.assoc, ← LJ.map_comp, constLimAdj_const_map_lift_comp_counit,
++    homotopyLimitConeπ]
++
++/-- Transporting a map precomposed with the derived-limit comparison through the inverse derived
++adjunction gives the homotopy-limit Hom map of that map. -/
++lemma homEquiv_symm_derivedLimitComparison_comp {F : J ⥤ C} (c : Cone F)
++    {Y : D} (f : Y ⟶ L.obj c.pt) :
++    (adj.homEquiv Y (LJ.obj F)).symm (f ≫ derivedLimitComparison L LJ α c) =
++      homotopyLimitMap W L LJ c f := by
++  rw [adj.homEquiv_naturality_left_symm, homEquiv_symm_derivedLimitComparison W L LJ adj hcounit c]
++  rfl
++
++/-- At each source, postcomposition with the derived-limit comparison is bijective exactly when
++the cone's homotopy-limit Hom map is bijective. -/
++lemma bijective_derivedLimitComparison_comp_iff {F : J ⥤ C} (c : Cone F) (Y : D) :
++    Function.Bijective (fun f : Y ⟶ L.obj c.pt ↦ f ≫ derivedLimitComparison L LJ α c) ↔
++      Function.Bijective (homotopyLimitMap W L LJ c (Y := Y)) := by
++  let e := (adj.homEquiv Y (LJ.obj F)).symm
++  have heq : homotopyLimitMap W L LJ c (Y := Y) =
++      e ∘ (fun f : Y ⟶ L.obj c.pt ↦ f ≫ derivedLimitComparison L LJ α c) := by
++    funext f
++    exact (homEquiv_symm_derivedLimitComparison_comp W L LJ adj hcounit c f).symm
++  rw [heq]
++  exact (Equiv.comp_bijective _ e).symm
++
++/-- A cone exhibits a homotopy limit exactly when its induced right-derived-limit comparison is
++invertible. -/
++theorem isHomotopyLimitCone_iff_isIso_derivedLimitComparison
++    [_hRlim : Rlim.IsRightDerivedFunctor α (W.functorCategory J)]
++    {F : J ⥤ C} (c : Cone F) :
++    IsHomotopyLimitCone W L LJ c ↔ IsIso (derivedLimitComparison L LJ α c) := by
++  rw [isIso_iff_yoneda_map_bijective]
++  constructor
++  · intro h Y
++    exact (bijective_derivedLimitComparison_comp_iff W L LJ adj hcounit c Y).2
++      (h Y)
++  · intro h Y
++    exact (bijective_derivedLimitComparison_comp_iff W L LJ adj hcounit c Y).1 (h Y)
++
++end CategoryTheory.Localization
+diff --git a/TauCeti/CategoryTheory/Localization/HomotopyLimitInvariance.lean b/TauCeti/CategoryTheory/Localization/HomotopyLimitInvariance.lean
+new file mode 100644
+index 0000000000..dd333ee138
+--- /dev/null
++++ b/TauCeti/CategoryTheory/Localization/HomotopyLimitInvariance.lean
+@@ -0,0 +1,190 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.CategoryTheory.Localization.HomotopyColimits
++
++import all TauCeti.CategoryTheory.Localization.HomotopyColimits
++
++/-!
++# Invariance and comparison for homotopy-limit cones
++
++Homotopy-limit cones are invariant under levelwise weak equivalences of their diagrams and under
++weak equivalences into their cone points. Two homotopy-limit cones on the same diagram have a
++canonical comparison isomorphism compatible with their localized legs.
++-/
++
++@[expose] public section
++
++noncomputable section
++
++open CategoryTheory Category Limits MorphismProperty
++
++namespace CategoryTheory.Localization
++
++universe vJ uJ vC uC vD uD vDJ uDJ
++
++variable {J : Type uJ} [SmallCategory J]
++  {C : Type uC} [Category.{vC} C]
++  {D : Type uD} [Category.{vD} D] {DJ : Type uDJ} [Category.{vDJ} DJ]
++  (W : MorphismProperty C) (L : C ⥤ D) [L.IsLocalization W]
++  (LJ : (J ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)]
++
++/-- The localized legs of a cone postcomposed by a diagram morphism. -/
++lemma homotopyLimitConeπ_postcompose {F G : J ⥤ C} (τ : F ⟶ G) (c : Cone F) :
++    homotopyLimitConeπ W L LJ ((Cone.postcompose τ).obj c) =
++      homotopyLimitConeπ W L LJ c ≫ LJ.map τ := by
++  simp [homotopyLimitConeπ, Category.assoc]
++
++/-- The Hom map of a cone postcomposed by a diagram morphism. -/
++lemma homotopyLimitMap_postcompose {F G : J ⥤ C} (τ : F ⟶ G) (c : Cone F)
++    {Y : D} (f : Y ⟶ L.obj c.pt) :
++    homotopyLimitMap W L LJ ((Cone.postcompose τ).obj c) f =
++      homotopyLimitMap W L LJ c f ≫ LJ.map τ := by
++  unfold homotopyLimitMap
++  rw [homotopyLimitConeπ_postcompose]
++  simp only [Category.assoc]
++
++/-- The homotopy-limit property is invariant under levelwise weak equivalences of diagrams. -/
++theorem isHomotopyLimitCone_postcompose_iff {F G : J ⥤ C} (τ : F ⟶ G)
++    (hτ : ∀ j, W (τ.app j)) (c : Cone F) :
++    IsHomotopyLimitCone W L LJ ((Cone.postcompose τ).obj c) ↔
++      IsHomotopyLimitCone W L LJ c := by
++  let e := Localization.isoOfHom LJ (W.functorCategory J) τ hτ
++  let E := fun Y : D ↦ Iso.homCongr (Iso.refl ((homotopyConst W L LJ).obj Y)) e
++  have heq (Y : D) : E Y ∘ homotopyLimitMap W L LJ c =
++      homotopyLimitMap W L LJ ((Cone.postcompose τ).obj c) := by
++    funext f
++    simp only [Function.comp_apply, E, e, Iso.homCongr_apply, Iso.refl_inv, Category.id_comp]
++    exact (homotopyLimitMap_postcompose W L LJ τ c f).symm
++  constructor
++  · intro h Y
++    apply (Equiv.comp_bijective (homotopyLimitMap W L LJ c) (E Y)).mp
++    rw [heq]
++    exact h Y
++  · intro h Y
++    rw [← heq]
++    exact (Equiv.comp_bijective (homotopyLimitMap W L LJ c) (E Y)).mpr (h Y)
++
++/-- The localized legs of a cone extended by a map into its point. -/
++lemma homotopyLimitConeπ_extend {F : J ⥤ C} (c : Cone F) {X : C}
++    (w : X ⟶ c.pt) :
++    homotopyLimitConeπ W L LJ (c.extend w) =
++      (homotopyConst W L LJ).map (L.map w) ≫ homotopyLimitConeπ W L LJ c := by
++  have h := (homotopyConstFac W L LJ).hom.naturality w
++  simp only [Functor.comp_map] at h
++  simp only [homotopyLimitConeπ, Cone.extend]
++  -- Extending a cone precomposes its legs with the constant image of `w`.
++  rw [LJ.map_comp]
++  simp only [← Category.assoc, h]
++
++/-- The Hom map of a cone extended by a map into its point. -/
++lemma homotopyLimitMap_extend {F : J ⥤ C} (c : Cone F) {X : C}
++    (w : X ⟶ c.pt) {Y : D} (f : Y ⟶ L.obj X) :
++    homotopyLimitMap W L LJ (c.extend w) f = homotopyLimitMap W L LJ c (f ≫ L.map w) := by
++  unfold homotopyLimitMap
++  rw [homotopyLimitConeπ_extend]
++  simp [Functor.map_comp, Category.assoc]
++
++/-- The homotopy-limit property is invariant under weak equivalences into the cone point. -/
++theorem isHomotopyLimitCone_extend_iff {F : J ⥤ C} (c : Cone F) {X : C}
++    (w : X ⟶ c.pt) (hw : W w) :
++    IsHomotopyLimitCone W L LJ (c.extend w) ↔ IsHomotopyLimitCone W L LJ c := by
++  let e := Localization.isoOfHom L W w hw
++  let E := fun Y : D ↦ Iso.homCongr (Iso.refl Y) e.symm
++  have heq (Y : D) : homotopyLimitMap W L LJ (c.extend w) ∘ E Y =
++      homotopyLimitMap W L LJ c := by
++    funext f
++    simp only [Function.comp_apply, E, e, Iso.homCongr_apply, Iso.refl_inv,
++      Iso.symm_hom, Category.id_comp, homotopyLimitMap_extend]
++    rw [Category.assoc, Localization.isoOfHom_inv_hom_id L W w hw, Category.comp_id]
++  constructor
++  · intro h Y
++    rw [← heq]
++    exact (Equiv.bijective_comp (E Y) (homotopyLimitMap W L LJ (c.extend w))).mpr (h Y)
++  · intro h Y
++    apply (Equiv.bijective_comp (E Y) (homotopyLimitMap W L LJ (c.extend w))).mp
++    rw [heq]
++    exact h Y
++
++/-- Precomposition respects composition of maps into a homotopy-limit point. -/
++lemma homotopyLimitMap_comp {F : J ⥤ C} (c : Cone F) {Y Z : D}
++    (f : Y ⟶ L.obj c.pt) (g : Z ⟶ Y) :
++    homotopyLimitMap W L LJ c (g ≫ f) =
++      (homotopyConst W L LJ).map g ≫ homotopyLimitMap W L LJ c f := by
++  simp [homotopyLimitMap, Category.assoc]
++
++/-- Precomposition with the identity returns the localized cone legs. -/
++lemma homotopyLimitMap_id {F : J ⥤ C} (c : Cone F) :
++    homotopyLimitMap W L LJ c (𝟙 (L.obj c.pt)) = homotopyLimitConeπ W L LJ c := by
++  simp [homotopyLimitMap]
++
++namespace IsHomotopyLimitCone
++
++variable {F : J ⥤ C} {c c' : Cone F}
++
++/-- The canonical map to another cone, induced by a homotopy-limit universal property. -/
++def compare (h : IsHomotopyLimitCone W L LJ c) (d : Cone F) :
++    L.obj d.pt ⟶ L.obj c.pt :=
++  lift W L LJ h (homotopyLimitConeπ W L LJ d)
++
++/-- The canonical comparison is compatible with the localized cone legs. -/
++lemma compare_comp_coneπ (h : IsHomotopyLimitCone W L LJ c) (d : Cone F) :
++    (homotopyConst W L LJ).map (compare W L LJ h d) ≫
++      homotopyLimitConeπ W L LJ c = homotopyLimitConeπ W L LJ d :=
++  lift_spec W L LJ h _
++
++/-- The canonical comparisons between two exhibited homotopy limits compose to the identity. -/
++lemma compare_comp_compare (h : IsHomotopyLimitCone W L LJ c)
++    (h' : IsHomotopyLimitCone W L LJ c') :
++    compare W L LJ h' c ≫ compare W L LJ h c' = 𝟙 (L.obj c.pt) := by
++  apply (h _).injective
++  rw [homotopyLimitMap_comp, homotopyLimitMap_id, homotopyLimitMap,
++    compare_comp_coneπ, compare_comp_coneπ]
++
++/-- The canonical isomorphism between the localized points of two homotopy-limit cones. -/
++def comparisonIso (h : IsHomotopyLimitCone W L LJ c)
++    (h' : IsHomotopyLimitCone W L LJ c') : L.obj c.pt ≅ L.obj c'.pt where
++  hom := compare W L LJ h' c
++  inv := compare W L LJ h c'
++  hom_inv_id := compare_comp_compare W L LJ h h'
++  inv_hom_id := compare_comp_compare W L LJ h' h
++
++/-- The forward comparison isomorphism is compatible with the localized cone legs. -/
++lemma comparisonIso_hom_comp_coneπ (h : IsHomotopyLimitCone W L LJ c)
++    (h' : IsHomotopyLimitCone W L LJ c') :
++    (homotopyConst W L LJ).map (comparisonIso W L LJ h h').hom ≫
++      homotopyLimitConeπ W L LJ c' = homotopyLimitConeπ W L LJ c :=
++  compare_comp_coneπ W L LJ h' c
++
++/-- The inverse comparison isomorphism is compatible with the localized cone legs. -/
++lemma comparisonIso_inv_comp_coneπ (h : IsHomotopyLimitCone W L LJ c)
++    (h' : IsHomotopyLimitCone W L LJ c') :
++    (homotopyConst W L LJ).map (comparisonIso W L LJ h h').inv ≫
++      homotopyLimitConeπ W L LJ c = homotopyLimitConeπ W L LJ c' :=
++  compare_comp_coneπ W L LJ h c'
++
++/-- A map compatible with both cones is the canonical comparison. -/
++lemma eq_compare_of_comp_coneπ (h : IsHomotopyLimitCone W L LJ c) (d : Cone F)
++    (f : L.obj d.pt ⟶ L.obj c.pt)
++    (hf : (homotopyConst W L LJ).map f ≫ homotopyLimitConeπ W L LJ c =
++      homotopyLimitConeπ W L LJ d) :
++    f = compare W L LJ h d := by
++  apply (h _).injective
++  exact hf.trans (compare_comp_coneπ W L LJ h d).symm
++
++/-- The comparison isomorphism is the unique isomorphism compatible with both cones. -/
++lemma comparisonIso_unique (h : IsHomotopyLimitCone W L LJ c)
++    (h' : IsHomotopyLimitCone W L LJ c') (e : L.obj c.pt ≅ L.obj c'.pt)
++    (he : (homotopyConst W L LJ).map e.hom ≫ homotopyLimitConeπ W L LJ c' =
++      homotopyLimitConeπ W L LJ c) :
++    e = comparisonIso W L LJ h h' := by
++  apply Iso.ext
++  exact eq_compare_of_comp_coneπ W L LJ h' c e.hom he
++
++end IsHomotopyLimitCone
++
++end CategoryTheory.Localization
