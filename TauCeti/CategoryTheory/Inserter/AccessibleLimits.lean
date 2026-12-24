@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Inserter.Limits
 public import Mathlib.CategoryTheory.Presentable.Dense
 public import Mathlib.CategoryTheory.Presentable.Retracts
 
+import TauCeti.CategoryTheory.Presentable.OrdinalChains
+import Mathlib.CategoryTheory.Presentable.Uniformization
 import Mathlib.CategoryTheory.Comma.StructuredArrow.Small
 
 /-!
@@ -33,9 +35,10 @@ namespace CategoryTheory.Inserter.Accessible
 
 open Limits
 
-universe w
+universe w v₁ v₂ u₁ u₂
 
-variable {K L : Type*} [Category* K] [Category* L] {F G : K ⥤ L}
+variable {K : Type u₁} {L : Type u₂} [Category.{v₁} K] [Category.{v₂} L]
+  {F G : K ⥤ L}
 
 /-- The inserter projection is faithful, so local smallness descends from `K`. -/
 instance locallySmall_inserter [LocallySmall.{w} K] : LocallySmall.{w} (Inserter F G) :=
@@ -221,5 +224,86 @@ theorem isCardinalPresentable_of_proj (κ lam : Cardinal.{w}) [Fact κ.IsRegular
     [PreservesColimitsOfShape lam.ord.ToType F] [PreservesColimitsOfShape lam.ord.ToType G]
     [IsCardinalPresentable X.obj κ] : IsCardinalPresentable X κ :=
   (isCardinalPresentable_inserter_iff κ lam hlam₀ hlamκ X).mpr inferInstance
+
+/-- **AccessibleLimits §6.1.1**: the inserter of accessible functors between accessible
+categories is accessible, with no cardinal parameters in its conclusion. -/
+theorem isAccessibleCategory_inserter
+    [IsAccessibleCategory.{w} K] [IsAccessibleCategory.{w} L]
+    [F.IsAccessible.{w}] [G.IsAccessible.{w}] :
+    IsAccessibleCategory.{w} (Inserter F G) := by
+  let H : Bool → K ⥤ L := fun b => if b then G else F
+  let _ : ∀ b, (H b).IsAccessible.{w} := fun b => by
+    cases b
+    · change F.IsAccessible.{w}
+      infer_instance
+    · change G.IsAccessible.{w}
+      infer_instance
+  obtain ⟨κ₀, _, hK₀, hL₀, hF₀, hP₀⟩ :=
+    IsCardinalAccessibleCategory.uniformization_of_small H
+  let _ : IsCardinalAccessibleCategory K κ₀ := hK₀
+  let _ : IsCardinalAccessibleCategory L κ₀ := hL₀
+  let _ : F.IsCardinalAccessible κ₀ := hF₀ false
+  let _ : G.IsCardinalAccessible κ₀ := hF₀ true
+  let _ : F.PreservesCardinalPresentable κ₀ := hP₀ false
+  let _ : HasColimitsOfShape κ₀.ord.ToType K :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      κ₀ κ₀ le_rfl).1 K
+  let _ : HasColimitsOfShape κ₀.ord.ToType L :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₂, v₁, w, u₂, u₁, w}
+      κ₀ κ₀ le_rfl).1 L
+  let _ : PreservesColimitsOfShape κ₀.ord.ToType F :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      κ₀ κ₀ le_rfl).2 F).2
+  let _ : PreservesColimitsOfShape κ₀.ord.ToType G :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      κ₀ κ₀ le_rfl).2 G).2
+  obtain ⟨κ, _, hκ₀κ, -⟩ := Cardinal.SharplyLT.exists_of_pair κ₀ κ₀
+  let _ : IsCardinalAccessibleCategory K κ := hκ₀κ.isCardinalAccessibleCategory K
+  let _ : IsCardinalAccessibleCategory L κ := hκ₀κ.isCardinalAccessibleCategory L
+  let _ : F.IsCardinalAccessible κ := Functor.isCardinalAccessible_of_le F hκ₀κ.le
+  let _ : G.IsCardinalAccessible κ := Functor.isCardinalAccessible_of_le G hκ₀κ.le
+  let _ : F.PreservesCardinalPresentable κ :=
+    IsCardinalAccessibleCategory.uniformization_aux F hκ₀κ (fun X hX =>
+      isCardinalPresentable_monotone _ hκ₀κ.le _
+        (Functor.le_inverseImage_isCardinalPresentable F κ₀ X hX))
+  exact ⟨κ, inferInstance, isCardinalAccessibleCategory_inserter κ κ₀
+    (Cardinal.IsRegular.aleph0_le (Fact.out : κ₀.IsRegular)) hκ₀κ.lt⟩
+
+/-- The projection of an inserter of accessible functors is accessible. -/
+theorem proj_isAccessible
+    [IsAccessibleCategory.{w} K] [IsAccessibleCategory.{w} L]
+    [F.IsAccessible.{w}] [G.IsAccessible.{w}] :
+    (Inserter.proj F G).IsAccessible.{w} := by
+  let H : Bool → K ⥤ L := fun b => if b then G else F
+  let _ : ∀ b, (H b).IsAccessible.{w} := fun b => by
+    cases b
+    · change F.IsAccessible.{w}
+      infer_instance
+    · change G.IsAccessible.{w}
+      infer_instance
+  obtain ⟨κ₀, _, hK₀, hL₀, hF₀, -⟩ :=
+    IsCardinalAccessibleCategory.uniformization_of_small H
+  let _ : IsCardinalAccessibleCategory K κ₀ := hK₀
+  let _ : IsCardinalAccessibleCategory L κ₀ := hL₀
+  let _ : F.IsCardinalAccessible κ₀ := hF₀ false
+  let _ : G.IsCardinalAccessible κ₀ := hF₀ true
+  let _ : HasColimitsOfShape κ₀.ord.ToType K :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      κ₀ κ₀ le_rfl).1 K
+  let _ : HasColimitsOfShape κ₀.ord.ToType L :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₂, v₁, w, u₂, u₁, w}
+      κ₀ κ₀ le_rfl).1 L
+  let _ : PreservesColimitsOfShape κ₀.ord.ToType F :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      κ₀ κ₀ le_rfl).2 F).2
+  let _ : PreservesColimitsOfShape κ₀.ord.ToType G :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      κ₀ κ₀ le_rfl).2 G).2
+  obtain ⟨κ, _, hκ₀κ, -⟩ := Cardinal.SharplyLT.exists_of_pair κ₀ κ₀
+  let _ : IsCardinalAccessibleCategory K κ := hκ₀κ.isCardinalAccessibleCategory K
+  let _ : IsCardinalAccessibleCategory L κ := hκ₀κ.isCardinalAccessibleCategory L
+  let _ : F.IsCardinalAccessible κ := Functor.isCardinalAccessible_of_le F hκ₀κ.le
+  let _ : G.IsCardinalAccessible κ := Functor.isCardinalAccessible_of_le G hκ₀κ.le
+  exact Functor.isAccessible_of_isCardinalAccessible (Inserter.proj F G) κ
 
 end CategoryTheory.Inserter.Accessible

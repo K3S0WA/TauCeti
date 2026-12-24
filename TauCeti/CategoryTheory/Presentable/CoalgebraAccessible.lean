@@ -12,6 +12,8 @@ public import TauCeti.CategoryTheory.Presentable.JointEquifierAccessible
 public import Mathlib.CategoryTheory.Presentable.Adjunction
 public import Mathlib.CategoryTheory.Presentable.Type
 
+import TauCeti.CategoryTheory.Presentable.OrdinalChains
+import Mathlib.CategoryTheory.Presentable.Uniformization
 /-!
 # Accessible categories of coalgebras
 
@@ -339,7 +341,7 @@ attribute [local instance] TauCeti.fact_isRegular_aleph_one
 
 /-- The identity endofunctor on `Type` gives a non-vacuous `(ℵ₁, ℵ₀)` instance of all three main
 conclusions: accessibility, chain colimits, and exact presentability. -/
-theorem type_identity_endofunctor_nonvacuity :
+theorem type_identity_endofunctor_coalgebra_nonvacuity :
     IsCardinalAccessibleCategory (Endofunctor.Coalgebra (𝟭 (Type))) (Cardinal.aleph.{0} 1) ∧
       HasColimitsOfShape (Cardinal.aleph0.{0}).ord.ToType
         (Endofunctor.Coalgebra (𝟭 (Type))) ∧
@@ -407,5 +409,166 @@ theorem type_identity_comonad_nonvacuity :
   exact hasCardinalLT_of_finite _ _ hκ.le
 
 end Nonvacuity
+
+section CardinalFree
+
+namespace Endofunctor.Coalgebra
+
+variable (T : K ⥤ K)
+
+/-- **AccessibleLimits §6.1.1**: coalgebras for an accessible endofunctor form an
+accessible category. -/
+theorem isAccessibleCategory [IsAccessibleCategory.{w} K]
+    [T.IsAccessible.{w}] : IsAccessibleCategory.{w} (Coalgebra T) := by
+  obtain ⟨κ₀, _, hK₀, -, hT₀, -⟩ :=
+    IsCardinalAccessibleCategory.uniformization_of_small (fun _ : Fin 1 => T)
+  let _ : IsCardinalAccessibleCategory K κ₀ := hK₀
+  let _ : T.IsCardinalAccessible κ₀ := hT₀ 0
+  let _ : HasColimitsOfShape κ₀.ord.ToType K :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v, v, w, u, u, w}
+      κ₀ κ₀ le_rfl).1 K
+  let _ : PreservesColimitsOfShape κ₀.ord.ToType T :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v, v, w, u, u, w}
+      κ₀ κ₀ le_rfl).2 T).2
+  obtain ⟨κ, _, hκ₀κ, -⟩ := Cardinal.SharplyLT.exists_of_pair κ₀ κ₀
+  let _ : IsCardinalAccessibleCategory K κ := hκ₀κ.isCardinalAccessibleCategory K
+  let _ : T.IsCardinalAccessible κ :=
+    Functor.isCardinalAccessible_of_le T hκ₀κ.le
+  exact ⟨κ, inferInstance, isCardinalAccessibleCategory T κ κ₀
+    (Cardinal.IsRegular.aleph0_le (Fact.out : κ₀.IsRegular)) hκ₀κ.lt⟩
+
+end Endofunctor.Coalgebra
+
+namespace Endofunctor.Coalgebra
+
+variable (T : K ⥤ K)
+
+/-- The forgetful functor from coalgebras for an accessible endofunctor is accessible. -/
+theorem forget_isAccessible [IsAccessibleCategory.{w} K]
+    [T.IsAccessible.{w}] : (forget T).IsAccessible.{w} := by
+  obtain ⟨κ₀, _, hK₀, -, hT₀, -⟩ :=
+    IsCardinalAccessibleCategory.uniformization_of_small (fun _ : Fin 1 => T)
+  let _ : IsCardinalAccessibleCategory K κ₀ := hK₀
+  let _ : T.IsCardinalAccessible κ₀ := hT₀ 0
+  let _ : HasColimitsOfShape κ₀.ord.ToType K :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v, v, w, u, u, w}
+      κ₀ κ₀ le_rfl).1 K
+  let _ : PreservesColimitsOfShape κ₀.ord.ToType T :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v, v, w, u, u, w}
+      κ₀ κ₀ le_rfl).2 T).2
+  obtain ⟨κ, _, hκ₀κ, -⟩ := Cardinal.SharplyLT.exists_of_pair κ₀ κ₀
+  let _ : IsCardinalAccessibleCategory K κ := hκ₀κ.isCardinalAccessibleCategory K
+  let _ : T.IsCardinalAccessible κ :=
+    Functor.isCardinalAccessible_of_le T hκ₀κ.le
+  exact Functor.isAccessible_of_isCardinalAccessible (forget T) κ
+
+end Endofunctor.Coalgebra
+
+namespace CopointedEndofunctor.Coalgebra
+
+variable (L : K ⥤ K) (ε : L ⟶ 𝟭 K)
+
+/-- **AccessibleLimits §6.1.1**: coalgebras for an accessible copointed endofunctor form an
+accessible category. -/
+theorem isAccessibleCategory [IsAccessibleCategory.{w} K]
+    [(L).IsAccessible.{w}] : IsAccessibleCategory.{w} (Coalgebra L ε) := by
+  obtain ⟨κ₀, _, hK₀, -, hT₀, -⟩ :=
+    IsCardinalAccessibleCategory.uniformization_of_small (fun _ : Fin 1 => L)
+  let _ : IsCardinalAccessibleCategory K κ₀ := hK₀
+  let _ : (L).IsCardinalAccessible κ₀ := hT₀ 0
+  let _ : HasColimitsOfShape κ₀.ord.ToType K :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v, v, w, u, u, w}
+      κ₀ κ₀ le_rfl).1 K
+  let _ : PreservesColimitsOfShape κ₀.ord.ToType (L) :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v, v, w, u, u, w}
+      κ₀ κ₀ le_rfl).2 (L)).2
+  obtain ⟨κ, _, hκ₀κ, -⟩ := Cardinal.SharplyLT.exists_of_pair κ₀ κ₀
+  let _ : IsCardinalAccessibleCategory K κ := hκ₀κ.isCardinalAccessibleCategory K
+  let _ : (L).IsCardinalAccessible κ :=
+    Functor.isCardinalAccessible_of_le (L) hκ₀κ.le
+  exact ⟨κ, inferInstance, isCardinalAccessibleCategory L ε κ κ₀
+    (Cardinal.IsRegular.aleph0_le (Fact.out : κ₀.IsRegular)) hκ₀κ.lt⟩
+
+end CopointedEndofunctor.Coalgebra
+
+namespace CopointedEndofunctor.Coalgebra
+
+variable (L : K ⥤ K) (ε : L ⟶ 𝟭 K)
+
+/-- The forgetful functor from coalgebras for an accessible copointed endofunctor is accessible. -/
+theorem forget_isAccessible [IsAccessibleCategory.{w} K]
+    [(L).IsAccessible.{w}] : (forget L ε).IsAccessible.{w} := by
+  obtain ⟨κ₀, _, hK₀, -, hT₀, -⟩ :=
+    IsCardinalAccessibleCategory.uniformization_of_small (fun _ : Fin 1 => L)
+  let _ : IsCardinalAccessibleCategory K κ₀ := hK₀
+  let _ : (L).IsCardinalAccessible κ₀ := hT₀ 0
+  let _ : HasColimitsOfShape κ₀.ord.ToType K :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v, v, w, u, u, w}
+      κ₀ κ₀ le_rfl).1 K
+  let _ : PreservesColimitsOfShape κ₀.ord.ToType (L) :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v, v, w, u, u, w}
+      κ₀ κ₀ le_rfl).2 (L)).2
+  obtain ⟨κ, _, hκ₀κ, -⟩ := Cardinal.SharplyLT.exists_of_pair κ₀ κ₀
+  let _ : IsCardinalAccessibleCategory K κ := hκ₀κ.isCardinalAccessibleCategory K
+  let _ : (L).IsCardinalAccessible κ :=
+    Functor.isCardinalAccessible_of_le (L) hκ₀κ.le
+  exact Functor.isAccessible_of_isCardinalAccessible (forget L ε) κ
+
+end CopointedEndofunctor.Coalgebra
+
+namespace Comonad
+
+variable (T : Comonad K)
+
+/-- **AccessibleLimits §6.1.1**: Eilenberg–Moore coalgebras for an accessible comonad form an
+accessible category. -/
+theorem isAccessibleCategory [IsAccessibleCategory.{w} K]
+    [(T : K ⥤ K).IsAccessible.{w}] : IsAccessibleCategory.{w} (T.Coalgebra) := by
+  obtain ⟨κ₀, _, hK₀, -, hT₀, -⟩ :=
+    IsCardinalAccessibleCategory.uniformization_of_small (fun _ : Fin 1 => (T : K ⥤ K))
+  let _ : IsCardinalAccessibleCategory K κ₀ := hK₀
+  let _ : (T : K ⥤ K).IsCardinalAccessible κ₀ := hT₀ 0
+  let _ : HasColimitsOfShape κ₀.ord.ToType K :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v, v, w, u, u, w}
+      κ₀ κ₀ le_rfl).1 K
+  let _ : PreservesColimitsOfShape κ₀.ord.ToType (T : K ⥤ K) :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v, v, w, u, u, w}
+      κ₀ κ₀ le_rfl).2 (T : K ⥤ K)).2
+  obtain ⟨κ, _, hκ₀κ, -⟩ := Cardinal.SharplyLT.exists_of_pair κ₀ κ₀
+  let _ : IsCardinalAccessibleCategory K κ := hκ₀κ.isCardinalAccessibleCategory K
+  let _ : (T : K ⥤ K).IsCardinalAccessible κ :=
+    Functor.isCardinalAccessible_of_le (T : K ⥤ K) hκ₀κ.le
+  exact ⟨κ, inferInstance, isCardinalAccessibleCategory T κ κ₀
+    (Cardinal.IsRegular.aleph0_le (Fact.out : κ₀.IsRegular)) hκ₀κ.lt⟩
+
+end Comonad
+
+namespace Comonad
+
+variable (T : Comonad K)
+
+/-- The forgetful functor from Eilenberg–Moore coalgebras for an accessible comonad is
+accessible. -/
+theorem forget_isAccessible [IsAccessibleCategory.{w} K]
+    [(T : K ⥤ K).IsAccessible.{w}] : (T.forget).IsAccessible.{w} := by
+  obtain ⟨κ₀, _, hK₀, -, hT₀, -⟩ :=
+    IsCardinalAccessibleCategory.uniformization_of_small (fun _ : Fin 1 => (T : K ⥤ K))
+  let _ : IsCardinalAccessibleCategory K κ₀ := hK₀
+  let _ : (T : K ⥤ K).IsCardinalAccessible κ₀ := hT₀ 0
+  let _ : HasColimitsOfShape κ₀.ord.ToType K :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v, v, w, u, u, w}
+      κ₀ κ₀ le_rfl).1 K
+  let _ : PreservesColimitsOfShape κ₀.ord.ToType (T : K ⥤ K) :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v, v, w, u, u, w}
+      κ₀ κ₀ le_rfl).2 (T : K ⥤ K)).2
+  obtain ⟨κ, _, hκ₀κ, -⟩ := Cardinal.SharplyLT.exists_of_pair κ₀ κ₀
+  let _ : IsCardinalAccessibleCategory K κ := hκ₀κ.isCardinalAccessibleCategory K
+  let _ : (T : K ⥤ K).IsCardinalAccessible κ :=
+    Functor.isCardinalAccessible_of_le (T : K ⥤ K) hκ₀κ.le
+  exact Functor.isAccessible_of_isCardinalAccessible (T.forget) κ
+
+end Comonad
+
+end CardinalFree
 
 end CategoryTheory
