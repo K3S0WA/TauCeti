@@ -35,7 +35,7 @@ variable {C : Type u} [Category.{v} C]
   {D : Type uD} [Category.{vD} D] {DJ : Type uDJ} [Category.{vDJ} DJ]
 
 /-- The intermediate span which has received the left resolution component. -/
-noncomputable abbrev leftProperIntermediateSpan [ModelCategory C]
+noncomputable abbrev leftProperIntermediateSpan
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     WalkingSpan ⥤ C :=
   Limits.span (τ.app WalkingSpan.zero ≫ S.hom.left) (F.map WalkingSpan.Hom.snd)
