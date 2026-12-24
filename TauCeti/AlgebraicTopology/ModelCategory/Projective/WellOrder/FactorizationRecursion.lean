@@ -154,4 +154,79 @@ noncomputable def transfiniteSection [OrderBot J] [SuccOrder J] [WellFoundedLT J
   (inductionData (φ := φ) (I := I) (J' := J')).sectionsMk
     (initial (φ := φ) (I := I) (J' := J'))
 
+/-- A presentation of a recursive stage as one extension of its strict initial segment. -/
+structure StagePresentation [OrderBot J] [SuccOrder J] [WellFoundedLT J]
+    [HasColimitsOfSize.{w, w} C] [HasPushouts C] [HasFactorization I J'] (j : J) where
+  /-- The factorization on the strict initial segment. -/
+  previous : FactorizationOn φ (Set.Iio j)
+  /-- The factorization chosen for the corner at the new stage. -/
+  factorization : MapFactorizationData I J' (corner previous)
+  /-- The recursive stage is the extension by this corner factorization. -/
+  eq : (transfiniteSection (φ := φ) (I := I) (J' := J')).val (op j) =
+    previous.extend factorization
+
+variable [OrderBot J] [SuccOrder J] [WellFoundedLT J]
+  [HasColimitsOfSize.{w, w} C] [HasPushouts C] [HasFactorization I J']
+
+lemma stagePresentation_min {j : J} (hj : IsMin j) :
+    Nonempty (StagePresentation (φ := φ) (I := I) (J' := J') j) := by
+  obtain rfl := hj.eq_bot
+  exact ⟨{
+    previous := empty
+    factorization := factorizationData I J' (corner (empty (φ := φ)))
+    eq := (inductionData (φ := φ) (I := I) (J' := J')).sectionsMk_val_op_bot
+      (initial (φ := φ) (I := I) (J' := J')) }⟩
+
+lemma stagePresentation_succ {j : J} (hj : ¬IsMax j) :
+    Nonempty (StagePresentation (φ := φ) (I := I) (J' := J') (Order.succ j)) := by
+  let x := transfiniteSection (φ := φ) (I := I) (J' := J')
+  let previous := glue (closedSection hj (x.val (op j)))
+  exact ⟨{
+    previous := previous
+    factorization := factorizationData I J' (corner previous)
+    eq := by
+      change ((default : (inductionData (φ := φ) (I := I) (J' := J')).Extension
+        (initial (φ := φ) (I := I) (J' := J')) (Order.succ j)).val) = _
+      rw [show default = (default : (inductionData (φ := φ) (I := I) (J' := J')).Extension
+        (initial (φ := φ) (I := I) (J' := J')) j).succ hj from Subsingleton.elim _ _]
+      rfl }⟩
+
+lemma stagePresentation_limit {j : J} (hj : Order.IsSuccLimit j) :
+    Nonempty (StagePresentation (φ := φ) (I := I) (J' := J') j) := by
+  let x := transfiniteSection (φ := φ) (I := I) (J' := J')
+  let xs : ((Set.Iio j).subtypeVal_monotone.functor.op ⋙
+    factorizationPresheaf φ).sections :=
+    { val := fun i ↦ x.val (op i.unop.val)
+      property := fun f ↦ x.property ((Set.Iio j).subtypeVal_monotone.functor.op.map f) }
+  exact ⟨{
+    previous := glue xs
+    factorization := factorizationData I J' (corner (glue xs))
+    eq := by
+      change ((default : (inductionData (φ := φ) (I := I) (J' := J')).Extension
+        (initial (φ := φ) (I := I) (J' := J')) j).val) = _
+      rw [show default = Functor.WellOrderInductionData.Extension.limit
+        (d := inductionData (φ := φ) (I := I) (J' := J'))
+        (val₀ := initial (φ := φ) (I := I) (J' := J')) j hj
+        (fun i _ ↦ (default : (inductionData (φ := φ) (I := I) (J' := J')).Extension
+          (initial (φ := φ) (I := I) (J' := J')) i)) from Subsingleton.elim _ _]
+      rfl }⟩
+
+/-- Every recursive stage has an explicit one-step presentation. -/
+noncomputable def stagePresentation (j : J) : StagePresentation (φ := φ) (I := I) (J' := J') j := by
+  induction j using SuccOrder.limitRecOn with
+  | isMin j hj => exact (stagePresentation_min (φ := φ) hj).some
+  | succ j hj _ => exact (stagePresentation_succ (φ := φ) hj).some
+  | isSuccLimit j hj _ => exact (stagePresentation_limit (φ := φ) hj).some
+
+/-- The top second component of a presented stage belongs to the second class. -/
+lemma StagePresentation.second_mem [J'.RespectsIso]
+    (s : StagePresentation (φ := φ) (I := I) (J' := J') j) :
+    J' (((transfiniteSection (φ := φ) (I := I) (J' := J')).val (op j)).p.app
+      ⟨j, le_rfl⟩) := by
+  rw [s.eq]
+  -- Expose the second map of the one-step extension before applying its top formula.
+  change J' ((extendP s.previous s.factorization).app ⟨j, by simp⟩)
+  rw [extendP_app_top]
+  exact (J'.cancel_left_of_respectsIso _ _).2 s.factorization.hp
+
 end HomotopicalAlgebra.Projective.WellOrder.FactorizationOn

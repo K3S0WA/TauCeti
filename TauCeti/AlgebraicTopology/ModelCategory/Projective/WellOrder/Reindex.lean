@@ -107,6 +107,43 @@ noncomputable def LatchingData.reindexInitialSeg [HasColimitsOfSize.{w, w} C]
   inr_corner := by
     rw [Category.assoc, d.inr_corner, latchingObjInitialSegIso_hom_latchingMap]
 
+/-- Transport a restricted latching presentation back to the ambient diagram. -/
+@[implicit_reducible]
+noncomputable def LatchingData.unreindexInitialSeg [HasColimitsOfSize.{w, w} C]
+    (f : K ≤i J) {S T : J ⥤ C} {φ : S ⟶ T} (k : K)
+    (d : LatchingData (Functor.whiskerLeft f.monotone.functor φ) k) :
+    LatchingData φ (f k) where
+  P := d.P
+  inl := d.inl
+  inr := (latchingObjInitialSegIso f T k).inv ≫ d.inr
+  isPushout := d.isPushout.of_iso' (latchingObjInitialSegIso f S k).symm (Iso.refl _)
+    (latchingObjInitialSegIso f T k).symm (Iso.refl _)
+    (by simp [← latchingObjInitialSegIso_hom_latchingMap])
+    (by
+      rw [← cancel_epi (latchingObjInitialSegIso f S k).hom]
+      simp only [Iso.symm_hom, Iso.hom_inv_id_assoc,
+        latchingObjInitialSegIso_hom_colimMap_assoc, Iso.hom_inv_id, Category.comp_id])
+    (by simp) (by simp)
+  corner := d.corner
+  inl_corner := d.inl_corner
+  inr_corner := by
+    rw [Category.assoc, d.inr_corner, ← latchingObjInitialSegIso_hom_latchingMap,
+      Iso.inv_hom_id_assoc]
+
+/-- Membership is preserved when a latching presentation is transported back. -/
+lemma LatchingData.unreindexInitialSeg_mem [HasColimitsOfSize.{w, w} C]
+    (I : MorphismProperty C) (f : K ≤i J) {S T : J ⥤ C} {φ : S ⟶ T} (k : K)
+    (d : LatchingData (Functor.whiskerLeft f.monotone.functor φ) k)
+    (hd : I d.corner) : I (d.unreindexInitialSeg f k).corner := hd
+
+/-- Relative-latching membership at a stage in the image of an initial segment. -/
+lemma relative_at_initialSeg [HasColimitsOfSize.{w, w} C]
+    (I : MorphismProperty C) (f : K ≤i J) {S T : J ⥤ C} {φ : S ⟶ T}
+    (hφ : Relative I (Functor.whiskerLeft f.monotone.functor φ)) (k : K) :
+    ∃ d : LatchingData φ (f k), I d.corner := by
+  obtain ⟨d, hd⟩ := hφ k
+  exact ⟨d.unreindexInitialSeg f k, hd⟩
+
 /-- Relative-latching membership is preserved by initial-segment reindexing. -/
 lemma relative_whisker_initialSeg [HasColimitsOfSize.{w, w} C]
     (I : MorphismProperty C) (f : K ≤i J) {S T : J ⥤ C} {φ : S ⟶ T}
@@ -116,7 +153,7 @@ lemma relative_whisker_initialSeg [HasColimitsOfSize.{w, w} C]
   exact ⟨d.reindexInitialSeg f k, hd⟩
 
 /-- The LLP of a relative map against a levelwise class passes to its restricted colimit. -/
-lemma colimMap_mem_of_relative [OrderBot K] [SuccOrder K] [WellFoundedLT K]
+lemma colimMap_mem_of_relative [WellFoundedLT K]
     [HasColimitsOfSize.{w, w} C] [HasPushouts C]
     (I K' : MorphismProperty C) {S T : K ⥤ C} (φ : S ⟶ T)
     (hφ : Relative I φ) (hI : I = K'.llp) : I (colimMap φ) := by
