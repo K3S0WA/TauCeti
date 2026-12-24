@@ -1,0 +1,10 @@
+2026-12-24T02:04:24Z
+## al/accessible-limit-theorem
+b625bc20a4c28da7cd16be5d8dc29216e1f4434e
+a20497492c692b3999f6ae41b6c1963eb5c2edca61e6f45e67eb7b9975a27faa  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessible-limit-theorem-alt/TauCeti/CategoryTheory/Presentable/CommonCardinal.lean
+0d46aeffcf0366e7075e8022b176205b601639966048a79a0ff8370a14ad0286  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessible-limit-theorem-alt/TauCeti/CategoryTheory/Presentable/AccessibleLimitTheorem.lean
+421e6293909a3dd516d34dcaa8fd5b6ee9eadd1c8ffa9b262796353a2ecde9dc  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessible-limit-theorem-alt/TauCeti/CategoryTheory/Presentable/AccessibleLimitTheoremChecks.lean
+b70a40d777e100797c579361be18ffebd8cce29fe03f217f9b09493f9acda319  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessible-limit-theorem-alt/TauCeti/CategoryTheory/Presentable/AlgebraAccessible.lean
+70639c677031a5f114f60bf607587375fc8692ca7cd4b3bb1262138b40407bbe  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessible-limit-theorem-alt/TauCeti/CategoryTheory/Presentable/CoalgebraAccessible.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  207G   39G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

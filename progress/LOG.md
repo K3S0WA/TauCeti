@@ -6760,3 +6760,25 @@ projection/forgetful functor. Held AL §3.2.1–§3.2.2 are not dependencies. Pr
 `checks/next-al-6.1.1/PREFLIGHT.md` and `canonical-excerpt.md`. Allocation disk reading: **39 GiB
 free**. No accepted submissions yet. Records and a safety-bundle refresh follow. Reminder
 `r1475702` replaces `r1470429` and remains active.
+
+## AL §6.1.1 B accepted; A correcting Q5 — 2026-12-24T02:10:50Z
+
+Accepted Direction B `b625bc20a4c28da7cd16be5d8dc29216e1f4434e` as a complete alternative.
+It provides all 19 cardinal-free category/projection/forgetful results and nine explicit identity
+`Type` consumers. Reusable common-cardinal helpers use uniformization, `SharplyLT` and accepted
+ordinal chains; the only accepted-file edits rename the two colliding nonvacuity checks.
+Coordinator replay passed actual long lines, the **2,900-job --wfail** build, all five replays,
+**34** allowed axiom reports, native LocalAxioms (**97 declarations/zero violations**), focused
+module-system checking, exact-base lint (**95 declarations/13 linters/no findings**) and Q5
+(maxima 41/31/15/43/38). Review: `checks/al-6.1.1-b-coordinator-review.md` (to be committed with
+final A records).
+
+Direction A `492bfcf5699475a96805eedf6c7a119ced1fa853` also has the complete mathematics and
+nine consumers, but its two projection declarations each have conservative span **51**, so it
+was rejected once for a formatting correction. Its other coordinator checks passed through the
+2,896-job build, six replays, 28 allowed axiom reports, 216 native declarations/zero violations
+and focused module-system audit; corrected-head lint/final checks are pending. Rejection review:
+`checks/al-6.1.1-a-r1-coordinator-review.md`. The VM restart interrupted the run, which was
+resumed without losing either report. MISTAKES.md entries 282–283 record coordinator launch
+issues, not proof failures. No integration is selected; no downstream readiness changes are
+claimed yet. Reminder `r1475702` remains active and the bundle is refreshed.

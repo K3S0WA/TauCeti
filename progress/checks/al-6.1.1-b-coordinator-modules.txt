@@ -1,0 +1,5 @@
+TauCeti.CategoryTheory.Presentable.CommonCardinal
+TauCeti.CategoryTheory.Presentable.AccessibleLimitTheorem
+TauCeti.CategoryTheory.Presentable.AccessibleLimitTheoremChecks
+TauCeti.CategoryTheory.Presentable.AlgebraAccessible
+TauCeti.CategoryTheory.Presentable.CoalgebraAccessible

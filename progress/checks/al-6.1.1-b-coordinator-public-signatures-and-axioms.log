@@ -1,0 +1,339 @@
+@CategoryTheory.Functor.preservesCardinalPresentable_of_sharplyLT : ∀ {C : Type u_3} {D : Type u_5}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Category.{u_4, u_5} D]
+  (F : CategoryTheory.Functor C D) {lam kap : Cardinal.{u_1}} [inst_2 : Fact lam.IsRegular]
+  [inst_3 : Fact kap.IsRegular] [CategoryTheory.IsCardinalAccessibleCategory C lam]
+  [CategoryTheory.IsCardinalAccessibleCategory D lam] [F.IsCardinalAccessible lam] [F.PreservesCardinalPresentable lam],
+  lam.SharplyLT kap → F.PreservesCardinalPresentable kap
+@CategoryTheory.IsCardinalAccessibleCategory.exists_sharply_above : ∀ {C : Type u_3} {D : Type u_5}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Category.{u_4, u_5} D] {ι : Type u_6}
+  (F : ι → CategoryTheory.Functor C D) (lam : Cardinal.{u_1}) [inst_2 : Fact lam.IsRegular]
+  [CategoryTheory.IsCardinalAccessibleCategory C lam] [CategoryTheory.IsCardinalAccessibleCategory D lam]
+  [∀ (i : ι), (F i).IsCardinalAccessible lam] [∀ (i : ι), (F i).PreservesCardinalPresentable lam],
+  ∃ kap,
+    ∃ (x : Fact kap.IsRegular),
+      lam.SharplyLT kap ∧
+        CategoryTheory.IsCardinalAccessibleCategory C kap ∧
+          CategoryTheory.IsCardinalAccessibleCategory D kap ∧
+            (∀ (i : ι), (F i).IsCardinalAccessible kap) ∧
+              (∀ (i : ι), (F i).PreservesCardinalPresentable kap) ∧
+                CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType C ∧
+                  CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType D ∧
+                    ∀ (i : ι), CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType (F i)
+@CategoryTheory.IsCardinalAccessibleCategory.exists_common_cardinal_of_small : ∀ {C : Type u_3} {D : Type u_5}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Category.{u_4, u_5} D] {ι : Type u_6}
+  [Small.{u_1, u_6} ι] (F : ι → CategoryTheory.Functor C D) [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} C]
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_4, u_5} D]
+  [∀ (i : ι), CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_4, u_3, u_5} (F i)],
+  ∃ lam kap,
+    ∃ (x : Fact lam.IsRegular) (x_1 : Fact kap.IsRegular),
+      lam.SharplyLT kap ∧
+        CategoryTheory.IsCardinalAccessibleCategory C kap ∧
+          CategoryTheory.IsCardinalAccessibleCategory D kap ∧
+            (∀ (i : ι), (F i).IsCardinalAccessible kap) ∧
+              (∀ (i : ι), (F i).PreservesCardinalPresentable kap) ∧
+                CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType C ∧
+                  CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType D ∧
+                    ∀ (i : ι), CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType (F i)
+@CategoryTheory.IsCardinalAccessibleCategory.exists_common_cardinal_pair : ∀ {C : Type u_3} {D : Type u_5}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Category.{u_4, u_5} D]
+  (F G : CategoryTheory.Functor C D) [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} C]
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_4, u_5} D]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_4, u_3, u_5} F]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_4, u_3, u_5} G],
+  ∃ lam kap,
+    ∃ (x : Fact lam.IsRegular) (x_1 : Fact kap.IsRegular),
+      lam.SharplyLT kap ∧
+        CategoryTheory.IsCardinalAccessibleCategory C kap ∧
+          CategoryTheory.IsCardinalAccessibleCategory D kap ∧
+            F.IsCardinalAccessible kap ∧
+              G.IsCardinalAccessible kap ∧
+                F.PreservesCardinalPresentable kap ∧
+                  G.PreservesCardinalPresentable kap ∧
+                    CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType C ∧
+                      CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType D ∧
+                        CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType F ∧
+                          CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType G
+@CategoryTheory.IsCardinalAccessibleCategory.exists_common_cardinal : ∀ {C : Type u_3} {D : Type u_5}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Category.{u_4, u_5} D]
+  (F : CategoryTheory.Functor C D) [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} C]
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_4, u_5} D]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_4, u_3, u_5} F],
+  ∃ lam kap,
+    ∃ (x : Fact lam.IsRegular) (x_1 : Fact kap.IsRegular),
+      lam.SharplyLT kap ∧
+        CategoryTheory.IsCardinalAccessibleCategory C kap ∧
+          CategoryTheory.IsCardinalAccessibleCategory D kap ∧
+            F.IsCardinalAccessible kap ∧
+              F.PreservesCardinalPresentable kap ∧
+                CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType C ∧
+                  CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType D ∧
+                    CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType F
+@CategoryTheory.IsCardinalAccessibleCategory.exists_common_cardinal_cospan : ∀ {A : Type u_3} {B : Type u_5}
+  {E : Type u_7} [inst : CategoryTheory.Category.{u_2, u_3} A] [inst_1 : CategoryTheory.Category.{u_4, u_5} B]
+  [inst_2 : CategoryTheory.Category.{u_6, u_7} E] (F : CategoryTheory.Functor A B) (G : CategoryTheory.Functor E B)
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} A] [CategoryTheory.IsAccessibleCategory.{u_1, u_4, u_5} B]
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_6, u_7} E]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_4, u_3, u_5} F]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_6, u_4, u_7, u_5} G],
+  ∃ lam kap,
+    ∃ (x : Fact lam.IsRegular) (x_1 : Fact kap.IsRegular),
+      lam.SharplyLT kap ∧
+        CategoryTheory.IsCardinalAccessibleCategory A kap ∧
+          CategoryTheory.IsCardinalAccessibleCategory B kap ∧
+            CategoryTheory.IsCardinalAccessibleCategory E kap ∧
+              F.IsCardinalAccessible kap ∧
+                G.IsCardinalAccessible kap ∧
+                  F.PreservesCardinalPresentable kap ∧
+                    G.PreservesCardinalPresentable kap ∧
+                      CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType A ∧
+                        CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType B ∧
+                          CategoryTheory.Limits.HasColimitsOfShape lam.ord.ToType E ∧
+                            CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType F ∧
+                              CategoryTheory.Limits.PreservesColimitsOfShape lam.ord.ToType G
+@CategoryTheory.Inserter.Accessible.isAccessibleCategory_inserter : ∀ {K : Type u_3} {L : Type u_5}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] [inst_1 : CategoryTheory.Category.{u_4, u_5} L]
+  {F G : CategoryTheory.Functor K L} [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} K]
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_4, u_5} L]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_4, u_3, u_5} F]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_4, u_3, u_5} G],
+  CategoryTheory.IsAccessibleCategory.{u_1, u_2, max u_4 u_3} (CategoryTheory.Inserter F G)
+@CategoryTheory.Inserter.Accessible.proj_isAccessible : ∀ {K : Type u_3} {L : Type u_5}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] [inst_1 : CategoryTheory.Category.{u_4, u_5} L]
+  {F G : CategoryTheory.Functor K L} [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} K]
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_4, u_5} L]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_4, u_3, u_5} F]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_4, u_3, u_5} G],
+  CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_4, u_3} (CategoryTheory.Inserter.proj F G)
+@CategoryTheory.EquifierAccessible.isAccessibleCategory_equifier : ∀ {K : Type u_3} {L : Type u_5}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] [inst_1 : CategoryTheory.Category.{u_4, u_5} L]
+  {F G : CategoryTheory.Functor K L} (φ ψ : F ⟶ G) [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} K]
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_4, u_5} L]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_4, u_3, u_5} F]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_4, u_3, u_5} G],
+  CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} (CategoryTheory.equifier φ ψ).FullSubcategory
+@CategoryTheory.EquifierAccessible.equifier_ι_isAccessible : ∀ {K : Type u_3} {L : Type u_5}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] [inst_1 : CategoryTheory.Category.{u_4, u_5} L]
+  {F G : CategoryTheory.Functor K L} (φ ψ : F ⟶ G) [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} K]
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_4, u_5} L]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_4, u_3, u_5} F]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_4, u_3, u_5} G],
+  CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} (CategoryTheory.equifier φ ψ).ι
+@CategoryTheory.CategoricalPullbackAccessible.isAccessibleCategory_categoricalPullback : ∀ {A : Type u_3} {B : Type u_5}
+  {C : Type u_7} [inst : CategoryTheory.Category.{u_2, u_3} A] [inst_1 : CategoryTheory.Category.{u_4, u_5} B]
+  [inst_2 : CategoryTheory.Category.{u_6, u_7} C] (F : CategoryTheory.Functor A B) (G : CategoryTheory.Functor C B)
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} A] [CategoryTheory.IsAccessibleCategory.{u_1, u_4, u_5} B]
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_6, u_7} C]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_4, u_3, u_5} F]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_6, u_4, u_7, u_5} G],
+  CategoryTheory.IsAccessibleCategory.{u_1, max u_2 u_6, max (max u_7 u_3) u_4}
+    (CategoryTheory.Limits.CategoricalPullback F G)
+@CategoryTheory.CategoricalPullbackAccessible.π₁_isAccessible : ∀ {A : Type u_3} {B : Type u_5} {C : Type u_7}
+  [inst : CategoryTheory.Category.{u_2, u_3} A] [inst_1 : CategoryTheory.Category.{u_4, u_5} B]
+  [inst_2 : CategoryTheory.Category.{u_6, u_7} C] (F : CategoryTheory.Functor A B) (G : CategoryTheory.Functor C B)
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} A] [CategoryTheory.IsAccessibleCategory.{u_1, u_4, u_5} B]
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_6, u_7} C]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_4, u_3, u_5} F]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_6, u_4, u_7, u_5} G],
+  CategoryTheory.Functor.IsAccessible.{u_1, max u_2 u_6, u_2, max (max u_3 u_7) u_4, u_3}
+    (CategoryTheory.Limits.CategoricalPullback.π₁ F G)
+@CategoryTheory.CategoricalPullbackAccessible.π₂_isAccessible : ∀ {A : Type u_3} {B : Type u_5} {C : Type u_7}
+  [inst : CategoryTheory.Category.{u_2, u_3} A] [inst_1 : CategoryTheory.Category.{u_4, u_5} B]
+  [inst_2 : CategoryTheory.Category.{u_6, u_7} C] (F : CategoryTheory.Functor A B) (G : CategoryTheory.Functor C B)
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} A] [CategoryTheory.IsAccessibleCategory.{u_1, u_4, u_5} B]
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_6, u_7} C]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_4, u_3, u_5} F]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_6, u_4, u_7, u_5} G],
+  CategoryTheory.Functor.IsAccessible.{u_1, max u_2 u_6, u_6, max (max u_3 u_7) u_4, u_7}
+    (CategoryTheory.Limits.CategoricalPullback.π₂ F G)
+@CategoryTheory.Endofunctor.Algebra.isAccessibleCategory : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (T : CategoryTheory.Functor K K)
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} K]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} T],
+  CategoryTheory.IsAccessibleCategory.{u_1, u_2, max u_3 u_2} (CategoryTheory.Endofunctor.Algebra T)
+@CategoryTheory.Endofunctor.Algebra.forget_isAccessible : ∀ {K : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} K]
+  (T : CategoryTheory.Functor K K) [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} K]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} T],
+  CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} (CategoryTheory.Endofunctor.Algebra.forget T)
+@CategoryTheory.PointedEndofunctor.Algebra.isAccessibleCategory : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (R : CategoryTheory.Functor K K) (η : CategoryTheory.Functor.id K ⟶ R)
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} K]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} R],
+  CategoryTheory.IsAccessibleCategory.{u_1, u_2, max u_3 u_2} (CategoryTheory.PointedEndofunctor.Algebra R η)
+@CategoryTheory.PointedEndofunctor.Algebra.forget_isAccessible : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (R : CategoryTheory.Functor K K) (η : CategoryTheory.Functor.id K ⟶ R)
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} K]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} R],
+  CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3}
+    (CategoryTheory.PointedEndofunctor.Algebra.forget R η)
+@CategoryTheory.Monad.isAccessibleCategory : ∀ {K : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} K]
+  (T : CategoryTheory.Monad K) [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} K]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} T.toFunctor],
+  CategoryTheory.IsAccessibleCategory.{u_1, u_2, max u_3 u_2} T.Algebra
+@CategoryTheory.Monad.forget_isAccessible : ∀ {K : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} K]
+  (T : CategoryTheory.Monad K) [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} K]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} T.toFunctor],
+  CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} T.forget
+@CategoryTheory.Endofunctor.Coalgebra.isAccessibleCategory : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (T : CategoryTheory.Functor K K)
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} K]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} T],
+  CategoryTheory.IsAccessibleCategory.{u_1, u_2, max u_3 u_2} (CategoryTheory.Endofunctor.Coalgebra T)
+@CategoryTheory.Endofunctor.Coalgebra.forget_isAccessible : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (T : CategoryTheory.Functor K K)
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} K]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} T],
+  CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} (CategoryTheory.Endofunctor.Coalgebra.forget T)
+@CategoryTheory.CopointedEndofunctor.Coalgebra.isAccessibleCategory : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (L : CategoryTheory.Functor K K) (ε : L ⟶ CategoryTheory.Functor.id K)
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} K]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} L],
+  CategoryTheory.IsAccessibleCategory.{u_1, u_2, max u_3 u_2} (CategoryTheory.CopointedEndofunctor.Coalgebra L ε)
+@CategoryTheory.CopointedEndofunctor.Coalgebra.forget_isAccessible : ∀ {K : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} K] (L : CategoryTheory.Functor K K) (ε : L ⟶ CategoryTheory.Functor.id K)
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} K]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} L],
+  CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3}
+    (CategoryTheory.CopointedEndofunctor.Coalgebra.forget L ε)
+@CategoryTheory.Comonad.isAccessibleCategory : ∀ {K : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} K]
+  (T : CategoryTheory.Comonad K) [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} K]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} T.toFunctor],
+  CategoryTheory.IsAccessibleCategory.{u_1, u_2, max u_3 u_2} T.Coalgebra
+@CategoryTheory.Comonad.forget_isAccessible : ∀ {K : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} K]
+  (T : CategoryTheory.Comonad K) [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} K]
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} T.toFunctor],
+  CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} T.forget
+AccessibleLimitTheoremConsumer.type_identity_inserter : CategoryTheory.IsAccessibleCategory.{0, 0, 1}
+    (CategoryTheory.Inserter (CategoryTheory.Functor.id Type) (CategoryTheory.Functor.id Type)) ∧
+  CategoryTheory.Functor.IsAccessible.{0, 0, 0, 1, 1}
+      (CategoryTheory.Inserter.proj (CategoryTheory.Functor.id Type) (CategoryTheory.Functor.id Type)) ∧
+    Nonempty (CategoryTheory.Inserter (CategoryTheory.Functor.id Type) (CategoryTheory.Functor.id Type))
+AccessibleLimitTheoremConsumer.type_identity_equifier : CategoryTheory.IsAccessibleCategory.{0, 0, 1}
+    (CategoryTheory.equifier (CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id Type))
+        (CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id Type))).FullSubcategory ∧
+  CategoryTheory.Functor.IsAccessible.{0, 0, 0, 1, 1}
+      (CategoryTheory.equifier (CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id Type))
+          (CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id Type))).ι ∧
+    Nonempty
+      (CategoryTheory.equifier (CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id Type))
+          (CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id Type))).FullSubcategory
+AccessibleLimitTheoremConsumer.type_identity_categoricalPullback : CategoryTheory.IsAccessibleCategory.{0, 0, 1}
+    (CategoryTheory.Limits.CategoricalPullback (CategoryTheory.Functor.id Type) (CategoryTheory.Functor.id Type)) ∧
+  CategoryTheory.Functor.IsAccessible.{0, 0, 0, 1, 1}
+      (CategoryTheory.Limits.CategoricalPullback.π₁ (CategoryTheory.Functor.id Type) (CategoryTheory.Functor.id Type)) ∧
+    CategoryTheory.Functor.IsAccessible.{0, 0, 0, 1, 1}
+        (CategoryTheory.Limits.CategoricalPullback.π₂ (CategoryTheory.Functor.id Type)
+          (CategoryTheory.Functor.id Type)) ∧
+      Nonempty
+        (CategoryTheory.Limits.CategoricalPullback (CategoryTheory.Functor.id Type) (CategoryTheory.Functor.id Type))
+AccessibleLimitTheoremConsumer.type_identity_endofunctor_algebra : CategoryTheory.IsAccessibleCategory.{0, 0, 1}
+    (CategoryTheory.Endofunctor.Algebra (CategoryTheory.Functor.id Type)) ∧
+  CategoryTheory.Functor.IsAccessible.{0, 0, 0, 1, 1}
+      (CategoryTheory.Endofunctor.Algebra.forget (CategoryTheory.Functor.id Type)) ∧
+    Nonempty (CategoryTheory.Endofunctor.Algebra (CategoryTheory.Functor.id Type))
+AccessibleLimitTheoremConsumer.type_identity_pointed_algebra : CategoryTheory.IsAccessibleCategory.{0, 0, 1}
+    (CategoryTheory.PointedEndofunctor.Algebra (CategoryTheory.Functor.id Type)
+      (CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id Type))) ∧
+  CategoryTheory.Functor.IsAccessible.{0, 0, 0, 1, 1}
+      (CategoryTheory.PointedEndofunctor.Algebra.forget (CategoryTheory.Functor.id Type)
+        (CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id Type))) ∧
+    Nonempty
+      (CategoryTheory.PointedEndofunctor.Algebra (CategoryTheory.Functor.id Type)
+        (CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id Type)))
+AccessibleLimitTheoremConsumer.type_identity_monad_algebra : CategoryTheory.IsAccessibleCategory.{0, 0, 1}
+    (CategoryTheory.Monad.id Type).Algebra ∧
+  CategoryTheory.Functor.IsAccessible.{0, 0, 0, 1, 1} (CategoryTheory.Monad.id Type).forget ∧
+    Nonempty (CategoryTheory.Monad.id Type).Algebra
+AccessibleLimitTheoremConsumer.type_identity_endofunctor_coalgebra : CategoryTheory.IsAccessibleCategory.{0, 0, 1}
+    (CategoryTheory.Endofunctor.Coalgebra (CategoryTheory.Functor.id Type)) ∧
+  CategoryTheory.Functor.IsAccessible.{0, 0, 0, 1, 1}
+      (CategoryTheory.Endofunctor.Coalgebra.forget (CategoryTheory.Functor.id Type)) ∧
+    Nonempty (CategoryTheory.Endofunctor.Coalgebra (CategoryTheory.Functor.id Type))
+AccessibleLimitTheoremConsumer.type_identity_copointed_coalgebra : CategoryTheory.IsAccessibleCategory.{0, 0, 1}
+    (CategoryTheory.CopointedEndofunctor.Coalgebra (CategoryTheory.Functor.id Type)
+      (CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id Type))) ∧
+  CategoryTheory.Functor.IsAccessible.{0, 0, 0, 1, 1}
+      (CategoryTheory.CopointedEndofunctor.Coalgebra.forget (CategoryTheory.Functor.id Type)
+        (CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id Type))) ∧
+    Nonempty
+      (CategoryTheory.CopointedEndofunctor.Coalgebra (CategoryTheory.Functor.id Type)
+        (CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id Type)))
+AccessibleLimitTheoremConsumer.type_identity_comonad_coalgebra : CategoryTheory.IsAccessibleCategory.{0, 0, 1}
+    (CategoryTheory.Comonad.id Type).Coalgebra ∧
+  CategoryTheory.Functor.IsAccessible.{0, 0, 0, 1, 1} (CategoryTheory.Comonad.id Type).forget ∧
+    Nonempty (CategoryTheory.Comonad.id Type).Coalgebra
+'CategoryTheory.Functor.preservesCardinalPresentable_of_sharplyLT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.IsCardinalAccessibleCategory.exists_sharply_above' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.IsCardinalAccessibleCategory.exists_common_cardinal_of_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.IsCardinalAccessibleCategory.exists_common_cardinal_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.IsCardinalAccessibleCategory.exists_common_cardinal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.IsCardinalAccessibleCategory.exists_common_cardinal_cospan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.Accessible.isAccessibleCategory_inserter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Inserter.Accessible.proj_isAccessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.EquifierAccessible.isAccessibleCategory_equifier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.EquifierAccessible.equifier_ι_isAccessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.CategoricalPullbackAccessible.isAccessibleCategory_categoricalPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.CategoricalPullbackAccessible.π₁_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.CategoricalPullbackAccessible.π₂_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.isAccessibleCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Algebra.forget_isAccessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.PointedEndofunctor.Algebra.isAccessibleCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.PointedEndofunctor.Algebra.forget_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Monad.isAccessibleCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Monad.forget_isAccessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Coalgebra.isAccessibleCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Endofunctor.Coalgebra.forget_isAccessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.CopointedEndofunctor.Coalgebra.isAccessibleCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.CopointedEndofunctor.Coalgebra.forget_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Comonad.isAccessibleCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Comonad.forget_isAccessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AccessibleLimitTheoremConsumer.type_identity_inserter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AccessibleLimitTheoremConsumer.type_identity_equifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AccessibleLimitTheoremConsumer.type_identity_categoricalPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AccessibleLimitTheoremConsumer.type_identity_endofunctor_algebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AccessibleLimitTheoremConsumer.type_identity_pointed_algebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AccessibleLimitTheoremConsumer.type_identity_monad_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AccessibleLimitTheoremConsumer.type_identity_endofunctor_coalgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AccessibleLimitTheoremConsumer.type_identity_copointed_coalgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AccessibleLimitTheoremConsumer.type_identity_comonad_coalgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

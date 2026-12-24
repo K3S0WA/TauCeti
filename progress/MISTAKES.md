@@ -1598,3 +1598,14 @@ Updated: 2026-12-22T09:10:00Z
     three changed sources, with the dependency-warning log preserved. Kind: tooling/workflow.
     Rule 19: keep warning-fatal integration gates scoped to changed sources; this was not a proof
     failure.
+282. **The AL §6.1.1 B coordinator launch was repeatedly malformed.** A `true` command and then
+    several one-second foreground retries were killed before the named build; the completed replay
+    was ultimately run in the foreground for about three minutes and passed every check. Kind:
+    tooling/workflow. Rule 19: use `background: true` with no short timeout and check the command
+    itself before launch; none of these was a candidate failure.
+283. **The AL §6.1.1 A coordinator launch repeated the short-timeout error.** A one-second
+    invocation was killed before the named build; the sufficient foreground rerun then passed the
+    build and other compiled checks but found two genuine Q5 conservative-span violations (51
+    lines) in A, which were returned for correction. Kind: tooling/workflow plus a candidate Q5
+    correction, not a mathematical refutation. Rule 19: use a background job with no short timeout;
+    keep the 50-line conservative gate unchanged rather than editing the auditor to pass.

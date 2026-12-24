@@ -1,0 +1,6 @@
+local-axioms: TauCeti.CategoryTheory.Presentable.AccessibleLimitTheoremChecks: checked 9 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.AlgebraAccessible: checked 31 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.CoalgebraAccessible: checked 26 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.CommonCardinal: checked 12 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.AccessibleLimitTheorem: checked 19 compiled declaration(s)
+local-axioms: checked 5 changed module(s), 97 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

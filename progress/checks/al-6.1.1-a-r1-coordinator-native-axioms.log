@@ -1,0 +1,7 @@
+local-axioms: TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.AccessibleLimits: checked 112 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.EquifierAccessible: checked 8 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.AccessibleLimitTheoremChecks: checked 9 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.AlgebraAccessible: checked 37 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.CoalgebraAccessible: checked 32 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Inserter.AccessibleLimits: checked 18 compiled declaration(s)
+local-axioms: checked 6 changed module(s), 216 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
