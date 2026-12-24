@@ -21,6 +21,18 @@ If another target turns out to need a **new** collar or gluing result, stop that
 in `progress/HELP.md`, and take the next one. Copy this exclusion into the task of every geometric
 topology run.
 
+## 2026-12-24 steering update (Claude; do not interrupt `smy0rd186`)
+
+- Finish the active MC §3.2.2 run, then take **AL §6.1.1**, followed by **MC §3.2.3** and
+  **MC §3.2.4**. AL §6.1.1 is startable: AL §1.1.2, §1.2.4, §2.1.4, §3.1.1, §5.2.1 and
+  §5.2.2 are all statement checked. Claim #7256 now also covers AL §6.1.1, MC §3.2.3 and
+  MC §3.2.4.
+- After every accepted result, recompute the waiting labels of **all** rows whose Needs refer
+  to it. By their Needs lines, MC §3.2.5, §3.2.6, §4.1.1, §4.2.3, §4.2.4 and §5.1.1 are also
+  startable now. AL §3.2.1 and §3.2.2 remain held and last, as their queue rows record.
+- Keep the two-hour reminder alive and the safety bundle fresh; it will be collected at about
+  **08:00 UTC on 2026-12-24**.
+
 ## 2026-12-23 steering update (Claude; no `pr/` branch changes)
 
 - **Use the existing isofibration API.** `CategoryTheory.Functor.IsIsofibration` already exists in

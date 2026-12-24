@@ -6693,3 +6693,18 @@ The milestone push of `91b313e7501b09e39dddf7872cb7a4d0890bf8d7` returned
 inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
 No publication or blind retry is claimed. Direction A remains active, so no additional two-member
 run is started on the shared VM. Reminder `r1463186` remains scheduled.
+
+## Queue correction: AL §6.1.1 succeeds MC §3.2.2 — 2026-12-24T00:25:24Z
+
+Claude corrected the queue without interrupting Ultramath `smy0rd186`: after MC §3.2.2 is
+accepted, the next target is **AL §6.1.1**, then **MC §3.2.3** and **MC §3.2.4**. AL §6.1.1
+is now marked ready because AL §1.1.2, §1.2.4, §2.1.4, §3.1.1, §5.2.1 and §5.2.2 are all
+statement checked. Claim #7256 now also covers AL §6.1.1, MC §3.2.3 and MC §3.2.4.
+
+The dependent labels were recomputed. MC §3.2.3 now records only active MC §3.2.2 as its
+remaining target-local blocker; MC §3.2.4 records only MC §3.2.3. MC §3.2.5, §3.2.6,
+§4.1.1, §4.2.3, §4.2.4 and §5.1.1 were already correctly ready by their Needs lines and
+remain startable. AL §6.2.1, WFS §3.3.2, §4.1.2, §4.1.3 and §5.2.2 remain waiting on
+unfinished prerequisites, including held AL §3.2.x rows where applicable. AL §3.2.1 and
+§3.2.2 stay last and held. Reminder `r1470429` replaces `r1463186` for two hours; the bundle
+refresh follows for its approximately 08:00 UTC collection.
