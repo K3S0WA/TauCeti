@@ -320,20 +320,23 @@ abbrev rightSquare (R : HorizontalRectangle C) : CommutativeSquare C :=
       f₁₂ := R.f₂₃, f₁₃ := R.f₂₅, f₂₄ := R.f₃₆, f₃₄ := R.f₅₆
       fac := R.rightFac }
 
+/-- The outer rectangle obtained by composing the horizontal edges, as a bundled square. -/
+abbrev outerSquare (R : HorizontalRectangle C) : Square C :=
+  { X₁ := R.X₁, X₂ := R.X₃, X₃ := R.X₄, X₄ := R.X₆
+    f₁₂ := R.f₁₂ ≫ R.f₂₃, f₁₃ := R.f₁₄
+    f₂₄ := R.f₃₆, f₃₄ := R.f₄₅ ≫ R.f₅₆
+    fac := by
+      calc
+        (R.f₁₂ ≫ R.f₂₃) ≫ R.f₃₆ =
+          R.f₁₂ ≫ R.f₂₃ ≫ R.f₃₆ := Category.assoc _ _ _
+        _ = R.f₁₂ ≫ R.f₂₅ ≫ R.f₅₆ := by rw [R.rightFac]
+        _ = (R.f₁₂ ≫ R.f₂₅) ≫ R.f₅₆ := (Category.assoc _ _ _).symm
+        _ = (R.f₁₄ ≫ R.f₄₅) ≫ R.f₅₆ := by rw [R.leftFac]
+        _ = R.f₁₄ ≫ R.f₄₅ ≫ R.f₅₆ := Category.assoc _ _ _ }
+
 /-- The outer rectangle obtained by composing the horizontal edges. -/
 abbrev compositeSquare (R : HorizontalRectangle C) : CommutativeSquare C :=
-  Square.toArrowArrowFunctor'.obj
-    { X₁ := R.X₁, X₂ := R.X₃, X₃ := R.X₄, X₄ := R.X₆
-      f₁₂ := R.f₁₂ ≫ R.f₂₃, f₁₃ := R.f₁₄
-      f₂₄ := R.f₃₆, f₃₄ := R.f₄₅ ≫ R.f₅₆
-      fac := by
-        calc
-          (R.f₁₂ ≫ R.f₂₃) ≫ R.f₃₆ =
-            R.f₁₂ ≫ R.f₂₃ ≫ R.f₃₆ := Category.assoc _ _ _
-          _ = R.f₁₂ ≫ R.f₂₅ ≫ R.f₅₆ := by rw [R.rightFac]
-          _ = (R.f₁₂ ≫ R.f₂₅) ≫ R.f₅₆ := (Category.assoc _ _ _).symm
-          _ = (R.f₁₄ ≫ R.f₄₅) ≫ R.f₅₆ := by rw [R.leftFac]
-          _ = R.f₁₄ ≫ R.f₄₅ ≫ R.f₅₆ := Category.assoc _ _ _ }
+  Square.toArrowArrowFunctor'.obj (outerSquare R)
 
 /-- The left explicit cofibrant-pushout resolution of a horizontal rectangle. -/
 noncomputable abbrev leftResolutionSquare [ModelCategory C]
