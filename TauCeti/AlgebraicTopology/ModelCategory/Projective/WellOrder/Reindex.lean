@@ -116,7 +116,7 @@ lemma relative_whisker_initialSeg [HasColimitsOfSize.{w, w} C]
   exact ⟨d.reindexInitialSeg f k, hd⟩
 
 /-- The LLP of a relative map against a levelwise class passes to its restricted colimit. -/
-lemma colimMap_mem_of_relative [OrderBot K] [SuccOrder K] [WellFoundedLT K]
+lemma colimMap_mem_of_relative [WellFoundedLT K]
     [HasColimitsOfSize.{w, w} C] [HasPushouts C]
     (I K' : MorphismProperty C) {S T : K ⥤ C} (φ : S ⟶ T)
     (hφ : Relative I φ) (hI : I = K'.llp) : I (colimMap φ) := by

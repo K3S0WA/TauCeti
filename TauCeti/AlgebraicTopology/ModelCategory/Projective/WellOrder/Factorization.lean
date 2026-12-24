@@ -193,7 +193,7 @@ lemma extendP_app_top (d : FactorizationOn φ (Set.Iio j))
   fromLast_app_top _ _ _ _
 
 /-- Add the stage `j` using a chosen factorization of its corner. -/
-noncomputable def extend (d : FactorizationOn φ (Set.Iio j))
+noncomputable abbrev extend (d : FactorizationOn φ (Set.Iio j))
     [HasColimit (restriction X j)] [HasColimit d.Z]
     [HasPushout (latchingMap X j) (colimMap d.i)]
     (hf : MapFactorizationData I J' (corner d)) : FactorizationOn φ (Set.Iic j) where
