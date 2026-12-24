@@ -7104,3 +7104,15 @@ B uses an independent direct-localization/Brown construction. Both must deliver 
 weak equivalence, two-square homotopy-cocartesian pasting and all-objects-cofibrant `IsLeftProper`.
 The successor order remains §3.2.7, then §3.3.2 and §3.3.3 after `smy18c875` ends. No new run,
 full verifier, push or PR was started. The queue reminder is renewed for two hours.
+
+## MC §3.3.2 preflight backup refresh — 2026-12-24T10:48:52Z
+
+Committed the §3.3.2 preflight as `aa4a39f2bc4197367c09d3ccf6f121a592482f5b` and refreshed the
+safety bundle against upstream `f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92`. The installed bundle
+passes `git bundle verify`, emits **3 refs** with **15 prerequisites** and two upstream-only
+positive refs, is **6,593,390 bytes**, and has SHA-256
+`041a52fb0307d95af30ec3ea977cc6a7bc9800be558218575e38122cea9c3237`; `programme` is included at
+`aa4a39f2bc`. The small ref count remains correct after the external `backup/*` collection: exact
+fork-head comparison, not loss of rejected or alternative work. Verification output is in
+`checks/mc-3.3.2-preflight-backup-refresh.log`; manifest is `backup/tauceti-unpushed.txt`. Disk is
+**27 GiB free**. No full verifier or new run was started. The two-hour reminder is renewed.
