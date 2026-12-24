@@ -6880,3 +6880,17 @@ The solved-result bundle passed verification with **61 refs**, **17 prerequisite
 inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
 No publication or blind retry is claimed. MC §3.2.4 is launched next. Reminder `r1481805`
 remains scheduled.
+
+## MC §3.2.4 launched — 2026-12-24T04:04:25Z
+
+Ultramath `smy11e6dg` started on exact base `8e6de039b3d6ba6485210b161084918cc1946971` with two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+Direction A uses `verify-cocartesian-pasting` on `pr/cocartesian-pasting` for direct
+localized-`Iso`/cofibrant-pushout/two-out-of-three arguments; Direction B uses
+`verify-cocartesian-pasting-alt` on `al/cocartesian-pasting` for independent homotopy-colimit,
+cocone-composition and rectangle arguments. Both must prove both parallel-edge orientations,
+cancellation and the actual rectangle pasting law, without substituting §3.2.5 or §3.2.7.
+Preflight: `checks/next-mc-3.2.4/PREFLIGHT.md` and `canonical-excerpt.md`. Allocation disk reading:
+**34 GiB free**. No accepted submissions yet. MISTAKES.md entry 288 records seven accidental
+default allocations, all stopped unused before the correct launch. Records and a safety-bundle
+refresh follow. Reminder `r1484325` replaces `r1481805` and remains active.

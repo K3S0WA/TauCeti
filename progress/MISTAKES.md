@@ -1627,3 +1627,9 @@ Updated: 2026-12-22T09:10:00Z
     before the builds; sufficient foreground reruns passed all checks for both candidates. Kind:
     tooling/workflow. Rule 19: use background jobs with no short timeout; these were not proof
     failures.
+288. **Seven accidental default Ultramath allocations were made before MC §3.2.4.** Each used 8
+    members and 100 steps and was stopped unused (`smy11axtj`, `smy11bhf0`, `smy11bv5y`,
+    `smy11c97n`, `smy11cmk9`, `smy11d4vc`, `smy11dotp`). The intended run was then started
+    explicitly as `smy11e6dg` with 2 members, 400 steps and 720 minutes. Kind: tooling/workflow.
+    Rule 19: verify `members`, `member_steps` and `minutes` in the arguments before every
+    `ultramath_start`; no candidate work was lost or duplicated.
