@@ -7138,3 +7138,19 @@ QUEUE now marks §3.2.6 blocked, HELP records the remaining vertical slice, and 
 MC §3.2.7 is independent and its preflight now fixes base
 `8b1166b32e28407fae29e1a4ffc22de989b47a20`. It launches next with two Kimi/max members, 400 steps
 each and 720 minutes, followed by §3.3.2 and §3.3.3. A two-hour reminder will remain active.
+
+
+## MC §3.2.7 launched — 2026-12-24T11:05:51Z
+
+Ultramath `smy1gghzg` started on exact base `8b1166b32e28407fae29e1a4ffc22de989b47a20` with two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+Direction A uses `verify-homotopy-cartesian` on `pr/homotopy-cartesian` for direct opposite-category
+transport; Direction B uses `verify-homotopy-cartesian-alt` on `al/homotopy-cartesian` for an
+independent homotopy-limit/fibrant-cospan construction. Both must prove all canonical clauses,
+including the actual terminal-corner rectangle law, levelwise square invariance and induced
+`lim.map` weak equivalence, with ordinary-import non-vacuous consumers. The task requires an early
+end-to-end vertical slice and WIP commit before the final budget segment, applying MISTAKES.md 295.
+Preflight: `checks/next-mc-3.2.7/PREFLIGHT.md` and canonical excerpt. Existing shared packages,
+config and build outputs were reused; no setup or full verifier was run. Allocation disk reading:
+**25 GiB free**. No accepted submissions yet and no accidental default allocations were made.
+The §3.2.6 WIP commits remain unaccepted and untouched. A two-hour reminder will be scheduled.
