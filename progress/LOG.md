@@ -7154,3 +7154,15 @@ Preflight: `checks/next-mc-3.2.7/PREFLIGHT.md` and canonical excerpt. Existing s
 config and build outputs were reused; no setup or full verifier was run. Allocation disk reading:
 **25 GiB free**. No accepted submissions yet and no accidental default allocations were made.
 The §3.2.6 WIP commits remain unaccepted and untouched. A two-hour reminder will be scheduled.
+
+
+## MC §3.2.6 WIP and §3.2.7 launch backup refresh — 2026-12-24T11:06:48Z
+
+Committed the launch records as `16ddf0f2cb1bde093ee43fc971175091eb63c7dd` and refreshed the
+safety bundle. It passes `git bundle verify`, emits **7 refs** with **15 prerequisites** and two
+upstream-only positive refs, is **6,611,912 bytes**, and has SHA-256
+`cb7a69f5e4cfd9bffbb99aeecb6fc3fb1827230f1abb93e6b8ae5e0f106bc334`. The bundle explicitly
+includes unaccepted A `44dcb23a19`, B `19f8f97619`, both §3.2.7 base branches and `programme` at
+`16ddf0f2cb`; uncommitted active-member work may follow later. Verification output:
+`checks/mc-3.2.6-exhausted-backup-refresh.log`; manifest: `backup/tauceti-unpushed.txt`. Disk is
+**25 GiB free**. No full verifier or GitHub operation was run. Reminder is scheduled for two hours.
