@@ -38,89 +38,114 @@ def prefixSection (x : (factorizationPresheaf φ).sections) (j : J) :
 
 omit [OrderBot J] [SuccOrder J] [WellFoundedLT J] [HasColimitsOfSize.{w, w} C]
   [HasPushouts C] [HasFactorization I J'] in
-/-- The strict-prefixFactorization factorization determined by a global section. -/
+/-- The strict-prefix factorization determined by a global section. -/
 noncomputable abbrev prefixFactorization (x : (factorizationPresheaf φ).sections) (j : J) :
     FactorizationOn φ (Set.Iio j) :=
   glue (prefixSection x j)
 
 omit [OrderBot J] [SuccOrder J] [WellFoundedLT J] [HasColimitsOfSize.{w, w} C]
   [HasPushouts C] [HasFactorization I J'] in
-/-- The canonical strict prefixFactorization restricts to the corresponding global stage. -/
+/-- The canonical strict prefix restricts to the corresponding global stage. -/
 lemma prefixFactorization_restrictIicOfLT (x : (factorizationPresheaf φ).sections) {i j : J}
     (hi : i < j) : (prefixFactorization x j).restrictIicOfLT hi = x.val (op i) := by
   exact restrictIicOfLT_glue (prefixSection x j) hi
 
-/-- Every stage of the recursive factorization is obtained by extending its canonical strict
-prefixFactorization. -/
-lemma transfiniteSection_eq_prefixFactorization_extend (j : J) :
+private lemma transfiniteSection_eq_prefixFactorization_extend_isMin
+    (j : J) (hj : IsMin j) :
     ∃ hf : MapFactorizationData I J'
         (corner (prefixFactorization (transfiniteSection (φ := φ) (I := I) (J' := J')) j)),
       (transfiniteSection (φ := φ) (I := I) (J' := J')).val (op j) =
         (prefixFactorization (transfiniteSection (φ := φ) (I := I) (J' := J')) j).extend hf := by
   let x := transfiniteSection (φ := φ) (I := I) (J' := J')
+  obtain rfl : j = ⊥ := by simpa using hj
+  have hpre : prefixFactorization x (⊥ : J) = empty := by
+    have hZ : (prefixFactorization x (⊥ : J)).Z = (empty (φ := φ)).Z := by
+      refine CategoryTheory.Functor.hext
+        (fun a ↦ (not_lt_bot a.property).elim) ?_
+      intro a
+      exact (not_lt_bot a.property).elim
+    apply FactorizationOn.ext hZ
+    · refine natTrans_heq_of_heq_app rfl hZ _ _ ?_
+      intro a
+      exact (not_lt_bot a.property).elim
+    · refine natTrans_heq_of_heq_app hZ rfl _ _ ?_
+      intro a
+      exact (not_lt_bot a.property).elim
+  refine ⟨factorizationData I J' (corner (prefixFactorization x ⊥)), ?_⟩
+  have he := (inductionData (φ := φ) (I := I) (J' := J')).sectionsMk_val_op_bot
+    (initial (φ := φ) (I := I) (J' := J'))
+  -- Fold the chosen section so that its empty prefix can be rewritten.
+  change x.val (op (⊥ : J)) = (prefixFactorization x ⊥).extend _
+  rw [hpre]
+  simpa only [x, transfiniteSection, initial] using he
+
+private lemma transfiniteSection_eq_prefixFactorization_extend_succ
+    (j : J) (hj : ¬IsMax j) :
+    ∃ hf : MapFactorizationData I J'
+        (corner (prefixFactorization (transfiniteSection (φ := φ) (I := I) (J' := J'))
+          (Order.succ j))),
+      (transfiniteSection (φ := φ) (I := I) (J' := J')).val (op (Order.succ j)) =
+        (prefixFactorization (transfiniteSection (φ := φ) (I := I) (J' := J'))
+          (Order.succ j)).extend hf := by
+  let x := transfiniteSection (φ := φ) (I := I) (J' := J')
+  let e := (default : (inductionData (φ := φ) (I := I) (J' := J')).Extension
+    (initial (φ := φ) (I := I) (J' := J')) (Order.succ j))
+  let d₀ := (factorizationPresheaf φ).map
+    (homOfLE (Order.lt_succ_of_not_isMax hj).le).op e.val
+  let x' := closedSection hj d₀
+  have hx : x' = prefixSection x (Order.succ j) := by
+    apply Subtype.ext
+    funext ⟨i, hi⟩
+    simpa only [x', d₀, prefixSection, ← comp_apply, ← Functor.map_comp] using!
+      x.property (homOfLE hi.le).op
+  refine ⟨factorizationData I J' (corner (prefixFactorization x (Order.succ j))), ?_⟩
+  have he := e.map_succ j (Order.lt_succ_of_not_isMax hj)
+  -- Fold the chosen section before comparing the two glued prefixes.
+  change x.val (op (Order.succ j)) = (prefixFactorization x (Order.succ j)).extend _
+  rw [show prefixFactorization x (Order.succ j) = glue x' from (congrArg glue hx).symm]
+  simpa only [x, transfiniteSection, Functor.WellOrderInductionData.sectionsMk,
+    homOfLE_refl, op_id, map_id, id_apply, e, x', d₀, inductionData] using! he
+
+private lemma transfiniteSection_eq_prefixFactorization_extend_isSuccLimit
+    (j : J) (hj : Order.IsSuccLimit j) :
+    ∃ hf : MapFactorizationData I J'
+        (corner (prefixFactorization (transfiniteSection (φ := φ) (I := I) (J' := J')) j)),
+      (transfiniteSection (φ := φ) (I := I) (J' := J')).val (op j) =
+        (prefixFactorization (transfiniteSection (φ := φ) (I := I) (J' := J')) j).extend hf := by
+  let x := transfiniteSection (φ := φ) (I := I) (J' := J')
+  let e := (default : (inductionData (φ := φ) (I := I) (J' := J')).Extension
+    (initial (φ := φ) (I := I) (J' := J')) j)
+  let x' : ((Set.Iio j).subtypeVal_monotone.functor.op ⋙
+    factorizationPresheaf φ).sections :=
+    { val := fun ⟨k, hk⟩ ↦ (factorizationPresheaf φ).map
+        (homOfLE (hk.le.trans (le_refl j))).op e.val
+      property := fun _ ↦ by
+        dsimp
+        rw [← comp_apply, ← Functor.map_comp]
+        rfl }
+  have hx : x' = prefixSection x j := by
+    apply Subtype.ext
+    funext ⟨i, hi⟩
+    simpa only [x', prefixSection] using! x.property (homOfLE hi.le).op
+  refine ⟨factorizationData I J' (corner (prefixFactorization x j)), ?_⟩
+  have he := e.map_limit j hj (le_refl j)
+  -- Fold the chosen section before comparing the two glued prefixes.
+  change x.val (op j) = (prefixFactorization x j).extend _
+  rw [show prefixFactorization x j = glue x' from (congrArg glue hx).symm]
+  simpa only [x, transfiniteSection, Functor.WellOrderInductionData.sectionsMk,
+    homOfLE_refl, op_id, map_id, id_apply, e, x', inductionData] using! he
+
+/-- Every stage of the recursive factorization is obtained by extending its canonical strict
+prefix. -/
+lemma transfiniteSection_eq_prefixFactorization_extend (j : J) :
+    ∃ hf : MapFactorizationData I J'
+        (corner (prefixFactorization (transfiniteSection (φ := φ) (I := I) (J' := J')) j)),
+      (transfiniteSection (φ := φ) (I := I) (J' := J')).val (op j) =
+        (prefixFactorization (transfiniteSection (φ := φ) (I := I) (J' := J')) j).extend hf := by
   induction j using SuccOrder.limitRecOn with
-  | isMin j hj =>
-      obtain rfl : j = ⊥ := by simpa using hj
-      have hpre : prefixFactorization x (⊥ : J) = empty := by
-        have hZ : (prefixFactorization x (⊥ : J)).Z = (empty (φ := φ)).Z := by
-          refine CategoryTheory.Functor.hext
-            (fun a ↦ (not_lt_bot a.property).elim) ?_
-          intro a
-          exact (not_lt_bot a.property).elim
-        apply FactorizationOn.ext hZ
-        · refine natTrans_heq_of_heq_app rfl hZ _ _ ?_
-          intro a
-          exact (not_lt_bot a.property).elim
-        · refine natTrans_heq_of_heq_app hZ rfl _ _ ?_
-          intro a
-          exact (not_lt_bot a.property).elim
-      refine ⟨factorizationData I J' (corner (prefixFactorization x ⊥)), ?_⟩
-      have he := (inductionData (φ := φ) (I := I) (J' := J')).sectionsMk_val_op_bot
-        (initial (φ := φ) (I := I) (J' := J'))
-      -- Fold the chosen section so that its empty prefix can be rewritten.
-      change x.val (op (⊥ : J)) = (prefixFactorization x ⊥).extend _
-      rw [hpre]
-      simpa only [x, transfiniteSection, initial] using he
-  | succ j hj _ =>
-      let e := (default : (inductionData (φ := φ) (I := I) (J' := J')).Extension
-        (initial (φ := φ) (I := I) (J' := J')) (Order.succ j))
-      let d₀ := (factorizationPresheaf φ).map
-        (homOfLE (Order.lt_succ_of_not_isMax hj).le).op e.val
-      let x' := closedSection hj d₀
-      have hx : x' = prefixSection x (Order.succ j) := by
-        apply Subtype.ext
-        funext ⟨i, hi⟩
-        simpa only [x', d₀, prefixSection, ← comp_apply, ← Functor.map_comp] using!
-          x.property (homOfLE hi.le).op
-      refine ⟨factorizationData I J' (corner (prefixFactorization x (Order.succ j))), ?_⟩
-      have he := e.map_succ j (Order.lt_succ_of_not_isMax hj)
-      -- Fold the chosen section before comparing the two glued prefixes.
-      change x.val (op (Order.succ j)) = (prefixFactorization x (Order.succ j)).extend _
-      rw [show prefixFactorization x (Order.succ j) = glue x' from (congrArg glue hx).symm]
-      simpa only [x, transfiniteSection, Functor.WellOrderInductionData.sectionsMk,
-        homOfLE_refl, op_id, map_id, id_apply, e, x', d₀, inductionData] using! he
-  | isSuccLimit j hj =>
-      let e := (default : (inductionData (φ := φ) (I := I) (J' := J')).Extension
-        (initial (φ := φ) (I := I) (J' := J')) j)
-      let x' : ((Set.Iio j).subtypeVal_monotone.functor.op ⋙
-        factorizationPresheaf φ).sections :=
-        { val := fun ⟨k, hk⟩ ↦ (factorizationPresheaf φ).map
-            (homOfLE (hk.le.trans (le_refl j))).op e.val
-          property := fun _ ↦ by
-            dsimp
-            rw [← comp_apply, ← Functor.map_comp]
-            rfl }
-      have hx : x' = prefixSection x j := by
-        apply Subtype.ext
-        funext ⟨i, hi⟩
-        simpa only [x', prefixSection] using! x.property (homOfLE hi.le).op
-      refine ⟨factorizationData I J' (corner (prefixFactorization x j)), ?_⟩
-      have he := e.map_limit j hj (le_refl j)
-      -- Fold the chosen section before comparing the two glued prefixes.
-      change x.val (op j) = (prefixFactorization x j).extend _
-      rw [show prefixFactorization x j = glue x' from (congrArg glue hx).symm]
-      simpa only [x, transfiniteSection, Functor.WellOrderInductionData.sectionsMk,
-        homOfLE_refl, op_id, map_id, id_apply, e, x', inductionData] using! he
+  | isMin j hj => exact transfiniteSection_eq_prefixFactorization_extend_isMin j hj
+  | succ j hj _ => exact transfiniteSection_eq_prefixFactorization_extend_succ j hj
+  | isSuccLimit j hj => exact transfiniteSection_eq_prefixFactorization_extend_isSuccLimit j hj
 
 omit [OrderBot J] [SuccOrder J] [WellFoundedLT J] [HasColimitsOfSize.{w, w} C]
   [HasPushouts C] [HasFactorization I J'] in

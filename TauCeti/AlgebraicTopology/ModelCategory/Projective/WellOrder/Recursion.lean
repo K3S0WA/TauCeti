@@ -283,6 +283,25 @@ noncomputable def inductionData [OrderBot J] [SuccOrder J] [WellFoundedLT J]
       (hlift _ _ (hφ j).choose_spec (hπ j))).restrictIic hi.le = x.val (op ⟨i, hi⟩)
     rw [restrictIicOfLT_extend, restrictIicOfLT_glue]
 
+/-- A relative-latching map on a nonempty well order has the left lifting property against
+every levelwise map. -/
+lemma hasLiftingProperty_of_relative_nonempty [OrderBot J] [SuccOrder J] [WellFoundedLT J]
+    [HasColimitsOfSize.{w, w} C] [HasPushouts C]
+    (hφ : Relative I φ)
+    (hlift : ∀ {A B X' Y' : C} (i : A ⟶ B) (p : X' ⟶ Y'),
+      I i → K p → HasLiftingProperty i p)
+    (hπ : K.functorCategory J π) : HasLiftingProperty φ π := by
+  refine ⟨fun {a b} sq ↦ ?_⟩
+  let d := inductionData (a := a) (b := b) (sq := sq.w) hφ hlift hπ
+  let δ := (hφ (⊥ : J)).choose
+  let hδ : HasLiftingProperty δ.corner (π.app (⊥ : J)) :=
+    hlift _ _ (hφ (⊥ : J)).choose_spec (hπ _)
+  obtain ⟨x, _⟩ := d.surjective (initial (a := a) (b := b) (sq := sq.w) hφ hδ)
+  exact CommSq.HasLift.mk'
+    { l := sectionLift x
+      fac_left := sectionLift_fac_left x
+      fac_right := sectionLift_fac_right x }
+
 /-- A relative-latching map has the left lifting property against every levelwise map.
 The well order may be empty. -/
 lemma hasLiftingProperty_of_relative [WellFoundedLT J]
@@ -310,16 +329,7 @@ lemma hasLiftingProperty_of_relative [WellFoundedLT J]
       let _ : Nonempty J := hJ
       let _ : OrderBot J := WellFoundedLT.toOrderBot J
       let _ : SuccOrder J := SuccOrder.ofLinearWellFoundedLT J
-      refine ⟨fun {a b} sq ↦ ?_⟩
-      let d := inductionData (a := a) (b := b) (sq := sq.w) hφ hlift hπ
-      let δ := (hφ (⊥ : J)).choose
-      let hδ : HasLiftingProperty δ.corner (π.app (⊥ : J)) :=
-        hlift _ _ (hφ (⊥ : J)).choose_spec (hπ _)
-      obtain ⟨x, _⟩ := d.surjective (initial (a := a) (b := b) (sq := sq.w) hφ hδ)
-      exact CommSq.HasLift.mk'
-        { l := sectionLift x
-          fac_left := sectionLift_fac_left x
-          fac_right := sectionLift_fac_right x }
+      exact hasLiftingProperty_of_relative_nonempty hφ hlift hπ
 
 end LiftOn
 

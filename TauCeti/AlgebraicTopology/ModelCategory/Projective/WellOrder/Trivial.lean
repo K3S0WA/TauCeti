@@ -72,7 +72,8 @@ lemma relative_trivialCofibration_of_relative_of_levelwise {S T : J ⥤ C} {φ :
       have hrel : Relative (trivialCofibrations C) (restrictionMap φ t) := by
         intro k
         obtain ⟨dk, hdk⟩ := ih k.val k.property
-        exact ⟨dk.reindexInitialSeg ((Set.principalSegIio t : Set.Iio t <i J) : Set.Iio t ≤i J) k, hdk⟩
+        exact ⟨dk.reindexInitialSeg
+          ((Set.principalSegIio t : Set.Iio t <i J) : Set.Iio t ≤i J) k, hdk⟩
       have hL : trivialCofibrations C (colimMap (restrictionMap φ t)) :=
         colimMap_mem_of_relative (trivialCofibrations C) (fibrations C)
           (restrictionMap φ t) hrel
