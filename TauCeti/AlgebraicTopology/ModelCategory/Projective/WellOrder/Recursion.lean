@@ -285,7 +285,7 @@ noncomputable def inductionData [SuccOrder J]
 
 /-- A relative-latching map has the left lifting property against every levelwise map. -/
 lemma hasLiftingProperty_of_relative [WellFoundedLT J]
-    [HasColimitsOfSize.{w, w} C] [HasPushouts C]
+    [HasColimitsOfSize.{w, w} C]
     (hφ : Relative I φ)
     (hlift : ∀ {A B X' Y' : C} (i : A ⟶ B) (p : X' ⟶ Y'),
       I i → K p → HasLiftingProperty i p)
