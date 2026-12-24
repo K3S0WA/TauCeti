@@ -153,37 +153,31 @@ noncomputable abbrev rightProperTargetMap
       Category.comp_id] using τ.naturality WalkingCospan.Hom.inl)
     (by simp [rightProperIntermediateCospan])
 
-@[simp]
 lemma rightProperSourceMap_app_one
     {S : CommutativeSquare C} {F : WalkingCospan ⥤ C} (τ : cospan S ⟶ F) :
     (rightProperSourceMap τ).app WalkingCospan.one = τ.app WalkingCospan.one := by
   with_unfolding_all rfl
 
-@[simp]
 lemma rightProperSourceMap_app_left
     {S : CommutativeSquare C} {F : WalkingCospan ⥤ C} (τ : cospan S ⟶ F) :
     (rightProperSourceMap τ).app WalkingCospan.left = 𝟙 _ := by
   with_unfolding_all rfl
 
-@[simp]
 lemma rightProperSourceMap_app_right
     {S : CommutativeSquare C} {F : WalkingCospan ⥤ C} (τ : cospan S ⟶ F) :
     (rightProperSourceMap τ).app WalkingCospan.right = τ.app WalkingCospan.right := by
   with_unfolding_all rfl
 
-@[simp]
 lemma rightProperTargetMap_app_one
     {S : CommutativeSquare C} {F : WalkingCospan ⥤ C} (τ : cospan S ⟶ F) :
     (rightProperTargetMap τ).app WalkingCospan.one = 𝟙 _ := by
   with_unfolding_all rfl
 
-@[simp]
 lemma rightProperTargetMap_app_left
     {S : CommutativeSquare C} {F : WalkingCospan ⥤ C} (τ : cospan S ⟶ F) :
     (rightProperTargetMap τ).app WalkingCospan.left = τ.app WalkingCospan.left := by
   with_unfolding_all rfl
 
-@[simp]
 lemma rightProperTargetMap_app_right
     {S : CommutativeSquare C} {F : WalkingCospan ⥤ C} (τ : cospan S ⟶ F) :
     (rightProperTargetMap τ).app WalkingCospan.right = 𝟙 _ := by
