@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.ObjectProperty.CardinalInd
 public import TauCeti.CategoryTheory.Presentable.EquifierPresentable
 
+import TauCeti.CategoryTheory.Presentable.OrdinalChains
+import Mathlib.CategoryTheory.Presentable.Uniformization
 /-!
 # Accessibility of equifiers
 
@@ -45,9 +47,10 @@ namespace CategoryTheory.EquifierAccessible
 
 open CategoryTheory Limits
 
-universe w
+universe w v₁ v₂ u₁ u₂
 
-variable {K L : Type*} [Category* K] [Category* L] {F G : K ⥤ L}
+variable {K : Type u₁} {L : Type u₂} [Category.{v₁} K] [Category.{v₂} L]
+  {F G : K ⥤ L}
 
 private lemma closedUnderCardinalFilteredColimits (κ : Cardinal.{w}) [Fact κ.IsRegular]
     (φ ψ : F ⟶ G) [F.IsCardinalAccessible κ] :
@@ -121,5 +124,86 @@ theorem isCardinalPresentable_equifier_iff (κ lam : Cardinal.{w}) [Fact κ.IsRe
   rw [equifier_eq_cardinalInd κ lam hlam₀ hlamκ φ ψ]
   intro X
   exact ObjectProperty.isCardinalPresentable_cardinalInd_iff inf_le_right X
+
+/-- **AccessibleLimits §6.1.1**: the equifier of accessible natural transformations is
+accessible, with no cardinal parameters in its conclusion. -/
+theorem isAccessibleCategory_equifier (φ ψ : F ⟶ G)
+    [IsAccessibleCategory.{w} K] [IsAccessibleCategory.{w} L]
+    [F.IsAccessible.{w}] [G.IsAccessible.{w}] :
+    IsAccessibleCategory.{w} (equifier φ ψ).FullSubcategory := by
+  let H : Bool → K ⥤ L := fun b => if b then G else F
+  let _ : ∀ b, (H b).IsAccessible.{w} := fun b => by
+    cases b
+    · change F.IsAccessible.{w}
+      infer_instance
+    · change G.IsAccessible.{w}
+      infer_instance
+  obtain ⟨κ₀, _, hK₀, hL₀, hF₀, hP₀⟩ :=
+    IsCardinalAccessibleCategory.uniformization_of_small H
+  let _ : IsCardinalAccessibleCategory K κ₀ := hK₀
+  let _ : IsCardinalAccessibleCategory L κ₀ := hL₀
+  let _ : F.IsCardinalAccessible κ₀ := hF₀ false
+  let _ : G.IsCardinalAccessible κ₀ := hF₀ true
+  let _ : F.PreservesCardinalPresentable κ₀ := hP₀ false
+  let _ : HasColimitsOfShape κ₀.ord.ToType K :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      κ₀ κ₀ le_rfl).1 K
+  let _ : HasColimitsOfShape κ₀.ord.ToType L :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₂, v₁, w, u₂, u₁, w}
+      κ₀ κ₀ le_rfl).1 L
+  let _ : PreservesColimitsOfShape κ₀.ord.ToType F :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      κ₀ κ₀ le_rfl).2 F).2
+  let _ : PreservesColimitsOfShape κ₀.ord.ToType G :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      κ₀ κ₀ le_rfl).2 G).2
+  obtain ⟨κ, _, hκ₀κ, -⟩ := Cardinal.SharplyLT.exists_of_pair κ₀ κ₀
+  let _ : IsCardinalAccessibleCategory K κ := hκ₀κ.isCardinalAccessibleCategory K
+  let _ : IsCardinalAccessibleCategory L κ := hκ₀κ.isCardinalAccessibleCategory L
+  let _ : F.IsCardinalAccessible κ := Functor.isCardinalAccessible_of_le F hκ₀κ.le
+  let _ : G.IsCardinalAccessible κ := Functor.isCardinalAccessible_of_le G hκ₀κ.le
+  let _ : F.PreservesCardinalPresentable κ :=
+    IsCardinalAccessibleCategory.uniformization_aux F hκ₀κ (fun X hX =>
+      isCardinalPresentable_monotone _ hκ₀κ.le _
+        (Functor.le_inverseImage_isCardinalPresentable F κ₀ X hX))
+  exact ⟨κ, inferInstance, isCardinalAccessibleCategory_equifier κ κ₀
+    (Cardinal.IsRegular.aleph0_le (Fact.out : κ₀.IsRegular)) hκ₀κ.lt φ ψ⟩
+
+/-- The inclusion of an equifier of accessible natural transformations is accessible. -/
+theorem equifier_ι_isAccessible (φ ψ : F ⟶ G)
+    [IsAccessibleCategory.{w} K] [IsAccessibleCategory.{w} L]
+    [F.IsAccessible.{w}] [G.IsAccessible.{w}] :
+    (equifier φ ψ).ι.IsAccessible.{w} := by
+  let H : Bool → K ⥤ L := fun b => if b then G else F
+  let _ : ∀ b, (H b).IsAccessible.{w} := fun b => by
+    cases b
+    · change F.IsAccessible.{w}
+      infer_instance
+    · change G.IsAccessible.{w}
+      infer_instance
+  obtain ⟨κ₀, _, hK₀, hL₀, hF₀, -⟩ :=
+    IsCardinalAccessibleCategory.uniformization_of_small H
+  let _ : IsCardinalAccessibleCategory K κ₀ := hK₀
+  let _ : IsCardinalAccessibleCategory L κ₀ := hL₀
+  let _ : F.IsCardinalAccessible κ₀ := hF₀ false
+  let _ : G.IsCardinalAccessible κ₀ := hF₀ true
+  let _ : HasColimitsOfShape κ₀.ord.ToType K :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      κ₀ κ₀ le_rfl).1 K
+  let _ : HasColimitsOfShape κ₀.ord.ToType L :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₂, v₁, w, u₂, u₁, w}
+      κ₀ κ₀ le_rfl).1 L
+  let _ : PreservesColimitsOfShape κ₀.ord.ToType F :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      κ₀ κ₀ le_rfl).2 F).2
+  let _ : PreservesColimitsOfShape κ₀.ord.ToType G :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      κ₀ κ₀ le_rfl).2 G).2
+  obtain ⟨κ, _, hκ₀κ, -⟩ := Cardinal.SharplyLT.exists_of_pair κ₀ κ₀
+  let _ : IsCardinalAccessibleCategory K κ := hκ₀κ.isCardinalAccessibleCategory K
+  let _ : IsCardinalAccessibleCategory L κ := hκ₀κ.isCardinalAccessibleCategory L
+  let _ : F.IsCardinalAccessible κ := Functor.isCardinalAccessible_of_le F hκ₀κ.le
+  let _ : G.IsCardinalAccessible κ := Functor.isCardinalAccessible_of_le G hκ₀κ.le
+  exact Functor.isAccessible_of_isCardinalAccessible (equifier φ ψ).ι κ
 
 end CategoryTheory.EquifierAccessible

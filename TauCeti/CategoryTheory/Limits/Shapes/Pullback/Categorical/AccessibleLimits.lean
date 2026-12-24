@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.Inserter.AccessibleLimits
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
 public import TauCeti.CategoryTheory.Products.Basic
 
+import TauCeti.CategoryTheory.Presentable.OrdinalChains
+import Mathlib.CategoryTheory.Presentable.Uniformization
 /-!
 # Accessible categorical pullbacks
 
@@ -737,5 +739,152 @@ theorem π₂_preservesCardinalPresentable (κ lam : Cardinal.{w}) [Fact κ.IsRe
     (CategoricalPullback.π₂ F G).PreservesCardinalPresentable κ where
   le_inverseImage_isCardinalPresentable X hX :=
     ((isCardinalPresentable_categoricalPullback_iff F G κ lam hlam₀ hlamκ X).1 hX).2
+
+/-- **AccessibleLimits §6.1.1**: the actual categorical pullback, or pseudopullback,
+of accessible functors between accessible categories is accessible. -/
+theorem isAccessibleCategory_categoricalPullback
+    [IsAccessibleCategory.{w} A] [IsAccessibleCategory.{w} B]
+    [IsAccessibleCategory.{w} C] [F.IsAccessible.{w}] [G.IsAccessible.{w}] :
+    IsAccessibleCategory.{w} (CategoricalPullback F G) := by
+  obtain ⟨μF, _, hAF, hBF, hF, hPF⟩ :=
+    IsCardinalAccessibleCategory.uniformization_of_small (fun _ : Fin 1 => F)
+  obtain ⟨μG, _, hCG, hBG, hG, hPG⟩ :=
+    IsCardinalAccessibleCategory.uniformization_of_small (fun _ : Fin 1 => G)
+  have := hAF; have := hBF; have := hCG; have := hBG
+  have := hF 0; have := hG 0; have := hPF 0; have := hPG 0
+  obtain ⟨lam, _, hFlam, hGlam⟩ := Cardinal.SharplyLT.exists_of_pair μF μG
+  have := hFlam.isCardinalAccessibleCategory A
+  have := hFlam.isCardinalAccessibleCategory B
+  have := hGlam.isCardinalAccessibleCategory C
+  have := Functor.isCardinalAccessible_of_le F hFlam.le
+  have := Functor.isCardinalAccessible_of_le G hGlam.le
+  let _ : HasColimitsOfShape lam.ord.ToType A :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      lam lam le_rfl).1 A
+  let _ : HasColimitsOfShape lam.ord.ToType B :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₂, v₁, w, u₂, u₁, w}
+      lam lam le_rfl).1 B
+  let _ : HasColimitsOfShape lam.ord.ToType C :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₃, v₂, w, u₃, u₂, w}
+      lam lam le_rfl).1 C
+  let _ : PreservesColimitsOfShape lam.ord.ToType F :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      lam lam le_rfl).2 F).2
+  let _ : PreservesColimitsOfShape lam.ord.ToType G :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₃, v₂, w, u₃, u₂, w}
+      lam lam le_rfl).2 G).2
+  obtain ⟨κ, _, hlamκ, -⟩ := Cardinal.SharplyLT.exists_of_pair lam lam
+  let hFκ := hFlam.trans hlamκ; let hGκ := hGlam.trans hlamκ
+  have := hFκ.isCardinalAccessibleCategory A; have := hFκ.isCardinalAccessibleCategory B
+  have := hGκ.isCardinalAccessibleCategory C; have := Functor.isCardinalAccessible_of_le F hFκ.le
+  have := Functor.isCardinalAccessible_of_le G hGκ.le
+  let _ : F.PreservesCardinalPresentable κ :=
+    IsCardinalAccessibleCategory.uniformization_aux F hFκ (fun X hX =>
+      isCardinalPresentable_monotone _ hFκ.le _
+        (Functor.le_inverseImage_isCardinalPresentable F μF X hX))
+  let _ : G.PreservesCardinalPresentable κ :=
+    IsCardinalAccessibleCategory.uniformization_aux G hGκ (fun X hX =>
+      isCardinalPresentable_monotone _ hGκ.le _
+        (Functor.le_inverseImage_isCardinalPresentable G μG X hX))
+  exact ⟨κ, inferInstance, isCardinalAccessibleCategory_categoricalPullback F G κ lam
+    (Cardinal.IsRegular.aleph0_le (Fact.out : lam.IsRegular)) hlamκ.lt⟩
+
+/-- The first projection of the categorical pullback is accessible. -/
+theorem π₁_isAccessible
+    [IsAccessibleCategory.{w} A] [IsAccessibleCategory.{w} B]
+    [IsAccessibleCategory.{w} C] [F.IsAccessible.{w}] [G.IsAccessible.{w}] :
+    (CategoricalPullback.π₁ F G).IsAccessible.{w} := by
+  obtain ⟨μF, _, hAF, hBF, hF, hPF⟩ :=
+    IsCardinalAccessibleCategory.uniformization_of_small (fun _ : Fin 1 => F)
+  obtain ⟨μG, _, hCG, hBG, hG, hPG⟩ :=
+    IsCardinalAccessibleCategory.uniformization_of_small (fun _ : Fin 1 => G)
+  have := hAF; have := hBF; have := hCG; have := hBG
+  have := hF 0; have := hG 0; have := hPF 0; have := hPG 0
+  obtain ⟨lam, _, hFlam, hGlam⟩ := Cardinal.SharplyLT.exists_of_pair μF μG
+  have := hFlam.isCardinalAccessibleCategory A
+  have := hFlam.isCardinalAccessibleCategory B
+  have := hGlam.isCardinalAccessibleCategory C
+  have := Functor.isCardinalAccessible_of_le F hFlam.le
+  have := Functor.isCardinalAccessible_of_le G hGlam.le
+  let _ : HasColimitsOfShape lam.ord.ToType A :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      lam lam le_rfl).1 A
+  let _ : HasColimitsOfShape lam.ord.ToType B :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₂, v₁, w, u₂, u₁, w}
+      lam lam le_rfl).1 B
+  let _ : HasColimitsOfShape lam.ord.ToType C :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₃, v₂, w, u₃, u₂, w}
+      lam lam le_rfl).1 C
+  let _ : PreservesColimitsOfShape lam.ord.ToType F :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      lam lam le_rfl).2 F).2
+  let _ : PreservesColimitsOfShape lam.ord.ToType G :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₃, v₂, w, u₃, u₂, w}
+      lam lam le_rfl).2 G).2
+  obtain ⟨κ, _, hlamκ, -⟩ := Cardinal.SharplyLT.exists_of_pair lam lam
+  let hFκ := hFlam.trans hlamκ; let hGκ := hGlam.trans hlamκ
+  have := hFκ.isCardinalAccessibleCategory A; have := hFκ.isCardinalAccessibleCategory B
+  have := hGκ.isCardinalAccessibleCategory C; have := Functor.isCardinalAccessible_of_le F hFκ.le
+  have := Functor.isCardinalAccessible_of_le G hGκ.le
+  let _ : F.PreservesCardinalPresentable κ :=
+    IsCardinalAccessibleCategory.uniformization_aux F hFκ (fun X hX =>
+      isCardinalPresentable_monotone _ hFκ.le _
+        (Functor.le_inverseImage_isCardinalPresentable F μF X hX))
+  let _ : G.PreservesCardinalPresentable κ :=
+    IsCardinalAccessibleCategory.uniformization_aux G hGκ (fun X hX =>
+      isCardinalPresentable_monotone _ hGκ.le _
+        (Functor.le_inverseImage_isCardinalPresentable G μG X hX))
+  let _ := π₁_isCardinalAccessible F G κ lam
+    (Cardinal.IsRegular.aleph0_le (Fact.out : lam.IsRegular)) hlamκ.lt
+  exact Functor.isAccessible_of_isCardinalAccessible (CategoricalPullback.π₁ F G) κ
+
+/-- The second projection of the categorical pullback is accessible. -/
+theorem π₂_isAccessible
+    [IsAccessibleCategory.{w} A] [IsAccessibleCategory.{w} B]
+    [IsAccessibleCategory.{w} C] [F.IsAccessible.{w}] [G.IsAccessible.{w}] :
+    (CategoricalPullback.π₂ F G).IsAccessible.{w} := by
+  obtain ⟨μF, _, hAF, hBF, hF, hPF⟩ :=
+    IsCardinalAccessibleCategory.uniformization_of_small (fun _ : Fin 1 => F)
+  obtain ⟨μG, _, hCG, hBG, hG, hPG⟩ :=
+    IsCardinalAccessibleCategory.uniformization_of_small (fun _ : Fin 1 => G)
+  have := hAF; have := hBF; have := hCG; have := hBG
+  have := hF 0; have := hG 0; have := hPF 0; have := hPG 0
+  obtain ⟨lam, _, hFlam, hGlam⟩ := Cardinal.SharplyLT.exists_of_pair μF μG
+  have := hFlam.isCardinalAccessibleCategory A
+  have := hFlam.isCardinalAccessibleCategory B
+  have := hGlam.isCardinalAccessibleCategory C
+  have := Functor.isCardinalAccessible_of_le F hFlam.le
+  have := Functor.isCardinalAccessible_of_le G hGlam.le
+  let _ : HasColimitsOfShape lam.ord.ToType A :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      lam lam le_rfl).1 A
+  let _ : HasColimitsOfShape lam.ord.ToType B :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₂, v₁, w, u₂, u₁, w}
+      lam lam le_rfl).1 B
+  let _ : HasColimitsOfShape lam.ord.ToType C :=
+    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₃, v₂, w, u₃, u₂, w}
+      lam lam le_rfl).1 C
+  let _ : PreservesColimitsOfShape lam.ord.ToType F :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
+      lam lam le_rfl).2 F).2
+  let _ : PreservesColimitsOfShape lam.ord.ToType G :=
+    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₃, v₂, w, u₃, u₂, w}
+      lam lam le_rfl).2 G).2
+  obtain ⟨κ, _, hlamκ, -⟩ := Cardinal.SharplyLT.exists_of_pair lam lam
+  let hFκ := hFlam.trans hlamκ; let hGκ := hGlam.trans hlamκ
+  have := hFκ.isCardinalAccessibleCategory A; have := hFκ.isCardinalAccessibleCategory B
+  have := hGκ.isCardinalAccessibleCategory C; have := Functor.isCardinalAccessible_of_le F hFκ.le
+  have := Functor.isCardinalAccessible_of_le G hGκ.le
+  let _ : F.PreservesCardinalPresentable κ :=
+    IsCardinalAccessibleCategory.uniformization_aux F hFκ (fun X hX =>
+      isCardinalPresentable_monotone _ hFκ.le _
+        (Functor.le_inverseImage_isCardinalPresentable F μF X hX))
+  let _ : G.PreservesCardinalPresentable κ :=
+    IsCardinalAccessibleCategory.uniformization_aux G hGκ (fun X hX =>
+      isCardinalPresentable_monotone _ hGκ.le _
+        (Functor.le_inverseImage_isCardinalPresentable G μG X hX))
+  let _ := π₂_isCardinalAccessible F G κ lam
+    (Cardinal.IsRegular.aleph0_le (Fact.out : lam.IsRegular)) hlamκ.lt
+  exact Functor.isAccessible_of_isCardinalAccessible (CategoricalPullback.π₂ F G) κ
 
 end CategoryTheory.CategoricalPullbackAccessible
