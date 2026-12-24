@@ -7065,3 +7065,19 @@ paths. Direction A is direct opposite transport; B is an independent homotopy-li
 construction. Both must include the actual rectangle law, levelwise comparison and induced
 `lim.map` conclusion. No second run was allocated while `smy18c875` is active. Reminder `r1492213`
 remains scheduled.
+
+## MC §3.2.7 preflight backup refresh — 2026-12-24T08:42:02Z
+
+Committed the preflight and public-ref reconciliation as
+`d6c89dc4523fb01fb51033bade594bc2a86031bc`. Refreshed the safety bundle against newly fetched
+upstream `f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92` and the current 130 fork refs. The external
+collection's **110** `backup/*` refs now cover most local heads exactly, so the new bundle emits
+**3 refs** (`programme` at `d6c89dc452` and two detached safety heads) with **15 prerequisites**,
+plus two upstream-only positive refs. This replaces the 67-ref pre-collection bundle without losing
+coverage: an independent enumeration of all **122** local branch heads found each in the bundle,
+exactly on the fork, or already an ancestor of upstream main; uncovered heads = **0**. The installed
+bundle passes `git bundle verify`, is **6,528,483 bytes**, and has SHA-256
+`06b26c2f315518637080c9aee2710750d3b630a63d4499e590124cd3cbc1002c`. Receipt/manifest:
+`checks/mc-3.2.7-preflight-backup-refresh.log` and `backup/tauceti-unpushed.txt`. Disk remains
+**27 GiB free**. No push was attempted for this documentation-only milestone and no new prover run
+was started; `smy18c875` remains active. Reminder `r1492213` is being renewed for two hours.
