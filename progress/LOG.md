@@ -7449,3 +7449,20 @@ straightening simplices and is unrelated. #7256 covers §3.3.4. Prepared
 `checks/next-mc-3.3.4/PREFLIGHT.md`, `canonical-excerpt.md`, `AUDIT.md` and raw API files. Direction
 A uses opposite-category transport; B uses direct derived-limit/injective-cospan resolution. No run
 has been started yet in this record section.
+
+## MC §3.3.4 launched — 2026-12-24T18:07:27Z
+
+Ultramath `smy1vhj7g` started on exact base `9633cdbbf592b5d0ab21016b6618a5337a8fd7f9` with two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+Direction A uses `verify-left-proper-pushout` on `pr/fibrant-pullback` for opposite-category
+transport; Direction B reuses `verify-left-proper-pushout-alt` on `al/fibrant-pullback` for direct
+derived-limit/injective-cospan resolution. Both must prove the fibrant-pullback weak equivalence and
+actual homotopy-cartesian square, and the right-proper actual-square result in both fibration-leg
+orientations, without §3.3.5. The task requires early vertical slices, ordinary-import consumers,
+exact checks and the recurring mistake rules.
+
+The accepted §3.3.3 worktrees were reused sequentially only after both heads were included in the
+verified bundle; old branches and sources remain preserved. The exact-target PR search returned
+zero; #59123 is unrelated and #7256 covers the target. No new source checkout, setup or full
+verifier was used. Allocation disk reading: **16 GiB free**. No accidental default allocations were
+made. Refresh the launch backup and keep the two-hour reminder active.
