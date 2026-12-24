@@ -774,11 +774,9 @@ theorem isAccessibleCategory_categoricalPullback
     ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₃, v₂, w, u₃, u₂, w}
       lam lam le_rfl).2 G).2
   obtain ⟨κ, _, hlamκ, -⟩ := Cardinal.SharplyLT.exists_of_pair lam lam
-  let hFκ := hFlam.trans hlamκ
-  let hGκ := hGlam.trans hlamκ
+  let hFκ := hFlam.trans hlamκ; let hGκ := hGlam.trans hlamκ
   have := hFκ.isCardinalAccessibleCategory A; have := hFκ.isCardinalAccessibleCategory B
-  have := hGκ.isCardinalAccessibleCategory C
-  have := Functor.isCardinalAccessible_of_le F hFκ.le
+  have := hGκ.isCardinalAccessibleCategory C; have := Functor.isCardinalAccessible_of_le F hFκ.le
   have := Functor.isCardinalAccessible_of_le G hGκ.le
   let _ : F.PreservesCardinalPresentable κ :=
     IsCardinalAccessibleCategory.uniformization_aux F hFκ (fun X hX =>
@@ -824,11 +822,9 @@ theorem π₁_isAccessible
     ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₃, v₂, w, u₃, u₂, w}
       lam lam le_rfl).2 G).2
   obtain ⟨κ, _, hlamκ, -⟩ := Cardinal.SharplyLT.exists_of_pair lam lam
-  let hFκ := hFlam.trans hlamκ
-  let hGκ := hGlam.trans hlamκ
+  let hFκ := hFlam.trans hlamκ; let hGκ := hGlam.trans hlamκ
   have := hFκ.isCardinalAccessibleCategory A; have := hFκ.isCardinalAccessibleCategory B
-  have := hGκ.isCardinalAccessibleCategory C
-  have := Functor.isCardinalAccessible_of_le F hFκ.le
+  have := hGκ.isCardinalAccessibleCategory C; have := Functor.isCardinalAccessible_of_le F hFκ.le
   have := Functor.isCardinalAccessible_of_le G hGκ.le
   let _ : F.PreservesCardinalPresentable κ :=
     IsCardinalAccessibleCategory.uniformization_aux F hFκ (fun X hX =>
@@ -875,11 +871,9 @@ theorem π₂_isAccessible
     ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₃, v₂, w, u₃, u₂, w}
       lam lam le_rfl).2 G).2
   obtain ⟨κ, _, hlamκ, -⟩ := Cardinal.SharplyLT.exists_of_pair lam lam
-  let hFκ := hFlam.trans hlamκ
-  let hGκ := hGlam.trans hlamκ
+  let hFκ := hFlam.trans hlamκ; let hGκ := hGlam.trans hlamκ
   have := hFκ.isCardinalAccessibleCategory A; have := hFκ.isCardinalAccessibleCategory B
-  have := hGκ.isCardinalAccessibleCategory C
-  have := Functor.isCardinalAccessible_of_le F hFκ.le
+  have := hGκ.isCardinalAccessibleCategory C; have := Functor.isCardinalAccessible_of_le F hFκ.le
   have := Functor.isCardinalAccessible_of_le G hGκ.le
   let _ : F.PreservesCardinalPresentable κ :=
     IsCardinalAccessibleCategory.uniformization_aux F hFκ (fun X hX =>
