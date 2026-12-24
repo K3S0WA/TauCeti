@@ -1,0 +1,8 @@
+2026-12-24T08:39:30Z
+5e244262d4b844e9bae2b2cd71868cb7226209eb	refs/heads/backup/al/transfinite-projective
+71c2c0f42e5d70eefa719cc9f4b0a3cd31edc818	refs/heads/backup/pr/accessibility-completeness-r2
+092c800f3e86dc75270573bdb4466cf9a208efaf	refs/heads/backup/pr/bifibrant-derivability-r2
+5e244262d4b844e9bae2b2cd71868cb7226209eb	refs/heads/backup/pr/transfinite-projective
+10c4785e98c6b1c07fc1c665088b933ff828badf	refs/heads/backup/programme
+092c800f3e86dc75270573bdb4466cf9a208efaf	refs/heads/pr/bifibrant-derivability-r2
+c70e5c16b6c81faefde35dba3325015a8aaf8a3b	refs/heads/programme

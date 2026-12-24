@@ -432,3 +432,22 @@ push attempts timed out and direct public ref reads confirm that neither branch 
   `service_error: github_unavailable: the platform's git did not finish in time`; direct
   `git ls-remote --heads omm pr/bifibrant-derivability-r2` returned no branch. Not published,
   not opened as a PR, and not altered after listing.
+
+
+## Public-ref reconciliation — 2026-12-24T08:39:30Z
+
+The entries above record the failed push attempts as observed on 2026-12-23. A later direct
+`git ls-remote --heads omm` check, preserved in
+[the reconciliation log](checks/publication-reconciliation-20261224.txt), now shows:
+
+- `pr/bifibrant-derivability-r2` at its listed exact head
+  `092c800f3e86dc75270573bdb4466cf9a208efaf`; no PR was opened by this coordinator.
+- `backup/pr/bifibrant-derivability-r2` at the same head and
+  `backup/pr/accessibility-completeness-r2` at `71c2c0f42e5d70eefa719cc9f4b0a3cd31edc818`.
+- No ordinary `pr/accessibility-completeness-r2` ref. Its candidate remains locally preserved and
+  backup-published only, not ordinarily branch-published.
+- `backup/programme` at `10c4785e98c6b1c07fc1c665088b933ff828badf`, while ordinary `programme`
+  remains `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+
+These observations do not alter either exact-head local receipt and do not claim upstream CI or
+review. No new push, PR, issue or comment was made during this reconciliation.

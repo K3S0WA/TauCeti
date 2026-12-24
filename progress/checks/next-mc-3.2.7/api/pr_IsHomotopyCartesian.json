@@ -1,0 +1,106 @@
+{
+  "total_count": 1,
+  "incomplete_results": false,
+  "items": [
+    {
+      "url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/67129",
+      "repository_url": "https://api.github.com/repos/TauCetiProject/TauCeti",
+      "labels_url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/67129/labels{/name}",
+      "comments_url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/67129/comments",
+      "events_url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/67129/events",
+      "html_url": "https://github.com/TauCetiProject/TauCeti/pull/67129",
+      "id": 7205090424,
+      "node_id": "PR_kwDOSup8rs8AAAABZTYq6w",
+      "number": 67129,
+      "title": "feat: prove π-finiteness of homotopy fibers and the diagonal bound",
+      "user": {
+        "login": "heartmann",
+        "id": 15056375,
+        "node_id": "MDQ6VXNlcjE1MDU2Mzc1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/15056375?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/heartmann",
+        "html_url": "https://github.com/heartmann",
+        "followers_url": "https://api.github.com/users/heartmann/followers",
+        "following_url": "https://api.github.com/users/heartmann/following{/other_user}",
+        "gists_url": "https://api.github.com/users/heartmann/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/heartmann/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/heartmann/subscriptions",
+        "organizations_url": "https://api.github.com/users/heartmann/orgs",
+        "repos_url": "https://api.github.com/users/heartmann/repos",
+        "events_url": "https://api.github.com/users/heartmann/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/heartmann/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 11599564567,
+          "node_id": "LA_kwDOSup8rs8AAAACs2NPFw",
+          "url": "https://api.github.com/repos/TauCetiProject/TauCeti/labels/awaiting-CI",
+          "name": "awaiting-CI",
+          "color": "fbca04",
+          "default": false,
+          "description": "CI has not yet reported on the latest commit",
+          "archived_at": null,
+          "archived_by": null
+        },
+        {
+          "id": 13343425098,
+          "node_id": "LA_kwDOSup8rs8AAAADG1SCSg",
+          "url": "https://api.github.com/repos/TauCetiProject/TauCeti/labels/roadmap/ChromaticHomotopyTheory",
+          "name": "roadmap/ChromaticHomotopyTheory",
+          "color": "1d76db",
+          "default": false,
+          "description": "PR declares the ChromaticHomotopyTheory roadmap as its primary association",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 3,
+      "created_at": "2026-12-23T03:46:29Z",
+      "updated_at": "2026-12-24T06:28:05Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "CONTRIBUTOR",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "active_lock_reason": null,
+      "draft": false,
+      "pull_request": {
+        "url": "https://api.github.com/repos/TauCetiProject/TauCeti/pulls/67129",
+        "html_url": "https://github.com/TauCetiProject/TauCeti/pull/67129",
+        "diff_url": "https://github.com/TauCetiProject/TauCeti/pull/67129.diff",
+        "patch_url": "https://github.com/TauCetiProject/TauCeti/pull/67129.patch",
+        "merged_at": null
+      },
+      "body": "This PR proves that the homotopy diagonal of an m-finite map is (m − 1)-finite. It supplies the finiteness step in the induction defining the Hopkins–Lurie norm in [ChromaticHomotopyTheory/README.md §4.2, Higher semiadditivity of chromatic local categories](https://github.com/TauCetiProject/TauCetiRoadmap/blob/1b31cc686ac74de9080100ef63d7c5dc11e67ab0/ChromaticHomotopyTheory/README.md#42-higher-semiadditivity-of-chromatic-local-categories). The induction needs the diagonal into the homotopy self-pullback at the preceding level, with weak homotopy equivalences at level −2.\n\nRoadmap: ChromaticHomotopyTheory\n\n<!--tauceti-target:v1 {\"focus\":\"ChromaticHomotopyTheory\",\"id\":\"pi-finite-homotopy-fibers\"}-->\n\nUse cubical homotopy groups to define m-finite and π-finite spaces and mapping-path fibers to define the corresponding maps. A π-finite map can have different bounds on different components of its target. Over a π-finite base, its source is π-finite exactly when all its homotopy fibers are. This also gives the finiteness of the fibers of maps between π-finite spaces needed in §4.4 for the maps to Postnikov sections.\n\nThe Serre fibration argument uses path lifting and the boundary orbit on components, including for disconnected spaces. The homotopy fiber of a composite is a homotopy pullback, so the bound for the fiber of a map between finite levels gives a bound for the first factor. Apply this to the diagonal followed by the second projection. The same argument gives closure under composition, and the homotopy-cartesian square criterion gives base change.\n\nThe finiteness conventions follow Carmeli, Schlank and Yanovski, *Ambidexterity in Chromatic Homotopy Theory*, §3.1. The proofs reuse Tau Ceti's exact sequence of a Serre fibration and homotopy pullback comparisons. No Mathlib code was vendored.\n\nThe remaining work in §4.2 includes the coherent Kan extension comparisons, the norm and cardinality construction, and the semiadditivity and chromatic equivalence theorems.\n\nQuality pass:\n- Q1 Mathlib duplicates: checked — searched Mathlib for component and homotopy group finiteness, mapping-path fibre comparisons, pullbacks and diagonal bounds. Reused `Set.Finite.of_finite_fibers`, `MonoidHom.finite_iff_finite_ker_range` and `Homeomorph.subtype` and found no duplicate.\n- Q2 Tau Ceti duplicates, on main and in open PRs: changed — searched main and open PRs for π-finiteness, Serre fibration finiteness, exact sequences, component preimages, projection fibres and the composite homotopy pullback square. Reused `PathComponentBasepoints.mk_apply_point_mk`, `exists_joined_of_joined`, `projFiberHomeomorphPath` and `map_ofFiber`.\n- Q3 Hypotheses: declined — not run\n- Q4 Section variables: declined — not run\n- Q5 Proofs of at most 50 lines: changed — shared the component and positive-degree finiteness arguments and factored the comparison with path spaces out of `isHomotopyCartesian_proj_comp`. All proofs are under 50 lines.\n\n🤖 Prepared with Codex\n\n\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/67129/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/TauCetiProject/TauCeti/issues/67129/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "score": 1.0
+    }
+  ],
+  "search_type": "lexical"
+}

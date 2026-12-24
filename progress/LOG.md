@@ -7035,3 +7035,33 @@ not a finite-only or gluing-only result. Preflight: `checks/next-mc-3.2.6/PREFLI
 MISTAKES.md entry 294 records 148 accidental default allocations, all stopped unused before the
 correct launch. Records and a safety-bundle refresh follow. Reminder `r1492213` replaces
 `r1486778` and remains active.
+
+## 08:00 backup collection and MC §3.2.7 preflight — 2026-12-24T08:39:30Z
+
+The handoff state was re-read without rebuilding either completed r2 candidate. Their archived
+receipts remain `71c2c0f42e5d-20261223T092322-_30rr0lq` and
+`092c800f3e86-20261223T093911-u08unbds`, both ALL LOCAL CHECKS PASS on their exact heads. The
+07:19 safety bundle still passes `git bundle verify`: **67 refs**, SHA-256
+`a9ebc012767ade934241931552ef822ab88eec9e1d6446ef8e525de6aad65a4f`.
+
+Direct `git ls-remote` reconciliation after the external 08:00 collection
+(`checks/publication-reconciliation-20261224.txt`) shows `backup/programme` at local head
+`10c4785e98c6b1c07fc1c665088b933ff828badf` and both r2 heads under `backup/pr/`. The ordinary
+`pr/bifibrant-derivability-r2` ref is now also present at its exact head; the ordinary
+`pr/accessibility-completeness-r2` ref remains absent, and ordinary `programme` remains
+`c70e5c16b6c81faefde35dba3325015a8aaf8a3b`. These are public-ref observations, not a new push
+or PR by this coordinator; backup refs are not treated as ordinary branch publication.
+
+Ultramath `smy18c875` remains active in both directions with no report awaiting verdict. A has a
+compiling canonical latching layer and an LLP/projective-factorization architecture; B has a
+compiling latching layer and a `SuccStruct.ofCocone`/initial-segment recursion design. No source
+was accepted or integrated. Disk is **27 GiB free**, so no full verifier was started.
+
+MC §3.2.7 preflight is now at `checks/next-mc-3.2.7/PREFLIGHT.md`, with canonical excerpt, raw API
+responses and audit. Fresh upstream main is `f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92`; roadmap
+`b3fb53d6c654dd08d86a3be2cecbe418e5661c05` leaves the statement unchanged. Live #7256 explicitly
+covers §3.2.7; exact-target PR search is zero and all three broader hits have zero ModelCategory
+paths. Direction A is direct opposite transport; B is an independent homotopy-limit/fibrant-cospan
+construction. Both must include the actual rectangle law, levelwise comparison and induced
+`lim.map` conclusion. No second run was allocated while `smy18c875` is active. Reminder `r1492213`
+remains scheduled.
