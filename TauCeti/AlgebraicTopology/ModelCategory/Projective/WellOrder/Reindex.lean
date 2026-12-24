@@ -39,7 +39,6 @@ noncomputable abbrev initialSegIioIso (f : K ≤i J) (k : K) : Set.Iio k ≃o Se
     (f.exists_eq_iff_rel.1 b.property)).1
   map_rel_iff' {_a _b} := f.le_iff_le
 
-@[simp]
 lemma restriction_initialSegIioIso_obj (f : K ≤i J) (S : J ⥤ C) (k : K)
     (a : Set.Iio k) :
     (restriction S (f k)).obj ((initialSegIioIso f k).equivalence.functor.obj a) =

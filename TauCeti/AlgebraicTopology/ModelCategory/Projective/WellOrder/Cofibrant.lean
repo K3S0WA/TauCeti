@@ -77,7 +77,7 @@ def initialLatchingData [ModelCategory C] [HasColimitsOfSize.{w, w} C]
 /-- A well-ordered diagram is projectively cofibrant exactly when every canonical latching map
 from the colimit over the strict initial segment is a cofibration. -/
 lemma isCofibrant_wellOrder_iff [ModelCategory C] [HasColimitsOfSize.{w, w} C]
-    [HasPushouts C] (X : J ⥤ C) :
+    (X : J ⥤ C) :
     IsCofibrant X ↔ ∀ t, Cofibration (latchingMap X t) := by
   constructor
   · intro hX t

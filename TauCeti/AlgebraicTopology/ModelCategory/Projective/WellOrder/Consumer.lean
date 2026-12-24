@@ -121,7 +121,7 @@ theorem initialFinTwo_colimMap_identity : WeakEquivalence (colimMap (𝟙 initia
     infer_instance
 
 /-- The recursive cofibration/trivial-fibration factorization on `Fin 2`. -/
-def initialFinTwo_cofibrationFactorization :
+def initialFinTwoCofibrationFactorization :
     MapFactorizationData (Relative (cofibrations ConsumerC))
       ((trivialFibrations ConsumerC).functorCategory (Fin 2)) (𝟙 initialFinTwo) :=
   recursiveFactorizationData (𝟙 initialFinTwo)
@@ -129,14 +129,14 @@ def initialFinTwo_cofibrationFactorization :
 
 /-- The cofibration/trivial-fibration lifting class obtained by recursion. -/
 theorem initialFinTwo_cofibrationLifting :
-    HasLiftingProperty initialFinTwo_cofibrationFactorization.i
-      initialFinTwo_cofibrationFactorization.p :=
-  LiftOn.hasLiftingProperty_of_relative initialFinTwo_cofibrationFactorization.hi
+    HasLiftingProperty initialFinTwoCofibrationFactorization.i
+      initialFinTwoCofibrationFactorization.p :=
+  LiftOn.hasLiftingProperty_of_relative initialFinTwoCofibrationFactorization.hi
     (fun i p hi hp ↦ hasLiftingProperty_of_wfs i p hi hp)
-    initialFinTwo_cofibrationFactorization.hp
+    initialFinTwoCofibrationFactorization.hp
 
 /-- The recursive trivial-cofibration/fibration factorization on `Fin 2`. -/
-def initialFinTwo_trivialCofibrationFactorization :
+def initialFinTwoTrivialCofibrationFactorization :
     MapFactorizationData (Relative (trivialCofibrations ConsumerC))
       ((fibrations ConsumerC).functorCategory (Fin 2)) (𝟙 initialFinTwo) :=
   recursiveFactorizationData (𝟙 initialFinTwo)
@@ -144,11 +144,11 @@ def initialFinTwo_trivialCofibrationFactorization :
 
 /-- The trivial-cofibration/fibration lifting class obtained by recursion. -/
 theorem initialFinTwo_trivialCofibrationLifting :
-    HasLiftingProperty initialFinTwo_trivialCofibrationFactorization.i
-      initialFinTwo_trivialCofibrationFactorization.p :=
-  LiftOn.hasLiftingProperty_of_relative initialFinTwo_trivialCofibrationFactorization.hi
+    HasLiftingProperty initialFinTwoTrivialCofibrationFactorization.i
+      initialFinTwoTrivialCofibrationFactorization.p :=
+  LiftOn.hasLiftingProperty_of_relative initialFinTwoTrivialCofibrationFactorization.hi
     (fun i p hi hp ↦ hasLiftingProperty_of_wfs i p hi hp)
-    initialFinTwo_trivialCofibrationFactorization.hp
+    initialFinTwoTrivialCofibrationFactorization.hp
 
 /-- The empty-order helper factorization, separate from the main `Fin 2` roadmap example. -/
 def emptyOrderFactorization :
