@@ -7254,3 +7254,15 @@ A remains integrated as `dd374a593e`; B is preserved on `al/homotopy-cartesian` 
 All dependent rows were recomputed: §3.3.4 still waits on §3.3.2–§3.3.3; §3.3.5 still waits on
 §3.3.2. The B-result backup refresh precedes the MC §3.3.2 launch, then §3.3.3. No full verifier,
 external CI, push or PR is claimed. A two-hour reminder will remain active.
+
+
+## MC §3.2.7 solved-result backup refresh — 2026-12-24T14:23:58Z
+
+Committed B's acceptance evidence as `c4738db3976284c731ad77b76920ff0362d950ad` and refreshed
+the required solved-result bundle. It passes `git bundle verify`, emits **7 refs** with **15
+prerequisites** and two upstream-only positive refs, is **6,693,799 bytes**, and has SHA-256
+`a9714692725bc9a2ca3844f845db3198e51c8823d715ffb1bccef0ed9116a2d4`. It includes both accepted
+proofs, B `7d2007d330` and A `60eeb5267c`, `programme` at `c4738db397`, and both §3.2.6 WIP
+commits. Verification: `checks/mc-3.2.7-b-backup-refresh.log`; manifest:
+`backup/tauceti-unpushed.txt`. Disk is **23 GiB free**. No full verifier, push or PR was made.
+MC §3.3.2 is launched next, and the two-hour reminder is renewed.
