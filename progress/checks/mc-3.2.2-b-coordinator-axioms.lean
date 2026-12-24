@@ -1,0 +1,49 @@
+import TauCeti.AlgebraicTopology.ModelCategory.HomotopySquareConsumer
+
+#print HomotopicalAlgebra.Projective.squareSpan
+#print HomotopicalAlgebra.Projective.squareCocone
+#print HomotopicalAlgebra.Projective.squareOp
+#print HomotopicalAlgebra.Projective.IsHomotopyCocartesian
+#print HomotopicalAlgebra.Projective.IsHomotopyCartesian
+
+#check @HomotopicalAlgebra.Projective.squareSpan
+#check @HomotopicalAlgebra.Projective.squareCocone
+#check @HomotopicalAlgebra.Projective.IsHomotopyCocartesian
+#check @HomotopicalAlgebra.Projective.IsHomotopyCartesian
+#check @HomotopicalAlgebra.Projective.isHomotopyCartesian_iff_op
+#check @HomotopicalAlgebra.Projective.isHomotopyCartesian_unop_iff
+#check @HomotopicalAlgebra.Projective.IsHomotopyCocartesian.bijective
+#check @HomotopicalAlgebra.Projective.IsHomotopyCocartesian.of_bijective
+#check @HomotopicalAlgebra.Projective.IsHomotopyCocartesian.desc
+#check @HomotopicalAlgebra.Projective.IsHomotopyCocartesian.desc_spec
+#check @HomotopicalAlgebra.Projective.IsHomotopyCartesian.bijective
+#check @HomotopicalAlgebra.Projective.IsHomotopyCartesian.of_bijective
+#check @HomotopicalAlgebra.Projective.IsHomotopyCartesian.lift
+#check @HomotopicalAlgebra.Projective.IsHomotopyCartesian.lift_spec
+#check @HomotopicalAlgebra.Projective.squareIdentity_homotopyColimitMap_injective
+#check @HomotopicalAlgebra.Projective.squareIdentity_homotopyColimitMap_surjective
+#check @HomotopicalAlgebra.Projective.squareIdentity_isHomotopyCocartesian
+#check @HomotopicalAlgebra.Projective.squareIdentity_isHomotopyCartesian
+#check @HomotopicalAlgebra.Projective.HomotopySquareConsumer.identityDesc_spec
+#check @HomotopicalAlgebra.Projective.HomotopySquareConsumer.identityLift_spec
+
+#print axioms HomotopicalAlgebra.Projective.squareSpan
+#print axioms HomotopicalAlgebra.Projective.squareCocone
+#print axioms HomotopicalAlgebra.Projective.IsHomotopyCocartesian
+#print axioms HomotopicalAlgebra.Projective.IsHomotopyCartesian
+#print axioms HomotopicalAlgebra.Projective.isHomotopyCartesian_iff_op
+#print axioms HomotopicalAlgebra.Projective.isHomotopyCartesian_unop_iff
+#print axioms HomotopicalAlgebra.Projective.IsHomotopyCocartesian.bijective
+#print axioms HomotopicalAlgebra.Projective.IsHomotopyCocartesian.of_bijective
+#print axioms HomotopicalAlgebra.Projective.IsHomotopyCocartesian.desc
+#print axioms HomotopicalAlgebra.Projective.IsHomotopyCocartesian.desc_spec
+#print axioms HomotopicalAlgebra.Projective.IsHomotopyCartesian.bijective
+#print axioms HomotopicalAlgebra.Projective.IsHomotopyCartesian.of_bijective
+#print axioms HomotopicalAlgebra.Projective.IsHomotopyCartesian.lift
+#print axioms HomotopicalAlgebra.Projective.IsHomotopyCartesian.lift_spec
+#print axioms HomotopicalAlgebra.Projective.squareIdentity_homotopyColimitMap_injective
+#print axioms HomotopicalAlgebra.Projective.squareIdentity_homotopyColimitMap_surjective
+#print axioms HomotopicalAlgebra.Projective.squareIdentity_isHomotopyCocartesian
+#print axioms HomotopicalAlgebra.Projective.squareIdentity_isHomotopyCartesian
+#print axioms HomotopicalAlgebra.Projective.HomotopySquareConsumer.identityDesc_spec
+#print axioms HomotopicalAlgebra.Projective.HomotopySquareConsumer.identityLift_spec

@@ -1,0 +1,320 @@
+def HomotopicalAlgebra.Projective.squareSpan.{v, u} : {C : Type u} →
+  [inst : CategoryTheory.Category.{v, u} C] →
+    HomotopicalAlgebra.Projective.CommutativeSquare C → CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C :=
+fun {C} [CategoryTheory.Category.{v, u} C] S =>
+  CategoryTheory.Limits.span (CategoryTheory.Arrow.Hom.left (CategoryTheory.Arrow.hom S))
+    (CategoryTheory.Arrow.left S).hom
+def HomotopicalAlgebra.Projective.squareCocone.{v, u} : {C : Type u} →
+  [inst : CategoryTheory.Category.{v, u} C] →
+    (S : HomotopicalAlgebra.Projective.CommutativeSquare C) →
+      CategoryTheory.Limits.Cocone (HomotopicalAlgebra.Projective.squareSpan S) :=
+fun {C} [CategoryTheory.Category.{v, u} C] S =>
+  CategoryTheory.Limits.PushoutCocone.mk (CategoryTheory.Arrow.right S).hom
+    (CategoryTheory.Arrow.Hom.right (CategoryTheory.Arrow.hom S)) ⋯
+def HomotopicalAlgebra.Projective.squareOp.{v, u} : {C : Type u} →
+  [inst : CategoryTheory.Category.{v, u} C] →
+    HomotopicalAlgebra.Projective.CommutativeSquare C → HomotopicalAlgebra.Projective.CommutativeSquare Cᵒᵖ :=
+fun {C} [CategoryTheory.Category.{v, u} C] S =>
+  CategoryTheory.Square.toArrowArrowFunctor.obj (CategoryTheory.Square.fromArrowArrowFunctor.obj S).op
+def HomotopicalAlgebra.Projective.IsHomotopyCocartesian.{v, u, vD, uD, vDJ, uDJ} : {C : Type u} →
+  [inst : CategoryTheory.Category.{v, u} C] →
+    {D : Type uD} →
+      [inst_1 : CategoryTheory.Category.{vD, uD} D] →
+        {DJ : Type uDJ} →
+          [inst_2 : CategoryTheory.Category.{vDJ, uDJ} DJ] →
+            (W : CategoryTheory.MorphismProperty C) →
+              (L : CategoryTheory.Functor C D) →
+                [L.IsLocalization W] →
+                  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ) →
+                    [LJ.IsLocalization (W.functorCategory CategoryTheory.Limits.WalkingSpan)] →
+                      HomotopicalAlgebra.Projective.CommutativeSquare C → Prop :=
+fun {C} [CategoryTheory.Category.{v, u} C] {D} [CategoryTheory.Category.{vD, uD} D] {DJ}
+    [CategoryTheory.Category.{vDJ, uDJ} DJ] W L [L.IsLocalization W] LJ
+    [LJ.IsLocalization (W.functorCategory CategoryTheory.Limits.WalkingSpan)] S =>
+  CategoryTheory.Localization.IsHomotopyColimitCocone W L LJ (HomotopicalAlgebra.Projective.squareCocone S)
+def HomotopicalAlgebra.Projective.IsHomotopyCartesian.{v, u, vD, uD, vDJ, uDJ} : {C : Type u} →
+  [inst : CategoryTheory.Category.{v, u} C] →
+    {D : Type uD} →
+      [inst_1 : CategoryTheory.Category.{vD, uD} D] →
+        {DJ : Type uDJ} →
+          [inst_2 : CategoryTheory.Category.{vDJ, uDJ} DJ] →
+            (W : CategoryTheory.MorphismProperty C) →
+              (L : CategoryTheory.Functor C D) →
+                [L.IsLocalization W] →
+                  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan Cᵒᵖ) DJ) →
+                    [LJ.IsLocalization (W.op.functorCategory CategoryTheory.Limits.WalkingSpan)] →
+                      HomotopicalAlgebra.Projective.CommutativeSquare C → Prop :=
+fun {C} [CategoryTheory.Category.{v, u} C] {D} [CategoryTheory.Category.{vD, uD} D] {DJ}
+    [CategoryTheory.Category.{vDJ, uDJ} DJ] W L [L.IsLocalization W] LJ
+    [LJ.IsLocalization (W.op.functorCategory CategoryTheory.Limits.WalkingSpan)] S =>
+  HomotopicalAlgebra.Projective.IsHomotopyCocartesian W.op L.op LJ (HomotopicalAlgebra.Projective.squareOp S)
+@HomotopicalAlgebra.Projective.squareSpan : {C : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    HomotopicalAlgebra.Projective.CommutativeSquare C → CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C
+@HomotopicalAlgebra.Projective.squareCocone : {C : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    (S : HomotopicalAlgebra.Projective.CommutativeSquare C) →
+      CategoryTheory.Limits.Cocone (HomotopicalAlgebra.Projective.squareSpan S)
+@HomotopicalAlgebra.Projective.IsHomotopyCocartesian : {C : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    {D : Type u_4} →
+      [inst_1 : CategoryTheory.Category.{u_3, u_4} D] →
+        {DJ : Type u_6} →
+          [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] →
+            (W : CategoryTheory.MorphismProperty C) →
+              (L : CategoryTheory.Functor C D) →
+                [L.IsLocalization W] →
+                  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ) →
+                    [LJ.IsLocalization (W.functorCategory CategoryTheory.Limits.WalkingSpan)] →
+                      HomotopicalAlgebra.Projective.CommutativeSquare C → Prop
+@HomotopicalAlgebra.Projective.IsHomotopyCartesian : {C : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    {D : Type u_4} →
+      [inst_1 : CategoryTheory.Category.{u_3, u_4} D] →
+        {DJ : Type u_6} →
+          [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] →
+            (W : CategoryTheory.MorphismProperty C) →
+              (L : CategoryTheory.Functor C D) →
+                [L.IsLocalization W] →
+                  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan Cᵒᵖ) DJ) →
+                    [LJ.IsLocalization (W.op.functorCategory CategoryTheory.Limits.WalkingSpan)] →
+                      HomotopicalAlgebra.Projective.CommutativeSquare C → Prop
+@HomotopicalAlgebra.Projective.isHomotopyCartesian_iff_op : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] (W : CategoryTheory.MorphismProperty C)
+  (L : CategoryTheory.Functor C D) [inst_3 : L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan Cᵒᵖ) DJ)
+  [inst_4 : LJ.IsLocalization (W.op.functorCategory CategoryTheory.Limits.WalkingSpan)]
+  (S : HomotopicalAlgebra.Projective.CommutativeSquare C),
+  HomotopicalAlgebra.Projective.IsHomotopyCartesian W L LJ S ↔
+    HomotopicalAlgebra.Projective.IsHomotopyCocartesian W.op L.op LJ (HomotopicalAlgebra.Projective.squareOp S)
+@HomotopicalAlgebra.Projective.isHomotopyCartesian_unop_iff : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] (W : CategoryTheory.MorphismProperty C)
+  (L : CategoryTheory.Functor C D) [inst_3 : L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan Cᵒᵖ) DJ)
+  [inst_4 : LJ.IsLocalization (W.op.functorCategory CategoryTheory.Limits.WalkingSpan)]
+  (S : HomotopicalAlgebra.Projective.CommutativeSquare Cᵒᵖ),
+  HomotopicalAlgebra.Projective.IsHomotopyCartesian W L LJ (HomotopicalAlgebra.Projective.squareUnop S) ↔
+    HomotopicalAlgebra.Projective.IsHomotopyCocartesian W.op L.op LJ S
+@HomotopicalAlgebra.Projective.IsHomotopyCocartesian.bijective : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] (W : CategoryTheory.MorphismProperty C)
+  (L : CategoryTheory.Functor C D) [inst_3 : L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ)
+  [inst_4 : LJ.IsLocalization (W.functorCategory CategoryTheory.Limits.WalkingSpan)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C},
+  HomotopicalAlgebra.Projective.IsHomotopyCocartesian W L LJ S →
+    ∀ (Y : D),
+      Function.Bijective
+        (CategoryTheory.Localization.homotopyColimitMap W L LJ (HomotopicalAlgebra.Projective.squareCocone S))
+@HomotopicalAlgebra.Projective.IsHomotopyCocartesian.of_bijective : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] (W : CategoryTheory.MorphismProperty C)
+  (L : CategoryTheory.Functor C D) [inst_3 : L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ)
+  [inst_4 : LJ.IsLocalization (W.functorCategory CategoryTheory.Limits.WalkingSpan)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C},
+  (∀ (Y : D),
+      Function.Bijective
+        (CategoryTheory.Localization.homotopyColimitMap W L LJ (HomotopicalAlgebra.Projective.squareCocone S))) →
+    HomotopicalAlgebra.Projective.IsHomotopyCocartesian W L LJ S
+@HomotopicalAlgebra.Projective.IsHomotopyCocartesian.desc : {C : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    {D : Type u_4} →
+      [inst_1 : CategoryTheory.Category.{u_3, u_4} D] →
+        {DJ : Type u_6} →
+          [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] →
+            (W : CategoryTheory.MorphismProperty C) →
+              (L : CategoryTheory.Functor C D) →
+                [inst_3 : L.IsLocalization W] →
+                  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ) →
+                    [inst_4 : LJ.IsLocalization (W.functorCategory CategoryTheory.Limits.WalkingSpan)] →
+                      {S : HomotopicalAlgebra.Projective.CommutativeSquare C} →
+                        HomotopicalAlgebra.Projective.IsHomotopyCocartesian W L LJ S →
+                          {Y : D} →
+                            (LJ.obj (HomotopicalAlgebra.Projective.squareSpan S) ⟶
+                                (CategoryTheory.Localization.homotopyConst W L LJ).obj Y) →
+                              (L.obj (CategoryTheory.Arrow.right S).right ⟶ Y)
+@HomotopicalAlgebra.Projective.IsHomotopyCocartesian.desc_spec : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] (W : CategoryTheory.MorphismProperty C)
+  (L : CategoryTheory.Functor C D) [inst_3 : L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ)
+  [inst_4 : LJ.IsLocalization (W.functorCategory CategoryTheory.Limits.WalkingSpan)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C}
+  (h : HomotopicalAlgebra.Projective.IsHomotopyCocartesian W L LJ S) {Y : D}
+  (τ : LJ.obj (HomotopicalAlgebra.Projective.squareSpan S) ⟶ (CategoryTheory.Localization.homotopyConst W L LJ).obj Y),
+  CategoryTheory.Localization.homotopyColimitMap W L LJ (HomotopicalAlgebra.Projective.squareCocone S)
+      (HomotopicalAlgebra.Projective.IsHomotopyCocartesian.desc W L LJ h τ) =
+    τ
+@HomotopicalAlgebra.Projective.IsHomotopyCartesian.bijective : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] (W : CategoryTheory.MorphismProperty C)
+  (L : CategoryTheory.Functor C D) [inst_3 : L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan Cᵒᵖ) DJ)
+  [inst_4 : LJ.IsLocalization (W.op.functorCategory CategoryTheory.Limits.WalkingSpan)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C},
+  HomotopicalAlgebra.Projective.IsHomotopyCartesian W L LJ S →
+    ∀ (Y : Dᵒᵖ),
+      Function.Bijective
+        (CategoryTheory.Localization.homotopyColimitMap W.op L.op LJ
+          (HomotopicalAlgebra.Projective.squareCocone (HomotopicalAlgebra.Projective.squareOp S)))
+@HomotopicalAlgebra.Projective.IsHomotopyCartesian.of_bijective : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] (W : CategoryTheory.MorphismProperty C)
+  (L : CategoryTheory.Functor C D) [inst_3 : L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan Cᵒᵖ) DJ)
+  [inst_4 : LJ.IsLocalization (W.op.functorCategory CategoryTheory.Limits.WalkingSpan)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C},
+  (∀ (Y : Dᵒᵖ),
+      Function.Bijective
+        (CategoryTheory.Localization.homotopyColimitMap W.op L.op LJ
+          (HomotopicalAlgebra.Projective.squareCocone (HomotopicalAlgebra.Projective.squareOp S)))) →
+    HomotopicalAlgebra.Projective.IsHomotopyCartesian W L LJ S
+@HomotopicalAlgebra.Projective.IsHomotopyCartesian.lift : {C : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    {D : Type u_4} →
+      [inst_1 : CategoryTheory.Category.{u_3, u_4} D] →
+        {DJ : Type u_6} →
+          [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] →
+            (W : CategoryTheory.MorphismProperty C) →
+              (L : CategoryTheory.Functor C D) →
+                [inst_3 : L.IsLocalization W] →
+                  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan Cᵒᵖ) DJ) →
+                    [inst_4 : LJ.IsLocalization (W.op.functorCategory CategoryTheory.Limits.WalkingSpan)] →
+                      {S : HomotopicalAlgebra.Projective.CommutativeSquare C} →
+                        HomotopicalAlgebra.Projective.IsHomotopyCartesian W L LJ S →
+                          {Y : D} →
+                            (LJ.obj
+                                  (HomotopicalAlgebra.Projective.squareSpan
+                                    (HomotopicalAlgebra.Projective.squareOp S)) ⟶
+                                (CategoryTheory.Localization.homotopyConst W.op L.op LJ).obj (Opposite.op Y)) →
+                              (Y ⟶ L.obj (CategoryTheory.Arrow.left S).left)
+@HomotopicalAlgebra.Projective.IsHomotopyCartesian.lift_spec : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] (W : CategoryTheory.MorphismProperty C)
+  (L : CategoryTheory.Functor C D) [inst_3 : L.IsLocalization W]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan Cᵒᵖ) DJ)
+  [inst_4 : LJ.IsLocalization (W.op.functorCategory CategoryTheory.Limits.WalkingSpan)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C}
+  (h : HomotopicalAlgebra.Projective.IsHomotopyCartesian W L LJ S) {Y : D}
+  (τ :
+    LJ.obj (HomotopicalAlgebra.Projective.squareSpan (HomotopicalAlgebra.Projective.squareOp S)) ⟶
+      (CategoryTheory.Localization.homotopyConst W.op L.op LJ).obj (Opposite.op Y)),
+  CategoryTheory.Localization.homotopyColimitMap W.op L.op LJ
+      (HomotopicalAlgebra.Projective.squareCocone (HomotopicalAlgebra.Projective.squareOp S))
+      (HomotopicalAlgebra.Projective.IsHomotopyCartesian.lift W L LJ h τ).op =
+    τ
+@HomotopicalAlgebra.Projective.squareIdentity_homotopyColimitMap_injective : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] (X Y : C),
+  Function.Injective
+    (CategoryTheory.Localization.homotopyColimitMap (CategoryTheory.MorphismProperty.isomorphisms C)
+      (CategoryTheory.Functor.id C)
+      (CategoryTheory.Functor.id (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C))
+      (HomotopicalAlgebra.Projective.squareCocone (HomotopicalAlgebra.Projective.squareIdentity X)))
+@HomotopicalAlgebra.Projective.squareIdentity_homotopyColimitMap_surjective : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] (X Y : C),
+  Function.Surjective
+    (CategoryTheory.Localization.homotopyColimitMap (CategoryTheory.MorphismProperty.isomorphisms C)
+      (CategoryTheory.Functor.id C)
+      (CategoryTheory.Functor.id (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C))
+      (HomotopicalAlgebra.Projective.squareCocone (HomotopicalAlgebra.Projective.squareIdentity X)))
+@HomotopicalAlgebra.Projective.squareIdentity_isHomotopyCocartesian : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] (L : CategoryTheory.Functor C D)
+  [inst_3 : L.IsLocalization (CategoryTheory.MorphismProperty.isomorphisms C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ)
+  [inst_4 :
+    LJ.IsLocalization
+      ((CategoryTheory.MorphismProperty.isomorphisms C).functorCategory CategoryTheory.Limits.WalkingSpan)]
+  (X : C),
+  HomotopicalAlgebra.Projective.IsHomotopyCocartesian (CategoryTheory.MorphismProperty.isomorphisms C) L LJ
+    (HomotopicalAlgebra.Projective.squareIdentity X)
+@HomotopicalAlgebra.Projective.squareIdentity_isHomotopyCartesian : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] (L : CategoryTheory.Functor C D)
+  [inst_3 : L.IsLocalization (CategoryTheory.MorphismProperty.isomorphisms C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan Cᵒᵖ) DJ)
+  [inst_4 :
+    LJ.IsLocalization
+      ((CategoryTheory.MorphismProperty.isomorphisms C).op.functorCategory CategoryTheory.Limits.WalkingSpan)]
+  (X : C),
+  HomotopicalAlgebra.Projective.IsHomotopyCartesian (CategoryTheory.MorphismProperty.isomorphisms C) L LJ
+    (HomotopicalAlgebra.Projective.squareIdentity X)
+@HomotopicalAlgebra.Projective.HomotopySquareConsumer.identityDesc_spec : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] (L : CategoryTheory.Functor C D)
+  [inst_3 : L.IsLocalization (CategoryTheory.MorphismProperty.isomorphisms C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ)
+  [inst_4 :
+    LJ.IsLocalization
+      ((CategoryTheory.MorphismProperty.isomorphisms C).functorCategory CategoryTheory.Limits.WalkingSpan)]
+  (X : C) {Y : D}
+  (τ :
+    LJ.obj (HomotopicalAlgebra.Projective.squareSpan (HomotopicalAlgebra.Projective.squareIdentity X)) ⟶
+      (CategoryTheory.Localization.homotopyConst (CategoryTheory.MorphismProperty.isomorphisms C) L LJ).obj Y),
+  CategoryTheory.Localization.homotopyColimitMap (CategoryTheory.MorphismProperty.isomorphisms C) L LJ
+      (HomotopicalAlgebra.Projective.squareCocone (HomotopicalAlgebra.Projective.squareIdentity X))
+      (HomotopicalAlgebra.Projective.HomotopySquareConsumer.identityDesc L LJ X τ) =
+    τ
+@HomotopicalAlgebra.Projective.HomotopySquareConsumer.identityLift_spec : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_3, u_4} D]
+  {DJ : Type u_6} [inst_2 : CategoryTheory.Category.{u_5, u_6} DJ] (L : CategoryTheory.Functor C D)
+  [inst_3 : L.IsLocalization (CategoryTheory.MorphismProperty.isomorphisms C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan Cᵒᵖ) DJ)
+  [inst_4 :
+    LJ.IsLocalization
+      ((CategoryTheory.MorphismProperty.isomorphisms C).op.functorCategory CategoryTheory.Limits.WalkingSpan)]
+  (X : C) {Y : D}
+  (τ :
+    LJ.obj
+        (HomotopicalAlgebra.Projective.squareSpan
+          (HomotopicalAlgebra.Projective.squareOp (HomotopicalAlgebra.Projective.squareIdentity X))) ⟶
+      (CategoryTheory.Localization.homotopyConst (CategoryTheory.MorphismProperty.isomorphisms C).op L.op LJ).obj
+        (Opposite.op Y)),
+  CategoryTheory.Localization.homotopyColimitMap (CategoryTheory.MorphismProperty.isomorphisms C).op L.op LJ
+      (HomotopicalAlgebra.Projective.squareCocone
+        (HomotopicalAlgebra.Projective.squareOp (HomotopicalAlgebra.Projective.squareIdentity X)))
+      (HomotopicalAlgebra.Projective.HomotopySquareConsumer.identityLift L LJ X τ).op =
+    τ
+'HomotopicalAlgebra.Projective.squareSpan' depends on axioms: [propext, Quot.sound]
+'HomotopicalAlgebra.Projective.squareCocone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.IsHomotopyCocartesian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.IsHomotopyCartesian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.isHomotopyCartesian_iff_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.isHomotopyCartesian_unop_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.IsHomotopyCocartesian.bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.IsHomotopyCocartesian.of_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.IsHomotopyCocartesian.desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.IsHomotopyCocartesian.desc_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.IsHomotopyCartesian.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.IsHomotopyCartesian.of_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.IsHomotopyCartesian.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.IsHomotopyCartesian.lift_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.squareIdentity_homotopyColimitMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.squareIdentity_homotopyColimitMap_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.squareIdentity_isHomotopyCocartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.squareIdentity_isHomotopyCartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.HomotopySquareConsumer.identityDesc_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.HomotopySquareConsumer.identityLift_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -6664,3 +6664,21 @@ than substitute the later pushout theorem or isomorphic-pushout characterization
 `checks/next-mc-3.2.2/PREFLIGHT.md` and `canonical-excerpt.md`. Launch disk reading: **42 GiB
 free**. No accepted submissions yet. Records and a safety-bundle refresh follow. Reminder
 `r1463186` remains active.
+
+## MC §3.2.2 B accepted; A active — 2026-12-24T00:13:20Z
+
+Accepted Direction B `7e7bd5e20d80f7594d52142c1744fc03675a58f9` as a complete alternative.
+Its cocartesian predicate is the accepted homotopy-colimit universal property of
+`span S.hom.left S.left.hom` with cocone `PushoutCocone.mk S.right.hom S.hom.right S.hom.w`
+and terminal vertex `S.right.right`; no existence premise is hidden. Cartesian is the literal
+opposite predicate, with the correct reversed corners, and the original cospan cone is exposed.
+Public bijection/desc/lift APIs and arbitrary-localization identity/dual witnesses are present.
+Independent coordinator replay passed actual long lines, the **2,242-job --wfail** build, both
+warning-fatal replays, **20** allowed axiom reports, native LocalAxioms (**60 declarations/zero
+violations**), focused module-system checking, exact-base lint (**58 declarations/13 environment
+linters/no findings**) and Q5 (coordinator maxima **32/11**). Review:
+`checks/mc-3.2.2-b-coordinator-review.md`.
+
+Direction A remains active and no integration is selected. No full verifier or external CI is
+claimed. The accepted-result backup refresh and milestone push follow; no additional run is
+started while A is active. Reminder `r1463186` remains scheduled.
