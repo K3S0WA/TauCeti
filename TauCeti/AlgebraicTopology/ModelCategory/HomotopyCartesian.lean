@@ -189,7 +189,6 @@ lemma weakEquivalence_opMap [ModelCategory C]
 
 /-- Homotopy-cartesianness is invariant under a levelwise weak equivalence of squares. -/
 theorem isHomotopyCartesian_iff_of_weakEquivalence [ModelCategory C]
-    [HasLimitsOfShape WalkingCospan C]
     (L : Cᵒᵖ ⥤ D) [L.IsLocalization (weakEquivalences Cᵒᵖ)]
     (LJ : (WalkingSpan ⥤ Cᵒᵖ) ⥤ DJ)
     [LJ.IsLocalization ((weakEquivalences Cᵒᵖ).functorCategory WalkingSpan)]

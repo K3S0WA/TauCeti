@@ -97,7 +97,7 @@ lemma weakEquivalence_idMap [ModelCategory C] {X Y : C} (f : X ⟶ Y) [WeakEquiv
 
 /-- The levelwise theorem applies to the explicit comparison `idMap f`, with no hypothesis on
 `f` beyond weakness. -/
-theorem id_iff_id_of_weakEquivalence [ModelCategory C] [HasLimitsOfShape WalkingCospan C]
+theorem id_iff_id_of_weakEquivalence [ModelCategory C]
     (L : Cᵒᵖ ⥤ D) [L.IsLocalization (weakEquivalences Cᵒᵖ)]
     (LJ : (WalkingSpan ⥤ Cᵒᵖ) ⥤ DJ)
     [LJ.IsLocalization ((weakEquivalences Cᵒᵖ).functorCategory WalkingSpan)]
