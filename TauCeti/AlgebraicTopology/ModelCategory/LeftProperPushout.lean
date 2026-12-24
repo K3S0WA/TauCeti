@@ -47,7 +47,7 @@ noncomputable abbrev leftProperIntermediateSquare [ModelCategory C]
   pushoutSquare (leftProperIntermediateSpan τ)
 
 /-- The identity at the centre and right, and the resolution map at the left. -/
-noncomputable abbrev leftProperIntermediateMap [ModelCategory C]
+noncomputable abbrev leftProperIntermediateMap
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     F ⟶ leftProperIntermediateSpan τ :=
   spanHomMk (𝟙 _) (τ.app WalkingSpan.left) (𝟙 _)
@@ -56,7 +56,7 @@ noncomputable abbrev leftProperIntermediateMap [ModelCategory C]
     (by simp [leftProperIntermediateSpan])
 
 /-- The remaining resolution map from the intermediate span to the input span. -/
-noncomputable abbrev leftProperTargetMap [ModelCategory C]
+noncomputable abbrev leftProperTargetMap
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     leftProperIntermediateSpan τ ⟶ span S :=
   spanHomMk (τ.app WalkingSpan.zero) (𝟙 _) (τ.app WalkingSpan.right)
@@ -65,37 +65,37 @@ noncomputable abbrev leftProperTargetMap [ModelCategory C]
       τ.naturality WalkingSpan.Hom.snd)
 
 @[simp]
-lemma leftProperIntermediateMap_app_zero [ModelCategory C]
+lemma leftProperIntermediateMap_app_zero
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     (leftProperIntermediateMap τ).app WalkingSpan.zero = 𝟙 _ := by
   with_unfolding_all rfl
 
 @[simp]
-lemma leftProperIntermediateMap_app_left [ModelCategory C]
+lemma leftProperIntermediateMap_app_left
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     (leftProperIntermediateMap τ).app WalkingSpan.left = τ.app WalkingSpan.left := by
   with_unfolding_all rfl
 
 @[simp]
-lemma leftProperIntermediateMap_app_right [ModelCategory C]
+lemma leftProperIntermediateMap_app_right
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     (leftProperIntermediateMap τ).app WalkingSpan.right = 𝟙 _ := by
   with_unfolding_all rfl
 
 @[simp]
-lemma leftProperTargetMap_app_zero [ModelCategory C]
+lemma leftProperTargetMap_app_zero
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     (leftProperTargetMap τ).app WalkingSpan.zero = τ.app WalkingSpan.zero := by
   with_unfolding_all rfl
 
 @[simp]
-lemma leftProperTargetMap_app_left [ModelCategory C]
+lemma leftProperTargetMap_app_left
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     (leftProperTargetMap τ).app WalkingSpan.left = 𝟙 _ := by
   with_unfolding_all rfl
 
 @[simp]
-lemma leftProperTargetMap_app_right [ModelCategory C]
+lemma leftProperTargetMap_app_right
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     (leftProperTargetMap τ).app WalkingSpan.right = τ.app WalkingSpan.right := by
   with_unfolding_all rfl
@@ -121,7 +121,7 @@ noncomputable abbrev leftProperIntermediateSquareMap [ModelCategory C]
           WalkingSpan.right).symm)
 
 /-- The two resolution stages compose to the given map of spans. -/
-lemma leftProperIntermediateMap_comp_targetMap [ModelCategory C]
+lemma leftProperIntermediateMap_comp_targetMap
     {S : CommutativeSquare C} {F : WalkingSpan ⥤ C} (τ : F ⟶ span S) :
     leftProperIntermediateMap τ ≫ leftProperTargetMap τ = τ := by
   apply NatTrans.ext
