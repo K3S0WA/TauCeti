@@ -1,0 +1,268 @@
+HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_of_vertical_weakEquivalence.{v, u, vD, uD, vDJ,
+    uDJ}
+  {C : Type u} [CategoryTheory.Category.{v, u} C] {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] [HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan C] (L : CategoryTheory.Functor C D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpan)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C}
+  (ha : HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.Hom.left (CategoryTheory.Arrow.hom S)))
+  (hb : HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.Hom.right (CategoryTheory.Arrow.hom S))) :
+  HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S
+'HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_of_vertical_weakEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_of_horizontal_weakEquivalence.{v, u, vD, uD, vDJ,
+    uDJ}
+  {C : Type u} [CategoryTheory.Category.{v, u} C] {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] [HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan C] (L : CategoryTheory.Functor C D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpan)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C}
+  (hf : HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.left S).hom)
+  (hg : HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.right S).hom) :
+  HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ S
+'HomotopicalAlgebra.Projective.CommutativeSquare.isHomotopyCocartesian_of_horizontal_weakEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.weakEquivalence_right_of_isHomotopyCocartesian.{v, u, vD, uD, vDJ, uDJ}
+  {C : Type u} [CategoryTheory.Category.{v, u} C] {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] [HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan C] (L : CategoryTheory.Functor C D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpan)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C}
+  (hS :
+    HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+      S)
+  (ha : HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.Hom.left (CategoryTheory.Arrow.hom S))) :
+  HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.Hom.right (CategoryTheory.Arrow.hom S))
+'HomotopicalAlgebra.Projective.CommutativeSquare.weakEquivalence_right_of_isHomotopyCocartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.weakEquivalence_bottom_of_isHomotopyCocartesian.{v, u, vD, uD, vDJ, uDJ}
+  {C : Type u} [CategoryTheory.Category.{v, u} C] {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] [HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan C] (L : CategoryTheory.Functor C D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpan)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C}
+  (hS :
+    HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+      S)
+  (hf : HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.left S).hom) :
+  HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.right S).hom
+'HomotopicalAlgebra.Projective.CommutativeSquare.weakEquivalence_bottom_of_isHomotopyCocartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.{v, u} (C : Type u)
+  [CategoryTheory.Category.{v, u} C] : Type (max u v)
+'HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle' does not depend on any axioms
+HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.left.{v, u} {C : Type u}
+  [CategoryTheory.Category.{v, u} C] (R : HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle C) :
+  HomotopicalAlgebra.Projective.CommutativeSquare C
+'HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.left' depends on axioms: [propext, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.right.{v, u} {C : Type u}
+  [CategoryTheory.Category.{v, u} C] (R : HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle C) :
+  HomotopicalAlgebra.Projective.CommutativeSquare C
+'HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.right' depends on axioms: [propext, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.paste.{v, u} {C : Type u}
+  [CategoryTheory.Category.{v, u} C] (R : HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle C) :
+  HomotopicalAlgebra.Projective.CommutativeSquare C
+'HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.paste' depends on axioms: [propext, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.paste_top.{v, u} {C : Type u}
+  [CategoryTheory.Category.{v, u} C] (R : HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle C) :
+  (CategoryTheory.Arrow.left R.paste).hom = CategoryTheory.CategoryStruct.comp R.f₁₂ R.f₂₃
+'HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.paste_top' depends on axioms: [propext, Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.paste_left.{v, u} {C : Type u}
+  [CategoryTheory.Category.{v, u} C] (R : HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle C) :
+  CategoryTheory.Arrow.Hom.left (CategoryTheory.Arrow.hom R.paste) = R.f₁₄
+'HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.paste_left' depends on axioms: [propext,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.paste_right.{v, u} {C : Type u}
+  [CategoryTheory.Category.{v, u} C] (R : HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle C) :
+  CategoryTheory.Arrow.Hom.right (CategoryTheory.Arrow.hom R.paste) = R.f₃₆
+'HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.paste_right' depends on axioms: [propext,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.paste_bottom.{v, u} {C : Type u}
+  [CategoryTheory.Category.{v, u} C] (R : HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle C) :
+  (CategoryTheory.Arrow.right R.paste).hom = CategoryTheory.CategoryStruct.comp R.f₄₅ R.f₅₆
+'HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.paste_bottom' depends on axioms: [propext,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.isHomotopyCocartesian_right_iff_paste.{v, u, vD, uD,
+    vDJ, uDJ}
+  {C : Type u} [CategoryTheory.Category.{v, u} C] {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] [HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan C] (L : CategoryTheory.Functor C D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpan)]
+  (R : HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle C)
+  (hR :
+    HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+      R.left) :
+  HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+      R.right ↔
+    HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+      R.paste
+'HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.isHomotopyCocartesian_right_iff_paste' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.id_isHomotopyCocartesian_vertical_parallel.{v, u, vD, uD, vDJ, uDJ}
+  {C : Type u} [CategoryTheory.Category.{v, u} C] {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] [HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan C] (L : CategoryTheory.Functor C D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpan)]
+  (X : C) :
+  HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+    (HomotopicalAlgebra.Projective.CommutativeSquare.id X)
+'HomotopicalAlgebra.Projective.CommutativeSquare.id_isHomotopyCocartesian_vertical_parallel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.id_isHomotopyCocartesian_horizontal_parallel.{v, u, vD, uD, vDJ, uDJ}
+  {C : Type u} [CategoryTheory.Category.{v, u} C] {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] [HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan C] (L : CategoryTheory.Functor C D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpan)]
+  (X : C) :
+  HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+    (HomotopicalAlgebra.Projective.CommutativeSquare.id X)
+'HomotopicalAlgebra.Projective.CommutativeSquare.id_isHomotopyCocartesian_horizontal_parallel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.initial_parallel_nonvacuity.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [CategoryTheory.Category.{v, u} C] {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] [HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan C] (L : CategoryTheory.Functor C D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpan)] :
+  HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+      (HomotopicalAlgebra.Projective.CommutativeSquare.id (⊥_ C)) ∧
+    HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+      (HomotopicalAlgebra.Projective.CommutativeSquare.id (⊥_ C))
+'HomotopicalAlgebra.Projective.CommutativeSquare.initial_parallel_nonvacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.vertical_cancellation_consumer.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [CategoryTheory.Category.{v, u} C] {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] [HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan C] (L : CategoryTheory.Functor C D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpan)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C}
+  (hS :
+    HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+      S)
+  (ha : HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.Hom.left (CategoryTheory.Arrow.hom S))) :
+  HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.Hom.right (CategoryTheory.Arrow.hom S))
+'HomotopicalAlgebra.Projective.CommutativeSquare.vertical_cancellation_consumer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.horizontal_cancellation_consumer.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [CategoryTheory.Category.{v, u} C] {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] [HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan C] (L : CategoryTheory.Functor C D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpan)]
+  {S : HomotopicalAlgebra.Projective.CommutativeSquare C}
+  (hS :
+    HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+      S)
+  (hf : HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.left S).hom) :
+  HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Arrow.right S).hom
+'HomotopicalAlgebra.Projective.CommutativeSquare.horizontal_cancellation_consumer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.initial_cancellation_nonvacuity.{v, u, vD, uD, vDJ, uDJ} {C : Type u}
+  [CategoryTheory.Category.{v, u} C] {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] [HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan C] (L : CategoryTheory.Functor C D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpan)] :
+  HomotopicalAlgebra.WeakEquivalence
+      (CategoryTheory.Arrow.Hom.right
+        (CategoryTheory.Arrow.hom (HomotopicalAlgebra.Projective.CommutativeSquare.id (⊥_ C)))) ∧
+    HomotopicalAlgebra.WeakEquivalence
+      (CategoryTheory.Arrow.right (HomotopicalAlgebra.Projective.CommutativeSquare.id (⊥_ C))).hom
+'HomotopicalAlgebra.Projective.CommutativeSquare.initial_cancellation_nonvacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity.{v, u} {C : Type u}
+  [CategoryTheory.Category.{v, u} C] (X : C) : HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle C
+'HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity' depends on axioms: [propext]
+HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity_left.{v, u} {C : Type u}
+  [CategoryTheory.Category.{v, u} C] (X : C) :
+  (HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity X).left =
+    HomotopicalAlgebra.Projective.CommutativeSquare.id X
+'HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity_left' depends on axioms: [propext,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity_right.{v, u} {C : Type u}
+  [CategoryTheory.Category.{v, u} C] (X : C) :
+  (HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity X).right =
+    HomotopicalAlgebra.Projective.CommutativeSquare.id X
+'HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity_right' depends on axioms: [propext,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity_paste_sides.{v, u} {C : Type u}
+  [CategoryTheory.Category.{v, u} C] (X : C) :
+  (CategoryTheory.Arrow.left
+          (HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity X).paste).hom =
+      CategoryTheory.CategoryStruct.id X ∧
+    CategoryTheory.Arrow.Hom.left
+          (CategoryTheory.Arrow.hom
+            (HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity X).paste) =
+        CategoryTheory.CategoryStruct.id X ∧
+      CategoryTheory.Arrow.Hom.right
+            (CategoryTheory.Arrow.hom
+              (HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity X).paste) =
+          CategoryTheory.CategoryStruct.id X ∧
+        (CategoryTheory.Arrow.right
+              (HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity X).paste).hom =
+          CategoryTheory.CategoryStruct.id X
+'HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity_paste_sides' depends on axioms: [propext,
+ Quot.sound]
+HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.initial_rectangle_roundTrip_and_pasting.{v, u, vD,
+    uD, vDJ, uDJ}
+  {C : Type u} [CategoryTheory.Category.{v, u} C] {D : Type uD} [CategoryTheory.Category.{vD, uD} D] {DJ : Type uDJ}
+  [CategoryTheory.Category.{vDJ, uDJ} DJ] [HomotopicalAlgebra.ModelCategory C]
+  [CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan C] (L : CategoryTheory.Functor C D)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)]
+  (LJ : CategoryTheory.Functor (CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C) DJ)
+  [LJ.IsLocalization ((HomotopicalAlgebra.weakEquivalences C).functorCategory CategoryTheory.Limits.WalkingSpan)] :
+  ((HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity (⊥_ C)).left =
+        HomotopicalAlgebra.Projective.CommutativeSquare.id (⊥_ C) ∧
+      (HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity (⊥_ C)).right =
+        HomotopicalAlgebra.Projective.CommutativeSquare.id (⊥_ C)) ∧
+    ((CategoryTheory.Arrow.left
+              (HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity (⊥_ C)).paste).hom =
+          CategoryTheory.CategoryStruct.id (⊥_ C) ∧
+        CategoryTheory.Arrow.Hom.left
+              (CategoryTheory.Arrow.hom
+                (HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity (⊥_ C)).paste) =
+            CategoryTheory.CategoryStruct.id (⊥_ C) ∧
+          CategoryTheory.Arrow.Hom.right
+                (CategoryTheory.Arrow.hom
+                  (HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity (⊥_ C)).paste) =
+              CategoryTheory.CategoryStruct.id (⊥_ C) ∧
+            (CategoryTheory.Arrow.right
+                  (HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity (⊥_ C)).paste).hom =
+              CategoryTheory.CategoryStruct.id (⊥_ C)) ∧
+      HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L LJ
+          (HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity (⊥_ C)).paste ∧
+        HomotopicalAlgebra.Projective.CommutativeSquare.IsHomotopyCocartesian (HomotopicalAlgebra.weakEquivalences C) L
+          LJ (HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.identity (⊥_ C)).right
+'HomotopicalAlgebra.Projective.CommutativeSquare.HorizontalRectangle.initial_rectangle_roundTrip_and_pasting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

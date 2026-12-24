@@ -6924,3 +6924,20 @@ branches. The milestone push of `57c16da9cbc54a29071840f245d4914a6955e198` retur
 inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
 No publication or blind retry is claimed. Direction B remains active, so no additional two-member
 run is started on the shared VM. Reminder `r1484325` remains scheduled.
+
+## MC §3.2.4 solved with two proofs — 2026-12-24T05:26:09Z
+
+Accepted Direction B `1b0dd03b7b6bc0c6eea350330c95b23309a2318e` as the independent
+homotopy-colimit/cocone/rectangle alternative. It composes resolved cocones, proves the induced
+colimit map is an isomorphism by ordinary pushout pasting, and identifies right/pasted terminal
+maps. Both edge orientations, both cancellations and both pasting directions are consumed with
+initial non-vacuity. Coordinator replay passed the **4,536-job --wfail** build, both replays,
+**24** public signatures with **23** allowed axiom reports plus the axiom-free rectangle, native
+LocalAxioms (**106 declarations/zero violations**), focused module-system checking, exact-base
+lint (**104 declarations/13 linters/no findings**) and Q5 (**41/27**). Review:
+`checks/mc-3.2.4-b-coordinator-review.md`.
+
+Ultramath `smy11e6dg` ended solved with two accepted solutions. A remains integrated as
+`43553d81f0`; B is not stacked. MISTAKES.md entry 290 records the coordinator launch. No full
+verifier or external CI is claimed. The solved-result backup refresh and milestone push precede
+MC §3.2.5. Reminder `r1484325` remains active.

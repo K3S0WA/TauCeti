@@ -1,0 +1,2 @@
+TauCeti.AlgebraicTopology.ModelCategory.HomotopyCocartesianPasting
+TauCeti.AlgebraicTopology.ModelCategory.HomotopyCocartesianPastingConsumer

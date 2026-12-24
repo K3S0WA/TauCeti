@@ -1636,3 +1636,6 @@ Updated: 2026-12-22T09:10:00Z
 289. **The MC §3.2.4 A coordinator replay began with a one-second invocation.** It was killed
     before the build; the sufficient foreground rerun passed every check. Kind: tooling/workflow.
     Rule 19: use a background job with no short timeout; this was not a proof failure.
+290. **The MC §3.2.4 B coordinator replay began with a one-second invocation.** It was killed
+    before the build; the sufficient foreground rerun passed every check. Kind: tooling/workflow.
+    Rule 19: use a background job with no short timeout; this was not a proof failure.
