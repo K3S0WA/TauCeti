@@ -1,0 +1,68 @@
+2026-12-24T11:01:43Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+✖ [2221/2222] Building TauCeti.AlgebraicTopology.ModelCategory.Projective.WellOrder.Factorization (577ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective/TauCeti/AlgebraicTopology/ModelCategory/Projective/WellOrder/Factorization.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Projective/WellOrder/Factorization.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Projective/WellOrder/Factorization.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Projective/WellOrder/Factorization.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Projective/WellOrder/Factorization.setup.json --json
+error: TauCeti/AlgebraicTopology/ModelCategory/Projective/WellOrder/Factorization.lean:54:9: unsolved goals
+C : Type u
+inst✝² : Category.{v, u} C
+J : Type w
+inst✝¹ : LinearOrder J
+Z : J ⥤ C
+t : J
+c : Cocone (diagramPrefix Z t)
+inst✝ : HasTerminal C
+s : J
+h : ¬s ≤ t
+⊢ ∀ (h : t < s),
+    cast ⋯ (terminal.from (if h : s ≤ t then (SmallObject.SuccStruct.ofCocone c).obj ⟨s, h⟩ else ⊤_ C)) =
+      𝟙 (if h : s ≤ t then (SmallObject.SuccStruct.ofCocone c).obj ⟨s, h⟩ else ⊤_ C)
+error: TauCeti/AlgebraicTopology/ModelCategory/Projective/WellOrder/Factorization.lean:69:10: `simp` made no progress
+error: TauCeti/AlgebraicTopology/ModelCategory/Projective/WellOrder/Factorization.lean:75:9: unsolved goals
+C : Type u
+inst✝² : Category.{v, u} C
+J : Type w
+inst✝¹ : LinearOrder J
+Z : J ⥤ C
+t : J
+c : Cocone (diagramPrefix Z t)
+inst✝ : HasTerminal C
+r s u : J
+f : r ⟶ s
+g : s ⟶ u
+hu : ¬u ≤ t
+⊢ cast ⋯ (terminal.from (if h : r ≤ t then (SmallObject.SuccStruct.ofCocone c).obj ⟨r, h⟩ else ⊤_ C)) =
+    (if h : s ≤ t then eqToHom ⋯ ≫ (SmallObject.SuccStruct.ofCocone c).map (homOfLE ⋯) ≫ eqToHom ⋯
+      else cast ⋯ (terminal.from (if h : r ≤ t then (SmallObject.SuccStruct.ofCocone c).obj ⟨r, h⟩ else ⊤_ C))) ≫
+      cast ⋯ (terminal.from (if h : s ≤ t then (SmallObject.SuccStruct.ofCocone c).obj ⟨s, h⟩ else ⊤_ C))
+error: TauCeti/AlgebraicTopology/ModelCategory/Projective/WellOrder/Factorization.lean:54:18: This simp argument is unused:
+  comp_eqToHom_heq_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Category.id_comp, Category.comp_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: TauCeti/AlgebraicTopology/ModelCategory/Projective/WellOrder/Factorization.lean:75:18: This simp argument is unused:
+  fullMap
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [terminal.comp_from, IsTerminal.from_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: TauCeti/AlgebraicTopology/ModelCategory/Projective/WellOrder/Factorization.lean:75:27: This simp argument is unused:
+  terminal.comp_from
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fullMap, IsTerminal.from_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: TauCeti/AlgebraicTopology/ModelCategory/Projective/WellOrder/Factorization.lean:75:47: This simp argument is unused:
+  IsTerminal.from_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fullMap, terminal.comp_from]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Some required targets logged failures:
+- TauCeti.AlgebraicTopology.ModelCategory.Projective.WellOrder.Factorization
+error: build failed

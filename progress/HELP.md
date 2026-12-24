@@ -383,3 +383,43 @@ AL and Quillen r1 still return 404 and are not listed. Future ordinary pushes mu
 preserved commits and confirm their exact refs, and any new worktree/build output must again be cleaned
 as soon as its receipt is published. The Smith #59133 Q2 blocker and explicit 4.38.0-rc1 setup
 requirement remain independently open; these are not cleared by having disk space again.
+
+
+## MC §3.2.6: transfinite projective model structure budget exhaustion
+
+**Current state: blocked by an incomplete vertical slice, not refuted.** Ultramath `smy18c875`
+ended `exhausted` after 400 model steps in each direction. No member submitted a solution and no
+coordinator acceptance is claimed. Both exact source snapshots are committed and their worktrees
+are clean.
+
+- Direction A, `44dcb23a19c45be25a4688425e8fd5ea4b9e4a8d`, preserves 1,136 lines in four
+  WellOrder modules. Its exact warning-fatal build reaches `WellOrder/Factorization.lean` but has
+  unsolved `fullDiagram.map_id` and `fullDiagram.map_comp` goals and one `simp`-no-progress error,
+  followed by unused-simp-argument diagnostics. See `checks/mc-3.2.6-exhausted-a-build.log`.
+- Direction B, `19f8f97619839db9d1c9a7d7820332ad1b5ad56f`, preserves 1,783 lines in seven
+  WellOrder modules. Its exact warning-fatal build passes **2,230 jobs**. This includes the
+  transfinite-lifting and factorization-recursion/reindexing infrastructure, but **not** the final
+  projective model structure, the cofibrant-object characterization, final-colimit invariance or
+  ordinary-import consumers. See `checks/mc-3.2.6-exhausted-b-build.log`.
+
+The required mathematical vertical slice remains:
+
+```lean
+-- 1. Canonical relative latching data and the transfinite lifting theorem are available.
+-- 2. Construct a compatible factorization on every initial segment.
+-- 3. Assemble the projective model structure with levelwise weak equivalences/fibrations.
+-- 4. Characterize cofibrant diagrams by all canonical latching maps.
+-- 5. Apply Brown preservation to colim ⊣ const for final-colimit invariance.
+-- 6. Check all conclusions through ordinary-import finite nonempty well-order consumers.
+
+theorem projectiveWellOrderVerticalSlice : True := by
+  -- A complete vertical slice must replace this HELP-only placeholder.
+  sorry
+```
+
+The placeholder is deliberately outside `TauCeti/`; it is not a candidate or a proof. Direction B's
+`transfiniteSection`, `LiftOn.hasLiftingProperty_of_relative` and `colimMap_mem_of_relative` are the
+most advanced reusable pieces. A future attempt should first finish the model-structure package
+and a minimal end-to-end consumer, then generalize the remaining helper API. It should not repeat
+the infrastructure-first allocation that exhausted both budgets. MC §3.2.7 is independent of this
+target and proceeds next; return here with that narrower plan or new results.

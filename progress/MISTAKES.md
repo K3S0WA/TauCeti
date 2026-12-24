@@ -1658,3 +1658,11 @@ Updated: 2026-12-22T09:10:00Z
     `smy18c875` with 2 members, 400 steps and 720 minutes. Kind: tooling/workflow. Rule 19:
     verify `members`, `member_steps` and `minutes` in the arguments before every `ultramath_start`;
     no candidate work was lost or duplicated. The run ids are preserved in Ultramath records.
+
+295. **MC §3.2.6 exhausted both budgets before an end-to-end vertical slice.** The two directions
+    produced substantial latching/transfinite infrastructure but no model-structure submission;
+    A also ended with uncommitted sources and three elaboration failures in `Factorization.lean`.
+    The coordinator preserved A as `44dcb23a19` and B as `19f8f97619` before assessing them.
+    Kind: process/target decomposition. Rule: for a large construction, require a minimal
+    model-structure-plus-consumer skeleton before expanding the helper API; commit WIP before the
+    final budget segment. This is not a mathematical counterexample.

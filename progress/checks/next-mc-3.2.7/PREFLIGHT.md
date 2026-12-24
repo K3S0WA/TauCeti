@@ -36,18 +36,20 @@
   theorems if needed. Each new file stays below 1,250 lines, each declaration at most 50 conservative
   lines, and the complete change stays below 3,000 added lines; split independent pieces before
   proof work if that bound cannot be met. No stacked contribution or copied helper branch.
-- **Base.** Record the exact `programme` head at launch, after integrating the selected MC §3.2.6
-  result if one is accepted. Dependency inspection used `5e244262d4b844e9bae2b2cd71868cb7226209eb`.
-  Pins: Lean 4.38.0-rc2, Mathlib `3b556f815b813d7d43e156c4ffc2c07abb413ce0`.
+- **Base.** `8b1166b32e28407fae29e1a4ffc22de989b47a20`, including every accepted dependency
+  through MC §3.2.5. `smy18c875` exhausted both 400-step budgets without a solution, so there is no
+  MC §3.2.6 integration to include; its WIP is preserved separately on `pr/transfinite-projective`
+  and `al/transfinite-projective`. Pins: Lean 4.38.0-rc2, Mathlib
+  `3b556f815b813d7d43e156c4ffc2c07abb413ce0`.
 - **Readiness audit.** Canonical roadmap `b3fb53d6c654dd08d86a3be2cecbe418e5661c05` leaves the
   statement unchanged. Upstream Tau Ceti `f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92` has no target
   implementation. Live claim TauCetiRoadmap#7256, assigned to K3S0WA and updated 2026-12-24T08:28:14Z,
   explicitly covers §3.2.7. Exact-target PR search is zero; broader hits #67129, #66811 and #59123
   have no ModelCategory file in their current file lists. See `AUDIT.md` and `api/`; refresh the
   upstream and open-PR audit at actual launch.
-- **Launch constraint.** Do not allocate another two-member run while `smy18c875` uses the shared
-  VM. Launch with exactly two `moonshotai/kimi-k3.1-pro` members, 400 steps each and 720 minutes,
-  only after the active run has ended or its remaining direction no longer needs the slot.
+- **Launch constraint.** `smy18c875` ended exhausted with no accepted result, releasing the shared
+  VM slot. Do not restart that unsuccessful approach. Launch this independent target with exactly
+  two `moonshotai/kimi-k3.1-pro` members, 400 steps each and 720 minutes.
 - **Checks.** Exact hashes and clean TauCeti-only diff; named builds; all warning-fatal source
   replays; actual `long_lines.py`; exact-base scoped lint; native LocalAxioms; ordinary-import public
   signatures/principal axioms (only propext, Classical.choice and Quot.sound); focused `isModule`;

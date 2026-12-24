@@ -7116,3 +7116,25 @@ positive refs, is **6,593,390 bytes**, and has SHA-256
 fork-head comparison, not loss of rejected or alternative work. Verification output is in
 `checks/mc-3.3.2-preflight-backup-refresh.log`; manifest is `backup/tauceti-unpushed.txt`. Disk is
 **27 GiB free**. No full verifier or new run was started. The two-hour reminder is renewed.
+
+
+## MC §3.2.6 exhausted; WIP preserved; MC §3.2.7 selected next — 2026-12-24T11:04:22Z
+
+Ultramath `smy18c875` ended **exhausted** after 400 steps in each direction, with no submission
+and no accepted result. A was committed unchanged as unaccepted WIP
+`44dcb23a19c45be25a4688425e8fd5ea4b9e4a8d`; B as
+`19f8f97619839db9d1c9a7d7820332ad1b5ad56f`. Both worktrees are clean and forbidden-construct scans
+found no `sorry`, new axiom, `native_decide`, `set_option` or meta command.
+
+Independent warning-fatal diagnostics used **27 GiB free** at start. A's four-module build fails in
+`WellOrder/Factorization.lean`: unsolved `fullDiagram.map_id`/`map_comp` goals and a
+`simp`-no-progress error, then unused-simp-argument diagnostics. B's seven-module build passes
+**2,230 jobs**. Logs are `checks/mc-3.2.6-exhausted-a-build.log` and
+`checks/mc-3.2.6-exhausted-b-build.log`. B still lacks the model-structure package, latching
+characterization, final-colimit theorem and consumers; no passing-helper claim is a solution.
+QUEUE now marks §3.2.6 blocked, HELP records the remaining vertical slice, and MISTAKES.md entry
+295 records the infrastructure-first allocation mistake. The exhausted approach is not restarted.
+
+MC §3.2.7 is independent and its preflight now fixes base
+`8b1166b32e28407fae29e1a4ffc22de989b47a20`. It launches next with two Kimi/max members, 400 steps
+each and 720 minutes, followed by §3.3.2 and §3.3.3. A two-hour reminder will remain active.
