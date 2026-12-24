@@ -7492,3 +7492,12 @@ is neither a collision nor a dependency. #7256 covers §3.3.5. Upstream TauCeti 
 roadmap `51b99d60fd`; the canonical statement and proof route are unchanged. Direction A will use
 the canonical two-homotopy-cocartesian-square argument; B will use direct projective-span and
 injective-cospan resolution. Refresh state at launch after §3.3.4 finishes.
+
+## MC §3.3.4 A-result backup refresh — 2026-12-24T18:46:45Z
+
+The A-result bundle passes `git bundle verify`, emits **14 refs** with **16 prerequisites** and two
+upstream-only positive refs, is **6,815,861 bytes**, and has SHA-256
+`cbec181f48ff6fb26d59f258ae1e9e550ffbfc8978285be2a8d57edd0bc03043`. It includes accepted A
+`62156e1612`, the §3.3.5 preflight, and `programme` at `90422faa77`. Verification:
+`checks/mc-3.3.4-a-backup-refresh.log`; manifest: `backup/tauceti-unpushed.txt`. Disk is **16 GiB
+free**. No full verifier, push or PR was made. Direction B remains active; the reminder stays live.
