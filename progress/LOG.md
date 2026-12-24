@@ -7643,3 +7643,12 @@ independent concrete Fin 2 and empty-order consumers, native LocalAxioms **306/0
 isModule 7/7, exact-base lint **305 declarations/13 linters/no findings**, and spans max **47**.
 Review: `checks/mc-3.2.6-a-coordinator-review.md`. Direction B remains active; no integration is
 selected and no full verifier, external CI, push or PR is claimed. Refresh the backup with A.
+
+## MC §3.2.6 A-result backup refresh — 2026-12-24T22:29:34Z
+
+The A-result bundle passes `git bundle verify`, emits **18 refs** with **16 prerequisites** and two
+upstream-only positive refs, is **6,889,119 bytes**, and has SHA-256
+`4dfd76f46727f08950b0129f86720bd2da18e9336cc68ff8e75204ca8945c8e1`. It includes accepted A
+`e877537175`, both resume branches, and `programme` at `b273e7be188`. Verification:
+`checks/mc-3.2.6-a-backup-refresh.log`; manifest: `backup/tauceti-unpushed.txt`. Disk is **16 GiB
+free**. No full verifier, push or PR was made. Direction B remains active; the reminder stays live.
