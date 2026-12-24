@@ -6815,3 +6815,16 @@ WFS §3.3.2 and §5.2.2 retain AL §5.1.3 as their named blocker; WFS §4.1.2 an
 held AL §3.2.2 and WFS §3.3.2. No dependent row is newly ready, so no hold is bypassed. The
 next target is MC §3.2.3, followed by MC §3.2.4. The solved-result backup refresh and milestone
 push precede launch. Reminder `r1475702` remains active.
+
+## AL §6.1.1 publication checkpoint — 2026-12-24T02:36:06Z
+
+The solved-result bundle passed verification with **59 refs**, **17 prerequisites** and SHA-256
+`f7ab8f3c579713f194919a42a322b543e11845e7fee45d52f67e3ed7250ccd3c`, including corrected A
+`6aebb05153bda318e837d9a58312434080420ee2`, B
+`b625bc20a4c28da7cd16be5d8dc29216e1f4434e`, integration `b6daf0449b` and both required r2
+branches. The first push call was rejected for an abbreviated commit; the exact full head
+`1c8b3a8d4e4a7522ee00d015473b5d411578d0c6` was then supplied and returned
+`service_error: github_unavailable: the platform's git did not finish in time`. Direct post-push
+inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+MISTAKES.md entry 285 records the argument error. No publication or blind retry is claimed.
+MC §3.2.3 is launched next. Reminder `r1475702` remains scheduled.

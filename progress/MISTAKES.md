@@ -1613,3 +1613,7 @@ Updated: 2026-12-22T09:10:00Z
     before the build; the sufficient foreground rerun passed every check, including the repaired
     conservative spans and exact-base lint. Kind: tooling/workflow. Rule 19: use a background job
     with no short timeout; this was not a proof failure.
+285. **The AL §6.1.1 milestone push first used an abbreviated commit.** The connector correctly
+    rejected it because a full commit id is required. The exact full head was supplied on the next
+    call, which then reached the known platform transport timeout. Public `programme` was checked
+    and had not changed. Kind: tooling/workflow. Rule 19: pass an exact full head to `github_push`.
