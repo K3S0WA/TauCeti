@@ -39,18 +39,18 @@
   Each new file stays below 1,250 lines, each declaration at most 50 conservative lines, and the
   complete change below 3,000 added lines; split independent pieces before proof work if necessary.
   No stacked contribution or copied helper branch.
-- **Base.** Record the exact `programme` head at launch, after accepted MC §3.2.6 and §3.2.7 work
-  has been dealt with in roadmap order. Dependency inspection used `2bd0408eb7d810cbeb9f085accc46cedb067bc5d`.
-  Pins: Lean 4.38.0-rc2, Mathlib `3b556f815b813d7d43e156c4ffc2c07abb413ce0`.
-- **Readiness audit.** Canonical roadmap `828ae0f6440c119bb75afe6ee12bf775684b62a9` preserves the
+- **Base.** `f5ddb38480477ba8d4b894082fe44da182b3281f`, including accepted and integrated
+  MC §3.2.7 plus its progress records. MC §3.2.6 remains blocked with preserved WIP and is not
+  restarted. Pins: Lean 4.38.0-rc2, Mathlib `3b556f815b813d7d43e156c4ffc2c07abb413ce0`.
+- **Readiness audit.** Canonical roadmap `40b2068b7b85f1a662c780d9c6376260e4a35aa9` preserves the
   statement and Cisinski route. Upstream Tau Ceti `f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92` has
   only the generic properness definitions, not these theorems. Live #7256 explicitly covers §3.3.2.
   Exact-target search returns only #66083, whose 16 current files have no ModelCategory path and
   whose body expressly disclaims the general model-category result. `IsLeftProper` search is zero;
   broader keyword hits are unrelated. See `AUDIT.md` and `api/`; refresh at launch.
-- **Launch constraint.** Do not allocate another two-member run while `smy18c875` is active or
-  before MC §3.2.7 has launched under the current roadmap order. Launch with exactly two
-  `moonshotai/kimi-k3.1-pro` members, 400 steps each and 720 minutes when the slot is free.
+- **Launch constraint.** `smy1gghzg` ended solved with two accepted §3.2.7 proofs, releasing the
+  shared slot. Launch with exactly two `moonshotai/kimi-k3.1-pro` members, 400 steps each and 720
+  minutes; §3.3.3 follows after this target.
 - **Checks.** Exact hashes and clean TauCeti-only diff; named builds; all warning-fatal source
   replays; actual `long_lines.py`; exact-base scoped lint; native LocalAxioms; ordinary-import public
   signatures/principal axioms (only propext, Classical.choice and Quot.sound); focused `isModule`;

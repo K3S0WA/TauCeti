@@ -7266,3 +7266,19 @@ proofs, B `7d2007d330` and A `60eeb5267c`, `programme` at `c4738db397`, and both
 commits. Verification: `checks/mc-3.2.7-b-backup-refresh.log`; manifest:
 `backup/tauceti-unpushed.txt`. Disk is **23 GiB free**. No full verifier, push or PR was made.
 MC §3.3.2 is launched next, and the two-hour reminder is renewed.
+
+
+## MC §3.3.2 launched — 2026-12-24T14:27:18Z
+
+Ultramath `smy1nnal4` started on exact base `f5ddb38480477ba8d4b894082fe44da182b3281f` with two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+Direction A uses `verify-cofibrant-pushout` on `pr/cofibrant-pushout` for Cisinski's derived
+change-of-base adjunction, bifibrant conservativity and Brown preservation; Direction B uses
+`verify-cofibrant-pushout-alt` on `al/cofibrant-pushout` for independent direct localization/Brown.
+Both must prove the actual pushout weak equivalence, two-square homotopy-cocartesian pasting and
+all-objects-cofibrant `IsLeftProper`, with ordinary-import non-vacuous consumers and an early
+vertical slice. The launch refresh confirmed roadmap `40b2068b7b85f1a662c780d9c6376260e4a35aa9`
+and upstream `f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92`; #66083 still has 16 files, no
+ModelCategory path and an explicit disclaimer. Existing shared packages/config/build outputs were
+reused; no setup or full verifier was run. Allocation disk reading: **21 GiB free**. No accepted
+submissions yet and no accidental default allocations were made. A two-hour reminder will remain.

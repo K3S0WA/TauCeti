@@ -2,7 +2,7 @@
 
 ## Canonical statement and local dependencies
 
-- Fetched TauCetiRoadmap `origin/main` is `828ae0f6440c119bb75afe6ee12bf775684b62a9`.
+- Fetched TauCetiRoadmap `origin/main` is `40b2068b7b85f1a662c780d9c6376260e4a35aa9`.
   ModelCategories README lines 407–428 contain the full statement, Cisinski's under-category
   derived-adjunction route and the factor-and-paste argument; there is no diff from roadmap
   `b3fb53d6c654dd08d86a3be2cecbe418e5661c05` in this target file.
@@ -40,3 +40,14 @@ Raw public GitHub API responses are in `api/`; every search reported `incomplete
 
 This is a bounded launch-readiness audit, not a proof that unindexed code cannot overlap and not
 CI or reviewer approval. Refresh upstream main and open PRs at launch and before submission.
+
+## Launch refresh — 2026-12-24T14:25Z
+
+- Exact base is `f5ddb38480477ba8d4b894082fe44da182b3281f`, including integrated MC §3.2.7.
+- Roadmap `40b2068b7b85f1a662c780d9c6376260e4a35aa9` leaves the statement and proof route
+  unchanged. Upstream TauCeti remains `f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92` with only
+  generic properness.
+- The live claim still names §3.3.2. The only exact-target PR hit remains #66083; its refreshed
+  file list again contains 16 files and no ModelCategory path, and its body still expressly
+  disclaims the general model-category theorem. The raw files in `api/` were refreshed.
+- `smy1gghzg` ended solved with two accepted §3.2.7 proofs. No competing run is active.

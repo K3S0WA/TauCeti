@@ -1,4 +1,4 @@
-Canonical source: TauCetiRoadmap origin/main 828ae0f6440c119bb75afe6ee12bf775684b62a9,
+Canonical source: TauCetiRoadmap origin/main 40b2068b7b85f1a662c780d9c6376260e4a35aa9,
 TauCetiRoadmap/ModelCategoryTheory/ModelCategories/README.md lines 407–428.
 
 **3.3.2.** Prove: in any model category, the pushout of a weak equivalence between cofibrant objects along a
