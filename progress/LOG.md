@@ -6828,3 +6828,19 @@ branches. The first push call was rejected for an abbreviated commit; the exact 
 inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
 MISTAKES.md entry 285 records the argument error. No publication or blind retry is claimed.
 MC §3.2.3 is launched next. Reminder `r1475702` remains scheduled.
+
+## MC §3.2.3 launched — 2026-12-24T02:42:30Z
+
+Ultramath `smy0ygp1s` started on exact base `8114f0a3cf3983666de442553cbc6ec9f0419495` with two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+Direction A uses `verify-cocartesian-pushout` on `pr/cocartesian-pushout` for direct cofibrant
+resolution and the localized-square characterization; Direction B uses
+`verify-cocartesian-pushout-alt` on `al/cocartesian-pushout` for an independent localization,
+universal-property and transpose formulation. Both must prove the cofibrant pushout theorem, the
+genuine localized-square `Iso` characterization and transpose equivalence, without substituting
+§3.2.4 or §3.2.5. Preflight: `checks/next-mc-3.2.3/PREFLIGHT.md` and `canonical-excerpt.md`.
+Allocation disk reading: **36 GiB free**. No accepted submissions yet.
+
+MISTAKES.md entry 286 records the eight accidental default 8-member/100-step allocations, all
+stopped unused before the correct launch. Records and a safety-bundle refresh follow. Reminder
+`r1481805` replaces `r1475702` and remains active.

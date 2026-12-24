@@ -1617,3 +1617,9 @@ Updated: 2026-12-22T09:10:00Z
     rejected it because a full commit id is required. The exact full head was supplied on the next
     call, which then reached the known platform transport timeout. Public `programme` was checked
     and had not changed. Kind: tooling/workflow. Rule 19: pass an exact full head to `github_push`.
+286. **Eight accidental default Ultramath allocations were made before MC §3.2.3.** Each used 8
+    members and 100 steps and was stopped unused (`smy0ybwk9`, `smy0ycl4l`, `smy0ydax1`,
+    `smy0ydxj7`, `smy0yeg97`, `smy0yexp9`, `smy0yfd3q`, `smy0yg4db`). The intended run was then
+    started explicitly as `smy0ygp1s` with 2 members, 400 steps and 720 minutes. Kind:
+    tooling/workflow. Rule 19: verify `members`, `member_steps` and `minutes` in the arguments
+    before every `ultramath_start`; no candidate work was lost or duplicated.
