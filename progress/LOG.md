@@ -6982,3 +6982,14 @@ No full verifier or external CI is claimed.
 All dependent rows were recomputed: **MC §3.2.7 is newly ready**; §3.3.5 still waits on §3.3.2.
 The successor order after B is MC §3.2.6, §3.2.7, then the already ready §3.3.2 and §3.3.3.
 The A-result backup refresh and milestone push follow. Reminder `r1486778` remains active.
+
+## MC §3.2.5 A-result publication checkpoint — 2026-12-24T06:12:13Z
+
+The A-result bundle passed verification with **65 refs**, **17 prerequisites** and SHA-256
+`0cb968c83431f595ac180ff1057272bf226cba5405b2f9b9b0170986a57c3122`, including A
+`9ecad2a1e60995546696113d948855ab827a8742`, integration `1a123fab79` and both required r2
+branches. The milestone push of `c31c15a9f2037add568880164198a0e321ef3c0e` returned
+`service_error: github_unavailable: the platform's git did not finish in time`; direct post-push
+inspection still returns public `programme` at `c70e5c16b6c81faefde35dba3325015a8aaf8a3b`.
+No publication or blind retry is claimed. Direction B remains active, so no additional two-member
+run is started on the shared VM. Reminder `r1486778` remains scheduled.
