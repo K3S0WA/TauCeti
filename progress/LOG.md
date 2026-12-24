@@ -7081,3 +7081,26 @@ bundle passes `git bundle verify`, is **6,528,483 bytes**, and has SHA-256
 `checks/mc-3.2.7-preflight-backup-refresh.log` and `backup/tauceti-unpushed.txt`. Disk remains
 **27 GiB free**. No push was attempted for this documentation-only milestone and no new prover run
 was started; `smy18c875` remains active. Reminder `r1492213` is being renewed for two hours.
+
+## Queue checkpoint and MC §3.3.2 preflight — 2026-12-24T10:47:36Z
+
+The two-hour checkpoint found no submission awaiting verdict in `smy18c875`. Direction A now has
+uncommitted latching, lifting, latching-lifting and factorization sources; B has added compiling
+transfinite-lifting, factorization-recursion and initial-segment reindexing layers, including
+`LiftOn.hasLiftingProperty_of_relative`, `transfiniteSection` and `colimMap_mem_of_relative`.
+Neither direction has submitted the full arbitrary-well-order projective model structure,
+latching characterization and final-colimit theorem, so nothing was accepted or integrated. The
+existing bundle still verifies at SHA-256
+`69d9fa918589cd215ab34c52ebbcb5a9ba9223238a341535f7d5755709bd8828`; disk is **27 GiB free**.
+
+Prepared `checks/next-mc-3.3.2/PREFLIGHT.md`, canonical excerpt, readiness audit and raw API
+responses without starting another prover. Roadmap `828ae0f6440c119bb75afe6ee12bf775684b62a9`
+preserves the target and Cisinski's under-category derived-adjunction/factor-and-paste route;
+upstream TauCeti remains `f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92`. Live #7256 covers §3.3.2.
+The only exact-target PR hit is #66083: its 16 files have no ModelCategory path and its body
+explicitly says it does not prove the general model-category result. `IsLeftProper` search is zero;
+the broader hits are unrelated. Direction A uses the canonical derived change-of-base adjunction;
+B uses an independent direct-localization/Brown construction. Both must deliver the actual pushout
+weak equivalence, two-square homotopy-cocartesian pasting and all-objects-cofibrant `IsLeftProper`.
+The successor order remains §3.2.7, then §3.3.2 and §3.3.3 after `smy18c875` ends. No new run,
+full verifier, push or PR was started. The queue reminder is renewed for two hours.
