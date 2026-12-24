@@ -1646,3 +1646,6 @@ Updated: 2026-12-22T09:10:00Z
     run was then started explicitly as `smy14n68b` with 2 members, 400 steps and 720 minutes.
     Kind: tooling/workflow. Rule 19: verify `members`, `member_steps` and `minutes` in the
     arguments before every `ultramath_start`; no candidate work was lost or duplicated.
+292. **The MC §3.2.5 A coordinator replay began with a one-second invocation.** It was killed
+    before the build; the sufficient foreground rerun passed every check. Kind: tooling/workflow.
+    Rule 19: use a background job with no short timeout; this was not a proof failure.

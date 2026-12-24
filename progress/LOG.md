@@ -6966,3 +6966,19 @@ later one-sided form or §3.2.4 pasting. Preflight: `checks/next-mc-3.2.5/PREFLI
 MISTAKES.md entry 291 records fifteen accidental default allocations, all stopped unused before
 the correct launch. Records and a safety-bundle refresh follow. Reminder `r1486778` replaces
 `r1484325` and remains active.
+
+## MC §3.2.5 A integrated; B active — 2026-12-24T06:06:16Z
+
+Accepted and integrated Direction A `9ecad2a1e60995546696113d948855ab827a8742` as
+`1a123fab79`. It proves full two-sided cofibrant-span gluing with the actual `colim.map` via the
+projective span structure and Brown preservation. Coordinator replay passed the **2,336-job
+--wfail** build, both replays, **7** allowed axiom reports, native LocalAxioms (**11
+declarations/zero violations**), focused module-system checking, exact-base lint (**11
+declarations/13 linters/no findings**) and Q5 (**23/14**). Integrated tree/build/replays/API
+match and pass. Reviews: `checks/mc-3.2.5-a-coordinator-review.md` and
+`checks/mc-3.2.5-integrated-review.md`. MISTAKES.md entry 292 records the coordinator launch.
+No full verifier or external CI is claimed.
+
+All dependent rows were recomputed: **MC §3.2.7 is newly ready**; §3.3.5 still waits on §3.3.2.
+The successor order after B is MC §3.2.6, §3.2.7, then the already ready §3.3.2 and §3.3.3.
+The A-result backup refresh and milestone push follow. Reminder `r1486778` remains active.

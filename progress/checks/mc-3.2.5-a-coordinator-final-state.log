@@ -1,0 +1,7 @@
+2026-12-24T06:04:29Z
+## pr/cofibrant-span-gluing
+9ecad2a1e60995546696113d948855ab827a8742
+1caf9cef803761270d4b49e0306d27a46a3c21be0a8993b444f1df7b879f010b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cofibrant-span-gluing/TauCeti/AlgebraicTopology/ModelCategory/CofibrantSpanGluing.lean
+048631ca2fce4dec512529709dcf010896ab5ed64f218c8068a482629835bd38  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cofibrant-span-gluing/TauCeti/AlgebraicTopology/ModelCategory/CofibrantSpanGluingConsumer.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  216G   30G  88% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

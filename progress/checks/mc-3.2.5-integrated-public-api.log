@@ -1,0 +1,73 @@
+@HomotopicalAlgebra.Projective.weakEquivalence_colim_map : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] [inst_1 : HomotopicalAlgebra.ModelCategory C]
+  [inst_2 : CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan C]
+  {S T : CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C} (φ : S ⟶ T),
+  HomotopicalAlgebra.IsCofibrant S →
+    HomotopicalAlgebra.IsCofibrant T →
+      (∀ (j : CategoryTheory.Limits.WalkingSpan), HomotopicalAlgebra.WeakEquivalence (φ.app j)) →
+        HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Limits.colim.map φ)
+@HomotopicalAlgebra.Projective.weakEquivalence_colim_map_of_cofibrant_span : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] [inst_1 : HomotopicalAlgebra.ModelCategory C]
+  [inst_2 : CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan C]
+  {S T : CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C} (φ : S ⟶ T),
+  HomotopicalAlgebra.IsCofibrant (S.obj CategoryTheory.Limits.WalkingSpan.zero) →
+    HomotopicalAlgebra.IsCofibrant (S.obj CategoryTheory.Limits.WalkingSpan.left) →
+      HomotopicalAlgebra.IsCofibrant (S.obj CategoryTheory.Limits.WalkingSpan.right) →
+        HomotopicalAlgebra.Cofibration (S.map CategoryTheory.Limits.WalkingSpan.Hom.fst) →
+          HomotopicalAlgebra.Cofibration (S.map CategoryTheory.Limits.WalkingSpan.Hom.snd) →
+            HomotopicalAlgebra.IsCofibrant (T.obj CategoryTheory.Limits.WalkingSpan.zero) →
+              HomotopicalAlgebra.IsCofibrant (T.obj CategoryTheory.Limits.WalkingSpan.left) →
+                HomotopicalAlgebra.IsCofibrant (T.obj CategoryTheory.Limits.WalkingSpan.right) →
+                  HomotopicalAlgebra.Cofibration (T.map CategoryTheory.Limits.WalkingSpan.Hom.fst) →
+                    HomotopicalAlgebra.Cofibration (T.map CategoryTheory.Limits.WalkingSpan.Hom.snd) →
+                      HomotopicalAlgebra.WeakEquivalence (φ.app CategoryTheory.Limits.WalkingSpan.zero) →
+                        HomotopicalAlgebra.WeakEquivalence (φ.app CategoryTheory.Limits.WalkingSpan.left) →
+                          HomotopicalAlgebra.WeakEquivalence (φ.app CategoryTheory.Limits.WalkingSpan.right) →
+                            HomotopicalAlgebra.WeakEquivalence (CategoryTheory.Limits.colim.map φ)
+@HomotopicalAlgebra.Projective.CofibrantSpanGluingConsumer.weakEquivalence_colim_map_identity_span : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] [inst_1 : HomotopicalAlgebra.ModelCategory C]
+  [inst_2 : CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan C] (X : C)
+  [HomotopicalAlgebra.IsCofibrant X],
+  HomotopicalAlgebra.WeakEquivalence
+    (CategoryTheory.Limits.colim.map
+      (CategoryTheory.CategoryStruct.id
+        (CategoryTheory.Limits.span (CategoryTheory.CategoryStruct.id X) (CategoryTheory.CategoryStruct.id X))))
+@HomotopicalAlgebra.Projective.CofibrantSpanGluingConsumer.initialLegSpan : {C : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    [HomotopicalAlgebra.ModelCategory C] → C → CategoryTheory.Functor CategoryTheory.Limits.WalkingSpan C
+@HomotopicalAlgebra.Projective.CofibrantSpanGluingConsumer.initialLegSpanMap : {C : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    [inst_1 : HomotopicalAlgebra.ModelCategory C] →
+      {X Y : C} →
+        (X ⟶ Y) →
+          (HomotopicalAlgebra.Projective.CofibrantSpanGluingConsumer.initialLegSpan X ⟶
+            HomotopicalAlgebra.Projective.CofibrantSpanGluingConsumer.initialLegSpan Y)
+@HomotopicalAlgebra.Projective.CofibrantSpanGluingConsumer.isCofibrant_initialLegSpan : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] [inst_1 : HomotopicalAlgebra.ModelCategory C] (X : C)
+  [HomotopicalAlgebra.IsCofibrant X],
+  HomotopicalAlgebra.IsCofibrant (HomotopicalAlgebra.Projective.CofibrantSpanGluingConsumer.initialLegSpan X)
+@HomotopicalAlgebra.Projective.CofibrantSpanGluingConsumer.weakEquivalence_colim_map_initialLegSpanMap : ∀
+  {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C] [inst_1 : HomotopicalAlgebra.ModelCategory C]
+  [inst_2 : CategoryTheory.Limits.HasColimitsOfShape CategoryTheory.Limits.WalkingSpan C] {X Y : C} (f : X ⟶ Y)
+  [HomotopicalAlgebra.IsCofibrant X] [HomotopicalAlgebra.IsCofibrant Y] [HomotopicalAlgebra.WeakEquivalence f],
+  HomotopicalAlgebra.WeakEquivalence
+    (CategoryTheory.Limits.colim.map (HomotopicalAlgebra.Projective.CofibrantSpanGluingConsumer.initialLegSpanMap f))
+'HomotopicalAlgebra.Projective.weakEquivalence_colim_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.weakEquivalence_colim_map_of_cofibrant_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CofibrantSpanGluingConsumer.weakEquivalence_colim_map_identity_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CofibrantSpanGluingConsumer.initialLegSpan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CofibrantSpanGluingConsumer.initialLegSpanMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CofibrantSpanGluingConsumer.isCofibrant_initialLegSpan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CofibrantSpanGluingConsumer.weakEquivalence_colim_map_initialLegSpanMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
