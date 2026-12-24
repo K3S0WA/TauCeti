@@ -7337,3 +7337,20 @@ searches returned zero with complete results. The only Intention hit is this pro
 whose refreshed body explicitly covers §3.3.3. Updated `checks/next-mc-3.3.3/PREFLIGHT.md`,
 `canonical-excerpt.md`, `AUDIT.md`, and validated raw API files. `smy1nnal4` has ended solved, so
 the two-member slot is free. No new run has yet been started in this record section.
+
+## MC §3.3.3 launched — 2026-12-24T16:24:51Z
+
+Ultramath `smy1ruehy` started on exact base `5ec98cf6dfd162f327daff251d9797a4cb49684f` with two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+Direction A uses `verify-left-proper-pushout` on `pr/left-proper-pushout` for direct projective-span
+resolution; Direction B uses `verify-left-proper-pushout-alt` on `al/left-proper-pushout` for
+independent factor-and-paste using left properness. Both must prove actual
+`IsHomotopyCocartesian` for an arbitrary actual pushout square with one cofibration leg and arbitrary
+localizations, without §3.3.2 or later gluing results. The task includes ordinary-import non-vacuous
+consumers, an early vertical slice, exact checks and the recurring mistake rules.
+
+The launch audit refresh found zero exact-target/proper-homotopy-cocartesian open PRs and only this
+programme's #7256 Intention. Both worktrees are clean at the exact base with existing shared
+packages/config/build outputs reused; no setup or full verifier was run. Allocation disk reading:
+**17 GiB free**, above the 15 GiB small-build threshold. No accidental default allocations were
+made. Refresh the launch safety bundle and keep the two-hour reminder active.
