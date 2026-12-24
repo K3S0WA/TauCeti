@@ -7318,3 +7318,22 @@ All dependent rows were recomputed: §3.3.4 now waits only on §3.3.3; §3.3.5 i
 but follows §3.3.3 in roadmap order. B is integrated; A is not stacked. Disk is **20 GiB free**.
 No full verifier, external CI, push or PR is claimed. Refresh the safety bundle, refresh §3.3.3's
 launch audit, and launch §3.3.3 with exactly two Kimi/max members, 400 steps each, 720 minutes.
+
+## MC §3.3.2 solved-result backup refresh — 2026-12-24T16:22:18Z
+
+Refreshed the required safety bundle after both acceptances. It passes `git bundle verify`, emits
+**9 refs** with **15 prerequisites** and two upstream-only positive refs, is **6,725,607 bytes**,
+and has SHA-256 `9f46fa5ae814e2bdb0db794997e2c88975a5139e54b500db3da7e2077e4cdc23`.
+It includes A `40ee42054f`, B `d3cfec5930`, and `programme` at `4c10ea7698` (whose history contains
+integrated B `b7337f924e`). Verification: `checks/mc-3.3.2-solved-backup-refresh.log`; manifest:
+`backup/tauceti-unpushed.txt`. Fork heads were refreshed by exact `git ls-remote` comparison. Disk
+is **20 GiB free**. No full verifier, push or PR was made.
+
+## MC §3.3.3 launch-readiness refresh — 2026-12-24T16:22:18Z
+
+Fetched roadmap `ddf6596263ccaea374c742097b04192729ebff5a` leaves the target statement and Needs
+unchanged; upstream TauCeti remains `f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92`. Both exact open-PR
+searches returned zero with complete results. The only Intention hit is this programme's open #7256,
+whose refreshed body explicitly covers §3.3.3. Updated `checks/next-mc-3.3.3/PREFLIGHT.md`,
+`canonical-excerpt.md`, `AUDIT.md`, and validated raw API files. `smy1nnal4` has ended solved, so
+the two-member slot is free. No new run has yet been started in this record section.

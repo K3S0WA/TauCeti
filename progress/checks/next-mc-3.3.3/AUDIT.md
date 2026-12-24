@@ -19,3 +19,16 @@
 
 Raw public API responses are in `api/`. This is a bounded launch-readiness audit, not CI, reviewer
 approval or a proof that unindexed code cannot overlap. Refresh upstream and open PRs at launch.
+
+## Launch refresh — 2026-12-24T16:22:18Z
+
+- `smy1nnal4` ended solved with two accepted §3.3.2 proofs; B is integrated and A is preserved as
+  an independent alternative. The shared two-member slot is free.
+- Fetched TauCetiRoadmap `origin/main` is `ddf6596263ccaea374c742097b04192729ebff5a`; the
+  §3.3.3 statement and Needs are unchanged. Fetched TauCeti `tauceti/main` remains
+  `f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92` and supplies generic properness only.
+- Exact open TauCeti PR searches for `"ModelCategories" "3.3.3"` and
+  `"homotopy cocartesian" "proper"` both returned **0**, `incomplete_results=false`.
+- The Intention search returned only open TauCetiRoadmap#7256, assigned to `K3S0WA`; its refreshed
+  body explicitly lists §3.3.3 under **Next, in progress**. Raw API responses were replaced after
+  validation in `api/`. No PR, issue, comment or push was made.

@@ -1,4 +1,4 @@
-Canonical source: TauCetiRoadmap origin/main b1a671daa64a50df8b5e757a9624fbf61ad202c7,
+Canonical source: TauCetiRoadmap origin/main ddf6596263ccaea374c742097b04192729ebff5a,
 TauCetiRoadmap/ModelCategoryTheory/ModelCategories/README.md lines 430–433.
 
 **3.3.3.** Prove: in a left proper model category every pushout square one of whose legs is a cofibration is

@@ -29,14 +29,14 @@
 - **Base.** Record the exact `programme` head at launch after MC §3.3.2 has been dealt with in
   roadmap order. Dependency inspection used `6b49e7458e33d4a33fdc06b2bdea7835d2c84bf3`. Pins:
   Lean 4.38.0-rc2, Mathlib `3b556f815b813d7d43e156c4ffc2c07abb413ce0`.
-- **Readiness audit.** Canonical roadmap `b1a671daa64a50df8b5e757a9624fbf61ad202c7` preserves the
+- **Readiness audit.** Canonical roadmap `ddf6596263ccaea374c742097b04192729ebff5a` preserves the
   statement. Upstream TauCeti `f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92` supplies only generic
-  properness, not this theorem. Live #7256 explicitly covers §3.3.3. Exact-target and proper/
-  homotopy-cocartesian PR searches both returned zero complete results. See `AUDIT.md` and `api/`;
-  refresh at launch.
-- **Launch constraint.** Do not start while `smy1gghzg` still needs the shared slot or before
-  §3.3.2 has launched under current order. Launch with exactly two `moonshotai/kimi-k3.1-pro`
-  members, 400 steps each and 720 minutes when the slot is free.
+  properness, not this theorem. Live #7256 explicitly covers §3.3.3. The 2026-12-24T16:19Z refresh
+  again returned zero exact-target and proper/homotopy-cocartesian PRs; the only Intention hit is
+  this programme's #7256. See `AUDIT.md` and `api/`.
+- **Launch constraint.** `smy1nnal4` ended solved with both §3.3.2 directions accepted, releasing
+  the shared slot. Launch now with exactly two `moonshotai/kimi-k3.1-pro` members, 400 steps each
+  and 720 minutes. Record the exact post-acceptance `programme` head in the launch log and task.
 - **Checks.** Exact hashes and clean TauCeti-only diff; named builds; warning-fatal source replays;
   actual `long_lines.py`; exact-base scoped lint; native LocalAxioms; ordinary-import signatures and
   principal axioms limited to propext, Classical.choice and Quot.sound; focused `isModule`;
