@@ -7552,3 +7552,13 @@ verified bundle; old branches and sources remain preserved. The exact open-targe
 zero, merged #66083 is simplicial-set-specific and no dependency, and #7256 covers the target. No
 new source checkout, setup or full verifier was used. Allocation disk reading: **16 GiB free**.
 Refresh the launch backup and keep the two-hour reminder active. MC §3.2.6 follows this target.
+
+## MC §3.3.5 launch backup refresh — 2026-12-24T19:31:30Z
+
+The launch bundle passes `git bundle verify`, emits **16 refs** with **16 prerequisites** and two
+upstream-only positive refs, is **6,831,693 bytes**, and has SHA-256
+`e8feb688d0263ebdbdd6f4c4e60bc4b299443d39f070326dad3181b759ce19e5`. It includes both accepted
+§3.3.4 proofs, integrated A, r3, both new §3.3.5 base branches at `0e483a3174`, and `programme`
+at `d90caa10bd` with the launch record. Verification: `checks/mc-3.3.5-launch-backup-refresh.log`;
+manifest: `backup/tauceti-unpushed.txt`. Disk is **16 GiB free**. No full verifier, push or PR was
+made. The reminder is renewed for `smy1yh3n5`.
