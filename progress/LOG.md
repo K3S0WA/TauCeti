@@ -7294,3 +7294,27 @@ upstream-only positive refs, is **6,696,768 bytes**, and has SHA-256
 commits. Verification: `checks/mc-3.3.2-launch-backup-refresh.log`; manifest:
 `backup/tauceti-unpushed.txt`. Disk is **21 GiB free**. No full verifier, push or PR was made.
 The two-hour reminder is renewed.
+
+## MC §3.3.2 solved with two proofs — 2026-12-24T16:18:22Z
+
+Accepted Direction B `d3cfec59308937e842b5de4722e1e7fdd34841cb` and integrated it unchanged as
+`b7337f924e500764bee7107af237fd938266c821`; accepted Direction A
+`40ee42054fb4b026080b0659d1555226808a48be` as an independent alternative and ended `smy1nnal4`
+solved with two proofs. B uses the under-unit/adjunct criterion, Brown factorization and actual
+factor-and-paste. A independently constructs the derived under-category adjunction, bifibrant
+conservativity, right-derived composition and Brown preservation. Neither uses §3.3.3 or §3.3.5.
+
+B's coordinator replay passed the **4,580-job --wfail** build, all four replays, **19** allowed
+axiom reports, independent consumers, native LocalAxioms **149/0**, exact-base lint **148**
+declarations/no findings, focused isModule and spans max **39**. Its integrated replay passed the
+same build/replays/consumers and **149/0** with byte-identical TauCeti sources. A passed the
+**4,578-job** build, all three replays, **27** allowed reports, independent derived and square
+consumers, native LocalAxioms **62/0**, exact-base lint **62** declarations/no findings and spans
+max **40**. Reviews: `checks/mc-3.3.2-b-coordinator-review.md`,
+`checks/mc-3.3.2-a-coordinator-review.md`, and `checks/mc-3.3.2-integrated-review.md`.
+MISTAKES.md entries 299–300 record coordinator-only harness and foreground-launch mistakes.
+
+All dependent rows were recomputed: §3.3.4 now waits only on §3.3.3; §3.3.5 is dependency-ready
+but follows §3.3.3 in roadmap order. B is integrated; A is not stacked. Disk is **20 GiB free**.
+No full verifier, external CI, push or PR is claimed. Refresh the safety bundle, refresh §3.3.3's
+launch audit, and launch §3.3.3 with exactly two Kimi/max members, 400 steps each, 720 minutes.

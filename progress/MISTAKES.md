@@ -1685,3 +1685,19 @@ Updated: 2026-12-22T09:10:00Z
     the 23 axiom reports, the independent rectangle consumer and native checks had passed. The
     complete 3,600-second rerun then passed every check. Kind: tooling/workflow. Rule: launch the
     complete review with `background: true` and no short timeout; these were not candidate failures.
+
+299. **The MC §3.3.2 coordinator-only consumer harnesses had section and local-instance errors.**
+    B's first consumer inherited an unused model-category instance; putting `omit` after its
+    docstring then caused a syntax error, fixed by placing `omit ... in` before the docstring. A's
+    extra derived-API consumer needed the same local under-pushout Quillen instance as the source
+    statement, then initially reused its declaration name; a uniquely named local instance fixed
+    both. All edits were confined to `.scratch`; candidate sources were unchanged and later passed.
+    Kind: tooling/workflow. Rule: test section variables, command placement and local instances in
+    coordinator harnesses before treating their failures as proof evidence.
+
+300. **The MC §3.3.2 reviews again used bounded foreground launches despite the recorded lesson.**
+    One integrated invocation had a one-second timeout and was killed; the successful candidate,
+    integrated and A reviews were then run in the foreground with longer explicit timeouts rather
+    than through the required background mechanism. Every complete final check passed. Kind:
+    tooling/workflow. Rule: use `background: true` with no short timeout for every potentially
+    multi-minute review and integrated replay; these were not candidate or mathematical failures.
