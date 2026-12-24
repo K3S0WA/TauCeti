@@ -93,14 +93,17 @@ lemma diagramIsoSpan_hom_cocone [ModelCategory C] (S : WalkingSpan ⥤ C)
       (cocone (pushoutSquare S)).ι.app j = colimit.ι S j := by
   rcases j with (_ | _ | _)
   · with_unfolding_all
-      simp [diagramIsoSpan, pushoutSquare, cocone]
+      simp only [cocone_pt, Functor.const_obj_obj, span_zero, diagramIsoSpan_hom_app,
+        eqToIso_refl, Iso.refl_hom]
       exact (Category.id_comp (S.map WalkingSpan.Hom.fst ≫
         colimit.ι S WalkingSpan.left)).trans (colimit.w S WalkingSpan.Hom.fst)
   · with_unfolding_all
-      simp [diagramIsoSpan, pushoutSquare, cocone]
+      simp only [cocone_pt, Functor.const_obj_obj, span_left, diagramIsoSpan_hom_app,
+        eqToIso_refl, Iso.refl_hom]
       exact Category.id_comp _
   · with_unfolding_all
-      simp [diagramIsoSpan, pushoutSquare, cocone]
+      simp only [cocone_pt, Functor.const_obj_obj, span_right, diagramIsoSpan_hom_app,
+        eqToIso_refl, Iso.refl_hom]
       exact Category.id_comp _
 
 @[reassoc, simp]
