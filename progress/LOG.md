@@ -7476,3 +7476,19 @@ upstream-only positive refs, is **6,797,273 bytes**, and has SHA-256
 at `90410c7f6f` with the launch record. Verification: `checks/mc-3.3.4-launch-backup-refresh.log`;
 manifest: `backup/tauceti-unpushed.txt`. Disk is **16 GiB free**. No full verifier, push or PR was
 made. The reminder is renewed for `smy1vhj7g`.
+
+## MC §3.3.4 Direction A accepted; §3.3.5 preflight — 2026-12-24T18:46:02Z
+
+Accepted Direction A `62156e161210116d8686587ab72d854c1f68a4ce` by direct opposite transport.
+Coordinator replay passed the **4,588-job --wfail** build, both source replays, **14** allowlisted
+axiom reports, independent consumers, native LocalAxioms **17/0**, focused isModule, exact-base lint
+**17 declarations/13 linters/no findings**, and spans max **26**. Review:
+`checks/mc-3.3.4-a-coordinator-review.md`. Direction B remains active; no integration is selected.
+
+Prepared `checks/next-mc-3.3.5/PREFLIGHT.md`, canonical excerpt, audit and raw API responses without
+starting another run. Exact open-target PR search is zero. #66083 was merged at 18:08 UTC, has 16
+files with no ModelCategory path, and expressly disclaims the general §3.3.2/§3.3.5 results, so it
+is neither a collision nor a dependency. #7256 covers §3.3.5. Upstream TauCeti is `4cab27443e` and
+roadmap `51b99d60fd`; the canonical statement and proof route are unchanged. Direction A will use
+the canonical two-homotopy-cocartesian-square argument; B will use direct projective-span and
+injective-cospan resolution. Refresh state at launch after §3.3.4 finishes.
