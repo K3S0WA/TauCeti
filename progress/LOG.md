@@ -7604,3 +7604,20 @@ Direction B uses transfinite-composition stability with an early model-structure
 second note's seven-step plan remains unformalized and must be checked before use. Exact-target PR
 search is zero; #66336 is unrelated abelian/homological algebra with no ModelCategory path; #7256
 covers the target. No new run has been started in this record section.
+
+## MC §3.2.6 resumed — 2026-12-24T20:43:22Z
+
+Ultramath `smy2136q9` started from exact Direction B WIP `19f8f97619839db9d1c9a7d7820332ad1b5ad56f`
+with two `moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+Direction A uses `verify-transfinite-projective` on `pr/transfinite-projective-r2` for the second
+note's lifting-first/no-transfinite-composition route; Direction B reuses
+`verify-transfinite-projective-alt` on `al/transfinite-projective-r2` for independent
+transfinite-composition stability with an early model-structure skeleton. Both must prove the full
+projective model structure, latching/cofibrant-object characterization and final-colimit invariance,
+with a small nonempty well order and ordinary-import consumers. The elaboration-failing A WIP is
+historical only and the failed infrastructure-first allocation is not repeated.
+
+The exact-target PR search returned zero; #66336 is unrelated abelian/homological algebra and #7256
+covers the target. Both preserved worktrees are clean at the shared WIP with existing packages and
+configuration; no new source checkout, setup or full verifier was used. Allocation disk reading:
+**16 GiB free**. Refresh the launch backup and keep the two-hour reminder active.
