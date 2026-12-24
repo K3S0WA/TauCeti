@@ -182,7 +182,8 @@ def recursiveWithTopP [WellFoundedLT J] [HasColimitsOfSize.{w, w} C] [HasPushout
       naturality {i j} f := by
         -- Reindexing the top interval only removes the subtype wrapper.
         change (withTopIicTopIso.symm.equivalence.functor ⋙ d.Z).map f ≫
-            d.p.app (withTopIicTopIso.symm j) = d.p.app (withTopIicTopIso.symm i) ≫ (withTopDiagram Y).map f
+            d.p.app (withTopIicTopIso.symm j) =
+          d.p.app (withTopIicTopIso.symm i) ≫ (withTopDiagram Y).map f
         exact d.p.naturality (withTopIicTopIso.symm.monotone.functor.map f) }
 
 @[simp] lemma recursiveWithTopI_app [WellFoundedLT J] [HasColimitsOfSize.{w, w} C]
@@ -262,7 +263,8 @@ variable {X Y : J ⥤ C} {φ : X ⟶ Y} {I J' : MorphismProperty C}
   [HasColimitsOfSize.{w, w} C] [HasPushouts C]
 
 /-- The previous strict diagram presents the latching object of a presented stage. -/
-def extendLatchingObjIso (d : FactorizationOn φ (Set.Iio j)) (hf : MapFactorizationData I J' (corner d)) :
+def extendLatchingObjIso (d : FactorizationOn φ (Set.Iio j))
+    (hf : MapFactorizationData I J' (corner d)) :
     latchingObj ((d.extend hf).Z) ⟨j, le_rfl⟩ ≅
       colimit d.Z := by
   let e := initialSegIioIso (Set.initialSegIic j) ⟨j, le_rfl⟩
@@ -273,7 +275,8 @@ def extendLatchingObjIso (d : FactorizationOn φ (Set.Iio j)) (hf : MapFactoriza
       (e.equivalence.functor.map f))
 
 /-- The previous corner pushout presents the pushout below a presented stage. -/
-lemma extendIsPushout (d : FactorizationOn φ (Set.Iio j)) (hf : MapFactorizationData I J' (corner d)) :
+lemma extendIsPushout (d : FactorizationOn φ (Set.Iio j))
+    (hf : MapFactorizationData I J' (corner d)) :
     IsPushout (latchingMap ((Set.initialSegIic j).monotone.functor ⋙ X) ⟨j, le_rfl⟩)
       (colimMap (restrictionMap ((d.extend hf).i) ⟨j, le_rfl⟩))
       (pushout.inl (latchingMap X j) (colimMap d.i))
@@ -321,7 +324,8 @@ lemma extendIsPushout (d : FactorizationOn φ (Set.Iio j)) (hf : MapFactorizatio
     (by simp) (by dsimp [eZ]; simp)
 
 /-- The first extension component is the chosen corner factorization. -/
-lemma extend_inl_corner (d : FactorizationOn φ (Set.Iio j)) (hf : MapFactorizationData I J' (corner d)) :
+lemma extend_inl_corner (d : FactorizationOn φ (Set.Iio j))
+    (hf : MapFactorizationData I J' (corner d)) :
     pushout.inl (latchingMap X j) (colimMap d.i) ≫
       (hf.i ≫ (ofCoconeObjIsoPt
         (newCocone d hf)).inv) =

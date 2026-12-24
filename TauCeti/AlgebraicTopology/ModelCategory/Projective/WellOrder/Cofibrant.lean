@@ -93,7 +93,8 @@ lemma isCofibrant_wellOrder_iff [ModelCategory C] [HasColimitsOfSize.{w, w} C]
     rw [cofibration_iff, cofibrations_wellOrder_def]
     intro t
     exact ⟨initialLatchingData X t, by
-      simpa only [initialLatchingData_P, initialLatchingData_corner] using (cofibration_iff _).1 (h t)⟩
+      simpa only [initialLatchingData_P, initialLatchingData_corner] using
+        (cofibration_iff _).1 (h t)⟩
 
 private theorem colimConstAdj_wellOrder_isQuillen [ModelCategory C]
     [HasColimitsOfSize.{w, w} C] [HasPushouts C] [Nonempty J] [WellFoundedLT J] :
