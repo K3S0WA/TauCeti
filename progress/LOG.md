@@ -7773,3 +7773,12 @@ warning-fatal build, exact-base lint (**418 declarations/13 linters/no findings*
 (**418/0**), all four source replays, actual long lines and an ordinary-import six-equivalence consumer.
 Q1–Q5 and the entry are committed. Refresh the bundle before branch 5. Disk is **16 GiB free**. No full
 verifier, external CI, push or PR is claimed.
+
+## Backup after submission 4/10 — 2026-12-25T01:59:55Z
+
+Bundle verification passed after `pr/sub-algebra-equifiers`: **21 refs**, **16 prerequisites**, two
+upstream-only positive refs, **6,524,820 bytes**, SHA-256
+`a86d0cb3c59518d680621fce4915dc607440fea5f8ab24f4ad9a1887cc74f59c`. It includes head
+`a173959fef0` and `programme` at `6edc09a78b3` with the Quality pass and entry. Verification:
+`checks/sub-algebra-equifiers/backup-refresh.log`. Next: branch 5, localization and model-structure
+uniqueness, with the scratch-tested resolution split for the 60-line localization proof.
