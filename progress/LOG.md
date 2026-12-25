@@ -7841,3 +7841,12 @@ clean main checkout (package sources and the shared cache preserved), the resume
 LocalAxioms passed (**45/0**), and both replays, actual long lines and the ordinary-import consumer
 passed. Q1–Q5 and the entry are committed. Refresh the bundle before branch 8. Disk is **16 GiB free**.
 No full verifier, external CI, push or PR is claimed.
+
+## Backup after submission 7/10 — 2026-12-25T02:35:08Z
+
+Bundle verification passed after `pr/sub-morse-triad`: **24 refs**, **16 prerequisites**, two
+upstream-only positive refs, **6,569,437 bytes**, SHA-256
+`ca3be231d47e477bac9c8115377539b208e6f737c2174fba612404b0c3a0455c`. It includes head
+`06951e00d82` and `programme` at `60f1b3ba839` with the Quality pass and entry. Verification:
+`checks/sub-morse-triad/backup-refresh.log`. Next: branch 8, ball-exterior compactness, connectedness,
+embedding and sphere/bicollar API; `BallExteriorBoundarySum.lean` stays a separate following branch.
