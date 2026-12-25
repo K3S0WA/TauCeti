@@ -8321,3 +8321,14 @@ actual selected-cell membership. Independent replay passed the 2,652-job six-mod
 four replays, native **174/0**, six standard-only axiom reports, isModule **4/4**, spans and
 exact-base lint. Review: `checks/mc-4.2.3-p1a-complete/REVIEW.md`. This is not Corollary 8.7.7 or
 the full PGM theorem. Refresh the backup, then integrate. Non-strict hom estimation remains active.
+
+## P1a integrated — 2026-12-25T20:10:37Z
+
+Integrated accepted concatenation through `cb37cf174c5ebe2e94647155fe291ba29f5b4150`. The
+initial modify/delete conflict was an omitted unintegrated P1 prerequisite, not a proof failure;
+only the required generic dependencies were added, and all eight modules passed replay: eight
+warning-fatal replays, native **301/0**, six standard-only axiom reports, isModule **8/8**, and
+exact-base lint **301 declarations/13 linters/no findings**. Review:
+`checks/mc-4.2.3-p1a-integrated/REVIEW.md`. MC §4.2.3 still needs filtered small-subcomplex
+presentation and the non-strict hom estimate. Refresh the backup before allocating the next
+prerequisite. No full verifier, external CI, push or PR is claimed.

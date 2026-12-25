@@ -1941,3 +1941,10 @@ Updated: 2026-12-22T09:10:00Z
     lifting argument remains a separate possibility. Kind: source statement/false premise. Rule 1/2/9:
     check the exact source arithmetic, accept valid obstructions, and never silently weaken a cited
     statement while assembling the target.
+
+340. **The first P1a integration omitted the unintegrated P1 prerequisite files.** Cherry-picking
+    only the final three commits caused a modify/delete conflict on `CellSubcomplex.lean`, because
+    the accepted P1a range edits a file that was never on programme. The integration was repaired by
+    including only the required generic P1 dependencies and replaying all eight modules. Kind:
+    process/integration. Rule 16/17: check the whole import closure at the integration base rather
+    than assuming every accepted branch ancestor is already integrated.

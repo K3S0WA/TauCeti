@@ -1,0 +1,10 @@
+PASS exact head, scope, clean tree, forbidden scan
+PASS actual long_lines.py
+PASS eight-module --wfail build
+PASS all eight exact-source warning-fatal replays
+PASS native LocalAxioms zero violations
+PASS ordinary-import signatures and six standard-only axiom reports
+PASS focused module-system check
+PASS declaration spans
+PASS exact-base scoped lint
+INTEGRATED P1A CHECKS PASS
