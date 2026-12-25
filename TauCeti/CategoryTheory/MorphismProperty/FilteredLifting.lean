@@ -75,10 +75,12 @@ variable [∀ i : I.toSet, IsCardinalPresentable i.val.left κ₁]
 variable [∀ i : I.toSet, IsCardinalPresentable i.val.right κ₁]
 variable (h : SharplyLT κ₁ κ₂) (hf : I.rlp X.hom)
 
-include h hf in
-/-- Every lifting square has a diagonal at a sufficiently large stage. -/
-lemma exists_liftRefinement (s : LiftingSquare I (p.diag.obj j)) :
-    Nonempty (LiftRefinement p s) := by
+include h in
+/-- A lift which already factors through a stage can be refined to a coherent diagonal. -/
+lemma exists_liftRefinement_of_lift_above (s : LiftingSquare I (p.diag.obj j))
+    (l : Arrow.LiftStruct (s.square ≫ p.ι.app j)) {k₀ : J}
+    (d : s.i.val.right ⟶ (p.diag.obj k₀).left)
+    (hd : d ≫ (p.ι.app k₀).left = l.l) : Nonempty (LiftRefinement p s) := by
   let _ (i : I.toSet) : IsCardinalPresentable i.val.left κ₂ := isCardinalPresentable_of_le _ h.le
   let _ (i : I.toSet) : IsCardinalPresentable i.val.right κ₂ := isCardinalPresentable_of_le _ h.le
   let _ : HasColimitsOfShape J C := HasCardinalFilteredColimits.hasColimitsOfShape C κ₂ J
@@ -88,47 +90,26 @@ lemma exists_liftRefinement (s : LiftingSquare I (p.diag.obj j)) :
         { app j := (p.ι.app j).left
           naturality _ _ f := congrArg (fun q ↦ q.left) (p.ι.naturality f) }
       isColimit := (isColimitOfPreserves Arrow.leftFunc p.isColimit).ofIsoColimit
-        (Cocone.ext (Iso.refl _) (fun j => by
-          dsimp
-          apply Category.comp_id)) }
+        (Cocone.ext (Iso.refl _) (fun j => by dsimp; apply Category.comp_id)) }
   let Y' : ColimitPresentation J (Arrow.rightFunc.obj X) :=
     { diag := p.diag ⋙ Arrow.rightFunc
       ι :=
         { app j := (p.ι.app j).right
           naturality _ _ f := congrArg (fun q ↦ q.right) (p.ι.naturality f) }
       isColimit := (isColimitOfPreserves Arrow.rightFunc p.isColimit).ofIsoColimit
-        (Cocone.ext (Iso.refl _) (fun j => by
-          dsimp
-          apply Category.comp_id)) }
-  let _ : IsCardinalPresentable (Arrow.mk s.generator).left κ₂ :=
-    inferInstanceAs (IsCardinalPresentable s.i.val.left κ₂)
-  let _ : IsCardinalPresentable (Arrow.mk s.generator).right κ₂ :=
-    inferInstanceAs (IsCardinalPresentable s.i.val.right κ₂)
-  obtain ⟨l⟩ := (Arrow.hasLiftingProperty_iff _ _).1 (hf _ s.generator_mem)
-    (s.square ≫ p.ι.app j)
-  obtain ⟨k₀, _a, d, hd⟩ := IsCardinalPresentable.exists_hom_above_of_isColimit κ₂
-    X'.isColimit l.l j
-  have hd' : d ≫ (p.ι.app k₀).left = l.l := hd
-  have hl : s.i.val.hom ≫ l.l = (s.square ≫ p.ι.app j).left := l.fac_left
-  have hr : l.l ≫ X.hom = (s.square ≫ p.ι.app j).right := l.fac_right
+        (Cocone.ext (Iso.refl _) (fun j => by dsimp; apply Category.comp_id)) }
   have hL : (s.i.val.hom ≫ d) ≫ X'.ι.app k₀ = s.square.left ≫ X'.ι.app j := by
-    dsimp [X']
-    rw [Category.assoc, hd]
-    exact hl
+    dsimp [X']; rw [Category.assoc, hd]; exact l.fac_left
   obtain ⟨k₁, b, c, hL'⟩ := IsCardinalPresentable.exists_eq_of_isColimit κ₂
     X'.isColimit (s.i.val.hom ≫ d) s.square.left hL
-  have hb : (p.diag ⋙ Arrow.rightFunc).map b ≫ Y'.ι.app k₁ = Y'.ι.app k₀ := by
-    change (p.diag.map b).right ≫ (p.ι.app k₁).right = (p.ι.app k₀).right
-    exact (congrArg (fun q ↦ q.right) (p.ι.naturality b)).trans (Category.comp_id _)
-  have hc : (p.diag ⋙ Arrow.rightFunc).map c ≫ Y'.ι.app k₁ = Y'.ι.app j := by
-    change (p.diag.map c).right ≫ (p.ι.app k₁).right = (p.ι.app j).right
-    exact (congrArg (fun q ↦ q.right) (p.ι.naturality c)).trans (Category.comp_id _)
+  have hb : (p.diag ⋙ Arrow.rightFunc).map b ≫ Y'.ι.app k₁ = Y'.ι.app k₀ := Y'.w b
+  have hc : (p.diag ⋙ Arrow.rightFunc).map c ≫ Y'.ι.app k₁ = Y'.ι.app j := Y'.w c
   have hR : (d ≫ (p.diag.obj k₀).hom ≫ (p.diag ⋙ Arrow.rightFunc).map b) ≫ Y'.ι.app k₁ =
       (s.square.right ≫ (p.diag ⋙ Arrow.rightFunc).map c) ≫ Y'.ι.app k₁ := by
     simp only [Category.assoc, hb, hc]
     dsimp [Y']
-    rw [← (p.ι.app k₀).w, ← Category.assoc, hd']
-    simpa using hr
+    rw [← (p.ι.app k₀).w, ← Category.assoc, hd]
+    simpa using l.fac_right
   obtain ⟨k₂, e, hR'⟩ := IsCardinalPresentable.exists_eq_of_isColimit' κ₂
     Y'.isColimit _ _ hR
   have hL'' := congrArg (fun q ↦ q ≫ (p.diag ⋙ Arrow.leftFunc).map e) hL'
@@ -137,9 +118,30 @@ lemma exists_liftRefinement (s : LiftingSquare I (p.diag.obj j)) :
     map := c ≫ e
     lift := d ≫ (p.diag ⋙ Arrow.leftFunc).map (b ≫ e)
     fac_left := by simpa only [Functor.map_comp, Category.assoc] using hL''
-    fac_right := by
-      rw [Functor.map_comp, Functor.map_comp]
-      cat_disch }⟩
+    fac_right := by rw [Functor.map_comp, Functor.map_comp]; cat_disch }⟩
+
+include h hf in
+/-- Every lifting square has a diagonal at a sufficiently large stage. -/
+lemma exists_liftRefinement (s : LiftingSquare I (p.diag.obj j)) :
+    Nonempty (LiftRefinement p s) := by
+  let _ (i : I.toSet) : IsCardinalPresentable i.val.right κ₂ := isCardinalPresentable_of_le _ h.le
+  let _ : HasColimitsOfShape J C := HasCardinalFilteredColimits.hasColimitsOfShape C κ₂ J
+  let X' : ColimitPresentation J (Arrow.leftFunc.obj X) :=
+    { diag := p.diag ⋙ Arrow.leftFunc
+      ι :=
+        { app j := (p.ι.app j).left
+          naturality _ _ f := congrArg (fun q ↦ q.left) (p.ι.naturality f) }
+      isColimit := (isColimitOfPreserves Arrow.leftFunc p.isColimit).ofIsoColimit
+        (Cocone.ext (Iso.refl _) (fun j => by dsimp; apply Category.comp_id)) }
+  let _ : IsCardinalPresentable (Arrow.mk s.generator).right κ₂ :=
+    inferInstanceAs (IsCardinalPresentable s.i.val.right κ₂)
+  obtain ⟨l⟩ := (Arrow.hasLiftingProperty_iff _ _).1 (hf _ s.generator_mem)
+    (s.square ≫ p.ι.app j)
+  obtain ⟨k₀, _a, d, hd⟩ := IsCardinalPresentable.exists_hom_above_of_isColimit κ₂
+    X'.isColimit l.l j
+  have hd' : d ≫ (p.ι.app k₀).left = l.l := hd
+  exact exists_liftRefinement_of_lift_above p h s l d hd'
+
 
 end
 
@@ -226,10 +228,8 @@ lemma rlp_closedPresentation (A : Subtype (FilteredSubsetPresentation.ClosedSubs
   let _ : IsCardinalFiltered q.val κ₁ := q.prop.1
   let _ : HasColimitsOfShape q.val C :=
     HasCardinalFilteredColimits.hasColimitsOfShape C κ₁ q.val
-  have hcX : IsColimit ((Arrow.leftFunc).mapCocone (colimit.cocone D)) :=
-    isColimitOfPreserves Arrow.leftFunc (colimit.isColimit D)
-  have hcY : IsColimit ((Arrow.rightFunc).mapCocone (colimit.cocone D)) :=
-    isColimitOfPreserves Arrow.rightFunc (colimit.isColimit D)
+  have hcX := isColimitOfPreserves Arrow.leftFunc (colimit.isColimit D)
+  have hcY := isColimitOfPreserves Arrow.rightFunc (colimit.isColimit D)
   have hn : ∀ j, ((Arrow.leftFunc).mapCocone (colimit.cocone D)).ι.app j ≫
       (FilteredSubsetPresentation.colimit p q).hom = (D.obj j).hom ≫
         ((Arrow.rightFunc).mapCocone (colimit.cocone D)).ι.app j := by
