@@ -8254,3 +8254,12 @@ replays, consumer, native **323/0** and scoped lint pass; no independent full re
 identify the gap. Review: `checks/mc-4.2.3-a-checkpoint/REVIEW.md`. A continues toward the actual
 presentation/arithmetic; generic concatenation remains active separately. Refresh the backup. No
 full verifier, external CI, push or PR is claimed.
+
+## P1a obstruction report rejected; swarm exhausted — 2026-12-25T17:58:04Z
+
+The concatenation member submitted an alleged counterexample to generic idempotence at
+`b7df2ce0023e3678de90c9a6562237d8448cad82`. It is invalid: `g = e ≫ p` is a pushout of `p`
+along `e⁻¹`, so the claimed map has an explicit two-cell presentation and belongs to the cell
+class. The raw diagram/pruning slices are preserved; no flattening theorem is accepted. Review:
+`checks/mc-4.2.3-p1a-checkpoint/REVIEW.md`. The member's budget then ended `smy2pwuf2` as
+exhausted. Refresh the backup before any corrected replacement attempt.

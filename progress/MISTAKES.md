@@ -1921,3 +1921,9 @@ Updated: 2026-12-22T09:10:00Z
     retains `hSq` explicitly instead of deriving Simpson's `2^μ < κ` bound. Kind: hypothesis/process.
     Rule 1/9/15: trace each final theorem argument back to an actual proof, including cardinal
     arithmetic, before calling a conditional Smith package unrestricted.
+
+337. **The proposed non-idempotence counterexample overlooked a pushout along an isomorphism.** If
+    `g = e ≫ p`, the square with left map `e⁻¹`, right map `p`, bottom map `g`, and other map `𝟙`
+    is a pushout, so `p` and `g` have an explicit two-cell composite. This directly contradicts the
+    claimed nonmembership. Kind: false counterexample/process. Rule 2/9/18: test every pushout
+    case, especially isomorphic attaching maps, before declaring a general theorem false.
