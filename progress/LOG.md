@@ -8033,7 +8033,7 @@ prerequisites**, two upstream-only positive refs, **6,819,786 bytes**, SHA-256
 `checks/next-mc-4.1.2/backup-refresh.log`. Disk is **16 GiB free**. No full verifier, external CI,
 push, PR, issue or comment is claimed.
 
-## MC §4.1.2 Direction A accepted — 2026-12-25T04:57:00Z
+## MC §4.1.2 Direction A accepted — 2026-12-25T04:54:25Z
 
 Accepted Direction A `3524b79eec1639d3261ebc17009a211b1dfb85b3` as the complete generic
 natural-transformation route. Coordinator replay passed the **2,748-job --wfail** build, both
@@ -8043,7 +8043,7 @@ linters/no findings**). Both factors and both arbitrary-data replacements are pr
 canonical IsAccessibleModel packages and identity-left Type consumer. Review:
 `checks/mc-4.1.2-a/REVIEW.md`. No full verifier, external CI, push or PR is claimed.
 
-## MC §4.1.2 Direction B accepted and swarm solved — 2026-12-25T05:04:00Z
+## MC §4.1.2 Direction B accepted and swarm solved — 2026-12-25T04:59:15Z
 
 Accepted Direction B `a5eb6d07403af9bf6a15eeaef9ea16b7e4b04024` as the complete direct route;
 `smy2he3md` ended solved with two accepted proofs. Coordinator replay passed the **2,750-job

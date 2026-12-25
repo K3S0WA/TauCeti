@@ -1851,3 +1851,8 @@ Updated: 2026-12-22T09:10:00Z
     progress-only commit newer than `d3097d08ba4`. The active worktrees were left intact and the exact
     allocation was documented instead of rewriting history. Kind: process/workflow. Rule: record the
     allocated head after creating branches, and distinguish it from the task's intended parent.
+
+326. **The first MC §4.1.2 acceptance log used handwritten timestamps instead of the verdict records.**
+    The actual Ultramath records give A at 04:54:25Z and B at 04:59:15Z; both headings were corrected
+    before the backup. Kind: process/workflow. Rule: derive checkpoint timestamps from the recorded
+    verdict or the current UTC clock, not from elapsed-time estimates.
