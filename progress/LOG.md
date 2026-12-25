@@ -7718,3 +7718,12 @@ upstream-only positive refs, **6,487,341 bytes**, SHA-256
 head `60f84620bdf` and `programme` at `5420cb59a3d` with its Quality pass and submission entry.
 Verification: `checks/sub-homotopy-colimits/backup-refresh.log`. Next: branch 2, projective arrow,
 span and square.
+
+## Submission 2/10: `pr/sub-projective-spans` — 2026-12-25T00:54:40Z
+
+Created `pr/sub-projective-spans` at `8eb159db4aa3ea2392dbb8847a31727a6e5e51af` from upstream
+`42c2323517`, with 1,026 added lines in `Projective/Arrow.lean`, `Span.lean` and `Square.lean`.
+These modules provide the projective model structures and actual relative-latching/cofibrant
+characterizations. Exact-head checks passed: **2,218-job** warning-fatal build, exact-base lint
+(**189 declarations/13 linters/no findings**), native LocalAxioms (**189/0**), all source replays
+and actual long lines. Q1–Q5 and the entry are committed. Refresh the bundle before branch 3.

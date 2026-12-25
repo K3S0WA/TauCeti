@@ -503,3 +503,22 @@ review. No new push, PR, issue or comment was made during this reconciliation.
 - **Verification status:** current three-check submission gate satisfied on the exact committed
   head; no full verifier or full receipt is required and no external CI is claimed. Not pushed and
   no PR, issue or comment has been opened by this coordinator.
+
+
+### `pr/sub-projective-spans`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §3.2.1.
+- **Upstream base:** `42c232351753f8efa24db70069ad189c0c6b22a0`.
+- **Branch head:** `8eb159db4aa3ea2392dbb8847a31727a6e5e51af`.
+- **Files / added lines:** `TauCeti/AlgebraicTopology/ModelCategory/Projective/Arrow.lean` (416),
+  `Projective/Span.lean` (561), and `Projective/Square.lean` (49); **1,026 total**.
+- **Description.** Constructs the projective model structures on arrows, spans and commutative
+  squares. Relative-latching maps characterize cofibrations, weak equivalences and fibrations are
+  levelwise, and the cofibrant-span result identifies the canonical latching maps.
+- **Three checks on exact head:** changed-module warning-fatal build **2,218 jobs**; exact-base lint
+  **189 declarations/13 environment linters/no findings**; native LocalAxioms **189 declarations/
+  zero violations**. All exact-source warning-fatal replays and actual `long_lines.py` also pass.
+- **Quality pass:** [Q1–Q5](checks/sub-projective-spans/QUALITY.md).
+- **Verification status:** current three-check gate satisfied on the exact committed head; no full
+  verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
+  or comment has been opened by this coordinator.

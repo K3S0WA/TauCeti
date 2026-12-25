@@ -1,0 +1,4 @@
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Projective.Span: checked 89 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Projective.Arrow: checked 96 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Projective.Square: checked 4 compiled declaration(s)
+local-axioms: checked 3 changed module(s), 189 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

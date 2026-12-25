@@ -1,0 +1,8 @@
+2026-12-25T00:53:43Z
+## pr/sub-projective-spans...tauceti/main [ahead 1]
+8eb159db4aa3ea2392dbb8847a31727a6e5e51af
+3a96c95e53b3728b480ceeada0dd7d12df0f448aaa5095ba9cafb977859e012a  ../verify-transfinite-projective/TauCeti/AlgebraicTopology/ModelCategory/Projective/Arrow.lean
+480f22563e6739fca31f127ce0dc9d938d440682f1a72033bde2c823de0d3b09  ../verify-transfinite-projective/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean
+4447e27528edfca647926d8901878e094f538a6049b46d8acb3f6fd70e0a7be9  ../verify-transfinite-projective/TauCeti/AlgebraicTopology/ModelCategory/Projective/Square.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
