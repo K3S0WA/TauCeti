@@ -8236,3 +8236,10 @@ It includes current proof heads `9aa4e2e9a09`, `1b0af99301e`, local r3 `eaf25b75
 and programme `bf694770634`. Verification: `checks/recovery-20261225/backup-refresh.log` and
 `backup-installed-verify.log`. No new submission branch was created, so the per-branch refresh
 requirement did not arise. Next: resume generic concatenation first, then the Smith route.
+
+## Interrupted runs resumed — 2026-12-25T16:39:22Z
+
+Resumed generic concatenation `smy2pwuf2` first, then Smith route `smy2m99m1`, preserving their
+boards, transcripts, branches and existing sources. Concatenation has **218 minutes** remaining;
+the Smith run has **116 minutes**. No reports wait for verdict. The eleven finished submission
+branches remain unchanged and #285/#8241 remain off limits. Disk is **19 GiB free**.
