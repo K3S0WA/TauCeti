@@ -1,0 +1,13 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective/TauCeti/CategoryTheory/Presentable/HomBoundCounterexample.lean
+  simpsonCounterexampleCardinal: lines 35-37, span 3
+  aleph0_le_simpsonCounterexampleCardinal: lines 38-41, span 4
+  lt_simpsonCounterexampleCardinal: lines 42-47, span 6
+  cof_simpsonCounterexampleCardinal: lines 48-54, span 7
+  power_simpsonCounterexampleCardinal: lines 55-74, span 20
+  succ_power_succ_simpsonCounterexampleCardinal: lines 75-91, span 17
+  simpson_strict_hom_bound_counterexample: lines 92-134, span 43
+  not_exists_simpson_strict_hom_bound_type: lines 135-155, span 21
+  declarations: 8; maximum span: 43
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective/TauCeti/CategoryTheory/Presentable/HomBoundCounterexampleChecks.lean
+  no_existential_bound: lines 27-38, span 12
+  declarations: 1; maximum span: 12

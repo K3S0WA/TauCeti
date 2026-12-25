@@ -1934,3 +1934,10 @@ Updated: 2026-12-22T09:10:00Z
     8.1.7 remains necessary. Kind: hypothesis/cardinal arithmetic. Rule 1/15: distinguish general
     hom bounds from closure of the particular cardinal, and make corrected existential choices
     explicit rather than universalizing an unsupported arithmetic fact.
+
+339. **The strict Simpson hom estimate itself fails under GCH.** The accepted counterexample proves
+    `|Hom| = μ^λ` at suitable singular cardinals, so the strict source statement cannot be proved in
+    ZFC. The earlier attempts were right not to postulate it; the non-strict bound needed by the
+    lifting argument remains a separate possibility. Kind: source statement/false premise. Rule 1/2/9:
+    check the exact source arithmetic, accept valid obstructions, and never silently weaken a cited
+    statement while assembling the target.

@@ -1,0 +1,42 @@
+'CategoryTheory.simpsonCounterexampleCardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.aleph0_le_simpsonCounterexampleCardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.lt_simpsonCounterexampleCardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.cof_simpsonCounterexampleCardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.power_simpsonCounterexampleCardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.succ_power_succ_simpsonCounterexampleCardinal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.simpson_strict_hom_bound_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.not_exists_simpson_strict_hom_bound_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomBoundCounterexampleConsumer.no_existential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.simpson_strict_hom_bound_counterexample : ∀ (κ : Cardinal.{u_1}) (hκ : κ.IsRegular),
+  2 ^ CategoryTheory.simpsonCounterexampleCardinal κ = Order.succ (CategoryTheory.simpsonCounterexampleCardinal κ) →
+    let δ := CategoryTheory.simpsonCounterexampleCardinal κ;
+    let lam := Order.succ κ;
+    let mu := Order.succ δ;
+    have x := ⋯;
+    have x_1 := ⋯;
+    κ < lam ∧
+      κ < mu ∧
+        CategoryTheory.IsCardinalPresentable κ.ord.ToType lam ∧
+          CategoryTheory.IsCardinalPresentable δ.ord.ToType mu ∧ ¬HasCardinalLT (κ.ord.ToType ⟶ δ.ord.ToType) (mu ^ lam)
+CategoryTheory.not_exists_simpson_strict_hom_bound_type : (∀ (c : Cardinal.{u_1}),
+    Cardinal.aleph0 ≤ c → 2 ^ c = Order.succ c) →
+  ¬∃ κ,
+      ∃ (x : Fact κ.IsRegular),
+        CategoryTheory.IsCardinalLocallyPresentable (Type u_1) κ ∧
+          ∀ (lam mu : Cardinal.{u_1}) [inst : Fact lam.IsRegular] [inst_1 : Fact mu.IsRegular],
+            κ < lam →
+              κ < mu →
+                ∀ (X Y : Type u_1) [CategoryTheory.IsCardinalPresentable X lam]
+                  [CategoryTheory.IsCardinalPresentable Y mu], HasCardinalLT (X ⟶ Y) (mu ^ lam)
+HomBoundCounterexampleConsumer.no_existential_bound : (∀ (c : Cardinal.{u_1}),
+    Cardinal.aleph0 ≤ c → 2 ^ c = Order.succ c) →
+  ¬∃ κ,
+      ∃ (x : Fact κ.IsRegular),
+        CategoryTheory.IsCardinalLocallyPresentable (Type u_1) κ ∧
+          ∀ (lam mu : Cardinal.{u_1}) [inst : Fact lam.IsRegular] [inst_1 : Fact mu.IsRegular],
+            κ < lam →
+              κ < mu →
+                ∀ (X Y : Type u_1) [CategoryTheory.IsCardinalPresentable X lam]
+                  [CategoryTheory.IsCardinalPresentable Y mu], HasCardinalLT (X ⟶ Y) (mu ^ lam)

@@ -8290,3 +8290,15 @@ with the selected Kimi model, maximum reasoning, **400 steps and 720 minutes**, 
 requires the actual Corollary 8.1.7 bound and its use in the existing right-lifting assembly;
 essential smallness alone is insufficient. Launch: `checks/mc-4.2.3-cardinal-checkpoint/
 HOM_BOUND_LAUNCH.md`. Corrected concatenation continues separately. Refresh the backup.
+
+## Accepted GCH obstruction to Simpson Corollary 8.1.7 — 2026-12-25T19:56:20Z
+
+Accepted `9dff0d6ae301400ef6b9519cfd9f56e77dc5e523` as a precise valid obstruction, not a
+replacement theorem. Under GCH, the two relevant types are presentable while their hom cardinal
+and the proposed bound both equal `δ⁺`, so the strict existential statement is false for every
+regular threshold. Independent replay passed the 2,572-job build, both replays, native **10/0**,
+nine standard-only axiom reports and exact-base lint. Review:
+`checks/mc-4.2.3-hom-counterexample/REVIEW.md`. HELP.md now records the exact obstruction and a
+compiling non-strict outline; MC §4.2.3 remains open only through a separately proved non-strict
+estimate plus cell presentation. No integration, submission, push or PR is made for this negative
+result. Refresh the backup.

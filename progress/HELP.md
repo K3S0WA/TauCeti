@@ -423,3 +423,53 @@ most advanced reusable pieces. A future attempt should first finish the model-st
 and a minimal end-to-end consumer, then generalize the remaining helper API. It should not repeat
 the infrastructure-first allocation that exhausted both budgets. MC §3.2.7 is independent of this
 target and proceeds next; return here with that narrower plan or new results.
+
+## MC §4.2.3 — Simpson Corollary 8.1.7 strict hom bound is false under GCH (2026-12-25)
+
+**Blocked ingredient, not a counterexample to MC §4.2.3 itself.** The accepted formal obstruction at
+`9dff0d6ae301400ef6b9519cfd9f56e77dc5e523` proves that global GCH negates the strict existential
+statement used in our Smith route. For every regular `κ`, `δ = ℵ_(κ.ord + κ.ord)` has cofinality
+`κ`; under GCH at `δ`, `δ^κ = δ⁺` and `(δ⁺)^(κ⁺) = δ⁺`, while the corresponding two types are
+presentable at the successor cardinals. Their hom set has exactly the proposed size, so the strict
+inequality cannot hold. See `checks/mc-4.2.3-hom-counterexample/REVIEW.md` and the formal source on
+`pr/cardinal-hom-bound`.
+
+**Proof in words.** Simpson's lifting argument needs a non-strict bound on the number of lifting
+squares: at most `κ^μ`, not necessarily strictly below it. The counterexample gives equality, so it
+leaves `Cardinal.mk (X ⟶ Y) ≤ μ^λ` open. Prove that non-strict estimate independently and feed it
+to the checked right-lifting presentation; do not claim the original strict Corollary 8.1.7 or use
+this obstruction to abandon the full PGM theorem. Corollary 8.7.7 and the cell-presentation work
+are still separately required.
+
+**Compiling Lean outline at the unresolved non-strict step.** The following declaration was checked
+with `tauceti.py --repo verify-transfinite-projective lake env lean` on the absolute scratch path;
+its `sorry` is deliberately confined to this HELP outline and is not in TauCeti source.
+
+```lean
+import TauCeti.CategoryTheory.Presentable.Type
+
+open scoped Cardinal
+open CategoryTheory Limits
+open Ordinal
+
+universe u
+
+namespace CategoryTheory
+
+theorem exists_simpson_hom_bound_le_type :
+    ∃ (κ : Cardinal.{u}) (_ : Fact κ.IsRegular),
+      IsCardinalLocallyPresentable (Type u) κ ∧
+      ∀ (lam mu : Cardinal.{u}) [Fact lam.IsRegular] [Fact mu.IsRegular],
+        κ < lam → κ < mu → ∀ (X Y : Type u)
+          [IsCardinalPresentable X lam] [IsCardinalPresentable Y mu],
+          Cardinal.mk (X ⟶ Y) ≤ mu ^ lam := by
+  sorry
+
+end CategoryTheory
+```
+
+The previous general reflective-presheaf/counting route was checked and is insufficient if it yields
+only essential smallness or the strong-generator colimit-closure equality. A valid continuation must
+prove the numerical non-strict estimate or explain why that estimate also fails. MC §4.2.3 remains
+active only through the corrected non-strict/lifting and cell-presentation routes; the strict
+Corollary 8.1.7 route is blocked.
