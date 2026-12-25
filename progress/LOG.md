@@ -8167,3 +8167,14 @@ Simpson Corollary 8.7.7, Lemma 8.7.8 and Lemma 9.9.1 are not present locally and
 not assumed. Direction A uses the solution-set/Smith route; B constructs Simpson's direct small
 generator. Both allocated worktrees are at exact base `6f70fd1947ce2c1362e5d619283a45923d0f8ede`.
 See `checks/next-mc-4.2.3/PREFLIGHT.md`. No public write or proof claim yet.
+
+## MC §4.2.3 launched — 2026-12-25T06:35:57Z
+
+Ultramath `smy2m99m1` started from exact allocated base
+`6f70fd1947ce2c1362e5d619283a45923d0f8ede` with two `moonshotai/kimi-k3.1-pro`
+members at maximum reasoning, **400 steps each and 720 minutes**. Direction A uses Simpson's
+solution-set/Smith route; B constructs the direct small generator. Both must prove the missing
+cell/lifting approximation prerequisites and provide named combinatorial data plus a
+nonempty-generator consumer. Launch: `checks/next-mc-4.2.3/LAUNCH.md`. Refresh the safety bundle
+with both allocated branches. Disk is **16 GiB free**. No full verifier, external CI, push, PR,
+issue or comment is claimed.
