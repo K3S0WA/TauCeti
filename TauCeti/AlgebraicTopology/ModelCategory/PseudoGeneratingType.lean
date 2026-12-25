@@ -167,7 +167,7 @@ lemma isCombinatorialModel_typeIdentityPseudoGeneratingModel :
     (isCombinatorialModel_directGeneratorModel _ _ typeIdentityDirectGeneratorData)
 
 /-- A concrete witness that the generator family is nonempty. -/
-def typeIdentityGenerator_nonempty : typeIdentityGenerator.{w}.toSet :=
+def typeIdentityGeneratorNonempty : typeIdentityGenerator.{w}.toSet :=
   ⟨CategoryTheory.Arrow.mk (𝟙 PEmpty.{w + 1}), .mk PUnit.unit⟩
 
 /-- Pseudo-generating data for the nonidentity arrow, introduced using `I.rlp ≤ W`. -/
