@@ -8191,3 +8191,14 @@ without rerunning the full receipt. Review and P1–P4 split:
 cell presentation. A remains active and has independently committed natural presentation
 `35c039d59427` and filtered closure `ab0fedb81ab6`. Refresh the backup with all checkpoint
 heads. No full verifier, external CI, push or PR is claimed.
+
+## MC §4.2.3 P1 checkpoint and B budget exhausted — 2026-12-25T08:15:55Z
+
+Direction B's independent P1 head `1b0af99301ec2232b619b69d4d47b75d8e37aa70` adds a genuine
+transfinite presentability induction and explicit selected-cell diagrams. It was not accepted as
+Corollary 8.7.7: arrow_iterated remains a nested transfinite composition without a concatenation
+theorem, and the rejected cutoff leaves dependent successor mismatches. The complete report and
+failure log are in `checks/mc-4.2.3-p1-checkpoint/`. The requested next step was generic P1a
+cell concatenation, but B's model budget is spent, so it cannot continue. A remains active with
+`cf2208cae1cf` right-lifting refinement plus its earlier P2/filtered-closure results. Refresh the
+backup. No acceptance, full verifier, external CI, push or PR is claimed.

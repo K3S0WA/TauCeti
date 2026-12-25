@@ -1901,3 +1901,16 @@ Updated: 2026-12-22T09:10:00Z
     cardinal-filtered index. These failures were recorded before B moved to explicit cell
     inclusions/cutoffs. Kind: false proof idea/hypothesis. Rule 1/15/18: compare exact filteredness,
     presentability and cellular scope before using an approximation theorem.
+
+334. **A nested transfinite composition was initially easy to mistake for a cell.** The selected-cell
+    construction proves `(transfiniteCompositions (pushouts I)).transfiniteCompositionsOfShape`,
+    one level deeper than `transfiniteCompositions (pushouts I)`. The direct instance check exposed
+    the missing concatenation/idempotence theorem. Kind: statement/false proof idea. Rule 1/9/15:
+    inspect the exact class and nesting level; closure of individual steps does not by itself prove
+    idempotence of transfinite cell composition.
+
+335. **The first selected-cell cutoff formulation produced dependent successor mismatches.** Its
+    replay left object equalities and HEq goals between `Set.Iic` and ambient successor objects;
+    the definition was removed rather than repaired with scattered casts. Kind: Lean formulation.
+    Rule 3/18/19: package attachment reindexing so successor objects agree by construction, and
+    preserve the exact failed output instead of hiding an unfinished cutoff.

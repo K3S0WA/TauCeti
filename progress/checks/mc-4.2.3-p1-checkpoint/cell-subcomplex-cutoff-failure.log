@@ -1,0 +1,208 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective-alt/TauCeti/CategoryTheory/SmallObject/CellSubcomplex.lean:116:24: error: Application type mismatch: The argument
+  b
+has type
+  B ⟶ d.F.obj (Order.succ ↑k)
+but is expected to have type
+  B ⟶ (⋯.functor ⋙ d.F).obj (Order.succ k)
+in the application
+  Exists.intro b
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective-alt/TauCeti/CategoryTheory/SmallObject/CellSubcomplex.lean:117:4: error: unsolved goals
+case e'_6
+C : Type u
+inst✝⁴ : Category.{v, u} C
+I : MorphismProperty C
+J : Type w
+inst✝³ : LinearOrder J
+inst✝² : SuccOrder J
+inst✝¹ : OrderBot J
+inst✝ : WellFoundedLT J
+X Y : C
+f : X ⟶ Y
+h : I.pushouts.TransfiniteCompositionOfShape J f
+d : h.SubcellDiagram
+j : J
+k : ↑(Set.Iic j)
+A B : C
+p : A ⟶ B
+a : A ⟶ d.F.obj ↑k
+b : B ⟶ d.F.obj (Order.succ ↑k)
+hk : ¬k = ⊤
+hc : ↑k ∈ d.cells
+hk' : ∃ b, ↑k < b
+hp : I p
+sq₁ : IsPushout a p (d.F.map (homOfLE ⋯)) b
+sq₂ : IsPushout (a ≫ d.toOriginal.app ↑k) p (h.F.map (homOfLE ⋯)) (b ≫ d.toOriginal.app (Order.succ ↑k))
+eq₀ : Arrow.mk (homOfLE ⋯) = Arrow.mk (homOfLE ⋯)
+⊢ d.F.obj ↑(Order.succ k) = d.F.obj (Order.succ ↑k)
+
+case e'_9
+C : Type u
+inst✝⁴ : Category.{v, u} C
+I : MorphismProperty C
+J : Type w
+inst✝³ : LinearOrder J
+inst✝² : SuccOrder J
+inst✝¹ : OrderBot J
+inst✝ : WellFoundedLT J
+X Y : C
+f : X ⟶ Y
+h : I.pushouts.TransfiniteCompositionOfShape J f
+d : h.SubcellDiagram
+j : J
+k : ↑(Set.Iic j)
+A B : C
+p : A ⟶ B
+a : A ⟶ d.F.obj ↑k
+b : B ⟶ d.F.obj (Order.succ ↑k)
+hk : ¬k = ⊤
+hc : ↑k ∈ d.cells
+hk' : ∃ b, ↑k < b
+hp : I p
+sq₁ : IsPushout a p (d.F.map (homOfLE ⋯)) b
+sq₂ : IsPushout (a ≫ d.toOriginal.app ↑k) p (h.F.map (homOfLE ⋯)) (b ≫ d.toOriginal.app (Order.succ ↑k))
+eq₀ : Arrow.mk (homOfLE ⋯) = Arrow.mk (homOfLE ⋯)
+e_6✝ : d.F.obj ↑(Order.succ k) = d.F.obj (Order.succ ↑k)
+⊢ d.F.map (homOfLE ⋯) ≍ d.F.map (homOfLE ⋯)
+
+case e'_10
+C : Type u
+inst✝⁴ : Category.{v, u} C
+I : MorphismProperty C
+J : Type w
+inst✝³ : LinearOrder J
+inst✝² : SuccOrder J
+inst✝¹ : OrderBot J
+inst✝ : WellFoundedLT J
+X Y : C
+f : X ⟶ Y
+h : I.pushouts.TransfiniteCompositionOfShape J f
+d : h.SubcellDiagram
+j : J
+k : ↑(Set.Iic j)
+A B : C
+p : A ⟶ B
+a : A ⟶ d.F.obj ↑k
+b : B ⟶ d.F.obj (Order.succ ↑k)
+hk : ¬k = ⊤
+hc : ↑k ∈ d.cells
+hk' : ∃ b, ↑k < b
+hp : I p
+sq₁ : IsPushout a p (d.F.map (homOfLE ⋯)) b
+sq₂ : IsPushout (a ≫ d.toOriginal.app ↑k) p (h.F.map (homOfLE ⋯)) (b ≫ d.toOriginal.app (Order.succ ↑k))
+eq₀ : Arrow.mk (homOfLE ⋯) = Arrow.mk (homOfLE ⋯)
+e_6✝ : d.F.obj ↑(Order.succ k) = d.F.obj (Order.succ ↑k)
+⊢ sorry () ≍ b
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective-alt/TauCeti/CategoryTheory/SmallObject/CellSubcomplex.lean:118:4: error: unsolved goals
+case e'_6
+C : Type u
+inst✝⁴ : Category.{v, u} C
+I : MorphismProperty C
+J : Type w
+inst✝³ : LinearOrder J
+inst✝² : SuccOrder J
+inst✝¹ : OrderBot J
+inst✝ : WellFoundedLT J
+X Y : C
+f : X ⟶ Y
+h : I.pushouts.TransfiniteCompositionOfShape J f
+d : h.SubcellDiagram
+j : J
+k : ↑(Set.Iic j)
+A B : C
+p : A ⟶ B
+a : A ⟶ d.F.obj ↑k
+b : B ⟶ d.F.obj (Order.succ ↑k)
+hk : ¬k = ⊤
+hc : ↑k ∈ d.cells
+hk' : ∃ b, ↑k < b
+hp : I p
+sq₁ : IsPushout a p (d.F.map (homOfLE ⋯)) b
+sq₂ : IsPushout (a ≫ d.toOriginal.app ↑k) p (h.F.map (homOfLE ⋯)) (b ≫ d.toOriginal.app (Order.succ ↑k))
+eq₀ : Arrow.mk (homOfLE ⋯) = Arrow.mk (homOfLE ⋯)
+⊢ (h.iic j).F.obj (Order.succ k) = h.F.obj (Order.succ ↑k)
+
+case e'_9
+C : Type u
+inst✝⁴ : Category.{v, u} C
+I : MorphismProperty C
+J : Type w
+inst✝³ : LinearOrder J
+inst✝² : SuccOrder J
+inst✝¹ : OrderBot J
+inst✝ : WellFoundedLT J
+X Y : C
+f : X ⟶ Y
+h : I.pushouts.TransfiniteCompositionOfShape J f
+d : h.SubcellDiagram
+j : J
+k : ↑(Set.Iic j)
+A B : C
+p : A ⟶ B
+a : A ⟶ d.F.obj ↑k
+b : B ⟶ d.F.obj (Order.succ ↑k)
+hk : ¬k = ⊤
+hc : ↑k ∈ d.cells
+hk' : ∃ b, ↑k < b
+hp : I p
+sq₁ : IsPushout a p (d.F.map (homOfLE ⋯)) b
+sq₂ : IsPushout (a ≫ d.toOriginal.app ↑k) p (h.F.map (homOfLE ⋯)) (b ≫ d.toOriginal.app (Order.succ ↑k))
+eq₀ : Arrow.mk (homOfLE ⋯) = Arrow.mk (homOfLE ⋯)
+e_4✝ : (h.iic j).F.obj k = h.F.obj ↑k
+e_6✝ : (h.iic j).F.obj (Order.succ k) = h.F.obj (Order.succ ↑k)
+⊢ (h.iic j).F.map (homOfLE ⋯) ≍ h.F.map (homOfLE ⋯)
+
+case e'_10
+C : Type u
+inst✝⁴ : Category.{v, u} C
+I : MorphismProperty C
+J : Type w
+inst✝³ : LinearOrder J
+inst✝² : SuccOrder J
+inst✝¹ : OrderBot J
+inst✝ : WellFoundedLT J
+X Y : C
+f : X ⟶ Y
+h : I.pushouts.TransfiniteCompositionOfShape J f
+d : h.SubcellDiagram
+j : J
+k : ↑(Set.Iic j)
+A B : C
+p : A ⟶ B
+a : A ⟶ d.F.obj ↑k
+b : B ⟶ d.F.obj (Order.succ ↑k)
+hk : ¬k = ⊤
+hc : ↑k ∈ d.cells
+hk' : ∃ b, ↑k < b
+hp : I p
+sq₁ : IsPushout a p (d.F.map (homOfLE ⋯)) b
+sq₂ : IsPushout (a ≫ d.toOriginal.app ↑k) p (h.F.map (homOfLE ⋯)) (b ≫ d.toOriginal.app (Order.succ ↑k))
+eq₀ : Arrow.mk (homOfLE ⋯) = Arrow.mk (homOfLE ⋯)
+e_6✝ : (h.iic j).F.obj (Order.succ k) = h.F.obj (Order.succ ↑k)
+⊢ sorry () ≫ d.toOriginal.app ↑(Order.succ k) ≍ b ≫ d.toOriginal.app (Order.succ ↑k)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective-alt/TauCeti/CategoryTheory/SmallObject/CellSubcomplex.lean:130:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  @isomorphisms C inst✝⁴ ?m.1218 ?m.1219 ?f
+in the target expression
+  @IsIso C inst✝⁴ (d.F.obj ↑k) (d.F.obj (Order.succ ↑k)) (d.F.map (homOfLE ⋯))
+
+C : Type u
+inst✝⁴ : Category.{v, u} C
+I : MorphismProperty C
+J : Type w
+inst✝³ : LinearOrder J
+inst✝² : SuccOrder J
+inst✝¹ : OrderBot J
+inst✝ : WellFoundedLT J
+X Y : C
+f : X ⟶ Y
+h : I.pushouts.TransfiniteCompositionOfShape J f
+d : h.SubcellDiagram
+j : J
+k : ↑(Set.Iic j)
+hk : ¬IsMax k
+hc : k ∉ {k | ↑k ∈ d.cells}
+hk' : ¬IsMax ↑k
+eq : Arrow.mk (⋯.functor.map (homOfLE ⋯)) = Arrow.mk (homOfLE ⋯)
+eqF : d.F.mapArrow.obj (Arrow.mk (⋯.functor.map (homOfLE ⋯))) = d.F.mapArrow.obj (Arrow.mk (homOfLE ⋯))
+this : IsIso (d.F.map (homOfLE ⋯))
+⊢ IsIso ((⋯.functor ⋙ d.F).map (homOfLE ⋯))
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective-alt/TauCeti/CategoryTheory/SmallObject/CellSubcomplex.lean:91:18: error: (kernel) declaration has metavariables 'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.cutoff'
