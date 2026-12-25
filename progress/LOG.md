@@ -8001,3 +8001,12 @@ The B-result bundle verifies **30 refs**, **16 prerequisites**, two upstream-onl
 It includes accepted B `bcddbcd2c3` and `programme` at `b0dcb941aa3` with its review.
 Verification: `checks/mc-4.1.1-b/backup-refresh.log`. Disk is **16 GiB free**. Next: integrate A
 unchanged and replay it before recomputing dependent targets.
+
+## MC §4.1.1 integrated A — 2026-12-25T04:13:17Z
+
+Integrated accepted A unchanged as `b589c2a55aff613ab7e0b10454f78a88fe3bea4e` on
+`programme`, cherry-picked onto `fbab3e493ec`. All three source hashes match A exactly. The
+integrated replay passed the **2,742-job --wfail** build, all three replays, **16** allowlisted axiom
+reports, native LocalAxioms **91/0**, focused isModule, spans and exact-base lint (**91 declarations/
+13 linters/no findings**). Review: `checks/mc-4.1.1-integrated/REVIEW.md`. B remains an accepted
+local alternative and is not integrated or stacked. Next: MC §4.1.2, then §6.1.1 and the dependent rows.

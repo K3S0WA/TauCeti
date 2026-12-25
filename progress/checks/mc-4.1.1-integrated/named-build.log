@@ -1,0 +1,84 @@
+ℹ [2741/2742] Replayed TauCeti.AlgebraicTopology.ModelCategory.AccessibleConsumer
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:182:0: IsCofibrantlyGenerated : (C : Type u_3) →
+  [inst : Category.{u_2, u_3} C] →
+    [ModelCategory C] → (I J : MorphismProperty C) → [IsSmall.{u_1, u_2, u_3} I] → [IsSmall.{u_1, u_2, u_3} J] → Prop
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:182:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:183:0: IsCombinatorialModel : (C : Type u_3) →
+  [inst : Category.{u_2, u_3} C] →
+    [ModelCategory C] → (I J : MorphismProperty C) → [IsSmall.{u_1, u_2, u_3} I] → [IsSmall.{u_1, u_2, u_3} J] → Prop
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:183:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:184:0: IsAccessibleModel : (C : Type u_3) → [inst : Category.{u_2, u_3} C] → [ModelCategory C] → Prop
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:184:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:185:0: @IsCombinatorialModel.isAccessibleWFS_cofibrations : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [inst_1 : ModelCategory C] {I J : MorphismProperty C} [inst_2 : IsSmall.{u_1, u_2, u_3} I]
+  [inst_3 : IsSmall.{u_1, u_2, u_3} J],
+  IsCombinatorialModel C I J → (cofibrations C).IsAccessibleWFS (trivialFibrations C)
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:185:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:186:0: @IsCombinatorialModel.isAccessibleWFS_trivialCofibrations : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [inst_1 : ModelCategory C] {I J : MorphismProperty C} [inst_2 : IsSmall.{u_1, u_2, u_3} I]
+  [inst_3 : IsSmall.{u_1, u_2, u_3} J],
+  IsCombinatorialModel C I J → (trivialCofibrations C).IsAccessibleWFS (fibrations C)
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:186:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:187:0: isAccessibleModel_of_isCombinatorialModel : ∀ (C : Type u_3) [inst : Category.{u_2, u_3} C] [inst_1 : ModelCategory C]
+  (I J : MorphismProperty C) [inst_2 : IsSmall.{u_1, u_2, u_3} I] [inst_3 : IsSmall.{u_1, u_2, u_3} J],
+  IsCombinatorialModel C I J → IsAccessibleModel C
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:187:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:188:0: empty_rlp_llp : ⊥.rlp.llp = isomorphisms (Type u_1)
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:188:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:189:0: empty_hasSmallObjectArgument : ⊥.HasSmallObjectArgument
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:189:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:190:0: empty_isAccessibleWFS : ⊥.rlp.llp.IsAccessibleWFS ⊥.rlp
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:190:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:191:0: type_cofibrations_eq : cofibrations (Type u_1) = ⊥.rlp.llp
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:191:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:192:0: type_trivialCofibrations_eq : trivialCofibrations (Type u_1) = ⊥.rlp.llp
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:192:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:193:0: type_exists_cofibrations : ∃ fd, Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} fd.Z
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:193:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:194:0: type_exists_trivialCofibrations : ∃ fd, Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} fd.Z
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:194:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:195:0: type_isAccessibleModel : IsAccessibleModel (Type u_1)
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:195:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:197:0: 'HomotopicalAlgebra.IsCombinatorialModel.isAccessibleWFS_cofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:197:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:198:0: 'HomotopicalAlgebra.IsCombinatorialModel.isAccessibleWFS_trivialCofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:198:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:199:0: 'HomotopicalAlgebra.isAccessibleModel_of_isCombinatorialModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:199:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:200:0: 'HomotopicalAlgebra.AccessibleModelConsumer.empty_rlp_llp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:200:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:201:0: 'HomotopicalAlgebra.AccessibleModelConsumer.empty_hasSmallObjectArgument' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:201:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:202:0: 'HomotopicalAlgebra.AccessibleModelConsumer.empty_isAccessibleWFS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:202:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:203:0: 'HomotopicalAlgebra.AccessibleModelConsumer.type_isCofibrantlyGenerated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:203:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:204:0: 'HomotopicalAlgebra.AccessibleModelConsumer.type_isCombinatorialModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:204:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:205:0: 'HomotopicalAlgebra.AccessibleModelConsumer.type_isAccessibleModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:205:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:206:0: 'HomotopicalAlgebra.AccessibleModelConsumer.type_exists_cofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:206:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:207:0: 'HomotopicalAlgebra.AccessibleModelConsumer.type_exists_trivialCofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean:207:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+Build completed successfully (2742 jobs).

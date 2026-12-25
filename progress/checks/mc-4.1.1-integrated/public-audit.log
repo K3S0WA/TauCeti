@@ -1,0 +1,93 @@
+HomotopicalAlgebra.IsCofibrantlyGenerated : (C : Type u_3) →
+  [inst : CategoryTheory.Category.{u_2, u_3} C] →
+    [HomotopicalAlgebra.ModelCategory C] →
+      (I J : CategoryTheory.MorphismProperty C) →
+        [CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} I] →
+          [CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} J] → Prop
+HomotopicalAlgebra.IsCombinatorialModel : (C : Type u_3) →
+  [inst : CategoryTheory.Category.{u_2, u_3} C] →
+    [HomotopicalAlgebra.ModelCategory C] →
+      (I J : CategoryTheory.MorphismProperty C) →
+        [CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} I] →
+          [CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} J] → Prop
+HomotopicalAlgebra.IsAccessibleModel : (C : Type u_3) →
+  [inst : CategoryTheory.Category.{u_2, u_3} C] → [HomotopicalAlgebra.ModelCategory C] → Prop
+@HomotopicalAlgebra.IsAccessibleModel.of_isAccessibleWFS : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C],
+  (HomotopicalAlgebra.cofibrations C).IsAccessibleWFS (HomotopicalAlgebra.trivialFibrations C) →
+    (HomotopicalAlgebra.trivialCofibrations C).IsAccessibleWFS (HomotopicalAlgebra.fibrations C) →
+      HomotopicalAlgebra.IsAccessibleModel C
+@HomotopicalAlgebra.IsAccessibleModel.isAccessibleWFS_cofibrations : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C],
+  HomotopicalAlgebra.IsAccessibleModel C →
+    (HomotopicalAlgebra.cofibrations C).IsAccessibleWFS (HomotopicalAlgebra.trivialFibrations C)
+@HomotopicalAlgebra.IsAccessibleModel.isAccessibleWFS_trivialCofibrations : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C],
+  HomotopicalAlgebra.IsAccessibleModel C →
+    (HomotopicalAlgebra.trivialCofibrations C).IsAccessibleWFS (HomotopicalAlgebra.fibrations C)
+@HomotopicalAlgebra.IsCombinatorialModel.isAccessibleWFS_cofibrations : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C]
+  {I J : CategoryTheory.MorphismProperty C} [inst_2 : CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} I]
+  [inst_3 : CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} J],
+  HomotopicalAlgebra.IsCombinatorialModel C I J →
+    (HomotopicalAlgebra.cofibrations C).IsAccessibleWFS (HomotopicalAlgebra.trivialFibrations C)
+@HomotopicalAlgebra.IsCombinatorialModel.isAccessibleWFS_trivialCofibrations : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C]
+  {I J : CategoryTheory.MorphismProperty C} [inst_2 : CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} I]
+  [inst_3 : CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} J],
+  HomotopicalAlgebra.IsCombinatorialModel C I J →
+    (HomotopicalAlgebra.trivialCofibrations C).IsAccessibleWFS (HomotopicalAlgebra.fibrations C)
+HomotopicalAlgebra.isAccessibleModel_of_isCombinatorialModel : ∀ (C : Type u_3)
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C]
+  (I J : CategoryTheory.MorphismProperty C) [inst_2 : CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} I]
+  [inst_3 : CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} J],
+  HomotopicalAlgebra.IsCombinatorialModel C I J → HomotopicalAlgebra.IsAccessibleModel C
+HomotopicalAlgebra.AccessibleModelConsumer.type_cofibrations_eq : HomotopicalAlgebra.cofibrations (Type u_1) = ⊥.rlp.llp
+HomotopicalAlgebra.AccessibleModelConsumer.type_trivialCofibrations_eq : HomotopicalAlgebra.trivialCofibrations
+    (Type u_1) =
+  ⊥.rlp.llp
+HomotopicalAlgebra.AccessibleModelConsumer.type_exists_cofibrations : ∃ fd,
+  CategoryTheory.Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} fd.Z
+HomotopicalAlgebra.AccessibleModelConsumer.type_exists_trivialCofibrations : ∃ fd,
+  CategoryTheory.Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} fd.Z
+HomotopicalAlgebra.AccessibleModelConsumer.type_isAccessibleModel : HomotopicalAlgebra.IsAccessibleModel (Type u_1)
+'HomotopicalAlgebra.IsCofibrantlyGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsCombinatorialModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsAccessibleModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsAccessibleModel.of_isAccessibleWFS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsAccessibleModel.isAccessibleWFS_cofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsAccessibleModel.isAccessibleWFS_trivialCofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsCombinatorialModel.isAccessibleWFS_cofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsCombinatorialModel.isAccessibleWFS_trivialCofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isAccessibleModel_of_isCombinatorialModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_isCofibrantlyGenerated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_isCombinatorialModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_isAccessibleModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_cofibrations_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_trivialCofibrations_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_exists_cofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_exists_trivialCofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

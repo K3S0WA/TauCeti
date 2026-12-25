@@ -1,0 +1,57 @@
+IsCofibrantlyGenerated : (C : Type u_3) →
+  [inst : Category.{u_2, u_3} C] →
+    [ModelCategory C] → (I J : MorphismProperty C) → [IsSmall.{u_1, u_2, u_3} I] → [IsSmall.{u_1, u_2, u_3} J] → Prop
+IsCombinatorialModel : (C : Type u_3) →
+  [inst : Category.{u_2, u_3} C] →
+    [ModelCategory C] → (I J : MorphismProperty C) → [IsSmall.{u_1, u_2, u_3} I] → [IsSmall.{u_1, u_2, u_3} J] → Prop
+IsAccessibleModel : (C : Type u_3) → [inst : Category.{u_2, u_3} C] → [ModelCategory C] → Prop
+@IsCombinatorialModel.isAccessibleWFS_cofibrations : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [inst_1 : ModelCategory C] {I J : MorphismProperty C} [inst_2 : IsSmall.{u_1, u_2, u_3} I]
+  [inst_3 : IsSmall.{u_1, u_2, u_3} J],
+  IsCombinatorialModel C I J → (cofibrations C).IsAccessibleWFS (trivialFibrations C)
+@IsCombinatorialModel.isAccessibleWFS_trivialCofibrations : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [inst_1 : ModelCategory C] {I J : MorphismProperty C} [inst_2 : IsSmall.{u_1, u_2, u_3} I]
+  [inst_3 : IsSmall.{u_1, u_2, u_3} J],
+  IsCombinatorialModel C I J → (trivialCofibrations C).IsAccessibleWFS (fibrations C)
+isAccessibleModel_of_isCombinatorialModel : ∀ (C : Type u_3) [inst : Category.{u_2, u_3} C] [inst_1 : ModelCategory C]
+  (I J : MorphismProperty C) [inst_2 : IsSmall.{u_1, u_2, u_3} I] [inst_3 : IsSmall.{u_1, u_2, u_3} J],
+  IsCombinatorialModel C I J → IsAccessibleModel C
+empty_rlp_llp : ⊥.rlp.llp = isomorphisms (Type u_1)
+empty_hasSmallObjectArgument : ⊥.HasSmallObjectArgument
+empty_isAccessibleWFS : ⊥.rlp.llp.IsAccessibleWFS ⊥.rlp
+type_cofibrations_eq : cofibrations (Type u_1) = ⊥.rlp.llp
+type_trivialCofibrations_eq : trivialCofibrations (Type u_1) = ⊥.rlp.llp
+type_exists_cofibrations : ∃ fd, Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} fd.Z
+type_exists_trivialCofibrations : ∃ fd, Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} fd.Z
+type_isAccessibleModel : IsAccessibleModel (Type u_1)
+'HomotopicalAlgebra.IsCombinatorialModel.isAccessibleWFS_cofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsCombinatorialModel.isAccessibleWFS_trivialCofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isAccessibleModel_of_isCombinatorialModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.empty_rlp_llp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.empty_hasSmallObjectArgument' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.empty_isAccessibleWFS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_isCofibrantlyGenerated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_isCombinatorialModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_isAccessibleModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_exists_cofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_exists_trivialCofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
