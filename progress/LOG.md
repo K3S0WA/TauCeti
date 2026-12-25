@@ -8302,3 +8302,12 @@ nine standard-only axiom reports and exact-base lint. Review:
 compiling non-strict outline; MC §4.2.3 remains open only through a separately proved non-strict
 estimate plus cell presentation. No integration, submission, push or PR is made for this negative
 result. Refresh the backup.
+
+## Non-strict hom estimate launched — 2026-12-25T19:57:34Z
+
+Started one-member Ultramath `smy3ew8jd` for `Cardinal.mk (X ⟶ Y) ≤ μ^λ` at the source's
+existential threshold, with the selected Kimi model, maximum reasoning, **400 steps and 720
+minutes**, on `pr/cardinal-hom-bound-le` at `9dff0d6ae301`. This is explicitly not the strict
+corollary refuted by the accepted counterexample. Success also requires using the estimate in the
+right-lifting assembly; essential smallness alone is insufficient. Launch:
+`checks/mc-4.2.3-hom-counterexample/NONSTRICT_LAUNCH.md`. Refresh the backup.
