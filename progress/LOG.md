@@ -8116,3 +8116,15 @@ LocalAxioms **95/0**, focused isModule, spans and exact-base lint (**95 declarat
 linters/no findings**). Acceptance is pending a mechanical canonical-placement repair for generic
 Pi and MorphismProperty helpers; see `checks/mc-6.1.1-b/ROUND1_REVIEW.md`. The member is
 revising; no full verifier, external CI, push or PR is claimed. Refresh the backup with both heads.
+
+## MC §6.1.1 Direction B accepted and swarm solved — 2026-12-25T06:18:06Z
+
+Accepted revised Direction B `ff46b5375e116ea5cbfcac8f66e7b15de2f92047`; `smy2jj0mh` ended
+solved with one complete proof. The canonical-placement repair is exact and alias-free. Independent
+replay passed the **2,766-job --wfail** build, all four replays, **47** allowlisted public axiom
+reports, native LocalAxioms **153/0**, focused isModule **4/4**, conservative spans and exact-base
+lint (**153 declarations/13 linters/no findings**). General CM5 uses ordinary component
+factorizations; accessible products use named canonical functorial data. Review:
+`checks/mc-6.1.1-b/REVIEW.md`; final logs are in `checks/mc-6.1.1-b/final/`. Direction A's
+namespace repair is included. No full verifier, external CI, push or PR is claimed. Refresh the
+backup before reusing the accepted worktree. Disk is **16 GiB free**.

@@ -1,0 +1,53 @@
+The bundle contains these 34 refs:
+a5eb6d07403af9bf6a15eeaef9ea16b7e4b04024 refs/heads/al/accessible-factorization
+bcddbcd2c3e1d9ac1777168f36452d2ffbaa602d refs/heads/al/accessible-model
+d3cfec59308937e842b5de4722e1e7fdd34841cb refs/heads/al/cofibrant-pushout
+43a51bbf00c1f167c283bb8cd6bce1c11395cd17 refs/heads/al/fibrant-pullback
+7d2007d330310d350db499a73a5600d475545fb3 refs/heads/al/homotopy-cartesian
+ee28389694aa922e10c9c4ed2540c75cfc2acd2d refs/heads/al/left-proper-pushout
+ab04aa34de9025f5790069b315f7c5ee6a2ab456 refs/heads/al/model-category-products
+f8da6463706fcfd1505ce30600cad908cb5b5702 refs/heads/al/span-cospan-gluing
+19f8f97619839db9d1c9a7d7820332ad1b5ad56f refs/heads/al/transfinite-projective
+c0a79731d32c4e03fc89f7e0c00af045c8674a55 refs/heads/al/transfinite-projective-r2
+3524b79eec1639d3261ebc17009a211b1dfb85b3 refs/heads/pr/accessible-factorization
+e6186e045381e349e54a6e48b28e6de91e58aa7b refs/heads/pr/accessible-model
+40ee42054fb4b026080b0659d1555226808a48be refs/heads/pr/cofibrant-pushout
+62156e161210116d8686587ab72d854c1f68a4ce refs/heads/pr/fibrant-pullback
+60eeb5267c05aad0c540571c6677d0c24b6f54e7 refs/heads/pr/homotopy-cartesian
+7927041cebfd8dd573e5299ba77a56066272e996 refs/heads/pr/left-proper-pushout
+edd5e14367a9fc85794454b6236df4287586c8a1 refs/heads/pr/model-category-products
+9b76bcb1883ca1d56637613f03b5a8aa8426161f refs/heads/pr/span-cospan-gluing
+5fb5eefa7cb8c93bdfccd2e3c4bc6571b9cba3ed refs/heads/pr/sub-accessible-pi
+a173959fef08bf8ad7721c025aa6a804dc3750f2 refs/heads/pr/sub-algebra-equifiers
+830d94306a2cfa80168fb010433e30de69705202 refs/heads/pr/sub-ball-exterior
+d79b7326604fa226583dc5c79a01c8616bb9352a refs/heads/pr/sub-ball-exterior-boundary-sum
+b15bbce410fce5b22901836d7df874dfc5643187 refs/heads/pr/sub-cat-presentability
+60f84620bdfbbaa174d26cf09c13c0f827868dea refs/heads/pr/sub-homotopy-colimits
+abc604d4d91b83f64dd52e7fe72711bfee3f1585 refs/heads/pr/sub-lifted-classes
+2453ffee9c73992db80e764081e51ced12ca1e73 refs/heads/pr/sub-model-structure-uniqueness
+06951e00d82b1d39231d1a8353c6e9400e7a7e3e refs/heads/pr/sub-morse-triad
+8eb159db4aa3ea2392dbb8847a31727a6e5e51af refs/heads/pr/sub-projective-spans
+6ef4b41dba01556109369c976c2ff2c37110add8 refs/heads/pr/sub-pushout-product
+44dcb23a19c45be25a4688425e8fd5ea4b9e4a8d refs/heads/pr/transfinite-projective
+e877537175ab15527b889f98348b633c8f1662e6 refs/heads/pr/transfinite-projective-r2
+04fc40adb22b28abffd0490a1dd815a87e359ac3 refs/heads/programme
+487f2b5d75a4de09a60e7a0c368816cf634b9d44 refs/backup/worktree/verify-cat-presentability-full
+5413e5e8957418e43842ace37d45be0e20814f18 refs/backup/worktree/verify-programme-rc2
+The bundle requires these 16 refs:
+8da081f38942c3b2b4930ac863f772106d6ef9d8 
+065d36b321dbe968ff5cf845f6f55a8cce0ac8b9 
+29f3df25f8ea30b06c34d3f8eeb97136f1b83b55 
+7c1dc625ec854d7320fc94edbe033635cfcdffe3 
+ee9a02b7a01f6109b956246654c114c3b071e632 
+158368fae077f8a205ba5e719301c313f12b12de 
+6126d8b4e2adda5ea6204123aea00939e34c7212 
+205ff033d96894445680797044cd2d741c4fcc4e 
+17de2ea512bca23894c5ace2c811dd69db791501 
+a89e8dee919c3d813e559c1cd243b57ec80cfd5d 
+a6aa384582d87000366d08332f0d2562829cbe9d 
+5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2 
+27e94fcf6131626839d1fdb32e3742e947da0e73 
+0bb1a10d622b69f3cce44c69d651ef7e03a8878b 
+acc4df3b149481dc82c441d5709f5221ef8b31c3 
+42c232351753f8efa24db70069ad189c0c6b22a0 
+The bundle uses this hash algorithm: sha1

@@ -1,0 +1,33 @@
+@piModelCategory : {I : Type u_3} →
+  {C : I → Type u_2} →
+    [inst : (i : I) → Category.{u_1, u_2} (C i)] → [(i : I) → ModelCategory (C i)] → ModelCategory ((i : I) → C i)
+@fibrations_piModelCategory : ∀ {I : Type u_3} {C : I → Type u_2} [inst : (i : I) → Category.{u_1, u_2} (C i)]
+  [inst_1 : (i : I) → ModelCategory (C i)], fibrations ((i : I) → C i) = MorphismProperty.pi fun i => fibrations (C i)
+@cofibrations_piModelCategory : ∀ {I : Type u_3} {C : I → Type u_2} [inst : (i : I) → Category.{u_1, u_2} (C i)]
+  [inst_1 : (i : I) → ModelCategory (C i)],
+  cofibrations ((i : I) → C i) = MorphismProperty.pi fun i => cofibrations (C i)
+@weakEquivalences_piModelCategory : ∀ {I : Type u_3} {C : I → Type u_2} [inst : (i : I) → Category.{u_1, u_2} (C i)]
+  [inst_1 : (i : I) → ModelCategory (C i)],
+  weakEquivalences ((i : I) → C i) = MorphismProperty.pi fun i => weakEquivalences (C i)
+@isAccessibleModel_pi : ∀ {I : Type u_4} {C : I → Type u_3} [inst : (i : I) → Category.{u_2, u_3} (C i)]
+  [Small.{u_1, u_4} I] [inst_2 : (i : I) → ModelCategory (C i)] [∀ (i : I), IsAccessibleModel (C i)],
+  IsAccessibleModel ((i : I) → C i)
+typeTwoModelCategory : ModelCategory (Fin 2 → Type u_1)
+typeTwo_fibrations_eq : fibrations (Fin 2 → Type u_1) = MorphismProperty.pi fun x => fibrations (Type u_1)
+typeTwo_cofibrations_eq : cofibrations (Fin 2 → Type u_1) = MorphismProperty.pi fun x => cofibrations (Type u_1)
+typeTwo_weakEquivalences_eq : weakEquivalences (Fin 2 → Type u_1) =
+  MorphismProperty.pi fun x => weakEquivalences (Type u_1)
+typeTwo_isAccessibleModel : IsAccessibleModel (Fin 2 → Type u_1)
+boolNotTwoMap_ne_id : boolNotTwoMap ≠ 𝟙 boolTwoObject
+'HomotopicalAlgebra.piModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.fibrations_piModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.cofibrations_piModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.weakEquivalences_piModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.isAccessibleModel_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwoModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwo_isAccessibleModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelCategoryProductConsumer.boolNotTwoMap_ne_id' depends on axioms: [propext, Quot.sound]
