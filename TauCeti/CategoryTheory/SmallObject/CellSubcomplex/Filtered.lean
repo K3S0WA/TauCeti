@@ -336,4 +336,56 @@ noncomputable def originalArrowIsColimit_of_isIso (D : α ⥤ SubcellDiagram h)
       congrArg (fun q ↦ q ≫ h.isoBot.hom) (unionToOriginal_ι D ⊥ a)
   · exact targetToOriginal_naturality (toUnion D a)
 
+/-- The cocone from the targets of a filtered family to the original target. -/
+@[expose, implicit_reducible]
+noncomputable def originalTargetCocone (D : α ⥤ SubcellDiagram h) : Cocone (D ⋙ targets) where
+  pt := Y
+  ι :=
+    { app a := targetToOriginal (D.obj a)
+      naturality a b u := by
+        change (D.map u).target ≫ targetToOriginal (D.obj b) =
+          targetToOriginal (D.obj a) ≫ 𝟙 Y
+        exact (targetToOriginal_naturality (D.map u)).trans (Category.comp_id _).symm }
+
+omit [HasColimitsOfSize.{wα, wα} C] [IsFiltered α] in
+/-- Computation of a leg of the original target cocone. -/
+@[simp] lemma originalTargetCocone_ι_app (D : α ⥤ SubcellDiagram h) (a : α) :
+    (originalTargetCocone D).ι.app a = targetToOriginal (D.obj a) := rfl
+
+/-- If the original bottom cocone is a colimit, the union's bottom comparison is an isomorphism. -/
+lemma isIso_unionToOriginal_bot_of_isColimit (D : α ⥤ SubcellDiagram h)
+    (hc : IsColimit (originalCocone D ⊥)) : IsIso ((union D).toOriginal.app ⊥) := by
+  let e := colimit.isoColimitCocone (F := Staged.stage (stagedData D) ⊥)
+    ⟨originalCocone D ⊥, hc⟩
+  have he : (unionToOriginal D).app ⊥ = e.hom := by
+    apply colimit.hom_ext
+    intro a
+    change colimit.ι (Staged.stage (stagedData D) ⊥) a ≫ (unionToOriginal D).app ⊥ =
+      colimit.ι (Staged.stage (stagedData D) ⊥) a ≫ e.hom
+    rw [unionToOriginal_ι]
+    simp [e, originalCocone]
+  change IsIso ((unionToOriginal D).app ⊥)
+  rw [he]
+  infer_instance
+
+/-- If the original target cocone is a colimit, the union's target comparison is an isomorphism. -/
+lemma isIso_targetToOriginal_of_isColimit (D : α ⥤ SubcellDiagram h)
+    (hc : IsColimit (originalTargetCocone D)) : IsIso (targetToOriginal (union D)) := by
+  let e := colimit.isoColimitCocone (F := D ⋙ targets) ⟨originalTargetCocone D, hc⟩
+  have he : (targetToOriginal (union D) : colimit (D ⋙ targets) ⟶ Y) = e.hom := by
+    apply colimit.hom_ext
+    intro a
+    rw [← toUnion_target, targetToOriginal_naturality]
+    simp [e]
+  rw [he]
+  infer_instance
+
+/-- Componentwise original colimits give a colimit presentation in the arrow category. -/
+noncomputable def originalArrowIsColimit_of_component_colimits (D : α ⥤ SubcellDiagram h)
+    (hbot : IsColimit (originalCocone D ⊥)) (htgt : IsColimit (originalTargetCocone D)) :
+    IsColimit (originalArrowCocone D) := by
+  let _ := isIso_unionToOriginal_bot_of_isColimit D hbot
+  let _ := isIso_targetToOriginal_of_isColimit D htgt
+  exact originalArrowIsColimit_of_isIso D
+
 end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram

@@ -85,4 +85,27 @@ noncomputable def total_originalArrowColimit : IsColimit (originalArrowCocone to
       (targetToOriginal (union totalFamily))
   exact originalArrowIsColimit_of_isIso totalFamily
 
+/-- The original target cocone of the singleton total family. -/
+noncomputable def total_originalTargetCocone : Cocone (totalFamily ⋙ targets) :=
+  originalTargetCocone totalFamily
+
+/-- The componentwise constructor also gives the singleton original-arrow colimit. -/
+noncomputable def total_originalArrowColimit_components : IsColimit (originalArrowCocone totalFamily) := by
+  let a : Discrete PUnit.{1} := ⟨PUnit.unit⟩
+  let ht : IsTerminal a := IsTerminal.ofUniqueHom
+    (fun b ↦ ⟨Subsingleton.elim b.as PUnit.unit⟩) (fun _ _ ↦ Subsingleton.elim _ _)
+  have hbot : IsColimit (originalCocone totalFamily ⊥) := by
+    refine IsColimit.ofIsoColimit (colimitOfDiagramTerminal ht _) (Cocone.ext (Iso.refl _) ?_)
+    rintro ⟨b⟩
+    cases b
+    change 𝟙 (typeGeneratorArrowCell.{0}.F.obj ⊥) = 𝟙 _
+    rfl
+  have htgt : IsColimit (originalTargetCocone totalFamily) := by
+    refine IsColimit.ofIsoColimit (colimitOfDiagramTerminal ht _) (Cocone.ext (Iso.refl _) ?_)
+    rintro ⟨b⟩
+    cases b
+    change 𝟙 PUnit.{1} ≫ 𝟙 PUnit.{1} = 𝟙 PUnit.{1}
+    exact Category.comp_id _
+  exact originalArrowIsColimit_of_component_colimits totalFamily hbot htgt
+
 end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.CellPresentationType
