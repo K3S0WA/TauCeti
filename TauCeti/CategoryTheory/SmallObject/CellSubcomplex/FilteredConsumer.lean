@@ -48,4 +48,41 @@ lemma total_toTotal_stages : (toTotal (total (h := typeGeneratorArrowCell.{0})))
 noncomputable def total_unionArrowColimit : IsColimit (unionArrowCocone totalFamily) :=
   unionArrowIsColimit totalFamily
 
+/-- The canonical union inclusion has the expected bottom stage. -/
+lemma total_toUnion_stages : (toUnion totalFamily ⟨PUnit.unit⟩).stages.app ⊥ =
+    colimit.ι (Staged.stage (stagedData totalFamily) ⊥) ⟨PUnit.unit⟩ := rfl
+
+/-- The singleton total family presents the nonidentity generator in the arrow category. -/
+noncomputable def total_originalArrowColimit : IsColimit (originalArrowCocone totalFamily) := by
+  let a : Discrete PUnit.{1} := ⟨PUnit.unit⟩
+  let ht : IsTerminal a := IsTerminal.ofUniqueHom
+    (fun b ↦ ⟨Subsingleton.elim b.as PUnit.unit⟩) (fun _ _ ↦ Subsingleton.elim _ _)
+  let _ : IsIso (colimit.ι (Staged.stage (stagedData totalFamily) ⊥) a) :=
+    (colimit.isColimit _).isIso_ι_app_of_isTerminal _ ht
+  let _ : IsIso (colimit.ι (totalFamily ⋙ targets) a) :=
+    (colimit.isColimit _).isIso_ι_app_of_isTerminal _ ht
+  let _ : IsIso ((union totalFamily).toOriginal.app ⊥) := by
+    let _ : IsIso (colimit.ι (Staged.stage (stagedData totalFamily) ⊥) a ≫
+        (union totalFamily).toOriginal.app ⊥) := by
+      change IsIso (colimit.ι (Staged.stage (stagedData totalFamily) ⊥) a ≫
+        (unionToOriginal totalFamily).app ⊥)
+      rw [unionToOriginal_ι]
+      change IsIso ((total (h := typeGeneratorArrowCell.{0})).toOriginal.app ⊥)
+      exact IsIso.id _
+    exact IsIso.of_isIso_comp_left
+      (colimit.ι (Staged.stage (stagedData totalFamily) ⊥) a)
+      ((union totalFamily).toOriginal.app ⊥)
+  let _ : IsIso (targetToOriginal (union totalFamily)) := by
+    have hc := targetToOriginal_naturality (toUnion totalFamily a)
+    rw [toUnion_target] at hc
+    let _ : IsIso (colimit.ι (totalFamily ⋙ targets) a ≫
+        targetToOriginal (union totalFamily)) := by
+      rw [hc]
+      change IsIso (targetToOriginal (total (h := typeGeneratorArrowCell.{0})))
+      rw [targetToOriginal_total]
+      exact IsIso.id _
+    exact IsIso.of_isIso_comp_left (colimit.ι (totalFamily ⋙ targets) a)
+      (targetToOriginal (union totalFamily))
+  exact originalArrowIsColimit_of_isIso totalFamily
+
 end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.CellPresentationType
