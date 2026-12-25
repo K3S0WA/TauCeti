@@ -5,7 +5,7 @@ Authors: The Tau Ceti contributors
 -/
 module
 
-public import TauCeti.AlgebraicTopology.ModelCategory.PseudoGeneratingModel
+public import TauCeti.AlgebraicTopology.ModelCategory.PseudoGeneratingGenerator
 public import Mathlib.CategoryTheory.Limits.Shapes.StrictInitial
 public import Mathlib.CategoryTheory.Limits.Types.Coproducts
 
@@ -169,6 +169,50 @@ lemma isCombinatorialModel_typeIdentityPseudoGeneratingModel :
 /-- A concrete witness that the generator family is nonempty. -/
 def typeIdentityGeneratorNonempty : typeIdentityGenerator.{w}.toSet :=
   ⟨CategoryTheory.Arrow.mk (𝟙 PEmpty.{w + 1}), .mk PUnit.unit⟩
+
+/-- The identity arrow of `PEmpty` is finitely presentable in the arrow category on types. -/
+lemma typeIdentityPEmpty_isPresentableArrow :
+    IsCardinalPresentable (CategoryTheory.Arrow.mk (𝟙 PEmpty.{w + 1}))
+      Cardinal.aleph0.{w} := by
+  let _ : IsCardinalPresentable (PEmpty.{w + 1} : Type w) Cardinal.aleph0.{w} :=
+    (Types.isCardinalPresentable_iff Cardinal.aleph0.{w}).2
+      (hasCardinalLT_of_finite _ _ le_rfl)
+  exact Comma.isCardinalPresentable_mk (F₁ := 𝟭 _) (F₂ := 𝟭 _) (𝟙 PEmpty.{w + 1})
+
+/-- The identity of `PEmpty` is a finitely presentable weak equivalence on types. -/
+lemma typePresentableWeakEquivalenceWitness :
+    presentableWeakEquivalenceObjects (⊤ : MorphismProperty (Type w)) Cardinal.aleph0.{w}
+      (CategoryTheory.Arrow.mk (𝟙 PEmpty.{w + 1})) :=
+  presentableWeakEquivalenceObjects_mk _ _ _ trivial typeIdentityPEmpty_isPresentableArrow
+
+/-- A concrete chosen representative in Simpson's small family `N1` on types. -/
+noncomputable def typeSmallPresentableWeakEquivalenceRepresentative :
+    Subtype (smallPresentableWeakEquivalenceObjects
+      (⊤ : MorphismProperty (Type w)) Cardinal.aleph0.{w}) :=
+  (exists_smallPresentableWeakEquivalenceObject_iso (⊤ : MorphismProperty (Type w))
+    Cardinal.aleph0.{w} (CategoryTheory.Arrow.mk (𝟙 PEmpty.{w + 1}))
+      trivial typeIdentityPEmpty_isPresentableArrow).choose
+
+/-- A concrete nonidentity arrow in Simpson's generator `J` for this choice of representatives. -/
+noncomputable def typeSimpsonGeneratorArrow :
+    (simpsonGeneratorData typeIdentityGenerator.{w}
+      typeSmallPresentableWeakEquivalenceRepresentative.{w}.val).replacement.Z ⟶
+    (simpsonGeneratorData typeIdentityGenerator.{w}
+      typeSmallPresentableWeakEquivalenceRepresentative.{w}.val).factorization.Z :=
+  simpsonGeneratorArrow typeIdentityGenerator.{w}
+    typeSmallPresentableWeakEquivalenceRepresentative.{w}.val
+
+/-- Simpson's class `J` is nonempty in the concrete type example. -/
+noncomputable def typeSimpsonGeneratorNonempty :
+    (simpsonTrivialCofibrationGenerators (⊤ : MorphismProperty (Type w))
+      typeIdentityGenerator.{w} Cardinal.aleph0.{w}).toSet :=
+  ⟨CategoryTheory.Arrow.mk typeSimpsonGeneratorArrow.{w},
+    ((simpsonTrivialCofibrationGenerators (⊤ : MorphismProperty (Type w))
+      typeIdentityGenerator.{w} Cardinal.aleph0.{w}).arrow_mk_mem_toSet_iff _).2 (by
+        simpa only [typeSimpsonGeneratorArrow] using
+          (simpsonTrivialCofibrationGenerators_mem (⊤ : MorphismProperty (Type w))
+            typeIdentityGenerator.{w} Cardinal.aleph0.{w}
+            typeSmallPresentableWeakEquivalenceRepresentative.{w}))⟩
 
 /-- Pseudo-generating data for the nonidentity arrow, introduced using `I.rlp ≤ W`. -/
 noncomputable def emptyToUnitPseudoGeneratingData :
