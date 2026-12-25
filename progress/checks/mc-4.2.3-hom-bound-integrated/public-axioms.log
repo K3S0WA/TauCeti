@@ -1,0 +1,86 @@
+'CategoryTheory.isRegular_succ_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.sharplyLT_succ_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.mk_obj_le_power_of_isCardinalPresentable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.mk_hom_le_power_of_mem_colimitsCardinalClosure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.exists_regular_uliftCoyoneda_uniformization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.mk_hom_le_of_uniformized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.exists_regular_hom_cardinal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.homBoundCardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.fact_homBoundCardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.homBoundCardinal_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.hasCardinalLT_hom_succ_two_pow_of_homBoundCardinal_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.exists_rlp_closedPresentation_succ_two_pow_of_hom_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomBoundConsumer.exists_type_hom_cardinal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomBoundConsumer.type_rlp_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.exists_regular_hom_cardinal_le : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  [CategoryTheory.IsLocallyPresentable.{u_1, u_1, u_2} C],
+  ∃ κ,
+    ∃ (x : Fact κ.IsRegular),
+      CategoryTheory.IsCardinalLocallyPresentable C κ ∧
+        ∀ (lam μ : Cardinal.{u_1}) [inst_2 : Fact lam.IsRegular] [inst_3 : Fact μ.IsRegular],
+          κ < lam →
+            κ < μ →
+              ∀ (X Y : C) [CategoryTheory.IsCardinalPresentable X lam] [CategoryTheory.IsCardinalPresentable Y μ],
+                Cardinal.mk (X ⟶ Y) ≤ μ ^ lam
+CategoryTheory.homBoundCardinal_spec : ∀ (C : Type u_2) [inst : CategoryTheory.Category.{u_1, u_2} C]
+  [inst_1 : CategoryTheory.IsLocallyPresentable.{u_1, u_1, u_2} C],
+  have x := ⋯;
+  CategoryTheory.IsCardinalLocallyPresentable C (CategoryTheory.homBoundCardinal C) ∧
+    ∀ (lam μ : Cardinal.{u_1}) [inst_2 : Fact lam.IsRegular] [inst_3 : Fact μ.IsRegular],
+      CategoryTheory.homBoundCardinal C < lam →
+        CategoryTheory.homBoundCardinal C < μ →
+          ∀ (X Y : C) [CategoryTheory.IsCardinalPresentable X lam] [CategoryTheory.IsCardinalPresentable Y μ],
+            Cardinal.mk (X ⟶ Y) ≤ μ ^ lam
+@CategoryTheory.MorphismProperty.exists_rlp_closedPresentation_succ_two_pow_of_hom_bound : ∀ {C : Type u_2}
+  [inst : CategoryTheory.Category.{u_1, u_2} C] [inst_1 : CategoryTheory.IsLocallyPresentable.{u_1, u_1, u_2} C]
+  {I : CategoryTheory.MorphismProperty C} {J : Type u_1} [inst_2 : PartialOrder J] {X : CategoryTheory.Arrow C}
+  (p : CategoryTheory.Limits.ColimitPresentation J X) {mu lam : Cardinal.{u_1}} [inst_3 : Fact lam.IsRegular]
+  [inst_4 : Fact (Order.succ (2 ^ lam)).IsRegular] [CategoryTheory.IsCardinalFiltered J (Order.succ (2 ^ lam))]
+  [∀ (i : ↑I.toSet), CategoryTheory.IsCardinalPresentable (↑i).left lam]
+  [∀ (i : ↑I.toSet), CategoryTheory.IsCardinalPresentable (↑i).right lam]
+  [∀ (j : J), CategoryTheory.IsCardinalPresentable (p.diag.obj j) lam],
+  CategoryTheory.homBoundCardinal C < lam →
+    1 ≤ mu →
+      mu ≤ lam →
+        Cardinal.aleph0 ≤ lam →
+          I.rlp X.hom →
+            I.HasCardinalLT (Order.succ (2 ^ lam)) →
+              ∃ J' x,
+                ∃ (_ : CategoryTheory.IsCardinalFiltered J' (Order.succ (2 ^ lam))),
+                  ∃ q,
+                    ∀ (j : J'),
+                      I.rlp (q.diag.obj j).hom ∧
+                        CategoryTheory.IsCardinalPresentable (q.diag.obj j) (Order.succ (2 ^ lam))
+HomBoundConsumer.exists_type_hom_cardinal_le : ∃ κ,
+  ∃ (x : Fact κ.IsRegular),
+    CategoryTheory.IsCardinalLocallyPresentable (Type u_1) κ ∧
+      ∀ (lam mu : Cardinal.{u_1}) [inst : Fact lam.IsRegular] [inst_1 : Fact mu.IsRegular],
+        κ < lam →
+          κ < mu →
+            ∀ (X Y : Type u_1) [CategoryTheory.IsCardinalPresentable X lam] [CategoryTheory.IsCardinalPresentable Y mu],
+              Cardinal.mk (X ⟶ Y) ≤ mu ^ lam
+@HomBoundConsumer.type_rlp_presentation : ∀ {I : CategoryTheory.MorphismProperty (Type u_1)} {J : Type u_1}
+  [inst : PartialOrder J] {X : CategoryTheory.Arrow (Type u_1)} (p : CategoryTheory.Limits.ColimitPresentation J X)
+  {mu lam : Cardinal.{u_1}} [inst_1 : Fact lam.IsRegular] [inst_2 : Fact (Order.succ (2 ^ lam)).IsRegular]
+  [CategoryTheory.IsCardinalFiltered J (Order.succ (2 ^ lam))]
+  [∀ (i : ↑I.toSet), CategoryTheory.IsCardinalPresentable (↑i).left lam]
+  [∀ (i : ↑I.toSet), CategoryTheory.IsCardinalPresentable (↑i).right lam]
+  [∀ (j : J), CategoryTheory.IsCardinalPresentable (p.diag.obj j) lam],
+  CategoryTheory.homBoundCardinal (Type u_1) < lam →
+    1 ≤ mu →
+      mu ≤ lam →
+        Cardinal.aleph0 ≤ lam →
+          I.rlp X.hom →
+            I.HasCardinalLT (Order.succ (2 ^ lam)) →
+              ∃ J' x,
+                ∃ (_ : CategoryTheory.IsCardinalFiltered J' (Order.succ (2 ^ lam))),
+                  ∃ q,
+                    ∀ (j : J'),
+                      I.rlp (q.diag.obj j).hom ∧
+                        CategoryTheory.IsCardinalPresentable (q.diag.obj j) (Order.succ (2 ^ lam))

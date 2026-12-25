@@ -1,0 +1,8 @@
+local-axioms: TauCeti.CategoryTheory.Presentable.HomBound: checked 10 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.FilteredSubsetPresentation: checked 68 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.FilteredLifting: checked 59 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.NaturalPresentation: checked 65 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.HomBoundChecks: checked 2 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.FilteredClosure: checked 20 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.HomBoundLifting: checked 2 compiled declaration(s)
+local-axioms: checked 7 changed module(s), 226 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

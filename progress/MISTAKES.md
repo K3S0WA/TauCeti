@@ -1948,3 +1948,10 @@ Updated: 2026-12-22T09:10:00Z
     including only the required generic P1 dependencies and replaying all eight modules. Kind:
     process/integration. Rule 16/17: check the whole import closure at the integration base rather
     than assuming every accepted branch ancestor is already integrated.
+
+341. **The non-strict hom-bound integration initially missed its filtered-lifting dependencies.**
+    `HomBoundLifting.lean` could not build because `FilteredLifting.lean` and its filtered-presentation
+    prerequisites had only lived on the Smith branch. The integration was repaired by including
+    those generic files and replaying all seven modules, not by importing a conditional Smith model.
+    Kind: process/integration. Rule 16/17: integrate the import closure needed by the accepted
+    theorem, and rerun native counts and lint against the enlarged exact-base diff.

@@ -8351,3 +8351,14 @@ lifting assembly. Independent replay passed the 2,646-job build, all three repla
 **14/0**, 14 standard-only axiom reports, isModule **3/3**, spans and exact-base lint. Review:
 `checks/mc-4.2.3-hom-bound-complete/REVIEW.md`. This is not Simpson's strict corollary or the
 full PGM theorem. Refresh the backup, then integrate. Selected-cell reindexing remains active.
+
+## Non-strict hom bound integrated — 2026-12-25T21:00:56Z
+
+Integrated the accepted non-strict estimate through `5f4cccf793fa5ecb244b6f00ec9d5c05271eab13`.
+The first build exposed missing filtered-lifting dependencies; only the required generic
+prerequisites were added, and the complete seven-file scope passed all seven replays, native
+**226/0**, 14 standard-only axiom reports, isModule **7/7**, spans and exact-base lint
+(**224 declarations/13 linters/no findings**). Review:
+`checks/mc-4.2.3-hom-bound-integrated/REVIEW.md`. The strict corollary remains refuted. The
+Smith route now needs filtered cell presentation/final assembly; selected-cell reindexing
+`smy3fed3y` remains active. Refresh the backup.

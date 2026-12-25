@@ -473,3 +473,13 @@ only essential smallness or the strong-generator colimit-closure equality. A val
 prove the numerical non-strict estimate or explain why that estimate also fails. MC §4.2.3 remains
 active only through the corrected non-strict/lifting and cell-presentation routes; the strict
 Corollary 8.1.7 route is blocked.
+
+## Resolution of the non-strict hom-estimate outline (2026-12-25)
+
+The non-strict statement in the preceding outline is now proved and integrated as
+`5f4cccf793fa5ecb244b6f00ec9d5c05271eab13` (accepted source `86a175ce625908e71d2fff884d3231d844af3ee5`).
+The proof uniformizes a small strong generator's lifted coyoneda functors and inducts on bounded
+colimit presentations, obtaining exactly `Cardinal.mk (X ⟶ Y) ≤ μ ^ lam`. It also supplies the
+right-lifting presentation without a general hom-estimate hypothesis. This does not revive the strict
+Corollary 8.1.7, which remains refuted by the accepted GCH counterexample. Remaining work is the
+cell-presentation/final-assembly route, not further cardinal arithmetic for this outline.
