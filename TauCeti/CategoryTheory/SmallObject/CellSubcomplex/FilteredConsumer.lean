@@ -67,13 +67,13 @@ lemma total_unionCocone_member : (unionCocone totalFamily).ι.app ⟨PUnit.unit�
     unionHom totalFamily ⟨PUnit.unit⟩ := by rw [unionCocone_ι_app]
 
 /-- The singleton union is a colimit in the arrow category. -/
-noncomputable def total_unionArrow_colimit : IsColimit (unionArrowCocone totalFamily) :=
+noncomputable def totalUnionArrowColimit : IsColimit (unionArrowCocone totalFamily) :=
   unionArrowIsColimit _
 
 /-- The singleton arrow colimit has the expected descent/factorization elimination rule. -/
-lemma total_unionArrow_colimit_fac (s : Cocone (totalFamily ⋙ arrowFunctor)) (a : Discrete PUnit) :
-    (unionArrowCocone totalFamily).ι.app a ≫ total_unionArrow_colimit.desc s = s.ι.app a :=
-  total_unionArrow_colimit.fac s a
+lemma totalUnionArrowColimitFac (s : Cocone (totalFamily ⋙ arrowFunctor)) (a : Discrete PUnit) :
+    (unionArrowCocone totalFamily).ι.app a ≫ totalUnionArrowColimit.desc s = s.ι.app a :=
+  totalUnionArrowColimit.fac s a
 
 /-- The canonical original cocone has the total-inclusion arrow at the singleton member. -/
 lemma total_originalArrowCocone_member : (originalArrowCocone totalFamily).ι.app ⟨PUnit.unit⟩ =

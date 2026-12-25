@@ -301,7 +301,7 @@ omit [HasColimitsOfSize.{wα, wα} C] [IsFiltered α] in
 
 /-- If the union-to-total arrow map is an isomorphism, the original arrow cocone is the colimit
 of the filtered family. -/
-noncomputable def originalArrowIsColimit_of_isIso [IsIso (arrowFunctor.map (toTotal (union D)))] :
+noncomputable def originalArrowIsColimitOfIsIso [IsIso (arrowFunctor.map (toTotal (union D)))] :
     IsColimit (originalArrowCocone D) := by
   let e : (unionArrowCocone D).pt ≅ (originalArrowCocone D).pt :=
     asIso (arrowFunctor.map (toTotal (union D)))

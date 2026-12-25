@@ -99,16 +99,16 @@ lemma total_blockCell_bot_mem : transfiniteCompositionsOfShape (pushouts typeGen
   ((SubcellDiagram.total (h := typeGeneratorArrowCell.{w})).blockCell ⊥).mem
 
 /-- The essential-stage nonbottom assignment has the two public interval bounds. -/
-lemma nextNonbot_bounds {J : Type w} [LinearOrder J] [SuccOrder J] [OrderBot J]
-    [WellFoundedLT J] {K : J → Type w} [∀ j, LinearOrder (K j)] [∀ j, SuccOrder (K j)]
+lemma nextNonbot_bounds {J : Type w} [LinearOrder J] [OrderBot J]
+    [WellFoundedLT J] {K : J → Type w} [∀ j, LinearOrder (K j)]
     [∀ j, OrderBot (K j)] [∀ j, WellFoundedLT (K j)] (q : Concatenation.Index K)
     (hq : ¬IsMax q) : q.val < (Concatenation.nextNonbot q hq).val ∧
       (Concatenation.nextNonbot q hq).val ≤ (Order.succ q).val :=
   ⟨Concatenation.nextNonbot_gt q hq, Concatenation.nextNonbot_le_succ q hq⟩
 
 /-- The optional essential-stage map has both public elimination rules. -/
-lemma essentialToOptionNonbot_elim {J : Type w} [LinearOrder J] [SuccOrder J] [OrderBot J]
-    [WellFoundedLT J] {K : J → Type w} [∀ j, LinearOrder (K j)] [∀ j, SuccOrder (K j)]
+lemma essentialToOptionNonbot_elim {J : Type w} [LinearOrder J] [OrderBot J]
+    [WellFoundedLT J] {K : J → Type w} [∀ j, LinearOrder (K j)]
     [∀ j, OrderBot (K j)] [∀ j, WellFoundedLT (K j)] (q : Concatenation.Index K) :
     (¬IsMax q → ∃ p, Concatenation.essentialToOptionNonbot q = some p) ∧
       (IsMax q → Concatenation.essentialToOptionNonbot q = none) := by
