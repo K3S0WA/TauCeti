@@ -56,7 +56,7 @@ lemma piFactorizationData_Z (F : ∀ i, FunctorialFactorizationData (L i) (R i))
 
 lemma piFactorizationData_Z_obj (F : ∀ i, FunctorialFactorizationData (L i) (R i))
     (f : Arrow (∀ i, C i)) (i : I) :
-    ((piFactorizationData F).Z.obj f) i = (F i).Z.obj (Arrow.mk (f.hom i)) :=
+    ((piFactorizationData F).Z.obj f) i = (F i).Z.obj (CategoryTheory.Arrow.mk (f.hom i)) :=
   rfl
 
 @[simp]
@@ -69,13 +69,13 @@ lemma piFactorizationData_Z_map (F : ∀ i, FunctorialFactorizationData (L i) (R
 @[simp]
 lemma piFactorizationData_i_app (F : ∀ i, FunctorialFactorizationData (L i) (R i))
     (f : Arrow (∀ i, C i)) (i : I) :
-    ((piFactorizationData F).i.app f) i = (F i).i.app (Arrow.mk (f.hom i)) :=
+    ((piFactorizationData F).i.app f) i = (F i).i.app (CategoryTheory.Arrow.mk (f.hom i)) :=
   rfl
 
 @[simp]
 lemma piFactorizationData_p_app (F : ∀ i, FunctorialFactorizationData (L i) (R i))
     (f : Arrow (∀ i, C i)) (i : I) :
-    ((piFactorizationData F).p.app f) i = (F i).p.app (Arrow.mk (f.hom i)) :=
+    ((piFactorizationData F).p.app f) i = (F i).p.app (CategoryTheory.Arrow.mk (f.hom i)) :=
   rfl
 
 @[simp]
@@ -264,7 +264,7 @@ theorem isAccessibleWFS_typeTwo_isomorphisms_top :
 /-- Two copies of the explicit nonidentity map from `Bool` to `PUnit`. -/
 @[expose]
 def boolUnitArrowTwo : Arrow (∀ _ : Fin 2, Type 0) :=
-  Arrow.mk (fun _ : Fin 2 => AccessibleWFSChecks.boolUnitArrow.hom)
+  CategoryTheory.Arrow.mk (fun _ : Fin 2 => AccessibleWFSChecks.boolUnitArrow.hom)
 
 /-- The pointwise factorization of the explicit map in two copies of `Type 0`. -/
 @[expose]
