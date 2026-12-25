@@ -1,0 +1,20 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective/TauCeti/CategoryTheory/Presentable/HomBound.lean
+  isRegular_succ_power: lines 30-37, span 8
+  sharplyLT_succ_power: lines 38-56, span 19
+  mk_obj_le_power_of_isCardinalPresentable: lines 57-86, span 30
+  mk_hom_le_power_of_mem_colimitsCardinalClosure: lines 87-120, span 34
+  exists_regular_uliftCoyoneda_uniformization: lines 121-162, span 42
+  mk_hom_le_of_uniformized: lines 163-194, span 32
+  exists_regular_hom_cardinal_le: lines 195-215, span 21
+  homBoundCardinal: lines 216-219, span 4
+  fact_homBoundCardinal: lines 220-224, span 5
+  homBoundCardinal_spec: lines 225-235, span 11
+  declarations: 10; maximum span: 42
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective/TauCeti/CategoryTheory/Presentable/HomBoundLifting.lean
+  hasCardinalLT_hom_succ_two_pow_of_homBoundCardinal_lt: lines 30-50, span 21
+  exists_rlp_closedPresentation_succ_two_pow_of_hom_bound: lines 51-75, span 25
+  declarations: 2; maximum span: 25
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective/TauCeti/CategoryTheory/Presentable/HomBoundChecks.lean
+  exists_type_hom_cardinal_le: lines 27-36, span 10
+  type_rlp_presentation: lines 37-56, span 20
+  declarations: 2; maximum span: 20

@@ -8340,3 +8340,14 @@ reindexing, cutoffs and bounded unions, with the selected Kimi model, maximum re
 **400 steps and 720 minutes**, on `al/cell-subcomplex` at `cb37cf174c5`. The task rejects
 scattered cast repairs and nested-class claims. Launch: `checks/mc-4.2.3-p1a-integrated/
 P1B_LAUNCH.md`. Non-strict hom estimation continues separately. Refresh the backup.
+
+## Non-strict hom bound accepted — 2026-12-25T20:54:05Z
+
+Accepted `86a175ce625908e71d2fff884d3231d844af3ee5` as the completed non-strict hom estimate
+and right-lifting presentation; `smy3ew8jd` ended solved. The proof uses uniformized accessible
+set-valued functors and induction on bounded colimit presentations, proving exactly
+`Cardinal.mk (X ⟶ Y) ≤ μ ^ lam` and upgrading it to the strict bound at `(2^lam)⁺` used by the
+lifting assembly. Independent replay passed the 2,646-job build, all three replays, native
+**14/0**, 14 standard-only axiom reports, isModule **3/3**, spans and exact-base lint. Review:
+`checks/mc-4.2.3-hom-bound-complete/REVIEW.md`. This is not Simpson's strict corollary or the
+full PGM theorem. Refresh the backup, then integrate. Selected-cell reindexing remains active.
