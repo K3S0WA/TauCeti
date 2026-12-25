@@ -7797,3 +7797,12 @@ warning-fatal build, exact-base lint (**24 declarations/13 linters/no findings**
 (**27/0**), both source replays, actual long lines and an ordinary-import consumer for all three main
 results. Q1–Q5 and the entry are committed. Refresh the bundle before branch 6. Disk is **16 GiB free**.
 No full verifier, external CI, push or PR is claimed.
+
+## Backup after submission 5/10 — 2026-12-25T02:11:38Z
+
+Bundle verification passed after `pr/sub-model-structure-uniqueness`: **22 refs**, **16 prerequisites**,
+two upstream-only positive refs, **6,534,037 bytes**, SHA-256
+`ce586fcd7ee707c1e0eaa5d03a2fdfad389e562aad5e90054a91a18987142e30`. It includes head
+`2453ffee9c7` and `programme` at `2d3a217ce7a` with the Quality pass and entry. Verification:
+`checks/sub-model-structure-uniqueness/backup-refresh.log`. Next: branch 6, the concrete
+pushout-product data and two-variable lifting API not supplied by merged TauCeti#66095.
