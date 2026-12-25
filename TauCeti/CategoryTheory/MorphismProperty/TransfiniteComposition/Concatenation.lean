@@ -276,6 +276,61 @@ def isColimit : IsColimit (Cocone.mk Y (incl H K c)) where
     rw [ho, hi]
     simpa only [incl, Category.assoc] using hm ⟨j, k⟩
 
+
+/-- A stage is retained unless it is a bottom immediately after an inner maximal stage. -/
+def Retain (p : RawIndex K) : Prop :=
+  p.2 ≠ ⊥ ∨ p.1 = ⊥ ∨ ¬∃ (i : J) (_ : ¬IsMax i) (_ : Order.succ i = p.1)
+    (m : K i), IsMax m
+
+omit [WellFoundedLT J] [(j : J) → SuccOrder (K j)] [∀ (j : J), WellFoundedLT (K j)] in
+/-- Characterization of the redundant bottoms removed by pruning. -/
+lemma not_retain_iff {p : RawIndex K} :
+    ¬Retain K p ↔ p.2 = ⊥ ∧ p.1 ≠ ⊥ ∧ ∃ (i : J) (_ : ¬IsMax i)
+      (_ : Order.succ i = p.1) (m : K i), IsMax m := by
+  simp only [Retain, not_or, not_not]
+
+/-- Every omitted bottom is covered by a preceding inner maximal stage, and the raw map from
+that stage to the bottom is an isomorphism. -/
+lemma exists_covBy_of_not_retain {p : RawIndex K} (hp : ¬Retain K p) :
+    ∃ (q : RawIndex K) (h : q ⋖ p), IsIso ((functor H K c).map (homOfLE h.le)) := by
+  rcases p with ⟨j, k⟩
+  obtain ⟨hk, hj, i, hi, hsucc, m, hm⟩ := (not_retain_iff K).1 hp
+  change k = ⊥ at hk
+  change j ≠ ⊥ at hj
+  change Order.succ i = j at hsucc
+  have hij : i < j := by
+    rw [← hsucc]
+    exact Order.lt_succ_of_not_isMax hi
+  have hcov : (⟨i, m⟩ : RawIndex K) ⋖ ⟨j, k⟩ := by
+    constructor
+    · exact PSigma.Lex.left _ _ hij
+    · rintro ⟨l, n⟩ hql hlp
+      rcases PSigma.lex_iff.1 hlp with hlj | ⟨w, hn⟩
+      · rcases PSigma.lex_iff.1 hql with hil | ⟨e, hmn⟩
+        · exact (not_lt_of_ge (hsucc ▸ Order.succ_le_of_lt hil)) hlj
+        · change i = l at e
+          subst l
+          change m < n at hmn
+          exact (not_lt_of_ge (hm (le_of_lt hmn))) hmn
+      · change l = j at w
+        subst l
+        change n < k at hn
+        rw [hk] at hn
+        exact (not_lt_bot hn).elim
+  refine ⟨⟨i, m⟩, hcov, ?_⟩
+  let hterm : IsTerminal m := IsTerminal.ofUniqueHom
+    (fun X ↦ homOfLE (le_total m X |>.elim (fun h ↦ hm h) (fun h ↦ h)))
+    (fun _ _ ↦ Subsingleton.elim _ _)
+  let _ : IsIso ((c i).incl.app m) :=
+    (c i).isColimit.isIso_ι_app_of_isTerminal m hterm
+  change IsIso (map H K c (homOfLE hcov.le))
+  rw [map_of_lt H K c hij]
+  subst j
+  subst k
+  simp only [Functor.const_obj_obj, homOfLE_refl, Functor.map_id, Category.comp_id,
+    Category.id_comp, isIso_comp_left_iff]
+  infer_instance
+
 end
 
 end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.Concatenation
