@@ -7850,3 +7850,18 @@ upstream-only positive refs, **6,569,437 bytes**, SHA-256
 `06951e00d82` and `programme` at `60f1b3ba839` with the Quality pass and entry. Verification:
 `checks/sub-morse-triad/backup-refresh.log`. Next: branch 8, ball-exterior compactness, connectedness,
 embedding and sphere/bicollar API; `BallExteriorBoundarySum.lean` stays a separate following branch.
+
+## Submission 8/10: `pr/sub-ball-exterior` — 2026-12-25T02:49:49Z
+
+Created `pr/sub-ball-exterior` at `830d94306a2cfa80168fb010433e30de69705202` from upstream
+`42c2323517`, with 980 additions and three deletions in BoundedBallExterior, BallExterior and
+BicollarSide. The branch cherry-picks the accepted GT1.2.01–04 commits after verifying that each
+parent's two existing files were byte-identical to upstream. It does not include the later GT1.2.07
+embedding or model-change work, and the #285 exclusion remains unchanged.
+
+Exact-head checks passed: **11,280-job** warning-fatal build, exact-base lint (**208 declarations/13
+linters/no findings**), native LocalAxioms (**216/0**), all three source replays, actual long lines and
+an ordinary-import consumer for the bounded atlas and all three ball-exterior results. The three Q5
+flags were checked against actual source: declarations span 48, 47 and 47 lines, not 51/53/53 after
+excluding following documentation. Q1–Q5 and the entry are committed. Refresh the bundle before the
+separate boundary-sum branch. Disk is **16 GiB free**. No full verifier, external CI, push or PR is claimed.

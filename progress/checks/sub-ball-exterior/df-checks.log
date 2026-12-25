@@ -1,0 +1,20 @@
+2026-12-25T02:42:42Z
+submission gate 15 GiB start
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-25T02:42:45Z
+warning-fatal replay TauCeti_Geometry_Manifold_Boundary_BallExterior.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-25T02:42:48Z
+warning-fatal replay TauCeti_Geometry_Manifold_Boundary_BicollarSide.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-25T02:42:50Z
+warning-fatal replay TauCeti_Geometry_Manifold_Boundary_BoundedBallExterior.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-25T02:42:53Z
+exact-base scoped lint
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

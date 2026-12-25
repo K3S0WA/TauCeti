@@ -1,0 +1,8 @@
+2026-12-25T02:46:00Z
+## pr/sub-ball-exterior...tauceti/main [ahead 4]
+830d94306a2cfa80168fb010433e30de69705202
+a312bd1a24fb509c6838842da37ffd3525b9bf4f86c5684dadf5d8dfeaae3877  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/Geometry/Manifold/Boundary/BallExterior.lean
+76d9a2522e64180efa53cfe66abfeb9b6746a0923fcb4c1949ba66b10d95dc38  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean
+8c8c4cd45d16f3a6952a18b07dc3cbf4937a41ea9d7a6adc68c70d6a8e900e3b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/Geometry/Manifold/Boundary/BoundedBallExterior.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -627,3 +627,25 @@ review. No new push, PR, issue or comment was made during this reconciliation.
 - **Verification status:** current three-check gate satisfied on the exact committed head; no full
   verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
   or comment has been opened by this coordinator.
+
+
+### `pr/sub-ball-exterior`
+
+- **Roadmap labels:** `Roadmap: GeometricTopology`; GeometricTopology GT1.2.01–1.2.04.
+- **Upstream base:** `42c232351753f8efa24db70069ad189c0c6b22a0`.
+- **Branch head:** `830d94306a2cfa80168fb010433e30de69705202`.
+- **Files / added lines:** `TauCeti/Geometry/Manifold/Boundary/BallExterior.lean` (182),
+  `TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean` (40), and
+  `TauCeti/Geometry/Manifold/Boundary/BoundedBallExterior.lean` (758); **980 additions and three
+  deletions**.
+- **Description.** Constructs the bounded smooth-ball exterior with its radial atlas and proves
+  compactness and connectedness of the ball exterior. It also constructs the boundary-sphere
+  diffeomorphism through the radial parametrization. GT1.2.05–07 are not part of this branch.
+- **Three checks on exact head:** changed-module warning-fatal build **11,280 jobs**; exact-base lint
+  **208 declarations/13 environment linters/no findings**; native LocalAxioms **216 declarations/zero
+  violations**. All three exact-source warning-fatal replays, actual `long_lines.py`, and an
+  ordinary-import consumer for the bounded atlas and all three ball-exterior results also pass.
+- **Quality pass:** [Q1–Q5](checks/sub-ball-exterior/QUALITY.md).
+- **Verification status:** current three-check gate satisfied on the exact committed head; no full
+  verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
+  or comment has been opened by this coordinator.

@@ -1822,3 +1822,14 @@ Updated: 2026-12-22T09:10:00Z
     guard also initially required the current programme head rather than the byte-identical backed
     source head; it aborted without deletion and was corrected. Kind: tooling/workflow. Rule: launch
     large closure builds with `background: true` and record source-preservation guards before cleanup.
+
+321. **The full programme ball-exterior trees were initially over-scoped for submission 8.** They also
+    contain GT1.2.07. Reverse/forward patch and three-way merge attempts did not apply cleanly; the
+    accepted target commits' parent files were then verified byte-identical to upstream and
+    cherry-picked, yielding exactly GT1.2.01–04. Kind: process/scope. Rule: reconstruct shared-file
+    submissions from accepted target patches with matching parents, not from later integration blobs.
+
+322. **The ball-exterior consumer placed two roadmap-atlas declarations in the wrong namespace.** The
+    corrected `TauCeti.SmoothEmbedding.boundedBallExteriorChartedSpace` and corresponding manifold
+    check passed with all other APIs. Candidate source was unchanged; both logs are preserved. Kind:
+    tooling/workflow. Rule: inspect the final namespace block before writing consumer identifiers.

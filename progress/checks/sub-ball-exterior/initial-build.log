@@ -1,0 +1,92 @@
+✔ [10659/10824] Unpacked TauCeti.Geometry.Manifold.Boundary.Collar.Basic
+✔ [10662/10824] Unpacked TauCeti.Geometry.Manifold.Instances.HalfLine
+✔ [10664/10824] Unpacked TauCeti.Topology.OpenPartialHomeomorph.ChartOpens
+✔ [10666/10824] Unpacked TauCeti.Geometry.Manifold.CoordinateBall
+✔ [10667/10824] Unpacked TauCeti.Topology.Homeomorph.Sigma
+✔ [10670/10824] Unpacked TauCeti.Geometry.Manifold.LocallyFlat.Bicollar
+✔ [10679/10824] Unpacked TauCeti.Analysis.Normed.Module.Ball.Opens
+✔ [10800/10824] Unpacked TauCeti.Analysis.InnerProductSpace.Gram.Basic
+✔ [10806/10832] Built TauCeti.Topology.Constructions.Basic (1.1s)
+✔ [10808/10832] Built TauCeti.Analysis.InnerProductSpace.Nondegenerate (1.1s)
+✔ [10814/10832] Unpacked TauCeti.Analysis.InnerProductSpace.LinearMap
+✔ [10816/10878] Built TauCeti.LinearAlgebra.BilinearForm.Trace (1.2s)
+✔ [10818/10878] Unpacked TauCeti.Analysis.InnerProductSpace.Dual
+✔ [10819/10878] Unpacked TauCeti.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+✔ [10911/10938] Built TauCeti.Geometry.Manifold.Boundary.Collar.Chart (1.4s)
+✔ [10917/10945] Built TauCeti.Analysis.Normed.Module.Ball.Radial.Equiv (1.4s)
+✔ [10921/10945] Unpacked TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
+✔ [10923/10945] Unpacked TauCeti.Analysis.Calculus.IteratedFDeriv.Homogeneous
+✔ [10925/10945] Built TauCeti.Analysis.InnerProductSpace.Trace.Basic (2.5s)
+✔ [10930/10949] Built TauCeti.Geometry.Manifold.Boundary.Collar.Local (3.2s)
+✔ [10934/10949] Built TauCeti.Analysis.Calculus.MeanValue.Puncture (2.1s)
+✔ [10938/11014] Built TauCeti.Analysis.InnerProductSpace.Calculus (3.9s)
+✔ [11046/11064] Built TauCeti.Analysis.Calculus.ContDiff.Puncture (940ms)
+✔ [11048/11076] Built TauCeti.Analysis.InnerProductSpace.Trace.Continuous (3.6s)
+✔ [11050/11081] Built TauCeti.Geometry.Manifold.Boundary.BicollarSide (3.0s)
+✔ [11051/11081] Built TauCeti.Analysis.Calculus.ContDiff.Homogeneous (2.1s)
+✔ [11054/11081] Unpacked TauCeti.Topology.UnitInterval.SmoothTransition
+✔ [11060/11081] Unpacked TauCeti.Geometry.Manifold.MFDeriv.OfCompLeft
+✔ [11063/11087] Built TauCeti.Analysis.Calculus.IteratedDeriv.FaaDiBruno (2.4s)
+✔ [11065/11087] Unpacked TauCeti.Analysis.Calculus.Deriv.Parity
+✔ [11067/11103] Built TauCeti.Data.Set.Image (445ms)
+✔ [11078/11106] Built TauCeti.Geometry.Manifold.ModelWithCorners.ModelHomeomorph (2.6s)
+✔ [11083/11108] Unpacked TauCeti.Topology.FiberBundle.Pullback.Atlas
+✔ [11085/11108] Unpacked TauCeti.Topology.VectorBundle.Pullback
+✔ [11086/11120] Built TauCeti.Geometry.Manifold.Immersion.Basic (3.7s)
+✔ [11088/11120] Unpacked TauCeti.Algebra.Module.LinearMap.Defs
+✔ [11090/11121] Built TauCeti.Geometry.Manifold.Instances.Icc (4.9s)
+✔ [11093/11128] Built TauCeti.LinearAlgebra.Basis.Exact (1.8s)
+✔ [11095/11128] Built TauCeti.Geometry.Manifold.SmoothEmbedding.Basic (1.9s)
+✔ [11097/11128] Unpacked TauCeti.Geometry.Manifold.Orientation.OrientedAtlas
+✔ [11100/11135] Built TauCeti.Analysis.InnerProductSpace.Laplacian.Basic (6.1s)
+✔ [11103/11135] Built TauCeti.Geometry.Manifold.VectorBundle.Tangent.OpensModelSpace (3.6s)
+✔ [11106/11135] Built TauCeti.Geometry.Manifold.Immersion.Differential (3.1s)
+✔ [11108/11135] Built TauCeti.Analysis.Normed.Operator.FiniteDimensional (4.0s)
+✔ [11110/11173] Built TauCeti.Topology.Homeomorph.Semiconj (453ms)
+✔ [11112/11173] Unpacked TauCeti.Geometry.Diffeomorphism.Group
+✔ [11141/11176] Built TauCeti.LinearAlgebra.Orientation.Exact.Basic (3.6s)
+✔ [11145/11184] Built TauCeti.Analysis.InnerProductSpace.Harmonic.Isometry (1.0s)
+✔ [11155/11186] Built TauCeti.Geometry.Manifold.Instances.Sphere.Stereographic (2.6s)
+✔ [11166/11214] Unpacked TauCeti.Topology.VectorBundle.Riemannian.Basic
+✔ [11193/11215] Unpacked TauCeti.Geometry.Manifold.ContMDiff.RPow
+✔ [11194/11215] Built TauCeti.LinearAlgebra.Orientation.ShortExact (7.7s)
+✔ [11196/11221] Built TauCeti.Geometry.Manifold.Riemannian.Basic (6.7s)
+✔ [11197/11225] Built TauCeti.Geometry.Manifold.VectorBundle.Trivial (2.3s)
+✔ [11198/11225] Unpacked TauCeti.Topology.Algebra.Module.Equiv.RestrictScalars
+✔ [11200/11225] Unpacked TauCeti.Geometry.Manifold.ContMDiff.FiniteDimension
+✔ [11203/11239] Built TauCeti.Geometry.Manifold.Instances.Sphere.Basic (10s)
+✔ [11204/11239] Unpacked TauCeti.Topology.VectorBundle.RestrictScalars
+✔ [11206/11239] Unpacked TauCeti.Topology.VectorBundle.Hom
+✔ [11207/11239] Unpacked TauCeti.Data.Bundle
+✔ [11208/11248] Built TauCeti.Analysis.InnerProductSpace.NormPow (10s)
+✔ [11214/11248] Built TauCeti.Analysis.Normed.Module.Orientation (2.7s)
+✔ [11217/11248] Built TauCeti.Geometry.Manifold.VectorBundle.Scalar (2.4s)
+✔ [11218/11248] Built TauCeti.Geometry.Manifold.VectorBundle.Trivialization (2.9s)
+✔ [11222/11280] Built TauCeti.Geometry.Manifold.ContMDiff.MFDeriv (3.8s)
+✔ [11224/11280] Unpacked TauCeti.Topology.EMetricSpace.Truncated
+✔ [11225/11280] Unpacked TauCeti.Geometry.Manifold.Riemannian.PathELength
+✔ [11228/11280] Unpacked TauCeti.Topology.Connected.EMetricSpace
+✔ [11235/11280] Built TauCeti.Geometry.Manifold.MFDeriv.Inner (4.9s)
+✔ [11237/11280] Built TauCeti.Topology.VectorBundle.Orientation.Basic (3.4s)
+✔ [11239/11280] Unpacked TauCeti.Topology.EMetricSpace.Lipschitz.Compact
+✔ [11241/11280] Built TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph (1.9s)
+✔ [11242/11280] Built TauCeti.Geometry.Manifold.Cone (3.1s)
+✔ [11245/11280] Built TauCeti.Geometry.Manifold.Riemannian.Distance (4.8s)
+✔ [11247/11280] Built TauCeti.Geometry.Manifold.Orientation.Lift (3.3s)
+✔ [11249/11280] Built TauCeti.Geometry.Manifold.SmoothEmbedding.LocalDiffeomorph (1.6s)
+✔ [11251/11280] Built TauCeti.Geometry.Manifold.Orientation.Basic (1.9s)
+✔ [11253/11280] Built TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Section (14s)
+✔ [11255/11280] Built TauCeti.Geometry.Manifold.Riemannian.MetricBridge (3.3s)
+✔ [11257/11280] Built TauCeti.Geometry.Manifold.Orientation.Preserving (3.2s)
+✔ [11259/11280] Built TauCeti.Geometry.Manifold.Orientation.Pullback (1.7s)
+✔ [11261/11280] Built TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic (5.6s)
+✔ [11263/11280] Built TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic (1.1s)
+✔ [11265/11280] Built TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal (2.7s)
+✔ [11267/11280] Built TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic (4.8s)
+✔ [11269/11280] Built TauCeti.Geometry.Manifold.Riemannian.Pullback.Immersion (918ms)
+✔ [11271/11280] Built TauCeti.Geometry.Manifold.Riemannian.Induced (1.1s)
+✔ [11273/11280] Built TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic (2.7s)
+✔ [11275/11280] Built TauCeti.Geometry.Manifold.Instances.Cylinder (2.9s)
+✔ [11277/11280] Built TauCeti.Geometry.Manifold.Boundary.BallExterior (1.3s)
+✔ [11279/11280] Built TauCeti.Geometry.Manifold.Boundary.BoundedBallExterior (2.9s)
+Build completed successfully (11280 jobs).
