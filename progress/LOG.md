@@ -8018,3 +8018,17 @@ refs, **6,817,047 bytes**, SHA-256 `e2b26ad81f62d67fe8ea7a07bbaa833c935e120f08ba
 It includes integrated A `b589c2a55af`, accepted B `bcddbcd2c3`, and `programme` at
 `d5dd04ed746` with the integrated review. Verification:
 `checks/mc-4.1.1-integrated/backup-refresh.log`. Disk is **16 GiB free**.
+
+## MC §4.1.2 launched — 2026-12-25T04:19:27Z
+
+Ultramath `smy2he3md` started from `b894e47ee6f534f6cf71402046f9de37c9bc6abf` with two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+Direction A proves a generic natural-transformation arrow-endofunctor accessibility lemma, then the
+factor and replacement results; B constructs factors and replacements directly with separate
+initial/terminal-map accessibility proofs and computation APIs. Both require the full §4.1.2 factor
+and replacement results plus an ordinary-import identity-left Type witness. Fresh exact-target PR
+searches returned zero; #7256 covers the target. The launch bundle verifies **32 refs**, **16
+prerequisites**, two upstream-only positive refs, **6,819,786 bytes**, SHA-256
+`217ae54800fec8eaa8ce532f502a8334de1b97424fd26ded4618d1ec0c50c5e4`. Verification:
+`checks/next-mc-4.1.2/backup-refresh.log`. Disk is **16 GiB free**. No full verifier, external CI,
+push, PR, issue or comment is claimed.
