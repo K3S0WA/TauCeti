@@ -649,3 +649,23 @@ review. No new push, PR, issue or comment was made during this reconciliation.
 - **Verification status:** current three-check gate satisfied on the exact committed head; no full
   verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
   or comment has been opened by this coordinator.
+
+
+### `pr/sub-ball-exterior-boundary-sum`
+
+- **Roadmap labels:** `Roadmap: GeometricTopology`; GeometricTopology GT1.2.08.
+- **Upstream base:** `42c232351753f8efa24db70069ad189c0c6b22a0`.
+- **Branch head:** `d79b7326604fa226583dc5c79a01c8616bb9352a`.
+- **Files / added lines:** `TauCeti/Geometry/Manifold/Boundary/BallExteriorBoundarySum.lean`;
+  **947 total**.
+- **Description.** Constructs the two-region atlas of a coordinate-ball exterior with ambient
+  boundary and identifies its boundary with the disjoint union of the ambient boundary and round
+  sphere. It includes both inverse computations, nonemptiness and ambient/radial disjointness.
+- **Three checks on exact head:** changed-module warning-fatal build **11,278 jobs**; exact-base lint
+  **127 declarations/13 environment linters/no findings**; native LocalAxioms **132 declarations/zero
+  violations**. The exact-source warning-fatal replay, actual `long_lines.py`, and an ordinary-import
+  consumer for all principal results also pass.
+- **Quality pass:** [Q1–Q5](checks/sub-ball-exterior-boundary-sum/QUALITY.md).
+- **Verification status:** current three-check gate satisfied on the exact committed head; no full
+  verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
+  or comment has been opened by this coordinator.

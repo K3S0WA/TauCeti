@@ -7873,3 +7873,15 @@ upstream-only positive refs, **6,763,678 bytes**, SHA-256
 `b63768e2d6293ef34dd31862d3716ec4bc6bc70702105a78771fd59f0fe25390`. It includes head
 `830d94306a2` and `programme` at `ffa6a8a34d4` with the Quality pass and entry. Verification:
 `checks/sub-ball-exterior/backup-refresh.log`. Next: the independent GT1.2.08 ambient-boundary sum.
+
+## Submission 8b/10: `pr/sub-ball-exterior-boundary-sum` — 2026-12-25T02:56:34Z
+
+Created `pr/sub-ball-exterior-boundary-sum` at `d79b7326604fa226583dc5c79a01c8616bb9352a` from
+upstream `42c2323517`, with 947 added lines in BallExteriorBoundarySum. It constructs the two-region
+atlas and the disjoint-union boundary diffeomorphism, with both inverse computations, nonemptiness and
+ambient/radial disjointness. The direct construction has no reference to the preceding GT1.2.01–04
+additions, so this is an independent branch, not a stack. Exact-head checks passed: **11,278-job**
+warning-fatal build, exact-base lint (**127 declarations/13 linters/no findings**), native LocalAxioms
+(**132/0**), source replay, actual long lines and an ordinary-import consumer. Declaration spans are at
+most 50. Q1–Q5 and the entry are committed. Refresh the bundle before branch 9, Pi and ordinal chains.
+Disk is **16 GiB free**. No full verifier, external CI, push or PR is claimed.

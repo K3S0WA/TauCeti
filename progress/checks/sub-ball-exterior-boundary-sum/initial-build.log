@@ -1,0 +1,5 @@
+✔ [11270/11278] Unpacked TauCeti.Geometry.Manifold.Diffeomorph.ChartLinear
+✔ [11273/11278] Built TauCeti.Geometry.Manifold.Boundary.BicollarSide (1.3s)
+✔ [11275/11278] Built TauCeti.Geometry.Manifold.Boundary.BallExterior (912ms)
+✔ [11277/11278] Built TauCeti.Geometry.Manifold.Boundary.BallExteriorBoundarySum (2.2s)
+Build completed successfully (11278 jobs).
