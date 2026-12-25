@@ -7865,3 +7865,11 @@ an ordinary-import consumer for the bounded atlas and all three ball-exterior re
 flags were checked against actual source: declarations span 48, 47 and 47 lines, not 51/53/53 after
 excluding following documentation. Q1–Q5 and the entry are committed. Refresh the bundle before the
 separate boundary-sum branch. Disk is **16 GiB free**. No full verifier, external CI, push or PR is claimed.
+
+## Backup after submission 8/10 — 2026-12-25T02:49:59Z
+
+Bundle verification passed after `pr/sub-ball-exterior`: **25 refs**, **16 prerequisites**, two
+upstream-only positive refs, **6,763,678 bytes**, SHA-256
+`b63768e2d6293ef34dd31862d3716ec4bc6bc70702105a78771fd59f0fe25390`. It includes head
+`830d94306a2` and `programme` at `ffa6a8a34d4` with the Quality pass and entry. Verification:
+`checks/sub-ball-exterior/backup-refresh.log`. Next: the independent GT1.2.08 ambient-boundary sum.
