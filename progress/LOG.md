@@ -8332,3 +8332,11 @@ exact-base lint **301 declarations/13 linters/no findings**. Review:
 `checks/mc-4.2.3-p1a-integrated/REVIEW.md`. MC §4.2.3 still needs filtered small-subcomplex
 presentation and the non-strict hom estimate. Refresh the backup before allocating the next
 prerequisite. No full verifier, external CI, push or PR is claimed.
+
+## P1b selected-cell reindexing launched — 2026-12-25T20:11:42Z
+
+Started one-member Ultramath `smy3fed3y` for coherent selected-cell order embeddings, attachment
+reindexing, cutoffs and bounded unions, with the selected Kimi model, maximum reasoning,
+**400 steps and 720 minutes**, on `al/cell-subcomplex` at `cb37cf174c5`. The task rejects
+scattered cast repairs and nested-class claims. Launch: `checks/mc-4.2.3-p1a-integrated/
+P1B_LAUNCH.md`. Non-strict hom estimation continues separately. Refresh the backup.
