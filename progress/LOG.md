@@ -8074,3 +8074,22 @@ lint (**68 declarations/13 linters/no findings**). Review:
 integrated or stacked. Queue dependencies were recomputed: MC §4.1.3 still waits on AL
 §6.2.1/§6.2.2 and the surjections Check; MC §5.1.2 now waits only on MC §5.1.1 among MC rows;
 MC §6.1.1 is next. No full verifier, external CI, push or PR is claimed.
+
+## MC §4.1.2 integrated-result backup — 2026-12-25T05:09:13Z
+
+The integrated-result bundle verifies **32 refs**, **16 prerequisites**, two upstream-only positive
+refs, **6,802,145 bytes**, SHA-256
+`fc304dfa531f1c58cc16841a4fc4661ff4cf91c4a2c3a1758e13b2dcc58385a0`. It includes both
+accepted factorization heads and `programme` at `d410f13a2af` with the integrated review.
+Verification: `checks/mc-4.1.2-integrated/backup-refresh.log` and
+`backup-installed-verify.log`. Disk is **16 GiB free**.
+
+## MC §6.1.1 prepared — 2026-12-25T05:17:42Z
+
+Canonical roadmap §6.1.1 and its Needs were checked at `2301c1f8cd05`. Exact target PR searches
+returned zero; the broader search found #66093 on the WFS-product prerequisite and unrelated
+#66336. Our #7256 explicitly claims the target. Newest upstream `5d07c806703` has no duplicate.
+Both allocated worktrees are at exact base `d410f13a2af3de4de245090da163127f7a2a03c4`.
+Direction A uses `ModelCategory.mk'`; B constructs the original CM1–CM5 fields directly. Both
+require named componentwise class APIs, accessible products and a nonempty Fin 2 Type consumer.
+Preflight and raw API responses: `checks/next-mc-6.1.1/`. No public write or proof claim yet.
