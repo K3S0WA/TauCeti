@@ -1845,3 +1845,9 @@ Updated: 2026-12-22T09:10:00Z
     long-line checker caught it before the final gate; wrapping the module path fixed it without any
     mathematical change. Kind: style/process. Rule: rerun `long_lines.py` after editing explanatory
     docstrings as well as Lean declarations.
+
+325. **The MC §4.1.1 launch record named the parent before the launch commit, not the allocated head.**
+    Committing the launch record before creating the branches made the actual base `abbcda3a66e`, one
+    progress-only commit newer than `d3097d08ba4`. The active worktrees were left intact and the exact
+    allocation was documented instead of rewriting history. Kind: process/workflow. Rule: record the
+    allocated head after creating branches, and distinguish it from the task's intended parent.

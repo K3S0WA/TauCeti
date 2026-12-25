@@ -15,6 +15,9 @@ Both previous worktree heads are in the verified bundle. Reusing them sequential
 - Direction A: `pr/accessible-model` in `verify-transfinite-projective`, direct predicate/class formulation.
 - Direction B: `al/accessible-model` in `verify-transfinite-projective-alt`, named-data construction.
 
-Both start from `programme` at `d3097d08ba46556709a7edbd19ba0612627d4c0b`, with Lean 4.38.0-rc2
-and Mathlib `3b556f815b813d7d43e156c4ffc2c07abb413ce0`. Disk at allocation is 16 GiB free. Two
-Kimi/max members, 400 steps each and 720 minutes. No full verifier, push, PR, issue or comment.
+The task named base `d3097d08ba46556709a7edbd19ba0612627d4c0b`; the allocated worktree heads are
+actually `abbcda3a66e45db8a7206590767d51e0887ca621` because the launch record was committed before
+the branches were created. The latter adds only this launch record and does not change Lean sources.
+Both use Lean 4.38.0-rc2 and Mathlib `3b556f815b813d7d43e156c4ffc2c07abb413ce0`. Disk at allocation
+is 16 GiB free. Two Kimi/max members, 400 steps each and 720 minutes. No full verifier, push, PR,
+issue or comment.

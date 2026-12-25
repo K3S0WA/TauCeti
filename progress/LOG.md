@@ -7950,3 +7950,11 @@ The launch bundle verifies **30 refs**, **16 prerequisites**, two upstream-only 
 **6,791,001 bytes**, SHA-256 `370161ad41bbdffa748f9c0de8577545885e822a93bef5ff3d7d2412bb4e9cac`.
 Verification: `checks/next-mc-4.1.1/backup-refresh.log`. Disk is **16 GiB free**. No full verifier,
 external CI, push, PR, issue or comment is claimed.
+
+## MC §4.1.1 launch-base correction — 2026-12-25T03:18:13Z
+
+The task text and first launch record named `d3097d08ba46556709a7edbd19ba0612627d4c0b`, but the two
+allocated worktree heads are actually `abbcda3a66e45db8a7206590767d51e0887ca621`: the launch record
+was committed before creating the branches. That commit changes only launch documentation, not Lean
+sources. The active run is not being reset or interrupted. `LAUNCH.md` now records the exact allocated
+head. Both members are running with no submissions or reports waiting.
