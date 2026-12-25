@@ -2,6 +2,17 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-25 (third note): review rules 35-37
+
+35. A definition or equivalence that does not mention the topic of the file is not `private` there:
+    make it public in its natural file, with simp lemmas for its values on objects and morphisms
+    (TauCetiProject/TauCeti#68591: the equivalences between cofibrant objects of `Cᵒᵖ` and the
+    opposite of the fibrant objects of `C`, now in `ModelCategory/Opposite.lean`).
+36. An `iff` lemma about a property used as a class (`IsCofibrant`, `IsFibrant`, ...) comes with the
+    instances it gives, in both directions.
+37. No line over 100 characters, comments and docstrings included: CI checks this separately from
+    the Lean linters.
+
 ## 2026-12-25 (second note): review rules 25-34, from the first reviews of seven pull requests
 
 Add these to RULES.md and apply them to every submission branch not yet listed. Do not change the eleven branches
