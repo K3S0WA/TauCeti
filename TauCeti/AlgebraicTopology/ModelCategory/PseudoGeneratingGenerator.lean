@@ -6,6 +6,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.ModelCategory.PseudoGeneratingModel
+public import TauCeti.CategoryTheory.MorphismProperty.CoproductSaturation
 public import Mathlib.CategoryTheory.ObjectProperty.Small
 public import Mathlib.CategoryTheory.Presentable.Comma
 
@@ -197,5 +198,23 @@ lemma simpsonTrivialCofibrationGenerators_le (W I : MorphismProperty C) (κ : Ca
     simpsonTrivialCofibrationGenerators W I κ ≤ I.rlp.llp ⊓ W := by
   rintro _ _ _ ⟨a⟩
   exact ⟨simpsonGeneratorArrow_cofibration I a.val, simpsonGeneratorArrow_mem W I κ hI a⟩
+
+/-- Simpson's Lemma 9.9.2: the lifting closure of `J` is contained in the weak cofibrations.
+The proof uses PGM3, PGM5, and PGM6, with coproduct saturation derived from transfinite
+composition; it does not use a solution-set or density argument. -/
+lemma simpsonTrivialCofibrationGenerators_llp_rlp_le (W I : MorphismProperty C)
+    (κ : Cardinal.{w}) [Fact κ.IsRegular] [IsLocallyPresentable.{w} C]
+    [IsCardinalAccessibleCategory C κ] [I.IsSmall.{w}] [HasInitial C]
+    [W.HasTwoOutOfThreeProperty] [W.IsStableUnderRetracts]
+    [(I.rlp.llp ⊓ W).IsStableUnderCobaseChange]
+    [(I.rlp.llp ⊓ W).IsStableUnderTransfiniteComposition.{w}] (hI : I.rlp ≤ W) :
+    (simpsonTrivialCofibrationGenerators W I κ).rlp.llp ≤ I.rlp.llp ⊓ W := by
+  let _ : HasSmallObjectArgument.{w} (simpsonTrivialCofibrationGenerators W I κ) :=
+    hasSmallObjectArgument_of_isLocallyPresentable _
+  let _ : IsStableUnderCoproducts.{w} (I.rlp.llp ⊓ W) :=
+    isStableUnderCoproducts_of_isStableUnderTransfiniteComposition _
+  rw [(simpsonTrivialCofibrationGenerators W I κ).llp_rlp_of_hasSmallObjectArgument,
+    retracts_le_iff, transfiniteCompositions_le_iff, pushouts_le_iff, coproducts_le_iff]
+  exact simpsonTrivialCofibrationGenerators_le W I κ hI
 
 end CategoryTheory.MorphismProperty
