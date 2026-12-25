@@ -7928,3 +7928,12 @@ linters/no findings**), native LocalAxioms (**14/0**), both source replays, actu
 ordinary-import consumer. Q1–Q5 and the entry are committed. This completes the first batch in the
 note's order (including the two independent ball-exterior branches). Refresh the bundle. Disk is
 **16 GiB free**. No full verifier, external CI, push or PR is claimed.
+
+## Backup after submission 10/10 — 2026-12-25T03:14:12Z
+
+Bundle verification passed after `pr/sub-lifted-classes`: **28 refs**, **16 prerequisites**, two
+upstream-only positive refs, **6,787,656 bytes**, SHA-256
+`c835d8674c76e27560cb3621073cc09efc2f3d0d32c7f2f60bdde34c27af077c`. It includes head
+`abc604d4d91` and `programme` at `024f30f90bf` with the Quality pass and entry. Verification:
+`checks/sub-lifted-classes/backup-refresh.log`. The first ordered submission batch and both
+ball-exterior branches are now recorded and preserved.
