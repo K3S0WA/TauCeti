@@ -7983,3 +7983,13 @@ The A-result bundle verifies **30 refs**, **16 prerequisites**, two upstream-onl
 **6,803,836 bytes**, SHA-256 `8c75d082f892e4fa67793aca94bde38b9d8c4c4db5a26625b7fcf3dd5bd1bffc`.
 It includes accepted A `e6186e0453` and `programme` at `3cfe0962af3` with the acceptance review.
 Verification: `checks/mc-4.1.1-a/backup-refresh.log`. Direction B remains active; disk is **16 GiB free**.
+
+## MC §4.1.1 Direction B accepted and swarm solved — 2026-12-25T04:08:52Z
+
+Accepted Direction B `bcddbcd2c3e1d9ac1777168f36452d2ffbaa602d` as a complete named-data
+alternative. Coordinator replay passed the **2,742-job --wfail** build, all three replays, **50**
+allowlisted axiom reports, native LocalAxioms **132/0**, focused isModule, spans and exact-base lint
+(**132 declarations/17 documentation checks/13 linters/no findings**). Review:
+`checks/mc-4.1.1-b/REVIEW.md`. `smy2f51ik` ended solved with two accepted proofs. B remains a
+local alternative because TauCeti#66097 is confirmed open and B directly imports
+Presentable/SmallObjectArgument. A is selected for integration as the smaller unblocked proof.

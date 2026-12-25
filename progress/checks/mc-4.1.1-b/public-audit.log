@@ -1,0 +1,242 @@
+@CategoryTheory.MorphismProperty.bot_rlp : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C], ⊥.rlp = ⊤
+@CategoryTheory.MorphismProperty.bot_rlp_llp : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C],
+  ⊥.rlp.llp = CategoryTheory.MorphismProperty.isomorphisms C
+@CategoryTheory.MorphismProperty.isSmall_bot : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C],
+  CategoryTheory.MorphismProperty.IsSmall.{u_1, u_2, u_3} ⊥
+@CategoryTheory.MorphismProperty.hasSmallObjectArgument_bot : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C],
+  ⊥.HasSmallObjectArgument
+HomotopicalAlgebra.CofibrantlyGeneratedData : (C : Type u_3) →
+  [inst : CategoryTheory.Category.{u_2, u_3} C] → [HomotopicalAlgebra.ModelCategory C] → Type (max u_3 u_2)
+HomotopicalAlgebra.IsCofibrantlyGenerated : (C : Type u_3) →
+  [inst : CategoryTheory.Category.{u_2, u_3} C] → [HomotopicalAlgebra.ModelCategory C] → Prop
+@HomotopicalAlgebra.IsCofibrantlyGenerated.intro : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C]
+  [inst_1 : HomotopicalAlgebra.ModelCategory C] (d : HomotopicalAlgebra.CofibrantlyGeneratedData C),
+  HomotopicalAlgebra.IsCofibrantlyGenerated C
+@HomotopicalAlgebra.IsCofibrantlyGenerated.elim : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C]
+  [inst_1 : HomotopicalAlgebra.ModelCategory C] {p : Prop},
+  HomotopicalAlgebra.IsCofibrantlyGenerated C → (∀ (a : HomotopicalAlgebra.CofibrantlyGeneratedData C), p) → p
+HomotopicalAlgebra.CombinatorialData : (C : Type u_3) →
+  [inst : CategoryTheory.Category.{u_2, u_3} C] → [HomotopicalAlgebra.ModelCategory C] → Type (max u_3 u_2)
+HomotopicalAlgebra.IsCombinatorial : (C : Type u_3) →
+  [inst : CategoryTheory.Category.{u_2, u_3} C] → [HomotopicalAlgebra.ModelCategory C] → Prop
+@HomotopicalAlgebra.IsCombinatorial.intro : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C]
+  [inst_1 : HomotopicalAlgebra.ModelCategory C] (d : HomotopicalAlgebra.CombinatorialData C),
+  HomotopicalAlgebra.IsCombinatorial C
+@HomotopicalAlgebra.IsCombinatorial.elim : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C]
+  [inst_1 : HomotopicalAlgebra.ModelCategory C] {p : Prop},
+  HomotopicalAlgebra.IsCombinatorial C → (∀ (a : HomotopicalAlgebra.CombinatorialData C), p) → p
+@HomotopicalAlgebra.IsCombinatorial.isCofibrantlyGenerated : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C],
+  HomotopicalAlgebra.IsCombinatorial C → HomotopicalAlgebra.IsCofibrantlyGenerated C
+@HomotopicalAlgebra.IsCombinatorial.isLocallyPresentable : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C],
+  HomotopicalAlgebra.IsCombinatorial C → CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C
+HomotopicalAlgebra.IsAccessibleModel : (C : Type u_3) →
+  [inst : CategoryTheory.Category.{u_2, u_3} C] → [HomotopicalAlgebra.ModelCategory C] → Prop
+@HomotopicalAlgebra.IsAccessibleModel.isLocallyPresentable : ∀ {C : Type u_3}
+  {inst : CategoryTheory.Category.{u_2, u_3} C} {inst_1 : HomotopicalAlgebra.ModelCategory C}
+  [self : HomotopicalAlgebra.IsAccessibleModel C], CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C
+@HomotopicalAlgebra.IsAccessibleModel.exists_cofibrations : ∀ {C : Type u_3}
+  {inst : CategoryTheory.Category.{u_2, u_3} C} {inst_1 : HomotopicalAlgebra.ModelCategory C}
+  [self : HomotopicalAlgebra.IsAccessibleModel C],
+  ∃ fd, CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} fd.Z
+@HomotopicalAlgebra.IsAccessibleModel.exists_trivialCofibrations : ∀ {C : Type u_3}
+  {inst : CategoryTheory.Category.{u_2, u_3} C} {inst_1 : HomotopicalAlgebra.ModelCategory C}
+  [self : HomotopicalAlgebra.IsAccessibleModel C],
+  ∃ fd, CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} fd.Z
+class HomotopicalAlgebra.IsAccessibleModel.{w, v, u} (C : Type u) [CategoryTheory.Category.{v, u} C]
+  [HomotopicalAlgebra.ModelCategory C] : Prop
+number of parameters: 3
+fields:
+  HomotopicalAlgebra.IsAccessibleModel.isLocallyPresentable : CategoryTheory.IsLocallyPresentable.{w, v, u} C
+  HomotopicalAlgebra.IsAccessibleModel.exists_cofibrations : ∃ fd,
+      CategoryTheory.Functor.IsAccessible.{w, v, v, max u v, u} fd.Z
+  HomotopicalAlgebra.IsAccessibleModel.exists_trivialCofibrations : ∃ fd,
+      CategoryTheory.Functor.IsAccessible.{w, v, v, max u v, u} fd.Z
+constructor:
+  HomotopicalAlgebra.IsAccessibleModel.mk.{w, v, u} {C : Type u} [CategoryTheory.Category.{v, u} C]
+    [HomotopicalAlgebra.ModelCategory C] (isLocallyPresentable : CategoryTheory.IsLocallyPresentable.{w, v, u} C)
+    (exists_cofibrations : ∃ fd, CategoryTheory.Functor.IsAccessible.{w, v, v, max u v, u} fd.Z)
+    (exists_trivialCofibrations : ∃ fd, CategoryTheory.Functor.IsAccessible.{w, v, v, max u v, u} fd.Z) :
+    HomotopicalAlgebra.IsAccessibleModel C
+@HomotopicalAlgebra.IsAccessibleModel.isAccessibleWFS_cofibrations : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C],
+  HomotopicalAlgebra.IsAccessibleModel C →
+    (HomotopicalAlgebra.cofibrations C).IsAccessibleWFS (HomotopicalAlgebra.trivialFibrations C)
+@HomotopicalAlgebra.IsAccessibleModel.isAccessibleWFS_trivialCofibrations : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C],
+  HomotopicalAlgebra.IsAccessibleModel C →
+    (HomotopicalAlgebra.trivialCofibrations C).IsAccessibleWFS (HomotopicalAlgebra.fibrations C)
+@HomotopicalAlgebra.CofibrantlyGeneratedData.isAccessibleWFS_cofibrations : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C]
+  (d : HomotopicalAlgebra.CofibrantlyGeneratedData C) [CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C],
+  (HomotopicalAlgebra.cofibrations C).IsAccessibleWFS (HomotopicalAlgebra.trivialFibrations C)
+@HomotopicalAlgebra.CofibrantlyGeneratedData.isAccessibleWFS_trivialCofibrations : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C]
+  (d : HomotopicalAlgebra.CofibrantlyGeneratedData C) [CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C],
+  (HomotopicalAlgebra.trivialCofibrations C).IsAccessibleWFS (HomotopicalAlgebra.fibrations C)
+@HomotopicalAlgebra.CombinatorialData.isAccessibleWFS_cofibrations : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C]
+  (d : HomotopicalAlgebra.CombinatorialData C),
+  (HomotopicalAlgebra.cofibrations C).IsAccessibleWFS (HomotopicalAlgebra.trivialFibrations C)
+@HomotopicalAlgebra.CombinatorialData.isAccessibleWFS_trivialCofibrations : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C]
+  (d : HomotopicalAlgebra.CombinatorialData C),
+  (HomotopicalAlgebra.trivialCofibrations C).IsAccessibleWFS (HomotopicalAlgebra.fibrations C)
+@HomotopicalAlgebra.CombinatorialData.isAccessibleModel : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C]
+  [inst_1 : HomotopicalAlgebra.ModelCategory C] (d : HomotopicalAlgebra.CombinatorialData C),
+  HomotopicalAlgebra.IsAccessibleModel C
+@HomotopicalAlgebra.isAccessibleModel_of_isCombinatorial : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C],
+  HomotopicalAlgebra.IsCombinatorial C → HomotopicalAlgebra.IsAccessibleModel C
+HomotopicalAlgebra.isomorphismsTopModelCategory : (C : Type u_2) →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    [CategoryTheory.Limits.HasFiniteLimits C] →
+      [CategoryTheory.Limits.HasFiniteColimits C] → HomotopicalAlgebra.ModelCategory C
+HomotopicalAlgebra.isomorphismsTopCombinatorialData : (C : Type u_3) →
+  [inst : CategoryTheory.Category.{u_2, u_3} C] →
+    [inst_1 : CategoryTheory.Limits.HasFiniteLimits C] →
+      [inst_2 : CategoryTheory.Limits.HasFiniteColimits C] →
+        [CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_3} C] → HomotopicalAlgebra.CombinatorialData C
+HomotopicalAlgebra.AccessibleModelConsumer.typeData : HomotopicalAlgebra.CombinatorialData (Type u_1)
+HomotopicalAlgebra.AccessibleModelConsumer.typeData_I : HomotopicalAlgebra.AccessibleModelConsumer.typeData.I = ⊥
+HomotopicalAlgebra.AccessibleModelConsumer.typeData_J : HomotopicalAlgebra.AccessibleModelConsumer.typeData.J = ⊥
+HomotopicalAlgebra.AccessibleModelConsumer.typeData_smallObjectArgumentI : HomotopicalAlgebra.AccessibleModelConsumer.typeData.I.HasSmallObjectArgument
+HomotopicalAlgebra.AccessibleModelConsumer.typeData_smallObjectArgumentJ : HomotopicalAlgebra.AccessibleModelConsumer.typeData.J.HasSmallObjectArgument
+HomotopicalAlgebra.AccessibleModelConsumer.type_bot_rlp_llp : ⊥.rlp.llp =
+  CategoryTheory.MorphismProperty.isomorphisms (Type u_1)
+HomotopicalAlgebra.AccessibleModelConsumer.type_cofibrations_eq : HomotopicalAlgebra.cofibrations (Type u_1) = ⊥.rlp.llp
+HomotopicalAlgebra.AccessibleModelConsumer.type_trivialCofibrations_eq : HomotopicalAlgebra.trivialCofibrations
+    (Type u_1) =
+  ⊥.rlp.llp
+HomotopicalAlgebra.AccessibleModelConsumer.type_isAccessibleWFS_cofibrations : (HomotopicalAlgebra.cofibrations
+      (Type u_1)).IsAccessibleWFS
+  (HomotopicalAlgebra.trivialFibrations (Type u_1))
+HomotopicalAlgebra.AccessibleModelConsumer.type_isAccessibleWFS_trivialCofibrations : (HomotopicalAlgebra.trivialCofibrations
+      (Type u_1)).IsAccessibleWFS
+  (HomotopicalAlgebra.fibrations (Type u_1))
+HomotopicalAlgebra.AccessibleModelConsumer.type_isCombinatorial : HomotopicalAlgebra.IsCombinatorial (Type u_1)
+HomotopicalAlgebra.AccessibleModelConsumer.type_exists_cofibrations : ∃ fd,
+  CategoryTheory.Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} fd.Z
+HomotopicalAlgebra.AccessibleModelConsumer.type_exists_trivialCofibrations : ∃ fd,
+  CategoryTheory.Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} fd.Z
+HomotopicalAlgebra.AccessibleModelConsumer.type_accessibleModel_isAccessibleWFS_cofibrations : (HomotopicalAlgebra.cofibrations
+      (Type u_1)).IsAccessibleWFS
+  (HomotopicalAlgebra.trivialFibrations (Type u_1))
+HomotopicalAlgebra.AccessibleModelConsumer.type_accessibleModel_isAccessibleWFS_trivialCofibrations : (HomotopicalAlgebra.trivialCofibrations
+      (Type u_1)).IsAccessibleWFS
+  (HomotopicalAlgebra.fibrations (Type u_1))
+'CategoryTheory.MorphismProperty.bot_rlp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.bot_rlp_llp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isSmall_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.hasSmallObjectArgument_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.CofibrantlyGeneratedData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsCofibrantlyGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsCofibrantlyGenerated.intro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsCofibrantlyGenerated.elim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.CombinatorialData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsCombinatorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsCombinatorial.intro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsCombinatorial.elim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsCombinatorial.isCofibrantlyGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsCombinatorial.isLocallyPresentable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsAccessibleModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsAccessibleModel.isLocallyPresentable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsAccessibleModel.exists_cofibrations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.IsAccessibleModel.exists_trivialCofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsAccessibleModel.isAccessibleWFS_cofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsAccessibleModel.isAccessibleWFS_trivialCofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.CofibrantlyGeneratedData.isAccessibleWFS_cofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.CofibrantlyGeneratedData.isAccessibleWFS_trivialCofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.CombinatorialData.isAccessibleWFS_cofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.CombinatorialData.isAccessibleWFS_trivialCofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.CombinatorialData.isAccessibleModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.isAccessibleModel_of_isCombinatorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.isomorphismsTopModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.isomorphismsTopCombinatorialData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.typeData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.typeData_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.typeData_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.typeData_smallObjectArgumentI' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.typeData_smallObjectArgumentJ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_bot_rlp_llp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_cofibrations_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_trivialCofibrations_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_isAccessibleWFS_cofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_isAccessibleWFS_trivialCofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_isCombinatorial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_exists_cofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_exists_trivialCofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_accessibleModel_isAccessibleWFS_cofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_accessibleModel_isAccessibleWFS_trivialCofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.AccessibleWFSChecks.boolUnitArrow' depends on axioms: [propext, Quot.sound]
+HomotopicalAlgebra.AccessibleModelConsumer.type_cofibrations_eq_isomorphisms : HomotopicalAlgebra.cofibrations
+    (Type u_1) =
+  CategoryTheory.MorphismProperty.isomorphisms (Type u_1)
+HomotopicalAlgebra.AccessibleModelConsumer.type_trivialCofibrations_eq_isomorphisms : HomotopicalAlgebra.trivialCofibrations
+    (Type u_1) =
+  CategoryTheory.MorphismProperty.isomorphisms (Type u_1)
+HomotopicalAlgebra.AccessibleModelConsumer.type_trivialFibrations_eq : HomotopicalAlgebra.trivialFibrations (Type u_1) =
+  ⊤
+HomotopicalAlgebra.AccessibleModelConsumer.type_fibrations_eq : HomotopicalAlgebra.fibrations (Type u_1) = ⊤
+HomotopicalAlgebra.AccessibleModelConsumer.type_isomorphismsTop_isAccessibleWFS_cofibrations : (CategoryTheory.MorphismProperty.isomorphisms
+      (Type u_1)).IsAccessibleWFS
+  ⊤
+HomotopicalAlgebra.AccessibleModelConsumer.type_isomorphismsTop_isAccessibleWFS_trivialCofibrations : (CategoryTheory.MorphismProperty.isomorphisms
+      (Type u_1)).IsAccessibleWFS
+  ⊤
+'HomotopicalAlgebra.AccessibleModelConsumer.type_cofibrations_eq_isomorphisms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_trivialCofibrations_eq_isomorphisms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_trivialFibrations_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_fibrations_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_isomorphismsTop_isAccessibleWFS_cofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleModelConsumer.type_isomorphismsTop_isAccessibleWFS_trivialCofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
