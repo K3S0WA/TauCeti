@@ -10,9 +10,8 @@ public import TauCeti.CategoryTheory.MorphismProperty.TransfiniteComposition.Con
 /-!
 # Continuity of raw concatenated cell diagrams
 
-This file proves that the raw lexicographic concatenation of well-order-continuous diagrams is
-well-order continuous. Prefixes at inner limits, outer limits, and successors of inner diagrams
-without a maximal stage are treated separately by finality.
+Raw lexicographic concatenation is well-order continuous, proved by finality at inner limits,
+outer limits, and successor block bottoms.
 -/
 
 public section
@@ -46,7 +45,6 @@ omit [SuccOrder J] [OrderBot J] [WellFoundedLT J] [(j : J) → SuccOrder (K j)]
 @[simp] lemma innerPrefix_apply {j : J} {k : K j} (l : Set.Iio k) :
     (innerPrefix (K := K) l).val = (⟨j, l.val⟩ : RawIndex K) := rfl
 
-
 omit [SuccOrder J] [OrderBot J] [WellFoundedLT J] [(j : J) → SuccOrder (K j)]
   [(j : J) → OrderBot (K j)] [∀ (j : J), WellFoundedLT (K j)] in
 /-- The inner-prefix inclusion is monotone. -/
@@ -70,7 +68,7 @@ theorem final_innerPrefix {j : J} {k : K j} (hk : Order.IsSuccLimit k) :
     exact ⟨⟨l, hlk⟩, le_rfl⟩
 
 /-- The raw cocone at an inner limit is a colimit cocone. -/
-def isColimit_innerPrefix {j : J} {k : K j} (hk : Order.IsSuccLimit k) :
+def isColimitInnerPrefix {j : J} {k : K j} (hk : Order.IsSuccLimit k) :
     IsColimit ((Set.principalSegIio (⟨j, k⟩ : RawIndex K)).cocone (functor H K c)) := by
   let _ := final_innerPrefix (K := K) hk
   apply (Functor.Final.isColimitWhiskerEquiv
@@ -86,7 +84,6 @@ def isColimit_innerPrefix {j : J} {k : K j} (hk : Order.IsSuccLimit k) :
     (IsColimit.ofIsoColimit ((c j).F.isColimitOfIsWellOrderContinuous k hk)
       (Cocone.ext (Iso.refl _) (fun l ↦ ?_)))
   simp [Cocone.precompose, e, NatIso.ofComponents, innerPrefix, functor, map_same]
-
 
 /-- The outer-prefix inclusion at a block bottom. -/
 @[expose, implicit_reducible]
@@ -144,14 +141,14 @@ def outerPrefixIso {j : J} :
         rw [← H.F.map_comp]
         congr 1
       simp only [Functor.comp_obj, Set.principalSegIio_apply,
-        outerPrefix_apply, Functor.comp_map, Iso.symm_hom, Monotone.functor, functor, map_of_lt H K c hil,
-        homOfLE_refl, Functor.map_id, Category.comp_id]
+        outerPrefix_apply, Functor.comp_map, Iso.symm_hom, Monotone.functor, functor,
+        map_of_lt H K c hil, homOfLE_refl, Functor.map_id, Category.comp_id]
       change _ = (c i).isoBot.inv ≫ (c i).incl.app ⊥ ≫ _
       rw [(c i).fac_assoc, hmap]
       simp only [Category.assoc])
 
 /-- At an outer limit, the raw cocone at the block bottom is a colimit cocone. -/
-def isColimit_outerPrefix {j : J} (hj : Order.IsSuccLimit j) :
+def isColimitOuterPrefix {j : J} (hj : Order.IsSuccLimit j) :
     IsColimit ((Set.principalSegIio (⟨j, ⊥⟩ : RawIndex K)).cocone (functor H K c)) := by
   let _ := final_outerPrefix (K := K) hj
   apply (Functor.Final.isColimitWhiskerEquiv
@@ -174,7 +171,6 @@ def isColimit_outerPrefix {j : J} (hj : Order.IsSuccLimit j) :
   change _ = (c i).isoBot.inv ≫ (c i).incl.app ⊥ ≫ _
   rw [(c i).fac_assoc, hmap]
   simp only [Category.assoc]
-
 
 /-- The preceding block is a prefix of the bottom of its successor block. -/
 @[expose, implicit_reducible]
@@ -223,7 +219,7 @@ def blockPrefixIso {i : J} (hi : ¬IsMax i) :
     rfl)
 
 /-- The raw cocone at a successor block bottom is a colimit if the previous block has no maximum. -/
-def isColimit_blockPrefix {i : J} (hi : ¬IsMax i) :
+def isColimitBlockPrefix {i : J} (hi : ¬IsMax i) :
     IsColimit ((Set.principalSegIio (⟨Order.succ i, ⊥⟩ : RawIndex K)).cocone
       (functor H K c)) := by
   let _ := final_blockPrefix (K := K) hi
@@ -238,7 +234,6 @@ def isColimit_blockPrefix {i : J} (hi : ¬IsMax i) :
     blockPrefixIso, NatIso.ofComponents, Monotone.functor, functor,
     map_of_lt H K c (Order.lt_succ_of_not_isMax hi), homOfLE_refl, Functor.map_id,
     Iso.refl_hom, Category.id_comp, Category.comp_id]
-
 
 omit [SuccOrder J] [OrderBot J] [WellFoundedLT J] [(j : J) → SuccOrder (K j)]
   [∀ (j : J), WellFoundedLT (K j)] in
@@ -278,7 +273,7 @@ noncomputable instance rawIsWellOrderContinuous : (functor H K c).IsWellOrderCon
         change IsMin (⊥ : RawIndex K)
         exact isMin_bot
       by_cases hjlim : Order.IsSuccLimit j
-      · exact ⟨isColimit_outerPrefix H K c hjlim⟩
+      · exact ⟨isColimitOuterPrefix H K c hjlim⟩
       · have hjpre : ¬Order.IsSuccPrelimit j := by
           rcases Order.not_isSuccLimit_iff.1 hjlim with hmin | h
           · exact (hj hmin.eq_bot).elim
@@ -290,8 +285,8 @@ noncomputable instance rawIsWellOrderContinuous : (functor H K c).IsWellOrderCon
             (not_retain_iff K).2 ⟨rfl, hj, i, hi, rfl, m, hmax⟩
           obtain ⟨q, hcov, _⟩ := exists_covBy_of_not_retain H K c hnr
           exact (hm.isSuccPrelimit q hcov).elim
-        · exact ⟨isColimit_blockPrefix H K c hi⟩
-    · exact ⟨isColimit_innerPrefix H K c (isSuccLimit_snd_of_raw_limit (K := K) hk hm)⟩
+        · exact ⟨isColimitBlockPrefix H K c hi⟩
+    · exact ⟨isColimitInnerPrefix H K c (isSuccLimit_snd_of_raw_limit (K := K) hk hm)⟩
 
 end
 

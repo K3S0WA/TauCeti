@@ -6,6 +6,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.SmallObject.CellPresentation
+public import TauCeti.CategoryTheory.MorphismProperty.TransfiniteComposition.Flattening
 
 /-!
 # Selected-cell subdiagrams of a cell presentation
@@ -147,11 +148,15 @@ def cellChain (d : SubcellDiagram h) :
       fac := Category.id_comp _ }
   map_mem := d.transition_mem
 
-/-- A selected-cell subdiagram is an iterated cell presentation. Reducing this iteration to one
-cell presentation is exactly the idempotence problem for `transfiniteCompositions`. -/
+/-- A selected-cell subdiagram is an iterated cell presentation. -/
 lemma arrow_iterated (d : SubcellDiagram h) :
     (transfiniteCompositions.{w} (pushouts I)).transfiniteCompositionsOfShape J d.arrow :=
   d.cellChain.mem
+
+/-- A selected-cell arrow is a transfinite composition of pushouts of the original generators. -/
+lemma arrow_mem (d : SubcellDiagram h) :
+    transfiniteCompositions.{w} (pushouts I) d.arrow :=
+  Concatenation.mem_transfiniteCompositions_of_iterated (pushouts I) d.cellChain
 
 /-- The total subdiagram recovers the original colimit inclusion at the bottom stage. -/
 lemma arrow_total : (total (h := h)).arrow = h.incl.app ⊥ := by
