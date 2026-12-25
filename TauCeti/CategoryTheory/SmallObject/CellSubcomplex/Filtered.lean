@@ -314,7 +314,7 @@ omit [HasColimitsOfSize.{wα, wα} C] [IsFiltered α] in
 
 /-- If the staged union has the original bottom and target, its family presents the original arrow
 as a filtered colimit in the arrow category. -/
-noncomputable def originalArrowIsColimit_of_isIso (D : α ⥤ SubcellDiagram h)
+noncomputable def originalArrowIsColimitOfIsIso (D : α ⥤ SubcellDiagram h)
     [IsIso ((union D).toOriginal.app ⊥)] [IsIso (targetToOriginal (union D))] :
     IsColimit (originalArrowCocone D) := by
   let e : (unionArrowCocone D).pt ≅ (originalArrowCocone D).pt := Arrow.isoMk' _ _
@@ -381,11 +381,11 @@ lemma isIso_targetToOriginal_of_isColimit (D : α ⥤ SubcellDiagram h)
   infer_instance
 
 /-- Componentwise original colimits give a colimit presentation in the arrow category. -/
-noncomputable def originalArrowIsColimit_of_component_colimits (D : α ⥤ SubcellDiagram h)
+noncomputable def originalArrowIsColimitOfComponentColimits (D : α ⥤ SubcellDiagram h)
     (hbot : IsColimit (originalCocone D ⊥)) (htgt : IsColimit (originalTargetCocone D)) :
     IsColimit (originalArrowCocone D) := by
   let _ := isIso_unionToOriginal_bot_of_isColimit D hbot
   let _ := isIso_targetToOriginal_of_isColimit D htgt
-  exact originalArrowIsColimit_of_isIso D
+  exact originalArrowIsColimitOfIsIso D
 
 end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram

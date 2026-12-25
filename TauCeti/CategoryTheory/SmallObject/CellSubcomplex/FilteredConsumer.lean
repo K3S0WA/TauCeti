@@ -45,7 +45,7 @@ lemma total_toTotal_stages : (toTotal (total (h := typeGeneratorArrowCell.{0})))
     (total (h := typeGeneratorArrowCell.{0})).toOriginal := rfl
 
 /-- The singleton total family has a colimiting arrow cocone. -/
-noncomputable def total_unionArrowColimit : IsColimit (unionArrowCocone totalFamily) :=
+noncomputable def totalUnionArrowColimit : IsColimit (unionArrowCocone totalFamily) :=
   unionArrowIsColimit totalFamily
 
 /-- The canonical union inclusion has the expected bottom stage. -/
@@ -53,7 +53,7 @@ lemma total_toUnion_stages : (toUnion totalFamily ⟨PUnit.unit⟩).stages.app �
     colimit.ι (Staged.stage (stagedData totalFamily) ⊥) ⟨PUnit.unit⟩ := rfl
 
 /-- The singleton total family presents the nonidentity generator in the arrow category. -/
-noncomputable def total_originalArrowColimit : IsColimit (originalArrowCocone totalFamily) := by
+noncomputable def totalOriginalArrowColimit : IsColimit (originalArrowCocone totalFamily) := by
   let a : Discrete PUnit.{1} := ⟨PUnit.unit⟩
   let ht : IsTerminal a := IsTerminal.ofUniqueHom
     (fun b ↦ ⟨Subsingleton.elim b.as PUnit.unit⟩) (fun _ _ ↦ Subsingleton.elim _ _)
@@ -83,14 +83,14 @@ noncomputable def total_originalArrowColimit : IsColimit (originalArrowCocone to
       exact IsIso.id _
     exact IsIso.of_isIso_comp_left (colimit.ι (totalFamily ⋙ targets) a)
       (targetToOriginal (union totalFamily))
-  exact originalArrowIsColimit_of_isIso totalFamily
+  exact originalArrowIsColimitOfIsIso totalFamily
 
 /-- The original target cocone of the singleton total family. -/
-noncomputable def total_originalTargetCocone : Cocone (totalFamily ⋙ targets) :=
+noncomputable def totalOriginalTargetCocone : Cocone (totalFamily ⋙ targets) :=
   originalTargetCocone totalFamily
 
 /-- The componentwise constructor also gives the singleton original-arrow colimit. -/
-noncomputable def total_originalArrowColimit_components :
+noncomputable def totalOriginalArrowColimitComponents :
     IsColimit (originalArrowCocone totalFamily) := by
   let a : Discrete PUnit.{1} := ⟨PUnit.unit⟩
   let ht : IsTerminal a := IsTerminal.ofUniqueHom
@@ -107,6 +107,6 @@ noncomputable def total_originalArrowColimit_components :
     cases b
     change 𝟙 PUnit.{1} ≫ 𝟙 PUnit.{1} = 𝟙 PUnit.{1}
     exact Category.comp_id _
-  exact originalArrowIsColimit_of_component_colimits totalFamily hbot htgt
+  exact originalArrowIsColimitOfComponentColimits totalFamily hbot htgt
 
 end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.CellPresentationType
