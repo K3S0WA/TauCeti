@@ -165,7 +165,7 @@ noncomputable abbrev nextLift (j : J) : J :=
 
 include h hf hSq in
 /-- The refinement of `s` at the common stage `nextLift j`. -/
-noncomputable def nextLift_refinement (s : LiftingSquare I (p.diag.obj j)) :
+noncomputable def nextLiftRefinement (s : LiftingSquare I (p.diag.obj j)) :
     LiftRefinement p s := by
   let r := refinement p h hf s
   let a := IsCardinalFiltered.toMax
@@ -239,7 +239,7 @@ lemma rlp_closedPresentation (A : Subtype (FilteredSubsetPresentation.ClosedSubs
     (Functor.whiskerLeft D Arrow.leftToRight) hcX hcY _ hn (CommSq.of_arrow sq)
   let s : LiftingSquare I (p.diag.obj j.val) :=
     ⟨⟨Arrow.mk i, hi⟩, Arrow.homMk l r sqj.w.symm⟩
-  let d := nextLift_refinement p h hf hSq s
+  let d := nextLiftRefinement p h hf hSq s
   have hk : d.stage ∈ A.val := A.prop.closed j.val j.property
   have hw := colimit.w D (homOfLE (leOfHom d.map) : j ⟶ (⟨d.stage, hk⟩ : q.val))
   have hwl : (p.diag ⋙ Arrow.leftFunc).map d.map ≫ (colimit.ι D ⟨d.stage, hk⟩).left =
