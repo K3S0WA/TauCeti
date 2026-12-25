@@ -7709,3 +7709,12 @@ checks passed: **1,486-job** warning-fatal build, exact-base lint (**74 declarat
 findings**), native LocalAxioms (**75/0**), all source replays and actual long lines. Q1–Q5 and the
 submission entry are committed in `SUBMISSIONS.md`; see `checks/sub-homotopy-colimits/QUALITY.md`.
 No full verifier, push or PR was run. Refresh the bundle before branch 2.
+
+## Backup after submission 1/10 — 2026-12-25T00:50:09Z
+
+Bundle verification passed after `pr/sub-homotopy-colimits`: **18 refs**, **16 prerequisites**, two
+upstream-only positive refs, **6,487,341 bytes**, SHA-256
+`a768eba92f2800f47cd00730094569967e5fcfc428a057c1450c7565315523d4`. It includes the submission
+head `60f84620bdf` and `programme` at `5420cb59a3d` with its Quality pass and submission entry.
+Verification: `checks/sub-homotopy-colimits/backup-refresh.log`. Next: branch 2, projective arrow,
+span and square.
