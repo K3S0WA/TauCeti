@@ -1,0 +1,6 @@
+✔ [2901/2910] Built TauCeti.CategoryTheory.Category.Cat.FilteredColimitUniversal (583ms)
+✔ [2903/2910] Built TauCeti.CategoryTheory.Category.Cat.FilteredColimitComputation (418ms)
+✔ [2905/2910] Built TauCeti.CategoryTheory.Category.Cat.FilteredColimitFinite (397ms)
+✔ [2907/2910] Built TauCeti.CategoryTheory.Category.Cat.FinitePresentable (719ms)
+✔ [2909/2910] Built TauCeti.CategoryTheory.Category.Cat.Presentable (504ms)
+Build completed successfully (2910 jobs).

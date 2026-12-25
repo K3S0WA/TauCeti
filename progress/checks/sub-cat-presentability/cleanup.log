@@ -1,0 +1,28 @@
+Removed only rebuildable dot-notation linter output from a clean submission worktree whose exact head is in the verified bundle.
+../verify-transfinite-projective | head=8eb159db4aa3ea2392dbb8847a31727a6e5e51af | clean=yes | backed_up=yes | removed_MiB=7
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241331760  15734784      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Q3 repair disk cleanup: removed only the candidate rebuildable dot-notation context; no source or Git ref touched.
+../verify-cat-presentability | head=a338f0746dc753dfbdd943df8725734dbc8a6749 | uncommitted_Q3_repair=yes | removed_MiB=7
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   15G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241346472  15720072      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Additional Q3 repair cleanup: removed only rebuildable dot-notation output from a clean worktree whose exact head is on the fork.
+../verify-homotopy-colimit | head=fdccdaf03129cf462c0f59cd81d43951c346072c | clean=yes | forked=yes | removed_MiB=7
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241339912  15726632      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Final Q3 repair cleanup: removed only rebuildable Lake build output from the same clean forked worktree.
+../verify-homotopy-colimit | head=fdccdaf03129cf462c0f59cd81d43951c346072c | clean=yes | forked=yes | removed_MiB=0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   15G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241339916  15726628      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Q3 repair cleanup: removed rebuildable Lake build output from the clean bundled submission 2 worktree.
+../verify-transfinite-projective | head=8eb159db4aa3ea2392dbb8847a31727a6e5e51af | clean=yes | backed_up=yes | removed_MiB=53
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241287224  15779320      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

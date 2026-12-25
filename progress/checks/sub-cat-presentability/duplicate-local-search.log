@@ -1,0 +1,4 @@
+Upstream target paths:
+Exact declaration search on upstream main:
+tauceti/main:TauCeti/CategoryTheory/Preadditive/ModCat/Presentable.lean:83:    IsLocallyFinitelyPresentable.{v} (ModCat.{v} C) := by
+Mathlib duplicate search:

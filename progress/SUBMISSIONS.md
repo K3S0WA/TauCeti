@@ -522,3 +522,26 @@ review. No new push, PR, issue or comment was made during this reconciliation.
 - **Verification status:** current three-check gate satisfied on the exact committed head; no full
   verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
   or comment has been opened by this coordinator.
+
+
+### `pr/sub-cat-presentability`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §4.3.1.
+- **Upstream base:** `42c232351753f8efa24db70069ad189c0c6b22a0`.
+- **Branch head:** `b15bbce410fce5b22901836d7df874dfc5643187`.
+- **Files / added lines:** `TauCeti/CategoryTheory/Category/Cat/FilteredColimit.lean` (630),
+  `FilteredColimitComputation.lean` (131), `FilteredColimitFinite.lean` (92),
+  `FilteredColimitUniversal.lean` (343), `FinitePresentable.lean` (353), and `Presentable.lean`
+  (264); **1,813 total**.
+- **Description.** Proves that `Cat` is locally finitely presentable and that every category with
+  finitely many objects and morphisms is finitely presentable, including all six roadmap examples.
+  Filtered colimits are computed through object and total-arrow quotients, with finite-presentation
+  factorization and the arrow strong-generator argument supplying the main presentability results.
+- **Three checks on exact head:** changed-module warning-fatal build **2,910 jobs**; exact-base lint
+  **376 declarations/13 environment linters/no findings**; native LocalAxioms **379 declarations/
+  zero violations**. All six exact-source warning-fatal replays, actual `long_lines.py`, and an
+  ordinary-import canonical-API consumer also pass.
+- **Quality pass:** [Q1–Q5](checks/sub-cat-presentability/QUALITY.md).
+- **Verification status:** current three-check gate satisfied on the exact committed head; no full
+  verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
+  or comment has been opened by this coordinator.

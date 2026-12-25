@@ -1,0 +1,20 @@
+CategoryTheory.Cat.TotalArrows.comp.{v} {C : Cat} {f g : C.TotalArrows} (h : f.snd.fst = g.fst) : C.TotalArrows
+CategoryTheory.Cat.TotalArrows.comp_assoc.{v} {C : Cat} {f g h : C.TotalArrows} (hf : f.snd.fst = g.fst)
+  (hg : g.snd.fst = h.fst) : Cat.TotalArrows.comp hg = Cat.TotalArrows.comp hf
+CategoryTheory.Cat.TotalArrows.comp_congr.{v} {C : Cat} {f f' g g' : C.TotalArrows} (hf : f = f') (hg : g = g')
+  {h : f.snd.fst = g.fst} : Cat.TotalArrows.comp h = Cat.TotalArrows.comp ⋯
+CategoryTheory.Cat.totalArrows_comp_transport.{v} {C : Cat} {X Y Z : ↑C} (a b : C.TotalArrows) (f : X ⟶ Y) (g : Y ⟶ Z)
+  (hf : ⟨X, ⟨Y, f⟩⟩ = a) (hg : ⟨Y, ⟨Z, g⟩⟩ = b) : ⟨X, ⟨Z, f ≫ g⟩⟩ = Cat.TotalArrows.comp ⋯
+CategoryTheory.Cat.isFinitelyPresentable_of_finCategory.{v} (C : Type v) [SmallCategory C] [FinCategory C] :
+  IsFinitelyPresentable ↧C
+CategoryTheory.Cat.locallySmallCat.{v} : LocallySmall.{v, v, v + 1} Cat
+CategoryTheory.Cat.isLocallyFinitelyPresentableCat.{v} : IsLocallyFinitelyPresentable Cat
+CategoryTheory.Cat.isFinitelyPresentableEmptyCat.{v} : IsFinitelyPresentable Cat.emptyCat
+CategoryTheory.Cat.isFinitelyPresentablePointCat.{v} : IsFinitelyPresentable Cat.pointCat
+CategoryTheory.Cat.isFinitelyPresentableTwoPointDiscreteCat.{v} : IsFinitelyPresentable Cat.twoPointDiscreteCat
+CategoryTheory.Cat.isFinitelyPresentableArrowCat.{v} : IsFinitelyPresentable Cat.arrowCat
+CategoryTheory.Cat.isFinitelyPresentableParallelPairCat.{v} : IsFinitelyPresentable Cat.parallelPairCat
+CategoryTheory.Cat.isFinitelyPresentableWalkingIsoCat.{v} : IsFinitelyPresentable Cat.walkingIsoCat
+'CategoryTheory.Cat.isFinitelyPresentable_of_finCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.isLocallyFinitelyPresentableCat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.isFinitelyPresentableWalkingIsoCat' depends on axioms: [propext, Classical.choice, Quot.sound]

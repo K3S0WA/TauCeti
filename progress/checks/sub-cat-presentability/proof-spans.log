@@ -1,0 +1,8 @@
+The final generic declaration-to-next-declaration conservative script is preserved in declaration-spans.log.
+It reports one span of 52 for FinitePresentable.lean's exists_presentation because its endpoint is the
+next declaration at line 305, across namespace closing/opening commands and the next docstring.
+The actual exists_presentation declaration is final source lines 253–292 inclusive: 40 lines. Lines
+293–304 are blank lines, two `end` commands, a new namespace, `open`/`variable` commands and the next
+docstring. The next-largest conservative span is 43 lines (exists_common_transport). The new private
+exists_map_forall_eq synchronization lemma spans 29 lines. Therefore every actual declaration/proof
+span is at most 50 lines. The initial-candidate conservative log is retained separately.

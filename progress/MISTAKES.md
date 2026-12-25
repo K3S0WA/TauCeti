@@ -1740,3 +1740,44 @@ Updated: 2026-12-22T09:10:00Z
     checked tree and rebuilding that dependency with warnings fatal (4,120 jobs) made the complete
     replay pass. Kind: tooling/workflow. Rule: isolate evidence writes and check ordinary-import
     dependencies after cleaning build outputs; these were not candidate failures.
+
+307. **The submission 3 cleanup guard initially selected a non-submission worktree.** Its head was not
+    in the new bundle, so the guard correctly aborted before deleting anything. The corrected cleanup
+    selected the clean, bundled `8eb159db4aa` worktree and removed only 7 MiB of rebuildable
+    dot-notation output. Kind: tooling/workflow. Rule: verify the exact intended head before any
+    cleanup and keep the no-deletion failure record.
+
+308. **A generic Q5 span script counted across a namespace boundary.** It reported 52 lines for
+    `exists_presentation` by including the following `end`, namespace, variables and docstring; the
+    actual declaration is 40 lines (FinitePresentable.lean 254–293). The conservative failure log is
+    preserved beside the corrected source-line audit. Kind: tooling/workflow. Rule: when a span
+    crosses namespace commands, inspect the actual declaration endpoint instead of treating the
+    next-declaration offset as the proof length.
+
+309. **The initial submission 3 Q3 audit missed derived and overstrong hypotheses.** Independent
+    auditors found four endpoint equalities derivable from `hf`/`hg`, a derivable `comp_congr` middle
+    equality, and `exists_id` using `FinCategory` where only finite objects are needed. All three were
+    repaired and the missing mono/factorization counterexamples were added. Kind: hypothesis/process.
+    Rule 1/5: rerun Q3 declaration by declaration, including implicit proof arguments.
+
+310. **The initial submission 3 API review missed several review-rule violations.** The audits found
+    class-valued lemmas, eight anonymous instances, generic operations in the implementation namespace,
+    redundant imports, a duplicated synchronization proof and documentation issues. These were repaired;
+    a declaration-inventory comparison and ordinary-import consumer checked the result. Kind:
+    process/API. Rule 6/7/16/19: apply the complete checklist to reused proofs, not only new declarations.
+
+311. **An intermediate namespace relocation dropped one lemma and moved a model-specific helper.**
+    Inspection before compilation caught the missing `TotalArrows.comp_assoc` and the accidentally moved
+    `descMap_total`; both were restored to their intended scopes. The final inventory showed no named
+    declaration dropped. Kind: process. Rule 16/19: compare declaration inventories after mechanical
+    moves and compile only after checking the move boundaries.
+
+312. **One newly named Cat instance exceeded the line limit.** `long_lines.py` caught 104 characters in
+    `isFinitelyPresentableTwoPointDiscreteCat` before the final build; wrapping the declaration and
+    rerunning the complete gate fixed it. Kind: style/process. Rule: run the actual line-length checker
+    after renaming declarations, not only before the API cleanup.
+
+313. **Two complete submission 3 review scripts ran in the foreground.** They passed after about 328
+    and 178 seconds, but should have used the required background-job mechanism. Kind:
+    tooling/workflow. Rule: launch every potentially multi-minute full review with `background: true`;
+    this was not a candidate or mathematical failure.

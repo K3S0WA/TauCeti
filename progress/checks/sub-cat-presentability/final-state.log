@@ -1,0 +1,11 @@
+2026-12-25T01:32:23Z
+## pr/sub-cat-presentability...tauceti/main [ahead 4]
+b15bbce410fce5b22901836d7df874dfc5643187
+30bfcde7de473fa6aafae1fd2fe18cff897d208a7d6afdb58b1ea86265113d27  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/Category/Cat/FilteredColimit.lean
+2ad668c7193f663738ddf62eba38e1c7ff120feed14e2ded6368d7c43bbf59d8  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/Category/Cat/FilteredColimitComputation.lean
+fe7f33db3160ee7ec292e86fde69233da59bdfd5b8dbd1842c452bc775f8d276  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/Category/Cat/FilteredColimitFinite.lean
+47d5b5e3ebf7de088c4e45cac30c152ae0b0dfc1b13fbdd6a9ad8467eecda383  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/Category/Cat/FilteredColimitUniversal.lean
+0064807e9669c15f593ed377516fd7613a8a2ade1077277b6c0af9d8360ed796  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/Category/Cat/FinitePresentable.lean
+3b3e5670fed8a791609fbf4fc5811e3b8b4cc7b29ba4fff4f009612ffc851a91  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/Category/Cat/Presentable.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

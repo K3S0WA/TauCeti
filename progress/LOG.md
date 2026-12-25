@@ -7736,3 +7736,15 @@ upstream-only positive refs, **6,493,391 bytes**, SHA-256
 head `8eb159db4aa` and `programme` at `dab4ebac66b` with its Quality pass and submission entry.
 Verification: `checks/sub-projective-spans/backup-refresh.log`. Next: branch 3, the six Category/Cat
 presentability files.
+
+## Submission 3/10: `pr/sub-cat-presentability` — 2026-12-25T01:36:42Z
+
+Created `pr/sub-cat-presentability` at `b15bbce410fce5b22901836d7df874dfc5643187` from upstream
+`42c2323517`, with 1,813 added lines in the six Category/Cat modules. These prove local finite
+presentability of Cat, finite presentability of finite categories and all six required examples.
+Two independent Kimi audit reports were accepted in `smy2a7ywe`; their derived-hypothesis, class/instance,
+namespace, import, proof-duplication, documentation and Q3 findings were repaired before listing.
+Exact-head checks passed: **2,910-job** warning-fatal build, exact-base lint (**376 declarations/13
+linters/no findings**), native LocalAxioms (**379/0**), all six source replays, actual long lines and
+an ordinary-import canonical-API consumer. Q1–Q5 and the entry are committed. Refresh the bundle
+before branch 4. Disk is **16 GiB free**. No full verifier, external CI, push or PR is claimed.
