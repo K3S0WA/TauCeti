@@ -8148,3 +8148,22 @@ spans and exact-base lint (**153 declarations/13 linters/no findings**). Review:
 only on MC §5.1.2; MC §4.2.3 is the next ready row. No submission is prepared while TauCeti#66093
 covers the upstream WFS-product prerequisite. Disk is **16 GiB free**. No full verifier, external
 CI, push or PR is claimed.
+
+## MC §6.1.1 integrated-result backup — 2026-12-25T06:27:42Z
+
+The integrated-result bundle verifies **34 refs**, **16 prerequisites**, two upstream-only positive
+refs, **6,882,526 bytes**, SHA-256
+`15bc9c23c6e5a452c5d3c170d0c970ff1c7a24d9e5c90e9491e8a5f0a3d76059`. It includes accepted B
+and the integrated programme records. Verification: `checks/mc-6.1.1-integrated/backup-refresh.log`
+and `backup-installed-verify.log`.
+
+## MC §4.2.3 prepared — 2026-12-25T06:34:40Z
+
+The canonical roadmap and Simpson's original Theorem 9.9.7 were checked. Both generator families
+must have cofibrant sources; the square uses transfinite composites of pushouts and an
+`I.rlp` target. Exact target PR searches returned zero; #7256 owns the target and newest upstream
+has no duplicate. The preflight records a substantive gap in the previous readiness assessment:
+Simpson Corollary 8.7.7, Lemma 8.7.8 and Lemma 9.9.1 are not present locally and must be proved,
+not assumed. Direction A uses the solution-set/Smith route; B constructs Simpson's direct small
+generator. Both allocated worktrees are at exact base `6f70fd1947ce2c1362e5d619283a45923d0f8ede`.
+See `checks/next-mc-4.2.3/PREFLIGHT.md`. No public write or proof claim yet.
