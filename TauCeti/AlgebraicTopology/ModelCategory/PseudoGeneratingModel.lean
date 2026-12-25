@@ -30,7 +30,8 @@ universe w v u
 variable {C : Type u} [Category.{v} C]
 
 /-- A small direct generator for the weak cofibrations determined by `W` and `I`. The field
-`llp_rlp_eq` is the conclusion of Simpson's Theorem 9.9.4, not an additional model-category axiom. -/
+`llp_rlp_eq` is the conclusion of Simpson's Theorem 9.9.4, not an additional
+model-category axiom. -/
 structure DirectGeneratorData (W I : MorphismProperty C) where
   /-- The small generating class. -/
   J : MorphismProperty C

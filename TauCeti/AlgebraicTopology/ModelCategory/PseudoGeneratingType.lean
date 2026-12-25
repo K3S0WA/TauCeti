@@ -49,7 +49,8 @@ lemma typeIdentityGenerator_rlp : typeIdentityGenerator.{w}.rlp = ⊤ := by
   infer_instance
 
 /-- The generated left lifting class is exactly the isomorphisms. -/
-lemma typeIdentityGenerator_llp_rlp : typeIdentityGenerator.{w}.rlp.llp = isomorphisms (Type w) := by
+lemma typeIdentityGenerator_llp_rlp :
+    typeIdentityGenerator.{w}.rlp.llp = isomorphisms (Type w) := by
   let _ : IsWeakFactorizationSystem (isomorphisms (Type w)) ⊤ :=
     isWeakFactorizationSystem_isomorphisms_top
   rw [typeIdentityGenerator_rlp]
@@ -57,7 +58,8 @@ lemma typeIdentityGenerator_llp_rlp : typeIdentityGenerator.{w}.rlp.llp = isomor
 
 /-- Every map is a pseudo-generating weak equivalence for the identity-of-empty generator. -/
 lemma typePseudoGeneratingWeakEquivalences :
-    pseudoGeneratingWeakEquivalences.{w} typeIdentityGenerator.{w} typeIdentityGenerator.{w} = ⊤ := by
+    pseudoGeneratingWeakEquivalences.{w} typeIdentityGenerator.{w}
+      typeIdentityGenerator.{w} = ⊤ := by
   apply le_antisymm le_top
   rw [← typeIdentityGenerator_rlp]
   exact rlp_le_pseudoGeneratingWeakEquivalences _ _
@@ -101,7 +103,8 @@ instance typePseudoGenerating_isStableUnderCobaseChange :
 /-- PGM6 holds because the trivial cofibrations are exactly the isomorphisms. -/
 instance typePseudoGenerating_isStableUnderTransfiniteComposition :
     (typeIdentityGenerator.{w}.rlp.llp ⊓ pseudoGeneratingWeakEquivalences.{w}
-      typeIdentityGenerator.{w} typeIdentityGenerator.{w}).IsStableUnderTransfiniteComposition.{w} := by
+      typeIdentityGenerator.{w}
+        typeIdentityGenerator.{w}).IsStableUnderTransfiniteComposition.{w} := by
   rw [typePseudoGeneratingWeakEquivalences, inf_top_eq, typeIdentityGenerator_llp_rlp]
   infer_instance
 
