@@ -1914,3 +1914,10 @@ Updated: 2026-12-22T09:10:00Z
     the definition was removed rather than repaired with scattered casts. Kind: Lean formulation.
     Rule 3/18/19: package attachment reindexing so successor objects agree by construction, and
     preserve the exact failed output instead of hiding an unfinished cutoff.
+
+336. **A solution-set theorem must not be confused with its presentation input.** The Smith route
+    now proves the exact conversion from Proposition 9.9.3's filtered presentable presentation to a
+    solution set, but that presentation remains an assumption. The separate lifting development also
+    retains `hSq` explicitly instead of deriving Simpson's `2^μ < κ` bound. Kind: hypothesis/process.
+    Rule 1/9/15: trace each final theorem argument back to an actual proof, including cardinal
+    arithmetic, before calling a conditional Smith package unrestricted.

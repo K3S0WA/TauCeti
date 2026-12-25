@@ -8243,3 +8243,14 @@ Resumed generic concatenation `smy2pwuf2` first, then Smith route `smy2m99m1`, p
 boards, transcripts, branches and existing sources. Concatenation has **218 minutes** remaining;
 the Smith run has **116 minutes**. No reports wait for verdict. The eleven finished submission
 branches remain unchanged and #285/#8241 remain off limits. Disk is **19 GiB free**.
+
+## MC §4.2.3 Smith-route checkpoint — 2026-12-25T17:29:07Z
+
+Direction A submitted `1c9217ea0dc79b46ca99d3ed4d7aefe9b9e3db12`, seven files/+1254/-27 with
+substantial PG, natural-presentation, filtered-lifting and named Smith prerequisites. It was not
+accepted as Simpson Theorem 9.9.7: Proposition 9.9.3 is an input to the new solution-set theorem,
+and the lifting-square smallness bound `hSq` remains explicit. The member's 2,782-job build,
+replays, consumer, native **323/0** and scoped lint pass; no independent full replay was needed to
+identify the gap. Review: `checks/mc-4.2.3-a-checkpoint/REVIEW.md`. A continues toward the actual
+presentation/arithmetic; generic concatenation remains active separately. Refresh the backup. No
+full verifier, external CI, push or PR is claimed.
