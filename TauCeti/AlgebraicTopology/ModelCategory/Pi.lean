@@ -98,6 +98,13 @@ def componentCone (c : Cone F) (i : I) : Cone (F ⋙ Pi.eval C i) where
     { app := fun j => c.π.app j i
       naturality := fun _ _ f => congr($(c.π.naturality f) i) }
 
+@[simp]
+lemma componentCone_pt (c : Cone F) (i : I) : (componentCone c i).pt = c.pt i := rfl
+
+@[simp]
+lemma componentCone_π_app (c : Cone F) (i : I) (j : J) :
+    (componentCone c i).π.app j = c.π.app j i := rfl
+
 /-- Assemble componentwise cones into a cone in a product category. -/
 @[expose]
 def coneOfComponents (c : ∀ i, Cone (F ⋙ Pi.eval C i)) : Cone F where
@@ -107,6 +114,14 @@ def coneOfComponents (c : ∀ i, Cone (F ⋙ Pi.eval C i)) : Cone F where
       naturality := fun j j' f => by
         funext i
         exact (c i).π.naturality f }
+
+@[simp]
+lemma coneOfComponents_pt (c : ∀ i, Cone (F ⋙ Pi.eval C i)) (i : I) :
+    (coneOfComponents c).pt i = (c i).pt := rfl
+
+@[simp]
+lemma coneOfComponents_π_app (c : ∀ i, Cone (F ⋙ Pi.eval C i)) (j : J) (i : I) :
+    (coneOfComponents c).π.app j i = (c i).π.app j := rfl
 
 /-- A product of componentwise limit cones is a limit cone. -/
 def isLimitConeOfComponents {c : ∀ i, Cone (F ⋙ Pi.eval C i)}
