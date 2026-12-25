@@ -1,0 +1,10 @@
+PASS exact commit, hashes, scope and forbidden-construct scan
+PASS actual long_lines.py
+PASS named two-module --wfail build
+PASS both exact-source warning-fatal replays
+PASS native LocalAxioms (57 declarations, zero violations)
+PASS ordinary-import public signatures and 11 allowlisted axiom reports
+PASS focused module-system check
+PASS declaration spans
+PASS exact-base scoped lint
+COORDINATOR REVIEW CHECKS PASS

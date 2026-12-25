@@ -1,0 +1,102 @@
+ℹ [2747/2748] Replayed TauCeti.AlgebraicTopology.ModelCategory.AccessibleFactorizationConsumer
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:99:0: @Arrow.ofNatTrans_isAccessible : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [IsAccessibleCategory.{u_1, u_2, u_3} C] {F G : Arrow C ⥤ C} (α : F ⟶ G)
+  [Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} F] [Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} G],
+  Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} (Arrow.ofNatTrans α)
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:99:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:100:0: @FunctorialFactorizationData.lFun_isAccessible : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R) [IsAccessibleCategory.{u_1, u_2, u_3} C]
+  [Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} F.Z],
+  Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} F.lFun
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:100:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:101:0: @FunctorialFactorizationData.rFun_isAccessible : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R) [IsAccessibleCategory.{u_1, u_2, u_3} C]
+  [Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} F.Z],
+  Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} F.rFun
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:101:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:102:0: @FunctorialFactorizationData.cofibrantReplacement_isAccessible : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R) [inst_1 : HasInitial C]
+  [Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} F.Z],
+  Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} F.cofibrantReplacement
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:102:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:103:0: @FunctorialFactorizationData.fibrantReplacement_isAccessible : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R) [inst_1 : HasTerminal C]
+  [Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} F.Z],
+  Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} F.fibrantReplacement
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:103:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:104:0: @IsAccessibleModel.exists_cofibrations_accessibleFactorization : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [inst_1 : ModelCategory C],
+  IsAccessibleModel C →
+    ∃ fd,
+      Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} fd.lFun ∧
+        Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} fd.rFun ∧
+          Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} fd.cofibrantReplacement
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:104:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:105:0: @IsAccessibleModel.exists_trivialCofibrations_accessibleFactorization : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [inst_1 : ModelCategory C],
+  IsAccessibleModel C →
+    ∃ fd,
+      Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} fd.lFun ∧
+        Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} fd.rFun ∧
+          Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} fd.fibrantReplacement
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:105:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:106:0: type_lFun_isAccessible : Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} isomorphismsTopFactorizationData.lFun
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:106:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:107:0: type_rFun_isAccessible : Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} isomorphismsTopFactorizationData.rFun
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:107:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:108:0: type_cofibrantReplacement_isAccessible : Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1}
+  isomorphismsTopFactorizationData.cofibrantReplacement
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:108:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:109:0: type_fibrantReplacement_isAccessible : Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1}
+  isomorphismsTopFactorizationData.fibrantReplacement
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:109:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:110:0: type_identityLeft_Z : isomorphismsTopFactorizationData.Z = Arrow.leftFunc
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:110:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:111:0: boolUnitArrow_lFun : isomorphismsTopFactorizationData.lFun.obj boolUnitArrow =
+  CategoryTheory.Arrow.mk (𝟙 (ULift.{u_1, 0} Bool))
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:111:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:112:0: boolUnitArrow_rFun : isomorphismsTopFactorizationData.rFun.obj boolUnitArrow = boolUnitArrow
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:112:0: `#`-commands, such as '#check', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:114:0: 'CategoryTheory.Arrow.ofNatTrans_isAccessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:114:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:115:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.lFun_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:115:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:116:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.rFun_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:116:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:117:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.cofibrantReplacement_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:117:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:118:0: 'CategoryTheory.MorphismProperty.FunctorialFactorizationData.fibrantReplacement_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:118:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:119:0: 'HomotopicalAlgebra.IsAccessibleModel.exists_cofibrations_accessibleFactorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:119:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:120:0: 'HomotopicalAlgebra.IsAccessibleModel.exists_trivialCofibrations_accessibleFactorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:120:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:121:0: 'HomotopicalAlgebra.AccessibleFactorizationConsumer.type_lFun_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:121:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:122:0: 'HomotopicalAlgebra.AccessibleFactorizationConsumer.type_rFun_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:122:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:123:0: 'HomotopicalAlgebra.AccessibleFactorizationConsumer.type_cofibrantReplacement_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:123:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:124:0: 'HomotopicalAlgebra.AccessibleFactorizationConsumer.type_fibrantReplacement_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/AccessibleFactorizationConsumer.lean:124:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+Build completed successfully (2748 jobs).

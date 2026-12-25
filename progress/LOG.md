@@ -8032,3 +8032,24 @@ prerequisites**, two upstream-only positive refs, **6,819,786 bytes**, SHA-256
 `217ae54800fec8eaa8ce532f502a8334de1b97424fd26ded4618d1ec0c50c5e4`. Verification:
 `checks/next-mc-4.1.2/backup-refresh.log`. Disk is **16 GiB free**. No full verifier, external CI,
 push, PR, issue or comment is claimed.
+
+## MC §4.1.2 Direction A accepted — 2026-12-25T04:57:00Z
+
+Accepted Direction A `3524b79eec1639d3261ebc17009a211b1dfb85b3` as the complete generic
+natural-transformation route. Coordinator replay passed the **2,748-job --wfail** build, both
+exact-source replays, **11** allowlisted ordinary-import axiom reports, native LocalAxioms
+**57/0**, focused isModule, conservative spans and exact-base lint (**57 declarations/13
+linters/no findings**). Both factors and both arbitrary-data replacements are present, with the
+canonical IsAccessibleModel packages and identity-left Type consumer. Review:
+`checks/mc-4.1.2-a/REVIEW.md`. No full verifier, external CI, push or PR is claimed.
+
+## MC §4.1.2 Direction B accepted and swarm solved — 2026-12-25T05:04:00Z
+
+Accepted Direction B `a5eb6d07403af9bf6a15eeaef9ea16b7e4b04024` as the complete direct route;
+`smy2he3md` ended solved with two accepted proofs. Coordinator replay passed the **2,750-job
+--wfail** build, both replays, **9** allowlisted ordinary-import axiom reports, native
+LocalAxioms **68/0**, focused isModule, spans and exact-base lint (**68 declarations/13
+linters/no findings**). Review: `checks/mc-4.1.2-b/REVIEW.md`. B is selected for integration
+because it additionally exposes the replacement unit/counit and cofibrant/fibrant-object API;
+A remains an accepted generic alternative and is not stacked. Refresh the backup before reusing
+either accepted worktree. Disk is **16 GiB free**.

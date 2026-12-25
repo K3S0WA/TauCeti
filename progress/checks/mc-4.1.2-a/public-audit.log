@@ -1,0 +1,81 @@
+@Arrow.ofNatTrans_isAccessible : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [IsAccessibleCategory.{u_1, u_2, u_3} C] {F G : Arrow C ⥤ C} (α : F ⟶ G)
+  [Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} F] [Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} G],
+  Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} (Arrow.ofNatTrans α)
+@FunctorialFactorizationData.lFun_isAccessible : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R) [IsAccessibleCategory.{u_1, u_2, u_3} C]
+  [Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} F.Z],
+  Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} F.lFun
+@FunctorialFactorizationData.rFun_isAccessible : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R) [IsAccessibleCategory.{u_1, u_2, u_3} C]
+  [Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} F.Z],
+  Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} F.rFun
+@FunctorialFactorizationData.cofibrantReplacement_isAccessible : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R) [inst_1 : HasInitial C]
+  [Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} F.Z],
+  Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} F.cofibrantReplacement
+@FunctorialFactorizationData.fibrantReplacement_isAccessible : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  {L R : MorphismProperty C} (F : L.FunctorialFactorizationData R) [inst_1 : HasTerminal C]
+  [Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} F.Z],
+  Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} F.fibrantReplacement
+@IsAccessibleModel.exists_cofibrations_accessibleFactorization : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [inst_1 : ModelCategory C],
+  IsAccessibleModel C →
+    ∃ fd,
+      Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} fd.lFun ∧
+        Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} fd.rFun ∧
+          Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} fd.cofibrantReplacement
+@IsAccessibleModel.exists_trivialCofibrations_accessibleFactorization : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  [inst_1 : ModelCategory C],
+  IsAccessibleModel C →
+    ∃ fd,
+      Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} fd.lFun ∧
+        Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} fd.rFun ∧
+          Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} fd.fibrantReplacement
+AccessibleFactorizationConsumer.type_lFun_isAccessible : Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1}
+  isomorphismsTopFactorizationData.lFun
+AccessibleFactorizationConsumer.type_rFun_isAccessible : Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1}
+  isomorphismsTopFactorizationData.rFun
+AccessibleFactorizationConsumer.type_cofibrantReplacement_isAccessible : Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1,
+    u_1 + 1}
+  isomorphismsTopFactorizationData.cofibrantReplacement
+AccessibleFactorizationConsumer.type_fibrantReplacement_isAccessible : Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1,
+    u_1 + 1}
+  isomorphismsTopFactorizationData.fibrantReplacement
+AccessibleFactorizationConsumer.boolUnitArrow_lFun : isomorphismsTopFactorizationData.lFun.obj
+    AccessibleFactorizationConsumer.boolUnitArrow =
+  CategoryTheory.Arrow.mk (𝟙 (ULift.{u_1, 0} Bool))
+AccessibleFactorizationConsumer.boolUnitArrow_rFun : isomorphismsTopFactorizationData.rFun.obj
+    AccessibleFactorizationConsumer.boolUnitArrow =
+  AccessibleFactorizationConsumer.boolUnitArrow
+'CategoryTheory.Arrow.ofNatTrans_isAccessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.lFun_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.rFun_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.cofibrantReplacement_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.fibrantReplacement_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsAccessibleModel.exists_cofibrations_accessibleFactorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsAccessibleModel.exists_trivialCofibrations_accessibleFactorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.type_lFun_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.type_rFun_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.type_cofibrantReplacement_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.type_fibrantReplacement_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

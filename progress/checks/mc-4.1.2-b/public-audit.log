@@ -1,0 +1,74 @@
+@CategoryTheory.MorphismProperty.FunctorialFactorizationData.lFun_isAccessible : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] {L R : CategoryTheory.MorphismProperty C}
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} C] (F : L.FunctorialFactorizationData R)
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} F.Z],
+  CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} F.lFun
+@CategoryTheory.MorphismProperty.FunctorialFactorizationData.rFun_isAccessible : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] {L R : CategoryTheory.MorphismProperty C}
+  [CategoryTheory.IsAccessibleCategory.{u_1, u_2, u_3} C] (F : L.FunctorialFactorizationData R)
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} F.Z],
+  CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} F.rFun
+@CategoryTheory.MorphismProperty.FunctorialFactorizationData.cofibrantReplacement_isAccessible : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C]
+  (F : (HomotopicalAlgebra.cofibrations C).FunctorialFactorizationData (HomotopicalAlgebra.trivialFibrations C))
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} F.Z],
+  CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} F.cofibrantReplacement
+@CategoryTheory.MorphismProperty.FunctorialFactorizationData.fibrantReplacement_isAccessible : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C]
+  (G : (HomotopicalAlgebra.trivialCofibrations C).FunctorialFactorizationData (HomotopicalAlgebra.fibrations C))
+  [CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, u_3} G.Z],
+  CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} G.fibrantReplacement
+@HomotopicalAlgebra.IsAccessibleModel.exists_cofibrationFactorization_accessible : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C],
+  HomotopicalAlgebra.IsAccessibleModel C →
+    ∃ F,
+      CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} F.lFun ∧
+        CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} F.rFun ∧
+          CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} F.cofibrantReplacement
+@HomotopicalAlgebra.IsAccessibleModel.exists_trivialCofibrationFactorization_accessible : ∀ {C : Type u_3}
+  [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : HomotopicalAlgebra.ModelCategory C],
+  HomotopicalAlgebra.IsAccessibleModel C →
+    ∃ F,
+      CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} F.lFun ∧
+        CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, max u_3 u_2, max u_3 u_2} F.rFun ∧
+          CategoryTheory.Functor.IsAccessible.{u_1, u_2, u_2, u_3, u_3} F.fibrantReplacement
+HomotopicalAlgebra.AccessibleFactorizationConsumer.identityLeftData_Z : HomotopicalAlgebra.AccessibleFactorizationConsumer.identityLeftData.Z =
+  CategoryTheory.Arrow.leftFunc
+HomotopicalAlgebra.AccessibleFactorizationConsumer.boolUnitFactorization_middle : HomotopicalAlgebra.AccessibleFactorizationConsumer.boolUnitFactorization.Z =
+  ULift.{u_1, 0} Bool
+HomotopicalAlgebra.AccessibleFactorizationConsumer.boolUnitFactorization_i : HomotopicalAlgebra.AccessibleFactorizationConsumer.boolUnitFactorization.i =
+  CategoryTheory.CategoryStruct.id (ULift.{u_1, 0} Bool)
+HomotopicalAlgebra.AccessibleFactorizationConsumer.boolUnitFactorization_p : HomotopicalAlgebra.AccessibleFactorizationConsumer.boolUnitFactorization.p =
+  HomotopicalAlgebra.AccessibleFactorizationConsumer.boolUnitArrow.hom
+HomotopicalAlgebra.AccessibleFactorizationConsumer.identityLeft_lFun_obj_hom : ∀ (f : CategoryTheory.Arrow (Type u_1)),
+  (HomotopicalAlgebra.AccessibleFactorizationConsumer.identityLeftData.lFun.obj f).hom =
+    CategoryTheory.CategoryStruct.id f.left
+HomotopicalAlgebra.AccessibleFactorizationConsumer.identityLeft_rFun_obj : ∀ (f : CategoryTheory.Arrow (Type u_1)),
+  HomotopicalAlgebra.AccessibleFactorizationConsumer.identityLeftData.rFun.obj f = f
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.lFun_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.rFun_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.cofibrantReplacement_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.FunctorialFactorizationData.fibrantReplacement_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsAccessibleModel.exists_cofibrationFactorization_accessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsAccessibleModel.exists_trivialCofibrationFactorization_accessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.boolUnitFactorization_fac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.identityLeft_lFun_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.identityLeft_rFun_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
