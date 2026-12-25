@@ -1833,3 +1833,15 @@ Updated: 2026-12-22T09:10:00Z
     corrected `TauCeti.SmoothEmbedding.boundedBallExteriorChartedSpace` and corresponding manifold
     check passed with all other APIs. Candidate source was unchanged; both logs are preserved. Kind:
     tooling/workflow. Rule: inspect the final namespace block before writing consumer identifiers.
+
+323. **The first Pi deduplication ignored a universe restriction in Mathlib.** Replacing the component
+    API directly with `Limits/Pi.lean` failed because Mathlib puts `I` and `J` in the same universe,
+    while the presentability proofs require independent universes. The necessary generalized API was
+    restored and the failed substitution preserved in logs; `OrdinalChains.lean` and the anonymous
+    example were removed independently. Kind: duplicate/Lean formulation. Rule 1/13: compare universe
+    binders before deleting an apparent duplicate, and retain only the genuinely more general form.
+
+324. **A documentation line for the Pi universe distinction exceeded 100 characters.** The actual
+    long-line checker caught it before the final gate; wrapping the module path fixed it without any
+    mathematical change. Kind: style/process. Rule: rerun `long_lines.py` after editing explanatory
+    docstrings as well as Lean declarations.

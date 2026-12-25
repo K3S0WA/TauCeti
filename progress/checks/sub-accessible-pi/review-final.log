@@ -1,0 +1,11 @@
+2026-12-25T03:02:39Z
+submission gate 15 GiB start
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact head, one-file scope, hashes and forbidden constructs
+PASS actual long_lines.py
+PASS named one-module --wfail build
+PASS the exact-source warning-fatal replay
+PASS native LocalAxioms
+PASS exact-base scoped lint
+SUBMISSION 9 CHECKS PASS

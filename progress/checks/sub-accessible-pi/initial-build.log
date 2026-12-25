@@ -1,0 +1,102 @@
+✖ [2587/2588] Building TauCeti.CategoryTheory.Presentable.Pi (547ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/Presentable/Pi.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/Pi.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/.lake/build/lib/lean/TauCeti/CategoryTheory/Presentable/Pi.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/.lake/build/ir/TauCeti/CategoryTheory/Presentable/Pi.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/.lake/build/ir/TauCeti/CategoryTheory/Presentable/Pi.setup.json --json
+error: TauCeti/CategoryTheory/Presentable/Pi.lean:37:59: Function expected at
+  componentCocone
+but this term has type
+  ?m.5
+
+Note: Expected a function because this term is being applied to the argument
+  c
+
+Hint: The identifier `componentCocone` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: TauCeti/CategoryTheory/Presentable/Pi.lean:38:11: Unknown identifier `coconeOfComponents`
+error: TauCeti/CategoryTheory/Presentable/Pi.lean:37:83: unsolved goals
+I : Type t
+C : I → Type u
+inst✝² : (i : I) → Category.{v, u} (C i)
+J : Type j
+inst✝¹ : Category.{j', j} J
+F : J ⥤ ((i : I) → C i)
+x✝ : Sort ?u.19
+componentCocone : x✝
+inst✝ : ∀ (i : I), HasColimit (F ⋙ eval C i)
+c : Cocone F
+hc : IsColimit c
+i : I
+⊢ IsColimit sorry
+error: TauCeti/CategoryTheory/Presentable/Pi.lean:95:18: Unknown identifier `Pi.isColimitComponentCocone`
+error: TauCeti/CategoryTheory/Presentable/Pi.lean:90:77: unsolved goals
+κ : Cardinal.{w}
+inst✝⁴ : Fact κ.IsRegular
+I : Type t
+C : I → Type u
+inst✝³ : (i : I) → Category.{v, u} (C i)
+hI : HasCardinalLT I κ
+inst✝² : ∀ (i : I), HasCardinalFilteredColimits (C i) κ
+X : (i : I) → C i
+hX : ∀ (i : I), IsCardinalPresentable (X i) κ
+J : Type w
+inst✝¹ : SmallCategory J
+inst✝ : IsCardinalFiltered J κ
+F : J ⥤ ((i : I) → C i)
+c : Cocone F
+hc : IsColimit c
+this : ∀ (i : I), HasColimitsOfShape J (C i)
+⊢ (∀ (g : X ⟶ c.pt), ∃ j f, f ≫ c.ι.app j = g) ∧
+    ∀ (j : J) (f₁ f₂ : X ⟶ F.obj j), f₁ ≫ c.ι.app j = f₂ ≫ c.ι.app j → ∃ j' a, f₁ ≫ F.map a = f₂ ≫ F.map a
+error: TauCeti/CategoryTheory/Presentable/Pi.lean:149:11: failed to solve universe constraint
+  max w t =?= v
+while trying to unify
+  Cocone ((Functor.pi fun i => (p i).diag) ⋙ Pi.eval C i) : Type (max (max t w) u)
+with
+  Cocone (q i).diag : Type (max (max (max t w) u) v)
+error: TauCeti/CategoryTheory/Presentable/Pi.lean:149:11: failed to solve universe constraint
+  max w t =?= t
+while trying to unify
+  I : Type t
+with
+  I : Type t
+error: TauCeti/CategoryTheory/Presentable/Pi.lean:205:22: Type mismatch
+  pi.hasColimit_of_hasColimit_comp_eval
+has type
+  HasColimit.{?u.79, ?u.79, ?u.79, max ?u.78 ?u.79} ?m.78
+but is expected to have type
+  HasColimit.{w, w, max t v, max t u} F
+error: TauCeti/CategoryTheory/Presentable/Pi.lean:218:9: Unknown identifier `Pi.isColimitComponentCocone`
+error: TauCeti/CategoryTheory/Presentable/Pi.lean:396:22: Unknown identifier `Pi.isColimitComponentCocone`
+error: TauCeti/CategoryTheory/Presentable/Pi.lean:392:45: unsolved goals
+I : Type t
+C : I → Type u₁
+D : I → Type u₂
+inst✝⁴ : (i : I) → Category.{v₁, u₁} (C i)
+inst✝³ : (i : I) → Category.{v₂, u₂} (D i)
+F : (i : I) → C i ⥤ D i
+κ : Cardinal.{w}
+inst✝² : Fact κ.IsRegular
+inst✝¹ : ∀ (i : I), HasCardinalFilteredColimits (C i) κ
+inst✝ : ∀ (i : I), (F i).IsCardinalAccessible κ
+J : Type w
+x✝² : SmallCategory J
+x✝¹ : IsCardinalFiltered J κ
+G : J ⥤ ((i : I) → C i)
+c : Cocone G
+hc : IsColimit c
+x✝ : ∀ (i : I), HasColimitsOfShape J (C i) := fun i => HasCardinalFilteredColimits.hasColimitsOfShape (C i) κ J
+⊢ Nonempty (IsColimit ((pi F).mapCocone c))
+error: TauCeti/CategoryTheory/Presentable/Pi.lean:409:19: Type mismatch
+  (F i).mapCocone c
+has type
+  Cocone.{j', v₂, j, u₂} (D ⋙ F i)
+but is expected to have type
+  Cocone.{t, t, t, ?u.71} ((?m.55 ⋙ pi' ?m.62) ⋙ Pi.eval ?m.57 i)
+error: TauCeti/CategoryTheory/Presentable/Pi.lean:408:62: Application type mismatch: The argument
+  F
+has type
+  (i : I) → Functor.{v₁, v₂, u₁, u₂} A (C i)
+but is expected to have type
+  (i : I) → Functor.{?u.72, t, ?u.70, ?u.71} ?m.59 (?m.57 i)
+in the application
+  pi' F
+Some required targets logged failures:
+- TauCeti.CategoryTheory.Presentable.Pi
+error: build failed

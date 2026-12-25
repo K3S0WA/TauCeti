@@ -669,3 +669,23 @@ review. No new push, PR, issue or comment was made during this reconciliation.
 - **Verification status:** current three-check gate satisfied on the exact committed head; no full
   verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
   or comment has been opened by this coordinator.
+
+
+### `pr/sub-accessible-pi`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; AccessibleLimits §1.1.3.
+- **Upstream base:** `42c232351753f8efa24db70069ad189c0c6b22a0`.
+- **Branch head:** `5fb5eefa7cb8c93bdfccd2e3c4bc6571b9cba3ed`.
+- **Files / added lines:** `TauCeti/CategoryTheory/Presentable/Pi.lean`; **566 total**.
+- **Description.** Proves componentwise presentability and accessibility in small products of
+  categories, including binary-product and accessible-functor APIs. An explicit countably infinite
+  counterexample shows that componentwise finite presentability does not imply it for the whole
+  family. The wrapper-only `OrdinalChains.lean` is not included.
+- **Three checks on exact head:** changed-module warning-fatal build **2,586 jobs**; exact-base lint
+  **58 declarations/13 environment linters/no findings**; native LocalAxioms **58 declarations/zero
+  violations**. The exact-source warning-fatal replay, actual `long_lines.py`, and an ordinary-import
+  consumer for all principal results also pass.
+- **Quality pass:** [Q1–Q5](checks/sub-accessible-pi/QUALITY.md).
+- **Verification status:** current three-check gate satisfied on the exact committed head; no full
+  verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
+  or comment has been opened by this coordinator.

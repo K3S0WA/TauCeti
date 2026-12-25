@@ -7894,3 +7894,17 @@ two upstream-only positive refs, **6,591,293 bytes**, SHA-256
 `d79b7326604` and `programme` at `a692d8606b5` with the Quality pass and entry. Verification:
 `checks/sub-ball-exterior-boundary-sum/backup-refresh.log`. Next: branch 9, Pi and the non-wrapper
 part of OrdinalChains.
+
+## Submission 9/10: `pr/sub-accessible-pi` — 2026-12-25T03:07:43Z
+
+Created `pr/sub-accessible-pi` at `5fb5eefa7cb8c93bdfccd2e3c4bc6571b9cba3ed` from upstream
+`42c2323517`, with 566 added lines in Presentable/Pi. This proves componentwise accessibility and
+presentability in small products, binary-product and accessible-functor APIs, and the explicit
+countably infinite counterexample. Wrapper-only OrdinalChains and the anonymous type example were
+excluded. Directly substituting Mathlib's Limits/Pi API failed its same-universe constraints, so the
+necessary independent-universe component API was retained and documented rather than duplicated.
+
+Exact-head checks passed: **2,586-job** warning-fatal build, exact-base lint (**58 declarations/13
+linters/no findings**), native LocalAxioms (**58/0**), source replay, actual long lines and an
+ordinary-import consumer. Q1–Q5 and the entry are committed. Refresh the bundle before branch 10,
+Lifted and RightLifted. Disk is **16 GiB free**. No full verifier, external CI, push or PR is claimed.

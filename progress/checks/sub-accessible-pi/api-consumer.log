@@ -1,0 +1,36 @@
+CategoryTheory.isCardinalAccessibleCategory_pi.{w, v, u, t} {κ : Cardinal.{w}} [Fact κ.IsRegular] {I : Type t}
+  {C : I → Type u} [(i : I) → Category.{v, u} (C i)] (hI : HasCardinalLT I κ)
+  [∀ (i : I), IsCardinalAccessibleCategory (C i) κ] : IsCardinalAccessibleCategory ((i : I) → C i) κ
+CategoryTheory.isCardinalPresentable_pi_iff.{w, v, u, t} {κ : Cardinal.{w}} [Fact κ.IsRegular] {I : Type t}
+  {C : I → Type u} [(i : I) → Category.{v, u} (C i)] (hI : HasCardinalLT I κ)
+  [∀ (i : I), IsCardinalAccessibleCategory (C i) κ] (X : (i : I) → C i) :
+  IsCardinalPresentable X κ ↔ ∀ (i : I), IsCardinalPresentable (X i) κ
+CategoryTheory.isCardinalAccessibleCategory_prod.{w, v₁, v₂, u₁, u₂} {C : Type u₁} [Category.{v₁, u₁} C] {D : Type u₂}
+  [Category.{v₂, u₂} D] (κ : Cardinal.{w}) [Fact κ.IsRegular] (hκ : Cardinal.aleph0 ≤ κ)
+  [IsCardinalAccessibleCategory C κ] [IsCardinalAccessibleCategory D κ] : IsCardinalAccessibleCategory (C × D) κ
+CategoryTheory.isCardinalPresentable_prod_iff.{w, v₁, v₂, u₁, u₂} {C : Type u₁} [Category.{v₁, u₁} C] {D : Type u₂}
+  [Category.{v₂, u₂} D] (κ : Cardinal.{w}) [Fact κ.IsRegular] (hκ : Cardinal.aleph0 ≤ κ)
+  [IsCardinalAccessibleCategory C κ] [IsCardinalAccessibleCategory D κ] (X : C × D) :
+  IsCardinalPresentable X κ ↔ IsCardinalPresentable X.1 κ ∧ IsCardinalPresentable X.2 κ
+CategoryTheory.Functor.isCardinalAccessible_pi.{w, t, v₁, v₂, u₁, u₂} {I : Type t} {C : I → Type u₁} {D : I → Type u₂}
+  [(i : I) → Category.{v₁, u₁} (C i)] [(i : I) → Category.{v₂, u₂} (D i)] (F : (i : I) → C i ⥤ D i) (κ : Cardinal.{w})
+  [Fact κ.IsRegular] [∀ (i : I), HasCardinalFilteredColimits (C i) κ] [∀ (i : I), (F i).IsCardinalAccessible κ] :
+  (Functor.pi F).IsCardinalAccessible κ
+CategoryTheory.Functor.preservesCardinalPresentable_pi'.{w, t, v₁, v₂, u₁, u₂} {I : Type t} {C : I → Type u₂}
+  [(i : I) → Category.{v₂, u₂} (C i)] {A : Type u₁} [Category.{v₁, u₁} A] (F : (i : I) → A ⥤ C i) (κ : Cardinal.{w})
+  [Fact κ.IsRegular] (hI : HasCardinalLT I κ) [∀ (i : I), IsCardinalAccessibleCategory (C i) κ]
+  [∀ (i : I), (F i).PreservesCardinalPresentable κ] : (Functor.pi' F).PreservesCardinalPresentable κ
+CategoryTheory.AlephZeroCounterexample.components_presentable_but_product_not :
+  (∀ (x : ℕ), IsCardinalPresentable PUnit.{1} Cardinal.aleph0) ∧
+    ¬IsCardinalPresentable (fun x => PUnit.{1}) Cardinal.aleph0
+CategoryTheory.Pi.isColimitComponentCocone.{v, u, t, j, j'} {I : Type t} {C : I → Type u}
+  [(i : I) → Category.{v, u} (C i)] {J : Type j} [Category.{j', j} J] {F : J ⥤ ((i : I) → C i)}
+  [∀ (i : I), Limits.HasColimit (F ⋙ Pi.eval C i)] (c : Limits.Cocone F) (hc : Limits.IsColimit c) (i : I) :
+  Limits.IsColimit (Pi.componentCocone c i)
+'CategoryTheory.isCardinalAccessibleCategory_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.isCardinalPresentable_pi_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.isCardinalAccessibleCategory_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.isCardinalPresentable_prod_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.AlephZeroCounterexample.components_presentable_but_product_not' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
