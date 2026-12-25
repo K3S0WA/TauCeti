@@ -7698,3 +7698,14 @@ Examples and anonymous examples. No new file may occur in two branches. Refresh 
 after **every** branch because Claude collects it three times a day. Dependencies importing Quillen
 wait for #63040; those importing SmallObjectArgument wait for #66097. Files assigned to Claude are
 not redone. The #285 exclusions remain unchanged.
+
+## Submission 1/10: `pr/sub-homotopy-colimits` — 2026-12-25T00:49:41Z
+
+Created `pr/sub-homotopy-colimits` at `60f84620bdfbbaa174d26cf09c13c0f827868dea` from upstream
+`42c232351753f8efa24db70069ad189c0c6b22a0`, containing 653 added lines in
+`Localization/HomotopyColimits.lean` and `HomotopyDerivedColimits.lean`. It supplies the actual
+homotopy-colimit/limit definitions and derived-colimit comparison characterization. Exact-head
+checks passed: **1,486-job** warning-fatal build, exact-base lint (**74 declarations/13 linters/no
+findings**), native LocalAxioms (**75/0**), all source replays and actual long lines. Q1–Q5 and the
+submission entry are committed in `SUBMISSIONS.md`; see `checks/sub-homotopy-colimits/QUALITY.md`.
+No full verifier, push or PR was run. Refresh the bundle before branch 2.

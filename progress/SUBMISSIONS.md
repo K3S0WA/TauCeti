@@ -482,3 +482,24 @@ review. No new push, PR, issue or comment was made during this reconciliation.
   verifier was run and no complete-receipt claim is made. This is not external CI or review.
 - **Publication:** preserved on the local branch and in the safety bundle. Not pushed; no PR,
   issue or comment has been opened. The older r2 branch and its full receipt remain unchanged.
+
+
+### `pr/sub-homotopy-colimits`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §3.1.1 and its derived-colimit
+  comparison API.
+- **Upstream base:** `42c232351753f8efa24db70069ad189c0c6b22a0`.
+- **Branch head:** `60f84620bdfbbaa174d26cf09c13c0f827868dea`.
+- **Files / added lines:** `TauCeti/CategoryTheory/Localization/HomotopyColimits.lean` (530) and
+  `TauCeti/CategoryTheory/Localization/HomotopyDerivedColimits.lean` (123); **653 total**.
+- **Description.** Defines homotopy-colimit and homotopy-limit cocones through localization, with
+  canonical comparison isomorphisms, transport, extension and precomposition invariance. Identifies
+  a cocone as a homotopy colimit exactly when derived-colimit comparison is an isomorphism,
+  supplying the actual comparison API used by later model-category arguments.
+- **Three checks on exact head:** changed-module warning-fatal build **1,486 jobs**; exact-base lint
+  **74 declarations/13 environment linters/no findings**; native LocalAxioms **75 declarations/zero
+  violations**. All exact-source warning-fatal replays and actual `long_lines.py` also pass.
+- **Quality pass:** [Q1–Q5](checks/sub-homotopy-colimits/QUALITY.md).
+- **Verification status:** current three-check submission gate satisfied on the exact committed
+  head; no full verifier or full receipt is required and no external CI is claimed. Not pushed and
+  no PR, issue or comment has been opened by this coordinator.

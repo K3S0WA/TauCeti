@@ -1,0 +1,24 @@
+2026-12-25T00:41:22Z
+submission gate 15 GiB start
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-25T00:41:22Z
+changed-module warning-fatal build
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-25T00:41:27Z
+warning-fatal replay TauCeti_CategoryTheory_Localization_HomotopyColimits.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-25T00:41:29Z
+warning-fatal replay TauCeti_CategoryTheory_Localization_HomotopyDerivedColimits.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-25T00:41:30Z
+native LocalAxioms
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-25T00:41:30Z
+exact-base scoped lint
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

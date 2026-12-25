@@ -1,0 +1,7 @@
+2026-12-25T00:47:12Z
+## pr/sub-homotopy-colimits...tauceti/main [ahead 1]
+60f84620bdfbbaa174d26cf09c13c0f827868dea
+fe2b63a4e30335c8c2c6b5b0f3626e4532fddf8595d5fe7d4f62e0a6cf9f4727  ../verify-transfinite-projective/TauCeti/CategoryTheory/Localization/HomotopyColimits.lean
+4631abb7e0245a452b8bf5fad2981ea5508c03fcb0913e2d3ad2f068e14b707c  ../verify-transfinite-projective/TauCeti/CategoryTheory/Localization/HomotopyDerivedColimits.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
