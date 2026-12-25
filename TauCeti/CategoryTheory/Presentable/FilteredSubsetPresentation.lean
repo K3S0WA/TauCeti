@@ -203,7 +203,7 @@ abbrev toBounded (t : J → J) (A : Subtype (ClosedSubset (κ₁ := κ₁) (κ�
   ⟨A.val, A.prop.filtered, A.prop.small⟩
 
 /-- The inclusion of closed subsets into all bounded filtered subsets. -/
-def inclusion (t : J → J) : Subtype (ClosedSubset (κ₁ := κ₁) (κ₂ := κ₂) t) ⥤
+abbrev inclusion (t : J → J) : Subtype (ClosedSubset (κ₁ := κ₁) (κ₂ := κ₂) t) ⥤
     Subtype (Cardinal.SharplyLT.IsCardinalFilteredAndHasCardinalLT κ₁ κ₂ J) where
   obj := toBounded (κ₁ := κ₁) (κ₂ := κ₂) t
   map f := f
@@ -234,7 +234,7 @@ lemma inclusion_final (h : SharplyLT κ₁ κ₂)
     exact ⟨B, 𝟙 B, Subsingleton.elim _ _⟩
 
 /-- The colimit presentation indexed by closed bounded filtered subsets. -/
-noncomputable def closedPresentation (h : SharplyLT κ₁ κ₂)
+noncomputable abbrev closedPresentation (h : SharplyLT κ₁ κ₂)
     [IsCardinalFiltered J κ₂] (t : J → J) :
     ColimitPresentation (Subtype (ClosedSubset (κ₁ := κ₁) (κ₂ := κ₂) t)) X where
   diag := inclusion (κ₁ := κ₁) (κ₂ := κ₂) t ⋙ functor p
