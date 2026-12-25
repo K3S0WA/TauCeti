@@ -7727,3 +7727,12 @@ These modules provide the projective model structures and actual relative-latchi
 characterizations. Exact-head checks passed: **2,218-job** warning-fatal build, exact-base lint
 (**189 declarations/13 linters/no findings**), native LocalAxioms (**189/0**), all source replays
 and actual long lines. Q1–Q5 and the entry are committed. Refresh the bundle before branch 3.
+
+## Backup after submission 2/10 — 2026-12-25T00:59:19Z
+
+Bundle verification passed after `pr/sub-projective-spans`: **19 refs**, **16 prerequisites**, two
+upstream-only positive refs, **6,493,391 bytes**, SHA-256
+`694b5d2cbfb4a0d9023a0f7d3741e6bc5e4d4156b307209424b4fe13bb80a315`. It includes the submission
+head `8eb159db4aa` and `programme` at `dab4ebac66b` with its Quality pass and submission entry.
+Verification: `checks/sub-projective-spans/backup-refresh.log`. Next: branch 3, the six Category/Cat
+presentability files.
