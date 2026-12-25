@@ -588,3 +588,22 @@ review. No new push, PR, issue or comment was made during this reconciliation.
 - **Verification status:** current three-check gate satisfied on the exact committed head; no full
   verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
   or comment has been opened by this coordinator.
+
+
+### `pr/sub-pushout-product`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §1.2.1.
+- **Upstream base:** `42c232351753f8efa24db70069ad189c0c6b22a0`.
+- **Branch head:** `6ef4b41dba01556109369c976c2ff2c37110add8`.
+- **Files / added lines:** `TauCeti/CategoryTheory/LiftingProperties/PushoutProduct.lean`; **241 total**.
+- **Description.** Defines the actual pushout-product morphism property and proves universal lifting
+  equivalence between pushout and pullback corners. It derives the property-level and explicit-corner
+  two-variable closure theorems using only the required corner-existence assumptions.
+- **Three checks on exact head:** changed-module warning-fatal build **1,838 jobs**; exact-base lint
+  **35 declarations/13 environment linters/no findings**; native LocalAxioms **35 declarations/zero
+  violations**. The exact-source warning-fatal replay, actual `long_lines.py`, and an ordinary-import
+  consumer for all three principal results also pass.
+- **Quality pass:** [Q1–Q5](checks/sub-pushout-product/QUALITY.md).
+- **Verification status:** current three-check gate satisfied on the exact committed head; no full
+  verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
+  or comment has been opened by this coordinator.

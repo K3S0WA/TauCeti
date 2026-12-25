@@ -1809,3 +1809,9 @@ Updated: 2026-12-22T09:10:00Z
 318. **The submission 5 full review again ran in the foreground.** It passed after about three minutes,
     but repeated the background-job mistake. Kind: tooling/workflow. Rule: use `background: true` for
     every full review; this was not a mathematical or build failure.
+
+319. **An open-PR query initially left the non-ASCII `ι` unencoded.** GitHub returned HTTP 400, not a
+    search result. Repeating the exact query with percent-encoded UTF-8 returned zero with
+    `incomplete_results=false`, and an independent corner-name query also passed. Kind:
+    tooling/workflow. Rule: percent-encoded exact declaration searches are required for Unicode names;
+    never count a transport-level 400 response as a duplicate check.

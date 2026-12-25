@@ -1,0 +1,30 @@
+CategoryTheory.ParametrizedAdjunction.hasLiftingProperty_corners_iff.{v₁, v₂, v₃, u₁, u₂, u₃} {C₁ : Type u₁}
+  {C₂ : Type u₂} {C₃ : Type u₃} [Category.{v₁, u₁} C₁] [Category.{v₂, u₂} C₂] [Category.{v₃, u₃} C₃] {F : C₁ ⥤ C₂ ⥤ C₃}
+  {G : C₁ᵒᵖ ⥤ C₃ ⥤ C₂} (adj₂ : F ⊣₂ G) {X₁ Y₁ : C₁} {f₁ : X₁ ⟶ Y₁} {X₂ Y₂ : C₂} {f₂ : X₂ ⟶ Y₂} {X₃ Y₃ : C₃}
+  {f₃ : X₃ ⟶ Y₃} (h₁₂ : Nonempty (F.PushoutObjObj f₁ f₂)) (h₁₃ : Nonempty (G.PullbackObjObj f₁ f₃)) :
+  (∀ (sq₁₂ : F.PushoutObjObj f₁ f₂), HasLiftingProperty sq₁₂.ι f₃) ↔
+    ∀ (sq₁₃ : G.PullbackObjObj f₁ f₃), HasLiftingProperty f₂ sq₁₃.π
+CategoryTheory.MorphismProperty.pushoutProduct_le_llp_rlp.{v₁, v₂, v₃, u₁, u₂, u₃} {C₁ : Type u₁} {C₂ : Type u₂}
+  {C₃ : Type u₃} [Category.{v₁, u₁} C₁] [Category.{v₂, u₂} C₂] [Category.{v₃, u₃} C₃] {F : C₁ ⥤ C₂ ⥤ C₃}
+  {G : C₁ᵒᵖ ⥤ C₃ ⥤ C₂} {H : C₂ᵒᵖ ⥤ C₃ ⥤ C₁} (adjG : F ⊣₂ G) (adjH : F.flip ⊣₂ H) (I₁ : MorphismProperty C₁)
+  (I₂ : MorphismProperty C₂) (K : MorphismProperty C₃) (hF : F.ExistsPushoutObjObj I₁ I₂.rlp.llp)
+  (hG : G.ExistsPullbackObjObj I₁ K.rlp) (hH : H.ExistsPullbackObjObj I₂.rlp.llp K.rlp)
+  (h : MorphismProperty.pushoutProduct F I₁ I₂ ≤ K.rlp.llp) :
+  MorphismProperty.pushoutProduct F I₁.rlp.llp I₂.rlp.llp ≤ K.rlp.llp
+CategoryTheory.MorphismProperty.pushoutProduct_ι_mem_llp_rlp.{v₁, v₂, v₃, u₁, u₂, u₃} {C₁ : Type u₁} {C₂ : Type u₂}
+  {C₃ : Type u₃} [Category.{v₁, u₁} C₁] [Category.{v₂, u₂} C₂] [Category.{v₃, u₃} C₃] {F : C₁ ⥤ C₂ ⥤ C₃}
+  {G : C₁ᵒᵖ ⥤ C₃ ⥤ C₂} {H : C₂ᵒᵖ ⥤ C₃ ⥤ C₁} (adjG : F ⊣₂ G) (adjH : F.flip ⊣₂ H) {I₁ : MorphismProperty C₁}
+  {I₂ : MorphismProperty C₂} {K : MorphismProperty C₃} (hF : F.ExistsPushoutObjObj I₁ I₂.rlp.llp)
+  (hG : G.ExistsPullbackObjObj I₁ K.rlp) (hH : H.ExistsPullbackObjObj I₂.rlp.llp K.rlp)
+  (h :
+    ∀ {X₁ Y₁ : C₁} (f₁ : X₁ ⟶ Y₁),
+      I₁ f₁ → ∀ {X₂ Y₂ : C₂} (f₂ : X₂ ⟶ Y₂), I₂ f₂ → ∀ (sq : F.PushoutObjObj f₁ f₂), K.rlp.llp sq.ι)
+  {X₁ Y₁ : C₁} {f₁ : X₁ ⟶ Y₁} (hf₁ : I₁.rlp.llp f₁) {X₂ Y₂ : C₂} {f₂ : X₂ ⟶ Y₂} (hf₂ : I₂.rlp.llp f₂)
+  (sq : F.PushoutObjObj f₁ f₂) : K.rlp.llp sq.ι
+'CategoryTheory.ParametrizedAdjunction.hasLiftingProperty_corners_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.pushoutProduct_le_llp_rlp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.pushoutProduct_ι_mem_llp_rlp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

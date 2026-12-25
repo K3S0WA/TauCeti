@@ -7806,3 +7806,13 @@ two upstream-only positive refs, **6,534,037 bytes**, SHA-256
 `2453ffee9c7` and `programme` at `2d3a217ce7a` with the Quality pass and entry. Verification:
 `checks/sub-model-structure-uniqueness/backup-refresh.log`. Next: branch 6, the concrete
 pushout-product data and two-variable lifting API not supplied by merged TauCeti#66095.
+
+## Submission 6/10: `pr/sub-pushout-product` — 2026-12-25T02:17:39Z
+
+Created `pr/sub-pushout-product` at `6ef4b41dba01556109369c976c2ff2c37110add8` from upstream
+`42c2323517`, with 241 added lines in LiftingProperties/PushoutProduct. This supplies the concrete
+corner data, pushout-product property, universal transposition and two-variable closure results not
+contained in merged TauCeti#66095. Exact-head checks passed: **1,838-job** warning-fatal build,
+exact-base lint (**35 declarations/13 linters/no findings**), native LocalAxioms (**35/0**), source
+replay, actual long lines and an ordinary-import consumer. Q1–Q5 and the entry are committed. Refresh
+the bundle before branch 7. Disk is **16 GiB free**. No full verifier, external CI, push or PR is claimed.

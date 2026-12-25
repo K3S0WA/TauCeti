@@ -1,0 +1,15 @@
+../verify-cat-presentability/TauCeti/CategoryTheory/LiftingProperties/PushoutProduct.lean
+  of: lines 15-19, span 5
+  <anonymous>: lines 20-59, span 40
+  hasLiftingProperty_corners_iff: lines 60-80, span 21
+  ExistsPushoutObjObj: lines 81-87, span 7
+  ExistsPullbackObjObj: lines 88-98, span 11
+  PushoutProductData: lines 99-120, span 22
+  pushoutProduct: lines 121-125, span 5
+  ι_mem_pushoutProduct: lines 126-135, span 10
+  pushoutProduct_le_iff: lines 136-151, span 16
+  pushoutProduct_le_llp_rlp_right: lines 152-176, span 25
+  pushoutProduct_le_llp_rlp_left: lines 177-201, span 25
+  pushoutProduct_le_llp_rlp: lines 202-217, span 16
+  pushoutProduct_ι_mem_llp_rlp: lines 218-241, span 24
+  declarations: 13; maximum span: 40
