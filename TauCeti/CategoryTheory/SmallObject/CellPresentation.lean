@@ -5,7 +5,7 @@ Authors: The Tau Ceti contributors
 -/
 module
 
-public import Mathlib.CategoryTheory.MorphismProperty.TransfiniteComposition
+public import TauCeti.CategoryTheory.MorphismProperty.TransfiniteComposition
 public import Mathlib.CategoryTheory.Presentable.Limits
 public import Mathlib.CategoryTheory.Presentable.Type
 public import Mathlib.Order.Shrink

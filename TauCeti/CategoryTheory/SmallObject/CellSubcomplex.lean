@@ -86,6 +86,47 @@ def total : SubcellDiagram h where
     exact ⟨A, B, p, a, b, hp, sq, by simpa using sq⟩
   isIso_of_not_mem j _ hj := (hj (Set.mem_univ j)).elim
 
+/-- The total subdiagram is a cell presentation of its underlying arrow with an identity
+bottom isomorphism. -/
+def totalCell : (pushouts I).TransfiniteCompositionOfShape J (total (h := h)).arrow where
+  toTransfiniteCompositionOfShape :=
+    { F := h.F
+      isoBot := Iso.refl _
+      incl := h.incl
+      isColimit := h.isColimit
+      fac := Category.id_comp _ }
+  map_mem := h.map_mem
+
+/-- The total subdiagram's underlying arrow is a transfinite composite of pushouts of `I`. -/
+lemma arrow_total_mem : transfiniteCompositions.{w} (pushouts I) (total (h := h)).arrow :=
+  transfiniteCompositionsOfShape_le_transfiniteCompositions _ J _ (totalCell (h := h)).mem
+
+/-- The empty selected-cell subdiagram, constant at the original bottom stage. -/
+@[expose]
+noncomputable def empty : SubcellDiagram h where
+  cells := ∅
+  F := (Functor.const J).obj (h.F.obj ⊥)
+  toOriginal :=
+    { app j := h.F.map (homOfLE bot_le)
+      naturality j k g := by
+        simp only [Functor.const_obj_map, ← h.F.map_comp]
+        exact (Category.id_comp _).trans (congrArg h.F.map (by subsingleton)) }
+  isWellOrderContinuous := ⟨fun m hm ↦ by
+    let _ : Nonempty (Set.Iio m) := hm.nonempty_Iio.coe_sort
+    exact ⟨isColimitConstCocone _ _⟩⟩
+  target := h.F.obj ⊥
+  incl := 𝟙 _
+  isColimit := isColimitConstCocone _ _
+  cellular j _ hj := by simp at hj
+  isIso_of_not_mem _ _ _ := by
+    change IsIso (𝟙 (h.F.obj ⊥))
+    infer_instance
+
+/-- The empty subdiagram's underlying identity is a length-zero cell. -/
+lemma arrow_empty_mem : transfiniteCompositions.{w} (pushouts I) (empty (h := h)).arrow := by
+  dsimp [SubcellDiagram.arrow, empty]
+  exact id_mem_transfiniteCompositions _ _
+
 /-- The total subdiagram recovers the original colimit inclusion at the bottom stage. -/
 lemma arrow_total : (total (h := h)).arrow = h.incl.app ⊥ := by
   dsimp [SubcellDiagram.arrow, total]
