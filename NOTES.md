@@ -2,6 +2,32 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-25: submit the backlog (Luuk's decision; comes before new proofs)
+
+About 70 targets are proved and only one is merged. From now on up to 20 pull requests a day may be opened. Preparing branches comes BEFORE new targets for the coordinator; a proof run may continue beside it if disk allows.
+
+**No full verifier any more.** For a submission branch this is enough: build of the changed modules, lint against the exact base, axiom check, all on the exact head, on an upstream main of the last two days. Record these three results in SUBMISSIONS.md. Tau Ceti's own CI does the full build. This replaces the full-receipt rule and the 75 GB rule for submission branches.
+
+**What a branch is.** `pr/sub-<name>` from newest upstream main, with one roadmap section (or a few that belong together) and every file it needs that is not on upstream main. At most 3000 added lines, new files at most 1250 lines, only `TauCeti/`. Leave out every `*Consumer.lean`, `*Checks.lean` and `Examples/` file and every anonymous `example`. Two branches must not contain the same new file: if two sections share a file, the first branch carries it and the second waits for the merge.
+
+**First batch, in this order** (import only what is upstream, computed from `programme` against main 42c2323517):
+1. `Localization/HomotopyColimits.lean` with `HomotopyDerivedColimits.lean` (MC 3.1.1 and what belongs to it).
+2. `ModelCategory/Projective/{Arrow,Span,Square}.lean` (MC 3.2.1).
+3. `Category/Cat/*` (MC 4.3.1), six files, 1820 lines.
+4. `Endofunctor/Pointed.lean`, `Inserter/Algebra.lean`, `Presentable/{Equifier,AlgebraEquifiers}.lean` (AL 1.2.1, 1.2.2, 5.1.1, 5.1.2).
+5. `Localization.lean` with `ModelStructureUniqueness.lean` (MC 1.1.4, 2.3.2).
+6. `LiftingProperties/PushoutProduct.lean`: only what the merged TauCeti#66095 does not contain.
+7. `Manifold/Morse/Interior.lean` with `Morse/Triad/Existence.lean` (GT1.3.1.02).
+8. The ball exterior files, one branch (GT1.2.01-04), and `BallExteriorBoundarySum.lean` as a second (GT1.2.08).
+9. `Presentable/Pi.lean` (AL 1.1.3), without what Mathlib's `Limits/Pi.lean` has, together with what is not a wrapper in `OrdinalChains.lean`.
+10. `MorphismProperty/{Lifted,RightLifted}.lean` (WFS 4.1.1).
+
+Claude takes these from the backup himself; do not redo them: `HomotopyExtension.lean`, `Inserter/UniversalProperty.lean`, `Inserter/Accessible.lean`, `CoproductSaturation.lean`, `SolutionSetCondition.lean`, `Factorization.lean`, and AL 7.1.3 from your r3 branch.
+
+**What waits, and for what.** Everything that imports `ModelCategory/Quillen.lean` waits for TauCeti#63040. Everything that imports `SmallObjectArgument.lean` waits for TauCeti#66097. When one of these merges, make the next batch at once.
+
+**With each branch** write in SUBMISSIONS.md: head, base, files, added lines, roadmap labels, the three checks, a description in words of two or three sentences, and the Quality pass block Q1-Q5 of `.github/pull_request_template.md`. For Q3: every hypothesis with a counterexample, or "needed to state". Apply review rules 1-24 before listing. Refresh the bundle after EVERY branch, so that Claude can collect it.
+
 ## 2026-12-24 (second note)
 
 1. **Two items of the first note of 2026-12-24 are still open** (17:15): `pr/accessibility-completeness-r3` (item 2)
