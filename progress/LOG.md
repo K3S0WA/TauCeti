@@ -7958,3 +7958,10 @@ allocated worktree heads are actually `abbcda3a66e45db8a7206590767d51e0887ca621`
 was committed before creating the branches. That commit changes only launch documentation, not Lean
 sources. The active run is not being reset or interrupted. `LAUNCH.md` now records the exact allocated
 head. Both members are running with no submissions or reports waiting.
+
+## MC §4.1.1 correction backup — 2026-12-25T03:18:24Z
+
+The corrected launch backup verifies **30 refs**, **16 prerequisites**, two upstream-only positive
+refs, **6,792,051 bytes**, SHA-256 `ae4af64d117fe1f307f9d411ebbd46bc870c470b6887b9f1b6244f4394159660`.
+It includes both allocated proof heads at `abbcda3a66e` and the correction record. Verification:
+`checks/next-mc-4.1.1/backup-refresh-correction.log`. Disk is **16 GiB free**.
