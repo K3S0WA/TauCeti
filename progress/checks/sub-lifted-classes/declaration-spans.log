@@ -1,0 +1,18 @@
+../verify-cat-presentability/TauCeti/CategoryTheory/MorphismProperty/Lifted.lean
+  <anonymous>: lines 17-39, span 23
+  llp_map: lines 40-58, span 19
+  leftLifted: lines 59-64, span 6
+  leftLifted_iff: lines 65-71, span 7
+  leftLifted_llp_rlp: lines 72-84, span 13
+  isWeakFactorizationSystem_leftLifted: lines 85-94, span 10
+  declarations: 6; maximum span: 23
+../verify-cat-presentability/TauCeti/CategoryTheory/MorphismProperty/RightLifted.lean
+  rightLifted: lines 33-37, span 5
+  rightLiftedPair: lines 38-42, span 5
+  mem_rightLifted_iff: lines 43-48, span 6
+  rightLiftedPair_fst: lines 49-54, span 6
+  rightLiftedPair_snd: lines 55-60, span 6
+  rightLifted_llp_rlp_of_adjunction: lines 61-70, span 10
+  rightLifted_llp_rlp: lines 71-77, span 7
+  isWeakFactorizationSystem_rightLifted: lines 78-87, span 10
+  declarations: 8; maximum span: 10

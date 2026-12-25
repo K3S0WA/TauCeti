@@ -689,3 +689,23 @@ review. No new push, PR, issue or comment was made during this reconciliation.
 - **Verification status:** current three-check gate satisfied on the exact committed head; no full
   verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
   or comment has been opened by this coordinator.
+
+
+### `pr/sub-lifted-classes`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §4.1.1.
+- **Upstream base:** `42c232351753f8efa24db70069ad189c0c6b22a0`.
+- **Branch head:** `abc604d4d91b83f64dd52e7fe72711bfee3f1585`.
+- **Files / added lines:** `TauCeti/CategoryTheory/MorphismProperty/Lifted.lean` (94) and
+  `TauCeti/CategoryTheory/MorphismProperty/RightLifted.lean` (87); **181 total**.
+- **Description.** Defines left- and right-lifted morphism classes and proves their lifting-closure
+  identities by adjunction transposition. It constructs weak factorization systems from those exact
+  pairs whenever the required factorization data exists.
+- **Three checks on exact head:** changed-module warning-fatal build **1,842 jobs**; exact-base lint
+  **14 declarations/13 environment linters/no findings**; native LocalAxioms **14 declarations/zero
+  violations**. Both exact-source warning-fatal replays, actual `long_lines.py`, and an ordinary-import
+  consumer for all principal results also pass.
+- **Quality pass:** [Q1–Q5](checks/sub-lifted-classes/QUALITY.md).
+- **Verification status:** current three-check gate satisfied on the exact committed head; no full
+  verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
+  or comment has been opened by this coordinator.

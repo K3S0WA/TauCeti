@@ -1,0 +1,7 @@
+2026-12-25T03:11:51Z
+## pr/sub-lifted-classes...tauceti/main [ahead 1]
+abc604d4d91b83f64dd52e7fe72711bfee3f1585
+b8a1cc7244b82c4b4eb294a72c33aa9c87c3fd7ecac6b22d9ea2b9cec2774146  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/MorphismProperty/Lifted.lean
+2b3aa8c30a7f1c9fd95e38838d22ea2960e2830ceb3a4296a7b611c3ced2b502  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/MorphismProperty/RightLifted.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

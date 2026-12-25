@@ -7917,3 +7917,14 @@ upstream-only positive refs, **6,601,399 bytes**, SHA-256
 `5fb5eefa7cb` and `programme` at `8648f9d4005` with the Quality pass and entry. Verification:
 `checks/sub-accessible-pi/backup-refresh.log`. Next: branch 10, Lifted and RightLifted morphism
 classes.
+
+## Submission 10/10: `pr/sub-lifted-classes` — 2026-12-25T03:14:00Z
+
+Created `pr/sub-lifted-classes` at `abc604d4d91b83f64dd52e7fe72711bfee3f1585` from upstream
+`42c2323517`, with 181 added lines in Lifted and RightLifted. These prove both adjunction-lifting
+identities and construct the lifted weak factorization systems from their exact factorization data.
+Exact-head checks passed: **1,842-job** warning-fatal build, exact-base lint (**14 declarations/13
+linters/no findings**), native LocalAxioms (**14/0**), both source replays, actual long lines and an
+ordinary-import consumer. Q1–Q5 and the entry are committed. This completes the first batch in the
+note's order (including the two independent ball-exterior branches). Refresh the bundle. Disk is
+**16 GiB free**. No full verifier, external CI, push or PR is claimed.
