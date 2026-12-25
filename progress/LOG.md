@@ -8010,3 +8010,11 @@ integrated replay passed the **2,742-job --wfail** build, all three replays, **1
 reports, native LocalAxioms **91/0**, focused isModule, spans and exact-base lint (**91 declarations/
 13 linters/no findings**). Review: `checks/mc-4.1.1-integrated/REVIEW.md`. B remains an accepted
 local alternative and is not integrated or stacked. Next: MC §4.1.2, then §6.1.1 and the dependent rows.
+
+## MC §4.1.1 integrated-result backup — 2026-12-25T04:13:26Z
+
+The integrated-result bundle verifies **30 refs**, **16 prerequisites**, two upstream-only positive
+refs, **6,817,047 bytes**, SHA-256 `e2b26ad81f62d67fe8ea7a07bbaa833c935e120f08baaba6cc0ecb3b083ac6d9`.
+It includes integrated A `b589c2a55af`, accepted B `bcddbcd2c3`, and `programme` at
+`d5dd04ed746` with the integrated review. Verification:
+`checks/mc-4.1.1-integrated/backup-refresh.log`. Disk is **16 GiB free**.
