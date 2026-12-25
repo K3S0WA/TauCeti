@@ -150,7 +150,8 @@ theorem trivialFibrations_pi [∀ i, ModelCategory (C i)] :
 /-- Trivial cofibrations in the componentwise class structure are componentwise trivial
 cofibrations. -/
 theorem trivialCofibrations_pi [∀ i, ModelCategory (C i)] :
-    trivialCofibrations (∀ i, C i) = MorphismProperty.pi (fun i => trivialCofibrations (C i)) := by
+    trivialCofibrations (∀ i, C i) =
+      MorphismProperty.pi (fun i => trivialCofibrations (C i)) := by
   ext X Y f
   exact ⟨fun h i => ⟨h.1 i, h.2 i⟩, fun h => ⟨fun i => (h i).1, fun i => (h i).2⟩⟩
 
@@ -253,7 +254,8 @@ theorem piCofibrationFactorizationData_Z_isAccessible [Small.{w} I]
     [∀ i, ModelCategory (C i)] (h : ∀ i, IsAccessibleModel.{w} (C i)) :
     (piCofibrationFactorizationData h).Z.IsAccessible.{w} := by
   let _ : ∀ i, IsLocallyPresentable.{w} (C i) := fun i => (h i).isLocallyPresentable
-  let _ : ∀ i, ((h i).isAccessibleWFS_cofibrations.functorialFactorizationData).Z.IsAccessible.{w} :=
+  let _ : ∀ i,
+      ((h i).isAccessibleWFS_cofibrations.functorialFactorizationData).Z.IsAccessible.{w} :=
     fun i => (h i).isAccessibleWFS_cofibrations.functorialFactorizationData_Z_isAccessible
   exact piFactorizationData_Z_isAccessible _
 
