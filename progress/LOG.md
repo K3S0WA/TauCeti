@@ -8103,3 +8103,16 @@ members at maximum reasoning, **400 steps each and 720 minutes**. Direction A us
 componentwise class equalities, accessible products and a nonempty Fin 2 Type consumer. Launch:
 `checks/next-mc-6.1.1/LAUNCH.md`. Refresh the safety bundle with both allocated branches.
 Disk is **16 GiB free**. No full verifier, external CI, push, PR, issue or comment is claimed.
+
+## MC §6.1.1 Direction B round-one review — 2026-12-25T06:06:41Z
+
+Direction A ended without submission: arbitrary ModelCategory components provide only ordinary
+factorization, so its product-WFS constructor could not be used without an extra functorial-data
+hypothesis. Its independent Arrow namespace repair is preserved at `edd5e14367a`. Direction B
+submitted `ab04aa34de9025f5790069b315f7c5ee6a2ab456`; the full direct CM1–CM5 construction
+avoids that gap by using component MapFactorizationData. Coordinator replay passed the
+**2,766-job --wfail** build, all three replays, **47** allowlisted public axiom reports, native
+LocalAxioms **95/0**, focused isModule, spans and exact-base lint (**95 declarations/13
+linters/no findings**). Acceptance is pending a mechanical canonical-placement repair for generic
+Pi and MorphismProperty helpers; see `checks/mc-6.1.1-b/ROUND1_REVIEW.md`. The member is
+revising; no full verifier, external CI, push or PR is claimed. Refresh the backup with both heads.

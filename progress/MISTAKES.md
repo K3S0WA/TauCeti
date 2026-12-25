@@ -1862,3 +1862,22 @@ Updated: 2026-12-22T09:10:00Z
     before writing the queue or launch log. It was rerun with a triple-quoted replacement string.
     Kind: tooling/process. Rule: use triple-quoted strings for generated mathematics containing
     Lean declaration apostrophes, and verify the final record rather than assuming a partial write.
+
+328. **The general product-WFS route initially assumed component functorial factorizations.**
+    Arbitrary `ModelCategory` components expose only `HasFactorization`; requiring
+    `FunctorialFactorizationData` would add a forbidden hypothesis. Direction A abandoned that
+    formulation, while B correctly assembled general CM5 from component `MapFactorizationData` and
+    reserved functorial data for the accessible theorem. Kind: hypothesis/false proof idea. Rule 1/9:
+    distinguish ordinary factorization from functorial factorization before choosing a constructor.
+
+329. **The integrated WFS product module had unqualified `Arrow.mk` name collisions at the current
+    base.** Both members reproduced the allocated-source failure; qualifying four uses as
+    `CategoryTheory.Arrow.mk` repaired it without changing mathematics. Kind: Lean formulation/process.
+    Rule 16/11: replay allocated prerequisites at the exact base before downstream proof work and keep
+    namespace repairs minimal and explicit.
+
+330. **The first product-model candidate placed generic limit and morphism-property APIs in a
+    model-specific module.** Coordinator review found the placement issue after the mathematical and
+    build checks passed; the declarations are being moved beside their canonical Pi and MorphismProperty
+    counterparts, with no aliases. Kind: API/placement. Rule 10/4: reusable generic constructions belong
+    in their canonical namespaces and modules even when a model-specific proof exposes them.
