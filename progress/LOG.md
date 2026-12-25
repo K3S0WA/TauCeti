@@ -7976,3 +7976,10 @@ three replays, **16** allowlisted axiom reports, native LocalAxioms **91/0**, fo
 conservative spans and exact-base lint (**91 declarations/13 linters/no findings**). Review:
 `checks/mc-4.1.1-a/REVIEW.md`. Direction B remains active; no integration or submission is selected.
 No full verifier, external CI, push or PR is claimed. Refresh the backup.
+
+## MC §4.1.1 A-result backup — 2026-12-25T03:56:07Z
+
+The A-result bundle verifies **30 refs**, **16 prerequisites**, two upstream-only positive refs,
+**6,803,836 bytes**, SHA-256 `8c75d082f892e4fa67793aca94bde38b9d8c4c4db5a26625b7fcf3dd5bd1bffc`.
+It includes accepted A `e6186e0453` and `programme` at `3cfe0962af3` with the acceptance review.
+Verification: `checks/mc-4.1.1-a/backup-refresh.log`. Direction B remains active; disk is **16 GiB free**.
