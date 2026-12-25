@@ -8202,3 +8202,13 @@ failure log are in `checks/mc-4.2.3-p1-checkpoint/`. The requested next step was
 cell concatenation, but B's model budget is spent, so it cannot continue. A remains active with
 `cf2208cae1cf` right-lifting refinement plus its earlier P2/filtered-closure results. Refresh the
 backup. No acceptance, full verifier, external CI, push or PR is claimed.
+
+## MC §4.2.3 P1a concatenation launched — 2026-12-25T08:18:12Z
+
+After B's budget ended, started one-member Ultramath `smy2pwuf2` for the independent generic
+cell-concatenation prerequisite, with the same Kimi model, maximum reasoning, **400 steps and 720
+minutes**. Exact base is the preserved P1 head `1b0af99301ec2232b619b69d4d47b75d8e37aa70`;
+branch `al/cell-concatenation`. Success requires explicit well-ordered concatenation,
+transfinite-composition idempotence and actual selected-cell membership, not another nested-class
+or full-model packaging result. Launch: `checks/mc-4.2.3-p1-checkpoint/CONCATENATION_LAUNCH.md`.
+A continues in `smy2m99m1`. Disk is **17 GiB free**. Refresh the backup with the new branch.
