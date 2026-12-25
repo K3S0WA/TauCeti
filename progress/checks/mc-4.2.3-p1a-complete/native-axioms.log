@@ -1,0 +1,5 @@
+local-axioms: TauCeti.CategoryTheory.SmallObject.CellSubcomplex.Flattening: checked 2 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.TransfiniteComposition.Continuity: checked 45 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.SmallObject.CellSubcomplex: checked 50 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.TransfiniteComposition.Flattening: checked 77 compiled declaration(s)
+local-axioms: checked 4 changed module(s), 174 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

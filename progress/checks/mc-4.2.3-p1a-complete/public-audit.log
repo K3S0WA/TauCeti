@@ -1,0 +1,41 @@
+@TransfiniteCompositionOfShape.Concatenation.mem_transfiniteCompositions_of_iterated : ∀ {C : Type u_3}
+  [inst : Category.{u_2, u_3} C] {J : Type u_1} [inst_1 : LinearOrder J] [inst_2 : SuccOrder J] [inst_3 : OrderBot J]
+  [inst_4 : WellFoundedLT J] {X Y : C} {f : X ⟶ Y} (P : MorphismProperty C) [P.RespectsIso]
+  (H : (transfiniteCompositions.{u_1, u_2, u_3} P).TransfiniteCompositionOfShape J f),
+  transfiniteCompositions.{u_1, u_2, u_3} P f
+@TransfiniteCompositionOfShape.Concatenation.transfiniteCompositions_idem : ∀ {C : Type u_3}
+  [inst : Category.{u_2, u_3} C] (P : MorphismProperty C) [P.RespectsIso],
+  transfiniteCompositions.{u_1, u_2, u_3} (transfiniteCompositions.{u_1, u_2, u_3} P) =
+    transfiniteCompositions.{u_1, u_2, u_3} P
+@TransfiniteCompositionOfShape.SubcellDiagram.arrow_mem : ∀ {C : Type u_3} [inst : Category.{u_2, u_3} C]
+  {I : MorphismProperty C} {J : Type u_1} [inst_1 : LinearOrder J] [inst_2 : SuccOrder J] [inst_3 : OrderBot J]
+  [inst_4 : WellFoundedLT J] {X Y : C} {f : X ⟶ Y} {h : I.pushouts.TransfiniteCompositionOfShape J f}
+  (d : h.SubcellDiagram), transfiniteCompositions.{u_1, u_2, u_3} I.pushouts d.arrow
+TransfiniteCompositionOfShape.CellPresentationType.total_typeGenerator_flatteningConsumer : transfiniteCompositions.{u_1,
+    u_1, u_1 + 1}
+  TransfiniteCompositionOfShape.CellPresentationType.typeGenerator.pushouts
+  TransfiniteCompositionOfShape.SubcellDiagram.total.arrow
+TransfiniteCompositionOfShape.CellPresentationType.total_typeGenerator_selectedCellConsumer : transfiniteCompositions.{u_1,
+    u_1, u_1 + 1}
+  TransfiniteCompositionOfShape.CellPresentationType.typeGenerator.pushouts
+  TransfiniteCompositionOfShape.SubcellDiagram.total.arrow
+TransfiniteCompositionOfShape.CellPresentationType.typeGeneratorArrowCell : TransfiniteCompositionOfShape.CellPresentationType.typeGenerator.pushouts.TransfiniteCompositionOfShape
+  (Shrink.{u_1, 0} (Fin 2)) TransfiniteCompositionOfShape.CellPresentationType.typeGeneratorArrow
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.Concatenation.mem_transfiniteCompositions_of_iterated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.Concatenation.transfiniteCompositions_idem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.arrow_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.CellPresentationType.total_typeGenerator_flatteningConsumer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.CellPresentationType.total_typeGenerator_selectedCellConsumer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.CellPresentationType.typeGeneratorArrowCell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

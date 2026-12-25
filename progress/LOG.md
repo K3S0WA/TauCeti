@@ -8311,3 +8311,13 @@ minutes**, on `pr/cardinal-hom-bound-le` at `9dff0d6ae301`. This is explicitly n
 corollary refuted by the accepted counterexample. Success also requires using the estimate in the
 right-lifting assembly; essential smallness alone is insufficient. Launch:
 `checks/mc-4.2.3-hom-counterexample/NONSTRICT_LAUNCH.md`. Refresh the backup.
+
+## P1a generic concatenation accepted — 2026-12-25T20:03:58Z
+
+Accepted `48d011f4c32854723dddfe3b00eebc538675e656` as the completed generic cell-concatenation
+and selected-cell result; `smy3any9l` ended solved. Essential-stage pruning, prefix finality,
+bounded/unbounded flattening and trailing isomorphisms prove idempotence under RespectsIso and
+actual selected-cell membership. Independent replay passed the 2,652-job six-module build, all
+four replays, native **174/0**, six standard-only axiom reports, isModule **4/4**, spans and
+exact-base lint. Review: `checks/mc-4.2.3-p1a-complete/REVIEW.md`. This is not Corollary 8.7.7 or
+the full PGM theorem. Refresh the backup, then integrate. Non-strict hom estimation remains active.
