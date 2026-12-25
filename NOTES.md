@@ -2,6 +2,39 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-25 (second note): review rules 25-34, from the first reviews of seven pull requests
+
+Add these to RULES.md and apply them to every submission branch not yet listed. Do not change the eleven branches
+already listed.
+
+- 25: before writing a proof step, search the files you import for it. Both proofs of #69361 repeated Mathlib's
+  `map_surjective_of_isLocalization`; #69363 repeated an instance of `Limits/Preserves/Shapes/Preorder.lean`.
+- 26: no second public name for something that exists, such as `toPair` for the forward map of an equivalence, or a
+  second `Reflective` structure on a functor that has one. A construction used in one proof stays inside that proof.
+- 27: if a lemma generalizes one on main, move the general lemma to the earlier file and derive the old one from it.
+- 28: assume what the proof uses: coproducts of one shape, not of all shapes. State the version for one shape publicly
+  and derive the general one.
+- 29: a universal property of a category is an equivalence of categories, not only a bijection on objects.
+- 30: a general lemma goes to the file of its subject, also when it is private or used once.
+- 31: a module docstring states the results with ALL hypotheses and what they are for; an outline of the proof is a
+  comment. A docstring says what an object is or what a functor does, not how it is proved.
+- 32: `@[expose]` only where a statement needs the body. Other definitions get lemmas for their components, by `(rfl)`.
+- 33: projection lemmas come before the constructions that use them. A definitional unfolding is stated once, as a
+  lemma or a named isomorphism, or has a comment saying why `simp` or `rw` cannot reach the goal. Two branches with the
+  same argument become one lemma.
+- 34: Q3 covers private lemmas and hypotheses such as `hf : forall i, K (f i)`. If one hypothesis has neither a
+  counterexample nor a reason, the line begins with `declined` and names it. "Needed to state" is only for data in the
+  statement.
+
+Also from 24 December (not written here before): credit the Mathlib file a proof is modelled on; no instance that
+instance search already finds; repeated blocks in dual instances become one lemma.
+
+Two things seen in listed branches, to repair only when a review asks: `Cardinal.aleph0 <= k` beside
+`[Fact k.IsRegular]` in `Presentable/Pi.lean` follows from regularity; `_hX` in `BallExteriorBoundarySum.lean` is unused.
+
+`Adjunction.isLeftQuillen` no longer exists in #63040: use `IsQuillen.isLeftQuillen adj`. `pr/sub-pushout-product` is not
+submitted: WFS 1.2.1 is covered by the merged TauCeti#66095.
+
 ## 2026-12-25: submit the backlog (Luuk's decision; comes before new proofs)
 
 About 70 targets are proved and only one is merged. From now on up to 20 pull requests a day may be opened. Preparing branches comes BEFORE new targets for the coordinator; a proof run may continue beside it if disk allows.
