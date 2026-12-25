@@ -7,6 +7,7 @@ module
 
 public import Mathlib.CategoryTheory.MorphismProperty.TransfiniteComposition
 public import Mathlib.Order.Shrink
+public import Mathlib.CategoryTheory.Comma.Arrow
 
 /-!
 # Elementary facts about transfinite compositions
@@ -30,5 +31,19 @@ lemma id_mem_transfiniteCompositions (P : MorphismProperty C) (X : C) :
   exact transfiniteCompositionsOfShape_le_transfiniteCompositions P (Shrink.{w} (Fin 1)) _
     ((TransfiniteCompositionOfShape.id P X).ofOrderIso
       (orderIsoShrink.{w} (Fin 1)).symm).mem
+
+/-- Any isomorphism is a cell presentation of length zero. -/
+noncomputable def ofIsIso (P : MorphismProperty C) {X Y : C} (f : X ⟶ Y) [IsIso f] :
+    P.TransfiniteCompositionOfShape (Shrink.{w} (Fin 1)) f :=
+  ((TransfiniteCompositionOfShape.id P X).ofOrderIso
+    (orderIsoShrink.{w} (Fin 1)).symm).ofArrowIso
+      (CategoryTheory.Arrow.isoMk' (𝟙 X) f (Iso.refl X) (asIso f))
+
+/-- Every isomorphism is a transfinite composite of arrows in any class. -/
+lemma isomorphisms_le_transfiniteCompositions (P : MorphismProperty C) :
+    isomorphisms C ≤ transfiniteCompositions.{w} P := by
+  intro X Y f hf
+  let _ : IsIso f := hf
+  exact transfiniteCompositionsOfShape_le_transfiniteCompositions P _ _ (ofIsIso P f).mem
 
 end CategoryTheory.MorphismProperty
