@@ -7816,3 +7816,12 @@ contained in merged TauCeti#66095. Exact-head checks passed: **1,838-job** warni
 exact-base lint (**35 declarations/13 linters/no findings**), native LocalAxioms (**35/0**), source
 replay, actual long lines and an ordinary-import consumer. Q1–Q5 and the entry are committed. Refresh
 the bundle before branch 7. Disk is **16 GiB free**. No full verifier, external CI, push or PR is claimed.
+
+## Backup after submission 6/10 — 2026-12-25T02:17:49Z
+
+Bundle verification passed after `pr/sub-pushout-product`: **23 refs**, **16 prerequisites**, two
+upstream-only positive refs, **6,541,336 bytes**, SHA-256
+`a53f1c5fd471c71b197f8ac5b7efd46e300185b352c81fa37cbab6f87a90e5ff`. It includes head
+`6ef4b41dba0` and `programme` at `a7f5ca6eb9e` with the Quality pass and entry. Verification:
+`checks/sub-pushout-product/backup-refresh.log`. Next: branch 7, Morse interior approximation and
+excellent functions on compact triads, with the permanent #285 collar/gluing exclusion unchanged.
