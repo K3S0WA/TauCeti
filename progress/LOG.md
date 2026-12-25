@@ -7937,3 +7937,16 @@ upstream-only positive refs, **6,787,656 bytes**, SHA-256
 `abc604d4d91` and `programme` at `024f30f90bf` with the Quality pass and entry. Verification:
 `checks/sub-lifted-classes/backup-refresh.log`. The first ordered submission batch and both
 ball-exterior branches are now recorded and preserved.
+
+## MC §4.1.1 launched after the submission batch — 2026-12-25T03:16:23Z
+
+Ultramath `smy2f51ik` started from `d3097d08ba46556709a7edbd19ba0612627d4c0b` with two
+`moonshotai/kimi-k3.1-pro` members at maximum reasoning, **400 steps each and 720 minutes**.
+Direction A uses `pr/accessible-model` for the direct class formulation; Direction B uses
+`al/accessible-model` for named generation/combinatorial data and its API. Both require the exact
+canonical IsAccessibleModel, both WFS accessibility conclusions, small-set data and an ordinary-import
+empty-generator Type witness. Fresh exact-target PR searches returned zero; #7256 covers the target.
+The launch bundle verifies **30 refs**, **16 prerequisites**, two upstream-only positive refs,
+**6,791,001 bytes**, SHA-256 `370161ad41bbdffa748f9c0de8577545885e822a93bef5ff3d7d2412bb4e9cac`.
+Verification: `checks/next-mc-4.1.1/backup-refresh.log`. Disk is **16 GiB free**. No full verifier,
+external CI, push, PR, issue or comment is claimed.
