@@ -1961,3 +1961,16 @@ Updated: 2026-12-22T09:10:00Z
     stopped immediately with no accepted work, then restarted as `smy3igo8d` with explicit limits.
     Kind: process/configuration. Rule 16: always pass `members`, `member_steps` and `minutes`, and
     inspect the returned run before announcing or using it.
+
+343. **Strict union needs one shared selected member, not independent choices.** The staged-union
+    attempt used `Classical.choose` for the union's selected cell but the caller's member for
+    `toUnion`, leaving cell-set and attachment-witness types misaligned. It was removed rather than
+    hidden. Kind: definition/Lean formulation. Rule 3/4/15: make the selected member explicit shared
+    data before proving attachment compatibility; elaboration success of nearby strict APIs does not
+    close this coherence gap.
+
+344. **Direct base extension failed before the filteredness theorem.** The Under.pushout attempt
+    left projection/naturality and colimit-cocone elaboration failures, not a mathematical
+    counterexample. The unfinished constructor was removed and its exact failures preserved. Kind:
+    Lean formulation/process. Rule 3/18/19: do not use an unfinished base-extension subdiagram as
+    evidence for filtered small-subcomplex presentation.

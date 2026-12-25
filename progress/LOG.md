@@ -8388,3 +8388,14 @@ Ultramath `smy3igo8d`: two Kimi members, maximum reasoning, **400 steps each and
 Direction A follows Simpson's induction; B uses bounded-family/finality. Exact base
 `b25e835fdbc46b6a629f9bb8b8de08bf6a09becc`. Launch:
 `checks/mc-4.2.3-p1b-integrated/P1C_LAUNCH.md`. Refresh the backup.
+
+## P1c checkpoint review — 2026-12-25T23:34:24Z
+
+Direction B's `1a47ab1604e66a715682a16af34a42c25e804133` is a substantial short/strict
+prerequisite checkpoint, not Corollary 8.7.7. It lacks terminal-cell stabilization, bounded/cofinal
+limits and the filtered exhaustive family; strict staged union also has a selected-member coherence
+gap. The 2,672-job build, all replays, native **527/0** and scoped lint pass. Direction A's
+`cbf925d77ff` base-extension attempt failed at Under.pushout projection/naturality and colimit
+elaboration. Both reports are preserved in `checks/mc-4.2.3-p1c-checkpoint/`. B continues toward
+coherent strict union/filteredness; A has abandoned its direction. Refresh the backup. No
+acceptance, full verifier, external CI, push or PR is claimed.
