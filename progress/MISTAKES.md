@@ -1955,3 +1955,9 @@ Updated: 2026-12-22T09:10:00Z
     those generic files and replaying all seven modules, not by importing a conditional Smith model.
     Kind: process/integration. Rule 16/17: integrate the import closure needed by the accepted
     theorem, and rerun native counts and lint against the enlarged exact-base diff.
+
+342. **The first P1c start omitted the explicit member limits.** The tool returned eight members,
+    100 steps and 360 minutes, not the programme's two members, 400 steps and 720 minutes. It was
+    stopped immediately with no accepted work, then restarted as `smy3igo8d` with explicit limits.
+    Kind: process/configuration. Rule 16: always pass `members`, `member_steps` and `minutes`, and
+    inspect the returned run before announcing or using it.

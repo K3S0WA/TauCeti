@@ -8380,3 +8380,11 @@ All four source hashes match the accepted head. Integrated replay passed the 2,6
 four replays, native **249/0**, 15 standard-only axiom reports, isModule **4/4**, spans and
 exact-base lint. Review: `checks/mc-4.2.3-p1b-integrated/REVIEW.md`. Next: filtered
 small-subcomplex presentation and final Smith assembly. Refresh the backup.
+
+## P1c filtered presentation launched — 2026-12-25T21:37:35Z
+
+Stopped accidental default-size `smy3ifscl` with no accepted work, then started corrected
+Ultramath `smy3igo8d`: two Kimi members, maximum reasoning, **400 steps each and 720 minutes**.
+Direction A follows Simpson's induction; B uses bounded-family/finality. Exact base
+`b25e835fdbc46b6a629f9bb8b8de08bf6a09becc`. Launch:
+`checks/mc-4.2.3-p1b-integrated/P1C_LAUNCH.md`. Refresh the backup.
