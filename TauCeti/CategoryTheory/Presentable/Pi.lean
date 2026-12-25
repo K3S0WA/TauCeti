@@ -5,6 +5,7 @@ Authors: The Tau Ceti contributors
 -/
 module
 
+public import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
 public import Mathlib.CategoryTheory.Presentable.Adjunction
 public import Mathlib.CategoryTheory.Presentable.Dense
 public import Mathlib.CategoryTheory.Presentable.PreservesCardinalPresentable
@@ -31,6 +32,55 @@ namespace Pi
 
 variable {I : Type t} {C : I → Type u} [∀ i, Category.{v} (C i)]
 variable {J : Type j} [Category.{j'} J] {F : J ⥤ ∀ i, C i}
+
+/-- The component of a cone in a product category. -/
+@[expose]
+def componentCone (c : Cone F) (i : I) : Cone (F ⋙ Pi.eval C i) where
+  pt := c.pt i
+  π :=
+    { app := fun j => c.π.app j i
+      naturality := fun _ _ f => congr($(c.π.naturality f) i) }
+
+@[simp]
+lemma componentCone_pt (c : Cone F) (i : I) : (componentCone c i).pt = c.pt i := rfl
+
+@[simp]
+lemma componentCone_π_app (c : Cone F) (i : I) (j : J) :
+    (componentCone c i).π.app j = c.π.app j i := rfl
+
+/-- Assemble componentwise cones into a cone in a product category. -/
+@[expose]
+def coneOfComponents (c : ∀ i, Cone (F ⋙ Pi.eval C i)) : Cone F where
+  pt i := (c i).pt
+  π :=
+    { app := fun j i => (c i).π.app j
+      naturality := fun j j' f => by
+        funext i
+        exact (c i).π.naturality f }
+
+@[simp]
+lemma coneOfComponents_pt (c : ∀ i, Cone (F ⋙ Pi.eval C i)) (i : I) :
+    (coneOfComponents c).pt i = (c i).pt := rfl
+
+@[simp]
+lemma coneOfComponents_π_app (c : ∀ i, Cone (F ⋙ Pi.eval C i)) (j : J) (i : I) :
+    (coneOfComponents c).π.app j i = (c i).π.app j := rfl
+
+/-- A product of componentwise limit cones is a limit cone. -/
+def isLimitConeOfComponents {c : ∀ i, Cone (F ⋙ Pi.eval C i)}
+    (hc : ∀ i, IsLimit (c i)) : IsLimit (coneOfComponents c) where
+  lift s i := (hc i).lift (componentCone s i)
+  fac s j := by funext i; exact (hc i).fac (componentCone s i) j
+  uniq s m hm := by
+    funext i
+    exact (hc i).uniq (componentCone s i) (m i) fun j => congr($(hm j) i)
+
+/-- Limits in product categories may be computed componentwise, without identifying the index,
+diagram and morphism universes as in the more restrictive Mathlib convenience theorem. -/
+theorem hasLimitOfHasLimitCompEval [∀ i, HasLimit (F ⋙ Pi.eval C i)] : HasLimit F :=
+  HasLimit.mk
+    { cone := coneOfComponents fun _ => limit.cone _
+      isLimit := isLimitConeOfComponents fun _ => limit.isLimit _ }
 
 /-- The component of a cocone in a product category. -/
 @[expose] def componentCocone (c : Cocone F) (i : I) : Cocone (F ⋙ Pi.eval C i) where
@@ -85,6 +135,20 @@ theorem hasColimitOfHasColimitCompEval [∀ i, HasColimit (F ⋙ Pi.eval C i)] :
   HasColimit.mk
     { cocone := coconeOfComponents fun _ => colimit.cocone _
       isColimit := isColimitCoconeOfComponents fun _ => colimit.isColimit _ }
+
+/-- Finite limits in a product are computed componentwise. -/
+lemma hasFiniteLimits_pi [∀ i, HasFiniteLimits (C i)] :
+    HasFiniteLimits (∀ i, C i) where
+  out J _ _ := ⟨fun _F =>
+    let _ : ∀ i, HasLimitsOfShape J (C i) := fun _ => inferInstance
+    hasLimitOfHasLimitCompEval⟩
+
+/-- Finite colimits in a product are computed componentwise. -/
+lemma hasFiniteColimits_pi [∀ i, HasFiniteColimits (C i)] :
+    HasFiniteColimits (∀ i, C i) where
+  out J _ _ := ⟨fun _F =>
+    let _ : ∀ i, HasColimitsOfShape J (C i) := fun _ => inferInstance
+    Pi.hasColimitOfHasColimitCompEval⟩
 
 /-- The product of componentwise object properties, represented by their product of
 representatives. -/

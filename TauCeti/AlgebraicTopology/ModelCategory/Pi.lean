@@ -46,115 +46,6 @@ instance piCategoryWithWeakEquivalences [∀ i, ModelCategory (C i)] :
     CategoryWithWeakEquivalences (∀ i, C i) where
   weakEquivalences := MorphismProperty.pi (fun i => weakEquivalences (C i))
 
-/-- Two-out-of-three holds componentwise in a product category. -/
-lemma hasTwoOutOfThreeProperty_pi {W : ∀ i, MorphismProperty (C i)}
-    [∀ i, (W i).HasTwoOutOfThreeProperty] :
-    (MorphismProperty.pi W).HasTwoOutOfThreeProperty where
-  comp_mem _ _ hf hg i := (W i).comp_mem _ _ (hf i) (hg i)
-  of_postcomp _ _ hg hfg i := (W i).of_postcomp _ _ (hg i) (hfg i)
-  of_precomp _ _ hf hfg i := (W i).of_precomp _ _ (hf i) (hfg i)
-
-/-- Retract stability holds componentwise in a product category. -/
-lemma isStableUnderRetracts_pi {W : ∀ i, MorphismProperty (C i)}
-    [∀ i, (W i).IsStableUnderRetracts] :
-    (MorphismProperty.pi W).IsStableUnderRetracts where
-  of_retract h hg i := MorphismProperty.of_retract (h.map (Pi.eval C i)) (hg i)
-
-/-- Componentwise lifting properties assemble into a lifting property in a product. -/
-lemma hasLiftingProperty_pi {A B X Y : ∀ i, C i}
-    (i : A ⟶ B) (p : X ⟶ Y) (h : ∀ j, HasLiftingProperty (i j) (p j)) :
-    HasLiftingProperty i p where
-  sq_hasLift {f g} sq := by
-    let _ := h
-    let sq' (j : I) : CommSq (f j) (i j) (p j) (g j) := ⟨congrFun sq.w j⟩
-    exact CommSq.HasLift.mk'
-      { l := fun j => (sq' j).lift
-        fac_left := by funext j; exact (sq' j).fac_left
-        fac_right := by funext j; exact (sq' j).fac_right }
-
-/-- Componentwise factorization data give factorizations in a product category. -/
-lemma hasFactorization_pi {L R : ∀ i, MorphismProperty (C i)}
-    (F : ∀ i, FactorizationData (L i) (R i)) :
-    HasFactorization (MorphismProperty.pi L) (MorphismProperty.pi R) where
-  nonempty_mapFactorizationData f := ⟨
-    { Z := fun i => (F i (f i)).Z
-      i := fun i => (F i (f i)).i
-      p := fun i => (F i (f i)).p
-      fac := by funext i; exact (F i (f i)).fac
-      hi := fun i => (F i (f i)).hi
-      hp := fun i => (F i (f i)).hp }⟩
-
-section
-
-universe j j'
-
-variable {J : Type j} [Category.{j'} J] {F : J ⥤ ∀ i, C i}
-
-/-- The component of a cone in a product category. -/
-@[expose]
-def componentCone (c : Cone F) (i : I) : Cone (F ⋙ Pi.eval C i) where
-  pt := c.pt i
-  π :=
-    { app := fun j => c.π.app j i
-      naturality := fun _ _ f => congr($(c.π.naturality f) i) }
-
-@[simp]
-lemma componentCone_pt (c : Cone F) (i : I) : (componentCone c i).pt = c.pt i := rfl
-
-@[simp]
-lemma componentCone_π_app (c : Cone F) (i : I) (j : J) :
-    (componentCone c i).π.app j = c.π.app j i := rfl
-
-/-- Assemble componentwise cones into a cone in a product category. -/
-@[expose]
-def coneOfComponents (c : ∀ i, Cone (F ⋙ Pi.eval C i)) : Cone F where
-  pt i := (c i).pt
-  π :=
-    { app := fun j i => (c i).π.app j
-      naturality := fun j j' f => by
-        funext i
-        exact (c i).π.naturality f }
-
-@[simp]
-lemma coneOfComponents_pt (c : ∀ i, Cone (F ⋙ Pi.eval C i)) (i : I) :
-    (coneOfComponents c).pt i = (c i).pt := rfl
-
-@[simp]
-lemma coneOfComponents_π_app (c : ∀ i, Cone (F ⋙ Pi.eval C i)) (j : J) (i : I) :
-    (coneOfComponents c).π.app j i = (c i).π.app j := rfl
-
-/-- A product of componentwise limit cones is a limit cone. -/
-def isLimitConeOfComponents {c : ∀ i, Cone (F ⋙ Pi.eval C i)}
-    (hc : ∀ i, IsLimit (c i)) : IsLimit (coneOfComponents c) where
-  lift s i := (hc i).lift (componentCone s i)
-  fac s j := by funext i; exact (hc i).fac (componentCone s i) j
-  uniq s m hm := by
-    funext i
-    exact (hc i).uniq (componentCone s i) (m i) fun j => congr($(hm j) i)
-
-/-- Limits in product categories may be computed componentwise, without identifying the index,
-diagram and morphism universes as in the more restrictive Mathlib convenience theorem. -/
-theorem hasLimitOfHasLimitCompEval [∀ i, HasLimit (F ⋙ Pi.eval C i)] : HasLimit F :=
-  HasLimit.mk
-    { cone := coneOfComponents fun _ => limit.cone _
-      isLimit := isLimitConeOfComponents fun _ => limit.isLimit _ }
-
-end
-
-/-- Finite limits in a product are computed componentwise. -/
-lemma hasFiniteLimits_pi [∀ i, HasFiniteLimits (C i)] :
-    HasFiniteLimits (∀ i, C i) where
-  out J _ _ := ⟨fun _F =>
-    let _ : ∀ i, HasLimitsOfShape J (C i) := fun _ => inferInstance
-    hasLimitOfHasLimitCompEval⟩
-
-/-- Finite colimits in a product are computed componentwise. -/
-lemma hasFiniteColimits_pi [∀ i, HasFiniteColimits (C i)] :
-    HasFiniteColimits (∀ i, C i) where
-  out J _ _ := ⟨fun _F =>
-    let _ : ∀ i, HasColimitsOfShape J (C i) := fun _ => inferInstance
-    Pi.hasColimitOfHasColimitCompEval⟩
-
 /-- Trivial fibrations in the componentwise class structure are componentwise trivial
 fibrations. -/
 theorem trivialFibrations_pi [∀ i, ModelCategory (C i)] :
@@ -176,8 +67,8 @@ def piModelCategory [∀ i, ModelCategory (C i)] : ModelCategory (∀ i, C i) wh
   categoryWithFibrations := piCategoryWithFibrations
   categoryWithCofibrations := piCategoryWithCofibrations
   categoryWithWeakEquivalences := piCategoryWithWeakEquivalences
-  cm1a := hasFiniteLimits_pi
-  cm1b := hasFiniteColimits_pi
+  cm1a := Pi.hasFiniteLimits_pi
+  cm1b := Pi.hasFiniteColimits_pi
   cm2 := hasTwoOutOfThreeProperty_pi
   cm3a := isStableUnderRetracts_pi
   cm3b := isStableUnderRetracts_pi
