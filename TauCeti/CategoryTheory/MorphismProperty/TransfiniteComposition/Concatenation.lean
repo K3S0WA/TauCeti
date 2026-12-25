@@ -69,7 +69,7 @@ variable (c : ∀ j, CategoryTheory.TransfiniteCompositionOfShape (K j)
   (H.F.map (homOfLE (Order.le_succ j))))
 
 /-- The object of the raw concatenated diagram at an inner stage. -/
-@[expose]
+@[expose, implicit_reducible]
 def obj : RawIndex K → C
   | ⟨j, k⟩ => (c j).F.obj k
 
@@ -99,7 +99,6 @@ lemma map_same {i : J} {k l : K i} (φ : (⟨i, k⟩ : RawIndex K) ⟶ ⟨i, l�
       · exact (lt_irrefl _ h).elim
       · exact h : k ≤ l)) := by
   simp [map]
-  congr 1
 
 /-- Across two blocks, concatenation passes through the outer diagram and the target bottom
 isomorphism of the second block. -/
@@ -108,10 +107,9 @@ lemma map_of_lt {i j : J} (hij : i < j) {k : K i} {l : K j}
     map H K c φ = (c i).incl.app k ≫ H.F.map (homOfLE (Order.succ_le_of_lt hij)) ≫
       (c j).isoBot.inv ≫ (c j).F.map (homOfLE bot_le) := by
   simp [map, ne_of_lt hij]
-  congr 1
 
 /-- The raw concatenated functor on the full lexicographic index. -/
-@[expose]
+@[expose, implicit_reducible]
 def functor : RawIndex K ⥤ C where
   obj := obj H K c
   map := map H K c
@@ -181,6 +179,102 @@ lemma fac : (isoBot H K c).inv ≫ (incl H K c).app ⊥ = f := by
   rw [(c ⊥).fac]
   rw [H.incl.naturality]
   simp
+
+
+/-- The outer successor functor used to assemble the inner colimits. -/
+@[implicit_reducible]
+def successorFunctor : J ⥤ J := Order.succ_mono.functor
+
+/-- The successor functor on a well-order is final. -/
+instance successorFunctor_final : (successorFunctor (J := J)).Final := by
+  change (Order.succ_mono.functor).Final
+  rw [Monotone.final_functor_iff Order.succ_mono]
+  exact fun j ↦ ⟨j, Order.le_succ j⟩
+
+/-- The successor-reindexed outer cocone is a colimit cocone. -/
+@[implicit_reducible]
+def outerIsColimit : IsColimit (Cocone.mk Y
+    (Functor.whiskerLeft (successorFunctor (J := J)) H.incl)) :=
+  (Functor.Final.isColimitWhiskerEquiv (successorFunctor (J := J))
+    (Cocone.mk Y H.incl)).invFun H.isColimit
+
+/-- The cocone induced on one inner presentation by a cocone on the raw concatenation. -/
+@[implicit_reducible]
+def fiberCocone (s : Cocone (functor H K c)) (j : J) : Cocone (c j).F where
+  pt := s.pt
+  ι :=
+    { app k := s.ι.app ⟨j, k⟩
+      naturality k l φ := by
+        rw [Subsingleton.elim φ (homOfLE (leOfHom φ))]
+        simpa [functor, obj, map, Functor.const_obj_map, Category.comp_id] using
+          s.ι.naturality (homOfLE (show (⟨j, k⟩ : RawIndex K) ≤ ⟨j, l⟩ from
+            PSigma.Lex.right _ (leOfHom φ))) }
+
+/-- The cocone on successor stages formed by descending through all inner colimits. -/
+@[implicit_reducible]
+def outerCocone (s : Cocone (functor H K c)) :
+    Cocone (successorFunctor (J := J) ⋙ H.F) where
+  pt := s.pt
+  ι :=
+    { app j := (c j).isColimit.desc (fiberCocone H K c s j)
+      naturality i j u := by
+        apply (c i).isColimit.hom_ext
+        intro k
+        by_cases e : i = j
+        · subst j
+          rw [Subsingleton.elim u (𝟙 i)]
+          simp [fiberCocone, successorFunctor]
+        · have hij : i < j := lt_of_le_of_ne (leOfHom u) e
+          have hs := s.ι.naturality (homOfLE (show (⟨i, k⟩ : RawIndex K) ≤ ⟨j, ⊥⟩ from
+            PSigma.Lex.left _ _ hij))
+          have hi : (c i).incl.app k ≫ (c i).isColimit.desc (fiberCocone H K c s i) =
+              s.ι.app ⟨i, k⟩ := (c i).isColimit.fac (fiberCocone H K c s i) k
+          have hj : (c j).incl.app ⊥ ≫ (c j).isColimit.desc (fiberCocone H K c s j) =
+              s.ι.app ⟨j, ⊥⟩ := (c j).isColimit.fac (fiberCocone H K c s j) ⊥
+          simp only [Functor.const_obj_map] at hs
+          rw [← hi, ← hj] at hs
+          have hmap : (successorFunctor (J := J) ⋙ H.F).map u =
+              H.F.map (homOfLE (Order.succ_le_of_lt hij) : (Order.succ i : J) ⟶ j) ≫
+                H.F.map (homOfLE (Order.le_succ j) : j ⟶ Order.succ j) := by
+            simp only [Functor.comp_map, successorFunctor]
+            rw [← H.F.map_comp]
+            congr 1
+          rw [hmap]
+          rw [Functor.const_obj_map]
+          simp [functor, obj, map, ne_of_lt hij, Category.assoc,
+            (c j).fac_assoc] at hs
+          rw [Category.assoc (H.F.map (homOfLE (Order.succ_le_of_lt hij) :
+              (Order.succ i : J) ⟶ j)) (H.F.map (homOfLE (Order.le_succ j) :
+              j ⟶ Order.succ j)) ((c j).isColimit.desc (fiberCocone H K c s j))]
+          simpa using hs }
+
+/-- The raw concatenated cocone is a colimit, computed first by the inner colimits and then
+by the successor-reindexed outer colimit. -/
+def isColimit : IsColimit (Cocone.mk Y (incl H K c)) where
+  desc s := (outerIsColimit H).desc (outerCocone H K c s)
+  fac s := by
+    rintro ⟨j, k⟩
+    have ho : H.incl.app (Order.succ j) ≫ (outerIsColimit H).desc (outerCocone H K c s) =
+        (c j).isColimit.desc (fiberCocone H K c s j) :=
+      (outerIsColimit H).fac (outerCocone H K c s) j
+    simp only [incl]
+    rw [Category.assoc, ho]
+    exact (c j).isColimit.fac (fiberCocone H K c s j) k
+  uniq s m hm := by
+    apply (outerIsColimit H).hom_ext
+    intro j
+    apply (c j).isColimit.hom_ext
+    intro k
+    have ho : H.incl.app (Order.succ j) ≫ (outerIsColimit H).desc (outerCocone H K c s) =
+        (c j).isColimit.desc (fiberCocone H K c s j) :=
+      (outerIsColimit H).fac (outerCocone H K c s) j
+    have hi : (c j).incl.app k ≫ (c j).isColimit.desc (fiberCocone H K c s j) =
+        s.ι.app ⟨j, k⟩ := (c j).isColimit.fac (fiberCocone H K c s j) k
+    change (c j).incl.app k ≫ H.incl.app (Order.succ j) ≫ m =
+      (c j).incl.app k ≫ H.incl.app (Order.succ j) ≫
+        (outerIsColimit H).desc (outerCocone H K c s)
+    rw [ho, hi]
+    simpa only [incl, Category.assoc] using hm ⟨j, k⟩
 
 end
 
