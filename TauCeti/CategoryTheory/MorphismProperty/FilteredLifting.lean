@@ -196,6 +196,14 @@ variable [∀ i : I.toSet, IsCardinalPresentable i.val.right κ₁]
 variable (h : SharplyLT κ₁ κ₂) (hf : I.rlp X.hom)
 variable (hSq : ∀ j, HasCardinalLT (LiftingSquare I (p.diag.obj j)) κ₂)
 
+omit [IsCardinalAccessibleCategory C κ₁] in
+include h hf hSq in
+/-- The bounded filtered subsets closed under `nextLift` form a `κ₂`-filtered index. -/
+lemma isCardinalFiltered_rlpIndex :
+    IsCardinalFiltered (Subtype (FilteredSubsetPresentation.ClosedSubset
+      (κ₁ := κ₁) (κ₂ := κ₂) (nextLift p h hf hSq))) κ₂ :=
+  FilteredSubsetPresentation.isCardinalFiltered_closedSubset h _
+
 include h hf hSq in
 /-- Every stage of the closed filtered presentation satisfies the original right-lifting
 property. This is Simpson's Lemma 9.9.1. -/
@@ -248,6 +256,15 @@ lemma rlp_closedPresentation (A : Subtype (FilteredSubsetPresentation.ClosedSubs
         sq.right
       rw [d.fac_right, Category.assoc, hwr]
       exact hr }⟩
+
+/-- Stages of the right-lifting presentation are `κ₂`-presentable if the input stages are. -/
+lemma isCardinalPresentable_rlp_closedPresentation
+    [∀ j, IsCardinalPresentable (p.diag.obj j) κ₂]
+    (A : Subtype (FilteredSubsetPresentation.ClosedSubset (κ₁ := κ₁) (κ₂ := κ₂)
+      (nextLift p h hf hSq))) :
+    IsCardinalPresentable
+      ((FilteredSubsetPresentation.closedPresentation p h (nextLift p h hf hSq)).diag.obj A) κ₂ :=
+  FilteredSubsetPresentation.isCardinalPresentable_closedPresentation p h _ A
 
 end RlpPresentation
 
