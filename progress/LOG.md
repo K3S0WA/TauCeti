@@ -8212,3 +8212,18 @@ branch `al/cell-concatenation`. Success requires explicit well-ordered concatena
 transfinite-composition idempotence and actual selected-cell membership, not another nested-class
 or full-model packaging result. Launch: `checks/mc-4.2.3-p1-checkpoint/CONCATENATION_LAUNCH.md`.
 A continues in `smy2m99m1`. Disk is **17 GiB free**. Refresh the backup with the new branch.
+
+## Recovery cleanup and submission eligibility audit — 2026-12-25T16:37:21Z
+
+After the restart, the two-hour reminder was renewed. Removed only the finished
+`pr/sub-lifted-classes` build output in `verify-cat-presentability/.lake/build` (about 1.7 GiB),
+increasing free space from **17 GiB to 19 GiB**; every source, ref, commit, active-run output and the
+bundle is preserved. Details: `checks/recovery-20261225/cleanup.log`.
+
+Audited all proved sections against newest upstream `a95df791fb4503b05fe4d06415952ec2dc2634cf`
+and the latest coordination notes. **No complete unsubmitted section has an upstream-only import
+closure**, so no new branch was created. SUBMISSIONS.md now has a per-section blocker line covering
+#63040, #66097, own prerequisite branches and the non-submittable OrdinalChains wrapper. AL §7.1.3
+is already #69366; #66090/#66095 are merged; #63040/#66097 remain open. MC §5.1.1 is not proved and
+was not mislabeled. See `checks/recovery-20261225/ELIGIBILITY.md`. Next: refresh the bundle, then
+resume generic cell concatenation first and the Smith route second.

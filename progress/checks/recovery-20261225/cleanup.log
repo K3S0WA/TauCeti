@@ -1,0 +1,8 @@
+2026-12-25T16:18:59Z: 17 GiB available; 229 GiB used.
+Preservation check: 37-ref bundle verified SHA-256
+b3c6a2eb6898d6d4dc66d88b0c6beb46ec1dd5dc59ac4e2856bc59ae8c1b2bc6.
+Existing pr/sub-* refs and all sources/commits/worktrees preserved.
+Removed only ../verify-cat-presentability/.lake/build (finished pr/sub-lifted-classes build,
+about 1.7 GiB). Active pseudo-generating and concatenation worktrees and their outputs were not
+touched. Earlier accepted-output cleanup had already removed the other large build directories.
+After: 19 GiB available, 227 GiB used. No source, ref, commit, branch or bundle was deleted.

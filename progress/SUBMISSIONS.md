@@ -709,3 +709,63 @@ review. No new push, PR, issue or comment was made during this reconciliation.
 - **Verification status:** current three-check gate satisfied on the exact committed head; no full
   verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
   or comment has been opened by this coordinator.
+
+## Recovery eligibility audit — 2026-12-25T16:45Z
+
+Upstream `a95df791fb4503b05fe4d06415952ec2dc2634cf` and the import graph in
+`checks/recovery-20261225/ELIGIBILITY.md` were used. **No new branch is eligible:** no complete,
+unsubmitted section has an upstream-only import closure. The eleven existing `pr/sub-*` branches
+are unchanged. Each remaining proved section has the exact blocker below; "own" means an existing
+programme branch, not a new stacked branch. PR-head queries at this time found #69366 open, while
+the eleven `pr/sub-*` head queries had not yet returned PRs.
+
+- MC §1.1.1 — import closure needs `TauCeti/AlgebraicTopology/ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §1.1.2 — import closure needs `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §1.1.3 — `DerivedComposition{,Right}.lean` needs `ModelCategory/Brown.lean`, whose import is `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §1.2.1 — `TwoVariable.lean` needs `ModelCategory/Brown.lean` and hence `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §1.3.1 — `ModelStructureIndependence.lean` needs `ModelCategory/Brown.lean` and hence `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §2.1.2 — already carried by the existing Quillen branch; `ModelCategory/Quillen.lean` itself waits for TauCeti#63040.
+- MC §2.1.3 — `DerivedAdjunction.lean` needs `LeftDerived.lean` and `RightDerived.lean`, hence `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §2.1.4 — `QuillenFibrant.lean` needs `ModelCategory/Brown.lean` and `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §2.2.1 — `QuillenEquivalence.lean` needs `DerivedAdjunction.lean`, hence `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §2.2.2 — `QuillenEquivalenceClosure.lean` needs `QuillenEquivalence.lean`, hence `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §2.3.1 — import closure needs `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §2.4.1 — `QuillenBifunctor.lean` directly imports `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §3.1.2 — `HomotopySquare.lean` needs `HomotopyColimitsOpposite.lean` and the derived-colimit chain, hence `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §3.1.3 — derived-colimit import closure needs `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §3.1.4 — derived-colimit import closure needs `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §3.1.5 — derived-colimit import closure needs `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §3.2.2 — `HomotopyCocartesianPasting.lean` needs the derived-colimit chain, hence `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §3.2.3 — cocartesian/projective import closure needs `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §3.2.4 — cocartesian/projective import closure needs `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §3.2.5 — homotopy-invariance import closure needs `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §3.2.6 — `Projective/WellOrder/Model.lean` needs `ModelCategory/Brown.lean`, hence `ModelCategory/Quillen.lean`; waits for TauCeti#63040 (and own `pr/sub-projective-spans` for `Projective/Span.lean`).
+- MC §3.2.7 — `HomotopyCartesian.lean` needs `CofibrantSpanGluing.lean`, hence `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §3.3.2 — `CofibrantPushout.lean` needs `CofibrantChangeOfBase.lean` and `HomotopyCocartesianPasting.lean`, hence `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §3.3.3 — `LeftProperPushout.lean` needs `HomotopyCocartesianPasting.lean`, hence `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §3.3.4 — `FibrantPullback.lean` needs `CofibrantPushout.lean`, `HomotopyCartesian.lean` and `LeftProperPushout.lean`, hence `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §3.3.5 — `CofibrantSpanGluing.lean` needs `CofibrantPushout.lean`, hence `ModelCategory/Quillen.lean`; waits for TauCeti#63040.
+- MC §4.1.1 — `Accessible.lean` needs `MorphismProperty/Accessible.lean`, then `SmallObject/AccessibleFactorization.lean` and `Presentable/SmallObjectArgument.lean`; waits for TauCeti#66097.
+- MC §4.1.2 — `AccessibleFactorization.lean` needs the §4.1.1 chain and `MorphismProperty/Factorization.lean`; waits for TauCeti#66097 and the reserved own Factorization submission.
+- MC §4.2.2 — `Smith.lean` needs `SolutionSetCondition.lean`, `CoproductSaturation.lean` and `Presentable/SmallObjectArgument.lean`; waits for TauCeti#66097 and the two reserved own submissions.
+- MC §6.1.1 — `ModelCategory/Pi.lean` needs the §4.1.1 chain and `MorphismProperty/Accessible/Pi.lean`, ending at `Presentable/SmallObjectArgument.lean`; waits for TauCeti#66097 and own `pr/sub-accessible-pi` for `Presentable/Pi.lean`.
+- AL §1.1.2 — `Presentable/OrdinalChains.lean` is not submittable: wrapper-only declarations and an anonymous example; no PR can fix this by packaging, so the wrappers must first be removed. `AccessibleColimits.lean` is only a downstream helper and does not discharge this section.
+- AL §1.2.3 — `Presentable/EquifierPresentable.lean` needs `Presentable/Equifier.lean`; waits for own `pr/sub-algebra-equifiers`.
+- AL §1.2.4 — `Presentable/EquifierAccessible.lean` needs `EquifierPresentable.lean` and `OrdinalChains.lean`; waits for own AL §1.2.3 and removal of the non-submittable OrdinalChains import.
+- AL §1.2.5 — `Presentable/JointEquifierAccessible.lean` needs `EquifierAccessible.lean` and `Presentable/Pi.lean`; waits for own AL §1.2.4 and `pr/sub-accessible-pi`.
+- AL §2.1.4 — `Inserter/AccessibleLimits.lean` needs `Inserter/Accessible.lean` and `OrdinalChains.lean`; waits for the reserved own inserter-accessible submission and removal of the OrdinalChains import.
+- AL §2.1.5 — `Inserter/JointAccessibleLimits.lean` needs `Inserter/AccessibleLimits.lean` and `Presentable/Pi.lean`; waits for own AL §2.1.4 and `pr/sub-accessible-pi`.
+- AL §3.1.1 — categorical-pullback accessibility needs `JointEquifierAccessible.lean`, `Inserter/AccessibleLimits.lean` and `OrdinalChains.lean`; waits for own AL §1.2.5, AL §2.1.4 and removal of the wrapper import.
+- AL §3.1.2 — `Inserter/Iso/AccessibleLimits.lean` needs `Inserter/AccessibleLimits.lean` and `JointEquifierAccessible.lean`; waits for own AL §2.1.4 and AL §1.2.5 (`Iso/Basic.lean` can be carried by that package).
+- AL §4.1.1 — `Presentable/FunctorCategory.lean` needs `Inserter/JointAccessibleLimits.lean` and `JointEquifierAccessible.lean`; waits for own AL §2.1.5 and AL §1.2.5.
+- AL §5.2.1 — `AlgebraAccessible.lean` needs `Inserter/AccessibleLimits.lean`, `Inserter/Algebra.lean`, `AlgebraEquifiers.lean`, `JointEquifierAccessible.lean` and `OrdinalChains.lean`; waits for own AL §2.1.4, AL §1.2.5, `pr/sub-algebra-equifiers` and removal of the wrapper import.
+- AL §5.2.2 — `CoalgebraAccessible.lean` has the same missing imports as AL §5.2.1; waits for the same own submissions and wrapper removal.
+- AL §6.1.1 — the integrated accessible-limit package depends on AL §2.1.4, §2.1.5, §3.1.1, §3.1.2, §4.1.1 and §5.2.1–5.2.2; waits for those own submissions and removal of `OrdinalChains.lean`.
+- WFS §3.2.2 — `MorphismProperty/Accessible.lean` needs `SmallObject/AccessibleFactorization.lean`, hence `Presentable/SmallObjectArgument.lean`; waits for TauCeti#66097.
+- WFS §4.2.4 — `RightGenerated.lean` needs `RightLifted.lean` and `SmallObject/AccessibleFactorization.lean`; waits for own `pr/sub-lifted-classes` and TauCeti#66097.
+- WFS §5.2.1 — `AlgebraicIdentity.lean` needs `MorphismProperty/Accessible.lean`, hence `Presentable/SmallObjectArgument.lean`; waits for TauCeti#66097 (the algebraic realization is already on an own branch).
+
+Not proved and therefore not candidates: MC §4.2.3 (active; cell-presentation gaps remain), MC §5.1.1,
+MC §5.1.2 and MC §6.1.2. WFS §5.1.1 is already supplied by the upstream recognition/WFS API and needs
+no duplicate branch. AL §7.1.3 is already open as TauCeti#69366; MC §1.2.2 is already open as #68591.
+Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not recreated or modified.
