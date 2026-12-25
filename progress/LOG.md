@@ -8272,3 +8272,12 @@ Started one-member Ultramath `smy3any9l` with the selected Kimi model, maximum r
 pushout calculation invalidating the previous counterexample. Success remains generic
 concatenation/flattening and actual selected-cell membership, not a new obstruction or nested
 packaging. Launch: `checks/mc-4.2.3-p1a-checkpoint/R2_LAUNCH.md`. Refresh the backup.
+
+## MC §4.2.3 Smith route exhausted after cardinal checkpoint — 2026-12-25T18:07:05Z
+
+Direction A's final checkpoint `3173629fe944a862a87455eeeda4622992a4e9b3` proves exponential
+closure at `(2^lam)⁺` and derives lifting-square smallness without the old separate `hSq`
+interface. It is still not the full theorem: Simpson Corollary 8.1.7 and Corollary 8.7.7 remain
+missing. The second rejection closed the broad Smith route and `smy2m99m1` ended exhausted.
+Review: `checks/mc-4.2.3-cardinal-checkpoint/REVIEW.md`. Corrected concatenation `smy3any9l`
+continues. Refresh the backup before allocating a separate hom-bound prerequisite.
