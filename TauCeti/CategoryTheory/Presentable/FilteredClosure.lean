@@ -146,3 +146,70 @@ lemma exists_closed_filtered_subset (t : J → J)
   exact image_subset_closure h t (hasCardinalLT_closure_iterates h t hA j) ⟨x, hj, rfl⟩
 
 end Cardinal.SharplyLT
+
+
+namespace Cardinal
+
+open CategoryTheory
+
+/-- A family of functions into a regular cardinal is bounded by `κ` when its domain is `< κ`
+and functions into every proper initial segment have the prescribed uniform bound. -/
+lemma mk_functions_le_of_isRegular {A : Type w} {κ θ : Cardinal.{w}} [Fact κ.IsRegular]
+    (hA : HasCardinalLT A κ) (hθ : θ ≤ κ)
+    (h : ∀ b : κ.ord.ToType, Cardinal.mk (A → Set.Iio b) ≤ θ) :
+    Cardinal.mk (A → κ.ord.ToType) ≤ κ := by
+  let F : (Σ b : κ.ord.ToType, A → Set.Iio b) → (A → κ.ord.ToType) :=
+    fun x a ↦ (x.2 a).val
+  have hF : Function.Surjective F := by
+    intro f
+    let b₀ := IsCardinalFiltered.max f hA
+    have hf (a : A) : f a ≤ b₀ := leOfHom (IsCardinalFiltered.toMax f hA a)
+    let _ : NoMaxOrder κ.ord.ToType := noMaxOrder (Fact.out : κ.IsRegular).aleph0_le
+    obtain ⟨b, hb⟩ := exists_gt b₀
+    exact ⟨⟨b, fun a ↦ ⟨f a, (hf a).trans_lt hb⟩⟩, rfl⟩
+  refine (Cardinal.mk_le_of_surjective hF).trans ?_
+  rw [Cardinal.mk_sigma]
+  calc
+    (Cardinal.sum fun b : κ.ord.ToType ↦ #(A → Set.Iio b)) ≤
+        Cardinal.sum fun _ : κ.ord.ToType ↦ θ := Cardinal.sum_le_sum _ _ h
+    _ = #(κ.ord.ToType) * θ := Cardinal.sum_const' _ _
+    _ = κ * θ := by rw [Cardinal.mk_ord_toType]
+    _ ≤ κ := Cardinal.mul_le_of_le (Fact.out : κ.IsRegular).aleph0_le le_rfl hθ
+
+/-- The successor of `2 ^ lam` is closed under powers with exponents at most `lam`.
+This supplies the exponential cardinal closure used in Simpson's lifting-square count. -/
+lemma power_succ_two_pow_le {mu lam : Cardinal.{w}} (hmulam : mu ≤ lam)
+    (hlam : Cardinal.aleph0 ≤ lam) :
+    (Order.succ ((2 : Cardinal.{w}) ^ lam)) ^ mu ≤
+      Order.succ ((2 : Cardinal.{w}) ^ lam) := by
+  let κ := Order.succ ((2 : Cardinal.{w}) ^ lam)
+  let _ : Fact κ.IsRegular :=
+    ⟨Cardinal.isRegular_succ (hlam.trans (Cardinal.cantor _).le)⟩
+  have hmuκ : mu < κ := hmulam.trans_lt ((Cardinal.cantor lam).trans (Order.lt_succ _))
+  have hA : HasCardinalLT mu.ord.ToType κ := by
+    simpa [hasCardinalLT_iff_cardinal_mk_lt] using hmuκ
+  have h (b : κ.ord.ToType) : Cardinal.mk (mu.ord.ToType → Set.Iio b) ≤
+      (2 : Cardinal.{w}) ^ lam := by
+    have hb : Cardinal.mk (Set.Iio b) < κ := by
+      have hb₀ : Cardinal.mk (Set.Iio b) < Cardinal.mk κ.ord.ToType := by
+        apply Cardinal.mk_Iio_lt b
+        simp
+      simpa only [Cardinal.mk_ord_toType] using hb₀
+    have hb' : Cardinal.mk (Set.Iio b) ≤ (2 : Cardinal.{w}) ^ lam :=
+      Order.lt_succ_iff.1 hb
+    calc
+      Cardinal.mk (mu.ord.ToType → Set.Iio b) =
+          Cardinal.mk (Set.Iio b) ^ Cardinal.mk mu.ord.ToType :=
+        (Cardinal.power_def _ _).symm
+      _ ≤ ((2 : Cardinal.{w}) ^ lam) ^ Cardinal.mk mu.ord.ToType :=
+        Cardinal.power_le_power_right hb'
+      _ ≤ ((2 : Cardinal.{w}) ^ lam) ^ lam := by
+        apply Cardinal.power_le_power_left (Cardinal.power_ne_zero _ (by simp))
+        simpa using hmulam
+      _ = (2 : Cardinal.{w}) ^ lam := by
+        rw [← Cardinal.power_mul, Cardinal.mul_eq_self hlam]
+  have hθ : (2 : Cardinal.{w}) ^ lam ≤ κ := Order.le_succ _
+  have hmain := mk_functions_le_of_isRegular hA hθ h
+  simpa [Cardinal.power_def, κ] using hmain
+
+end Cardinal

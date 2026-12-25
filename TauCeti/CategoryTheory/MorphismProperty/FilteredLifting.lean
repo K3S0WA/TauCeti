@@ -49,6 +49,41 @@ lemma generator_mem (s : LiftingSquare I g) : I s.generator := s.i.property
 
 end LiftingSquare
 
+/-- Lifting squares inject into generator-indexed pairs of horizontal maps, so their cardinality
+is bounded by the generator bound and the bounds for the two hom-types. -/
+lemma hasCardinalLT_liftingSquare {I : MorphismProperty C} {g : Arrow C} {κ : Cardinal.{w}}
+    [Fact κ.IsRegular] (hI : I.HasCardinalLT κ)
+    (hHom : ∀ i : I.toSet,
+      HasCardinalLT (i.val.left ⟶ g.left) κ ∧ HasCardinalLT (i.val.right ⟶ g.right) κ) :
+    HasCardinalLT (LiftingSquare I g) κ := by
+  refine (hasCardinalLT_sigma (fun i : I.toSet ↦
+    (i.val.left ⟶ g.left) × (i.val.right ⟶ g.right)) κ hI
+      (fun i ↦ hasCardinalLT_prod (Fact.out : κ.IsRegular).aleph0_le
+        (hHom i).1 (hHom i).2)).of_injective
+    (fun s ↦ ⟨s.i, s.square.left, s.square.right⟩) ?_
+  rintro ⟨i, s⟩ ⟨i', s'⟩ h
+  simp only [Sigma.mk.inj_iff] at h
+  obtain ⟨rfl, h⟩ := h
+  have h' : (s.left, s.right) = (s'.left, s'.right) := eq_of_heq h
+  have hl : s.left = s'.left := congrArg (fun q : (i.val.left ⟶ g.left) ×
+    (i.val.right ⟶ g.right) ↦ q.1) h'
+  have hr : s.right = s'.right := congrArg (fun q : (i.val.left ⟶ g.left) ×
+    (i.val.right ⟶ g.right) ↦ q.2) h'
+  have hs : s = s' := Arrow.hom_ext _ _ hl hr
+  rw [hs]
+
+/-- Simpson's exponential hom bound and generator bound imply the required smallness of the
+lifting-square type. -/
+lemma hasCardinalLT_liftingSquare_of_power_le {I : MorphismProperty C} {g : Arrow C}
+    {κ₁ κ₂ : Cardinal.{w}} [Fact κ₂.IsRegular] (hI : I.HasCardinalLT κ₂)
+    (hpow : κ₂ ^ κ₁ ≤ κ₂)
+    (hHom : ∀ i : I.toSet, HasCardinalLT (i.val.left ⟶ g.left) (κ₂ ^ κ₁) ∧
+      HasCardinalLT (i.val.right ⟶ g.right) (κ₂ ^ κ₁)) :
+    HasCardinalLT (LiftingSquare I g) κ₂ := by
+  apply hasCardinalLT_liftingSquare hI
+  intro i
+  exact ⟨(hHom i).1.of_le hpow, (hHom i).2.of_le hpow⟩
+
 variable {I : MorphismProperty C} {J : Type w} [PartialOrder J]
 variable {κ₁ κ₂ : Cardinal.{w}} [Fact κ₁.IsRegular] [Fact κ₂.IsRegular]
 variable {X : Arrow C} (p : ColimitPresentation J X)
@@ -269,5 +304,58 @@ lemma isCardinalPresentable_rlp_closedPresentation
   FilteredSubsetPresentation.isCardinalPresentable_closedPresentation p h _ A
 
 end RlpPresentation
+
+/-- The right-lifting filtered presentation, with Simpson's lifting-square smallness derived
+from exponential hom bounds rather than assumed as a separate hypothesis. -/
+lemma exists_rlp_closedPresentation_of_power_le {ν : Cardinal.{w}}
+    [IsCardinalFiltered J κ₂] [IsCardinalAccessibleCategory C κ₁]
+    [HasCardinalFilteredColimits C κ₂]
+    [∀ i : I.toSet, IsCardinalPresentable i.val.left κ₁]
+    [∀ i : I.toSet, IsCardinalPresentable i.val.right κ₁]
+    [∀ j, IsCardinalPresentable (p.diag.obj j) κ₂]
+    (h : SharplyLT κ₁ κ₂) (hf : I.rlp X.hom) (hI : I.HasCardinalLT κ₂)
+    (hpow : κ₂ ^ ν ≤ κ₂)
+    (hHom : ∀ (i : I.toSet) (j : J),
+      HasCardinalLT (i.val.left ⟶ (p.diag.obj j).left) (κ₂ ^ ν) ∧
+        HasCardinalLT (i.val.right ⟶ (p.diag.obj j).right) (κ₂ ^ ν)) :
+    ∃ (J' : Type w) (_ : SmallCategory J') (_ : IsCardinalFiltered J' κ₂)
+      (q : ColimitPresentation J' X), ∀ j,
+        I.rlp (q.diag.obj j).hom ∧ IsCardinalPresentable (q.diag.obj j) κ₂ := by
+  let hSq : ∀ j, HasCardinalLT (LiftingSquare I (p.diag.obj j)) κ₂ :=
+    fun j ↦ hasCardinalLT_liftingSquare_of_power_le hI hpow (fun i ↦ hHom i j)
+  let J' := Subtype (FilteredSubsetPresentation.ClosedSubset
+    (κ₁ := κ₁) (κ₂ := κ₂) (nextLift p h hf hSq))
+  let q : ColimitPresentation J' X :=
+    FilteredSubsetPresentation.closedPresentation p h (nextLift p h hf hSq)
+  have hJ' : IsCardinalFiltered J' κ₂ := isCardinalFiltered_rlpIndex p h hf hSq
+  refine ⟨J', inferInstance, hJ', q, fun j ↦ ⟨?_, ?_⟩⟩
+  · exact rlp_closedPresentation p h hf hSq j
+  · exact isCardinalPresentable_rlp_closedPresentation p h hf hSq j
+
+/-- Simpson's right-lifting presentation at the exponentially closed cardinal
+`κ = (2 ^ lam)⁺`. The hom bounds are the conclusion of Simpson's Corollary 8.1.7. -/
+lemma exists_rlp_closedPresentation_succ_two_pow {mu lam : Cardinal.{w}}
+    [Fact lam.IsRegular] [Fact (Order.succ ((2 : Cardinal.{w}) ^ lam)).IsRegular]
+    [IsCardinalFiltered J (Order.succ ((2 : Cardinal.{w}) ^ lam))]
+    [IsCardinalAccessibleCategory C lam]
+    [∀ i : I.toSet, IsCardinalPresentable i.val.left lam]
+    [∀ i : I.toSet, IsCardinalPresentable i.val.right lam]
+    [∀ j, IsCardinalPresentable (p.diag.obj j) (Order.succ ((2 : Cardinal.{w}) ^ lam))]
+    (hmulam : mu ≤ lam) (hlam : Cardinal.aleph0 ≤ lam) (hf : I.rlp X.hom)
+    (hI : I.HasCardinalLT (Order.succ ((2 : Cardinal.{w}) ^ lam)))
+    (hHom : ∀ (i : I.toSet) (j : J),
+      HasCardinalLT (i.val.left ⟶ (p.diag.obj j).left)
+        ((Order.succ ((2 : Cardinal.{w}) ^ lam)) ^ mu) ∧
+      HasCardinalLT (i.val.right ⟶ (p.diag.obj j).right)
+        ((Order.succ ((2 : Cardinal.{w}) ^ lam)) ^ mu)) :
+    ∃ (J' : Type w) (_ : SmallCategory J')
+      (_ : IsCardinalFiltered J' (Order.succ ((2 : Cardinal.{w}) ^ lam)))
+      (q : ColimitPresentation J' X), ∀ j, I.rlp (q.diag.obj j).hom ∧
+        IsCardinalPresentable (q.diag.obj j) (Order.succ ((2 : Cardinal.{w}) ^ lam)) := by
+  let κ := Order.succ ((2 : Cardinal.{w}) ^ lam)
+  let h : SharplyLT lam κ := Cardinal.SharplyLT.succ_two_pow_of_le le_rfl hlam
+  let _ : IsCardinalAccessibleCategory C κ := h.isCardinalAccessibleCategory C
+  exact exists_rlp_closedPresentation_of_power_le p h hf hI
+    (Cardinal.power_succ_two_pow_le hmulam hlam) hHom
 
 end CategoryTheory.MorphismProperty
