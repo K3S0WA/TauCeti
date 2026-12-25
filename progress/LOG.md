@@ -7748,3 +7748,12 @@ Exact-head checks passed: **2,910-job** warning-fatal build, exact-base lint (**
 linters/no findings**), native LocalAxioms (**379/0**), all six source replays, actual long lines and
 an ordinary-import canonical-API consumer. Q1–Q5 and the entry are committed. Refresh the bundle
 before branch 4. Disk is **16 GiB free**. No full verifier, external CI, push or PR is claimed.
+
+## Backup after submission 3/10 — 2026-12-25T01:37:04Z
+
+Bundle verification passed after `pr/sub-cat-presentability`: **20 refs**, **16 prerequisites**, two
+upstream-only positive refs, **6,511,280 bytes**, SHA-256
+`3e40bf5675e05e61fd964487cfa8353e537be53e8fa93591b961d1484b952d03`. It includes final head
+`b15bbce410f` and `programme` at `45659040478` with the audit repairs, Quality pass and entry.
+Verification: `checks/sub-cat-presentability/backup-refresh.log`. Next: branch 4, pointed endofunctors,
+inserter algebras, equifiers and algebra equifiers; remove the excluded anonymous examples first.
