@@ -1,0 +1,6 @@
+Upstream target paths:
+Upstream exact declaration search:
+tauceti/main:TauCeti/Geometry/Manifold/Morse/Triad/Excellent.lean:50:  (`TauCeti.IsTriadFunction.exists_isTriadFunction_isExcellent`): the critical points of a triad
+tauceti/main:TauCeti/Geometry/Manifold/Morse/Triad/Excellent.lean:67:* `TauCeti.IsTriadFunction.exists_isTriadFunction_isExcellent`: a triad function which is Morse on
+tauceti/main:TauCeti/Geometry/Manifold/Morse/Triad/Excellent.lean:181:theorem IsTriadFunction.exists_isTriadFunction_isExcellent {V₀ V₁ : Set M}
+Pinned Mathlib exact declaration search:

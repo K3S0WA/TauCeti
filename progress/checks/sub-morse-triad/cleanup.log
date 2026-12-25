@@ -1,0 +1,6 @@
+Morse build disk cleanup: removed only duplicate rebuildable Mathlib build output from the clean main checkout.
+programme_head=0f87e90ff9e106b98d19b855fa347bfdbbee74c8 | backed_source_head=a7f5ca6eb9e | TauCeti_identical_to_backed=yes | mathlib_rev=3b556f815b813d7d43e156c4ffc2c07abb413ce0 | shared_cache_preserved=yes | removed_MiB=2437
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  229G   17G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 239993476  17073068      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

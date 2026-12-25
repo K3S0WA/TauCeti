@@ -607,3 +607,23 @@ review. No new push, PR, issue or comment was made during this reconciliation.
 - **Verification status:** current three-check gate satisfied on the exact committed head; no full
   verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
   or comment has been opened by this coordinator.
+
+
+### `pr/sub-morse-triad`
+
+- **Roadmap labels:** `Roadmap: GeometricTopology`; GeometricTopology GT1.3.1.02.
+- **Upstream base:** `42c232351753f8efa24db70069ad189c0c6b22a0`.
+- **Branch head:** `06951e00d82b1d39231d1a8353c6e9400e7a7e3e`.
+- **Files / added lines:** `TauCeti/Geometry/Manifold/Morse/Interior.lean` (120) and
+  `TauCeti/Geometry/Manifold/Morse/Triad/Existence.lean` (570); **690 total**.
+- **Description.** Proves the interior criticality/smoothness comparison API and constructs excellent
+  Morse functions on every compact triad, including empty boundaries. Finiteness of the critical set
+  and an explicit excellent function on a nondegenerate compact interval are also exposed.
+- **Three checks on exact head:** changed-module warning-fatal build **12,296 jobs**; exact-base lint
+  **45 declarations/13 environment linters/no findings**; native LocalAxioms **45 declarations/zero
+  violations**. Both exact-source warning-fatal replays, actual `long_lines.py`, and an ordinary-import
+  consumer for the general, finiteness and interval APIs also pass.
+- **Quality pass:** [Q1–Q5](checks/sub-morse-triad/QUALITY.md).
+- **Verification status:** current three-check gate satisfied on the exact committed head; no full
+  verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
+  or comment has been opened by this coordinator.

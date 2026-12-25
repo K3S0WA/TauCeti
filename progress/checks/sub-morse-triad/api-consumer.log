@@ -1,0 +1,35 @@
+TauCeti.isMorse_comp_subtypeVal_interior_iff.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] {f : M → ℝ} (hf : ContMDiff I (modelWithCornersSelf ℝ ℝ) (↑⊤) f) :
+  TauCeti.IsMorse (modelWithCornersSelf ℝ E) (f ∘ Subtype.val) ↔ TauCeti.IsMorseOn I f (ModelWithCorners.interior M)
+TauCeti.contMDiff_interiorExtendSub.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2} {M : Type u_3} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
+  [ChartedSpace H M] [IsManifold I (↑⊤) M] {g : ↑(ModelWithCorners.interior M) → ℝ}
+  (hg : ContMDiff (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ ℝ) (↑⊤) g) {f : M → ℝ}
+  (hf : ContMDiff I (modelWithCornersSelf ℝ ℝ) (↑⊤) f)
+  (hs : tsupport (TauCeti.interiorExtendSub g f) ⊆ ModelWithCorners.interior M) :
+  ContMDiff I (modelWithCornersSelf ℝ ℝ) (↑⊤) (TauCeti.interiorExtendSub g f)
+TauCeti.exists_isTriadFunction_isExcellent.{u_2} {n : ℕ} {W : Type u_2} [TopologicalSpace W]
+  [ChartedSpace (EuclideanHalfSpace (n + 1)) W] [IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) (↑⊤) W]
+  [T2Space W] [CompactSpace W] {V₀ V₁ : Set W} (hV₀ : IsClosed V₀) (hV₁ : IsClosed V₁) (hd : Disjoint V₀ V₁)
+  (hV : ModelWithCorners.boundary W = V₀ ∪ V₁) :
+  ∃ f,
+    TauCeti.IsTriadFunction (modelWithCornersEuclideanHalfSpace (n + 1)) V₀ V₁ ⇑f ∧
+      TauCeti.IsExcellent (modelWithCornersEuclideanHalfSpace (n + 1)) ⇑f
+TauCeti.exists_isTriadFunction_isExcellent_and_finite.{u_2} {n : ℕ} {W : Type u_2} [TopologicalSpace W]
+  [ChartedSpace (EuclideanHalfSpace (n + 1)) W] [IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) (↑⊤) W]
+  [T2Space W] [CompactSpace W] {V₀ V₁ : Set W} (hV₀ : IsClosed V₀) (hV₁ : IsClosed V₁) (hd : Disjoint V₀ V₁)
+  (hV : ModelWithCorners.boundary W = V₀ ∪ V₁) :
+  ∃ f,
+    TauCeti.IsTriadFunction (modelWithCornersEuclideanHalfSpace (n + 1)) V₀ V₁ ⇑f ∧
+      TauCeti.IsExcellent (modelWithCornersEuclideanHalfSpace (n + 1)) ⇑f ∧
+        (TauCeti.criticalPoints (modelWithCornersEuclideanHalfSpace (n + 1)) ⇑f).Finite
+TauCeti.isTriadFunction_and_isExcellent_Icc {a b : ℝ} [Fact (a < b)] :
+  (TauCeti.IsTriadFunction (modelWithCornersEuclideanHalfSpace 1) {z | ↑z = a} {z | ↑z = b} fun z =>
+      (↑z - a) / (b - a)) ∧
+    TauCeti.IsExcellent (modelWithCornersEuclideanHalfSpace 1) fun z => (↑z - a) / (b - a)
+'TauCeti.isMorse_comp_subtypeVal_interior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.contMDiff_interiorExtendSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.exists_isTriadFunction_isExcellent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.exists_isTriadFunction_isExcellent_and_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.isTriadFunction_and_isExcellent_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]

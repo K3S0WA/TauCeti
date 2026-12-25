@@ -1,0 +1,7 @@
+2026-12-25T02:32:45Z
+## pr/sub-morse-triad...tauceti/main [ahead 1]
+06951e00d82b1d39231d1a8353c6e9400e7a7e3e
+7d2c78f494d3bae9d3d1740d7251f0b59fd5acebe29b0a4f192af032f4d5ecdc  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/Geometry/Manifold/Morse/Interior.lean
+1a71eb1e8283db9b1f28d809c5afd9cff78b28fcb1c4330cb967f73d35cc76b3  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/Geometry/Manifold/Morse/Triad/Existence.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

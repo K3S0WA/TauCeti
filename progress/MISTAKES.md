@@ -1815,3 +1815,10 @@ Updated: 2026-12-22T09:10:00Z
     `incomplete_results=false`, and an independent corner-name query also passed. Kind:
     tooling/workflow. Rule: percent-encoded exact declaration searches are required for Unicode names;
     never count a transport-level 400 response as a duplicate check.
+
+320. **The first Morse build again ran with a short foreground timeout.** The 300-second limit killed
+    an import-closure build exceeding 11,000 jobs before either target finished. Sources were committed
+    before the resume, and the incremental background-length rerun passed 12,296 jobs. The disk cleanup
+    guard also initially required the current programme head rather than the byte-identical backed
+    source head; it aborted without deletion and was corrected. Kind: tooling/workflow. Rule: launch
+    large closure builds with `background: true` and record source-preservation guards before cleanup.

@@ -7825,3 +7825,19 @@ upstream-only positive refs, **6,541,336 bytes**, SHA-256
 `6ef4b41dba0` and `programme` at `a7f5ca6eb9e` with the Quality pass and entry. Verification:
 `checks/sub-pushout-product/backup-refresh.log`. Next: branch 7, Morse interior approximation and
 excellent functions on compact triads, with the permanent #285 collar/gluing exclusion unchanged.
+
+## Submission 7/10: `pr/sub-morse-triad` — 2026-12-25T02:34:56Z
+
+Created `pr/sub-morse-triad` at `06951e00d82b1d39231d1a8353c6e9400e7a7e3e` from upstream
+`42c2323517`, with 690 added lines in Morse/Interior and Morse/Triad/Existence. These prove the
+interior comparison API and existence of excellent Morse functions on compact triads, with finiteness
+and an explicit interval witness. The permanent #285 exclusion remains unchanged; all eleven TauCeti
+dependencies were already upstream.
+
+The first 300-second foreground build was killed during its 11,000-plus-job import closure. After
+committing the sources and deleting only 2,437 MiB of duplicate rebuildable Mathlib output from the
+clean main checkout (package sources and the shared cache preserved), the resumed build passed with
+**12,296 jobs**. Exact-head scoped lint passed (**45 declarations/13 linters/no findings**), native
+LocalAxioms passed (**45/0**), and both replays, actual long lines and the ordinary-import consumer
+passed. Q1–Q5 and the entry are committed. Refresh the bundle before branch 8. Disk is **16 GiB free**.
+No full verifier, external CI, push or PR is claimed.
