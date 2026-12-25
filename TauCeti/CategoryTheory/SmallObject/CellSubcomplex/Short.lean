@@ -80,8 +80,12 @@ noncomputable def innerPresentation (d : SubcellDiagram h) (j : J) : InnerPresen
             generalize hy : (equivShrink.{wJ} (Fin 2)).symm l = y
             fin_cases x <;> fin_cases y
             · rfl
-            · exact (hk (Shrink.ext (Fin.ext (by simpa only [equivShrink_symm_bot, bot_eq_zero, Fin.val_zero] using congrArg Fin.val hx)))).elim
-            · exact (hl (Shrink.ext (Fin.ext (by simpa only [equivShrink_symm_bot, bot_eq_zero, Fin.val_zero] using congrArg Fin.val hy)))).elim
+            · exact (hk (Shrink.ext (Fin.ext (by
+                simpa only [equivShrink_symm_bot, bot_eq_zero, Fin.val_zero] using
+                  congrArg Fin.val hx)))).elim
+            · exact (hl (Shrink.ext (Fin.ext (by
+                simpa only [equivShrink_symm_bot, bot_eq_zero, Fin.val_zero] using
+                  congrArg Fin.val hy)))).elim
             · rfl }
     · let _ : IsIso (d.F.map (homOfLE (Order.le_succ j))) := d.isIso_of_not_mem j hm hc
       let _ : Subsingleton (Shrink.{wJ} (Fin 1)) := (equivShrink.{wJ} (Fin 1)).symm.subsingleton

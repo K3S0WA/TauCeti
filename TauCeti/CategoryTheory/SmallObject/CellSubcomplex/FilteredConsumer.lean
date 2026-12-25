@@ -90,7 +90,8 @@ noncomputable def total_originalTargetCocone : Cocone (totalFamily ⋙ targets) 
   originalTargetCocone totalFamily
 
 /-- The componentwise constructor also gives the singleton original-arrow colimit. -/
-noncomputable def total_originalArrowColimit_components : IsColimit (originalArrowCocone totalFamily) := by
+noncomputable def total_originalArrowColimit_components :
+    IsColimit (originalArrowCocone totalFamily) := by
   let a : Discrete PUnit.{1} := ⟨PUnit.unit⟩
   let ht : IsTerminal a := IsTerminal.ofUniqueHom
     (fun b ↦ ⟨Subsingleton.elim b.as PUnit.unit⟩) (fun _ _ ↦ Subsingleton.elim _ _)
