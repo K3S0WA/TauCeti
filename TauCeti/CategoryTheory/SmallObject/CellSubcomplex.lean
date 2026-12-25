@@ -127,6 +127,15 @@ lemma arrow_empty_mem : transfiniteCompositions.{w} (pushouts I) (empty (h := h)
   dsimp [SubcellDiagram.arrow, empty]
   exact id_mem_transfiniteCompositions _ _
 
+/-- Every successor transition of a selected-cell subdiagram is itself a cell in the original
+class: selected steps are one-cell presentations, and unselected steps are isomorphisms. -/
+lemma transition_mem (d : SubcellDiagram h) (j : J) (hj : ¬IsMax j) :
+    transfiniteCompositions.{w} (pushouts I) (d.F.map (homOfLE (Order.le_succ j))) := by
+  by_cases hc : j ∈ d.cells
+  · obtain ⟨A, B, p, a, b, hp, sq, _⟩ := d.cellular j hj hc
+    exact le_transfiniteCompositions _ _ (I.pushouts_mk sq hp)
+  · exact isomorphisms_le_transfiniteCompositions _ _ (d.isIso_of_not_mem j hj hc)
+
 /-- The total subdiagram recovers the original colimit inclusion at the bottom stage. -/
 lemma arrow_total : (total (h := h)).arrow = h.incl.app ⊥ := by
   dsimp [SubcellDiagram.arrow, total]
