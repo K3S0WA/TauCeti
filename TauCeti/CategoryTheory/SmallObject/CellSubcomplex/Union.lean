@@ -218,6 +218,7 @@ structure Hom (d e : SubcellDiagram h) where
 namespace Hom
 
 /-- The identity subcell map. -/
+@[expose, implicit_reducible]
 def id (d : SubcellDiagram h) : Hom d d where
   stages := 𝟙 _
   target := 𝟙 _
@@ -227,6 +228,7 @@ def id (d : SubcellDiagram h) : Hom d d where
   cellular j _hj _hc a := by simpa using a.sub
 
 /-- Composition of subcell maps. -/
+@[expose, implicit_reducible]
 def comp {d e g : SubcellDiagram h} (m : Hom d e) (n : Hom e g) : Hom d g where
   stages := m.stages ≫ n.stages
   target := m.target ≫ n.target
@@ -253,6 +255,20 @@ instance : Category (SubcellDiagram h) where
   id_comp := by intros; ext <;> simp [Hom.id, Hom.comp]
   comp_id := by intros; ext <;> simp [Hom.id, Hom.comp]
   assoc := by intros; ext <;> simp [Hom.comp, Category.assoc]
+
+/-- Composition of subcell maps computes on stages. -/
+lemma Hom.comp_stages {d e g : SubcellDiagram h} (m : d ⟶ e) (n : e ⟶ g) :
+    (m ≫ n).stages = m.stages ≫ n.stages := rfl
+
+/-- Composition of subcell maps computes on targets. -/
+lemma Hom.comp_target {d e g : SubcellDiagram h} (m : d ⟶ e) (n : e ⟶ g) :
+    (m ≫ n).target = m.target ≫ n.target := rfl
+
+/-- Identity subcell maps compute on stages. -/
+lemma Hom.id_stages (d : SubcellDiagram h) : (𝟙 d : Hom d d).stages = 𝟙 d.F := rfl
+
+/-- Identity subcell maps compute on targets. -/
+lemma Hom.id_target (d : SubcellDiagram h) : (𝟙 d : Hom d d).target = 𝟙 d.target := rfl
 
 /-- The underlying stage-diagram functor on the category of subcell diagrams. -/
 @[expose, implicit_reducible]
