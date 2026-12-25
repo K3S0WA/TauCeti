@@ -86,7 +86,7 @@ lemma mk_obj_le_power_of_isCardinalPresentable
 expected non-strict bound when all maps out of `P`-objects do. -/
 lemma mk_hom_le_power_of_mem_colimitsCardinalClosure
     {C : Type u} [Category.{w} C] {P : ObjectProperty C} {κ lam μ : Cardinal.{w}}
-    [Fact κ.IsRegular] [Fact lam.IsRegular] [Fact μ.IsRegular]
+    [Fact lam.IsRegular] [Fact μ.IsRegular]
     (Z : C) (hκlam : κ ≤ lam) (hP : ∀ (X : C), P X → Cardinal.mk (X ⟶ Z) ≤ μ ^ κ)
     {X : C} (hX : P.colimitsCardinalClosure lam X) : Cardinal.mk (X ⟶ Z) ≤ μ ^ lam := by
   induction hX with
@@ -210,5 +210,26 @@ theorem exists_regular_hom_cardinal_le
   exact mk_hom_le_of_uniformized P hP.isStrongGenerator
     (hP.le_isCardinalPresentable.trans (isCardinalPresentable_monotone C h₀κ))
     hF hκlam hκμ X Y
+
+/-- A chosen regular threshold for the non-strict hom-cardinality estimate.
+Use `homBoundCardinal_spec` rather than the implementation of this choice. -/
+noncomputable def homBoundCardinal (C : Type u) [Category.{w} C] [IsLocallyPresentable.{w} C] :
+    Cardinal.{w} := (exists_regular_hom_cardinal_le (C := C)).choose
+
+/-- The chosen hom-bound threshold is regular. -/
+lemma fact_homBoundCardinal (C : Type u) [Category.{w} C] [IsLocallyPresentable.{w} C] :
+    Fact (homBoundCardinal C).IsRegular :=
+  (exists_regular_hom_cardinal_le (C := C)).choose_spec.choose
+
+/-- The local-presentability and non-strict hom-bound specifications of the chosen threshold. -/
+lemma homBoundCardinal_spec (C : Type u) [Category.{w} C] [IsLocallyPresentable.{w} C] :
+    let _ : Fact (homBoundCardinal C).IsRegular := fact_homBoundCardinal C
+    IsCardinalLocallyPresentable C (homBoundCardinal C) ∧
+      ∀ (lam μ : Cardinal.{w}) [Fact lam.IsRegular] [Fact μ.IsRegular],
+        homBoundCardinal C < lam → homBoundCardinal C < μ → ∀ (X Y : C)
+          [IsCardinalPresentable X lam] [IsCardinalPresentable Y μ],
+          Cardinal.mk (X ⟶ Y) ≤ μ ^ lam := by
+  let _ : Fact (homBoundCardinal C).IsRegular := fact_homBoundCardinal C
+  exact (exists_regular_hom_cardinal_le (C := C)).choose_spec.choose_spec
 
 end CategoryTheory
