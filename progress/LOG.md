@@ -8227,3 +8227,12 @@ closure**, so no new branch was created. SUBMISSIONS.md now has a per-section bl
 is already #69366; #66090/#66095 are merged; #63040/#66097 remain open. MC §5.1.1 is not proved and
 was not mislabeled. See `checks/recovery-20261225/ELIGIBILITY.md`. Next: refresh the bundle, then
 resume generic cell concatenation first and the Smith route second.
+
+## Recovery safety bundle — 2026-12-25T16:38:37Z
+
+The refreshed bundle verifies **38 refs**, **17 prerequisites**, two upstream-only positive refs,
+**6,737,451 bytes**, SHA-256 `712b791473f206a7b9e9814531888362748726644b8deb58ce51266aa08ba410`.
+It includes current proof heads `9aa4e2e9a09`, `1b0af99301e`, local r3 `eaf25b75ecc`
+and programme `bf694770634`. Verification: `checks/recovery-20261225/backup-refresh.log` and
+`backup-installed-verify.log`. No new submission branch was created, so the per-branch refresh
+requirement did not arise. Next: resume generic concatenation first, then the Smith route.
