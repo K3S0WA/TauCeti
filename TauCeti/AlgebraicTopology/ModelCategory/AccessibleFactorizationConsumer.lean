@@ -121,7 +121,7 @@ lemma boolUnitFactorization_fac :
   boolUnitFactorization.fac
 
 /-- The first factor of the identity-left factorization is the identity arrow. -/
-@[simp] lemma identityLeft_lFun_obj_hom (f : Arrow (Type w)) :
+lemma identityLeft_lFun_obj_hom (f : Arrow (Type w)) :
     ((identityLeftData.{w}.lFun).obj f).hom = 𝟙 f.left := rfl
 
 /-- The second factor of the identity-left factorization is the original arrow. -/
