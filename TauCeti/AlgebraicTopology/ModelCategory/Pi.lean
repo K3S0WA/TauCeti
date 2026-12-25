@@ -213,4 +213,80 @@ theorem weakEquivalences_piModelCategory [∀ i, ModelCategory (C i)] :
       MorphismProperty.pi (fun i => weakEquivalences (C i)) :=
   rfl
 
+
+/-- The explicit product factorization into componentwise cofibrations and trivial fibrations. -/
+@[expose]
+noncomputable def piCofibrationFactorizationData [∀ i, ModelCategory (C i)]
+    (h : ∀ i, IsAccessibleModel.{w} (C i)) :
+    FunctorialFactorizationData
+      (MorphismProperty.pi (fun i => cofibrations (C i)))
+      (MorphismProperty.pi (fun i => trivialFibrations (C i))) :=
+  piFactorizationData fun i =>
+    (h i).isAccessibleWFS_cofibrations.functorialFactorizationData
+
+/-- Unfold the cofibration product factorization to the canonical pointwise construction. -/
+theorem piCofibrationFactorizationData_eq [∀ i, ModelCategory (C i)]
+    (h : ∀ i, IsAccessibleModel.{w} (C i)) :
+    piCofibrationFactorizationData h = piFactorizationData (fun i =>
+      (h i).isAccessibleWFS_cofibrations.functorialFactorizationData) :=
+  rfl
+
+/-- The explicit product factorization into componentwise trivial cofibrations and fibrations. -/
+@[expose]
+noncomputable def piTrivialCofibrationFactorizationData [∀ i, ModelCategory (C i)]
+    (h : ∀ i, IsAccessibleModel.{w} (C i)) :
+    FunctorialFactorizationData
+      (MorphismProperty.pi (fun i => trivialCofibrations (C i)))
+      (MorphismProperty.pi (fun i => fibrations (C i))) :=
+  piFactorizationData fun i =>
+    (h i).isAccessibleWFS_trivialCofibrations.functorialFactorizationData
+
+/-- Unfold the trivial-cofibration product factorization to the canonical pointwise construction. -/
+theorem piTrivialCofibrationFactorizationData_eq [∀ i, ModelCategory (C i)]
+    (h : ∀ i, IsAccessibleModel.{w} (C i)) :
+    piTrivialCofibrationFactorizationData h = piFactorizationData (fun i =>
+      (h i).isAccessibleWFS_trivialCofibrations.functorialFactorizationData) :=
+  rfl
+
+/-- The middle functor of the explicit cofibration product factorization is accessible. -/
+theorem piCofibrationFactorizationData_Z_isAccessible [Small.{w} I]
+    [∀ i, ModelCategory (C i)] (h : ∀ i, IsAccessibleModel.{w} (C i)) :
+    (piCofibrationFactorizationData h).Z.IsAccessible.{w} := by
+  let _ : ∀ i, IsLocallyPresentable.{w} (C i) := fun i => (h i).isLocallyPresentable
+  let _ : ∀ i, ((h i).isAccessibleWFS_cofibrations.functorialFactorizationData).Z.IsAccessible.{w} :=
+    fun i => (h i).isAccessibleWFS_cofibrations.functorialFactorizationData_Z_isAccessible
+  exact piFactorizationData_Z_isAccessible _
+
+/-- The middle functor of the explicit trivial-cofibration product factorization is accessible. -/
+theorem piTrivialCofibrationFactorizationData_Z_isAccessible [Small.{w} I]
+    [∀ i, ModelCategory (C i)] (h : ∀ i, IsAccessibleModel.{w} (C i)) :
+    (piTrivialCofibrationFactorizationData h).Z.IsAccessible.{w} := by
+  let _ : ∀ i, IsLocallyPresentable.{w} (C i) := fun i => (h i).isLocallyPresentable
+  let _ : ∀ i,
+      ((h i).isAccessibleWFS_trivialCofibrations.functorialFactorizationData).Z.IsAccessible.{w} :=
+    fun i => (h i).isAccessibleWFS_trivialCofibrations.functorialFactorizationData_Z_isAccessible
+  exact piFactorizationData_Z_isAccessible _
+
+/-- A small product of accessible model categories is accessible for the componentwise model
+structure. The two factorizations are the named pointwise terms above. -/
+theorem isAccessibleModel_pi [Small.{w} I] [∀ i, ModelCategory (C i)]
+    [∀ i, IsAccessibleModel.{w} (C i)] :
+    @IsAccessibleModel.{w} (∀ i, C i) _ (piModelCategory (C := C)) := by
+  let _ : ModelCategory (∀ i, C i) := piModelCategory
+  let h : ∀ i, IsAccessibleModel.{w} (C i) := fun i => inferInstance
+  have hI : IsAccessibleWFS.{w}
+      (MorphismProperty.pi (fun i => cofibrations (C i)))
+      (MorphismProperty.pi (fun i => trivialFibrations (C i))) :=
+    isAccessibleWFS_pi (fun i => (h i).isAccessibleWFS_cofibrations)
+  exact
+    { isLocallyPresentable := hI.isLocallyPresentable
+      exists_cofibrations := by
+        rw [cofibrations_piModelCategory, trivialFibrations_pi]
+        exact ⟨piCofibrationFactorizationData h,
+          piCofibrationFactorizationData_Z_isAccessible h⟩
+      exists_trivialCofibrations := by
+        rw [trivialCofibrations_pi, fibrations_piModelCategory]
+        exact ⟨piTrivialCofibrationFactorizationData h,
+          piTrivialCofibrationFactorizationData_Z_isAccessible h⟩ }
+
 end HomotopicalAlgebra
