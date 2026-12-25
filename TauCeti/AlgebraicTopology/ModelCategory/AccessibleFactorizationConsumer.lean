@@ -74,13 +74,11 @@ theorem boolUnitArrow_rFun :
       boolUnitArrow := rfl
 
 /-- Identity-left cofibrant replacement computes to the initial type. -/
-@[simp]
 theorem type_cofibrantReplacement_obj :
     (isomorphismsTopFactorizationData (C := Type w)).cofibrantReplacement.obj
       (ULift.{w} Bool) = (⊥_ Type w) := rfl
 
 /-- Identity-left fibrant replacement computes to the original type. -/
-@[simp]
 theorem type_fibrantReplacement_obj :
     (isomorphismsTopFactorizationData (C := Type w)).fibrantReplacement.obj
       (ULift.{w} Bool) = (ULift.{w} Bool) := rfl
@@ -93,7 +91,6 @@ theorem type_cofibrantReplacement_p :
         initial.to (ULift.{w} Bool) := rfl
 
 /-- The comparison to identity-left fibrant replacement is the terminal map. -/
-@[simp]
 theorem type_fibrantReplacement_i :
     (isomorphismsTopFactorizationData (C := Type w)).i.app
       ((Arrow.terminalMap (C := Type w)).obj (ULift.{w} Bool)) =
