@@ -8362,3 +8362,13 @@ prerequisites were added, and the complete seven-file scope passed all seven rep
 `checks/mc-4.2.3-hom-bound-integrated/REVIEW.md`. The strict corollary remains refuted. The
 Smith route now needs filtered cell presentation/final assembly; selected-cell reindexing
 `smy3fed3y` remains active. Refresh the backup.
+
+## P1b selected-cell reindexing and unions accepted — 2026-12-25T21:31:18Z
+
+Accepted `d1690233ee61f7c1eb2d78e4fd9fd98c3a36f31a`; `smy3fed3y` ended solved. Central
+attachment reindexing, coherent cutoffs, staged filtered unions and final under-category pushouts
+are proved, with actual cell membership from accepted flattening. Independent replay passed the
+2,660-job build, all four replays, native **249/0**, 15 standard-only axiom reports, isModule
+**4/4**, spans and exact-base lint. Review: `checks/mc-4.2.3-p1b-complete/REVIEW.md`. Refresh the
+backup, then integrate and continue to filtered small-subcomplex presentation. No full verifier,
+external CI, push or PR is claimed.
