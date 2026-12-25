@@ -218,6 +218,7 @@ structure Hom (d e : SubcellDiagram h) where
 namespace Hom
 
 /-- The identity subcell map. -/
+@[expose]
 def id (d : SubcellDiagram h) : Hom d d where
   stages := 𝟙 _
   target := 𝟙 _
@@ -227,6 +228,7 @@ def id (d : SubcellDiagram h) : Hom d d where
   cellular j _hj _hc a := by simpa using a.sub
 
 /-- Composition of subcell maps. -/
+@[expose]
 def comp {d e g : SubcellDiagram h} (m : Hom d e) (n : Hom e g) : Hom d g where
   stages := m.stages ≫ n.stages
   target := m.target ≫ n.target
