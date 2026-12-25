@@ -1,0 +1,259 @@
+@HomotopicalAlgebra.piCategoryWithFibrations : {I : Type u_3} →
+  {C : I → Type u_2} →
+    [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] →
+      [(i : I) → HomotopicalAlgebra.ModelCategory (C i)] → HomotopicalAlgebra.CategoryWithFibrations ((i : I) → C i)
+'HomotopicalAlgebra.piCategoryWithFibrations' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HomotopicalAlgebra.piCategoryWithCofibrations : {I : Type u_3} →
+  {C : I → Type u_2} →
+    [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] →
+      [(i : I) → HomotopicalAlgebra.ModelCategory (C i)] → HomotopicalAlgebra.CategoryWithCofibrations ((i : I) → C i)
+'HomotopicalAlgebra.piCategoryWithCofibrations' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HomotopicalAlgebra.piCategoryWithWeakEquivalences : {I : Type u_3} →
+  {C : I → Type u_2} →
+    [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] →
+      [(i : I) → HomotopicalAlgebra.ModelCategory (C i)] →
+        HomotopicalAlgebra.CategoryWithWeakEquivalences ((i : I) → C i)
+'HomotopicalAlgebra.piCategoryWithWeakEquivalences' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.MorphismProperty.hasTwoOutOfThreeProperty_pi : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {W : (i : I) → CategoryTheory.MorphismProperty (C i)}
+  [∀ (i : I), (W i).HasTwoOutOfThreeProperty], (CategoryTheory.MorphismProperty.pi W).HasTwoOutOfThreeProperty
+'CategoryTheory.MorphismProperty.hasTwoOutOfThreeProperty_pi' depends on axioms: [propext, Quot.sound]
+@CategoryTheory.MorphismProperty.isStableUnderRetracts_pi : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {W : (i : I) → CategoryTheory.MorphismProperty (C i)}
+  [∀ (i : I), (W i).IsStableUnderRetracts], (CategoryTheory.MorphismProperty.pi W).IsStableUnderRetracts
+'CategoryTheory.MorphismProperty.isStableUnderRetracts_pi' depends on axioms: [propext, Quot.sound]
+@CategoryTheory.MorphismProperty.hasLiftingProperty_pi : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {A B X Y : (i : I) → C i} (i : A ⟶ B) (p : X ⟶ Y),
+  (∀ (j : I), CategoryTheory.HasLiftingProperty (i j) (p j)) → CategoryTheory.HasLiftingProperty i p
+'CategoryTheory.MorphismProperty.hasLiftingProperty_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.MorphismProperty.hasFactorization_pi : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {L R : (i : I) → CategoryTheory.MorphismProperty (C i)}
+  (F : (i : I) → (L i).FactorizationData (R i)),
+  (CategoryTheory.MorphismProperty.pi L).HasFactorization (CategoryTheory.MorphismProperty.pi R)
+'CategoryTheory.MorphismProperty.hasFactorization_pi' depends on axioms: [propext, Quot.sound]
+@CategoryTheory.Pi.componentCone : {I : Type u_3} →
+  {C : I → Type u_2} →
+    [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] →
+      {J : Type u_4} →
+        [inst_1 : CategoryTheory.Category.{u_5, u_4} J] →
+          {F : CategoryTheory.Functor J ((i : I) → C i)} →
+            CategoryTheory.Limits.Cone F → (i : I) → CategoryTheory.Limits.Cone (F.comp (CategoryTheory.Pi.eval C i))
+'CategoryTheory.Pi.componentCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.componentCone_pt : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {J : Type u_4}
+  [inst_1 : CategoryTheory.Category.{u_5, u_4} J] {F : CategoryTheory.Functor J ((i : I) → C i)}
+  (c : CategoryTheory.Limits.Cone F) (i : I), (CategoryTheory.Pi.componentCone c i).pt = c.pt i
+'CategoryTheory.Pi.componentCone_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.componentCone_π_app : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {J : Type u_4}
+  [inst_1 : CategoryTheory.Category.{u_5, u_4} J] {F : CategoryTheory.Functor J ((i : I) → C i)}
+  (c : CategoryTheory.Limits.Cone F) (i : I) (j : J), (CategoryTheory.Pi.componentCone c i).π.app j = c.π.app j i
+'CategoryTheory.Pi.componentCone_π_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.coneOfComponents : {I : Type u_3} →
+  {C : I → Type u_2} →
+    [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] →
+      {J : Type u_4} →
+        [inst_1 : CategoryTheory.Category.{u_5, u_4} J] →
+          {F : CategoryTheory.Functor J ((i : I) → C i)} →
+            ((i : I) → CategoryTheory.Limits.Cone (F.comp (CategoryTheory.Pi.eval C i))) → CategoryTheory.Limits.Cone F
+'CategoryTheory.Pi.coneOfComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.coneOfComponents_pt : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {J : Type u_4}
+  [inst_1 : CategoryTheory.Category.{u_5, u_4} J] {F : CategoryTheory.Functor J ((i : I) → C i)}
+  (c : (i : I) → CategoryTheory.Limits.Cone (F.comp (CategoryTheory.Pi.eval C i))) (i : I),
+  (CategoryTheory.Pi.coneOfComponents c).pt i = (c i).pt
+'CategoryTheory.Pi.coneOfComponents_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.coneOfComponents_π_app : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {J : Type u_4}
+  [inst_1 : CategoryTheory.Category.{u_5, u_4} J] {F : CategoryTheory.Functor J ((i : I) → C i)}
+  (c : (i : I) → CategoryTheory.Limits.Cone (F.comp (CategoryTheory.Pi.eval C i))) (j : J) (i : I),
+  (CategoryTheory.Pi.coneOfComponents c).π.app j i = (c i).π.app j
+'CategoryTheory.Pi.coneOfComponents_π_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.isLimitConeOfComponents : {I : Type u_3} →
+  {C : I → Type u_2} →
+    [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] →
+      {J : Type u_4} →
+        [inst_1 : CategoryTheory.Category.{u_5, u_4} J] →
+          {F : CategoryTheory.Functor J ((i : I) → C i)} →
+            {c : (i : I) → CategoryTheory.Limits.Cone (F.comp (CategoryTheory.Pi.eval C i))} →
+              ((i : I) → CategoryTheory.Limits.IsLimit (c i)) →
+                CategoryTheory.Limits.IsLimit (CategoryTheory.Pi.coneOfComponents c)
+'CategoryTheory.Pi.isLimitConeOfComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.hasLimitOfHasLimitCompEval : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {J : Type u_4}
+  [inst_1 : CategoryTheory.Category.{u_5, u_4} J] {F : CategoryTheory.Functor J ((i : I) → C i)}
+  [∀ (i : I), CategoryTheory.Limits.HasLimit (F.comp (CategoryTheory.Pi.eval C i))], CategoryTheory.Limits.HasLimit F
+'CategoryTheory.Pi.hasLimitOfHasLimitCompEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.hasFiniteLimits_pi : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] [∀ (i : I), CategoryTheory.Limits.HasFiniteLimits (C i)],
+  CategoryTheory.Limits.HasFiniteLimits ((i : I) → C i)
+'CategoryTheory.Pi.hasFiniteLimits_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.Pi.hasFiniteColimits_pi : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)]
+  [∀ (i : I), CategoryTheory.Limits.HasFiniteColimits (C i)], CategoryTheory.Limits.HasFiniteColimits ((i : I) → C i)
+'CategoryTheory.Pi.hasFiniteColimits_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HomotopicalAlgebra.trivialFibrations_pi : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)]
+  [inst_1 : (i : I) → HomotopicalAlgebra.ModelCategory (C i)],
+  HomotopicalAlgebra.trivialFibrations ((i : I) → C i) =
+    CategoryTheory.MorphismProperty.pi fun i => HomotopicalAlgebra.trivialFibrations (C i)
+'HomotopicalAlgebra.trivialFibrations_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HomotopicalAlgebra.trivialCofibrations_pi : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)]
+  [inst_1 : (i : I) → HomotopicalAlgebra.ModelCategory (C i)],
+  HomotopicalAlgebra.trivialCofibrations ((i : I) → C i) =
+    CategoryTheory.MorphismProperty.pi fun i => HomotopicalAlgebra.trivialCofibrations (C i)
+'HomotopicalAlgebra.trivialCofibrations_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HomotopicalAlgebra.piModelCategory : {I : Type u_3} →
+  {C : I → Type u_2} →
+    [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] →
+      [(i : I) → HomotopicalAlgebra.ModelCategory (C i)] → HomotopicalAlgebra.ModelCategory ((i : I) → C i)
+'HomotopicalAlgebra.piModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HomotopicalAlgebra.fibrations_piModelCategory : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)]
+  [inst_1 : (i : I) → HomotopicalAlgebra.ModelCategory (C i)],
+  HomotopicalAlgebra.fibrations ((i : I) → C i) =
+    CategoryTheory.MorphismProperty.pi fun i => HomotopicalAlgebra.fibrations (C i)
+'HomotopicalAlgebra.fibrations_piModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HomotopicalAlgebra.cofibrations_piModelCategory : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)]
+  [inst_1 : (i : I) → HomotopicalAlgebra.ModelCategory (C i)],
+  HomotopicalAlgebra.cofibrations ((i : I) → C i) =
+    CategoryTheory.MorphismProperty.pi fun i => HomotopicalAlgebra.cofibrations (C i)
+'HomotopicalAlgebra.cofibrations_piModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HomotopicalAlgebra.weakEquivalences_piModelCategory : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)]
+  [inst_1 : (i : I) → HomotopicalAlgebra.ModelCategory (C i)],
+  HomotopicalAlgebra.weakEquivalences ((i : I) → C i) =
+    CategoryTheory.MorphismProperty.pi fun i => HomotopicalAlgebra.weakEquivalences (C i)
+'HomotopicalAlgebra.weakEquivalences_piModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HomotopicalAlgebra.piCofibrationFactorizationData : {I : Type u_4} →
+  {C : I → Type u_3} →
+    [inst : (i : I) → CategoryTheory.Category.{u_2, u_3} (C i)] →
+      [inst_1 : (i : I) → HomotopicalAlgebra.ModelCategory (C i)] →
+        (∀ (i : I), HomotopicalAlgebra.IsAccessibleModel (C i)) →
+          (CategoryTheory.MorphismProperty.pi fun i =>
+                HomotopicalAlgebra.cofibrations (C i)).FunctorialFactorizationData
+            (CategoryTheory.MorphismProperty.pi fun i => HomotopicalAlgebra.trivialFibrations (C i))
+'HomotopicalAlgebra.piCofibrationFactorizationData' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HomotopicalAlgebra.piCofibrationFactorizationData_eq : ∀ {I : Type u_4} {C : I → Type u_3}
+  [inst : (i : I) → CategoryTheory.Category.{u_2, u_3} (C i)]
+  [inst_1 : (i : I) → HomotopicalAlgebra.ModelCategory (C i)]
+  (h : ∀ (i : I), HomotopicalAlgebra.IsAccessibleModel (C i)),
+  HomotopicalAlgebra.piCofibrationFactorizationData h =
+    CategoryTheory.MorphismProperty.piFactorizationData fun i => ⋯.functorialFactorizationData
+'HomotopicalAlgebra.piCofibrationFactorizationData_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HomotopicalAlgebra.piTrivialCofibrationFactorizationData : {I : Type u_4} →
+  {C : I → Type u_3} →
+    [inst : (i : I) → CategoryTheory.Category.{u_2, u_3} (C i)] →
+      [inst_1 : (i : I) → HomotopicalAlgebra.ModelCategory (C i)] →
+        (∀ (i : I), HomotopicalAlgebra.IsAccessibleModel (C i)) →
+          (CategoryTheory.MorphismProperty.pi fun i =>
+                HomotopicalAlgebra.trivialCofibrations (C i)).FunctorialFactorizationData
+            (CategoryTheory.MorphismProperty.pi fun i => HomotopicalAlgebra.fibrations (C i))
+'HomotopicalAlgebra.piTrivialCofibrationFactorizationData' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HomotopicalAlgebra.piTrivialCofibrationFactorizationData_eq : ∀ {I : Type u_4} {C : I → Type u_3}
+  [inst : (i : I) → CategoryTheory.Category.{u_2, u_3} (C i)]
+  [inst_1 : (i : I) → HomotopicalAlgebra.ModelCategory (C i)]
+  (h : ∀ (i : I), HomotopicalAlgebra.IsAccessibleModel (C i)),
+  HomotopicalAlgebra.piTrivialCofibrationFactorizationData h =
+    CategoryTheory.MorphismProperty.piFactorizationData fun i => ⋯.functorialFactorizationData
+'HomotopicalAlgebra.piTrivialCofibrationFactorizationData_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HomotopicalAlgebra.piCofibrationFactorizationData_Z_isAccessible : ∀ {I : Type u_4} {C : I → Type u_3}
+  [inst : (i : I) → CategoryTheory.Category.{u_2, u_3} (C i)] [Small.{u_1, u_4} I]
+  [inst_2 : (i : I) → HomotopicalAlgebra.ModelCategory (C i)]
+  (h : ∀ (i : I), HomotopicalAlgebra.IsAccessibleModel (C i)),
+  CategoryTheory.Functor.IsAccessible.{u_1, max u_4 u_2, max u_4 u_2, max (max u_4 u_3) u_2, max u_4 u_3}
+    (HomotopicalAlgebra.piCofibrationFactorizationData h).Z
+'HomotopicalAlgebra.piCofibrationFactorizationData_Z_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@HomotopicalAlgebra.piTrivialCofibrationFactorizationData_Z_isAccessible : ∀ {I : Type u_4} {C : I → Type u_3}
+  [inst : (i : I) → CategoryTheory.Category.{u_2, u_3} (C i)] [Small.{u_1, u_4} I]
+  [inst_2 : (i : I) → HomotopicalAlgebra.ModelCategory (C i)]
+  (h : ∀ (i : I), HomotopicalAlgebra.IsAccessibleModel (C i)),
+  CategoryTheory.Functor.IsAccessible.{u_1, max u_4 u_2, max u_4 u_2, max (max u_4 u_3) u_2, max u_4 u_3}
+    (HomotopicalAlgebra.piTrivialCofibrationFactorizationData h).Z
+'HomotopicalAlgebra.piTrivialCofibrationFactorizationData_Z_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@HomotopicalAlgebra.isAccessibleModel_pi : ∀ {I : Type u_4} {C : I → Type u_3}
+  [inst : (i : I) → CategoryTheory.Category.{u_2, u_3} (C i)] [Small.{u_1, u_4} I]
+  [inst_2 : (i : I) → HomotopicalAlgebra.ModelCategory (C i)] [∀ (i : I), HomotopicalAlgebra.IsAccessibleModel (C i)],
+  HomotopicalAlgebra.IsAccessibleModel ((i : I) → C i)
+'HomotopicalAlgebra.isAccessibleModel_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwoModelCategory : HomotopicalAlgebra.ModelCategory
+  (Fin 2 → Type u_1)
+'HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwoModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwoModelCategory_eq : HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwoModelCategory =
+  HomotopicalAlgebra.piModelCategory
+'HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwoModelCategory_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwo_fibrations_eq : HomotopicalAlgebra.fibrations
+    (Fin 2 → Type u_1) =
+  CategoryTheory.MorphismProperty.pi fun x => HomotopicalAlgebra.fibrations (Type u_1)
+'HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwo_fibrations_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwo_cofibrations_eq : HomotopicalAlgebra.cofibrations
+    (Fin 2 → Type u_1) =
+  CategoryTheory.MorphismProperty.pi fun x => HomotopicalAlgebra.cofibrations (Type u_1)
+'HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwo_cofibrations_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwo_weakEquivalences_eq : HomotopicalAlgebra.weakEquivalences
+    (Fin 2 → Type u_1) =
+  CategoryTheory.MorphismProperty.pi fun x => HomotopicalAlgebra.weakEquivalences (Type u_1)
+'HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwo_weakEquivalences_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwo_isAccessibleModel : HomotopicalAlgebra.IsAccessibleModel
+  (Fin 2 → Type u_1)
+'HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwo_isAccessibleModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwo_exists_cofibrationFactorizationData : ∃ fd,
+  CategoryTheory.Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} fd.Z
+'HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwo_exists_cofibrationFactorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwo_exists_trivialCofibrationFactorizationData : ∃ fd,
+  CategoryTheory.Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} fd.Z
+'HomotopicalAlgebra.ModelCategoryProductConsumer.typeTwo_exists_trivialCofibrationFactorizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.ModelCategoryProductConsumer.boolTwoObject : Fin 2 → Type u_1
+'HomotopicalAlgebra.ModelCategoryProductConsumer.boolTwoObject' does not depend on any axioms
+HomotopicalAlgebra.ModelCategoryProductConsumer.boolTwoObject_apply : ∀ (i : Fin 2),
+  HomotopicalAlgebra.ModelCategoryProductConsumer.boolTwoObject i = ULift.{u_1, 0} Bool
+'HomotopicalAlgebra.ModelCategoryProductConsumer.boolTwoObject_apply' does not depend on any axioms
+HomotopicalAlgebra.ModelCategoryProductConsumer.boolNotTwoMap : HomotopicalAlgebra.ModelCategoryProductConsumer.boolTwoObject ⟶
+  HomotopicalAlgebra.ModelCategoryProductConsumer.boolTwoObject
+'HomotopicalAlgebra.ModelCategoryProductConsumer.boolNotTwoMap' depends on axioms: [propext, Quot.sound]
+HomotopicalAlgebra.ModelCategoryProductConsumer.boolNotTwoMap_apply : ∀ (i : Fin 2) (b : ULift.{u_1, 0} Bool),
+  (CategoryTheory.ConcreteCategory.hom (HomotopicalAlgebra.ModelCategoryProductConsumer.boolNotTwoMap i)) b =
+    { down := !b.down }
+'HomotopicalAlgebra.ModelCategoryProductConsumer.boolNotTwoMap_apply' depends on axioms: [propext, Quot.sound]
+HomotopicalAlgebra.ModelCategoryProductConsumer.boolNotTwoMap_ne_id : HomotopicalAlgebra.ModelCategoryProductConsumer.boolNotTwoMap ≠
+  CategoryTheory.CategoryStruct.id HomotopicalAlgebra.ModelCategoryProductConsumer.boolTwoObject
+'HomotopicalAlgebra.ModelCategoryProductConsumer.boolNotTwoMap_ne_id' depends on axioms: [propext, Quot.sound]
+@CategoryTheory.MorphismProperty.piFactorizationData_Z_obj : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {L R : (i : I) → CategoryTheory.MorphismProperty (C i)}
+  (F : (i : I) → (L i).FunctorialFactorizationData (R i)) (f : CategoryTheory.Arrow ((i : I) → C i)) (i : I),
+  (CategoryTheory.MorphismProperty.piFactorizationData F).Z.obj f i = (F i).Z.obj (CategoryTheory.Arrow.mk (f.hom i))
+'CategoryTheory.MorphismProperty.piFactorizationData_Z_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.MorphismProperty.piFactorizationData_i_app : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {L R : (i : I) → CategoryTheory.MorphismProperty (C i)}
+  (F : (i : I) → (L i).FunctorialFactorizationData (R i)) (f : CategoryTheory.Arrow ((i : I) → C i)) (i : I),
+  (CategoryTheory.MorphismProperty.piFactorizationData F).i.app f i = (F i).i.app (CategoryTheory.Arrow.mk (f.hom i))
+'CategoryTheory.MorphismProperty.piFactorizationData_i_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CategoryTheory.MorphismProperty.piFactorizationData_p_app : ∀ {I : Type u_3} {C : I → Type u_2}
+  [inst : (i : I) → CategoryTheory.Category.{u_1, u_2} (C i)] {L R : (i : I) → CategoryTheory.MorphismProperty (C i)}
+  (F : (i : I) → (L i).FunctorialFactorizationData (R i)) (f : CategoryTheory.Arrow ((i : I) → C i)) (i : I),
+  (CategoryTheory.MorphismProperty.piFactorizationData F).p.app f i = (F i).p.app (CategoryTheory.Arrow.mk (f.hom i))
+'CategoryTheory.MorphismProperty.piFactorizationData_p_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.MorphismProperty.AccessibleWFSProductChecks.boolUnitArrowTwo : CategoryTheory.Arrow (Fin 2 → Type)
+'CategoryTheory.MorphismProperty.AccessibleWFSProductChecks.boolUnitArrowTwo' depends on axioms: [propext, Quot.sound]

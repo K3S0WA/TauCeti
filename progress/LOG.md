@@ -8128,3 +8128,23 @@ factorizations; accessible products use named canonical functorial data. Review:
 `checks/mc-6.1.1-b/REVIEW.md`; final logs are in `checks/mc-6.1.1-b/final/`. Direction A's
 namespace repair is included. No full verifier, external CI, push or PR is claimed. Refresh the
 backup before reusing the accepted worktree. Disk is **16 GiB free**.
+
+## MC §6.1.1 accepted-result backup — 2026-12-25T06:19:13Z
+
+The accepted-result bundle verifies **34 refs**, **16 prerequisites**, two upstream-only positive
+refs, **6,878,146 bytes**, SHA-256
+`9455cf0403a9dbf75931193dfeafb45576249d3abfbefe383525b01203d23fd9`. It includes accepted B
+`ff46b5375e1`, A's namespace repair `edd5e14367a` and the acceptance records. Verification:
+`checks/mc-6.1.1-b/backup-refresh.log` and `backup-installed-verify.log`.
+
+## MC §6.1.1 integrated B — 2026-12-25T06:27:32Z
+
+Integrated accepted B unchanged through `86d3a744a97001bfadf2a78454367813b13adea7` on
+`programme`, six cherry-picked commits on `33d109e07a412460275a7ca368abd086753e3370`.
+All four source hashes match B. Integrated replay passed the **2,766-job --wfail** build, all four
+replays, **47** allowlisted axiom reports, native LocalAxioms **153/0**, focused isModule **4/4**,
+spans and exact-base lint (**153 declarations/13 linters/no findings**). Review:
+`checks/mc-6.1.1-integrated/REVIEW.md`. Queue dependencies were recomputed: MC §6.1.2 now waits
+only on MC §5.1.2; MC §4.2.3 is the next ready row. No submission is prepared while TauCeti#66093
+covers the upstream WFS-product prerequisite. Disk is **16 GiB free**. No full verifier, external
+CI, push or PR is claimed.

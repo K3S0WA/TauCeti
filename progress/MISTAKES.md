@@ -1881,3 +1881,9 @@ Updated: 2026-12-22T09:10:00Z
     build checks passed; the declarations are being moved beside their canonical Pi and MorphismProperty
     counterparts, with no aliases. Kind: API/placement. Rule 10/4: reusable generic constructions belong
     in their canonical namespaces and modules even when a model-specific proof exposes them.
+
+331. **The first integrated product replay retained an old-base lint assertion.** The integrated
+    build, replays and actual lint all passed, but the driver then searched for the allocated-base
+    scope and exited nonzero. The assertion was changed to use `$BASE` and the complete driver rerun
+    passed; no source changed. Kind: tooling/process. Rule 16: replace base literals in assertions as
+    well as command arguments, and do not mistake a harness mismatch for a proof failure.
