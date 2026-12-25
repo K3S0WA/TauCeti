@@ -7993,3 +7993,11 @@ allowlisted axiom reports, native LocalAxioms **132/0**, focused isModule, spans
 `checks/mc-4.1.1-b/REVIEW.md`. `smy2f51ik` ended solved with two accepted proofs. B remains a
 local alternative because TauCeti#66097 is confirmed open and B directly imports
 Presentable/SmallObjectArgument. A is selected for integration as the smaller unblocked proof.
+
+## MC §4.1.1 B-result backup — 2026-12-25T04:09:01Z
+
+The B-result bundle verifies **30 refs**, **16 prerequisites**, two upstream-only positive refs,
+**6,814,397 bytes**, SHA-256 `eaf398530303b6589eacbf41fc1680f92ac4f939799841d550b0f95008c84b88`.
+It includes accepted B `bcddbcd2c3` and `programme` at `b0dcb941aa3` with its review.
+Verification: `checks/mc-4.1.1-b/backup-refresh.log`. Disk is **16 GiB free**. Next: integrate A
+unchanged and replay it before recomputing dependent targets.
