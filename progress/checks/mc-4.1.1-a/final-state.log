@@ -1,0 +1,8 @@
+2026-12-25T03:55:01Z
+## pr/accessible-model
+e6186e045381e349e54a6e48b28e6de91e58aa7b
+340b710eb48c81186e65f9f3f70a37784642767f284894988702832c1372f43e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective/TauCeti/AlgebraicTopology/ModelCategory/Accessible.lean
+549ff8d2938a1de4b6672c40a9111c2b965feeeed2f56a033e1fc701346df8cd  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective/TauCeti/AlgebraicTopology/ModelCategory/AccessibleConsumer.lean
+1a0ba153d865f2c6908f9b23d00a0517091eb5ca8d2c6cb5fc78072bd34d2b75  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective/TauCeti/CategoryTheory/MorphismProperty/Accessible.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -1,0 +1,4 @@
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.AccessibleConsumer: checked 27 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Accessible: checked 33 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.Accessible: checked 31 compiled declaration(s)
+local-axioms: checked 3 changed module(s), 91 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

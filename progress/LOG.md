@@ -7965,3 +7965,14 @@ The corrected launch backup verifies **30 refs**, **16 prerequisites**, two upst
 refs, **6,792,051 bytes**, SHA-256 `ae4af64d117fe1f307f9d411ebbd46bc870c470b6887b9f1b6244f4394159660`.
 It includes both allocated proof heads at `abbcda3a66e` and the correction record. Verification:
 `checks/next-mc-4.1.1/backup-refresh-correction.log`. Disk is **16 GiB free**.
+
+## MC §4.1.1 Direction A accepted — 2026-12-25T03:55:57Z
+
+Accepted Direction A `e6186e045381e349e54a6e48b28e6de91e58aa7b` as the complete vertical slice:
+explicit cofibrant generation and combinatorial classes, the exact canonical IsAccessibleModel, both
+accessible-WFS proofs, combinatorial-implies-accessible, and the empty-generator Type consumer with
+both WFS pairs `(isomorphisms, ⊤)`. Coordinator replay passed the **2,742-job --wfail** build, all
+three replays, **16** allowlisted axiom reports, native LocalAxioms **91/0**, focused isModule,
+conservative spans and exact-base lint (**91 declarations/13 linters/no findings**). Review:
+`checks/mc-4.1.1-a/REVIEW.md`. Direction B remains active; no integration or submission is selected.
+No full verifier, external CI, push or PR is claimed. Refresh the backup.
