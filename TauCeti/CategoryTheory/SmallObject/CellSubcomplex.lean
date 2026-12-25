@@ -136,6 +136,23 @@ lemma transition_mem (d : SubcellDiagram h) (j : J) (hj : ¬IsMax j) :
     exact le_transfiniteCompositions _ _ (I.pushouts_mk sq hp)
   · exact isomorphisms_le_transfiniteCompositions _ _ (d.isIso_of_not_mem j hj hc)
 
+/-- The subdiagram as a transfinite composition whose every step is itself a cell. -/
+def cellChain (d : SubcellDiagram h) :
+    (transfiniteCompositions.{w} (pushouts I)).TransfiniteCompositionOfShape J d.arrow where
+  toTransfiniteCompositionOfShape :=
+    { F := d.F
+      isoBot := Iso.refl _
+      incl := d.incl
+      isColimit := d.isColimit
+      fac := Category.id_comp _ }
+  map_mem := d.transition_mem
+
+/-- A selected-cell subdiagram is an iterated cell presentation. Reducing this iteration to one
+cell presentation is exactly the idempotence problem for `transfiniteCompositions`. -/
+lemma arrow_iterated (d : SubcellDiagram h) :
+    (transfiniteCompositions.{w} (pushouts I)).transfiniteCompositionsOfShape J d.arrow :=
+  d.cellChain.mem
+
 /-- The total subdiagram recovers the original colimit inclusion at the bottom stage. -/
 lemma arrow_total : (total (h := h)).arrow = h.incl.app ⊥ := by
   dsimp [SubcellDiagram.arrow, total]
