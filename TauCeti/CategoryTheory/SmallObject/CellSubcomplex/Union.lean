@@ -175,6 +175,7 @@ variable {K : Type wK} [Preorder K] {F F' G : K ⥤ C} {τ : F ⟶ G} {τ' : F' 
 variable {j j' : K} {φ : j ⟶ j'}
 
 /-- Map an attachment along a natural transformation, using one new subdiagram pushout square. -/
+@[expose]
 def map (a : Attachment (I := I) τ φ) (η : F ⟶ F') (comm : η ≫ τ' = τ)
     (sub : IsPushout (a.attaching ≫ η.app j) a.generator (F'.map φ)
       (a.inclusion ≫ η.app j')) : Attachment (I := I) τ' φ where
