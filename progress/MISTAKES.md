@@ -1887,3 +1887,17 @@ Updated: 2026-12-22T09:10:00Z
     scope and exited nonzero. The assertion was changed to use `$BASE` and the complete driver rerun
     passed; no source changed. Kind: tooling/process. Rule 16: replace base literals in assertions as
     well as command arguments, and do not mistake a harness mismatch for a proof failure.
+
+332. **The MC §4.2.3 readiness label hid a substantial cell-presentation prerequisite.** Simpson's
+    proof needs Corollary 8.7.7, Lemma 8.7.8 and Lemma 9.9.1, not only the queue's named WFS
+    monotonicity result. The direct-generator checkpoint correctly stopped before claiming the full
+    theorem and supplied a P1–P4 split. Kind: readiness/process. Rule 9/12/18: trace the original
+    proof's actual ingredients before calling a target ready, and preserve conditional packaging as
+    conditional rather than accepting it as the source theorem.
+
+333. **Two proposed substitutes for Simpson cell approximation were weaker than required.** The
+    small-object theorem gives retracts of pushouts of coproducts, not filtered presentations by
+    presentable cell complexes; ordinary filtered natural presentation does not give a
+    cardinal-filtered index. These failures were recorded before B moved to explicit cell
+    inclusions/cutoffs. Kind: false proof idea/hypothesis. Rule 1/15/18: compare exact filteredness,
+    presentability and cellular scope before using an approximation theorem.

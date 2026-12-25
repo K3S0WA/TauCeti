@@ -8178,3 +8178,16 @@ cell/lifting approximation prerequisites and provide named combinatorial data pl
 nonempty-generator consumer. Launch: `checks/next-mc-4.2.3/LAUNCH.md`. Refresh the safety bundle
 with both allocated branches. Disk is **16 GiB free**. No full verifier, external CI, push, PR,
 issue or comment is claimed.
+
+## MC §4.2.3 Direction B checkpoint — 2026-12-25T07:36:42Z
+
+Direction B submitted `20eca379e6bc190c05441019b706fded7e6f6cfe`, a 716-line PG/API and
+conditional direct-generator slice. It was **not accepted as the full theorem**: the crucial
+`J.rlp.llp = I.rlp.llp ⊓ W` equality remains an assumption of DirectGeneratorData. Simpson
+Corollary 8.7.7, right-lifting filtered exhaustion and the successor attaching-arrow factorization
+are still missing. The member's checks passed; coordinator source review confirmed the precise gap
+without rerunning the full receipt. Review and P1–P4 split:
+`checks/mc-4.2.3-b-checkpoint/`. B was asked to preserve the slice and move to independent P1
+cell presentation. A remains active and has independently committed natural presentation
+`35c039d59427` and filtered closure `ab0fedb81ab6`. Refresh the backup with all checkpoint
+heads. No full verifier, external CI, push or PR is claimed.
