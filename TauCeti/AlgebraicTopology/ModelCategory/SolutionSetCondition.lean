@@ -6,6 +6,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.MorphismProperty.IsSmall
+public import Mathlib.CategoryTheory.ObjectProperty.Small
 public import Mathlib.CategoryTheory.Presentable.SolutionSetCondition
 
 /-!
@@ -84,6 +85,39 @@ theorem solutionSetConditionAt_of_isSmall (W I : MorphismProperty C) [W.IsSmall.
   refine ⟨W, inferInstance, le_refl _, ?_⟩
   intro X Y f hf sq
   exact ⟨X, Y, f, hf, sq, 𝟙 _, Category.comp_id _⟩
+
+/-- If every map in `W` is a `κ`-filtered colimit of `κ`-presentable arrows in `W`, and every
+arrow of `I` is `κ`-presentable, then `W` satisfies the solution-set condition at `I`. -/
+theorem solutionSetConditionAt_of_exists_filtered_colimitPresentation
+    (W I : MorphismProperty C) (κ : Cardinal.{w}) [Fact κ.IsRegular]
+    [IsCardinalAccessibleCategory C κ]
+    [∀ i : I.toSet, IsCardinalPresentable i.val κ]
+    (hW : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f →
+      ∃ (J : Type w) (_ : SmallCategory J) (_ : IsCardinalFiltered J κ)
+        (p : Limits.ColimitPresentation J (Arrow.mk f)),
+        ∀ j, W (p.diag.obj j).hom ∧ IsCardinalPresentable (p.diag.obj j) κ) :
+    SolutionSetConditionAt.{w} W I := by
+  intro A B i hi
+  let P : ObjectProperty (Arrow C) := fun a ↦ W a.hom ∧ IsCardinalPresentable a κ
+  have hP : ObjectProperty.EssentiallySmall.{w} P :=
+    ObjectProperty.EssentiallySmall.of_le (fun _ ha ↦ ha.2)
+  obtain ⟨Q, hQ, hQP, hPQ⟩ := hP.exists_small_le
+  let W₀ : MorphismProperty C := ofHoms (fun a : Subtype Q ↦ a.val.hom)
+  refine ⟨W₀, inferInstance, ?_, ?_⟩
+  · rintro _ _ _ ⟨a⟩
+    exact (hQP _ a.property).1
+  · intro X Y f hf sq
+    obtain ⟨J, _, _, p, hp⟩ := hW f hf
+    let _ : IsCardinalPresentable (Arrow.mk i) κ :=
+      inferInstanceAs (IsCardinalPresentable (⟨Arrow.mk i, hi⟩ : I.toSet).val κ)
+    obtain ⟨j, a, ha⟩ := IsCardinalPresentable.exists_hom_of_isColimit κ p.isColimit sq
+    obtain ⟨b, hb, ⟨e⟩⟩ := hPQ _ (hp j)
+    refine ⟨b.left, b.right, b.hom,
+      show W₀ b.hom from ofHoms.mk (⟨b, hb⟩ : Subtype Q),
+      a ≫ e.hom, e.inv ≫ p.ι.app j, ?_⟩
+    change (a ≫ e.hom) ≫ (e.inv ≫ p.ι.app j) = sq
+    rw [Category.assoc, ← Category.assoc e.hom e.inv, e.hom_inv_id,
+      Category.id_comp, ha]
 
 /-- An accessible, accessibly embedded class of maps satisfies the solution-set condition at every
 class `I`. -/
