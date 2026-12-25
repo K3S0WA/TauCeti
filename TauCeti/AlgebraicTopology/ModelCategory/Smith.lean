@@ -7,6 +7,7 @@ module
 
 public import Mathlib.CategoryTheory.Comma.LocallySmall
 public import Mathlib.CategoryTheory.Presentable.Type
+public import TauCeti.AlgebraicTopology.ModelCategory.Accessible
 public import TauCeti.AlgebraicTopology.ModelCategory.Recognition
 public import TauCeti.AlgebraicTopology.ModelCategory.SolutionSetCondition
 public import TauCeti.CategoryTheory.MorphismProperty.CoproductSaturation
@@ -45,7 +46,8 @@ def IsDenseBetween (J I W : MorphismProperty C) : Prop :=
     ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f →
       ∀ sq : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk f,
         ∃ (P Q : C) (j : P ⟶ Q), J j ∧
-          ∃ (a : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk j) (b : CategoryTheory.Arrow.mk j ⟶ CategoryTheory.Arrow.mk f), a ≫ b = sq
+          ∃ (a : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk j)
+            (b : CategoryTheory.Arrow.mk j ⟶ CategoryTheory.Arrow.mk f), a ≫ b = sq
 
 namespace IsDenseBetween
 
@@ -56,14 +58,16 @@ lemma of (h : ∀ ⦃A B : C⦄ (i : A ⟶ B), I i →
     ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f →
       ∀ sq : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk f,
         ∃ (P Q : C) (j : P ⟶ Q), J j ∧
-          ∃ (a : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk j) (b : CategoryTheory.Arrow.mk j ⟶ CategoryTheory.Arrow.mk f), a ≫ b = sq) :
+          ∃ (a : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk j)
+            (b : CategoryTheory.Arrow.mk j ⟶ CategoryTheory.Arrow.mk f), a ≫ b = sq) :
     IsDenseBetween J I W := h
 
 /-- Extract the intermediate map and the two factorization squares supplied by density. -/
 lemma exists_factorization (h : IsDenseBetween J I W) {A B : C} (i : A ⟶ B) (hi : I i)
     {X Y : C} (f : X ⟶ Y) (hf : W f) (sq : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk f) :
     ∃ (P Q : C) (j : P ⟶ Q), J j ∧
-      ∃ (a : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk j) (b : CategoryTheory.Arrow.mk j ⟶ CategoryTheory.Arrow.mk f), a ≫ b = sq :=
+      ∃ (a : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk j)
+        (b : CategoryTheory.Arrow.mk j ⟶ CategoryTheory.Arrow.mk f), a ≫ b = sq :=
   h i hi f hf sq
 
 end IsDenseBetween
@@ -89,7 +93,8 @@ lemma inf_rlp_le_rlp_of_isDenseBetween {W I J : MorphismProperty C}
   exact ⟨{
     l := a.right ≫ l.l
     fac_left := by
-      rw [← Category.assoc, ← a.w, Category.assoc, l.fac_left, ← CategoryTheory.Arrow.comp_left, hab]
+      rw [← Category.assoc, ← a.w, Category.assoc, l.fac_left,
+        ← CategoryTheory.Arrow.comp_left, hab]
     fac_right := by rw [Category.assoc, l.fac_right, ← CategoryTheory.Arrow.comp_right, hab] }⟩
 
 section SmithConstruction
@@ -177,7 +182,8 @@ private noncomputable def bekeInterpolationData (W I : MorphismProperty C)
 private noncomputable def bekeFirst (W I : MorphismProperty C)
     (hW : SolutionSetConditionAt.{w} W I) [HasFiniteColimits C]
     [HasSmallObjectArgument.{w} I] (s : SmithIndex W I hW) :
-    CategoryTheory.Arrow.mk s.1.val.hom ⟶ CategoryTheory.Arrow.mk (bekeInterpolationData W I hW s).j :=
+    CategoryTheory.Arrow.mk s.1.val.hom ⟶
+      CategoryTheory.Arrow.mk (bekeInterpolationData W I hW s).j :=
   CategoryTheory.Arrow.homMk' s.2.2.left (bekeInterpolationData W I hW s).l
     (bekeInterpolationData W I hW s).hl
 
@@ -202,7 +208,8 @@ private lemma bekeFirst_comp_bekeSecond (W I : MorphismProperty C)
   let d := bekeInterpolationData W I hW s
   apply CategoryTheory.Arrow.hom_ext
   · rfl
-  · simp only [bekeFirst, bekeSecond, CategoryTheory.Arrow.comp_right, CategoryTheory.Arrow.homMk'_right]
+  · simp only [bekeFirst, bekeSecond, CategoryTheory.Arrow.comp_right,
+      CategoryTheory.Arrow.homMk'_right]
     rw [← Category.assoc, d.lq]
 
 private lemma bekeInterpolationData_mem (W I : MorphismProperty C)
@@ -237,6 +244,30 @@ theorem exists_isSmall_isDenseBetween [IsLocallyPresentable.{w} C]
     exact (bekeFirst_comp_bekeSecond W I hW s f b).trans hab
 
 end SmithConstruction
+
+section NamedSmithConstruction
+
+variable [IsLocallyPresentable.{w} C] (W I : MorphismProperty C)
+variable [I.IsSmall.{w}] [W.HasTwoOutOfThreeProperty]
+variable (hI : I.rlp ≤ W) (hW : SolutionSetConditionAt.{w} W I)
+
+/-- The small weak-cofibration generator chosen by Smith's solution-set construction. -/
+noncomputable def smithGenerator : MorphismProperty C :=
+  (exists_isSmall_isDenseBetween W I hI hW).choose
+
+/-- Smith's chosen generator is small. -/
+lemma smithGenerator_isSmall : (smithGenerator W I hI hW).IsSmall.{w} :=
+  (exists_isSmall_isDenseBetween W I hI hW).choose_spec.1
+
+/-- Every chosen Smith generator is a weak cofibration. -/
+lemma smithGenerator_le : smithGenerator W I hI hW ≤ I.rlp.llp ⊓ W :=
+  (exists_isSmall_isDenseBetween W I hI hW).choose_spec.2.1
+
+/-- The chosen Smith generator is dense between `I` and `W`. -/
+lemma isDenseBetween_smithGenerator : IsDenseBetween (smithGenerator W I hI hW) I W :=
+  (exists_isSmall_isDenseBetween W I hI hW).choose_spec.2.2
+
+end NamedSmithConstruction
 
 /-- The lifting closure of a small class is contained in any class which is closed under
 retracts, pushouts, coproducts, and transfinite compositions. -/
@@ -352,6 +383,95 @@ lemma trivialFibrations_smithModelCategory :
   (exists_smithModelCategory W I J hI hJ hd).choose_spec.2.2.2.2
 
 end SmithModelCategory
+
+section NamedSmithModelCategory
+
+variable [IsLocallyPresentable.{w} C] (W I : MorphismProperty C)
+variable [I.IsSmall.{w}] [W.HasTwoOutOfThreeProperty] [W.IsStableUnderRetracts]
+variable [(I.rlp.llp ⊓ W).IsStableUnderCobaseChange]
+variable [(I.rlp.llp ⊓ W).IsStableUnderTransfiniteComposition.{w}]
+variable (hI : I.rlp ≤ W) (hW : SolutionSetConditionAt.{w} W I)
+
+/-- The model structure chosen by Smith's recognition theorem, with its canonical small
+generator. -/
+@[instance_reducible]
+noncomputable def smithRecognizedModel : ModelCategory C := by
+  let _ : (smithGenerator W I hI hW).IsSmall.{w} := smithGenerator_isSmall W I hI hW
+  exact smithModelCategory W I (smithGenerator W I hI hW) hI
+    (smithGenerator_le W I hI hW) (isDenseBetween_smithGenerator W I hI hW)
+
+/-- The weak equivalences of the named Smith model are `W`. -/
+lemma weakEquivalences_smithRecognizedModel :
+    @weakEquivalences _ _ (smithRecognizedModel W I hI hW).categoryWithWeakEquivalences = W := by
+  let _ : (smithGenerator W I hI hW).IsSmall.{w} := smithGenerator_isSmall W I hI hW
+  exact weakEquivalences_smithModelCategory W I (smithGenerator W I hI hW) hI
+    (smithGenerator_le W I hI hW) (isDenseBetween_smithGenerator W I hI hW)
+
+/-- The cofibrations of the named Smith model are generated by `I`. -/
+lemma cofibrations_smithRecognizedModel :
+    @cofibrations _ _ (smithRecognizedModel W I hI hW).categoryWithCofibrations = I.rlp.llp := by
+  let _ : (smithGenerator W I hI hW).IsSmall.{w} := smithGenerator_isSmall W I hI hW
+  exact cofibrations_smithModelCategory W I (smithGenerator W I hI hW) hI
+    (smithGenerator_le W I hI hW) (isDenseBetween_smithGenerator W I hI hW)
+
+/-- The fibrations of the named Smith model are right-orthogonal to its chosen generator. -/
+lemma fibrations_smithRecognizedModel :
+    @fibrations _ _ (smithRecognizedModel W I hI hW).categoryWithFibrations =
+      (smithGenerator W I hI hW).rlp := by
+  let _ : (smithGenerator W I hI hW).IsSmall.{w} := smithGenerator_isSmall W I hI hW
+  let _ : HasSmallObjectArgument.{w} (smithGenerator W I hI hW) :=
+    hasSmallObjectArgument_of_isLocallyPresentable _
+  let hJ := smithGenerator_le W I hI hW
+  let hd := isDenseBetween_smithGenerator W I hI hW
+  calc
+    _ = (I.rlp.llp ⊓ W).rlp := fibrations_smithModelCategory W I _ hI hJ hd
+    _ = (smithGenerator W I hI hW).rlp.llp.rlp := by
+      rw [llp_rlp_eq_inf_of_isDenseBetween W I _ hJ hd]
+    _ = (smithGenerator W I hI hW).rlp := rlp_llp_rlp _
+
+/-- The trivial cofibrations are generated by the chosen Smith generator. -/
+lemma trivialCofibrations_smithRecognizedModel :
+    @trivialCofibrations _ _ (smithRecognizedModel W I hI hW).categoryWithCofibrations
+      (smithRecognizedModel W I hI hW).categoryWithWeakEquivalences =
+        (smithGenerator W I hI hW).rlp.llp := by
+  let _ : (smithGenerator W I hI hW).IsSmall.{w} := smithGenerator_isSmall W I hI hW
+  let _ : HasSmallObjectArgument.{w} (smithGenerator W I hI hW) :=
+    hasSmallObjectArgument_of_isLocallyPresentable _
+  let hJ := smithGenerator_le W I hI hW
+  let hd := isDenseBetween_smithGenerator W I hI hW
+  exact (trivialCofibrations_smithModelCategory W I _ hI hJ hd).trans
+    (llp_rlp_eq_inf_of_isDenseBetween W I _ hJ hd).symm
+
+/-- The trivial cofibrations of the named Smith model are the weak cofibrations. -/
+lemma trivialCofibrations_smithRecognizedModel_eq_inf :
+    @trivialCofibrations _ _ (smithRecognizedModel W I hI hW).categoryWithCofibrations
+      (smithRecognizedModel W I hI hW).categoryWithWeakEquivalences = I.rlp.llp ⊓ W := by
+  let _ : (smithGenerator W I hI hW).IsSmall.{w} := smithGenerator_isSmall W I hI hW
+  exact trivialCofibrations_smithModelCategory W I (smithGenerator W I hI hW) hI
+    (smithGenerator_le W I hI hW) (isDenseBetween_smithGenerator W I hI hW)
+
+/-- The trivial fibrations of the named Smith model are `I.rlp`. -/
+lemma trivialFibrations_smithRecognizedModel :
+    @trivialFibrations _ _ (smithRecognizedModel W I hI hW).categoryWithFibrations
+      (smithRecognizedModel W I hI hW).categoryWithWeakEquivalences = I.rlp := by
+  let _ : (smithGenerator W I hI hW).IsSmall.{w} := smithGenerator_isSmall W I hI hW
+  exact trivialFibrations_smithModelCategory W I (smithGenerator W I hI hW) hI
+    (smithGenerator_le W I hI hW) (isDenseBetween_smithGenerator W I hI hW)
+
+/-- The named Smith model is combinatorial with its displayed generators. -/
+lemma isCombinatorialModel_smithRecognizedModel :
+    @IsCombinatorialModel.{w} C _ (smithRecognizedModel W I hI hW) I
+      (smithGenerator W I hI hW) inferInstance (smithGenerator_isSmall W I hI hW) := by
+  let _ : ModelCategory C := smithRecognizedModel W I hI hW
+  let _ : (smithGenerator W I hI hW).IsSmall.{w} := smithGenerator_isSmall W I hI hW
+  refine { isLocallyPresentable := inferInstance, isCofibrantlyGenerated := ?_ }
+  exact {
+    hasSmallObjectArgument_I := hasSmallObjectArgument_of_isLocallyPresentable I
+    hasSmallObjectArgument_J := hasSmallObjectArgument_of_isLocallyPresentable _
+    cofibrations_eq := cofibrations_smithRecognizedModel W I hI hW
+    trivialCofibrations_eq := trivialCofibrations_smithRecognizedModel W I hI hW }
+
+end NamedSmithModelCategory
 
 /-- Smith's recognition theorem. For a locally presentable category, a retract-stable class
 `W` with two out of three, a small `I` with `I.rlp ≤ W`, stability of `I.rlp.llp ⊓ W` under
