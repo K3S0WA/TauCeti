@@ -1,0 +1,5 @@
+local-axioms: TauCeti.CategoryTheory.SmallObject.CellSubcomplex.ReindexingConsumer: checked 16 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.SmallObject.CellSubcomplex.Union: checked 137 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.SmallObject.CellSubcomplex.Reindexing: checked 76 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.SmallObject.CellSubcomplex.UnionConsumer: checked 20 compiled declaration(s)
+local-axioms: checked 4 changed module(s), 249 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

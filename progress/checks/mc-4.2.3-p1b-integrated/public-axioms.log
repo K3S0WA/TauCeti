@@ -1,0 +1,45 @@
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.Attachment.reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.arrow_cutoff_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.Staged.isColimit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.underSquare_isPushout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.union_isPushout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.union_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.union' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.arrow_union_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.CellPresentationType.total_typeGenerator_cutoffConsumer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.CellPresentationType.empty_typeGenerator_cutoffConsumer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.CellPresentationType.totalUnionAttachment_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.CellPresentationType.totalUnionAttachment_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.CellPresentationType.total_union_cells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.CellPresentationType.empty_union_cells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

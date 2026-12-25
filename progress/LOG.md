@@ -8372,3 +8372,11 @@ are proved, with actual cell membership from accepted flattening. Independent re
 **4/4**, spans and exact-base lint. Review: `checks/mc-4.2.3-p1b-complete/REVIEW.md`. Refresh the
 backup, then integrate and continue to filtered small-subcomplex presentation. No full verifier,
 external CI, push or PR is claimed.
+
+## P1b integrated — 2026-12-25T21:35:04Z
+
+Integrated accepted selected-cell reindexing through `b25e835fdbc46b6a629f9bb8b8de08bf6a09becc`.
+All four source hashes match the accepted head. Integrated replay passed the 2,660-job build, all
+four replays, native **249/0**, 15 standard-only axiom reports, isModule **4/4**, spans and
+exact-base lint. Review: `checks/mc-4.2.3-p1b-integrated/REVIEW.md`. Next: filtered
+small-subcomplex presentation and final Smith assembly. Refresh the backup.
