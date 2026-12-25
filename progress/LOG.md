@@ -8263,3 +8263,12 @@ along `e⁻¹`, so the claimed map has an explicit two-cell presentation and bel
 class. The raw diagram/pruning slices are preserved; no flattening theorem is accepted. Review:
 `checks/mc-4.2.3-p1a-checkpoint/REVIEW.md`. The member's budget then ended `smy2pwuf2` as
 exhausted. Refresh the backup before any corrected replacement attempt.
+
+## Corrected P1a concatenation launched — 2026-12-25T17:59:12Z
+
+Started one-member Ultramath `smy3any9l` with the selected Kimi model, maximum reasoning,
+**400 steps and 720 minutes**, on `al/cell-concatenation-r2` at exact base
+`b7df2ce0023e3678de90c9a6562237d8448cad82`. The task explicitly includes the two-cell
+pushout calculation invalidating the previous counterexample. Success remains generic
+concatenation/flattening and actual selected-cell membership, not a new obstruction or nested
+packaging. Launch: `checks/mc-4.2.3-p1a-checkpoint/R2_LAUNCH.md`. Refresh the backup.
