@@ -1,0 +1,17 @@
+Only .lake/build and .lake/dot-notation-context were removed from finished, clean, backed-up worktrees. Sources, branches, commits, worktrees, shared packages and active programme were preserved.
+verify-transfinite-projective | head=e877537175ab15527b889f98348b633c8f1662e6 | clean=yes | backed_up=yes | removed_MiB=62
+verify-transfinite-projective-alt | head=c0a79731d32c4e03fc89f7e0c00af045c8674a55 | clean=yes | backed_up=yes | removed_MiB=34
+verify-left-proper-pushout | head=9b76bcb1883ca1d56637613f03b5a8aa8426161f | clean=yes | backed_up=yes | removed_MiB=7
+verify-left-proper-pushout-alt | head=f8da6463706fcfd1505ce30600cad908cb5b5702 | clean=yes | backed_up=yes | removed_MiB=7
+verify-accessibility-completeness-r3 | head=eaf25b75ecc3c6544e7e478e260ad03250b669cc | clean=yes | backed_up=yes | removed_MiB=15
+verify-cofibrant-pushout | head=40ee42054fb4b026080b0659d1555226808a48be | clean=yes | backed_up=yes | removed_MiB=7
+verify-cofibrant-pushout-alt | head=d3cfec59308937e842b5de4722e1e7fdd34841cb | clean=yes | backed_up=yes | removed_MiB=7
+integrated-cofibrant-pushout | head=b7337f924e500764bee7107af237fd938266c821 | clean=yes | backed_up=yes | removed_MiB=0
+verify-fibrant-pullback | absent (no action)
+verify-fibrant-pullback-alt | absent (no action)
+verify-homotopy-cartesian | head=60eeb5267c05aad0c540571c6677d0c24b6f54e7 | clean=yes | backed_up=yes | removed_MiB=7
+verify-homotopy-cartesian-alt | head=7d2007d330310d350db499a73a5600d475545fb3 | clean=yes | backed_up=yes | removed_MiB=7
+integrated-homotopy-cartesian | head=dd374a593e3ebfc89dd5b001d473e0a8d8ba2168 | clean=yes | backed_up=yes | removed_MiB=7
+TOTAL_removed_MiB=160
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   17G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

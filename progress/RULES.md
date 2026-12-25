@@ -21,6 +21,29 @@ If another target turns out to need a **new** collar or gluing result, stop that
 in `progress/HELP.md`, and take the next one. Copy this exclusion into the task of every geometric
 topology run.
 
+## 2026-12-25 submission-backlog steering update (Luuk; source `92cbd16cca`)
+
+- **Submission branches come before new proof targets.** Up to 20 pull requests a day may be opened.
+  Prepare the first ten `pr/sub-*` branches in the note's order before launching further targets;
+  an existing proof run may continue beside this work if disk allows.
+- **The submission gate is three checks, not a full verifier.** On the exact committed head, build
+  every changed module with warnings fatal, run scoped lint against its exact upstream base, and
+  run the axiom check. Upstream main must be from the last two days. Record all three in
+  `SUBMISSIONS.md` with head, base, files, added lines, roadmap labels, a two-or-three-sentence
+  description and the Q1–Q5 Quality pass. No full verifier or full receipt is required for
+  submission branches; Tau Ceti CI performs the full build. This replaces the old full-receipt and
+  75-GB submission rules.
+- **Branch shape.** Each `pr/sub-<name>` starts from newest upstream main with one roadmap section
+  (or sections that belong together) and every required file absent upstream. Diff at most 3,000
+  added lines, new files at most 1,250 lines, only `TauCeti/`. Exclude every `*Consumer.lean`,
+  `*Checks.lean`, `Examples/` file and anonymous `example`. Two branches may not contain the same
+  new file: if they share one, the first carries it and the second waits for its merge.
+- **Refresh the safety bundle after EVERY submission branch**, not only after accepted proofs.
+  Claude collects it three times a day. Apply rules 1–24 and the Quality pass before listing each
+  branch. Branches importing `ModelCategory/Quillen.lean` wait for TauCeti#63040; branches importing
+  `SmallObjectArgument.lean` wait for TauCeti#66097. Start the next batch immediately when a blocker
+  merges. Files named in the note as taken by Claude are not redone.
+
 ## 2026-12-24 second-note steering update (Claude; source `29ecd420af`)
 
 - After the MC §3.3.2 verdict, prepare `pr/accessibility-completeness-r3` as the next pull-request
@@ -109,12 +132,10 @@ topology run.
   at least **15 GB free**. Never let free space fall below **10 GB**. Run `df -h` before every build
   and at every milestone, recording the actual reading in `progress/LOG.md`. Below **25 GB**, clean
   up first: build outputs of pushed or abandoned worktrees, replay outputs and scratch.
-- **75 GB to start a full verifier; one full-build tree at a time.** Start a full verifier only with
-  at least **75 GB free**, because one run needs about 55 GB. Never have two full-build trees at the
-  same time. Delete the previous full-build tree immediately after its receipt is saved, preserving
-  target artifacts and the receipt first. Run every full build in the background with a loop that
-  checks `df -h` every minute and stops the build when free space falls below 10 GB. The 15 GB rule
-  above remains in force for small named-target builds.
+- **No full verifier for submission branches.** The old 75-GB and full-receipt submission rules are
+  deleted. Use the three-check gate above on the exact head: warning-fatal changed-module build,
+  exact-base lint and axiom check. This does not relax the 15-GB small-build start gate or the
+  10-GB floor, and evidence writes stay outside the checked tree.
 - **A full disk is never a reason to stop or wait: clean up and continue.** Remove only rebuildable
   outputs within those protection constraints; do not sacrifice unpublished source or refs to free
   space.

@@ -7652,3 +7652,49 @@ upstream-only positive refs, is **6,889,119 bytes**, and has SHA-256
 `e877537175`, both resume branches, and `programme` at `b273e7be188`. Verification:
 `checks/mc-3.2.6-a-backup-refresh.log`; manifest: `backup/tauceti-unpushed.txt`. Disk is **16 GiB
 free**. No full verifier, push or PR was made. Direction B remains active; the reminder stays live.
+
+## MC §3.2.6 integrated and next-target cleanup — 2026-12-25T00:31:32Z
+
+Integrated the complete accepted eleven-module WellOrder directory unchanged as
+`521417f333777212302f41f3c065d2ca6b3e4493` (2,553 new lines on `programme`). The full model
+structure, both WFS classes, relative/canonical latching characterizations, recursive factorization
+and Brown colimit invariance are now on `programme`. Integrated replay passed the **2,364-job**
+build, all eleven replays, **14** allowed axiom reports, independent Fin 2 and empty-order
+consumers, native LocalAxioms **494/0**, focused isModule 11/11, and spans max **49**. The separate
+KInjective consumer-dependency build passed **4,120 jobs**. Review:
+`checks/mc-3.2.6-integrated-review.md`. MISTAKES.md entries 304–306 record scope/cache harness
+issues only. Direction B ended without submission; WIP `c0a79731d32` is preserved but unaccepted.
+
+Before this replay, deleted only build/linter outputs from finished, clean, backed-up worktrees:
+**160 MiB**, with no source, branch, commit, worktree or shared package removed. Disk is **17 GiB
+free**. Cleanup inventory: `checks/finished-backed-up-cleanup-next-target.log`. The largest project
+directories measured by `du` are `verify-inserter-universal` **9.3G**, `.cache` **11G**, and
+`repo` **11G**; most other worktrees are about **1.3G** each. See
+`checks/disk-largest-next-target.log`.
+
+The backup includes A and B's unaccepted WIP, passes `git bundle verify`, emits **18 refs** with
+**16 prerequisites** and two upstream-only positive refs, is **6,901,310 bytes**, and has SHA-256
+`97ae0d9d30c6a4b3cdf0178d6d1ff429d406470edd9b6adbbc6326eb61c46b92`. Verification:
+`checks/mc-3.2.6-integrated-backup-refresh.log`.
+
+§3.2.6 is marked finished. Recomputed labels: next is §4.1.1; §4.1.2 and §6.1.1 open after it;
+§4.2.3/§4.2.4 follow; §5.1.1 follows and opens §5.1.3 and §5.2.2. #67588 is merged but #67569 is
+still open, so both AL rows stay held. Student-project #285 rows remain off limits. Starting
+§4.1.1 immediately with two Kimi/max members after its launch audit.
+
+## Submission workflow change and backlog priority — 2026-12-25T00:33:18Z
+
+Read `claude-notes` at exact commit `92cbd16cca96324ecdbb366996a91bd40364a5f1`. Luuk now gives
+submission backlog priority over new proof targets: up to 20 pull requests a day, beginning with
+the first ten `pr/sub-*` branches in the note's order. The prepared MC §4.1.1 run has **not** been
+launched. No existing proof run needs interruption.
+
+Updated `RULES.md` and `SUBMISSIONS.md`: the old full-verifier/full-receipt and 75-GB submission
+rules are deleted. Every submission branch now uses newest upstream main from the last two days and
+requires exactly three checks on its committed head: warning-fatal build of changed modules,
+exact-base lint and axiom check. Each listing also needs head, base, files, added lines, roadmap
+labels, a two-or-three-sentence description and the Q1–Q5 Quality pass. Exclude Consumer, Checks,
+Examples and anonymous examples. No new file may occur in two branches. Refresh the backup bundle
+after **every** branch because Claude collects it three times a day. Dependencies importing Quillen
+wait for #63040; those importing SmallObjectArgument wait for #66097. Files assigned to Claude are
+not redone. The #285 exclusions remain unchanged.

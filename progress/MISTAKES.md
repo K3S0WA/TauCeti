@@ -1721,3 +1721,22 @@ Updated: 2026-12-22T09:10:00Z
     native 260/0 audit had passed. Correcting the expected count to six made the complete replay
     pass; no candidate source was changed. Kind: tooling/workflow. Rule: derive module counts from
     `modules.txt` when adapting integrated review scripts.
+
+304. **The first MC §3.2.6 integration patch omitted the preserved WIP base modules.** Applying only
+    A's seven-file diff failed because `Factorization`, `Recursion` and `Reindex` were not on
+    `programme`; no partial commit was made. Integrating the complete eleven-file WellOrder
+    directory fixed the scope and every source hash matched A. Kind: process/integration. Rule:
+    include the full target dependency directory when the accepted branch contains unmerged WIP.
+
+305. **The finished-output cleanup helper failed twice before deleting anything.** It mistakenly
+    called `.stdout` on an already returned string, so the cleanup aborted at its first inventory
+    lookup with no deletion. The corrected helper verified each clean backed-up head before
+    removing only 160 MiB of build/linter outputs. Kind: tooling/workflow. Rule: test cleanup
+    scripts on one entry before batch deletion and record that no source was touched.
+
+306. **The MC §3.2.6 integrated replay initially hit evidence and dependency-cache harness issues.**
+    An uncommitted backup log made the main tree dirty, and the public consumer's KInjective
+    dependency artifact was missing after the finished-output cleanup. Moving the log outside the
+    checked tree and rebuilding that dependency with warnings fatal (4,120 jobs) made the complete
+    replay pass. Kind: tooling/workflow. Rule: isolate evidence writes and check ordinary-import
+    dependencies after cleaning build outputs; these were not candidate failures.

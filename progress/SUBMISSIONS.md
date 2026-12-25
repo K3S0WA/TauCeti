@@ -1,13 +1,15 @@
 # Submission branches
 
-Updated: 2026-12-24T16:47:48Z
+Updated: 2026-12-25T00:33:18Z
 
 Each listed branch starts from current upstream main and contains only its section's Lean files and necessary
 unmerged helpers. Requirements checked here: TauCeti/-only diff, at most 3000 added lines, at most
-1250 lines per new file, both cache fetches, complete clean local verification on the exact branch head,
-receipt archived locally, then push to the connected fork. No pull request is opened by this programme and
-a local receipt is not external CI. Branches already present in this file are ordinary independent PR
-branches, not a stacked series; always use the recorded upstream-base hash.
+1250 lines per new file, and on the exact committed head a warning-fatal build of every changed
+module, scoped lint against the exact upstream base, and an axiom check. Upstream main must be from
+the last two days. The three results are archived locally; no full verifier or full receipt is
+required. No pull request is opened by this programme and these local checks are not external CI.
+Branches already present in this file are ordinary independent PR branches, not a stacked series;
+always use the recorded upstream-base hash.
 
 **Immutability.** After a branch is listed here, do not amend, reset, force-push, or add commits to it.
 It may change only if the fork branch `claude-notes` explicitly requests that change in `NOTES.md`.
