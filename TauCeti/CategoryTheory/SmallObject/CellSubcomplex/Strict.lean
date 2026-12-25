@@ -232,3 +232,233 @@ instance : Category (StrictObject h) where
   assoc _f _g _h := StrictHom.eq _ _
 
 end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram
+namespace CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram
+
+open CategoryTheory Limits
+
+universe wα wJ w v u
+
+variable {C : Type u} [Category.{v} C]
+variable {I : MorphismProperty C}
+variable {J : Type wJ} [LinearOrder J] [SuccOrder J] [OrderBot J] [WellFoundedLT J]
+variable {X Y : C} {f : X ⟶ Y} {h : (pushouts I).TransfiniteCompositionOfShape J f}
+
+namespace StrictObject
+
+/-- The underlying selected-cell diagram functor. -/
+@[expose, implicit_reducible]
+def forget : StrictObject h ⥤ SubcellDiagram h where
+  obj d := d.toSubcell
+  map m := m.toHom
+
+end StrictObject
+
+namespace StrictHom
+
+variable {α : Type wα} [Category.{wα} α] [HasColimitsOfSize.{wα, wα} C]
+
+/-- Attaching maps from members with a common strict upper bound agree in the staged colimit. -/
+lemma attaching_colimit_eq_of_common (D : α ⥤ StrictObject h) {j : J} (hj : ¬IsMax j)
+    {a b c : α} (u : a ⟶ c) (v : b ⟶ c)
+    (ha : j ∈ (D.obj a).toSubcell.cells) (hb : j ∈ (D.obj b).toSubcell.cells) :
+    (D.obj a).data.attaching j hj ha ≫
+        colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) j) a =
+      (D.obj b).data.attaching j hj hb ≫
+        colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) j) b := by
+  have hu : (D.map u).toHom.stages.app j ≫
+      colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) j) c =
+      colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) j) a := by
+    simpa [Staged.stage, stagedData, forget, StrictObject.forget] using
+      (colimit.w (Staged.stage (stagedData (D ⋙ StrictObject.forget)) j) u)
+  have hv : (D.map v).toHom.stages.app j ≫
+      colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) j) c =
+      colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) j) b := by
+    simpa [Staged.stage, stagedData, forget, StrictObject.forget] using
+      (colimit.w (Staged.stage (stagedData (D ⋙ StrictObject.forget)) j) v)
+  calc
+    _ = ((D.obj a).data.attaching j hj ha ≫ (D.map u).toHom.stages.app j) ≫
+        colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) j) c := by
+      rw [Category.assoc, hu]
+    _ = (D.obj c).data.attaching j hj ((D.map u).toHom.cells ha) ≫
+        colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) j) c := by
+      rw [(D.map u).attaching j hj ha]
+    _ = ((D.obj b).data.attaching j hj hb ≫ (D.map v).toHom.stages.app j) ≫
+        colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) j) c := by
+      rw [(D.map v).attaching j hj hb]
+    _ = _ := by rw [Category.assoc, hv]
+
+/-- Generator inclusions from members with a common strict upper bound agree in the colimit. -/
+lemma inclusion_colimit_eq_of_common (D : α ⥤ StrictObject h) {j : J} (hj : ¬IsMax j)
+    {a b c : α} (u : a ⟶ c) (v : b ⟶ c)
+    (ha : j ∈ (D.obj a).toSubcell.cells) (hb : j ∈ (D.obj b).toSubcell.cells) :
+    (D.obj a).data.inclusion j hj ha ≫
+        colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) (Order.succ j)) a =
+      (D.obj b).data.inclusion j hj hb ≫
+        colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) (Order.succ j)) b := by
+  have hu : (D.map u).toHom.stages.app (Order.succ j) ≫
+      colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) (Order.succ j)) c =
+      colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) (Order.succ j)) a := by
+    simpa [Staged.stage, stagedData, forget, StrictObject.forget] using
+      (colimit.w (Staged.stage (stagedData (D ⋙ StrictObject.forget)) (Order.succ j)) u)
+  have hv : (D.map v).toHom.stages.app (Order.succ j) ≫
+      colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) (Order.succ j)) c =
+      colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) (Order.succ j)) b := by
+    simpa [Staged.stage, stagedData, forget, StrictObject.forget] using
+      (colimit.w (Staged.stage (stagedData (D ⋙ StrictObject.forget)) (Order.succ j)) v)
+  calc
+    _ = ((D.obj a).data.inclusion j hj ha ≫
+        (D.map u).toHom.stages.app (Order.succ j)) ≫
+        colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) (Order.succ j)) c := by
+      rw [Category.assoc, hu]
+    _ = (D.obj c).data.inclusion j hj ((D.map u).toHom.cells ha) ≫
+        colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) (Order.succ j)) c := by
+      rw [(D.map u).inclusion j hj ha]
+    _ = ((D.obj b).data.inclusion j hj hb ≫
+        (D.map v).toHom.stages.app (Order.succ j)) ≫
+        colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) (Order.succ j)) c := by
+      rw [(D.map v).inclusion j hj hb]
+    _ = _ := by rw [Category.assoc, hv]
+
+variable [IsFiltered α]
+
+/-- Attaching maps into a filtered staged union are independent of the selecting member. -/
+lemma attaching_colimit_eq (D : α ⥤ StrictObject h) {j : J} (hj : ¬IsMax j)
+    (a b : α) (ha : j ∈ (D.obj a).toSubcell.cells) (hb : j ∈ (D.obj b).toSubcell.cells) :
+    (D.obj a).data.attaching j hj ha ≫
+        colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) j) a =
+      (D.obj b).data.attaching j hj hb ≫
+        colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) j) b :=
+  attaching_colimit_eq_of_common D hj (IsFiltered.leftToMax a b) (IsFiltered.rightToMax a b) ha hb
+
+/-- Generator inclusions into a filtered staged union are independent of the selecting member. -/
+lemma inclusion_colimit_eq (D : α ⥤ StrictObject h) {j : J} (hj : ¬IsMax j)
+    (a b : α) (ha : j ∈ (D.obj a).toSubcell.cells) (hb : j ∈ (D.obj b).toSubcell.cells) :
+    (D.obj a).data.inclusion j hj ha ≫
+        colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) (Order.succ j)) a =
+      (D.obj b).data.inclusion j hj hb ≫
+        colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) (Order.succ j)) b :=
+  inclusion_colimit_eq_of_common D hj (IsFiltered.leftToMax a b) (IsFiltered.rightToMax a b) ha hb
+
+end StrictHom
+
+end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram
+
+namespace CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.StrictObject
+
+open CategoryTheory Limits
+
+universe wα wJ w v u
+
+variable {C : Type u} [Category.{v} C]
+variable {I : MorphismProperty C}
+variable {J : Type wJ} [LinearOrder J] [SuccOrder J] [OrderBot J] [WellFoundedLT J]
+variable {X Y : C} {f : X ⟶ Y} {h : (pushouts I).TransfiniteCompositionOfShape J f}
+variable {α : Type wα} [Category.{wα} α] [HasColimitsOfSize.{wα, wα} C] [IsFiltered α]
+
+/-- The strict attaching map induced by choosing a selecting family member. -/
+@[expose, implicit_reducible]
+noncomputable def unionAttaching (D : α ⥤ StrictObject h) {j : J} (hj : ¬IsMax j)
+    (hc : j ∈ unionCells (D ⋙ StrictObject.forget)) :
+    (totalAttachment (h := h) j hj).A ⟶
+      colimit (Staged.stage (stagedData (D ⋙ StrictObject.forget)) j) :=
+  (D.obj (Classical.choose hc)).data.attaching j hj (Classical.choose_spec hc) ≫
+    colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) j) (Classical.choose hc)
+
+/-- The strict generator inclusion induced by choosing a selecting family member. -/
+@[expose, implicit_reducible]
+noncomputable def unionInclusion (D : α ⥤ StrictObject h) {j : J} (hj : ¬IsMax j)
+    (hc : j ∈ unionCells (D ⋙ StrictObject.forget)) :
+    (totalAttachment (h := h) j hj).B ⟶
+      colimit (Staged.stage (stagedData (D ⋙ StrictObject.forget)) (Order.succ j)) :=
+  (D.obj (Classical.choose hc)).data.inclusion j hj (Classical.choose_spec hc) ≫
+    colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) (Order.succ j))
+      (Classical.choose hc)
+
+/-- The chosen union attaching map agrees with any selecting member. -/
+lemma unionAttaching_eq (D : α ⥤ StrictObject h) {j : J} (hj : ¬IsMax j)
+    (hc : j ∈ unionCells (D ⋙ StrictObject.forget))
+    (a : α) (ha : j ∈ (D.obj a).toSubcell.cells) :
+    unionAttaching D hj hc = (D.obj a).data.attaching j hj ha ≫
+      colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) j) a :=
+  StrictHom.attaching_colimit_eq D hj (Classical.choose hc) a (Classical.choose_spec hc) ha
+
+/-- The chosen union generator inclusion agrees with any selecting member. -/
+lemma unionInclusion_eq (D : α ⥤ StrictObject h) {j : J} (hj : ¬IsMax j)
+    (hc : j ∈ unionCells (D ⋙ StrictObject.forget))
+    (a : α) (ha : j ∈ (D.obj a).toSubcell.cells) :
+    unionInclusion D hj hc = (D.obj a).data.inclusion j hj ha ≫
+      colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) (Order.succ j)) a :=
+  StrictHom.inclusion_colimit_eq D hj (Classical.choose hc) a (Classical.choose_spec hc) ha
+
+/-- The original bottom cocone of strict objects is a colimit. -/
+noncomputable def originalBottomIsColimit (D : α ⥤ StrictObject h) :
+    IsColimit (originalCocone (D ⋙ StrictObject.forget) ⊥) := by
+  let _ : IsConnected α := IsFiltered.isConnected α
+  let _ (a : α) : IsIso ((originalCocone (D ⋙ StrictObject.forget) ⊥).ι.app a) :=
+    (D.obj a).data.bottom
+  let _ : IsIso (originalCocone (D ⋙ StrictObject.forget) ⊥).ι :=
+    NatIso.isIso_of_isIso_app _
+  exact (originalCocone (D ⋙ StrictObject.forget) ⊥).isColimitOfIsIsoColimMapι
+
+/-- The filtered staged union of strict selected-cell objects. -/
+@[expose, implicit_reducible]
+noncomputable def union (D : α ⥤ StrictObject h) : StrictObject h where
+  toSubcell := SubcellDiagram.union (D ⋙ StrictObject.forget)
+  data :=
+    { bottom := isIso_unionToOriginal_bot_of_isColimit _ (originalBottomIsColimit D)
+      attaching j hj hc := unionAttaching D hj hc
+      inclusion j hj hc := unionInclusion D hj hc
+      sub j hj hc := by
+        let a := Classical.choose hc
+        have ha : j ∈ (D.obj a).toSubcell.cells := Classical.choose_spec hc
+        rw [unionAttaching_eq D hj hc a ha, unionInclusion_eq D hj hc a ha]
+        exact union_isPushout_of_attachment (D ⋙ StrictObject.forget) hj a ha
+          ((D.obj a).data.attachment hj ha)
+      overAttaching j hj hc := by
+        change unionAttaching D hj hc ≫ (unionToOriginal (D ⋙ StrictObject.forget)).app j = _
+        let a := Classical.choose hc
+        have ha : j ∈ (D.obj a).toSubcell.cells := Classical.choose_spec hc
+        rw [unionAttaching_eq D hj hc a ha, Category.assoc, unionToOriginal_ι]
+        exact (D.obj a).data.overAttaching j hj ha
+      overInclusion j hj hc := by
+        change unionInclusion D hj hc ≫
+          (unionToOriginal (D ⋙ StrictObject.forget)).app (Order.succ j) = _
+        let a := Classical.choose hc
+        have ha : j ∈ (D.obj a).toSubcell.cells := Classical.choose_spec hc
+        rw [unionInclusion_eq D hj hc a ha, Category.assoc, unionToOriginal_ι]
+        exact (D.obj a).data.overInclusion j hj ha }
+
+end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.StrictObject
+
+namespace CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.StrictHom
+
+open CategoryTheory Limits
+
+universe wα wJ w v u
+
+variable {C : Type u} [Category.{v} C]
+variable {I : MorphismProperty C}
+variable {J : Type wJ} [LinearOrder J] [SuccOrder J] [OrderBot J] [WellFoundedLT J]
+variable {X Y : C} {f : X ⟶ Y} {h : (pushouts I).TransfiniteCompositionOfShape J f}
+variable {α : Type wα} [Category.{wα} α] [HasColimitsOfSize.{wα, wα} C] [IsFiltered α]
+
+/-- The canonical strict inclusion of a family member in its filtered staged union. -/
+noncomputable def toUnion (D : α ⥤ StrictObject h) (a : α) :
+    StrictHom (D.obj a) (StrictObject.union D) where
+  toHom := SubcellDiagram.toUnion (D ⋙ StrictObject.forget) a
+  attaching j hj hc := by
+    change (D.obj a).data.attaching j hj hc ≫
+      colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) j) a =
+      StrictObject.unionAttaching D hj
+        ((SubcellDiagram.toUnion (D ⋙ StrictObject.forget) a).cells hc)
+    exact (StrictObject.unionAttaching_eq D hj
+      ((SubcellDiagram.toUnion (D ⋙ StrictObject.forget) a).cells hc) a hc).symm
+  inclusion j hj hc := by
+    change (D.obj a).data.inclusion j hj hc ≫
+      colimit.ι (Staged.stage (stagedData (D ⋙ StrictObject.forget)) (Order.succ j)) a =
+      StrictObject.unionInclusion D hj
+        ((SubcellDiagram.toUnion (D ⋙ StrictObject.forget) a).cells hc)
+    exact (StrictObject.unionInclusion_eq D hj
+      ((SubcellDiagram.toUnion (D ⋙ StrictObject.forget) a).cells hc) a hc).symm
+
+end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.StrictHom
