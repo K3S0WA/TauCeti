@@ -57,7 +57,8 @@ lemma w {A : Subtype (Cardinal.SharplyLT.IsCardinalFilteredAndHasCardinalLT κ�
 
 /-- Functoriality of restricted colimits under inclusion of subsets. -/
 @[expose]
-noncomputable def map {A₁ A₂ : Subtype (Cardinal.SharplyLT.IsCardinalFilteredAndHasCardinalLT κ₁ κ₂ J)}
+noncomputable def map
+    {A₁ A₂ : Subtype (Cardinal.SharplyLT.IsCardinalFilteredAndHasCardinalLT κ₁ κ₂ J)}
     (hA : A₁ ≤ A₂) : colimit p A₁ ⟶ colimit p A₂ :=
   _root_.CategoryTheory.Limits.colimit.desc (A₁.val.subtypeVal_monotone.functor ⋙ p.diag)
     (Cocone.mk _
@@ -94,7 +95,8 @@ lemma ι_π (A : Subtype (Cardinal.SharplyLT.IsCardinalFilteredAndHasCardinalLT 
 
 omit [Fact κ₂.IsRegular] in
 @[reassoc (attr := simp)]
-lemma map_π {A₁ A₂ : Subtype (Cardinal.SharplyLT.IsCardinalFilteredAndHasCardinalLT κ₁ κ₂ J)} (hA : A₁ ≤ A₂) :
+lemma map_π {A₁ A₂ : Subtype (Cardinal.SharplyLT.IsCardinalFilteredAndHasCardinalLT κ₁ κ₂ J)}
+    (hA : A₁ ≤ A₂) :
     map p hA ≫ π p A₂ = π p A₁ := by
   apply hom_ext
   intro j hj
@@ -102,7 +104,8 @@ lemma map_π {A₁ A₂ : Subtype (Cardinal.SharplyLT.IsCardinalFilteredAndHasCa
 
 /-- The restricted colimits form a diagram over bounded filtered subsets. -/
 @[simps]
-noncomputable abbrev functor : Subtype (Cardinal.SharplyLT.IsCardinalFilteredAndHasCardinalLT κ₁ κ₂ J) ⥤ C where
+noncomputable abbrev functor :
+    Subtype (Cardinal.SharplyLT.IsCardinalFilteredAndHasCardinalLT κ₁ κ₂ J) ⥤ C where
   obj A := colimit p A
   map f := map p f.le
   map_id _ := by apply hom_ext; intro j hj; simp
@@ -133,9 +136,13 @@ abbrev boundedPair {j j' : J} (h : j ≤ j') :
     exact isCardinalFiltered_of_hasTerminal _ _,
     hasCardinalLT_of_finite _ _ (Fact.out : κ₂.IsRegular).aleph0_le⟩
 
-lemma le_boundedPair {j j' : J} (h : j ≤ j') : boundedSingleton (κ₁ := κ₁) (κ₂ := κ₂) j ≤ boundedPair (κ₁ := κ₁) (κ₂ := κ₂) h := by simp
+lemma le_boundedPair {j j' : J} (h : j ≤ j') :
+    boundedSingleton (κ₁ := κ₁) (κ₂ := κ₂) j ≤ boundedPair (κ₁ := κ₁) (κ₂ := κ₂) h := by
+  simp
 
-lemma le_boundedPair' {j j' : J} (h : j ≤ j') : boundedSingleton (κ₁ := κ₁) (κ₂ := κ₂) j' ≤ boundedPair (κ₁ := κ₁) (κ₂ := κ₂) h := by simp
+lemma le_boundedPair' {j j' : J} (h : j ≤ j') :
+    boundedSingleton (κ₁ := κ₁) (κ₂ := κ₂) j' ≤ boundedPair (κ₁ := κ₁) (κ₂ := κ₂) h := by
+  simp
 
 namespace isColimit
 
@@ -241,7 +248,8 @@ noncomputable abbrev closedPresentation (h : SharplyLT κ₁ κ₂)
   ι := Functor.whiskerLeft (inclusion (κ₁ := κ₁) (κ₂ := κ₂) t) (cocone p).ι
   isColimit := by
     let _ : (inclusion (κ₁ := κ₁) (κ₂ := κ₂) t).Final := inclusion_final h t
-    exact (Functor.Final.isColimitWhiskerEquiv (inclusion (κ₁ := κ₁) (κ₂ := κ₂) t) _).symm (isColimit p)
+    exact (Functor.Final.isColimitWhiskerEquiv
+      (inclusion (κ₁ := κ₁) (κ₂ := κ₂) t) _).symm (isColimit p)
 
 /-- Stages of the closed-subset presentation are `κ₂`-presentable when the original stages are. -/
 lemma isCardinalPresentable_closedPresentation (h : SharplyLT κ₁ κ₂) [LocallySmall.{w} C]

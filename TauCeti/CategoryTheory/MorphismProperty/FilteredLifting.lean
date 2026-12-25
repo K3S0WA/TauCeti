@@ -165,7 +165,8 @@ noncomputable abbrev nextLift (j : J) : J :=
 
 include h hf hSq in
 /-- The refinement of `s` at the common stage `nextLift j`. -/
-noncomputable def nextLift_refinement (s : LiftingSquare I (p.diag.obj j)) : LiftRefinement p s := by
+noncomputable def nextLift_refinement (s : LiftingSquare I (p.diag.obj j)) :
+    LiftRefinement p s := by
   let r := refinement p h hf s
   let a := IsCardinalFiltered.toMax
     (fun s : LiftingSquare I (p.diag.obj j) ↦ (refinement p h hf s).stage) (hSq j) s
@@ -207,9 +208,10 @@ lemma isCardinalFiltered_rlpIndex :
 include h hf hSq in
 /-- Every stage of the closed filtered presentation satisfies the original right-lifting
 property. This is Simpson's Lemma 9.9.1. -/
-lemma rlp_closedPresentation (A : Subtype (FilteredSubsetPresentation.ClosedSubset (κ₁ := κ₁) (κ₂ := κ₂)
-    (nextLift p h hf hSq))) :
-    I.rlp ((FilteredSubsetPresentation.closedPresentation p h (nextLift p h hf hSq)).diag.obj A).hom := by
+lemma rlp_closedPresentation (A : Subtype (FilteredSubsetPresentation.ClosedSubset
+    (κ₁ := κ₁) (κ₂ := κ₂) (nextLift p h hf hSq))) :
+    I.rlp ((FilteredSubsetPresentation.closedPresentation p h
+      (nextLift p h hf hSq)).diag.obj A).hom := by
   intro U V i hi
   let _ : IsCardinalPresentable (Arrow.mk i).left κ₁ :=
     inferInstanceAs (IsCardinalPresentable (⟨Arrow.mk i, hi⟩ : I.toSet).val.left κ₁)
