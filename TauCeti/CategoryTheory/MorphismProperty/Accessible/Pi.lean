@@ -28,6 +28,44 @@ universe w v u t
 variable {I : Type t} {C : I → Type u} [∀ i, Category.{v} (C i)]
 variable {L R : ∀ i, MorphismProperty (C i)}
 
+/-- Two-out-of-three holds componentwise in a product category. -/
+lemma hasTwoOutOfThreeProperty_pi {W : ∀ i, MorphismProperty (C i)}
+    [∀ i, (W i).HasTwoOutOfThreeProperty] :
+    (MorphismProperty.pi W).HasTwoOutOfThreeProperty where
+  comp_mem _ _ hf hg i := (W i).comp_mem _ _ (hf i) (hg i)
+  of_postcomp _ _ hg hfg i := (W i).of_postcomp _ _ (hg i) (hfg i)
+  of_precomp _ _ hf hfg i := (W i).of_precomp _ _ (hf i) (hfg i)
+
+/-- Retract stability holds componentwise in a product category. -/
+lemma isStableUnderRetracts_pi {W : ∀ i, MorphismProperty (C i)}
+    [∀ i, (W i).IsStableUnderRetracts] :
+    (MorphismProperty.pi W).IsStableUnderRetracts where
+  of_retract h hg i := MorphismProperty.of_retract (h.map (Pi.eval C i)) (hg i)
+
+/-- Componentwise lifting properties assemble into a lifting property in a product. -/
+lemma hasLiftingProperty_pi {A B X Y : ∀ i, C i}
+    (i : A ⟶ B) (p : X ⟶ Y) (h : ∀ j, HasLiftingProperty (i j) (p j)) :
+    HasLiftingProperty i p where
+  sq_hasLift {f g} sq := by
+    let _ := h
+    let sq' (j : I) : CommSq (f j) (i j) (p j) (g j) := ⟨congrFun sq.w j⟩
+    exact CommSq.HasLift.mk'
+      { l := fun j => (sq' j).lift
+        fac_left := by funext j; exact (sq' j).fac_left
+        fac_right := by funext j; exact (sq' j).fac_right }
+
+/-- Componentwise factorization data give factorizations in a product category. -/
+lemma hasFactorization_pi {L R : ∀ i, MorphismProperty (C i)}
+    (F : ∀ i, FactorizationData (L i) (R i)) :
+    HasFactorization (MorphismProperty.pi L) (MorphismProperty.pi R) where
+  nonempty_mapFactorizationData f := ⟨
+    { Z := fun i => (F i (f i)).Z
+      i := fun i => (F i (f i)).i
+      p := fun i => (F i (f i)).p
+      fac := by funext i; exact (F i (f i)).fac
+      hi := fun i => (F i (f i)).hi
+      hp := fun i => (F i (f i)).hp }⟩
+
 -- The ordinary arrow constructor is qualified below because `MorphismProperty.Arrow.mk` is
 -- also in scope in this namespace.
 
