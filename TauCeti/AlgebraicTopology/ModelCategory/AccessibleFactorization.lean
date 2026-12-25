@@ -36,13 +36,13 @@ variable (C : Type u) [Category.{v} C]
 /-- The functor sending an object to the arrow from the initial object. -/
 @[expose]
 noncomputable def initialMap [HasInitial C] : C ⥤ Arrow C where
-  obj X := Arrow.mk (initial.to X)
+  obj X := CategoryTheory.Arrow.mk (initial.to X)
   map f := Arrow.homMk (𝟙 _) f (by simp)
 
 /-- The functor sending an object to the arrow to the terminal object. -/
 @[expose]
 noncomputable def terminalMap [HasTerminal C] : C ⥤ Arrow C where
-  obj X := Arrow.mk (terminal.from X)
+  obj X := CategoryTheory.Arrow.mk (terminal.from X)
   map f := Arrow.homMk f (𝟙 _) (by simp)
 
 @[simp] lemma initialMap_obj_left [HasInitial C] (X : C) :
@@ -167,44 +167,42 @@ end MorphismProperty.FunctorialFactorizationData
 
 end CategoryTheory
 
-namespace HomotopicalAlgebra
+namespace CategoryTheory.MorphismProperty.FunctorialFactorizationData
 
-open CategoryTheory Limits MorphismProperty
+open Limits HomotopicalAlgebra
 
 universe w v u
 
 variable {C : Type u} [Category.{v} C] [ModelCategory C]
 
-namespace FunctorialFactorizationData
-
 /-- Cofibrant replacement obtained by factorizing the map from the initial object. -/
 @[expose]
 noncomputable def cofibrantReplacement
     (F : (cofibrations C).FunctorialFactorizationData (trivialFibrations C)) : C ⥤ C :=
-  Arrow.initialMap C ⋙ F.Z
+  CategoryTheory.Arrow.initialMap C ⋙ F.Z
 
 /-- Fibrant replacement obtained by factorizing the map to the terminal object. -/
 @[expose]
 noncomputable def fibrantReplacement
     (F : (trivialCofibrations C).FunctorialFactorizationData (fibrations C)) : C ⥤ C :=
-  Arrow.terminalMap C ⋙ F.Z
+  CategoryTheory.Arrow.terminalMap C ⋙ F.Z
 
 variable (F : (cofibrations C).FunctorialFactorizationData (trivialFibrations C))
 
 @[simp] lemma cofibrantReplacement_obj (X : C) :
-    (cofibrantReplacement F).obj X = F.Z.obj (Arrow.mk (initial.to X)) := rfl
+    (cofibrantReplacement F).obj X = F.Z.obj (CategoryTheory.Arrow.mk (initial.to X)) := rfl
 
 @[simp] lemma cofibrantReplacement_map {X Y : C} (f : X ⟶ Y) :
-    (cofibrantReplacement F).map f = F.Z.map ((Arrow.initialMap C).map f) := rfl
+    (cofibrantReplacement F).map f = F.Z.map ((CategoryTheory.Arrow.initialMap C).map f) := rfl
 
 /-- The trivial fibration from the cofibrant replacement to the original object. -/
 @[expose]
 noncomputable def cofibrantReplacementCounit : cofibrantReplacement F ⟶ 𝟭 C where
-  app X := F.p.app ((Arrow.initialMap C).obj X)
-  naturality _ _ f := F.p.naturality ((Arrow.initialMap C).map f)
+  app X := F.p.app ((CategoryTheory.Arrow.initialMap C).obj X)
+  naturality _ _ f := F.p.naturality ((CategoryTheory.Arrow.initialMap C).map f)
 
 @[simp] lemma cofibrantReplacementCounit_app (X : C) :
-    (cofibrantReplacementCounit F).app X = F.p.app (Arrow.mk (initial.to X)) := rfl
+    (cofibrantReplacementCounit F).app X = F.p.app (CategoryTheory.Arrow.mk (initial.to X)) := rfl
 
 lemma cofibrantReplacementCounit_app_trivialFibration (X : C) :
     (trivialFibrations C) ((cofibrantReplacementCounit F).app X) :=
@@ -214,32 +212,33 @@ lemma cofibrantReplacement_obj_isCofibrant (X : C) :
     IsCofibrant ((cofibrantReplacement F).obj X) := by
   change Cofibration (initial.to ((cofibrantReplacement F).obj X))
   rw [show initial.to ((cofibrantReplacement F).obj X) =
-    F.i.app (Arrow.mk (initial.to X)) from Subsingleton.elim _ _]
+    F.i.app (CategoryTheory.Arrow.mk (initial.to X)) from Subsingleton.elim _ _]
   exact ⟨F.hi _⟩
 
 /-- Accessibility of cofibrant replacement follows by composition with the initial-map functor. -/
 lemma cofibrantReplacement_isAccessible [F.Z.IsAccessible.{w}] :
     (cofibrantReplacement F).IsAccessible.{w} := by
-  let _ : (Arrow.initialMap C).IsAccessible.{w} := Arrow.initialMap_isAccessible C
-  change (Arrow.initialMap C ⋙ F.Z).IsAccessible.{w}
+  let _ : (CategoryTheory.Arrow.initialMap C).IsAccessible.{w} :=
+    CategoryTheory.Arrow.initialMap_isAccessible C
+  change (CategoryTheory.Arrow.initialMap C ⋙ F.Z).IsAccessible.{w}
   infer_instance
 
 variable (G : (trivialCofibrations C).FunctorialFactorizationData (fibrations C))
 
 @[simp] lemma fibrantReplacement_obj (X : C) :
-    (fibrantReplacement G).obj X = G.Z.obj (Arrow.mk (terminal.from X)) := rfl
+    (fibrantReplacement G).obj X = G.Z.obj (CategoryTheory.Arrow.mk (terminal.from X)) := rfl
 
 @[simp] lemma fibrantReplacement_map {X Y : C} (f : X ⟶ Y) :
-    (fibrantReplacement G).map f = G.Z.map ((Arrow.terminalMap C).map f) := rfl
+    (fibrantReplacement G).map f = G.Z.map ((CategoryTheory.Arrow.terminalMap C).map f) := rfl
 
 /-- The trivial cofibration from an object to its fibrant replacement. -/
 @[expose]
 noncomputable def fibrantReplacementUnit : 𝟭 C ⟶ fibrantReplacement G where
-  app X := G.i.app ((Arrow.terminalMap C).obj X)
-  naturality _ _ f := G.i.naturality ((Arrow.terminalMap C).map f)
+  app X := G.i.app ((CategoryTheory.Arrow.terminalMap C).obj X)
+  naturality _ _ f := G.i.naturality ((CategoryTheory.Arrow.terminalMap C).map f)
 
 @[simp] lemma fibrantReplacementUnit_app (X : C) :
-    (fibrantReplacementUnit G).app X = G.i.app (Arrow.mk (terminal.from X)) := rfl
+    (fibrantReplacementUnit G).app X = G.i.app (CategoryTheory.Arrow.mk (terminal.from X)) := rfl
 
 lemma fibrantReplacementUnit_app_trivialCofibration (X : C) :
     (trivialCofibrations C) ((fibrantReplacementUnit G).app X) :=
@@ -249,16 +248,47 @@ lemma fibrantReplacement_obj_isFibrant (X : C) :
     IsFibrant ((fibrantReplacement G).obj X) := by
   change Fibration (terminal.from ((fibrantReplacement G).obj X))
   rw [show terminal.from ((fibrantReplacement G).obj X) =
-    G.p.app (Arrow.mk (terminal.from X)) from Subsingleton.elim _ _]
+    G.p.app (CategoryTheory.Arrow.mk (terminal.from X)) from Subsingleton.elim _ _]
   exact ⟨G.hp _⟩
 
 /-- Accessibility of fibrant replacement follows by composition with the terminal-map functor. -/
 lemma fibrantReplacement_isAccessible [G.Z.IsAccessible.{w}] :
     (fibrantReplacement G).IsAccessible.{w} := by
-  let _ : (Arrow.terminalMap C).IsAccessible.{w} := Arrow.terminalMap_isAccessible C
-  change (Arrow.terminalMap C ⋙ G.Z).IsAccessible.{w}
+  let _ : (CategoryTheory.Arrow.terminalMap C).IsAccessible.{w} :=
+    CategoryTheory.Arrow.terminalMap_isAccessible C
+  change (CategoryTheory.Arrow.terminalMap C ⋙ G.Z).IsAccessible.{w}
   infer_instance
 
-end FunctorialFactorizationData
+end CategoryTheory.MorphismProperty.FunctorialFactorizationData
 
-end HomotopicalAlgebra
+namespace HomotopicalAlgebra.IsAccessibleModel
+
+open CategoryTheory MorphismProperty
+
+universe w v u
+
+variable {C : Type u} [Category.{v} C] [ModelCategory C]
+
+/-- An accessible model category has a cofibration/trivial-fibration factorization with accessible
+first and second factors and accessible cofibrant replacement. -/
+theorem exists_cofibrationFactorization_accessible (h : IsAccessibleModel.{w} C) :
+    ∃ F : (cofibrations C).FunctorialFactorizationData (trivialFibrations C),
+      F.lFun.IsAccessible.{w} ∧ F.rFun.IsAccessible.{w} ∧
+        F.cofibrantReplacement.IsAccessible.{w} := by
+  let _ : IsLocallyPresentable.{w} C := h.isLocallyPresentable
+  obtain ⟨F, hF⟩ := h.exists_cofibrations
+  let _ : F.Z.IsAccessible.{w} := hF
+  exact ⟨F, F.lFun_isAccessible, F.rFun_isAccessible, F.cofibrantReplacement_isAccessible⟩
+
+/-- An accessible model category has a trivial-cofibration/fibration factorization with accessible
+first and second factors and accessible fibrant replacement. -/
+theorem exists_trivialCofibrationFactorization_accessible (h : IsAccessibleModel.{w} C) :
+    ∃ F : (trivialCofibrations C).FunctorialFactorizationData (fibrations C),
+      F.lFun.IsAccessible.{w} ∧ F.rFun.IsAccessible.{w} ∧
+        F.fibrantReplacement.IsAccessible.{w} := by
+  let _ : IsLocallyPresentable.{w} C := h.isLocallyPresentable
+  obtain ⟨F, hF⟩ := h.exists_trivialCofibrations
+  let _ : F.Z.IsAccessible.{w} := hF
+  exact ⟨F, F.lFun_isAccessible, F.rFun_isAccessible, F.fibrantReplacement_isAccessible⟩
+
+end HomotopicalAlgebra.IsAccessibleModel
