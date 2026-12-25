@@ -138,6 +138,7 @@ lemma transition_mem (d : SubcellDiagram h) (j : J) (hj : ¬IsMax j) :
   · exact isomorphisms_le_transfiniteCompositions _ _ (d.isIso_of_not_mem j hj hc)
 
 /-- The subdiagram as a transfinite composition whose every step is itself a cell. -/
+@[expose]
 def cellChain (d : SubcellDiagram h) :
     (transfiniteCompositions.{w} (pushouts I)).TransfiniteCompositionOfShape J d.arrow where
   toTransfiniteCompositionOfShape :=

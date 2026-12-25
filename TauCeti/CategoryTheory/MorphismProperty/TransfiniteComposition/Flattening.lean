@@ -32,6 +32,7 @@ variable (K : J → Type w) [∀ j, LinearOrder (K j)] [∀ j, SuccOrder (K j)]
   [∀ j, OrderBot (K j)] [∀ j, WellFoundedLT (K j)]
 
 /-- A stage is essential unless it is a non-global bottom without cofinal non-bottom stages. -/
+@[expose]
 def Essential (p : RawIndex K) : Prop :=
   p.2 ≠ ⊥ ∨ p = ⊥ ∨ ∀ q < p, ∃ r, q < r ∧ r < p ∧ r.2 ≠ ⊥
 
