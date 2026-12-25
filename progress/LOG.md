@@ -7885,3 +7885,12 @@ warning-fatal build, exact-base lint (**127 declarations/13 linters/no findings*
 (**132/0**), source replay, actual long lines and an ordinary-import consumer. Declaration spans are at
 most 50. Q1–Q5 and the entry are committed. Refresh the bundle before branch 9, Pi and ordinal chains.
 Disk is **16 GiB free**. No full verifier, external CI, push or PR is claimed.
+
+## Backup after submission 8b/10 — 2026-12-25T02:56:56Z
+
+Bundle verification passed after `pr/sub-ball-exterior-boundary-sum`: **26 refs**, **16 prerequisites**,
+two upstream-only positive refs, **6,591,293 bytes**, SHA-256
+`37bdf383c1c6acced3874bd8d2ee4634eeca8efec9a52e9c70b23d6c284e15ae`. It includes head
+`d79b7326604` and `programme` at `a692d8606b5` with the Quality pass and entry. Verification:
+`checks/sub-ball-exterior-boundary-sum/backup-refresh.log`. Next: branch 9, Pi and the non-wrapper
+part of OrdinalChains.
