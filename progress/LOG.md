@@ -8281,3 +8281,12 @@ interface. It is still not the full theorem: Simpson Corollary 8.1.7 and Corolla
 missing. The second rejection closed the broad Smith route and `smy2m99m1` ended exhausted.
 Review: `checks/mc-4.2.3-cardinal-checkpoint/REVIEW.md`. Corrected concatenation `smy3any9l`
 continues. Refresh the backup before allocating a separate hom-bound prerequisite.
+
+## Simpson Corollary 8.1.7 hom-bound launched — 2026-12-25T18:08:20Z
+
+Started one-member Ultramath `smy3azpgw` for the independent numerical hom-estimate prerequisite,
+with the selected Kimi model, maximum reasoning, **400 steps and 720 minutes**, on
+`pr/cardinal-hom-bound` at exact base `3173629fe944a862a87455eeeda4622992a4e9b3`. Success
+requires the actual Corollary 8.1.7 bound and its use in the existing right-lifting assembly;
+essential smallness alone is insufficient. Launch: `checks/mc-4.2.3-cardinal-checkpoint/
+HOM_BOUND_LAUNCH.md`. Corrected concatenation continues separately. Refresh the backup.
