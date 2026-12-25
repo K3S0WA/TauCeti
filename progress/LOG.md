@@ -7908,3 +7908,12 @@ Exact-head checks passed: **2,586-job** warning-fatal build, exact-base lint (**
 linters/no findings**), native LocalAxioms (**58/0**), source replay, actual long lines and an
 ordinary-import consumer. Q1–Q5 and the entry are committed. Refresh the bundle before branch 10,
 Lifted and RightLifted. Disk is **16 GiB free**. No full verifier, external CI, push or PR is claimed.
+
+## Backup after submission 9/10 — 2026-12-25T03:07:53Z
+
+Bundle verification passed after `pr/sub-accessible-pi`: **27 refs**, **16 prerequisites**, two
+upstream-only positive refs, **6,601,399 bytes**, SHA-256
+`ffcae4a743b6e8d3b08d6ff51580f6e3f02eea4e630eeb64745ee40d7e5e2abc`. It includes head
+`5fb5eefa7cb` and `programme` at `8648f9d4005` with the Quality pass and entry. Verification:
+`checks/sub-accessible-pi/backup-refresh.log`. Next: branch 10, Lifted and RightLifted morphism
+classes.
