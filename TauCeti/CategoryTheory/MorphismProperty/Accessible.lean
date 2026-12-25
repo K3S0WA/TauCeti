@@ -199,7 +199,7 @@ open CategoryTheory
 /-- An explicit nonidentity arrow in `Type 0`, used as a computable non-vacuity witness. -/
 @[expose]
 def boolUnitArrow : Arrow (Type 0) :=
-  Arrow.mk (↾fun _ : Bool ↦ PUnit.unit)
+  CategoryTheory.Arrow.mk (↾fun _ : Bool ↦ PUnit.unit)
 
 /-- The ordinary factorization of `boolUnitArrow` given by `𝟙 ≫ boolUnitArrow`. -/
 @[expose]
