@@ -1,0 +1,32 @@
+2026-12-25T01:50:45Z
+submission gate 15 GiB start
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-25T01:50:45Z
+changed-module warning-fatal build
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-25T01:50:46Z
+warning-fatal replay TauCeti_CategoryTheory_Endofunctor_Pointed.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-25T01:50:46Z
+warning-fatal replay TauCeti_CategoryTheory_Inserter_Algebra.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-25T01:50:47Z
+warning-fatal replay TauCeti_CategoryTheory_Presentable_Equifier.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-25T01:50:48Z
+warning-fatal replay TauCeti_CategoryTheory_Presentable_AlgebraEquifiers.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-25T01:50:49Z
+native LocalAxioms
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-25T01:50:49Z
+exact-base scoped lint
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

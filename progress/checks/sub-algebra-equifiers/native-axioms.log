@@ -1,0 +1,5 @@
+local-axioms: TauCeti.CategoryTheory.Presentable.AlgebraEquifiers: checked 219 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.Equifier: checked 18 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Endofunctor.Pointed: checked 118 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Inserter.Algebra: checked 63 compiled declaration(s)
+local-axioms: checked 4 changed module(s), 418 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

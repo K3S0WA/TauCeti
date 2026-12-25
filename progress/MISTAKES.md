@@ -1781,3 +1781,15 @@ Updated: 2026-12-22T09:10:00Z
     and 178 seconds, but should have used the required background-job mechanism. Kind:
     tooling/workflow. Rule: launch every potentially multi-minute full review with `background: true`;
     this was not a candidate or mathematical failure.
+
+314. **The initial submission 4 package retained excluded tests and stale imports.** Preflight and the
+    partial source audit found nine anonymous examples, two anonymous category instances, a stale
+    integer-example docstring and imports supplied elsewhere. All were removed or repaired before
+    listing, and the reduced import set was checked by an ordinary-import consumer. Kind:
+    process/packaging. Rule 6/16: scan programme sources for excluded examples and recompute public
+    import closure after deleting them.
+
+315. **Submission 4 again ran two complete reviews in the foreground.** Both passed, but each took
+    about three minutes and repeated the background-job mistake already recorded for submission 3.
+    Kind: tooling/workflow. Rule: use `background: true` for the full review script, not only for the
+    initial build; this was not a candidate failure.

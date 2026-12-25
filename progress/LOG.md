@@ -7757,3 +7757,19 @@ upstream-only positive refs, **6,511,280 bytes**, SHA-256
 `b15bbce410f` and `programme` at `45659040478` with the audit repairs, Quality pass and entry.
 Verification: `checks/sub-cat-presentability/backup-refresh.log`. Next: branch 4, pointed endofunctors,
 inserter algebras, equifiers and algebra equifiers; remove the excluded anonymous examples first.
+
+## Submission 4/10: `pr/sub-algebra-equifiers` — 2026-12-25T01:59:39Z
+
+Created `pr/sub-algebra-equifiers` at `a173959fef08bf8ad7721c025aa6a804dc3750f2` from upstream
+`42c2323517`, with 1,508 added lines in Pointed, Inserter/Algebra, Equifier and AlgebraEquifiers.
+These define the pointed/copointed categories and equifiers, prove their closure results, and construct
+all six strict-over-the-base equivalences. Removed all nine excluded examples, named both category
+instances, repaired the stale module docstring and removed example-only and redundant imports.
+
+The partial source-audit finding in `smy2bmrse` was repaired and checked. Neither independent report
+was complete after roughly twenty minutes, so the run was stopped rather than blocking the backlog;
+no full audit acceptance is claimed. Coordinator checks on the exact head passed: **1,810-job**
+warning-fatal build, exact-base lint (**418 declarations/13 linters/no findings**), native LocalAxioms
+(**418/0**), all four source replays, actual long lines and an ordinary-import six-equivalence consumer.
+Q1–Q5 and the entry are committed. Refresh the bundle before branch 5. Disk is **16 GiB free**. No full
+verifier, external CI, push or PR is claimed.

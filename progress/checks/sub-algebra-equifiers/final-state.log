@@ -1,0 +1,9 @@
+2026-12-25T01:53:41Z
+## pr/sub-algebra-equifiers...tauceti/main [ahead 2]
+a173959fef08bf8ad7721c025aa6a804dc3750f2
+b9f04885d01acce288599927f5be04c5d5fdcd2197e60a9b9423dab5ee5e427d  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/Endofunctor/Pointed.lean
+54cfc6b8b055063cc97529c64eb82b780dafe7ca19f8f65d4047aa74b19c4dd6  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/Inserter/Algebra.lean
+7670d754a84bb0d90d8b12653a5b350a63baaceb102effedc2baa707a6b3436c  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/Presentable/Equifier.lean
+c9692ce67b3ac18fccc505f5434bf9a149d21c603f487a55db0fe0e04f6f57f5  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/Presentable/AlgebraEquifiers.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

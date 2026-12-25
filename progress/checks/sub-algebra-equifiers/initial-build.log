@@ -1,0 +1,5 @@
+✔ [1803/1810] Built TauCeti.CategoryTheory.Endofunctor.Pointed (647ms)
+✔ [1805/1810] Built TauCeti.CategoryTheory.Inserter.Algebra (654ms)
+✔ [1807/1810] Built TauCeti.CategoryTheory.Presentable.Equifier (569ms)
+✔ [1809/1810] Built TauCeti.CategoryTheory.Presentable.AlgebraEquifiers (1.1s)
+Build completed successfully (1810 jobs).

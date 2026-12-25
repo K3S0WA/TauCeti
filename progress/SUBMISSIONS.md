@@ -545,3 +545,26 @@ review. No new push, PR, issue or comment was made during this reconciliation.
 - **Verification status:** current three-check gate satisfied on the exact committed head; no full
   verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
   or comment has been opened by this coordinator.
+
+
+### `pr/sub-algebra-equifiers`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; AccessibleLimits §1.2.1–1.2.2 and §5.1.1–5.1.2.
+- **Upstream base:** `42c232351753f8efa24db70069ad189c0c6b22a0`.
+- **Branch head:** `a173959fef08bf8ad7721c025aa6a804dc3750f2`.
+- **Files / added lines:** `TauCeti/CategoryTheory/Endofunctor/Pointed.lean` (154),
+  `TauCeti/CategoryTheory/Inserter/Algebra.lean` (296),
+  `TauCeti/CategoryTheory/Presentable/Equifier.lean` (181), and
+  `TauCeti/CategoryTheory/Presentable/AlgebraEquifiers.lean` (877); **1,508 total**.
+- **Description.** Defines pointed and copointed (co)algebra categories and generic/joint equifiers,
+  with repleteness and preservation-sensitive colimit/limit closure. It supplies strict-over-the-base
+  equivalences for endofunctor algebras and coalgebras, pointed and copointed structures, and
+  monad/comonad (co)algebras as equifiers of one or exactly two pairs.
+- **Three checks on exact head:** changed-module warning-fatal build **1,810 jobs**; exact-base lint
+  **418 declarations/13 environment linters/no findings**; native LocalAxioms **418 declarations/zero
+  violations**. All four exact-source warning-fatal replays, actual `long_lines.py`, and an
+  ordinary-import six-equivalence consumer also pass.
+- **Quality pass:** [Q1–Q5](checks/sub-algebra-equifiers/QUALITY.md).
+- **Verification status:** current three-check gate satisfied on the exact committed head; no full
+  verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
+  or comment has been opened by this coordinator.
