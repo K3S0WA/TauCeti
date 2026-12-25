@@ -8093,3 +8093,13 @@ Both allocated worktrees are at exact base `d410f13a2af3de4de245090da163127f7a2a
 Direction A uses `ModelCategory.mk'`; B constructs the original CM1–CM5 fields directly. Both
 require named componentwise class APIs, accessible products and a nonempty Fin 2 Type consumer.
 Preflight and raw API responses: `checks/next-mc-6.1.1/`. No public write or proof claim yet.
+
+## MC §6.1.1 launched — 2026-12-25T05:20:15Z
+
+Ultramath `smy2jj0mh` started from exact allocated base
+`d410f13a2af3de4de245090da163127f7a2a03c4` with two `moonshotai/kimi-k3.1-pro`
+members at maximum reasoning, **400 steps each and 720 minutes**. Direction A uses
+`ModelCategory.mk'` and product WFS; B constructs CM1–CM5 directly. Both require named
+componentwise class equalities, accessible products and a nonempty Fin 2 Type consumer. Launch:
+`checks/next-mc-6.1.1/LAUNCH.md`. Refresh the safety bundle with both allocated branches.
+Disk is **16 GiB free**. No full verifier, external CI, push, PR, issue or comment is claimed.

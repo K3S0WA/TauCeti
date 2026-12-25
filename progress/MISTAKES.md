@@ -1856,3 +1856,9 @@ Updated: 2026-12-22T09:10:00Z
     The actual Ultramath records give A at 04:54:25Z and B at 04:59:15Z; both headings were corrected
     before the backup. Kind: process/workflow. Rule: derive checkpoint timestamps from the recorded
     verdict or the current UTC clock, not from elapsed-time estimates.
+
+327. **The first MC §6.1.1 queue-update script had a shell-embedded Python quoting error.** The
+    apostrophe in `ModelCategory.mk'` terminated a single-quoted Python string; the script aborted
+    before writing the queue or launch log. It was rerun with a triple-quoted replacement string.
+    Kind: tooling/process. Rule: use triple-quoted strings for generated mathematics containing
+    Lean declaration apostrophes, and verify the final record rather than assuming a partial write.
