@@ -1,0 +1,67 @@
+@type_firstFactor_isAccessible : ∀ [inst : ModelCategory (Type u_1)]
+  (F : (cofibrations (Type u_1)).FunctorialFactorizationData (trivialFibrations (Type u_1)))
+  [Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} F.Z],
+  Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} F.lFun
+@type_secondFactor_isAccessible : ∀ [inst : ModelCategory (Type u_1)]
+  (F : (cofibrations (Type u_1)).FunctorialFactorizationData (trivialFibrations (Type u_1)))
+  [Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} F.Z],
+  Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} F.rFun
+@type_cofibrantReplacement_isAccessible : ∀ [inst : ModelCategory (Type u_1)]
+  (F : (cofibrations (Type u_1)).FunctorialFactorizationData (trivialFibrations (Type u_1)))
+  [Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} F.Z],
+  Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} F.cofibrantReplacement
+@type_fibrantReplacement_isAccessible : ∀ [inst : ModelCategory (Type u_1)]
+  (G : (trivialCofibrations (Type u_1)).FunctorialFactorizationData (fibrations (Type u_1)))
+  [Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} G.Z],
+  Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} G.fibrantReplacement
+@type_exists_cofibrationFactorization_accessible : ∀ [inst : ModelCategory (Type u_1)],
+  IsAccessibleModel (Type u_1) →
+    ∃ F,
+      Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} F.lFun ∧
+        Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} F.rFun ∧
+          Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} F.cofibrantReplacement
+@type_exists_trivialCofibrationFactorization_accessible : ∀ [inst : ModelCategory (Type u_1)],
+  IsAccessibleModel (Type u_1) →
+    ∃ F,
+      Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} F.lFun ∧
+        Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} F.rFun ∧
+          Functor.IsAccessible.{u_1, u_1, u_1, u_1 + 1, u_1 + 1} F.fibrantReplacement
+identityLeftData_Z : identityLeftData.Z = Arrow.leftFunc
+boolUnitFactorization_middle : boolUnitFactorization.Z = ULift.{u_1, 0} Bool
+boolUnitFactorization_i : boolUnitFactorization.i = 𝟙 (ULift.{u_1, 0} Bool)
+boolUnitFactorization_p : boolUnitFactorization.p = boolUnitArrow.hom
+identityLeft_lFun_obj_hom : ∀ (f : Arrow (Type u_1)), (identityLeftData.lFun.obj f).hom = 𝟙 f.left
+identityLeft_rFun_obj : ∀ (f : Arrow (Type u_1)), identityLeftData.rFun.obj f = f
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.type_firstFactor_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.type_secondFactor_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.type_cofibrantReplacement_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.type_fibrantReplacement_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.type_exists_cofibrationFactorization_accessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.type_exists_trivialCofibrationFactorization_accessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.type_cofibrantReplacementCounit_trivialFibration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.type_fibrantReplacementUnit_trivialCofibration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.boolUnitFactorization_fac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.identityLeft_lFun_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleFactorizationConsumer.identityLeft_rFun_isAccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

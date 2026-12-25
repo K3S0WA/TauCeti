@@ -8053,3 +8053,24 @@ linters/no findings**). Review: `checks/mc-4.1.2-b/REVIEW.md`. B is selected for
 because it additionally exposes the replacement unit/counit and cofibrant/fibrant-object API;
 A remains an accepted generic alternative and is not stacked. Refresh the backup before reusing
 either accepted worktree. Disk is **16 GiB free**.
+
+## MC §4.1.2 accepted-result backup — 2026-12-25T05:02:39Z
+
+The accepted-result bundle verifies **32 refs**, **16 prerequisites**, two upstream-only positive
+refs, **6,885,583 bytes**, SHA-256
+`5f347c491da2e5c0ee82f3c20d6305eb0fff6da8a27943c40d876a0772d7436a`. It contains A
+`3524b79eec1`, B `a5eb6d07403` and the review records at `d0f5b0b8042`. Verification:
+`checks/mc-4.1.2-b/backup-refresh.log` and `backup-installed-verify.log`. Upstream main
+advanced to `5d07c806703` during the refresh; no proof was rebased. Disk is **16 GiB free**.
+
+## MC §4.1.2 integrated B — 2026-12-25T05:08:56Z
+
+Integrated accepted B unchanged on `programme` through `54727390c94acbfcf2088c240875a75b33543621`,
+three cherry-picked commits on `d0f5b0b80429f8551ec022c4f3b3e086e6c2c969`. Both source hashes
+match B exactly. Integrated replay passed the **2,750-job --wfail** build, both replays, **9**
+allowlisted axiom reports, native LocalAxioms **68/0**, focused isModule, spans and exact-base
+lint (**68 declarations/13 linters/no findings**). Review:
+`checks/mc-4.1.2-integrated/REVIEW.md`. A remains an accepted generic alternative and is not
+integrated or stacked. Queue dependencies were recomputed: MC §4.1.3 still waits on AL
+§6.2.1/§6.2.2 and the surjections Check; MC §5.1.2 now waits only on MC §5.1.1 among MC rows;
+MC §6.1.1 is next. No full verifier, external CI, push or PR is claimed.
