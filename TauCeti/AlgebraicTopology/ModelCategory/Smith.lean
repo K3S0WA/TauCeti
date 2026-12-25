@@ -43,9 +43,9 @@ factors through a map in `J`. -/
 def IsDenseBetween (J I W : MorphismProperty C) : Prop :=
   ∀ ⦃A B : C⦄ (i : A ⟶ B), I i →
     ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f →
-      ∀ sq : Arrow.mk i ⟶ Arrow.mk f,
+      ∀ sq : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk f,
         ∃ (P Q : C) (j : P ⟶ Q), J j ∧
-          ∃ (a : Arrow.mk i ⟶ Arrow.mk j) (b : Arrow.mk j ⟶ Arrow.mk f), a ≫ b = sq
+          ∃ (a : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk j) (b : CategoryTheory.Arrow.mk j ⟶ CategoryTheory.Arrow.mk f), a ≫ b = sq
 
 namespace IsDenseBetween
 
@@ -54,43 +54,43 @@ variable {J I W : MorphismProperty C}
 /-- Introduce density from its per-square factorization property. -/
 lemma of (h : ∀ ⦃A B : C⦄ (i : A ⟶ B), I i →
     ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f →
-      ∀ sq : Arrow.mk i ⟶ Arrow.mk f,
+      ∀ sq : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk f,
         ∃ (P Q : C) (j : P ⟶ Q), J j ∧
-          ∃ (a : Arrow.mk i ⟶ Arrow.mk j) (b : Arrow.mk j ⟶ Arrow.mk f), a ≫ b = sq) :
+          ∃ (a : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk j) (b : CategoryTheory.Arrow.mk j ⟶ CategoryTheory.Arrow.mk f), a ≫ b = sq) :
     IsDenseBetween J I W := h
 
 /-- Extract the intermediate map and the two factorization squares supplied by density. -/
 lemma exists_factorization (h : IsDenseBetween J I W) {A B : C} (i : A ⟶ B) (hi : I i)
-    {X Y : C} (f : X ⟶ Y) (hf : W f) (sq : Arrow.mk i ⟶ Arrow.mk f) :
+    {X Y : C} (f : X ⟶ Y) (hf : W f) (sq : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk f) :
     ∃ (P Q : C) (j : P ⟶ Q), J j ∧
-      ∃ (a : Arrow.mk i ⟶ Arrow.mk j) (b : Arrow.mk j ⟶ Arrow.mk f), a ≫ b = sq :=
+      ∃ (a : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk j) (b : CategoryTheory.Arrow.mk j ⟶ CategoryTheory.Arrow.mk f), a ≫ b = sq :=
   h i hi f hf sq
 
 end IsDenseBetween
 
 /-- A nonvacuous density example: every square factors through its own left map. -/
 example : IsDenseBetween
-    (ofHoms (fun f : Arrow (Discrete (Fin 2)) ↦ f.hom))
+    (ofHoms (fun f : CategoryTheory.Arrow (Discrete (Fin 2)) ↦ f.hom))
     (⊤ : MorphismProperty (Discrete (Fin 2))) (⊤ : MorphismProperty (Discrete (Fin 2))) :=
   .of (by
     intro A B i _ X Y f _ sq
-    exact ⟨A, B, i, .mk (Arrow.mk i), 𝟙 _, sq, Category.id_comp _⟩)
+    exact ⟨A, B, i, .mk (CategoryTheory.Arrow.mk i), 𝟙 _, sq, Category.id_comp _⟩)
 
 /-- Density between `I` and `W` directly identifies the `I`-injective maps among the
 `J`-injective weak equivalences. -/
 lemma inf_rlp_le_rlp_of_isDenseBetween {W I J : MorphismProperty C}
     (h : IsDenseBetween J I W) : W ⊓ J.rlp ≤ I.rlp := by
   intro X Y p hp A B i hi
-  rw [Arrow.hasLiftingProperty_iff]
+  rw [CategoryTheory.Arrow.hasLiftingProperty_iff]
   intro sq
   obtain ⟨P, Q, j, hj, a, b, hab⟩ := h.exists_factorization i hi p hp.1 sq
   have hjp : HasLiftingProperty j p := hp.2 j hj
-  obtain ⟨l⟩ := (Arrow.hasLiftingProperty_iff j p).1 hjp b
+  obtain ⟨l⟩ := (CategoryTheory.Arrow.hasLiftingProperty_iff j p).1 hjp b
   exact ⟨{
     l := a.right ≫ l.l
     fac_left := by
-      rw [← Category.assoc, ← a.w, Category.assoc, l.fac_left, ← Arrow.comp_left, hab]
-    fac_right := by rw [Category.assoc, l.fac_right, ← Arrow.comp_right, hab] }⟩
+      rw [← Category.assoc, ← a.w, Category.assoc, l.fac_left, ← CategoryTheory.Arrow.comp_left, hab]
+    fac_right := by rw [Category.assoc, l.fac_right, ← CategoryTheory.Arrow.comp_right, hab] }⟩
 
 section SmithConstruction
 
@@ -110,22 +110,22 @@ private lemma smithSolutionSet_le (W I : MorphismProperty C)
 
 private lemma smithSolutionSet_factors (W I : MorphismProperty C)
     (hW : SolutionSetConditionAt.{w} W I) (i : I.toSet) {X Y : C} (f : X ⟶ Y)
-    (hf : W f) (sq : Arrow.mk i.val.hom ⟶ Arrow.mk f) :
+    (hf : W f) (sq : CategoryTheory.Arrow.mk i.val.hom ⟶ CategoryTheory.Arrow.mk f) :
     ∃ (X' Y' : C) (f' : X' ⟶ Y') (_ : smithSolutionSet W I hW i f')
-      (a : Arrow.mk i.val.hom ⟶ Arrow.mk f')
-      (b : Arrow.mk f' ⟶ Arrow.mk f), a ≫ b = sq :=
+      (a : CategoryTheory.Arrow.mk i.val.hom ⟶ CategoryTheory.Arrow.mk f')
+      (b : CategoryTheory.Arrow.mk f' ⟶ CategoryTheory.Arrow.mk f), a ≫ b = sq :=
   (hW.exists_solutionSet i.val.hom i.property).choose_spec.2.2 f hf sq
 
 /-- The small type indexing all squares from `I` to their chosen solution sets. -/
 private noncomputable def SmithIndex (W I : MorphismProperty C)
     (hW : SolutionSetConditionAt.{w} W I) : Type (max u v) :=
   Σ (i : I.toSet) (f : (smithSolutionSet W I hW i).toSet),
-    Arrow.mk i.val.hom ⟶ Arrow.mk f.val.hom
+    CategoryTheory.Arrow.mk i.val.hom ⟶ CategoryTheory.Arrow.mk f.val.hom
 
 private instance smithIndex_small (W I : MorphismProperty C)
     (hW : SolutionSetConditionAt.{w} W I) [I.IsSmall.{w}] [LocallySmall.{w} C] :
     Small.{w} (SmithIndex W I hW) := by
-  let _ : LocallySmall.{w} (Arrow C) :=
+  let _ : LocallySmall.{w} (CategoryTheory.Arrow C) :=
     inferInstanceAs (LocallySmall.{w} (Comma (𝟭 C) (𝟭 C)))
   unfold SmithIndex
   infer_instance
@@ -177,18 +177,18 @@ private noncomputable def bekeInterpolationData (W I : MorphismProperty C)
 private noncomputable def bekeFirst (W I : MorphismProperty C)
     (hW : SolutionSetConditionAt.{w} W I) [HasFiniteColimits C]
     [HasSmallObjectArgument.{w} I] (s : SmithIndex W I hW) :
-    Arrow.mk s.1.val.hom ⟶ Arrow.mk (bekeInterpolationData W I hW s).j :=
-  Arrow.homMk' s.2.2.left (bekeInterpolationData W I hW s).l
+    CategoryTheory.Arrow.mk s.1.val.hom ⟶ CategoryTheory.Arrow.mk (bekeInterpolationData W I hW s).j :=
+  CategoryTheory.Arrow.homMk' s.2.2.left (bekeInterpolationData W I hW s).l
     (bekeInterpolationData W I hW s).hl
 
 /-- The square from Beke's interpolant to any target of the solution-set square. -/
 private noncomputable def bekeSecond (W I : MorphismProperty C)
     (hW : SolutionSetConditionAt.{w} W I) [HasFiniteColimits C]
     [HasSmallObjectArgument.{w} I] (s : SmithIndex W I hW) {X Y : C} (f : X ⟶ Y)
-    (b : Arrow.mk s.2.1.val.hom ⟶ Arrow.mk f) :
-    Arrow.mk (bekeInterpolationData W I hW s).j ⟶ Arrow.mk f := by
+    (b : CategoryTheory.Arrow.mk s.2.1.val.hom ⟶ CategoryTheory.Arrow.mk f) :
+    CategoryTheory.Arrow.mk (bekeInterpolationData W I hW s).j ⟶ CategoryTheory.Arrow.mk f := by
   let d := bekeInterpolationData W I hW s
-  exact Arrow.homMk' b.left (d.q ≫ b.right) (by
+  exact CategoryTheory.Arrow.homMk' b.left (d.q ≫ b.right) (by
     rw [← Category.assoc, d.fac]
     exact b.w)
 
@@ -197,12 +197,12 @@ square. -/
 private lemma bekeFirst_comp_bekeSecond (W I : MorphismProperty C)
     (hW : SolutionSetConditionAt.{w} W I) [HasFiniteColimits C]
     [HasSmallObjectArgument.{w} I] (s : SmithIndex W I hW) {X Y : C} (f : X ⟶ Y)
-    (b : Arrow.mk s.2.1.val.hom ⟶ Arrow.mk f) :
+    (b : CategoryTheory.Arrow.mk s.2.1.val.hom ⟶ CategoryTheory.Arrow.mk f) :
     bekeFirst W I hW s ≫ bekeSecond W I hW s f b = s.2.2 ≫ b := by
   let d := bekeInterpolationData W I hW s
-  apply Arrow.hom_ext
+  apply CategoryTheory.Arrow.hom_ext
   · rfl
-  · simp only [bekeFirst, bekeSecond, Arrow.comp_right, Arrow.homMk'_right]
+  · simp only [bekeFirst, bekeSecond, CategoryTheory.Arrow.comp_right, CategoryTheory.Arrow.homMk'_right]
     rw [← Category.assoc, d.lq]
 
 private lemma bekeInterpolationData_mem (W I : MorphismProperty C)
@@ -229,9 +229,9 @@ theorem exists_isSmall_isDenseBetween [IsLocallyPresentable.{w} C]
   · rintro A B j ⟨s⟩
     exact bekeInterpolationData_mem W I hW hI s
   · intro A B i hi X Y f hf sq
-    let ii : I.toSet := ⟨Arrow.mk i, hi⟩
+    let ii : I.toSet := ⟨CategoryTheory.Arrow.mk i, hi⟩
     obtain ⟨P, Q, g, hg, a, b, hab⟩ := smithSolutionSet_factors W I hW ii f hf sq
-    let s : SmithIndex W I hW := ⟨ii, ⟨Arrow.mk g, hg⟩, a⟩
+    let s : SmithIndex W I hW := ⟨ii, ⟨CategoryTheory.Arrow.mk g, hg⟩, a⟩
     refine ⟨_, _, (bekeInterpolationData W I hW s).j, .mk s,
       bekeFirst W I hW s, bekeSecond W I hW s f b, ?_⟩
     exact (bekeFirst_comp_bekeSecond W I hW s f b).trans hab
