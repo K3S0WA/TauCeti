@@ -7782,3 +7782,18 @@ upstream-only positive refs, **6,524,820 bytes**, SHA-256
 `a173959fef0` and `programme` at `6edc09a78b3` with the Quality pass and entry. Verification:
 `checks/sub-algebra-equifiers/backup-refresh.log`. Next: branch 5, localization and model-structure
 uniqueness, with the scratch-tested resolution split for the 60-line localization proof.
+
+## Submission 5/10: `pr/sub-model-structure-uniqueness` — 2026-12-25T02:11:28Z
+
+Created `pr/sub-model-structure-uniqueness` at `2453ffee9c73992db80e764081e51ced12ca1e73` from upstream
+`42c2323517`, with 562 added lines in Localization and ModelStructureUniqueness. These prove the
+arbitrary-localizer weak-equivalence criterion and uniqueness of a model structure from its cofibrations
+and fibrant objects. Split the former 60-line localization proof into two private resolution helpers;
+the public statement is unchanged and declaration maxima are now 42 and 50 lines.
+
+The short audit run `smy2cfnuf` posted no findings and was stopped after the coordinator completed all
+checks; no full independent report acceptance is claimed. Exact-head checks passed: **1,904-job**
+warning-fatal build, exact-base lint (**24 declarations/13 linters/no findings**), native LocalAxioms
+(**27/0**), both source replays, actual long lines and an ordinary-import consumer for all three main
+results. Q1–Q5 and the entry are committed. Refresh the bundle before branch 6. Disk is **16 GiB free**.
+No full verifier, external CI, push or PR is claimed.

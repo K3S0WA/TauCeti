@@ -1,0 +1,18 @@
+HomotopicalAlgebra.weakEquivalence_iff_isIso_map.{v, v'', u, u''} {C : Type u} [Category.{v, u} C]
+  [HomotopicalAlgebra.ModelCategory C] {H : Type u''} [Category.{v'', u''} H] (L : C ⥤ H)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)] {X Y : C} (f : X ⟶ Y) :
+  HomotopicalAlgebra.WeakEquivalence f ↔ IsIso (L.map f)
+HomotopicalAlgebra.ModelCategory.eq_of_cofibrations_eq_of_fibrantObjects_eq.{v, u} {C : Type u} [Category.{v, u} C]
+  (M₁ M₂ : HomotopicalAlgebra.ModelCategory C)
+  (hcof : HomotopicalAlgebra.cofibrations C = HomotopicalAlgebra.cofibrations C)
+  (hfib : HomotopicalAlgebra.fibrantObjects C = HomotopicalAlgebra.fibrantObjects C) : M₁ = M₂
+HomotopicalAlgebra.ModelCategory.weakEquivalences_eq.{v, u} {C : Type u} [Category.{v, u} C]
+  (M₁ M₂ : HomotopicalAlgebra.ModelCategory C)
+  (hcof : HomotopicalAlgebra.cofibrations C = HomotopicalAlgebra.cofibrations C)
+  (hfib : HomotopicalAlgebra.fibrantObjects C = HomotopicalAlgebra.fibrantObjects C) :
+  HomotopicalAlgebra.weakEquivalences C = HomotopicalAlgebra.weakEquivalences C
+'HomotopicalAlgebra.weakEquivalence_iff_isIso_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.ModelCategory.eq_of_cofibrations_eq_of_fibrantObjects_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelCategory.weakEquivalences_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

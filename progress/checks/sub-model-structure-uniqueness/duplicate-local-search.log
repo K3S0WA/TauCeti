@@ -1,0 +1,11 @@
+Upstream target paths:
+Upstream exact declaration search:
+tauceti/main:TauCeti/Algebra/Homology/ModelCategory/KInjective/ModelStructure.lean:90:lemma weakEquivalences_eq :
+tauceti/main:TauCeti/Algebra/Homology/ModelCategory/KInjective/ModelStructure.lean:112:  rw [HomotopicalAlgebra.weakEquivalence_iff, weakEquivalences_eq,
+tauceti/main:TauCeti/AlgebraicTopology/SimplicialSet/WeakEquivalence.lean:34:  `SSet.modelCategoryQuillen.weakEquivalences_eq` identifying the class.
+tauceti/main:TauCeti/AlgebraicTopology/SimplicialSet/WeakEquivalence.lean:66:lemma weakEquivalences_eq :
+tauceti/main:TauCeti/AlgebraicTopology/SimplicialSet/WeakEquivalence.lean:74:  rw [HomotopicalAlgebra.weakEquivalence_iff, weakEquivalences_eq, inverseImage_iff,
+tauceti/main:TauCeti/AlgebraicTopology/SimplicialSet/WeakEquivalence.lean:78:  rw [weakEquivalences_eq]
+tauceti/main:TauCeti/AlgebraicTopology/SimplicialSet/WeakEquivalence.lean:82:  rw [weakEquivalences_eq]
+tauceti/main:TauCeti/AlgebraicTopology/SimplicialSet/WeakEquivalence.lean:86:  rw [weakEquivalences_eq]
+Pinned Mathlib exact declaration search:

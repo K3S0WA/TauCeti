@@ -1,0 +1,24 @@
+../verify-cat-presentability/TauCeti/AlgebraicTopology/ModelCategory/Localization.lean
+  section_of_fibration_of_leftHomotopyRel: lines 37-53, span 17
+  weakEquivalence_of_leftHomotopy_inverse: lines 54-95, span 42
+  weakEquivalence_of_isIso_map_of_bifibrant: lines 96-107, span 12
+  isIso_map_cofibrantResolutionMap: lines 108-133, span 26
+  isIso_map_fibrantResolutionMap: lines 134-161, span 28
+  weakEquivalence_iff_isIso_map: lines 162-179, span 18
+  declarations: 6; maximum span: 42
+../verify-cat-presentability/TauCeti/AlgebraicTopology/ModelCategory/ModelStructureUniqueness.lean
+  bijective_localization_precomp_iff_rightHomotopyClass_precomp: lines 42-67, span 26
+  weakEquivalence_iff_bijective_rightHomotopyClass_precomp: lines 68-117, span 50
+  trivialFibrations_eq: lines 118-131, span 14
+  leftHomotopyRel_of_cofibrations_eq: lines 132-158, span 27
+  isCofibrant_iff: lines 159-168, span 10
+  isFibrant_iff: lines 169-175, span 7
+  with: lines 176-176, span 1
+  rightHomotopyRel_iff: lines 177-209, span 33
+  bijective_precomp_iff: lines 210-257, span 48
+  weakEquivalence_of_isCofibrant: lines 258-280, span 23
+  weakEquivalence_of: lines 281-308, span 28
+  weakEquivalences_eq: lines 309-330, span 22
+  fibrations_eq: lines 331-348, span 18
+  eq_of_cofibrations_eq_of_fibrantObjects_eq: lines 349-383, span 35
+  declarations: 14; maximum span: 50

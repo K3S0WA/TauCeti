@@ -568,3 +568,23 @@ review. No new push, PR, issue or comment was made during this reconciliation.
 - **Verification status:** current three-check gate satisfied on the exact committed head; no full
   verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
   or comment has been opened by this coordinator.
+
+
+### `pr/sub-model-structure-uniqueness`
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §1.1.4 and §2.3.2.
+- **Upstream base:** `42c232351753f8efa24db70069ad189c0c6b22a0`.
+- **Branch head:** `2453ffee9c73992db80e764081e51ced12ca1e73`.
+- **Files / added lines:** `TauCeti/AlgebraicTopology/ModelCategory/Localization.lean` (179) and
+  `TauCeti/AlgebraicTopology/ModelCategory/ModelStructureUniqueness.lean` (383); **562 total**.
+- **Description.** Proves the arbitrary-localizer characterization of weak equivalences and the
+  uniqueness of a model structure determined by its cofibrations and fibrant objects. The fibration
+  properties and all supporting data-class fields are recovered as part of the final equality.
+- **Three checks on exact head:** changed-module warning-fatal build **1,904 jobs**; exact-base lint
+  **24 declarations/13 environment linters/no findings**; native LocalAxioms **27 declarations/zero
+  violations**. Both exact-source warning-fatal replays, actual `long_lines.py`, and an ordinary-import
+  consumer for all three principal results also pass.
+- **Quality pass:** [Q1–Q5](checks/sub-model-structure-uniqueness/QUALITY.md).
+- **Verification status:** current three-check gate satisfied on the exact committed head; no full
+  verifier or full receipt is required and no external CI is claimed. Not pushed and no PR, issue
+  or comment has been opened by this coordinator.

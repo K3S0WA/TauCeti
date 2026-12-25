@@ -1,0 +1,9 @@
+HomotopicalAlgebra.weakEquivalence_iff_isIso_map.{v, v'', u, u''} {C : Type u} [Category.{v, u} C]
+  [HomotopicalAlgebra.ModelCategory C] {H : Type u''} [Category.{v'', u''} H] (L : C ⥤ H)
+  [L.IsLocalization (HomotopicalAlgebra.weakEquivalences C)] {X Y : C} (f : X ⟶ Y) :
+  HomotopicalAlgebra.WeakEquivalence f ↔ IsIso (L.map f)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/sub-model-structure-uniqueness/ApiConsumer.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `ModelCategory.eq_of_cofibrations_eq_of_fibrantObjects_eq`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/sub-model-structure-uniqueness/ApiConsumer.lean:7:7: error(lean.unknownIdentifier): Unknown identifier `ModelCategory.weakEquivalences_eq`
+'HomotopicalAlgebra.weakEquivalence_iff_isIso_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/sub-model-structure-uniqueness/ApiConsumer.lean:10:14: error(lean.unknownIdentifier): Unknown constant `ModelCategory.eq_of_cofibrations_eq_of_fibrantObjects_eq`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/sub-model-structure-uniqueness/ApiConsumer.lean:11:14: error(lean.unknownIdentifier): Unknown constant `ModelCategory.weakEquivalences_eq`

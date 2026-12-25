@@ -1,0 +1,7 @@
+2026-12-25T02:04:48Z
+## pr/sub-model-structure-uniqueness...tauceti/main [ahead 1]
+2453ffee9c73992db80e764081e51ced12ca1e73
+661f5e802b04bc266346e71ba92941cde91d61ba1888a7368b90dc7755a99aa9  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/AlgebraicTopology/ModelCategory/Localization.lean
+21b6dbaa4f8e2f0810cd6cf33dc47bf1daa7e7b12279a2a8b5b9f0752df23c62  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/AlgebraicTopology/ModelCategory/ModelStructureUniqueness.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

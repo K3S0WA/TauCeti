@@ -1793,3 +1793,19 @@ Updated: 2026-12-22T09:10:00Z
     about three minutes and repeated the background-job mistake already recorded for submission 3.
     Kind: tooling/workflow. Rule: use `background: true` for the full review script, not only for the
     initial build; this was not a candidate failure.
+
+316. **The original localization theorem retained a 60-line proof.** The submission preflight flagged
+    the previously declined Q5 item. Two private cofibrant/fibrant resolution-invertibility helpers
+    reduced the maximum span to 42 without changing the public theorem; the scratch split and the exact
+    head both compiled. Kind: proof/process. Rule: discharge the old Q5 finding during packaging rather
+    than carrying its earlier `declined` status forward.
+
+317. **The first uniqueness consumer omitted the outer namespace.** It failed to resolve
+    `ModelCategory.eq_of_cofibrations_eq_of_fibrantObjects_eq` and `weakEquivalences_eq`; using the full
+    `HomotopicalAlgebra.ModelCategory` names made all three public checks and axiom reports pass.
+    Candidate source was unchanged. Kind: tooling/workflow. Rule: check the enclosing namespaces before
+    treating a consumer's unknown identifier as an API failure; retain the failed and corrected logs.
+
+318. **The submission 5 full review again ran in the foreground.** It passed after about three minutes,
+    but repeated the background-job mistake. Kind: tooling/workflow. Rule: use `background: true` for
+    every full review; this was not a mathematical or build failure.
