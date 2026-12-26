@@ -884,3 +884,29 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
 - **Verification status:** the requested new branch passed the complete three-check gate on the
   exact committed head. No full verifier, external CI, push, PR, issue or comment was made by this
   coordinator. Claude pushes it to TauCeti#70404. The safety bundle was refreshed after the result.
+
+
+### `pr/sub-projective-spans-r1` — exact-head review repair 2026-12-26
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §3.2.1, repairing
+  TauCeti#70398.
+- **Upstream base:** `8595e2c236b64191c0b6e0b6f8cb527b70c54db9`.
+- **Exact head:** `908d6428e525387a6439adece49f2a72310682c4`.
+- **Files / added lines:** `TauCeti/CategoryTheory/MorphismProperty/FunctorCategory.lean` (73),
+  `TauCeti/AlgebraicTopology/ModelCategory/Projective/Arrow.lean` (485),
+  `TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean` (497), and
+  `TauCeti/AlgebraicTopology/ModelCategory/Projective/Square.lean` (162); **1,217 total**.
+- **Description.** Supplies projective model structures on arrows, spans and squares, with
+  levelwise weak equivalences and fibrations and relative-latching descriptions of cofibrations
+  and trivial cofibrations. The repair shares general-leg proofs, transports the square structure
+  through Mathlib's square equivalence, scopes the model structures, weakens factorization
+  hypotheses and adds the cofibration/cofibrant APIs. The original `pr/sub-projective-spans` is
+  unchanged.
+- **Three checks on exact head:** changed-module warning-fatal build **2,224 jobs**; exact-base
+  lint **220 declarations/13 environment linters/no findings**; native LocalAxioms **220
+  declarations/zero violations**. All four exact-source replays and three ordinary-import
+  consumers pass. [Coordinator review](checks/sub-projective-spans-r1/REVIEW.md);
+  [Q1–Q5](checks/sub-projective-spans-r1/QUALITY.md).
+- **Verification status:** the requested new branch passed the complete three-check gate on the
+  exact committed head. No full verifier, external CI, push, PR, issue or comment was made by this
+  coordinator. Claude pushes it to TauCeti#70398. The safety bundle was refreshed after the result.

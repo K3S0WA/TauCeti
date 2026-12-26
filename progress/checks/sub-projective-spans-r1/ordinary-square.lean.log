@@ -1,0 +1,25 @@
+Projective.modelCategoryArrow
+Projective.modelCategorySquare
+Projective.categoryWithCofibrationsSquare
+@Projective.weakEquivalence_square_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C]
+  [inst_1 : CategoryWithWeakEquivalences C] {S T : Square C} (φ : S ⟶ T),
+  WeakEquivalence φ ↔ (WeakEquivalence φ.τ₁ ∧ WeakEquivalence φ.τ₃) ∧ WeakEquivalence φ.τ₂ ∧ WeakEquivalence φ.τ₄
+@Projective.fibration_square_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] [inst_1 : CategoryWithFibrations C]
+  {S T : Square C} (φ : S ⟶ T), Fibration φ ↔ (Fibration φ.τ₁ ∧ Fibration φ.τ₃) ∧ Fibration φ.τ₂ ∧ Fibration φ.τ₄
+@Projective.cofibration_square_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] [inst_1 : ModelCategory C]
+  {S T : Square C} (φ : S ⟶ T),
+  Cofibration φ ↔
+    Cofibration φ.τ₁ ∧
+      Cofibration (Projective.arrowLatchingMap (Arrow.Hom.left (Square.arrowArrowEquivalence.functor.map φ))) ∧
+        Cofibration (Projective.arrowLatchingMap (Square.arrowArrowEquivalence.functor.map φ))
+@Projective.isCofibrant_square_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] [inst_1 : ModelCategory C]
+  (S : Square C),
+  IsCofibrant S ↔
+    (IsCofibrant S.X₁ ∧ Cofibration S.f₁₃) ∧
+      Cofibration S.f₁₂ ∧ Cofibration (Projective.arrowLatchingMap (Square.arrowArrowEquivalence.functor.obj S).hom)
+@Projective.modelCategorySquare : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] → [ModelCategory C] → ModelCategory (Square C)
+'HomotopicalAlgebra.Projective.weakEquivalence_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.fibration_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.cofibration_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.isCofibrant_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

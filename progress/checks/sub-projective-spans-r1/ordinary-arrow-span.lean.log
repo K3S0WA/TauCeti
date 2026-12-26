@@ -1,0 +1,65 @@
+Projective.modelCategoryArrow
+Projective.modelCategoryArrow
+Projective.modelCategorySpan
+Projective.categoryWithCofibrationsSpan
+@Projective.cofibration_arrow_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] [inst_1 : ModelCategory C]
+  {f g : Arrow C} (φ : f ⟶ g),
+  Cofibration φ ↔ Cofibration (Arrow.Hom.left φ) ∧ Cofibration (Projective.arrowLatchingMap φ)
+@Projective.isCofibrant_arrow_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] [inst_1 : ModelCategory C]
+  (f : Arrow C), IsCofibrant f ↔ IsCofibrant f.left ∧ Cofibration f.hom
+@Projective.cofibration_arrow_right : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] [inst_1 : ModelCategory C]
+  {f g : Arrow C} (φ : f ⟶ g), Cofibration φ → Cofibration (Arrow.Hom.right φ)
+@Projective.cofibration_span_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] [inst_1 : ModelCategory C]
+  {S T : WalkingSpan ⥤ C} (φ : S ⟶ T),
+  Cofibration φ ↔
+    Cofibration (φ.app WalkingSpan.zero) ∧
+      Cofibration (Projective.arrowLatchingMap (Projective.spanLeftArrow φ)) ∧
+        Cofibration (Projective.arrowLatchingMap (Projective.spanRightArrow φ))
+@Projective.cofibration_span_app : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] [inst_1 : ModelCategory C]
+  {S T : WalkingSpan ⥤ C} (φ : S ⟶ T), Cofibration φ → ∀ (j : WalkingSpan), Cofibration (φ.app j)
+@Projective.isCofibrant_span_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] [inst_1 : ModelCategory C]
+  (S : WalkingSpan ⥤ C),
+  IsCofibrant S ↔
+    (IsCofibrant (S.obj WalkingSpan.zero) ∧
+        IsCofibrant (S.obj WalkingSpan.left) ∧ IsCofibrant (S.obj WalkingSpan.right)) ∧
+      Cofibration (S.map WalkingSpan.Hom.fst) ∧ Cofibration (S.map WalkingSpan.Hom.snd)
+@arrowLatching : {C : Type u_2} → [inst : Category.{u_1, u_2} C] → MorphismProperty C → MorphismProperty (Arrow C)
+@spanLatching : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] → MorphismProperty C → MorphismProperty (WalkingSpan ⥤ C)
+@Projective.legArrow : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] →
+    {K : Type u_4} →
+      [inst_1 : Category.{u_3, u_4} K] →
+        {i j : K} → (f : i ⟶ j) → {S T : K ⥤ C} → (S ⟶ T) → (Arrow.mk (S.map f) ⟶ Arrow.mk (T.map f))
+@Projective.legArrowFunctor_obj : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {K : Type u_4}
+  [inst_1 : Category.{u_3, u_4} K] {i j : K} (f : i ⟶ j) (Φ : Arrow (K ⥤ C)),
+  (Projective.legArrowFunctor f).obj Φ = Arrow.mk (Projective.legArrow f Φ.hom)
+@Projective.legArrowFunctor_map : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] {K : Type u_4}
+  [inst_1 : Category.{u_3, u_4} K] {i j : K} (f : i ⟶ j) {X Y : Arrow (K ⥤ C)} (τ : X ⟶ Y),
+  (Projective.legArrowFunctor f).map τ =
+    Arrow.homMk (Projective.legArrow f (Arrow.Hom.left τ)) (Projective.legArrow f (Arrow.Hom.right τ)) ⋯
+@arrowFactorization : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] →
+    (I J : MorphismProperty C) →
+      [HasPushouts C] →
+        [I.HasFactorization J] →
+          [I.IsStableUnderCobaseChange] →
+            [I.IsStableUnderComposition] →
+              {f g : Arrow C} → (φ : f ⟶ g) → (I.arrowLatching ⊓ I.arrow).MapFactorizationData J.arrow φ
+@spanFactorization : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] →
+    (I J : MorphismProperty C) →
+      [HasPushouts C] →
+        [I.HasFactorization J] →
+          [I.IsStableUnderCobaseChange] →
+            [I.IsStableUnderComposition] →
+              {S T : WalkingSpan ⥤ C} →
+                (φ : S ⟶ T) →
+                  (I.spanLatching ⊓ I.functorCategory WalkingSpan).MapFactorizationData (J.functorCategory WalkingSpan)
+                    φ
+instHasFactorizationArrowArrowLatchingArrowOfHasPushouts I J
+instHasFactorizationFunctorWalkingSpanSpanLatchingFunctorCategoryOfHasPushouts I J
+'HomotopicalAlgebra.Projective.cofibration_arrow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.isCofibrant_arrow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.cofibration_span_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Projective.isCofibrant_span_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -8502,3 +8502,14 @@ continuation request. Member evidence: 2,678-job build, eight replays and 13 sta
 reports. Additional coordinator checks: native **672/0** and exact-base lint (**671 declarations/
 13 linters/no findings**). Review: `checks/mc-4.2.3-p1c-r2/A_CHECKPOINT_REVIEW.md`. Direction A
 continues once; B and the projective-spans repair remain active. Refresh the safety bundle.
+
+## `pr/sub-projective-spans-r1` accepted; both review repairs complete — 2026-12-26T13:57:00Z
+
+Accepted `smy4eerx2` Direction A at `908d6428e525387a6439adece49f2a72310682c4`, and closed the
+review swarm solved with both repairs. Original `pr/sub-projective-spans` remains `8eb159db4aa3`.
+All nine review groups are present, including general-leg proofs, transported Square API, scoped
+structures and genuine minimal factorization hypotheses. Independent checks passed the **2,224-job
+four-module --wfail build**, all four replays, three consumers with eight standard-only principal
+axiom reports, native **220/0**, exact-base lint (**220 declarations/13 linters/no findings**) and
+actual long lines. Recorded in SUBMISSIONS and `checks/sub-projective-spans-r1/`. Refresh the
+bundle, then reopen MC §5.1.3 with strict images; MC §6.1.3 stays blocked until that is done.

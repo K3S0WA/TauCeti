@@ -1,0 +1,9 @@
+2026-12-26T13:55:07Z
+## pr/sub-projective-spans-r1
+908d6428e525387a6439adece49f2a72310682c4
+c9516924116dbcd4b505bd63be3fe0b661d871c9af6f4896d72bed7d43e21af7  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-sub-projective-spans-r1/TauCeti/CategoryTheory/MorphismProperty/FunctorCategory.lean
+08672b03342581fbc9e47d17c45cf9f32a40ff3088dfaf0ef5009ead3878d558  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-sub-projective-spans-r1/TauCeti/AlgebraicTopology/ModelCategory/Projective/Arrow.lean
+657b06188bb93ff5e99b6b9e81419d61e0c4adc786bd2d04cf3f431b45e38d4d  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-sub-projective-spans-r1/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean
+a88be5fde4b0db7b384784602b7ec00ed60e512da125785d98e862b95f52aa18  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-sub-projective-spans-r1/TauCeti/AlgebraicTopology/ModelCategory/Projective/Square.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  229G   17G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -1,0 +1,23 @@
+instHasFactorizationArrowArrowLatchingArrowOfHasPushouts I J
+instHasFactorizationFunctorWalkingSpanSpanLatchingFunctorCategoryOfHasPushouts I J
+Projective.categoryWithWeakEquivalencesArrow
+Projective.categoryWithWeakEquivalencesSpan
+Projective.categoryWithWeakEquivalencesSquare
+@Projective.weakEquivalence_arrow_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C]
+  [inst_1 : CategoryWithWeakEquivalences C] {f g : Arrow C} (φ : f ⟶ g),
+  WeakEquivalence φ ↔ WeakEquivalence (Arrow.Hom.left φ) ∧ WeakEquivalence (Arrow.Hom.right φ)
+@Projective.weakEquivalence_span_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C]
+  [inst_1 : CategoryWithWeakEquivalences C] {S T : WalkingSpan ⥤ C} (φ : S ⟶ T),
+  WeakEquivalence φ ↔ ∀ (j : WalkingSpan), WeakEquivalence (φ.app j)
+@Projective.weakEquivalence_square_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C]
+  [inst_1 : CategoryWithWeakEquivalences C] {S T : Square C} (φ : S ⟶ T),
+  WeakEquivalence φ ↔ (WeakEquivalence φ.τ₁ ∧ WeakEquivalence φ.τ₃) ∧ WeakEquivalence φ.τ₂ ∧ WeakEquivalence φ.τ₄
+Projective.categoryWithFibrationsArrow
+Projective.categoryWithFibrationsSpan
+Projective.categoryWithFibrationsSquare
+@Projective.fibration_arrow_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] [inst_1 : CategoryWithFibrations C]
+  {f g : Arrow C} (φ : f ⟶ g), Fibration φ ↔ Fibration (Arrow.Hom.left φ) ∧ Fibration (Arrow.Hom.right φ)
+@Projective.fibration_span_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] [inst_1 : CategoryWithFibrations C]
+  {S T : WalkingSpan ⥤ C} (φ : S ⟶ T), Fibration φ ↔ ∀ (j : WalkingSpan), Fibration (φ.app j)
+@Projective.fibration_square_iff : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] [inst_1 : CategoryWithFibrations C]
+  {S T : Square C} (φ : S ⟶ T), Fibration φ ↔ (Fibration φ.τ₁ ∧ Fibration φ.τ₃) ∧ Fibration φ.τ₂ ∧ Fibration φ.τ₄
