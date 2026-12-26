@@ -8698,3 +8698,31 @@ All four fifth-note review repairs are now accepted. Refresh the bundle after th
 launch AL §3.2.1 from the current #70400 + #67569 supplier base according to
 `checks/next-al-3.2.1/LAUNCH.md`, followed by AL §3.2.2. MC §4.2.3 and all excluded work remain
 stopped.
+
+
+## Review backup and AL §3.2.1 launched — 2026-12-26T19:22:00Z
+
+The completed-review bundle passed with **27 refs**, **18 prerequisites**, size **7,318,649 bytes**,
+SHA-256 `e8d46c2eec0d066bdd593eb5019868ad5de6b9515dc1ff344165684d1285bb4f`; verification:
+`checks/sub-ball-exterior-boundary-sum-r1/backup-refresh.log`.
+
+Prepared local supplier integration `a3c6037c97d1f85e43d58f67dcae961b285d3654` on
+`integrated/al-isofibration-suppliers`: current public #70400 `5a134a36e7…` plus #67569
+`d60f5d6…`. Reused the existing pinned Mathlib packages rather than running `setup --yes`; the
+focused supplier build passed **2,180 jobs**. `al/isofibration-base-change` and
+`al/pointed-isofibrations` start at that same commit in separate worktrees. The pre-launch bundle
+passed with **30 refs**, **20 prerequisites**, size **7,344,820 bytes**, SHA-256
+`1eb42003ab552f47f4a73e16d3c1de0e58210d2d6076931fb4c6e918f512cfd5`; verification:
+`checks/next-al-3.2.1/backup-launch.log`.
+
+Launched Ultramath `smy4t4k8f`: two Kimi members at maximum reasoning, **400 steps and 720
+minutes**. m1 owns strict-pullback base change; m2 owns pointed/copointed forgetful isofibrations.
+Both use disjoint assigned files and the exact supplier base. Coordinator will independently
+verify, integrate on `integrated/al-isofibration-suppliers`, rerun the combined gate, then take
+AL §3.2.2. No stacked PR or other publication is authorized.
+
+Several supplier invocations were mistakenly given a 1000 ms timeout and stopped before checking;
+the final unbounded background job passed 2,180 jobs. MISTAKES.md entry 348 records this harness
+configuration error. Rebuildable outputs alone were removed from accepted worktrees before cache
+setup: 661 MiB IR and 1.1 GiB library output before the supplier base, then 894 MiB library output
+before the second direction worktree. No source, branch, receipt or protected commit was deleted.

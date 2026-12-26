@@ -1995,3 +1995,9 @@ Updated: 2026-12-22T09:10:00Z
     defect or as definitely caused by the duplicate. Kind: process/resource management. Rule 16:
     inspect active member build commands before starting a coordinator build in the same worktree;
     run only one at a time.
+
+348. **Several supplier build invocations were given a 1000 ms timeout.** They were killed before
+    the supplier check could run and were not mathematical failures. The final background job with
+    no short timeout passed all 2,180 jobs. Kind: process/configuration. Rule 16: read the returned
+    job limit, omit short timeouts for long Lean jobs, and do not interpret a timeout as a build
+    error.
