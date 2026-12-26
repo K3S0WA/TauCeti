@@ -15,23 +15,22 @@ public import Mathlib.CategoryTheory.Limits.Connected
 /-!
 # Consumers and a smallness check for right-induced generators
 
-The first example applies the exact essential-image acyclicity criterion to the empty-generator
+The first example applies the exact strict-image acyclicity criterion to the empty-generator
 model structure on `Type w`, with the identity adjunction, and retains its cofibrant-generation
 conclusion and inverse-image class equalities.
 
-The second example explains why the strict-image and essential-image combinatorial statements must
-be distinguished. On `Codiscrete (Type w)`, one identity arrow is a small generator for a
-combinatorial model structure. Its essential image under the identity functor contains every
-identity arrow. Literal `MorphismProperty.IsSmall.{w}` of that image would make `Type w` small,
-contradicting `not_small_type`. Thus smallness of a strict image cannot be promoted to literal
-smallness of its isomorphism closure.
+The second example explains why strict images are necessary. On `Codiscrete (Type w)`, one identity
+arrow is a small generator for a combinatorial model structure. Its essential image under the
+identity functor contains every identity arrow. Literal `MorphismProperty.IsSmall.{w}` of that image
+would make `Type w` small, contradicting `not_small_type`. Its strict image is nevertheless small by
+`isSmall_strictMap`, and the combinatorial recognition theorem applies in the usual universe `w`.
 -/
 
 public section
 
 open CategoryTheory Limits MorphismProperty HomotopicalAlgebra
 
-universe w v v' u u'
+universe w u
 
 namespace HomotopicalAlgebra.InducedGeneratorsConsumer
 
@@ -97,25 +96,20 @@ local instance consumerModelInstance : ModelCategory (Type w) := consumerModel
 local instance emptySmall : IsSmall.{w} (⊥ : MorphismProperty (Type w)) :=
   AccessibleModelConsumer.empty_isSmall
 
-/-- Mapping the empty class along the identity is empty. -/
-lemma emptyMap_id : (⊥ : MorphismProperty (Type w)).map (𝟭 (Type w)) = ⊥ := by
-  ext X Y f
-  constructor
-  · rintro ⟨A, B, g, hg, _⟩
-    exact hg.elim
-  · intro hf
-    exact hf.elim
+/-- The strict image of the empty class along the identity is empty. -/
+lemma emptyStrictMap_id :
+    (⊥ : MorphismProperty (Type w)).strictMap (𝟭 (Type w)) = ⊥ :=
+  strictMap_bot _
 
-/-- The essential image of the empty class is small. -/
-local instance emptyMapSmall :
-    IsSmall.{w} ((⊥ : MorphismProperty (Type w)).map (𝟭 (Type w))) := by
-  rw [emptyMap_id]
-  exact AccessibleModelConsumer.empty_isSmall
+/-- The strict image of the empty class is small by the general strict-image instance. -/
+local instance emptyStrictMapSmall :
+    IsSmall.{w} ((⊥ : MorphismProperty (Type w)).strictMap (𝟭 (Type w))) :=
+  isSmall_strictMap _ _
 
-/-- The essential image of the empty class admits the small object argument. -/
-local instance emptyMapSOA :
-    HasSmallObjectArgument.{w} ((⊥ : MorphismProperty (Type w)).map (𝟭 (Type w))) := by
-  rw [emptyMap_id]
+/-- The strict image of the empty class admits the small object argument. -/
+local instance emptyStrictMapSOA :
+    HasSmallObjectArgument.{w} ((⊥ : MorphismProperty (Type w)).strictMap (𝟭 (Type w))) := by
+  rw [emptyStrictMap_id]
   exact AccessibleModelConsumer.empty_hasSmallObjectArgument
 
 /-- The empty classes cofibrantly generate the explicit source model structure. -/
@@ -126,16 +120,16 @@ lemma empty_cofibrantlyGenerated : IsCofibrantlyGenerated.{w} (Type w) ⊥ ⊥ w
   trivialCofibrations_eq := consumerTrivialCofibrations.trans
     AccessibleModelConsumer.empty_rlp_llp.symm
 
-/-- The exact mapped criterion constructs a cofibrantly generated right-induced structure for the
-identity adjunction, with the actual inverse-image weak-equivalence, fibration and cofibration
+/-- The exact strict-image criterion constructs a cofibrantly generated right-induced structure for
+the identity adjunction, with the actual inverse-image weak-equivalence, fibration and cofibration
 classes. -/
 theorem type_rightInduced_cofibrantlyGenerated :
     ∃ (MC : ModelCategory (Type w))
-        (hI : ((⊥ : MorphismProperty (Type w)).map (𝟭 (Type w))).IsSmall.{w})
-        (hJ : ((⊥ : MorphismProperty (Type w)).map (𝟭 (Type w))).IsSmall.{w}),
+        (hI : ((⊥ : MorphismProperty (Type w)).strictMap (𝟭 (Type w))).IsSmall.{w})
+        (hJ : ((⊥ : MorphismProperty (Type w)).strictMap (𝟭 (Type w))).IsSmall.{w}),
       @IsCofibrantlyGenerated.{w} (Type w) _ MC
-        ((⊥ : MorphismProperty (Type w)).map (𝟭 (Type w)))
-        ((⊥ : MorphismProperty (Type w)).map (𝟭 (Type w))) hI hJ ∧
+        ((⊥ : MorphismProperty (Type w)).strictMap (𝟭 (Type w)))
+        ((⊥ : MorphismProperty (Type w)).strictMap (𝟭 (Type w))) hI hJ ∧
       @weakEquivalences _ _ MC.categoryWithWeakEquivalences =
           (@weakEquivalences _ _ consumerModel.categoryWithWeakEquivalences).inverseImage
             (𝟭 (Type w)) ∧
@@ -150,7 +144,7 @@ theorem type_rightInduced_cofibrantlyGenerated :
         @trivialFibrations _ _ MC.categoryWithFibrations MC.categoryWithWeakEquivalences =
           (@trivialFibrations _ _ consumerModel.categoryWithFibrations
             consumerModel.categoryWithWeakEquivalences).inverseImage (𝟭 (Type w)) :=
-  (exists_rightInduced_cofibrantlyGenerated_iff_maps
+  (exists_rightInduced_cofibrantlyGenerated_iff_strictMap
     (M := Type w) (C := Type w) (I := ⊥) (J := ⊥)
     empty_cofibrantlyGenerated Adjunction.id).2 (by
       intro X Y f _hf
@@ -313,6 +307,12 @@ local instance generator_isSmall : IsSmall.{w} generator.{w} := by
   dsimp only [generator]
   infer_instance
 
+/-- The strict image of the singleton generator is small in the usual universe, by strict-image
+smallness rather than smallness of the large codiscrete category's arrow type. -/
+theorem generator_strictMap_isSmall :
+    IsSmall.{w} (generator.{w}.strictMap (𝟭 Obj.{w})) :=
+  isSmall_strictMap _ _
+
 /-- The singleton identity class cofibrantly generates the counterexample model structure. -/
 lemma cofibrantlyGenerated :
     IsCofibrantlyGenerated.{w} Obj.{w} generator.{w} generator.{w} where
@@ -342,10 +342,10 @@ lemma identityArrow_injective : Function.Injective (identityArrow.{w}) := by
   have h' := congrArg (fun f : (generator.{w}.map (𝟭 Obj.{w})).toSet ↦ f.val.left.as) h
   exact h'
 
-/-- The identity adjunction satisfies the mapped acyclicity hypothesis, since every map is a weak
-equivalence. -/
+/-- The identity adjunction satisfies the strict-image acyclicity hypothesis, since every map is a
+weak equivalence. -/
 lemma acyclicity :
-    (generator.{w}.map (𝟭 Obj.{w})).rlp.llp ≤
+    (generator.{w}.strictMap (𝟭 Obj.{w})).rlp.llp ≤
       (weakEquivalences Obj.{w}).inverseImage (𝟭 Obj.{w}) :=
   le_top
 
@@ -359,46 +359,56 @@ theorem generator_map_not_isSmall : ¬ IsSmall.{w} (generator.{w}.map (𝟭 Obj.
 
 end CodiscreteCounterexample
 
-section MappedCombinatorialConsumer
+section StrictCombinatorialConsumer
 
-variable {M : Type u} [Category.{v} M] [ModelCategory M]
-variable {C : Type u'} [Category.{v'} C]
-variable {I J : MorphismProperty M} [I.IsSmall.{w}] [J.IsSmall.{w}]
+open CodiscreteCounterexample
 
-/-- The recognition-first construction supplies the actual essential-image combinatorial generators
-at the object-universe-inclusive generation level. -/
-example (hcomb : IsCombinatorialModel.{w} M I J) {F : M ⥤ C} {U : C ⥤ M} (adj : F ⊣ U)
-    [IsLocallyPresentable.{max w u'} C]
-    (h : (J.map F).rlp.llp ≤ (weakEquivalences M).inverseImage U) :
-    ∃ MC : ModelCategory C,
-      @IsCombinatorialModel.{max w u'} C _ MC (I.map F) (J.map F)
-        (isSmall_of_isLocallyPresentable_max _) (isSmall_of_isLocallyPresentable_max _) ∧
+local instance counterexampleModel : ModelCategory Obj.{w} := model
+
+local instance counterexampleGeneratorSmall : IsSmall.{w} generator.{w} := by
+  dsimp only [generator]
+  infer_instance
+
+/-- The combinatorial recognition theorem applies to the large codiscrete category in its usual
+universe `w`; no object-universe inflation or essential-image smallness is used. -/
+theorem codiscrete_rightInduced_combinatorial :
+    ∃ (MC : ModelCategory Obj.{w})
+        (hI : (generator.{w}.strictMap (𝟭 Obj.{w})).IsSmall.{w})
+        (hJ : (generator.{w}.strictMap (𝟭 Obj.{w})).IsSmall.{w}),
+      @IsCombinatorialModel.{w} Obj.{w} _ MC
+        (generator.{w}.strictMap (𝟭 Obj.{w}))
+        (generator.{w}.strictMap (𝟭 Obj.{w})) hI hJ ∧
       @weakEquivalences _ _ MC.categoryWithWeakEquivalences =
-        (weakEquivalences M).inverseImage U := by
-  obtain ⟨MC, hMC, hW, _⟩ := exists_rightInduced_combinatorial_of_maps hcomb adj h
-  exact ⟨MC, hMC, hW⟩
+        (@weakEquivalences _ _ model.categoryWithWeakEquivalences).inverseImage (𝟭 Obj.{w}) := by
+  obtain ⟨MC, hI, hJ, hMC, hW, _⟩ :=
+    exists_rightInduced_combinatorial_strictMap
+      (M := Obj.{w}) (C := Obj.{w}) (I := generator.{w}) (J := generator.{w})
+      combinatorial Adjunction.id acyclicity
+  exact ⟨MC, hI, hJ, hMC, hW⟩
 
-end MappedCombinatorialConsumer
+end StrictCombinatorialConsumer
 
-#check @exists_rightInduced_of_maps
-#check @exists_rightInduced_iff_maps
-#check @exists_rightInduced_cofibrantlyGenerated_iff_maps
-#check @exists_rightInduced_combinatorial_of_maps
+#check @exists_rightInduced_of_strictMap
+#check @exists_rightInduced_iff_strictMap
+#check @exists_rightInduced_cofibrantlyGenerated_iff_strictMap
 #check @exists_rightInduced_combinatorial_strictMap
 #check @type_rightInduced_cofibrantlyGenerated
 #check @CodiscreteCounterexample.combinatorial
+#check @CodiscreteCounterexample.generator_strictMap_isSmall
 #check @CodiscreteCounterexample.acyclicity
 #check @CodiscreteCounterexample.generator_map_not_isSmall
+#check @codiscrete_rightInduced_combinatorial
 
 #print axioms CategoryTheory.MorphismProperty.isSmall_of_hasSmallObjectArgument
-#print axioms HomotopicalAlgebra.exists_rightInduced_of_maps
-#print axioms HomotopicalAlgebra.exists_rightInduced_iff_maps
-#print axioms HomotopicalAlgebra.exists_rightInduced_cofibrantlyGenerated_iff_maps
-#print axioms HomotopicalAlgebra.exists_rightInduced_combinatorial_of_maps
+#print axioms HomotopicalAlgebra.exists_rightInduced_of_strictMap
+#print axioms HomotopicalAlgebra.exists_rightInduced_iff_strictMap
+#print axioms HomotopicalAlgebra.exists_rightInduced_cofibrantlyGenerated_iff_strictMap
 #print axioms HomotopicalAlgebra.exists_rightInduced_combinatorial_strictMap
 #print axioms HomotopicalAlgebra.InducedGeneratorsConsumer.type_rightInduced_cofibrantlyGenerated
 #print axioms CodiscreteCounterexample.combinatorial
+#print axioms CodiscreteCounterexample.generator_strictMap_isSmall
 #print axioms CodiscreteCounterexample.acyclicity
 #print axioms CodiscreteCounterexample.generator_map_not_isSmall
+#print axioms codiscrete_rightInduced_combinatorial
 
 end HomotopicalAlgebra.InducedGeneratorsConsumer
