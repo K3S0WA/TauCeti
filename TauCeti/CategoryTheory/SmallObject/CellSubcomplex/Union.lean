@@ -453,7 +453,8 @@ lemma union_isPushout (D : α ⥤ SubcellDiagram h) {j : J} (hj : ¬IsMax j)
         colimit.w (Staged.stage (stagedData D) j) b.hom
     simp only [hw]
   · apply colimit.hom_ext; intro b
-    have hb : colimit.ι ((Functor.const (Under a₀)).obj ((D.obj a₀).attachment j hj hc).B) b ≫
+    have hb : colimit.ι
+        ((Functor.const (Under a₀)).obj ((D.obj a₀).attachment j hj hc).B) b ≫
         eB.hom = 𝟙 _ := by
       simp [eB]
     simp [underSquare, eA, hb]
