@@ -462,3 +462,137 @@ noncomputable def toUnion (D : α ⥤ StrictObject h) (a : α) :
       ((SubcellDiagram.toUnion (D ⋙ StrictObject.forget) a).cells hc) a hc).symm
 
 end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.StrictHom
+namespace CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram
+
+open CategoryTheory Limits
+
+universe wα wJ w v u
+
+variable {C : Type u} [Category.{v} C]
+variable {I : MorphismProperty C}
+variable {J : Type wJ} [LinearOrder J] [SuccOrder J] [OrderBot J] [WellFoundedLT J]
+variable {X Y : C} {f : X ⟶ Y} {h : (pushouts I).TransfiniteCompositionOfShape J f}
+variable {α : Type wα} [Category.{wα} α] [HasColimitsOfSize.{wα, wα} C] [IsFiltered α]
+
+/-- Full cell coverage propagates an isomorphism at a selected cell to its successor. -/
+lemma isIso_unionToOriginal_succ (D : α ⥤ SubcellDiagram h) {j : J} (hj : ¬IsMax j)
+    (hc : j ∈ unionCells D) [IsIso ((unionToOriginal D).app j)] :
+    IsIso ((unionToOriginal D).app (Order.succ j)) := by
+  obtain ⟨a, ha⟩ := hc
+  let att := unionAttachment D hj a ha
+  have sq := att.original.of_left ((unionToOriginal D).naturality
+    (homOfLE (Order.le_succ j))).symm att.sub
+  exact sq.isIso_inr_of_isIso
+
+/-- If every cell occurs in a filtered family, an initial stage isomorphism propagates to every
+stage of the staged union. -/
+lemma isIso_unionToOriginal_of_coverage (D : α ⥤ SubcellDiagram h)
+    (hbot : IsIso ((unionToOriginal D).app ⊥))
+    (hc : ∀ j, ¬IsMax j → j ∈ unionCells D) (j : J) :
+    IsIso ((unionToOriginal D).app j) := by
+  induction j using SuccOrder.limitRecOn with
+  | isMin j hj =>
+    obtain rfl := hj.eq_bot
+    exact hbot
+  | succ j hj ih =>
+    let _ := ih
+    exact isIso_unionToOriginal_succ D hj (hc j hj)
+  | isSuccLimit m hm ih =>
+    let E := (Set.principalSegIio m).monotone.functor
+    let _cU := (Set.principalSegIio m).cocone (union D).F
+    let _cH := (Set.principalSegIio m).cocone h.F
+    let hU := (union D).F.isColimitOfIsWellOrderContinuous m hm
+    let hH := h.F.isColimitOfIsWellOrderContinuous m hm
+    let _ (i : Set.Iio m) : IsIso ((unionToOriginal D).app i.val) := ih i.val i.property
+    let τ : E ⋙ (union D).F ≅ E ⋙ h.F := NatIso.ofComponents
+      (fun i => asIso ((unionToOriginal D).app i.val))
+      (fun φ => (unionToOriginal D).naturality (E.map φ))
+    let e := hU.coconePointsIsoOfNatIso hH τ
+    have he : e.hom = (unionToOriginal D).app m := by
+      apply hU.hom_ext
+      intro i
+      rw [hU.comp_coconePointsIsoOfNatIso_hom]
+      exact ((unionToOriginal D).naturality (homOfLE i.property.le)).symm
+    rw [← he]
+    infer_instance
+
+end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram
+
+namespace CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram
+
+open CategoryTheory Limits
+
+universe wα wJ w v u
+
+variable {C : Type u} [Category.{v} C]
+variable {I : MorphismProperty C}
+variable {J : Type wJ} [LinearOrder J] [SuccOrder J] [OrderBot J] [WellFoundedLT J]
+variable {X Y : C} {f : X ⟶ Y} {h : (pushouts I).TransfiniteCompositionOfShape J f}
+variable {α : Type wα} [Category.{wα} α] [HasColimitsOfSize.{wα, wα} C] [IsFiltered α]
+
+/-- A cell-covering filtered family with the original bottom presents the original arrow. -/
+noncomputable def originalArrowIsColimitOfCoverage (D : α ⥤ SubcellDiagram h)
+    (hbot : IsIso ((unionToOriginal D).app ⊥))
+    (hc : ∀ j, ¬IsMax j → j ∈ unionCells D) :
+    IsColimit (originalArrowCocone D) := by
+  let _ : IsIso ((union D).toOriginal.app ⊥) := hbot
+  let _ (j : J) := isIso_unionToOriginal_of_coverage D hbot hc j
+  let τ : (union D).F ≅ h.F := NatIso.ofComponents
+    (fun j => asIso ((unionToOriginal D).app j))
+    (fun φ => (unionToOriginal D).naturality φ)
+  let e := (union D).isColimit.coconePointsIsoOfNatIso h.isColimit τ
+  have he : e.hom = targetToOriginal (union D) := by
+    apply (union D).isColimit.hom_ext
+    intro j
+    rw [(union D).isColimit.comp_coconePointsIsoOfNatIso_hom]
+    exact (incl_targetToOriginal (union D) j).symm
+  let _ : IsIso (targetToOriginal (union D)) := by rw [← he]; infer_instance
+  exact originalArrowIsColimitOfIsIso D
+
+end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram
+
+namespace CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.StrictObject
+
+open CategoryTheory Limits
+
+universe wα wJ w v u
+
+variable {C : Type u} [Category.{v} C]
+variable {I : MorphismProperty C}
+variable {J : Type wJ} [LinearOrder J] [SuccOrder J] [OrderBot J] [WellFoundedLT J]
+variable {X Y : C} {f : X ⟶ Y} {h : (pushouts I).TransfiniteCompositionOfShape J f}
+variable {α : Type wα} [Category.{wα} α] [HasColimitsOfSize.{wα, wα} C] [IsFiltered α]
+
+/-- A cell-covering filtered family of strict bounded objects presents the original arrow. -/
+noncomputable def originalArrowIsColimitOfCoverage (D : α ⥤ StrictObject h)
+    (hc : ∀ j, ¬IsMax j → j ∈ unionCells (D ⋙ StrictObject.forget)) :
+    IsColimit (originalArrowCocone (D ⋙ StrictObject.forget)) :=
+  SubcellDiagram.originalArrowIsColimitOfCoverage (D ⋙ StrictObject.forget)
+    (StrictObject.union D).data.bottom hc
+
+end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram.StrictObject
+namespace CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram
+
+open CategoryTheory Limits
+
+universe wκ wα wJ w v u
+
+variable {C : Type u} [Category.{v} C]
+variable {I : MorphismProperty C}
+variable {J : Type wJ} [LinearOrder J] [SuccOrder J] [OrderBot J] [WellFoundedLT J]
+variable {X Y : C} {f : X ⟶ Y} {h : (pushouts I).TransfiniteCompositionOfShape J f}
+variable {α : Type wα} [Category.{wα} α]
+
+/-- A bounded family of attaching maps stabilizes in a cardinal-filtered presentation. -/
+lemma attaching_stabilizes (κ : Cardinal.{wκ}) [Fact κ.IsRegular]
+    (D : α ⥤ SubcellDiagram h) [EssentiallySmall.{wκ} α] [IsCardinalFiltered α κ]
+    {j : J} (hc : IsColimit (originalCocone D j))
+    {A : C} [IsCardinalPresentable A κ] {a : α} {ι : Type wκ} (hι : HasCardinalLT ι κ)
+    (u : ι → (A ⟶ (D.obj a).F.obj j))
+    (hu : ∀ k l, u k ≫ (D.obj a).toOriginal.app j = u l ≫ (D.obj a).toOriginal.app j) :
+    ∃ (b : α) (v : a ⟶ b), ∀ k l,
+      u k ≫ (D.map v).stages.app j = u l ≫ (D.map v).stages.app j := by
+  simpa [originalCocone, Staged.stage, stagedData, forget] using
+    (IsCardinalPresentable.exists_eq_of_isColimit'_of_hasCardinalLT κ hc hι u hu)
+
+end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram
