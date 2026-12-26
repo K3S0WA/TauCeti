@@ -8672,3 +8672,29 @@ Morse-triad worktree at `0b4c775a26a…`, restoring 15.6 GiB free; no source, re
 worktree was touched. No full verifier, full-library build, external CI, push, PR, issue or comment
 is claimed. Claude pushes the accepted head to #70397. Refresh the bundle after recording this
 result; ball-exterior remains live, then AL §3.2.1 and §3.2.2.
+
+
+## Homotopy backup and ball-exterior accepted; review queue complete — 2026-12-26T19:17:00Z
+
+The homotopy acceptance was committed as `afd6e66c5b7e261b3b3322f4c5f6c5da315ec725`. Its backup
+refresh passed with **27 refs**, **18 prerequisites**, size **7,311,563 bytes**, SHA-256
+`6c284ae94e46fe48f9a1ac11b06e094161341ee162e5e9cb5ddd409b938becfc`; the exact accepted head
+`ed78985d5ff5` is included. A new local `pr/sub-ball-exterior` ref at `830d94306a…` was mapped to
+GT1.2.01–1.2.04 before rerunning the backup script. Verification:
+`checks/sub-homotopy-colimits-r1/backup-refresh.log`.
+
+Accepted `smy4ovz64` Direction A at `98307def922b26dc8c7a1fcf9680eb199c755a41`; the swarm ends
+solved with both repairs accepted. The original ball branch is unchanged, and
+`Boundary/BallExterior.lean` was not moved. Independent checks passed the **11,896-job build**,
+exact-source replay, ordinary consumer, eleven standard-only principal axiom reports, native
+**136/0**, exact-base lint (**132 declarations/13 linters/no findings**), actual long lines and
+spans at most **50**. Scope is one new module, **+1008/−0**. Review/Q1–Q5:
+`checks/sub-ball-exterior-boundary-sum-r1/`; logs: `.scratch/coordinator-review-smy4ovz64-m2/`.
+The duplicate coordinator build was stopped; MISTAKES.md entry 347 records the resource error,
+and the member's single-build retry plus the independent gate both passed. No full verifier,
+full-library build, external CI, push, PR, issue or comment is claimed. Claude pushes it to #70406.
+
+All four fifth-note review repairs are now accepted. Refresh the bundle after this result, then
+launch AL §3.2.1 from the current #70400 + #67569 supplier base according to
+`checks/next-al-3.2.1/LAUNCH.md`, followed by AL §3.2.2. MC §4.2.3 and all excluded work remain
+stopped.

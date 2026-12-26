@@ -995,3 +995,26 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
   exact committed head. No full verifier, full-library build, external CI, push, PR, issue or
   comment was made by this coordinator. Claude pushes it to TauCeti#70397. The safety bundle was
   refreshed after the result.
+
+
+### `pr/sub-ball-exterior-boundary-sum-r1` — exact-head review repair 2026-12-26
+
+- **Roadmap labels:** `Roadmap: GeometricTopology`; GT1.2.08, repairing TauCeti#70406.
+- **Upstream base:** `c7483bbfab1e53caab482e0efec3939a7ed90ee5`.
+- **Exact head:** `98307def922b26dc8c7a1fcf9680eb199c755a41`.
+- **File / added lines:** `TauCeti/Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean` (1008).
+- **Description.** Repairs the two-region ball-exterior atlas and boundary-sum diffeomorphism.
+  Only the new module moved; `Boundary/BallExterior.lean` is unchanged for #70405. The repair adds
+  the public smooth subtype inclusion, removes duplicate APIs and unnecessary nonemptiness
+  hypotheses, constructs the nonemptiness witness directly, and factors the chart calculations.
+  Original `pr/sub-ball-exterior-boundary-sum` remains unchanged at `d79b732660…`.
+- **Three checks on exact head:** changed-module warning-fatal build **11,896 jobs**; exact-base
+  lint **132 declarations/13 environment linters/no findings**; native LocalAxioms **136
+  declarations/zero violations**. The exact-source replay, ordinary consumer and eleven
+  standard-only principal axiom reports pass. Actual long lines pass and declaration spans are at
+  most **50**. [Coordinator review](checks/sub-ball-exterior-boundary-sum-r1/REVIEW.md);
+  [Q1–Q5](checks/sub-ball-exterior-boundary-sum-r1/QUALITY.md).
+- **Verification status:** the requested new branch passed the complete three-check gate on the
+  exact committed head. No full verifier, full-library build, external CI, push, PR, issue or
+  comment was made by this coordinator. Claude pushes it to TauCeti#70406. The safety bundle was
+  refreshed after the result.

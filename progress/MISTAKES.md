@@ -1987,3 +1987,11 @@ Updated: 2026-12-22T09:10:00Z
     49 and the complete exact-head gate was rerun. Kind: process/proof quality. Rule 16: run the
     declaration-span checker on the actual changed sources before accepting a review repair, not
     only after a separate mathematical review.
+
+347. **The coordinator started a second build of the ball worktree while the member was rebuilding
+    it.** The duplicate 11,896-job builds competed for CPU and memory. The coordinator stopped its
+    own build; the member's first attempt reported two unchanged dependency failures, and its
+    single-build retry passed all 11,896 jobs. The dependency failure is not claimed as a source
+    defect or as definitely caused by the duplicate. Kind: process/resource management. Rule 16:
+    inspect active member build commands before starting a coordinator build in the same worktree;
+    run only one at a time.
