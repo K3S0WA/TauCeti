@@ -1996,8 +1996,10 @@ Updated: 2026-12-22T09:10:00Z
     inspect active member build commands before starting a coordinator build in the same worktree;
     run only one at a time.
 
-348. **Several supplier build invocations were given a 1000 ms timeout.** They were killed before
-    the supplier check could run and were not mathematical failures. The final background job with
-    no short timeout passed all 2,180 jobs. Kind: process/configuration. Rule 16: read the returned
-    job limit, omit short timeouts for long Lean jobs, and do not interpret a timeout as a build
-    error.
+348. **Several supplier and review build invocations were given short timeouts.** Repeated
+    invocations with 1000 ms or the default 25-second limit were killed before their checks could
+    finish and were not mathematical failures. The supplier build with no short timeout passed
+    2,180 jobs, and both direction and integrated gates later passed with a 600-second foreground
+    limit or a proper background job. Kind: process/configuration. Rule 16: read the returned job
+    limit, use an explicit long foreground limit or `background: true` for Lean checks, and do not
+    interpret a launch timeout as a build error.

@@ -8726,3 +8726,29 @@ the final unbounded background job passed 2,180 jobs. MISTAKES.md entry 348 reco
 configuration error. Rebuildable outputs alone were removed from accepted worktrees before cache
 setup: 661 MiB IR and 1.1 GiB library output before the supplier base, then 894 MiB library output
 before the second direction worktree. No source, branch, receipt or protected commit was deleted.
+
+
+## AL §3.2.1 accepted and integrated — 2026-12-26T20:13:00Z
+
+Ultramath `smy4t4k8f` ended solved with both directions accepted. Base change is accepted at
+`e4cd744727c820c7c15a6a10d68f7802df558942`: independent 2,162-job build, replay, consumers,
+native **85/0**, exact-base lint **85 declarations/no findings**. Pointed/copointed is accepted at
+`b2b2942a24c53fb1f27d382fce1114983de3ee6f`: independent 2,164-job build, replay, identity/Type 1
+consumers, native **122/0**, exact-base lint **122 declarations/no findings**.
+
+Integrated `8dafcc8b55e1dce6f82840bb8ed213d55039bb2d` on
+`integrated/al-isofibration-suppliers` (replayed base-change commit `99bfa6244af…`). Its combined
+gate passed **2,166 jobs**, both source replays, all three ordinary consumers, six standard-only
+principal axiom reports, native **207/0**, exact-supplier-base lint (**207 declarations/13
+linters/no findings**), long lines and spans at most **34**. Scope against the supplier base is two
+files, **+64/−3**. Review/Q1–Q5: `checks/al-3.2.1-integrated/`; coordinator logs in
+`.scratch/coordinator-review-smy4t4k8f-m1/`, `-m2/` and `.scratch/al-3.2.1-integrated/`.
+
+MISTAKES.md entry 348 was broadened to cover repeated short-timeout launch errors; none is a
+mathematical failure. Four clean, inactive checkout directories were removed only after checking
+that their exact heads were already on the public fork and that no build was active:
+`verify-homotopy-derived-colimit-alt`, `verify-homotopy-colimit-alt`,
+`verify-homotopy-colimit-cofibrant-alt`, and `verify-homotopy-colimit-quillen-alt`. Their branch
+refs and commits remain. This restored about 21 GiB free. No unpublished source or receipt was
+removed. No full verifier, full-library build, external CI, push, PR, issue or comment is claimed.
+Refresh the bundle, then launch AL §3.2.2 from the integrated head.
