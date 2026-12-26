@@ -6,7 +6,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Endofunctor.Algebra
-public import Mathlib.CategoryTheory.Types.Basic
+public import TauCeti.CategoryTheory.FiberedCategory.Isofibration
 
 /-!
 # Algebras for pointed and coalgebras for copointed endofunctors
@@ -16,11 +16,11 @@ retraction of the pointing `η`. Dually, a coalgebra for a copointed endofunctor
 structure map which is a section of `ε`. No monad or comonad multiplication is assumed.
 
 The forgetful functors to the base category are `PointedEndofunctor.Algebra.forget` and
-`CopointedEndofunctor.Coalgebra.forget`. The identity structures and integer negation examples at
-the end give concrete objects and a non-identity morphism.
+`CopointedEndofunctor.Coalgebra.forget`. The identity structures at the end of each section give
+concrete objects.
 -/
 
-@[expose] public section
+public section
 
 namespace CategoryTheory
 
@@ -50,7 +50,9 @@ structure Hom (A B : PointedEndofunctor.Algebra R η) where
   /-- Compatibility with the two structure maps. -/
   comm : R.map f ≫ B.str = A.str ≫ f
 
-instance : Category (PointedEndofunctor.Algebra R η) where
+attribute [reassoc (attr := simp)] Hom.comm
+
+instance category : Category (PointedEndofunctor.Algebra R η) where
   Hom := Hom
   id A := ⟨𝟙 A.obj, by simp⟩
   comp u v :=
@@ -69,12 +71,26 @@ lemma comp_f {A B D : PointedEndofunctor.Algebra R η} (f : A ⟶ B) (g : B ⟶ 
   rfl
 
 /-- The forgetful functor from algebras for a pointed endofunctor to the base category. -/
-@[simps]
+@[expose, simps]
 def forget (R : C ⥤ C) (η : 𝟭 C ⟶ R) : PointedEndofunctor.Algebra R η ⥤ C where
   obj A := A.obj
   map f := f.f
 
+/-- The forgetful functor from algebras for a pointed endofunctor is an isofibration. -/
+instance isIsofibration_forget (R : C ⥤ C) (η : 𝟭 C ⟶ R) :
+    (forget R η).IsIsofibration where
+  exists_iso_lift' {a B} (e : B ≅ a.obj) :=
+    ⟨{ obj := B
+       str := R.map e.hom ≫ a.str ≫ e.inv
+       unit := by simp [← η.naturality_assoc, reassoc_of% a.unit] },
+      { hom := ⟨e.hom, by simp⟩
+        inv := ⟨e.inv, by simp⟩
+        hom_inv_id := Hom.ext e.hom_inv_id
+        inv_hom_id := Hom.ext e.inv_hom_id },
+      Functor.isHomLift_iff_map_eq.mpr rfl⟩
+
 /-- Every object carries the identity algebra for the identity pointed endofunctor. -/
+@[expose]
 def identity (X : C) : PointedEndofunctor.Algebra (𝟭 C) (𝟙 (𝟭 C)) where
   obj := X
   str := 𝟙 X
@@ -87,11 +103,6 @@ lemma identity_obj (X : C) : (identity X).obj = X :=
 @[simp]
 lemma identity_str (X : C) : (identity X).str = 𝟙 X :=
   rfl
-
-/-- Integer negation is a non-identity endomorphism of the identity algebra on `ℤ`. -/
-example : identity (C := Type) ℤ ⟶ identity (C := Type) ℤ where
-  f := TypeCat.ofHom (fun n : ℤ ↦ -n)
-  comm := by simp
 
 end PointedEndofunctor.Algebra
 
@@ -117,7 +128,9 @@ structure Hom (A B : CopointedEndofunctor.Coalgebra L ε) where
   /-- Compatibility with the two structure maps. -/
   comm : A.str ≫ L.map f = f ≫ B.str
 
-instance : Category (CopointedEndofunctor.Coalgebra L ε) where
+attribute [reassoc (attr := simp)] Hom.comm
+
+instance category : Category (CopointedEndofunctor.Coalgebra L ε) where
   Hom := Hom
   id A := ⟨𝟙 A.obj, by simp⟩
   comp u v :=
@@ -136,12 +149,26 @@ lemma comp_f {A B D : CopointedEndofunctor.Coalgebra L ε} (f : A ⟶ B) (g : B 
   rfl
 
 /-- The forgetful functor from coalgebras for a copointed endofunctor to the base category. -/
-@[simps]
+@[expose, simps]
 def forget (L : C ⥤ C) (ε : L ⟶ 𝟭 C) : CopointedEndofunctor.Coalgebra L ε ⥤ C where
   obj A := A.obj
   map f := f.f
 
+/-- The forgetful functor from coalgebras for a copointed endofunctor is an isofibration. -/
+instance isIsofibration_forget (L : C ⥤ C) (ε : L ⟶ 𝟭 C) :
+    (forget L ε).IsIsofibration where
+  exists_iso_lift' {a B} (e : B ≅ a.obj) :=
+    ⟨{ obj := B
+       str := e.hom ≫ a.str ≫ L.map e.inv
+       counit := by simp [reassoc_of% a.counit] },
+      { hom := ⟨e.hom, by simp [← L.map_comp]⟩
+        inv := ⟨e.inv, by simp⟩
+        hom_inv_id := Hom.ext e.hom_inv_id
+        inv_hom_id := Hom.ext e.inv_hom_id },
+      Functor.isHomLift_iff_map_eq.mpr rfl⟩
+
 /-- Every object carries the identity coalgebra for the identity copointed endofunctor. -/
+@[expose]
 def identity (X : C) : CopointedEndofunctor.Coalgebra (𝟭 C) (𝟙 (𝟭 C)) where
   obj := X
   str := 𝟙 X
@@ -154,11 +181,6 @@ lemma identity_obj (X : C) : (identity X).obj = X :=
 @[simp]
 lemma identity_str (X : C) : (identity X).str = 𝟙 X :=
   rfl
-
-/-- Integer negation is a non-identity endomorphism of the identity coalgebra on `ℤ`. -/
-example : identity (C := Type) ℤ ⟶ identity (C := Type) ℤ where
-  f := TypeCat.ofHom (fun n : ℤ ↦ -n)
-  comm := by simp
 
 end CopointedEndofunctor.Coalgebra
 
