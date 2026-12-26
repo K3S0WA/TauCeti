@@ -363,8 +363,10 @@ section StrictCombinatorialConsumer
 
 open CodiscreteCounterexample
 
+/-- Reinstall the explicit model structure after leaving its defining namespace. -/
 local instance counterexampleModel : ModelCategory Obj.{w} := model
 
+/-- Reinstall smallness of the singleton generator for the concrete application. -/
 local instance counterexampleGeneratorSmall : IsSmall.{w} generator.{w} := by
   dsimp only [generator]
   infer_instance
