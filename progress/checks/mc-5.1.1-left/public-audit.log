@@ -1,0 +1,124 @@
+@HomotopicalAlgebra.exists_leftInduced_iff : ∀ {M : Type u_4} [inst : Category.{u_2, u_4} M]
+  [inst_1 : HomotopicalAlgebra.ModelCategory M] {K : Type u_3} [inst_2 : Category.{u_1, u_3} K]
+  [Limits.HasFiniteLimits K] [Limits.HasFiniteColimits K] (V : K ⥤ M) [V.IsLeftAdjoint]
+  [((HomotopicalAlgebra.cofibrations M).inverseImage V).HasFactorization
+      ((HomotopicalAlgebra.cofibrations M).inverseImage V).rlp]
+  [((HomotopicalAlgebra.trivialCofibrations M).inverseImage V).HasFactorization
+      ((HomotopicalAlgebra.trivialCofibrations M).inverseImage V).rlp],
+  (∃ MK,
+      HomotopicalAlgebra.weakEquivalences K = (HomotopicalAlgebra.weakEquivalences M).inverseImage V ∧
+        HomotopicalAlgebra.cofibrations K = (HomotopicalAlgebra.cofibrations M).inverseImage V ∧
+          HomotopicalAlgebra.fibrations K = ((HomotopicalAlgebra.trivialCofibrations M).inverseImage V).rlp ∧
+            HomotopicalAlgebra.trivialCofibrations K = (HomotopicalAlgebra.trivialCofibrations M).inverseImage V ∧
+              HomotopicalAlgebra.trivialFibrations K = ((HomotopicalAlgebra.cofibrations M).inverseImage V).rlp) ↔
+    ((HomotopicalAlgebra.cofibrations M).inverseImage V).rlp ≤ (HomotopicalAlgebra.weakEquivalences M).inverseImage V
+@HomotopicalAlgebra.ModelCategory.leftInduced : {M : Type u_4} →
+  [inst : Category.{u_2, u_4} M] →
+    [inst_1 : HomotopicalAlgebra.ModelCategory M] →
+      {K : Type u_3} →
+        [inst_2 : Category.{u_1, u_3} K] →
+          [Limits.HasFiniteLimits K] →
+            [Limits.HasFiniteColimits K] →
+              (V : K ⥤ M) →
+                [V.IsLeftAdjoint] →
+                  [((HomotopicalAlgebra.cofibrations M).inverseImage V).HasFactorization
+                        ((HomotopicalAlgebra.cofibrations M).inverseImage V).rlp] →
+                    [((HomotopicalAlgebra.trivialCofibrations M).inverseImage V).HasFactorization
+                          ((HomotopicalAlgebra.trivialCofibrations M).inverseImage V).rlp] →
+                      ((HomotopicalAlgebra.cofibrations M).inverseImage V).rlp ≤
+                          (HomotopicalAlgebra.weakEquivalences M).inverseImage V →
+                        HomotopicalAlgebra.ModelCategory K
+@HomotopicalAlgebra.ModelCategory.weakEquivalences_leftInduced : ∀ {M : Type u_4} [inst : Category.{u_2, u_4} M]
+  [inst_1 : HomotopicalAlgebra.ModelCategory M] {K : Type u_3} [inst_2 : Category.{u_1, u_3} K]
+  [inst_3 : Limits.HasFiniteLimits K] [inst_4 : Limits.HasFiniteColimits K] (V : K ⥤ M) [inst_5 : V.IsLeftAdjoint]
+  [inst_6 :
+    ((HomotopicalAlgebra.cofibrations M).inverseImage V).HasFactorization
+      ((HomotopicalAlgebra.cofibrations M).inverseImage V).rlp]
+  [inst_7 :
+    ((HomotopicalAlgebra.trivialCofibrations M).inverseImage V).HasFactorization
+      ((HomotopicalAlgebra.trivialCofibrations M).inverseImage V).rlp]
+  (h :
+    ((HomotopicalAlgebra.cofibrations M).inverseImage V).rlp ≤ (HomotopicalAlgebra.weakEquivalences M).inverseImage V),
+  HomotopicalAlgebra.weakEquivalences K = (HomotopicalAlgebra.weakEquivalences M).inverseImage V
+@HomotopicalAlgebra.ModelCategory.cofibrations_leftInduced : ∀ {M : Type u_4} [inst : Category.{u_2, u_4} M]
+  [inst_1 : HomotopicalAlgebra.ModelCategory M] {K : Type u_3} [inst_2 : Category.{u_1, u_3} K]
+  [inst_3 : Limits.HasFiniteLimits K] [inst_4 : Limits.HasFiniteColimits K] (V : K ⥤ M) [inst_5 : V.IsLeftAdjoint]
+  [inst_6 :
+    ((HomotopicalAlgebra.cofibrations M).inverseImage V).HasFactorization
+      ((HomotopicalAlgebra.cofibrations M).inverseImage V).rlp]
+  [inst_7 :
+    ((HomotopicalAlgebra.trivialCofibrations M).inverseImage V).HasFactorization
+      ((HomotopicalAlgebra.trivialCofibrations M).inverseImage V).rlp]
+  (h :
+    ((HomotopicalAlgebra.cofibrations M).inverseImage V).rlp ≤ (HomotopicalAlgebra.weakEquivalences M).inverseImage V),
+  HomotopicalAlgebra.cofibrations K = (HomotopicalAlgebra.cofibrations M).inverseImage V
+@HomotopicalAlgebra.ModelCategory.fibrations_leftInduced : ∀ {M : Type u_4} [inst : Category.{u_2, u_4} M]
+  [inst_1 : HomotopicalAlgebra.ModelCategory M] {K : Type u_3} [inst_2 : Category.{u_1, u_3} K]
+  [inst_3 : Limits.HasFiniteLimits K] [inst_4 : Limits.HasFiniteColimits K] (V : K ⥤ M) [inst_5 : V.IsLeftAdjoint]
+  [inst_6 :
+    ((HomotopicalAlgebra.cofibrations M).inverseImage V).HasFactorization
+      ((HomotopicalAlgebra.cofibrations M).inverseImage V).rlp]
+  [inst_7 :
+    ((HomotopicalAlgebra.trivialCofibrations M).inverseImage V).HasFactorization
+      ((HomotopicalAlgebra.trivialCofibrations M).inverseImage V).rlp]
+  (h :
+    ((HomotopicalAlgebra.cofibrations M).inverseImage V).rlp ≤ (HomotopicalAlgebra.weakEquivalences M).inverseImage V),
+  HomotopicalAlgebra.fibrations K = ((HomotopicalAlgebra.trivialCofibrations M).inverseImage V).rlp
+@HomotopicalAlgebra.ModelCategory.trivialCofibrations_leftInduced : ∀ {M : Type u_4} [inst : Category.{u_2, u_4} M]
+  [inst_1 : HomotopicalAlgebra.ModelCategory M] {K : Type u_3} [inst_2 : Category.{u_1, u_3} K]
+  [inst_3 : Limits.HasFiniteLimits K] [inst_4 : Limits.HasFiniteColimits K] (V : K ⥤ M) [inst_5 : V.IsLeftAdjoint]
+  [inst_6 :
+    ((HomotopicalAlgebra.cofibrations M).inverseImage V).HasFactorization
+      ((HomotopicalAlgebra.cofibrations M).inverseImage V).rlp]
+  [inst_7 :
+    ((HomotopicalAlgebra.trivialCofibrations M).inverseImage V).HasFactorization
+      ((HomotopicalAlgebra.trivialCofibrations M).inverseImage V).rlp]
+  (h :
+    ((HomotopicalAlgebra.cofibrations M).inverseImage V).rlp ≤ (HomotopicalAlgebra.weakEquivalences M).inverseImage V),
+  HomotopicalAlgebra.trivialCofibrations K = (HomotopicalAlgebra.trivialCofibrations M).inverseImage V
+@HomotopicalAlgebra.ModelCategory.trivialFibrations_leftInduced : ∀ {M : Type u_4} [inst : Category.{u_2, u_4} M]
+  [inst_1 : HomotopicalAlgebra.ModelCategory M] {K : Type u_3} [inst_2 : Category.{u_1, u_3} K]
+  [inst_3 : Limits.HasFiniteLimits K] [inst_4 : Limits.HasFiniteColimits K] (V : K ⥤ M) [inst_5 : V.IsLeftAdjoint]
+  [inst_6 :
+    ((HomotopicalAlgebra.cofibrations M).inverseImage V).HasFactorization
+      ((HomotopicalAlgebra.cofibrations M).inverseImage V).rlp]
+  [inst_7 :
+    ((HomotopicalAlgebra.trivialCofibrations M).inverseImage V).HasFactorization
+      ((HomotopicalAlgebra.trivialCofibrations M).inverseImage V).rlp]
+  (h :
+    ((HomotopicalAlgebra.cofibrations M).inverseImage V).rlp ≤ (HomotopicalAlgebra.weakEquivalences M).inverseImage V),
+  HomotopicalAlgebra.trivialFibrations K = ((HomotopicalAlgebra.cofibrations M).inverseImage V).rlp
+HomotopicalAlgebra.LeftInducedConsumer.identity_acyclicity_of_exists : ((HomotopicalAlgebra.cofibrations
+          (Type u_1)).inverseImage
+      (𝟭 (Type u_1))).rlp ≤
+  (HomotopicalAlgebra.weakEquivalences (Type u_1)).inverseImage (𝟭 (Type u_1))
+HomotopicalAlgebra.LeftInducedConsumer.identity_exists_leftInduced : HomotopicalAlgebra.LeftInducedConsumer.IdentityLeftInducedExistence
+HomotopicalAlgebra.LeftInducedConsumer.typeModelCategory : HomotopicalAlgebra.ModelCategory (Type u_1)
+HomotopicalAlgebra.LeftInducedConsumer.boolUnit_not_weakEquivalence : ¬HomotopicalAlgebra.WeakEquivalence
+    (↾HomotopicalAlgebra.LeftInducedConsumer.boolUnit)
+'HomotopicalAlgebra.trivialCofibrations_leftInduced_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.trivialFibrations_leftInduced_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.ModelCategory.leftInduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.ModelCategory.weakEquivalences_leftInduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelCategory.cofibrations_leftInduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.ModelCategory.fibrations_leftInduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.ModelCategory.trivialCofibrations_leftInduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelCategory.trivialFibrations_leftInduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.exists_leftInduced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.LeftInducedConsumer.identity_acyclicity_of_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.LeftInducedConsumer.identity_exists_leftInduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.LeftInducedConsumer.typeModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.LeftInducedConsumer.identityLeftInduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.LeftInducedConsumer.boolUnit_not_weakEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

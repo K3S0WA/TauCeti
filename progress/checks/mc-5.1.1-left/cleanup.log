@@ -1,0 +1,14 @@
+2026-12-26T02:09:10Z
+Clear rebuildable lint and completed compiled artifacts before left-induced coordinator replay.
+c0f0096a84bca71ff6cfd3a7390dd58631b0f2f3ecd7ee041fdb0a6270b1a3e2  ../.cache/tauceti/local-lint/10adadd4d78e61b6b9679547f33a2efb80f7bdf13e53529f413faa503ad744e5
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../.cache/tauceti/local-lint/build.lock
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241621604  15444940      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+deleted_completed_compiled_artifacts=84 bytes=4609048; receipts and sources retained
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241343164  15723380      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-26T02:09:33Z
+Delete build outputs only from accepted right-induced worktree; accepted source and bundle refs retained.
+16	../verify-cat-presentability/.lake/build
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241327016  15739528      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

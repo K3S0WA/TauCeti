@@ -1,0 +1,6 @@
+✔ [1843/1852] Built TauCeti.CategoryTheory.MorphismProperty.LiftingProperty (415ms)
+✔ [1845/1852] Built TauCeti.CategoryTheory.MorphismProperty.RightLifted (353ms)
+✔ [1847/1852] Built TauCeti.CategoryTheory.MorphismProperty.Lifted (353ms)
+✔ [1849/1852] Built TauCeti.AlgebraicTopology.ModelCategory.Induced (475ms)
+✔ [1851/1852] Built TauCeti.AlgebraicTopology.ModelCategory.LeftInduced (473ms)
+Build completed successfully (1852 jobs).

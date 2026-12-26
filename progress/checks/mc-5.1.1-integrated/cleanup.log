@@ -1,0 +1,14 @@
+2026-12-26T02:22:39Z
+Clear lint binary and build missing root Batteries dependency for integrated lint.
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241951096  15115448      95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241677360  15389184      95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-26T02:23:59Z
+Delete only root importGraph/Batteries build outputs; package sources and shared Mathlib cache retained.
+596	.lake/packages/importGraph/.lake/build
+88	.lake/packages/batteries/.lake/build
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241677380  15389164      95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 240978436  16088108      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -1,0 +1,16 @@
+HEAD 3e2ae66a1fc8cb4c254f337795ed9c6ce5366d4c
+BASE 8bcfd8b4abc7759771bcd9f50daf7fa8d48f996a
+## al/induced-model
+changed files:
+TauCeti/AlgebraicTopology/ModelCategory/LeftInduced.lean
+TauCeti/AlgebraicTopology/ModelCategory/LeftInducedConsumer.lean
+ .../ModelCategory/LeftInduced.lean                 | 222 ++++++++++++++++++++
+ .../ModelCategory/LeftInducedConsumer.lean         | 232 +++++++++++++++++++++
+ 2 files changed, 454 insertions(+)
+b06d46ca1089a7aa6baf52b4f6a73089f802fe3ee786f5e285edcb84a5ffbac2  TauCeti/AlgebraicTopology/ModelCategory/LeftInduced.lean
+a953c4300e820ffb43907516c70582c1982e7b1b91eaa4c57fb12dabd9dc4fcd  TauCeti/AlgebraicTopology/ModelCategory/LeftInducedConsumer.lean
+  222 TauCeti/AlgebraicTopology/ModelCategory/LeftInduced.lean
+  232 TauCeti/AlgebraicTopology/ModelCategory/LeftInducedConsumer.lean
+  454 total
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   15G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
