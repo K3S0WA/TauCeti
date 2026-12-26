@@ -8546,3 +8546,16 @@ consumer applies without universe inflation. Candidate and integrated gates each
 lint (**5 declarations/13 linters/no findings**) and spans (maximum 43). B was reviewed and is also
 source-faithful; A was selected as the smaller current-base repair. QUEUE.md marks MC §5.1.3
 statement checked and MC §6.1.3 unblocked. Reviews: `checks/mc-5.1.3-strict/`. Refresh the bundle.
+
+## MC §6.1.3 launched after strict-image repair — 2026-12-26T14:40:00Z
+
+Started corrected `smy4j3cds`: two selected Kimi members, maximum reasoning, **400 steps each and
+720 minutes**, at `fcb8232c8d9`. A applies the accepted strictMap right induction to the colimit-
+constant adjunction; B uses direct recognition/lifting with representable generators. The task
+requires explicit ofHoms families in universe `w`, exact projective classes and a nontrivial small-D
+consumer where feasible. MC §6.1.1/6.1.2 and MC §4.2.3 sources are untouched. Launch spec:
+`checks/mc-6.1.3/PREFLIGHT.md`.
+
+Eight accidental default-size launches were stopped before work (`smy4ix9bi`, `smy4iy0bf`,
+`smy4iypuw`, `smy4izaz7`, `smy4izwrp`, `smy4j0lr6`, `smy4j223s`, `smy4j2zq0`); none has accepted
+work. The explicit corrected call is the only live MC §6.1.3 run. Refresh the safety bundle.
