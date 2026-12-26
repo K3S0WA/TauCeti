@@ -8846,3 +8846,39 @@ AL §6.1.1 `b6daf0449b8ad803c7b4bd229e9ca5e58a39ac4f` is not an ancestor of the 
 the merge base is `acc4df3b149481dc82c441d5709f5221ef8b31c3`. AL §6.2.1 therefore needs a
 separately checked combined base. No full verifier, external CI, push, PR, issue or comment is
 claimed. Refresh the safety bundle with both accepted direction heads and the integrated head.
+
+
+## AL §5.1.3 backup and AL §6.2.1 launch — 2026-12-26T23:18:08Z
+
+The AL §5.1.3 backup refresh first stopped without replacement because `pr/sub-projective-spans-r1`
+lacked a roadmap mapping. After adding its MC §3.2.1/#70398 mapping, the replacement verified with
+**38 refs**, **21 prerequisites**, size **7,183,049 bytes**, SHA-256
+`9bb81100c0220c00ae3d49a5798962ce4439317b7023e04db74fa25915cedb1b`. It includes accepted heads
+`d610d8f7…`, `ef6db52dc…`, integrated `5f49f24ebe…` and programme `0bf468b4b75…`. Fork comparison
+uses exact heads from `git ls-remote --heads omm`, not ancestor coverage; upstream main was fetched
+at `3ce8edf408412d482e05216b92902dc284404891`.
+
+AL §6.1.1 and the AL §5.1.3 integration were merged as `dd890133fd8a9ee5891528bb4c79c174cf6d1d31`.
+Five conflicts selected current canonical APIs, including the public #70400 layout. Current #70400
+`1e9295edf92ff9af112b2ed607ed8cde64dfb9d0` was then cherry-picked cleanly, giving AL §6.2.1 base
+`7b7744f215b7f7f361fce5383e082c3120c0e9c4`. #67569 has landed upstream as `b328f83c982…`; its two
+isofibration files are identical to the local supplier copies.
+
+The exact-base gate passed a **3,082-job** sixteen-module warning-fatal build, all sixteen source
+replays, five consumers with **60 standard-only axiom reports**, native LocalAxioms **875/0**, long
+lines and spans at most **46**. Disk was about **21 GiB** throughout. Details:
+`checks/next-al-6.2.1/BASE_REVIEW.md`; raw logs `.scratch/next-al-6.2.1/logs/`.
+
+Current-main and open-PR searches found no preimage-accessibility implementation. The broader
+`inverseImage IsAccessibleCategory` search found only our #71118 for inserters. TauCetiRoadmap#7256
+is our own claim and explicitly covers AL §6.2.1. Mathlib already supplies inverse-image closure
+under filtered colimits, so the new work is accessibility of the preimage full subcategory, not a
+duplicate closure instance.
+
+Started `smy51h73k`: two Kimi members at maximum reasoning, **400 steps and 720 minutes**. m1 on
+`al/accessible-preimage` uses the strict-pullback comparison in
+`Presentable/InverseImageAccessible.lean`; m2 on `al/accessible-preimage-direct` independently uses
+a direct pseudopullback equivalence in `Presentable/AccessiblePreimage.lean`. Launch contract:
+`checks/next-al-6.2.1/PREFLIGHT.md`. Refresh the safety bundle with the new base and direction refs.
+No full verifier, external CI, push, PR, issue or comment is claimed. MC §4.2.3, Reedy, collars,
+gluing and all other excluded rows remain stopped.
