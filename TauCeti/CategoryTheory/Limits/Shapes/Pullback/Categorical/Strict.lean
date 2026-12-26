@@ -35,6 +35,10 @@ The category of composable pairs of loose arrows of an internal pseudo double ca
   isofibration when the second functor is an isofibration.
 * `TauCeti.StrictCategoricalPullback.toCategoricalPullback`: the fully faithful comparison
   to the categorical pullback, using the equality of a strict object as an isomorphism.
+* `TauCeti.StrictCategoricalPullback.essSurj_toCategoricalPullback`: the comparison is
+  essentially surjective along an isofibration.
+* `TauCeti.StrictCategoricalPullback.categoricalPullbackEquivalence`: the equivalence between
+  strict and categorical pullbacks along an isofibration.
 * `TauCeti.StrictCategoricalPullback.lift`: the functor to the strict pullback induced by functors
   `H : X ⥤ A` and `K : X ⥤ C` with `H ⋙ F = K ⋙ G`. It is the unique functor with projections `H`
   and `K` (`StrictCategoricalPullback.lift_comp_π₁`, `StrictCategoricalPullback.lift_comp_π₂`,
@@ -231,6 +235,38 @@ instance faithful_toCategoricalPullback (F : A ⥤ B) (P : C ⥤ B) :
   map_injective h := hom_ext
     (congrArg CategoricalPullback.Hom.fst h)
     (congrArg CategoricalPullback.Hom.snd h)
+
+/-- The comparison to the categorical pullback along an isofibration is essentially surjective. -/
+instance essSurj_toCategoricalPullback (F : A ⥤ B) (P : C ⥤ B) [P.IsIsofibration] :
+    (toCategoricalPullback F P).EssSurj where
+  mem_essImage Y := by
+    obtain ⟨c, φ, hφ⟩ := Functor.IsIsofibration.exists_iso_lift P
+      (R := F.obj Y.fst) rfl Y.iso
+    let _ := hφ
+    have hc : P.obj c = F.obj Y.fst := IsHomLift.domain_eq P Y.iso.hom φ.hom
+    have hmap : P.map φ.hom = eqToHom hc ≫ Y.iso.hom := by
+      simpa using IsHomLift.fac' P Y.iso.hom φ.hom
+    let X : StrictCategoricalPullback F P := ⟨Y.fst, c, hc.symm⟩
+    refine ⟨X, ⟨CategoricalPullback.mkIso (Iso.refl Y.fst) φ ?_⟩⟩
+    dsimp [X, toCategoricalPullback]
+    rw [hmap]
+    simp
+
+/-- The comparison to the categorical pullback along an isofibration is an equivalence. -/
+instance isEquivalence_toCategoricalPullback (F : A ⥤ B) (P : C ⥤ B) [P.IsIsofibration] :
+    (toCategoricalPullback F P).IsEquivalence where
+
+/-- The strict and categorical pullbacks along an isofibration are equivalent. -/
+-- The body is exposed: the forward-functor equation depends on it.
+@[expose]
+noncomputable def categoricalPullbackEquivalence (F : A ⥤ B) (P : C ⥤ B) [P.IsIsofibration] :
+    StrictCategoricalPullback F P ≌ CategoricalPullback F P :=
+  (toCategoricalPullback F P).asEquivalence
+
+/-- The forward functor of `categoricalPullbackEquivalence` is the canonical comparison. -/
+@[simp]
+theorem categoricalPullbackEquivalence_functor (F : A ⥤ B) (P : C ⥤ B) [P.IsIsofibration] :
+    (categoricalPullbackEquivalence F P).functor = toCategoricalPullback F P := rfl
 
 /-! ### The universal property -/
 
