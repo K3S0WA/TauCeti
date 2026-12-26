@@ -1,0 +1,10 @@
+2026-12-26T11:19:12Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  227G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact head, one-file scope, hashes and forbidden constructs
+PASS actual long_lines.py and declaration spans
+PASS named --wfail build
+PASS warning-fatal source and ordinary-import consumer with three axiom reports
+PASS native LocalAxioms
+PASS exact-base scoped lint
+COORDINATOR REVIEW CHECKS PASS

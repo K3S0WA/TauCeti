@@ -1,0 +1,9 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-path-object-criterion-alt/TauCeti/AlgebraicTopology/ModelCategory/PathObjectCriterion.lean
+  weakEquivalence_middle: lines 48-58, span 11
+  weakEquivalence_of_two_composites: lines 59-73, span 15
+  cylinder_acyclicity: lines 74-123, span 50
+  isCofibrant_op_of_isFibrant: lines 124-130, span 7
+  pathObject_acyclicity_aux: lines 131-169, span 39
+  exists_rightInduced_of_pathObject: lines 170-199, span 30
+  pathObject_acyclicity: lines 200-219, span 20
+  declarations: 7; maximum span: 50

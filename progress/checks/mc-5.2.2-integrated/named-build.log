@@ -1,0 +1,7 @@
+✔ [1906/1920] Unpacked TauCeti.CategoryTheory.EpiMono
+✔ [1911/1920] Built TauCeti.CategoryTheory.MorphismProperty.LiftingProperty (420ms)
+✔ [1913/1920] Built TauCeti.AlgebraicTopology.ModelCategory.Localization (680ms)
+✔ [1915/1920] Built TauCeti.CategoryTheory.MorphismProperty.RightLifted (393ms)
+✔ [1917/1920] Built TauCeti.AlgebraicTopology.ModelCategory.Induced (397ms)
+✔ [1919/1920] Built TauCeti.AlgebraicTopology.ModelCategory.PathObjectCriterion (495ms)
+Build completed successfully (1920 jobs).

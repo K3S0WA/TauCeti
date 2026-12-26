@@ -8432,3 +8432,24 @@ maximum reasoning, **400 steps each and 720 minutes**. A takes the direct path-o
 proof; B takes the cylinder/opposite route. The statement retains replacement naturality and adds
 no accessibility or local presentability. Fresh PR/Intention searches returned zero matches.
 Preflight: `checks/next-mc-5.2.2/PREFLIGHT.md`. MC §4.2.3 follows. Refresh the safety bundle.
+
+## MC §5.2.2 accepted and integrated; MC §4.2.3 P1c r2 launched — 2026-12-26T11:34:00Z
+
+Accepted Direction B of `smy49fzef` at `4eba10af6a2e9cedde183f0556890c3c82bd377e` and closed the
+swarm solved. It proves the general cylinder criterion with two lifts and localization-backed
+two-out-of-six, then derives the exact non-functorial path criterion through `U.op`, product/
+coproduct comparison and `iff_unop`. Both factorization systems and replacement naturality are
+retained; no accessibility or local presentability was added. Independent checks passed the
+1,920-job build, source/consumer replays, three standard-only axiom reports, native **8/0**, exact-
+base lint and spans (maximum 50). Integrated as `21b0c3123559a50d198254100e0ac973e465d27f`;
+the clean-cache integrated gate repeated all three checks with the same counts. Reviews:
+`checks/mc-5.2.2-accepted/` and `checks/mc-5.2.2-integrated/`. No full verifier, external CI,
+push or PR is claimed.
+
+Started corrected two-member Ultramath `smy4cckvx` for MC §4.2.3, with selected Kimi, maximum
+reasoning, **400 steps each and 720 minutes**. A begins from clean P1b `b25e835fdbc` and follows
+explicit-cone Simpson induction, avoiding the failed `Under.pushout` construction. B begins from
+checkpoint `c984344e865` and must repair the recorded cutoff reindexing mismatch before filtered
+exhaustion. Both must finish the actual pseudo-generating model structure and class computations;
+short/strict packaging alone is not success. Preflight: `checks/mc-4.2.3-p1c-r2/PREFLIGHT.md`.
+Refresh the safety bundle.
