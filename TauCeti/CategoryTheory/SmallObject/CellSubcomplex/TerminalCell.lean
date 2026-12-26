@@ -574,6 +574,161 @@ noncomputable def subdiagram : SubcellDiagram h where
 @[simp] lemma subdiagram_toOriginal (k : J) :
     (subdiagram t).toOriginal.app k = toOriginalApp t k := rfl
 
+/-- The inverse of the old transition at the newly selected terminal cell. -/
+@[expose, implicit_reducible]
+noncomputable def oldStepInv (hc : t.j ∉ d.cells) :
+    d.F.obj (Order.succ t.j) ⟶ d.F.obj t.j := by
+  let _ := d.isIso_of_not_mem t.j t.notMax hc
+  exact inv (d.F.map (homOfLE (Order.le_succ t.j)))
+
+omit [HasPushouts C] in
+@[simp] lemma map_oldStepInv (hc : t.j ∉ d.cells) :
+    d.F.map (homOfLE (Order.le_succ t.j)) ≫ oldStepInv t hc = 𝟙 _ := by
+  simp [oldStepInv]
+
+omit [HasPushouts C] in
+@[simp] lemma oldStepInv_map (hc : t.j ∉ d.cells) :
+    oldStepInv t hc ≫ d.F.map (homOfLE (Order.le_succ t.j)) = 𝟙 _ := by
+  simp [oldStepInv]
+
+/-- The stage map from the old subdiagram to its terminal-cell extension. -/
+@[expose, implicit_reducible]
+noncomputable def oldStage (hc : t.j ∉ d.cells) (k : J) : d.F.obj k ⟶ obj t k := by
+  classical
+  by_cases hk : k = (Order.succ t.j)
+  · subst k
+    let _ := d.isIso_of_not_mem t.j t.notMax hc
+    exact oldStepInv t hc ≫ newInl t ≫ topToObj t
+  · exact oldToObj t hk
+
+lemma oldStage_of_ne (hc : t.j ∉ d.cells) {k : J} (hk : k ≠ (Order.succ t.j)) :
+    oldStage t hc k = oldToObj t hk := by
+  simp [oldStage, hk]
+
+lemma oldStage_terminal (hc : t.j ∉ d.cells) :
+    oldStage t hc (Order.succ t.j) =
+      oldStepInv t hc ≫ newInl t ≫ topToObj t := by
+  let _ := d.isIso_of_not_mem t.j t.notMax hc
+  simp [oldStage]
+
+lemma oldStage_naturality (hc : t.j ∉ d.cells) {k l : J} (φ : k ⟶ l) :
+    d.F.map φ ≫ oldStage t hc l = oldStage t hc k ≫ map t φ := by
+  classical
+  let _ := d.isIso_of_not_mem t.j t.notMax hc
+  by_cases hl : l = (Order.succ t.j)
+  · subst l
+    by_cases hk : k = (Order.succ t.j)
+    · subst k
+      have e : φ = 𝟙 _ := Subsingleton.elim _ _
+      subst φ
+      simp [oldStage, map]
+    · by_cases hkj : k = t.j
+      · subst k
+        have e : φ = homOfLE (Order.le_succ t.j) := Subsingleton.elim _ _
+        rw [e, oldStage_terminal t hc, oldStage_of_ne t hc (j_ne_top t),
+          map_of_top t (homOfLE (Order.le_succ t.j)) (j_ne_top t), toTop_of_j]
+        calc
+          _ = (d.F.map (homOfLE (Order.le_succ t.j)) ≫ oldStepInv t hc) ≫
+              newInl t ≫ topToObj t := by simp only [Category.assoc]
+          _ = newInl t ≫ topToObj t := by rw [map_oldStepInv]; simp
+          _ = oldToObj t (j_ne_top t) ≫ (objToOld t (j_ne_top t) ≫ newInl t) ≫
+              topToObj t := by
+            simp only [← Category.assoc, oldToObj_objToOld, Category.id_comp]
+      · have hle : k ≤ t.j := le_j_of_ne_top t hk
+        have e : d.F.map φ = d.F.map (homOfLE hle) ≫
+            d.F.map (homOfLE (Order.le_succ t.j)) := by
+          rw [← d.F.map_comp]
+          apply congrArg d.F.map
+          subsingleton
+        rw [oldStage_of_ne t hc hk, oldStage_terminal t hc,
+          map_of_top t φ hk, toTop_of_ne t hk hkj, e]
+        calc
+          _ = d.F.map (homOfLE hle) ≫
+              ((d.F.map (homOfLE (Order.le_succ t.j)) ≫ oldStepInv t hc) ≫
+                newInl t ≫ topToObj t) := by simp only [Category.assoc]
+          _ = d.F.map (homOfLE hle) ≫ newInl t ≫ topToObj t := by
+            rw [map_oldStepInv]
+            simp
+          _ = oldToObj t hk ≫ (objToOld t hk ≫ d.F.map (homOfLE hle) ≫ newInl t) ≫
+              topToObj t := by
+            simp only [← Category.assoc, oldToObj_objToOld, Category.id_comp]
+  · have hk : k ≠ (Order.succ t.j) := by
+      intro e
+      subst k
+      exact hl (terminal_unique t (leOfHom φ))
+    rw [oldStage_of_ne t hc hk, oldStage_of_ne t hc hl, map_of_ne_top t φ hk hl]
+    simp only [← Category.assoc, oldToObj_objToOld, Category.id_comp]
+
+lemma newInl_original : newInl t ≫ topToObj t ≫ (objToTop t ≫ topDesc t) =
+    d.toOriginal.app t.j ≫ h.F.map (homOfLE (Order.le_succ t.j)) := by
+  calc
+    _ = newInl t ≫ ((topToObj t ≫ objToTop t) ≫ topDesc t) := by
+      simp only [Category.assoc]
+    _ = newInl t ≫ topDesc t := by rw [topToObj_objToTop]; simp
+    _ = _ := newInl_topDesc t
+
+/-- The canonical natural transformation from the old to the extended diagram. -/
+@[expose, implicit_reducible]
+noncomputable def oldStages (hc : t.j ∉ d.cells) : d.F ⟶ diagram t where
+  app := oldStage t hc
+  naturality _ _ φ := oldStage_naturality t hc φ
+
+lemma oldStages_overOriginal (hc : t.j ∉ d.cells) :
+    oldStages t hc ≫ comparison t = d.toOriginal := by
+  classical
+  let _ := d.isIso_of_not_mem t.j t.notMax hc
+  ext k
+  by_cases hk : k = (Order.succ t.j)
+  · subst k
+    change oldStage t hc (Order.succ t.j) ≫ toOriginalApp t (Order.succ t.j) = d.toOriginal.app _
+    rw [oldStage_terminal t hc, toOriginalApp_top]
+    calc
+      _ = oldStepInv t hc ≫ (newInl t ≫ topToObj t ≫ (objToTop t ≫ topDesc t)) := by
+        simp only [Category.assoc]
+      _ = oldStepInv t hc ≫
+          (d.toOriginal.app t.j ≫ h.F.map (homOfLE (Order.le_succ t.j))) := by
+        rw [newInl_original]
+      _ = d.toOriginal.app (Order.succ t.j) := by
+        rw [← d.toOriginal.naturality]
+        simp [oldStepInv]
+  · change oldStage t hc k ≫ toOriginalApp t k = d.toOriginal.app k
+    rw [oldStage_of_ne t hc hk, toOriginalApp_of_ne_top t hk]
+    simp only [← Category.assoc, oldToObj_objToOld, Category.id_comp]
+
+/-- The target map induced by the old colimit cocone. -/
+@[expose, implicit_reducible]
+noncomputable def oldTarget (hc : t.j ∉ d.cells) : d.target ⟶ pushout t.attaching t.generator :=
+  d.isColimit.desc (Cocone.mk _ (oldStages t hc ≫ incl t))
+
+/-- The canonical cell inclusion into the terminal-cell extension. -/
+@[expose, implicit_reducible]
+noncomputable def toSubdiagram (hc : t.j ∉ d.cells) : Hom d (subdiagram t) where
+  stages := oldStages t hc
+  target := oldTarget t hc
+  cells := fun _ hmem ↦ Set.mem_insert_of_mem _ hmem
+  overOriginal := oldStages_overOriginal t hc
+  incl := by
+    ext k
+    change oldStage t hc k ≫ toTop t k = d.incl.app k ≫ oldTarget t hc
+    exact (d.isColimit.fac (Cocone.mk _ (oldStages t hc ≫ incl t)) k).symm
+  cellular k hk hc' a := by
+    have hkj : k ≠ t.j := by
+      intro e
+      subst k
+      exact hc hc'
+    have hk' : k ≠ (Order.succ t.j) := not_terminal_of_not_isMax t hk
+    have hs' : Order.succ k ≠ (Order.succ t.j) := succ_ne_top_of_ne t hk' hkj
+    change IsPushout (a.attaching ≫ oldStage t hc k) a.generator
+      (map t (homOfLE (Order.le_succ k))) (a.inclusion ≫ oldStage t hc (Order.succ k))
+    rw [oldStage_of_ne t hc hk', oldStage_of_ne t hc hs']
+    exact old_attachment_sub t hk hkj a
+
+@[simp] lemma toSubdiagram_stages (hc : t.j ∉ d.cells) :
+    (toSubdiagram t hc).stages = oldStages t hc := rfl
+
+@[simp] lemma toSubdiagram_target (hc : t.j ∉ d.cells) :
+    (toSubdiagram t hc).target = oldTarget t hc := rfl
+
 end TerminalCell
 
 end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram
