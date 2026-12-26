@@ -44,4 +44,23 @@ lemma totalStrictObject_generator_mem : typeGenerator.{0}
 lemma totalStrictObject_hom_unique (m n : StrictHom totalStrictObject totalStrictObject) : m = n :=
   StrictHom.eq m n
 
+/-- The singleton strict diagram. -/
+@[expose]
+noncomputable def singletonStrictDiagram : Discrete PUnit.{1} ⥤ StrictObject typeGeneratorArrowCell.{0} where
+  obj _ := totalStrictObject
+  map _ := 𝟙 _
+  map_id _ := StrictHom.eq _ _
+  map_comp _ _ := StrictHom.eq _ _
+
+/-- The singleton member maps strictly to its union. -/
+noncomputable def singletonStrictToUnion :
+    StrictHom totalStrictObject (StrictObject.union singletonStrictDiagram) :=
+  StrictHom.toUnion singletonStrictDiagram ⟨PUnit.unit⟩
+
+/-- The singleton strict union covers and presents the original one-cell arrow. -/
+noncomputable def singletonStrictOriginalArrowIsColimit :
+    IsColimit (originalArrowCocone (singletonStrictDiagram ⋙ StrictObject.forget)) :=
+  StrictObject.originalArrowIsColimitOfCoverage _
+    (fun j _ => ⟨⟨PUnit.unit⟩, Set.mem_univ j⟩)
+
 end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.CellPresentationType
