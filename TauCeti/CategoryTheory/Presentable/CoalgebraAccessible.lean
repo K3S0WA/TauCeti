@@ -215,10 +215,13 @@ theorem isCardinalAccessibleCategory_coalgebraEquifier
         (T : K ⥤ K)).IsCardinalAccessible κ
       infer_instance
   let _ : ∀ b, PreservesColimitsOfShape lam.ord.ToType (coalgebraSource T b) := fun b => by
-    cases b <;> exact Inserter.Accessible.proj_preservesColimitsOfShape_ord lam
+    cases b <;> change PreservesColimitsOfShape lam.ord.ToType
+      (Inserter.proj (𝟭 K) (T : K ⥤ K)) <;> infer_instance
   let _ : ∀ b, PreservesColimitsOfShape lam.ord.ToType (coalgebraTarget T b) := fun b => by
     cases b
-    · exact Inserter.Accessible.proj_preservesColimitsOfShape_ord lam
+    · change PreservesColimitsOfShape lam.ord.ToType
+        (Inserter.proj (𝟭 K) (T : K ⥤ K))
+      infer_instance
     · change PreservesColimitsOfShape lam.ord.ToType
         (Inserter.proj (𝟭 K) (T : K ⥤ K) ⋙ (T : K ⥤ K) ⋙ (T : K ⥤ K))
       infer_instance
@@ -260,10 +263,13 @@ theorem isCardinalPresentable_coalgebraEquifier_iff
         (T : K ⥤ K)).IsCardinalAccessible κ
       infer_instance
   let _ : ∀ b, PreservesColimitsOfShape lam.ord.ToType (coalgebraSource T b) := fun b => by
-    cases b <;> exact Inserter.Accessible.proj_preservesColimitsOfShape_ord lam
+    cases b <;> change PreservesColimitsOfShape lam.ord.ToType
+      (Inserter.proj (𝟭 K) (T : K ⥤ K)) <;> infer_instance
   let _ : ∀ b, PreservesColimitsOfShape lam.ord.ToType (coalgebraTarget T b) := fun b => by
     cases b
-    · exact Inserter.Accessible.proj_preservesColimitsOfShape_ord lam
+    · change PreservesColimitsOfShape lam.ord.ToType
+        (Inserter.proj (𝟭 K) (T : K ⥤ K))
+      infer_instance
     · change PreservesColimitsOfShape lam.ord.ToType
         (Inserter.proj (𝟭 K) (T : K ⥤ K) ⋙ (T : K ⥤ K) ⋙ (T : K ⥤ K))
       infer_instance
@@ -295,7 +301,8 @@ instance hasColimitsOfShape_ord (lam : Cardinal.{w}) [HasColimitsOfShape lam.ord
   let _ : (toCoalgebraEquifier T).IsEquivalence :=
     (coalgebraEquifierEquivalence T).isEquivalence_functor
   let _ : ∀ b, PreservesColimitsOfShape lam.ord.ToType (coalgebraSource T b) := fun b => by
-    cases b <;> exact Inserter.Accessible.proj_preservesColimitsOfShape_ord lam
+    cases b <;> change PreservesColimitsOfShape lam.ord.ToType
+      (Inserter.proj (𝟭 K) (T : K ⥤ K)) <;> infer_instance
   let _ : HasColimitsOfShape lam.ord.ToType (coalgebraEquifier T).FullSubcategory := by
     rw [coalgebraEquifier]
     infer_instance
@@ -325,7 +332,8 @@ instance forget_preservesColimitsOfShape_ord (lam : Cardinal.{w})
   let _ : (toCoalgebraEquifier T).IsEquivalence :=
     (coalgebraEquifierEquivalence T).isEquivalence_functor
   let _ : ∀ b, PreservesColimitsOfShape lam.ord.ToType (coalgebraSource T b) := fun b => by
-    cases b <;> exact Inserter.Accessible.proj_preservesColimitsOfShape_ord lam
+    cases b <;> change PreservesColimitsOfShape lam.ord.ToType
+      (Inserter.proj (𝟭 K) (T : K ⥤ K)) <;> infer_instance
   let _ : PreservesColimitsOfShape lam.ord.ToType (coalgebraEquifier T).ι := by
     rw [coalgebraEquifier]
     infer_instance

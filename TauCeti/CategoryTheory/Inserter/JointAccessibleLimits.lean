@@ -164,12 +164,12 @@ instance proj_preservesColimitsOfShape_ord (lam : Cardinal.{w}) (F G : ι → K 
     [∀ i, PreservesColimitsOfShape lam.ord.ToType (F i)] :
     PreservesColimitsOfShape lam.ord.ToType (Inserter.proj (Functor.pi' F) (Functor.pi' G)) := by
   let _ := Functor.preservesColimitsOfShape_pi' F lam.ord.ToType
-  exact Inserter.Accessible.proj_preservesColimitsOfShape_ord lam
+  infer_instance
 
 /-- The joint-inserter projection is conservative. -/
 theorem proj_conservative (F G : ι → K ⥤ L) :
     (Inserter.proj (Functor.pi' F) (Functor.pi' G)).ReflectsIsomorphisms :=
-  Inserter.Accessible.proj_conservative
+  inferInstance
 
 /-- The joint-inserter projection preserves `κ`-presentable objects. -/
 theorem proj_preservesCardinalPresentable (κ lam : Cardinal.{w}) [Fact κ.IsRegular]
@@ -209,6 +209,7 @@ theorem isCardinalPresentable_of_proj (κ lam : Cardinal.{w}) [Fact κ.IsRegular
   let _ := Functor.preservesCardinalPresentable_pi' F κ hι
   let _ := Functor.preservesColimitsOfShape_pi' F lam.ord.ToType
   let _ := Functor.preservesColimitsOfShape_pi' G lam.ord.ToType
-  exact Inserter.Accessible.isCardinalPresentable_of_proj κ lam hlam₀ hlamκ X
+  exact (Inserter.Accessible.isCardinalPresentable_inserter_iff
+    κ lam hlam₀ hlamκ X).mpr (by infer_instance)
 
 end CategoryTheory.JointInserterAccessible

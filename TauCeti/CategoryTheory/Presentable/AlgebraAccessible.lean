@@ -248,12 +248,15 @@ theorem isCardinalAccessibleCategory_algebraEquifier
     cases b <;> exact Inserter.Accessible.proj_isCardinalAccessible κ
   let _ : ∀ b, PreservesColimitsOfShape lam.ord.ToType (algebraSource T b) := fun b => by
     cases b
-    · exact Inserter.Accessible.proj_preservesColimitsOfShape_ord lam
+    · change PreservesColimitsOfShape lam.ord.ToType
+        (Inserter.proj (T : K ⥤ K) (𝟭 K))
+      infer_instance
     · change PreservesColimitsOfShape lam.ord.ToType
         (Inserter.proj (T : K ⥤ K) (𝟭 K) ⋙ (T : K ⥤ K) ⋙ (T : K ⥤ K))
       infer_instance
   let _ : ∀ b, PreservesColimitsOfShape lam.ord.ToType (algebraTarget T b) := fun b => by
-    cases b <;> exact Inserter.Accessible.proj_preservesColimitsOfShape_ord lam
+    cases b <;> change PreservesColimitsOfShape lam.ord.ToType
+      (Inserter.proj (T : K ⥤ K) (𝟭 K)) <;> infer_instance
   exact JointEquifierAccessible.isCardinalAccessibleCategory_jointEquifier
     κ lam hlam₀ hlamκ (hasCardinalLT_of_finite _ _ (hlam₀.trans hlamκ.le)) _ _
 
@@ -299,12 +302,15 @@ theorem isCardinalPresentable_algebraEquifier_iff
     cases b <;> exact Inserter.Accessible.proj_isCardinalAccessible κ
   let _ : ∀ b, PreservesColimitsOfShape lam.ord.ToType (algebraSource T b) := fun b => by
     cases b
-    · exact Inserter.Accessible.proj_preservesColimitsOfShape_ord lam
+    · change PreservesColimitsOfShape lam.ord.ToType
+        (Inserter.proj (T : K ⥤ K) (𝟭 K))
+      infer_instance
     · change PreservesColimitsOfShape lam.ord.ToType
         (Inserter.proj (T : K ⥤ K) (𝟭 K) ⋙ (T : K ⥤ K) ⋙ (T : K ⥤ K))
       infer_instance
   let _ : ∀ b, PreservesColimitsOfShape lam.ord.ToType (algebraTarget T b) := fun b => by
-    cases b <;> exact Inserter.Accessible.proj_preservesColimitsOfShape_ord lam
+    cases b <;> change PreservesColimitsOfShape lam.ord.ToType
+      (Inserter.proj (T : K ⥤ K) (𝟭 K)) <;> infer_instance
   calc
     IsCardinalPresentable X κ ↔ IsCardinalPresentable X.obj κ :=
       JointEquifierAccessible.isCardinalPresentable_jointEquifier_iff
@@ -336,7 +342,9 @@ instance hasColimitsOfShape_ord (lam : Cardinal.{w}) [HasColimitsOfShape lam.ord
     (algebraEquifierEquivalence T).isEquivalence_functor
   let _ : ∀ b, PreservesColimitsOfShape lam.ord.ToType (algebraSource T b) := fun b => by
     cases b
-    · exact Inserter.Accessible.proj_preservesColimitsOfShape_ord lam
+    · change PreservesColimitsOfShape lam.ord.ToType
+        (Inserter.proj (T : K ⥤ K) (𝟭 K))
+      infer_instance
     · change PreservesColimitsOfShape lam.ord.ToType
         (Inserter.proj (T : K ⥤ K) (𝟭 K) ⋙ (T : K ⥤ K) ⋙ (T : K ⥤ K))
       infer_instance
@@ -381,7 +389,9 @@ instance forget_preservesColimitsOfShape_ord (lam : Cardinal.{w})
     (algebraEquifierEquivalence T).isEquivalence_functor
   let _ : ∀ b, PreservesColimitsOfShape lam.ord.ToType (algebraSource T b) := fun b => by
     cases b
-    · exact Inserter.Accessible.proj_preservesColimitsOfShape_ord lam
+    · change PreservesColimitsOfShape lam.ord.ToType
+        (Inserter.proj (T : K ⥤ K) (𝟭 K))
+      infer_instance
     · change PreservesColimitsOfShape lam.ord.ToType
         (Inserter.proj (T : K ⥤ K) (𝟭 K) ⋙ (T : K ⥤ K) ⋙ (T : K ⥤ K))
       infer_instance
