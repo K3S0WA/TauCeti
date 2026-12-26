@@ -32,6 +32,11 @@ read them all: they are right, except where the list below says otherwise.
    `Boundary/BallExterior.lean`, since TauCeti#70405 (open) edits it; only the new file moves, to `Boundary/BallExterior/BoundarySum.lean`.
    Add the public theorem that the inclusion of the exterior is smooth. The hypothesis of a nonempty boundary stays only in
    `nonempty_boundary`. Nothing about collars beyond what is on main.
+5. (Added 16:35 UTC.) **`pr/sub-ball-exterior-r1`** (TauCeti#70405, from 830d94306a). One rubric so far, three findings, all right:
+   delete `euclideanOpenBallEmbedding` (it is `SmoothEmbedding.ofOpens`); replace `closedUnitBallToOpenBall` and its two lemmas by
+   `Set.inclusion`, with `Set.range_comp` and `Set.range_inclusion` for `imageClosedUnitBall_eq_range`; prove
+   `isBicollar_boundedRadialBicollar` with `IsBicollar.isOpenEmbedding_comp`. The same kind of wrapper may occur elsewhere in the file:
+   remove those too, the other rubrics come after this one.
 
 ### B. Next targets
 
