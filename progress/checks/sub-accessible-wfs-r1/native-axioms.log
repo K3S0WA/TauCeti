@@ -1,0 +1,9 @@
+local-axioms: TauCeti.CategoryTheory.SmallObject.LocallyPresentable: checked 11 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.Accessible: checked 12 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.SmallObject.AccessibleFactorization: checked 72 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.WeakFactorizationSystem: checked 22 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Comma.Arrow.Basic: checked 3 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.ShrinkYoneda: checked 1 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.AccessibleColimits: checked 2 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Limits.Shapes.Products: checked 84 compiled declaration(s)
+local-axioms: checked 8 changed module(s), 207 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

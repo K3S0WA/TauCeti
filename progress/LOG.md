@@ -8595,3 +8595,15 @@ upstream). Original refs are unchanged. Launch: `checks/review-fixes-fifth-20261
 Four accidental default-size launches (`smy4mjn2t`, `smy4mkeyx`, `smy4ml3bz`, `smy4mltue`) were
 stopped before work. RULES.md now includes 53–64. MC §4.2.3 stays stopped. Refresh the bundle;
 homotopy-colimits and ball-exterior repairs follow next, then AL §3.2.1 and §3.2.2.
+
+## `pr/sub-accessible-wfs-r1` accepted — 2026-12-26T17:21:00Z
+
+Accepted `smy4mm6o6` Direction B at `7c662bc31f19fe48c3ee41933ab1776edcc3d9cc`, with original
+`pr/sub-accessible-wfs` unchanged. The colimit proof now uses `prop_of_isColimit`; filtered-colimit
+hypotheses, duplicate APIs and wrappers are removed, generic declarations have canonical homes,
+and llpRlp Z/i/p equations are exposed. Q3 explicitly covers E-colimits, shape K and accessible C.
+Independent checks passed the **2,926-job eight-module build**, all eight replays, both consumers,
+nine standard-only principal axiom reports, native **207/0**, exact-base lint (**206 declarations/
+13 linters/no findings**) and actual long lines. Recorded in SUBMISSIONS and
+`checks/sub-accessible-wfs-r1/`. Refresh the bundle. Inserter repair continues; homotopy-colimits
+and ball-exterior follow next.

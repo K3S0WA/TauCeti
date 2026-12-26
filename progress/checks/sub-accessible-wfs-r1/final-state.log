@@ -1,0 +1,13 @@
+2026-12-26T17:20:15Z
+## pr/sub-accessible-wfs-r1
+7c662bc31f19fe48c3ee41933ab1776edcc3d9cc
+97d79dfaa63295ae0eeb20c1d4fe23fee44f3f1a8a0f46e940d880a9aa95180c  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessibility-completeness-r3/TauCeti/CategoryTheory/Comma/Arrow/Basic.lean
+e1d9d370e166327789440b3b4cb5bda275f7cc7efb551b8e062935f5c7bc49d0  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessibility-completeness-r3/TauCeti/CategoryTheory/Limits/Shapes/Products.lean
+a11ab35857fd62b5c9b19e8dfd8061cae858b9afdc130f9af20413d9d3520526  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessibility-completeness-r3/TauCeti/CategoryTheory/MorphismProperty/Accessible.lean
+4315df80f67ba42b79889824c6194ba4b962fc1b0909a1861e2f275883f3a359  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessibility-completeness-r3/TauCeti/CategoryTheory/MorphismProperty/WeakFactorizationSystem.lean
+d9c98290805413f57ce18369be1b334d9978850ab38239b18f205cb6ded55ab6  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessibility-completeness-r3/TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean
+c480ff7e8e1414161586942aa4af120c498f67c6677744ba8a86f159cd417ab9  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessibility-completeness-r3/TauCeti/CategoryTheory/Presentable/ShrinkYoneda.lean
+bd0a053902be99d4bcec986c7a3062b9d4f764db5ced19b0a9c7a4c2ddbb5fc7  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessibility-completeness-r3/TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean
+08a6389cfd77da71b8ed0a4a4c9109354f33724b7e6164499057e04b38476223  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessibility-completeness-r3/TauCeti/CategoryTheory/SmallObject/LocallyPresentable.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  229G   17G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

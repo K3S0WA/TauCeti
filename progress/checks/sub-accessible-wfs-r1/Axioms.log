@@ -1,0 +1,19 @@
+'CategoryTheory.Functor.isCardinalAccessible_of_isColimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Functor.isCardinalAccessible_colimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.isCardinalAccessible_shrinkCoyoneda_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isAccessibleWFS_of_isSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isAccessibleWFS_isomorphisms_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isAccessible_isomorphismsTopFactorizationData_Z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isCardinalAccessible_llpRlpFactorizationData_Z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isAccessible_llpRlpFactorizationData_Z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isWeakFactorizationSystem_isomorphisms_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -910,3 +910,32 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
 - **Verification status:** the requested new branch passed the complete three-check gate on the
   exact committed head. No full verifier, external CI, push, PR, issue or comment was made by this
   coordinator. Claude pushes it to TauCeti#70398. The safety bundle was refreshed after the result.
+
+
+### `pr/sub-accessible-wfs-r1` — exact-head review repair 2026-12-26
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §2.1.3, §2.1.4,
+  §3.2.1 and §3.2.2, repairing TauCeti#71090.
+- **Upstream base:** `c7483bbfab1e53caab482e0efec3939a7ed90ee5`.
+- **Exact head:** `7c662bc31f19fe48c3ee41933ab1776edcc3d9cc`.
+- **Files / added lines:** 37 in `TauCeti/CategoryTheory/Comma/Arrow/Basic.lean`, 9 in
+  `TauCeti/CategoryTheory/Limits/Shapes/Products.lean`, 118 in
+  `TauCeti/CategoryTheory/MorphismProperty/Accessible.lean`, 41 in
+  `TauCeti/CategoryTheory/MorphismProperty/WeakFactorizationSystem.lean`, 49 in
+  `TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean`, 42 in
+  `TauCeti/CategoryTheory/Presentable/ShrinkYoneda.lean`, 479 in
+  `TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean`, and 37 in
+  `TauCeti/CategoryTheory/SmallObject/LocallyPresentable.lean`; **811 additions and 1 deletion**.
+- **Description.** Proves accessible weak factorization systems from small families and the
+  identity-left system, with an explicit accessible small-object middle-object functor. The repair
+  reuses Mathlib's closure of colimit-preserving functors under colimits, moves generic APIs to
+  canonical files, exposes factorization equations and removes filtered-colimit and duplicate
+  hypotheses. The original `pr/sub-accessible-wfs` is unchanged.
+- **Three checks on exact head:** changed-module warning-fatal build **2,926 jobs**; exact-base
+  lint **206 declarations/13 environment linters/no findings**; native LocalAxioms **207
+  declarations/zero violations**. All eight exact-source replays and both ordinary consumers pass;
+  nine principal axiom reports are standard-only. [Coordinator review](checks/sub-accessible-wfs-r1/REVIEW.md);
+  [Q1–Q5](checks/sub-accessible-wfs-r1/QUALITY.md).
+- **Verification status:** the requested new branch passed the complete three-check gate on the
+  exact committed head. No full verifier, external CI, push, PR, issue or comment was made by this
+  coordinator. Claude pushes it to TauCeti#71090. The safety bundle was refreshed after the result.
