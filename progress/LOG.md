@@ -8467,3 +8467,17 @@ helpers must be deleted. MC §6.1.3 was not started and remains blocked. RULES.m
 including instantiation at ordinary large categories. The two requested review-fix branches
 still come before new proof work; MC §4.2.3 `smy4cckvx` continues. Section E also asks to make
 the stronger path-object auxiliary public; schedule that API repair with the strict-image fix.
+
+## Review-fix branches launched; notes and submission status updated — 2026-12-26T12:42:00Z
+
+Read `claude-notes` `86073176f99` and the official PR threads for TauCeti#70398/#70404. Started
+`smy4eerx2` with two selected Kimi members, maximum reasoning, **400 steps each and 720 minutes**.
+`pr/sub-projective-spans-r1` starts at merge `98f0f83024d6` (original `8eb159db4aa3` + upstream
+`8595e2c236b`); `pr/sub-morse-triad-r1` starts at merge `ed2608ce0d72` (original
+`06951e00d82b` + the same upstream). Both originals are unchanged. Members have the full repair
+lists and exact-head three-check gate. Preflight: `checks/review-fixes-20261226/PREFLIGHT.md`.
+MC §4.2.3 continues; MC §6.1.3 is not started while MC §5.1.3 requires strict images.
+
+Recorded `pr/sub-filtered-generation` as submitted unchanged by Claude as **TauCeti#71247**.
+RULES.md now includes 43–52. The rewritten APIs for TauCeti#70399/#70403 are queued for adaptation
+after these repairs, as is the stronger public path-object statement. Refresh the bundle.

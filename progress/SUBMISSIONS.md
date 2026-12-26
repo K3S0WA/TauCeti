@@ -834,8 +834,8 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
   violations**. All three exact-source warning-fatal replays, actual `long_lines.py`, forbidden-
   construct checks and declaration spans (maximum 41) pass. [Q1–Q5](checks/sub-filtered-generation/QUALITY.md).
 - **Verification status:** current three-check submission gate satisfied on the exact committed
-  head; no full verifier, full receipt or external CI is claimed. No push, PR, issue or comment was
-  made by this coordinator. The safety bundle was refreshed after this result and verified.
+  head; no full verifier, full receipt or external CI is claimed by this coordinator. Claude has
+  submitted the unchanged branch as **TauCeti#71247**. Do not change it.
 - **Eligibility correction:** the earlier zero-eligibility conclusion is superseded. TauCeti#66097
   no longer blocks anything; upstream #20726 provides the locally presentable small object argument.
   Claude is submitting `pr/sub-solution-set-condition` and `pr/sub-accessible-wfs` separately.
