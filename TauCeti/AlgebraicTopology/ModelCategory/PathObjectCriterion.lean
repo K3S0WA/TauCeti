@@ -127,8 +127,8 @@ private lemma isCofibrant_op_of_isFibrant {X : M} (hX : IsFibrant X) :
     ((cofibration_op_iff _).2 hX)
 
 /-- The path-object criterion for right-induced acyclicity, deduced from the cylinder criterion
-in the opposite model categories. -/
-private lemma pathObject_acyclicity_aux (U : C ⥤ M) [U.IsRightAdjoint]
+in the opposite model categories. No factorization system is needed for this statement. -/
+theorem pathObject_acyclicity (U : C ⥤ M) [U.IsRightAdjoint]
     [HasFiniteLimits C]
     (R : C → C) (ψ : ∀ X, X ⟶ R X)
     (hψ : ∀ X, (weakEquivalences M).inverseImage U (ψ X))
@@ -193,27 +193,6 @@ theorem exists_rightInduced_of_pathObject (U : C ⥤ M) [U.IsRightAdjoint]
         @trivialFibrations _ _ MC.categoryWithFibrations MC.categoryWithWeakEquivalences =
           (trivialFibrations M).inverseImage U) :=
   (exists_rightInduced_iff U).2
-    (pathObject_acyclicity_aux U R ψ hψ hfib Rα hRα Path w p hfac hw hp)
-
-/-- The path-object acyclicity criterion, with the factorization hypotheses used by
-`exists_rightInduced_iff` retained explicitly. -/
-theorem pathObject_acyclicity (U : C ⥤ M) [U.IsRightAdjoint]
-    [HasFiniteLimits C] [HasFiniteColimits C]
-    [HasFactorization ((trivialFibrations M).inverseImage U).llp
-      ((trivialFibrations M).inverseImage U)]
-    [HasFactorization ((fibrations M).inverseImage U).llp
-      ((fibrations M).inverseImage U)]
-    (R : C → C) (ψ : ∀ X, X ⟶ R X)
-    (hψ : ∀ X, (weakEquivalences M).inverseImage U (ψ X))
-    (hfib : ∀ X, IsFibrant (U.obj (R X)))
-    (Rα : ∀ {X Y : C} (_α : X ⟶ Y), R X ⟶ R Y)
-    (hRα : ∀ {X Y : C} (α : X ⟶ Y), ψ X ≫ Rα α = α ≫ ψ Y)
-    (Path : C → C) (w : ∀ X, R X ⟶ Path X) (p : ∀ X, Path X ⟶ R X ⨯ R X)
-    (hfac : ∀ X, w X ≫ p X = diag (R X))
-    (hw : ∀ X, (weakEquivalences M).inverseImage U (w X))
-    (hp : ∀ X, (fibrations M).inverseImage U (p X)) :
-    ((fibrations M).inverseImage U).llp ≤ (weakEquivalences M).inverseImage U :=
-  (exists_rightInduced_iff U).1
-    (exists_rightInduced_of_pathObject U R ψ hψ hfib Rα hRα Path w p hfac hw hp)
+    (pathObject_acyclicity U R ψ hψ hfib Rα hRα Path w p hfac hw hp)
 
 end HomotopicalAlgebra
