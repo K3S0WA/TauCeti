@@ -1,0 +1,8 @@
+2026-12-26T01:22:11Z
+## pr/sub-accessible-wfs
+dcef8612eeea2e1c63a236d8404021313c5caee9
+aede8d5f64f4816e029b0fdb13c9e7def44bf21d0c1b7ae39c74cbd14aa2cb84  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean
+78d7d83ef8a1ece23e84cff0983d6f0582bb0d43ec6e7592beddefb8eb7d7f27  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean
+45e7b166a90d5de2448429abf71792134424876067f2614877242544a3b42dd2  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/MorphismProperty/Accessible.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   15G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

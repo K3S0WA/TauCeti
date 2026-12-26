@@ -1,0 +1,3 @@
+TauCeti.CategoryTheory.Presentable.AccessibleColimits
+TauCeti.CategoryTheory.SmallObject.AccessibleFactorization
+TauCeti.CategoryTheory.MorphismProperty.Accessible

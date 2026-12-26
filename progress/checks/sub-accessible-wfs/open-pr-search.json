@@ -1,0 +1,16 @@
+{
+  "date_utc": "2026-12-26T00:43:09Z",
+  "queries": [
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open IsAccessibleWFS",
+      "total_count": 0,
+      "incomplete_results": false
+    },
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open \"accessible factorization\"",
+      "total_count": 0,
+      "incomplete_results": false
+    }
+  ],
+  "scope": "Targeted GitHub issue/PR lexical searches, not an exhaustive added-line scan of every open PR. The independent API audit also inspected #66093, #69364, #69366, #70402 and merged #66097 and found distinct APIs."
+}

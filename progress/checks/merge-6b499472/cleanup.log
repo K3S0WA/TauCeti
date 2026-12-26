@@ -1,0 +1,18 @@
+2026-12-26T00:58:02Z
+Remove only rebuildable checker binaries from earlier accepted checks; driver sources and current axiom checker retained.
+3d93803fff625c78c1058b432ac8e0668615054d34d6548416808f0af6ff8b8a  ../.cache/tauceti/local-lint/d19c2ed2782f08ca551d79fcc0f98f4478fbd0a55cfda42a4f134f76b100dc5d
+c0f0096a84bca71ff6cfd3a7390dd58631b0f2f3ecd7ee041fdb0a6270b1a3e2  ../.cache/tauceti/local-lint/10adadd4d78e61b6b9679547f33a2efb80f7bdf13e53529f413faa503ad744e5
+43783a0e432fa2c221554091420a22c66beb7140d9335e5461b737baf2fb2f4f  ../.cache/tauceti/local-axioms/1486e78369c607b6c6927f4126deeb1a090b1b745d7d52920655d4d555059e36
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241864648  15201896      95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+After cleanup
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241199456  15867088      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-26T01:16:07Z
+Remove rebuilt local-lint binary again before amended build; scoped lint recreates it.
+c0f0096a84bca71ff6cfd3a7390dd58631b0f2f3ecd7ee041fdb0a6270b1a3e2  ../.cache/tauceti/local-lint/10adadd4d78e61b6b9679547f33a2efb80f7bdf13e53529f413faa503ad744e5
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../.cache/tauceti/local-lint/build.lock
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241482684  15583860      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241208944  15857600      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

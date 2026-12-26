@@ -785,3 +785,29 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
 - **Verification status:** current three-check submission gate satisfied on the exact committed
   head; no full verifier or full receipt is required and no external CI is claimed. No push, PR,
   issue or comment was made by this coordinator.
+
+### `pr/sub-accessible-wfs` — exact-head verification 2026-12-26
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; WeakFactorizationSystems §2.1.3, §2.1.4,
+  §3.2.1 and §3.2.2.
+- **Upstream base:** `6b499472c3d0a85cfd01265ba898e62e04b82f77`.
+- **Exact head:** `dcef8612eeea2e1c63a236d8404021313c5caee9` (two commits, base preserved).
+- **Files / added lines:** `TauCeti/CategoryTheory/SmallObject/AccessibleFactorization.lean` (534),
+  `TauCeti/CategoryTheory/Presentable/AccessibleColimits.lean` (136), and
+  `TauCeti/CategoryTheory/MorphismProperty/Accessible.lean` (174); **844 total**.
+- **Description.** Constructs the named small-object functorial factorization and proves its
+  middle-object functor accessible, including the cardinal and finite-filtered-colimit conclusions
+  under endpoint presentability. Defines accessible weak factorization systems and proves the
+  small-generated case. Includes the general accessible-colimit lemmas and the production-used
+  identity-left WFS, with duplicate wrappers and test-only declarations removed.
+- **Three checks on exact head:** changed-module warning-fatal build **2,722 jobs**; exact-base lint
+  **127 declarations/13 environment linters/no findings**; native LocalAxioms **128 declarations/
+  zero violations**. All three exact-source warning-fatal replays, actual `long_lines.py`, forbidden-
+  construct checks and declaration spans (maximum 36) pass. [Q1–Q5](checks/sub-accessible-wfs/QUALITY.md).
+- **Independent audits:** mathematical/hypothesis and duplicate/API audits accepted after their
+  findings were applied ([mathematics](checks/sub-accessible-wfs/AUDIT_MATHEMATICAL.md),
+  [API](checks/sub-accessible-wfs/AUDIT_API.md)). One expose removal was rejected by the compiler
+  and reverted with the exact component-statement reason.
+- **Verification status:** current three-check submission gate satisfied on the exact committed
+  head; no full verifier, full receipt or external CI is claimed. No push, PR, issue or comment
+  was made by this coordinator. The safety bundle was refreshed after the final head and verified.

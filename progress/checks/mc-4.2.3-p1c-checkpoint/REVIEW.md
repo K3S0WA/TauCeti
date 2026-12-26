@@ -19,3 +19,13 @@ member with `Classical.choose`, while `toUnion` uses the caller's member, so cel
 witnesses do not align. The incomplete declarations were removed rather than hidden. B was asked
 to continue only toward coherent strict union, filteredness and exhaustion, not more short/strict
 packaging. No acceptance, full PGM result, full verifier, external CI, push or PR is claimed.
+
+## Final Direction B report and verdict
+
+The later report at `c984344e8655b6e21157d83306dee50ff4dbec67` repairs the earlier strict-union
+witness alignment using filtered common successors and proves stabilization and coverage comparison
+lemmas. It still does not construct a filtered exhaustive bounded family: filteredness is an
+assumption of the union, and the strict cutoff has concrete generator mismatches. The coordinator
+rejected the report as a target solution after inspecting those exact sources and errors. See
+`B_FINAL_OBSTRUCTION.md`. The swarm ended exhausted; the helper head remains preserved but was not
+accepted or integrated.
