@@ -188,7 +188,13 @@ theorem isImmersionAtOfComplement_isLocalDiffeomorphAt_comp_of_image_range_eq
     (h : IsImmersionAtOfComplement F I J n f x) :
     IsImmersionAtOfComplement F I J₁ n (g ∘ f) x := by
   have hcont : ContinuousAt (g ∘ f) x := hg.contMDiffAt.continuousAt.comp h.continuousAt
-  obtain ⟨Θ, hxΘ, hgΘ⟩ := hg
+  set Θ := hg.localInverse.symm
+  have hxΘ : f x ∈ Θ.source := hg.localInverse_mem_target
+  have hgΘ : EqOn g Θ Θ.source := by
+    change EqOn g hg.localInverse.symm hg.localInverse.target
+    exact eqOn_of_leftInvOn_of_rightInvOn (fun y hy ↦ hg.localInverse_right_inv hy)
+      hg.localInverse.toOpenPartialHomeomorph.rightInvOn
+      (fun y hy ↦ hg.localInverse.map_target hy)
   set W := interior (f ⁻¹' Θ.source)
   have hxW : x ∈ W := mem_interior_iff_mem_nhds.2
     (h.continuousAt.preimage_mem_nhds (Θ.open_source.mem_nhds hxΘ))
