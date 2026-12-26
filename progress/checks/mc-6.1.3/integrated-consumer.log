@@ -1,0 +1,27 @@
+'HomotopicalAlgebra.Projective.CofibrantlyGeneratedConsumer.strictImages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CofibrantlyGeneratedConsumer.cofibrantlyGenerated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CofibrantlyGeneratedConsumer.weakEquivalences_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CofibrantlyGeneratedConsumer.fibrations_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CofibrantlyGeneratedConsumer.cofibrations_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CofibrantlyGeneratedConsumer.trivialCofibrations_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CofibrantlyGeneratedConsumer.trivialFibrations_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CombinatorialConsumer.combinatorial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Projective.CombinatorialConsumer.weakEquivalences_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

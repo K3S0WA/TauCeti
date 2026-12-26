@@ -8559,3 +8559,15 @@ consumer where feasible. MC §6.1.1/6.1.2 and MC §4.2.3 sources are untouched. 
 Eight accidental default-size launches were stopped before work (`smy4ix9bi`, `smy4iy0bf`,
 `smy4iypuw`, `smy4izaz7`, `smy4izwrp`, `smy4j0lr6`, `smy4j223s`, `smy4j2zq0`); none has accepted
 work. The explicit corrected call is the only live MC §6.1.3 run. Refresh the safety bundle.
+
+## MC §6.1.3 accepted and integrated — 2026-12-26T15:43:00Z
+
+Accepted direct recognition candidate `450b2ef3ba4a412f154f9845e40f5021777b6b4c` and integrated
+it as `6ff24879e7bde9d661aa8cb9042888120dbcde63`. The explicit ofHoms representable generators
+are small in universe `w`; RLP is levelwise and direct acyclicity uses evaluation's right adjoint
+and product closure. All five classes and cofibrant/combinatorial generation are proved without
+universe inflation. Candidate and integrated gates each passed the **2,780-job build**, source and
+two-object consumer replays, nine standard-only axiom reports, native **34/0**, exact-base lint
+(**33 declarations/13 linters/no findings**) and spans (maximum 45). QUEUE.md is updated; reviews:
+`checks/mc-6.1.3/`. Refresh the safety bundle. MC §4.2.3 Direction A remains the only active proof
+run; no MC §6.1.1/6.1.2 work was started.

@@ -1,0 +1,25 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessibility-completeness-r3/TauCeti/AlgebraicTopology/ModelCategory/Projective/Diagram.lean
+  projectiveGenerators: lines 51-55, span 5
+  map_mem_projectiveGenerators: lines 56-62, span 7
+  projectiveGenerators_eq_iSup: lines 63-69, span 7
+  isSmall_projectiveGenerators: lines 70-77, span 8
+  rlp_projectiveGenerators: lines 78-88, span 11
+  rlp_evaluationRightAdjoint: lines 89-98, span 10
+  rlp_projectiveGenerators_eq_trivialFibrations: lines 99-108, span 10
+  rlp_projectiveGenerators_eq_fibrations: lines 109-118, span 10
+  llp_rlp_projectiveGenerators_le_weakEquivalences: lines 119-141, span 23
+  projectiveGenerators_le_llp: lines 142-165, span 24
+  exists_projectiveModelCategory: lines 166-210, span 45
+  projectiveModelCategory: lines 211-221, span 11
+  projectiveModelCategory_spec: lines 222-243, span 22
+  weakEquivalences_projectiveModelCategory: lines 244-255, span 12
+  cofibrations_projectiveModelCategory: lines 256-267, span 12
+  fibrations_projectiveModelCategory: lines 268-280, span 13
+  trivialCofibrations_projectiveModelCategory: lines 281-293, span 13
+  trivialFibrations_projectiveModelCategory: lines 294-306, span 13
+  isCofibrantlyGenerated_projectiveModelCategory: lines 307-325, span 19
+  hasColimitsOfSize_of_isCombinatorialModel: lines 326-340, span 15
+  combinatorialProjectiveModelCategory: lines 341-357, span 17
+  combinatorialProjectiveModelCategory_spec: lines 358-392, span 35
+  isCombinatorialModel_combinatorialProjectiveModelCategory: lines 393-416, span 24
+  declarations: 23; maximum span: 45
