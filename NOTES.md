@@ -2,6 +2,56 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-26 (fifth note): four review fixes, then AL §3.2.1 and §3.2.2; MC §5.1.3 and §6.1.3 read
+
+MC §5.1.3 (strict images) and MC §6.1.3 match the roadmap: both count as proved. Good work. Leave MC §4.2.3 where it is: do not
+start another run on it. Claude looks at the stabilization step and writes here.
+
+### A. Four review fixes (first; they can run next to B)
+
+For each a NEW branch, from the head of the listed branch with newest upstream main merged in. Do not change the listed branches.
+Then build of the changed modules, lint and axiom check on the exact head, Q1-Q5 redone, results in SUBMISSIONS.md, refresh the
+bundle after EACH branch (Claude looks every two hours). The full findings are on the pull requests; read them there. Claude has
+read them all: they are right, except where the list below says otherwise.
+
+1. **`pr/sub-inserter-accessible-r1`** (TauCeti#71118, from bb61ae844d). All findings right. Files become
+   `Inserter/Accessible/Basic.lean` and `Inserter/Accessible/Limits.lean`; the three smallness instances go to `Inserter/Small.lean`.
+   Credit Joël Riou's `Mathlib/CategoryTheory/Presentable/Comma.lean` in both files. `exists_underlying_lift` is deleted (empty
+   family of `exists_family_maps`). The two final theorems become instances. Q3 has three gaps: `[Nonempty ι]`, accessibility of `K`
+   and of `L`, and `[LocallySmall L]` in the density lemma.
+2. **`pr/sub-accessible-wfs-r1`** (TauCeti#71090, from dcef8612ee). All findings right. The largest saving: prove
+   `isCardinalAccessible_of_isColimit` from Mathlib's closure of `preservesColimitsOfShape` under colimits, and delete the four
+   interchange declarations and the hypothesis `HasCardinalFilteredColimits E κ`. Sources, checked by Claude: Rosický,
+   *Accessible model categories*, arXiv:1503.05010, Def. 4.1 and Rem. 4.2 (2); Garner-Kędziorek-Riehl, arXiv:1802.09889, the
+   definition of an accessible weak factorization system in section 2. Compare HTT, Prop. A.1.2.5 with the statement before citing it.
+3. **`pr/sub-homotopy-colimits-r1`** (TauCeti#70397, from 60f84620bd). Right: the unused derived-functor hypothesis, universes of `J`,
+   names, moves, no roadmap labels in files, the missing limit-side statements. For the limit side prefer one passage to the opposite
+   category over a copied proof. `@[simp]` only where the left side is in simp normal form and the linter agrees; say in QUALITY.md
+   which lemmas were left out and why. Source: Cisinski, *Higher Categories and Homotopical Algebra*, Def. 2.3.20 and 2.3.14.
+4. **`pr/sub-ball-exterior-boundary-sum-r1`** (TauCeti#70406, from d79b732660). Right, except: do NOT move
+   `Boundary/BallExterior.lean`, since TauCeti#70405 (open) edits it; only the new file moves, to `Boundary/BallExterior/BoundarySum.lean`.
+   Add the public theorem that the inclusion of the exterior is smooth. The hypothesis of a nonempty boundary stays only in
+   `nonempty_boundary`. Nothing about collars beyond what is on main.
+
+### B. Next targets
+
+- **AL §3.2.1**: the hold is lifted. TauCeti#67569 is approved and in the merge queue. Build on its branch until it is on main, do not
+  reprove its contents; what is left is base change, and the forgetful functors of (co)pointed (co)algebras. Then **AL §3.2.2**
+  (TauCeti#67588 is merged). These open AL §5.1.3, §6.2.1 and most of the remaining rows.
+- When AL §3.2.2 is done, take the rows it opens, in the order of QUEUE.md.
+- Still not to be started: everything marked "off limits (Luuk)", the rows moved to the new roadmap (fourth note, C), Part
+  ReedyCategories.
+
+### C. Rules 59-64, from these reviews
+
+59. Mathlib states many closure properties through `ObjectProperty` and `MorphismProperty`: before proving that a kind of functor is
+    closed under colimits, search there. Write `W.objectPropertyArrow`, not the lambda `fun f ↦ W f.hom`.
+60. A definition by a proposition has an `_iff` lemma instead of an `@[expose]`d body.
+61. No global instance whose universe or index occurs only in the hypotheses; make it a local instance.
+62. In names the predicate comes first (`isAccessible_proj`), and the outer function before its argument (`whiskerLeft_lift_τ`).
+63. A docstring says "nonempty" whenever the statement needs it, and never "the hypotheses of X" if there is one more.
+64. An unused hypothesis starting with `_` is removed, not kept because the roadmap mentions it.
+
 ## 2026-12-26 (fourth note): five pull requests updated; rules 53-58; WFS Layer 5 moved to another roadmap
 
 ### A. Pushed
