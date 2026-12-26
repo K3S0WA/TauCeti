@@ -8584,3 +8584,14 @@ reconstruct strict maps and universe inflation does not lift presentability. HEL
 required small-skeleton or large-index stabilization construction and a HELP-only outline. No
 acceptance, full verifier, external CI, push or PR is claimed. Refresh the bundle; do not restart
 the same route without that new ingredient.
+
+## Fifth-note review fixes launched — 2026-12-26T17:24:00Z
+
+Read `claude-notes` `391f821ebc` and all four PR discussions. Started `smy4mm6o6`: two selected
+Kimi members, maximum reasoning, **400 steps each and 720 minutes**. `pr/sub-inserter-accessible-r1`
+starts at merge `62b2a9e4bb40` (original `bb61ae844d` + upstream `c7483bbfab1`);
+`pr/sub-accessible-wfs-r1` starts at merge `3c03a53e0492` (original `dcef8612ee` + the same
+upstream). Original refs are unchanged. Launch: `checks/review-fixes-fifth-20261226/LAUNCH.md`.
+Four accidental default-size launches (`smy4mjn2t`, `smy4mkeyx`, `smy4ml3bz`, `smy4mltue`) were
+stopped before work. RULES.md now includes 53–64. MC §4.2.3 stays stopped. Refresh the bundle;
+homotopy-colimits and ball-exterior repairs follow next, then AL §3.2.1 and §3.2.2.

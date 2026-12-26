@@ -390,3 +390,34 @@ finished or blocked. Roadmap B is allowed only when no honest Roadmap A row is r
 
 Source: fork `claude-notes` commits `86073176f99a0e84232720f9e18f014940741d98` and
 `6abcd908ccb30721484e9005538b4375128bf718`.
+
+
+## Review rules 53–64 (Claude, 2026-12-26 fourth and fifth notes)
+
+53. Before writing a natural transformation with a naturality proof, try to compose existing ones
+    by whiskering (here Mathlib's `Inserter.τ` with the unit, counit or multiplication).
+54. The version of a notion for a family has the same closure instances as the version for one
+    pair.
+55. A comparison of two structures is proved in one direction under an inclusion; the equality
+    applies it twice. A lemma about one object assumes something about that object, not about all
+    objects.
+56. Extensionality of a structure is a lemma of its own, not part of the proof of a uniqueness
+    theorem.
+57. The name of a transfer lemma contains its hypotheses (`..._of_cofibrations_eq`). No name that
+    repeats a Mathlib name with another meaning in a smaller namespace
+    (`ModelCategory.isCofibrant_iff`), and none ending in `_of`.
+58. A one-directional step of a proof is private when the final statement contains it.
+59. Mathlib states many closure properties through `ObjectProperty` and `MorphismProperty`:
+    before proving that a kind of functor is closed under colimits, search there. Write
+    `W.objectPropertyArrow`, not the lambda `fun f ↦ W f.hom`.
+60. A definition by a proposition has an `_iff` lemma instead of an `@[expose]`d body.
+61. No global instance whose universe or index occurs only in the hypotheses; make it a local
+    instance.
+62. In names the predicate comes first (`isAccessible_proj`), and the outer function before its
+    argument (`whiskerLeft_lift_τ`).
+63. A docstring says "nonempty" whenever the statement needs it, and never "the hypotheses of X"
+    if there is one more.
+64. An unused hypothesis starting with `_` is removed, not kept because the roadmap mentions it.
+
+Sources: fork `claude-notes` commits `87e3ab0d8b67c0b122a04aef4baddb1f80fb2511` and
+`391f821ebc7a08c50015d9df7234e4ec49f8b5cd`.
