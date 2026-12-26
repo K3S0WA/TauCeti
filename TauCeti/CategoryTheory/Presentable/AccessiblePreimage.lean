@@ -29,8 +29,10 @@ equivalence. Filtered-colimit closure is supplied by the existing inverse-image 
   equivalence with the categorical pullback.
 * `CategoryTheory.ObjectProperty.isAccessibleCategory_inverseImage`: accessibility of the
   inverse-image full subcategory, with no chosen cardinal in the statement.
-* `CategoryTheory.ObjectProperty.isAccessibleCategory_inverseImage_and_isClosedUnderCardinalFilteredColimits`:
-  accessibility together with the existential accessible-embedding conclusion.
+* `CategoryTheory.ObjectProperty.exists_isClosedUnderCardinalFilteredColimits_inverseImage`:
+  the existential accessible-embedding conclusion, also with no chosen cardinal.
+* `isAccessibleCategory_inverseImage_and_isClosedUnderCardinalFilteredColimits`: accessibility
+  together with the existential accessible-embedding conclusion.
 
 ## References
 
@@ -138,6 +140,19 @@ theorem isAccessibleCategory_inverseImage (P : ObjectProperty M) (F : K ⥤ M)
   have := CategoricalPullbackAccessible.isAccessibleCategory_categoricalPullback F P.ι
   exact (P.inverseImageCategoricalPullbackEquivalence F).symm.isAccessibleCategory
 
+/-- Inverse images of accessible accessibly embedded full subcategories are accessibly embedded. -/
+theorem exists_isClosedUnderCardinalFilteredColimits_inverseImage
+    (P : ObjectProperty M) (F : K ⥤ M)
+    [IsAccessibleCategory.{w} M] [F.IsAccessible.{w}]
+    (hP : ∃ (κ : Cardinal.{w}) (_ : Fact κ.IsRegular),
+      P.IsClosedUnderCardinalFilteredColimits κ) :
+    ∃ (κ : Cardinal.{w}) (_ : Fact κ.IsRegular),
+      (P.inverseImage F).IsClosedUnderCardinalFilteredColimits κ := by
+  obtain ⟨κ, _, hF, hPκ, -⟩ := exists_common_cardinal P F hP
+  let _ : F.IsCardinalAccessible κ := hF
+  let _ : P.IsClosedUnderCardinalFilteredColimits κ := hPκ
+  exact ⟨κ, inferInstance, inferInstance⟩
+
 /-- Inverse images of accessible accessibly embedded full subcategories are accessible and
 accessibly embedded. -/
 theorem isAccessibleCategory_inverseImage_and_isClosedUnderCardinalFilteredColimits
@@ -148,11 +163,8 @@ theorem isAccessibleCategory_inverseImage_and_isClosedUnderCardinalFilteredColim
       P.IsClosedUnderCardinalFilteredColimits κ) :
     IsAccessibleCategory.{w} (P.inverseImage F).FullSubcategory ∧
       ∃ (κ : Cardinal.{w}) (_ : Fact κ.IsRegular),
-        (P.inverseImage F).IsClosedUnderCardinalFilteredColimits κ := by
-  refine ⟨isAccessibleCategory_inverseImage P F hP, ?_⟩
-  obtain ⟨κ, _, hF, hPκ, -⟩ := exists_common_cardinal P F hP
-  let _ : F.IsCardinalAccessible κ := hF
-  let _ : P.IsClosedUnderCardinalFilteredColimits κ := hPκ
-  exact ⟨κ, inferInstance, inferInstance⟩
+        (P.inverseImage F).IsClosedUnderCardinalFilteredColimits κ :=
+  ⟨isAccessibleCategory_inverseImage P F hP,
+    exists_isClosedUnderCardinalFilteredColimits_inverseImage P F hP⟩
 
 end CategoryTheory.ObjectProperty
