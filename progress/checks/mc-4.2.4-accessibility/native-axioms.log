@@ -1,0 +1,5 @@
+local-axioms: TauCeti.CategoryTheory.ObjectProperty.FilteredGeneration: checked 5 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.FilteredColimits: checked 11 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.SolutionSetCondition: checked 14 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.FilteredGenerationConsumer: checked 6 compiled declaration(s)
+local-axioms: checked 4 changed module(s), 36 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

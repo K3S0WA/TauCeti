@@ -1,0 +1,4 @@
+3b7a5cfde3f66e9af17e8f34461b2178b4035f44621624f31041f08b76a24375  ../verify-cat-presentability/TauCeti/CategoryTheory/ObjectProperty/FilteredGeneration.lean
+a7ce93981dc1655a2176704efe8e33f92457f7646fccbece5b0912463c69717b  ../verify-cat-presentability/TauCeti/CategoryTheory/MorphismProperty/FilteredColimits.lean
+ee11a5a912cd31810acc40834efe4b9b6be6ea30d465c88c63a0e55e4cf6570e  ../verify-cat-presentability/TauCeti/AlgebraicTopology/ModelCategory/SolutionSetCondition.lean
+ad904d97398ce21b707ee7da0428a5fbadb66ccc8292067253bc015ca06f68d3  ../verify-cat-presentability/TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean
