@@ -183,18 +183,9 @@ noncomputable def map {k l : J} (φ : k ⟶ l) : obj t k ⟶ obj t l := by
       exact toTop t k ≫ topToObj t
     · exact objToOld t hk ≫ d.F.map φ ≫ oldToObj t hl
 
-/-- The terminal-cell extension as a diagram. -/
-@[expose, implicit_reducible]
-noncomputable def diagram : J ⥤ C where
-  obj := obj t
-  map := map t
-  map_id k := by
-    classical
-    by_cases hk : k = (Order.succ t.j)
-    · subst k
-      simp [map]
-    · simp [map, hk, objToOld, oldToObj, obj]
-  map_comp {k l m} φ ψ := by
+/-- Composition of terminal-extended transitions. -/
+lemma terminal_map_comp {k l m : J} (φ : k ⟶ l) (ψ : l ⟶ m) :
+    map t (φ ≫ ψ) = map t φ ≫ map t ψ := by
     classical
     by_cases hk : k = (Order.succ t.j)
     · subst k
@@ -235,6 +226,19 @@ noncomputable def diagram : J ⥤ C where
           subst l
           exact hm (terminal_unique t (leOfHom ψ))
         simp [map, hk, hl, hm, objToOld, oldToObj, obj, Category.assoc]
+
+/-- The terminal-cell extension as a diagram. -/
+@[expose, implicit_reducible]
+noncomputable def diagram : J ⥤ C where
+  obj := obj t
+  map := map t
+  map_id k := by
+    classical
+    by_cases hk : k = (Order.succ t.j)
+    · subst k
+      simp [map]
+    · simp [map, hk, objToOld, oldToObj, obj]
+  map_comp := terminal_map_comp t
 
 /-- The maps to the new top are natural for the extended diagram. -/
 lemma toTop_naturality {k l : J} (φ : k ⟶ l) : map t φ ≫ toTop t l = toTop t k := by

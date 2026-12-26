@@ -149,106 +149,137 @@ omit [WellFoundedLT J] [OrderTop J] in
 lemma bot_ne_terminal {j : J} (hj : ¬IsMax j) : ⊥ ≠ Order.succ j :=
   (Order.lt_succ_of_le_of_not_isMax bot_le hj).ne
 
+/-- The attaching map of a direct terminal extension at one selected cell. -/
+noncomputable def attachingTerminal (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
+    (u : (totalAttachment (h := h) j hj).A ⟶ d.F.obj j)
+    (hu : u ≫ d.toOriginal.app j = (totalAttachment (h := h) j hj).attaching)
+    (k : J) (hk : ¬IsMax k) (hc : k ∈ (subdiagram (terminal (d := d) j hj htop u hu)).cells) :
+    (totalAttachment (h := h) k hk).A ⟶
+      (subdiagram (terminal (d := d) j hj htop u hu)).F.obj k := by
+  let t := terminal (d := d) j hj htop u hu
+  by_cases hkj : k = j
+  · subst k
+    exact u ≫ oldToObj t (j_ne_top t)
+  · have hc' : k ∈ d.cells := (Set.mem_insert_iff.mp hc).resolve_left hkj
+    exact sd.attaching k hk hc' ≫ oldToObj t (not_terminal_of_not_isMax t hk)
+
+/-- The generator inclusion of a direct terminal extension at one selected cell. -/
+noncomputable def inclusionTerminal (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
+    (u : (totalAttachment (h := h) j hj).A ⟶ d.F.obj j)
+    (hu : u ≫ d.toOriginal.app j = (totalAttachment (h := h) j hj).attaching)
+    (k : J) (hk : ¬IsMax k) (hc : k ∈ (subdiagram (terminal (d := d) j hj htop u hu)).cells) :
+    (totalAttachment (h := h) k hk).B ⟶
+      (subdiagram (terminal (d := d) j hj htop u hu)).F.obj (Order.succ k) := by
+  let t := terminal (d := d) j hj htop u hu
+  by_cases hkj : k = j
+  · subst k
+    exact newInr t ≫ topToObj t
+  · have hc' : k ∈ d.cells := (Set.mem_insert_iff.mp hc).resolve_left hkj
+    exact sd.inclusion k hk hc' ≫ oldToObj t
+      (succ_ne_top_of_ne t (not_terminal_of_not_isMax t hk) hkj)
+
+lemma overAttachingTerminal (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
+    (u : (totalAttachment (h := h) j hj).A ⟶ d.F.obj j)
+    (hu : u ≫ d.toOriginal.app j = (totalAttachment (h := h) j hj).attaching)
+    (k : J) (hk : ¬IsMax k) (hc : k ∈ (subdiagram (terminal (d := d) j hj htop u hu)).cells) :
+    attachingTerminal sd j hj htop u hu k hk hc ≫
+      (subdiagram (terminal (d := d) j hj htop u hu)).toOriginal.app k =
+      (totalAttachment (h := h) k hk).attaching := by
+  let t := terminal (d := d) j hj htop u hu
+  unfold attachingTerminal
+  by_cases hkj : k = j
+  · subst k
+    simp only [dite_true]
+    change (u ≫ oldToObj t (j_ne_top t)) ≫ toOriginalApp t t.j =
+      (totalAttachment (h := h) t.j t.notMax).attaching
+    rw [toOriginalApp_of_ne_top t (j_ne_top t)]
+    have e : (u ≫ oldToObj t (j_ne_top t)) ≫
+        (objToOld t (j_ne_top t) ≫ d.toOriginal.app t.j) = u ≫ d.toOriginal.app t.j := by
+      calc
+        _ = u ≫ ((oldToObj t (j_ne_top t) ≫ objToOld t (j_ne_top t)) ≫
+            d.toOriginal.app t.j) := by simp only [Category.assoc]
+        _ = _ := by rw [oldToObj_objToOld]; simp
+    rw [e]
+    exact hu
+  · have hc' : k ∈ d.cells := (Set.mem_insert_iff.mp hc).resolve_left hkj
+    simp only [hkj]
+    change (sd.attaching k hk hc' ≫ oldToObj t (not_terminal_of_not_isMax t hk)) ≫
+      toOriginalApp t k = (totalAttachment (h := h) k hk).attaching
+    rw [toOriginalApp_of_ne_top t (not_terminal_of_not_isMax t hk)]
+    have e : (sd.attaching k hk hc' ≫ oldToObj t (not_terminal_of_not_isMax t hk)) ≫
+        (objToOld t (not_terminal_of_not_isMax t hk) ≫ d.toOriginal.app k) =
+        sd.attaching k hk hc' ≫ d.toOriginal.app k := by
+      calc
+        _ = sd.attaching k hk hc' ≫
+            ((oldToObj t (not_terminal_of_not_isMax t hk) ≫
+              objToOld t (not_terminal_of_not_isMax t hk)) ≫ d.toOriginal.app k) := by
+          simp only [Category.assoc]
+        _ = _ := by rw [oldToObj_objToOld]; simp
+    rw [e, sd.overAttaching]
+
+lemma overInclusionTerminal (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
+    (u : (totalAttachment (h := h) j hj).A ⟶ d.F.obj j)
+    (hu : u ≫ d.toOriginal.app j = (totalAttachment (h := h) j hj).attaching)
+    (k : J) (hk : ¬IsMax k) (hc : k ∈ (subdiagram (terminal (d := d) j hj htop u hu)).cells) :
+    inclusionTerminal sd j hj htop u hu k hk hc ≫
+      (subdiagram (terminal (d := d) j hj htop u hu)).toOriginal.app (Order.succ k) =
+      (totalAttachment (h := h) k hk).inclusion := by
+  let t := terminal (d := d) j hj htop u hu
+  unfold inclusionTerminal
+  by_cases hkj : k = j
+  · subst k
+    simp only [dite_true]
+    change (newInr t ≫ topToObj t) ≫ toOriginalApp t (Order.succ t.j) =
+      (totalAttachment (h := h) t.j t.notMax).inclusion
+    rw [toOriginalApp_top]
+    calc
+      _ = newInr t ≫ ((topToObj t ≫ objToTop t) ≫ topDesc t) := by
+        simp only [Category.assoc]
+      _ = newInr t ≫ topDesc t := by rw [topToObj_objToTop]; simp
+      _ = t.inclusion := newInr_topDesc t
+  · have hc' : k ∈ d.cells := (Set.mem_insert_iff.mp hc).resolve_left hkj
+    simp only [hkj]
+    change (sd.inclusion k hk hc' ≫ oldToObj t
+      (succ_ne_top_of_ne t (not_terminal_of_not_isMax t hk) hkj)) ≫
+      toOriginalApp t (Order.succ k) = (totalAttachment (h := h) k hk).inclusion
+    rw [toOriginalApp_of_ne_top t (succ_ne_top_of_ne t
+      (not_terminal_of_not_isMax t hk) hkj)]
+    have e : (sd.inclusion k hk hc' ≫ oldToObj t
+        (succ_ne_top_of_ne t (not_terminal_of_not_isMax t hk) hkj)) ≫
+        (objToOld t (succ_ne_top_of_ne t (not_terminal_of_not_isMax t hk) hkj) ≫
+          d.toOriginal.app (Order.succ k)) =
+        sd.inclusion k hk hc' ≫ d.toOriginal.app (Order.succ k) := by
+      calc
+        _ = sd.inclusion k hk hc' ≫
+            ((oldToObj t (succ_ne_top_of_ne t (not_terminal_of_not_isMax t hk) hkj) ≫
+              objToOld t (succ_ne_top_of_ne t (not_terminal_of_not_isMax t hk) hkj)) ≫
+              d.toOriginal.app (Order.succ k)) := by simp only [Category.assoc]
+        _ = _ := by rw [oldToObj_objToOld]; simp
+    rw [e, sd.overInclusion]
+
 /-- Strict attachment data for a direct terminal-cell extension. -/
 noncomputable def strictData (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
     (u : (totalAttachment (h := h) j hj).A ⟶ d.F.obj j)
     (hu : u ≫ d.toOriginal.app j = (totalAttachment (h := h) j hj).attaching) :
-    StrictData (subdiagram (terminal (d := d) j hj htop u hu)) := by
-  let t := terminal (d := d) j hj htop u hu
-  change StrictData (subdiagram t)
-  exact
-    { bottom := by
-        let _ := sd.bottom
-        change IsIso (toOriginalApp t ⊥)
-        rw [toOriginalApp_of_ne_top t (bot_ne_terminal hj)]
-        infer_instance
-      attaching k hk hc := by
-        classical
-        by_cases hkj : k = j
-        · subst k
-          exact u ≫ oldToObj t (j_ne_top t)
-        · have hc' : k ∈ d.cells := (Set.mem_insert_iff.mp hc).resolve_left hkj
-          exact sd.attaching k hk hc' ≫ oldToObj t (not_terminal_of_not_isMax t hk)
-      inclusion k hk hc := by
-        classical
-        by_cases hkj : k = j
-        · subst k
-          exact newInr t ≫ topToObj t
-        · have hc' : k ∈ d.cells := (Set.mem_insert_iff.mp hc).resolve_left hkj
-          exact sd.inclusion k hk hc' ≫ oldToObj t
-            (succ_ne_top_of_ne t (not_terminal_of_not_isMax t hk) hkj)
-      sub k hk hc := by
-        classical
-        by_cases hkj : k = j
-        · subst k
-          simp only [dite_true]
-          exact terminal_sub t
-        · have hc' : k ∈ d.cells := (Set.mem_insert_iff.mp hc).resolve_left hkj
-          simp only [hkj]
-          exact old_attachment_sub t hk hkj (sd.attachment hk hc')
-      overAttaching k hk hc := by
-        classical
-        by_cases hkj : k = j
-        · subst k
-          simp only [dite_true]
-          change (u ≫ oldToObj t (j_ne_top t)) ≫ toOriginalApp t t.j =
-            (totalAttachment (h := h) t.j t.notMax).attaching
-          rw [toOriginalApp_of_ne_top t (j_ne_top t)]
-          have e : (u ≫ oldToObj t (j_ne_top t)) ≫
-              (objToOld t (j_ne_top t) ≫ d.toOriginal.app t.j) = u ≫ d.toOriginal.app t.j := by
-            calc
-              _ = u ≫ ((oldToObj t (j_ne_top t) ≫ objToOld t (j_ne_top t)) ≫
-                  d.toOriginal.app t.j) := by simp only [Category.assoc]
-              _ = _ := by rw [oldToObj_objToOld]; simp
-          rw [e]
-          exact hu
-        · have hc' : k ∈ d.cells := (Set.mem_insert_iff.mp hc).resolve_left hkj
-          simp only [hkj]
-          change (sd.attaching k hk hc' ≫ oldToObj t (not_terminal_of_not_isMax t hk)) ≫
-            toOriginalApp t k = (totalAttachment (h := h) k hk).attaching
-          rw [toOriginalApp_of_ne_top t (not_terminal_of_not_isMax t hk)]
-          have e : (sd.attaching k hk hc' ≫ oldToObj t (not_terminal_of_not_isMax t hk)) ≫
-              (objToOld t (not_terminal_of_not_isMax t hk) ≫ d.toOriginal.app k) =
-              sd.attaching k hk hc' ≫ d.toOriginal.app k := by
-            calc
-              _ = sd.attaching k hk hc' ≫
-                  ((oldToObj t (not_terminal_of_not_isMax t hk) ≫
-                    objToOld t (not_terminal_of_not_isMax t hk)) ≫ d.toOriginal.app k) := by
-                simp only [Category.assoc]
-              _ = _ := by rw [oldToObj_objToOld]; simp
-          rw [e, sd.overAttaching]
-      overInclusion k hk hc := by
-        classical
-        by_cases hkj : k = j
-        · subst k
-          simp only [dite_true]
-          change (newInr t ≫ topToObj t) ≫ toOriginalApp t (Order.succ t.j) =
-            (totalAttachment (h := h) t.j t.notMax).inclusion
-          rw [toOriginalApp_top]
-          calc
-            _ = newInr t ≫ ((topToObj t ≫ objToTop t) ≫ topDesc t) := by
-              simp only [Category.assoc]
-            _ = newInr t ≫ topDesc t := by rw [topToObj_objToTop]; simp
-            _ = t.inclusion := newInr_topDesc t
-        · have hc' : k ∈ d.cells := (Set.mem_insert_iff.mp hc).resolve_left hkj
-          simp only [hkj]
-          change (sd.inclusion k hk hc' ≫ oldToObj t
-            (succ_ne_top_of_ne t (not_terminal_of_not_isMax t hk) hkj)) ≫
-            toOriginalApp t (Order.succ k) = (totalAttachment (h := h) k hk).inclusion
-          rw [toOriginalApp_of_ne_top t (succ_ne_top_of_ne t
-            (not_terminal_of_not_isMax t hk) hkj)]
-          have e : (sd.inclusion k hk hc' ≫ oldToObj t
-              (succ_ne_top_of_ne t (not_terminal_of_not_isMax t hk) hkj)) ≫
-              (objToOld t (succ_ne_top_of_ne t (not_terminal_of_not_isMax t hk) hkj) ≫
-                d.toOriginal.app (Order.succ k)) =
-              sd.inclusion k hk hc' ≫ d.toOriginal.app (Order.succ k) := by
-            calc
-              _ = sd.inclusion k hk hc' ≫
-                  ((oldToObj t (succ_ne_top_of_ne t (not_terminal_of_not_isMax t hk) hkj) ≫
-                    objToOld t (succ_ne_top_of_ne t (not_terminal_of_not_isMax t hk) hkj)) ≫
-                    d.toOriginal.app (Order.succ k)) := by simp only [Category.assoc]
-              _ = _ := by rw [oldToObj_objToOld]; simp
-          rw [e, sd.overInclusion] }
+    StrictData (subdiagram (terminal (d := d) j hj htop u hu)) where
+  bottom := by
+    let _ := sd.bottom
+    change IsIso (toOriginalApp (terminal (d := d) j hj htop u hu) ⊥)
+    rw [toOriginalApp_of_ne_top _ (bot_ne_terminal hj)]
+    infer_instance
+  attaching := attachingTerminal sd j hj htop u hu
+  inclusion := inclusionTerminal sd j hj htop u hu
+  sub k hk hc := by
+    classical
+    by_cases hkj : k = j
+    · subst k
+      simp only [attachingTerminal, inclusionTerminal, dite_true]
+      exact terminal_sub (terminal (d := d) j hj htop u hu)
+    · have hc' : k ∈ d.cells := (Set.mem_insert_iff.mp hc).resolve_left hkj
+      simp only [attachingTerminal, inclusionTerminal, hkj]
+      exact old_attachment_sub (terminal (d := d) j hj htop u hu) hk hkj (sd.attachment hk hc')
+  overAttaching := overAttachingTerminal sd j hj htop u hu
+  overInclusion := overInclusionTerminal sd j hj htop u hu
 
 /-- A direct terminal-cell extension as a strict selected-cell object. -/
 @[expose, implicit_reducible]
@@ -272,8 +303,8 @@ noncomputable def toStrictObject (j : J) (hj : ¬IsMax j) (htop : Order.succ j =
       subst k
       exact hc hc'
     have hk' : k ≠ Order.succ j := not_terminal_of_not_isMax (terminal (d := d) j hj htop u hu) hk
-    dsimp only [strictObject, strictData, toSubdiagram_stages, oldStages]
-    simp only [id_eq]
+    dsimp only [strictObject, strictData, attachingTerminal, inclusionTerminal,
+      toSubdiagram_stages, oldStages]
     split_ifs with h'
     · exact (hkj h').elim
     · change sd.attaching k hk hc' ≫ oldStage (terminal (d := d) j hj htop u hu) hc k =
@@ -285,8 +316,8 @@ noncomputable def toStrictObject (j : J) (hj : ¬IsMax j) (htop : Order.succ j =
       subst k
       exact hc hc'
     have hk' : k ≠ Order.succ j := not_terminal_of_not_isMax (terminal (d := d) j hj htop u hu) hk
-    dsimp only [strictObject, strictData, toSubdiagram_stages, oldStages]
-    simp only [id_eq]
+    dsimp only [strictObject, strictData, attachingTerminal, inclusionTerminal,
+      toSubdiagram_stages, oldStages]
     split_ifs with h'
     · exact (hkj h').elim
     · have hs' : Order.succ k ≠ Order.succ j := succ_ne_top_of_ne
