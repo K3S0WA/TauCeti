@@ -6,6 +6,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Endofunctor.Algebra
+public import TauCeti.CategoryTheory.FiberedCategory.Isofibration
 
 /-!
 # Algebras for pointed and coalgebras for copointed endofunctors
@@ -75,6 +76,19 @@ def forget (R : C ⥤ C) (η : 𝟭 C ⟶ R) : PointedEndofunctor.Algebra R η �
   obj A := A.obj
   map f := f.f
 
+/-- The forgetful functor from algebras for a pointed endofunctor is an isofibration. -/
+instance isIsofibration_forget (R : C ⥤ C) (η : 𝟭 C ⟶ R) :
+    (forget R η).IsIsofibration where
+  exists_iso_lift' {a B} (e : B ≅ a.obj) :=
+    ⟨{ obj := B
+       str := R.map e.hom ≫ a.str ≫ e.inv
+       unit := by simp [← η.naturality_assoc, reassoc_of% a.unit] },
+      { hom := ⟨e.hom, by simp⟩
+        inv := ⟨e.inv, by simp⟩
+        hom_inv_id := Hom.ext e.hom_inv_id
+        inv_hom_id := Hom.ext e.inv_hom_id },
+      Functor.isHomLift_iff_map_eq.mpr rfl⟩
+
 /-- Every object carries the identity algebra for the identity pointed endofunctor. -/
 @[expose]
 def identity (X : C) : PointedEndofunctor.Algebra (𝟭 C) (𝟙 (𝟭 C)) where
@@ -139,6 +153,19 @@ lemma comp_f {A B D : CopointedEndofunctor.Coalgebra L ε} (f : A ⟶ B) (g : B 
 def forget (L : C ⥤ C) (ε : L ⟶ 𝟭 C) : CopointedEndofunctor.Coalgebra L ε ⥤ C where
   obj A := A.obj
   map f := f.f
+
+/-- The forgetful functor from coalgebras for a copointed endofunctor is an isofibration. -/
+instance isIsofibration_forget (L : C ⥤ C) (ε : L ⟶ 𝟭 C) :
+    (forget L ε).IsIsofibration where
+  exists_iso_lift' {a B} (e : B ≅ a.obj) :=
+    ⟨{ obj := B
+       str := e.hom ≫ a.str ≫ L.map e.inv
+       counit := by simp [reassoc_of% a.counit] },
+      { hom := ⟨e.hom, by simp [← L.map_comp]⟩
+        inv := ⟨e.inv, by simp⟩
+        hom_inv_id := Hom.ext e.hom_inv_id
+        inv_hom_id := Hom.ext e.inv_hom_id },
+      Functor.isHomLift_iff_map_eq.mpr rfl⟩
 
 /-- Every object carries the identity coalgebra for the identity copointed endofunctor. -/
 @[expose]
