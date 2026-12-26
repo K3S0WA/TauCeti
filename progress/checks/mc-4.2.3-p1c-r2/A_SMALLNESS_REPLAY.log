@@ -1,0 +1,4 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy4cckvx/m1/checks/EssentialSmallness.lean:16:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  EssentiallySmall.{wJ, max v wJ, max (max u v) wJ} (StrictObjectG h G)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

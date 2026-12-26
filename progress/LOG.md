@@ -8571,3 +8571,16 @@ two-object consumer replays, nine standard-only axiom reports, native **34/0**, 
 (**33 declarations/13 linters/no findings**) and spans (maximum 45). QUEUE.md is updated; reviews:
 `checks/mc-6.1.3/`. Refresh the safety bundle. MC §4.2.3 Direction A remains the only active proof
 run; no MC §6.1.1/6.1.2 work was started.
+
+## MC §4.2.3 P1c r2 exhausted with precise stabilization gap — 2026-12-26T15:52:00Z
+
+Direction A's second checkpoint `093ba25b53bc0c8879d39521b50daf061327d9e3` was rejected as the
+full target and the direction is dead; `smy4cckvx` ended **exhausted**. The coherent min-based
+cutoff, colimits, inclusions and boundedness are preserved with a 2,680-job build, nine replays,
+six standard-only axiom reports, native **235/0**, exact-base lint (**730 declarations/13 linters/
+no findings**) and spans at most 42. The successor step lacks `EssentiallySmall.{wJ}` for the
+bounded strict index; coordinator replay confirmed that exact failure. `shortCell` does not
+reconstruct strict maps and universe inflation does not lift presentability. HELP.md records the
+required small-skeleton or large-index stabilization construction and a HELP-only outline. No
+acceptance, full verifier, external CI, push or PR is claimed. Refresh the bundle; do not restart
+the same route without that new ingredient.

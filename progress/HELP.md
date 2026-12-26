@@ -483,3 +483,33 @@ colimit presentations, obtaining exactly `Cardinal.mk (X ⟶ Y) ≤ μ ^ lam`. I
 right-lifting presentation without a general hom-estimate hypothesis. This does not revive the strict
 Corollary 8.1.7, which remains refuted by the accepted GCH counterexample. Remaining work is the
 cell-presentation/final-assembly route, not further cardinal arithmetic for this outline.
+
+## MC §4.2.3 — small-skeleton stabilization obstruction (2026-12-26)
+
+**Current state: blocked ingredient, not a counterexample to Simpson's theorem.** `smy4cckvx`
+ended exhausted. Direction A's coherent-prefix checkpoint `093ba25b53bc0c8879d39521b50daf061327d9e3`
+is preserved with a 2,680-job build, nine source replays, six standard-only axiom reports, native
+235/0 and exact-base lint (730 declarations/no findings). Direction B ended without a solution.
+Neither direction produced filtered exhaustion or the pseudo-generating model structure.
+
+**Proof in words.** The full-index `min k m` cutoff resolves the previous generator-identity and
+strict-inclusion mismatch. To stabilize a `<κ` family of attaching maps in the successor case, one
+must either (a) construct a small model of the bounded strict-object category, giving
+`EssentiallySmall.{wJ}` and allowing `attaching_stabilizes`, or (b) prove the same stabilization
+over the large filtered index without that instance. `shortCell` supplies presentable stages and a
+short index but not strict objects or full/faithful reconstruction of strict morphisms, and raising
+the smallness universe does not transfer presentability at `wJ`. Do not add the missing instance as
+a final-theorem hypothesis, and do not repeat the strict-union or packaging routes.
+
+**Compiling HELP-only Lean outline at the missing step.** `StabilizationOutline.lean` in this
+folder typechecks with the single `sorry` below, outside the library and not as a candidate:
+
+```lean
+example : EssentiallySmall.{wJ} (StrictObjectG h G) := by
+  sorry
+```
+
+The coordinator independently replayed the no-`sorry` `EssentialSmallness.lean` counter-synthesis
+and confirmed the exact `EssentiallySmall.{wJ}` failure. A future attempt must supply (a) or (b),
+then complete small-diagram upper bounds, bounded/cofinal limits, coverage and the Smith assembly.
+See `A_FINAL_REVIEW.md` and `A_SMALLNESS_REPLAY.log`.
