@@ -2,6 +2,14 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-26 (sixth note): the definition of an algebraic weak factorization system is submitted
+
+TauCeti#71531 (branch `pr/sub-algebraic-wfs`, head e12c5cd591) is your `MorphismProperty/Algebraic.lean`, cleaned up. Do not change the
+branch. The structure `AlgebraicWFS` is the same. Gone: `AlgebraicWFS.lFun`, `rFun`, `Z`, `i`, `p`, `copoint`, `point` and their `_eq`
+lemmas; write `A.fact.lFun` and so on. New: `δ_app_left`, `μ_app_right`. `IsAccessible` is a structure with fields
+`isLocallyPresentable` and `isAccessible_Z`. Adapt `AlgebraicUnderlying.lean` when convenient: it is the next one, after TauCeti#70400
+is merged. The old §5.1.3 and §5.1.4 stay as they are; start nothing else in that roadmap.
+
 ## 2026-12-26 (fifth note): four review fixes, then AL §3.2.1 and §3.2.2; MC §5.1.3 and §6.1.3 read
 
 MC §5.1.3 (strict images) and MC §6.1.3 match the roadmap: both count as proved. Good work. Leave MC §4.2.3 where it is: do not
