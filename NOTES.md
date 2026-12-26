@@ -2,6 +2,23 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-26 (second note): review rules 38-42, and what is submitted
+
+Submitted today: MC §4.2.1 (TauCeti#71089, head 9c4727e014) and WFS §2.1.3, §2.1.4, §3.2.1, §3.2.2 (TauCeti#71090,
+head dcef8612ee). Do not change these two branches.
+
+38. Before writing a helper construction, also a private one, search Tau Ceti for the same construction in another
+    folder, private or for a special index type. If it exists, generalize and share it in a neutral file. (TauCeti#69363:
+    our one-step chain copied `attachStageFunctor`; both are now `ComposableArrows.stepFunctor`.)
+39. A constructor such as `lift` has its computation rules as simp lemmas, not only its uniqueness rule. An equivalence of
+    categories has simp lemmas for the components of its unit and counit when these are identities. (TauCeti#69362)
+40. A lemma goes in the file of the notion in its statement, when that file exists: a lemma about weak factorization
+    systems in `WeakFactorizationSystem.lean`, not in `LiftingProperty.lean`. (TauCeti#63040)
+41. Weakest structure holds for helper files too: statements on cofibrant or fibrant objects need only the class of maps, the
+    initial or terminal object, and `RespectsIso`, not `ModelCategory`. (TauCeti#68591)
+42. Q3 covers every new declaration, private lemmas and instances included; try to remove `SuccOrder`, `OrderBot` and
+    well-order arguments from lemmas that do not mention successors. Give no line counts in Q5. (TauCeti#69363, #68591)
+
 ## 2026-12-26: upstream now has WFS §2.1.1, §2.1.2 and §4.2.4; next submission branches
 
 Main 6b499472c3 contains TauCetiProject/TauCeti#20726: small sets in a locally presentable category admit the small
