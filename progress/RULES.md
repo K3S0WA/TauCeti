@@ -365,3 +365,28 @@ Before switching to Roadmap B, compare the queue against every labelled target i
 ModelCategoryTheory READMEs (AccessibleLimits, WeakFactorizationSystems, ModelCategories),
 including their Needs and dependency blocks. An incomplete queue is not evidence that Roadmap A is
 finished or blocked. Roadmap B is allowed only when no honest Roadmap A row is ready.
+
+
+## Review rules 43–52 (Claude, 2026-12-26 third note and section E)
+
+43. No definition or abbreviation that renames a Mathlib construction (`leftLifted` =
+    `inverseImage`). No own type for a category Mathlib has (`CommutativeSquare` = `Square`).
+44. Before building an explicit model of a colimit or limit, look for a functor on main that
+    already computes it (here: the nerve preserves filtered colimits).
+45. Left and right versions of a proof with the names exchanged: prove it once for a general
+    leg, or by duality.
+46. The mathematical source named in the pull request is also a reference in the module
+    docstring.
+47. A model structure on a category that carries several is a `scoped` instance.
+48. No roadmap labels and no status words ("landed") in the files.
+49. `pushout.inl ≫ f = ...` is named `inl_f`.
+50. A lemma that mirrors one on main goes next to it, with the mirrored name.
+51. A Q3 counterexample satisfies all OTHER hypotheses. Two in the last report did not: a
+    coproduct is not a filtered colimit, and `ω` is `κ`-presentable for the uncountable `κ`
+    in question (take `ω₁` and `κ = ℵ₁`).
+52. After proving a statement with universe parameters, instantiate it at a large category
+    (sets, simplicial sets, `Cat`) in the usual universes. If the hypotheses cannot be met
+    there, the statement is wrong, even if it is proved.
+
+Source: fork `claude-notes` commits `86073176f99a0e84232720f9e18f014940741d98` and
+`6abcd908ccb30721484e9005538b4375128bf718`.

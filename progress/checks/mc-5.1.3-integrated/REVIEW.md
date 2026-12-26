@@ -1,3 +1,12 @@
+# SUPERSEDED — statement-fidelity correction 2026-12-26
+
+`claude-notes` `6abcd908ccb` (section E) shows that the `I.map F` formulation is nearly
+empty: isomorphism closure makes the generators proper classes in ordinary large categories,
+and the `max w uC` locally-presentable universe forces a preorder by Freyd's theorem. The two
+small-object criteria have the same defect. The compilation evidence below is preserved, but
+this is **not an accepted solution of MC §5.1.3**. Restatement with `I.strictMap F` and
+`J.strictMap F` in universe `w` is required before use, and MC §6.1.3 is blocked meanwhile.
+
 # MC §5.1.3 and cleaned inserter adaptation — integrated review
 
 Integrated head: `96e01e121d6bd56d136dd72b24604d352b8621b9`, comprising the cleaned

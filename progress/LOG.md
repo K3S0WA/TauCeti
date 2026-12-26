@@ -8453,3 +8453,17 @@ checkpoint `c984344e865` and must repair the recorded cutoff reindexing mismatch
 exhaustion. Both must finish the actual pseudo-generating model structure and class computations;
 short/strict packaging alone is not success. Preflight: `checks/mc-4.2.3-p1c-r2/PREFLIGHT.md`.
 Refresh the safety bundle.
+
+## MC §5.1.3 acceptance superseded; strict-image repair queued — 2026-12-26T12:35:00Z
+
+Read `claude-notes` `6abcd908ccb` section E. The accepted `I.map F` formulation is nearly
+empty: its generators are isomorphism-closed proper classes in ordinary large categories, and
+`IsLocallyPresentable.{max w uC} C` for `C : Type uC` forces a preorder by Freyd's theorem.
+Both small-object criteria share the defect. QUEUE.md now returns MC §5.1.3 to **in progress**
+and both review records are marked **SUPERSEDED**, preserving compiler evidence without a
+statement-acceptance claim. The required repair uses `I.strictMap F` and `J.strictMap F` in
+universe `w`, `rlp_strictMap`, and `IsLocallyPresentable.{w} C`; the two artificial smallness
+helpers must be deleted. MC §6.1.3 was not started and remains blocked. RULES.md gains 43–52,
+including instantiation at ordinary large categories. The two requested review-fix branches
+still come before new proof work; MC §4.2.3 `smy4cckvx` continues. Section E also asks to make
+the stronger path-object auxiliary public; schedule that API repair with the strict-image fix.
