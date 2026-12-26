@@ -8752,3 +8752,23 @@ that their exact heads were already on the public fork and that no build was act
 refs and commits remain. This restored about 21 GiB free. No unpublished source or receipt was
 removed. No full verifier, full-library build, external CI, push, PR, issue or comment is claimed.
 Refresh the bundle, then launch AL §3.2.2 from the integrated head.
+
+
+## AL §3.2.2 launched — 2026-12-26T20:18:00Z
+
+The AL §3.2.1 acceptance records were committed as `4cf60dbfb6f…`. The pre-launch AL §3.2.2
+specification is `checks/next-al-3.2.2/PREFLIGHT.md`, committed as `23dd41baa6c…`. It uses the
+integrated AL §3.2.1 head `8dafcc8b55e1…` and the canonical strict/categorical pullback APIs;
+full faithfulness needs no isofibration premise, while essential surjectivity uses the supplied
+isomorphism lift. The roadmap two-inclusion example supplies Q3.
+
+Started `smy4v2qsm`: two Kimi members at maximum reasoning, **400 steps and 720 minutes**. m1 owns
+comparison/full-faithfulness in `verify-al-isofibrations` on `al/strict-pseudopullback-fully-faithful`;
+m2 owns essential-surjectivity/equivalence in `verify-pointed-isofibrations` on
+`al/strict-pseudopullback-ess-surj`. The coordinator will integrate exactly one comparison
+definition and one equivalence API, then rerun the combined gate. No stacked PR or other public
+action is authorized.
+
+The launch bundle passed with **32 refs**, **20 prerequisites**, size **7,359,804 bytes**, SHA-256
+`ba5a268bb94e903bd15b2ec486e961510d3daea7c68c871c47426a917ac003a0`. Verification:
+`checks/next-al-3.2.2/backup-launch.log`. MC §4.2.3 and excluded work remain stopped.
