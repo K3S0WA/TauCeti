@@ -5,6 +5,7 @@ Authors: The Tau Ceti contributors
 -/
 module
 
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
 public import TauCeti.CategoryTheory.FiberedCategory.Isofibration
 
 /-!
@@ -36,6 +37,10 @@ The category of composable pairs of loose arrows of an internal pseudo double ca
   `H : X ⥤ A` and `K : X ⥤ C` with `H ⋙ F = K ⋙ G`. It is the unique functor with projections `H`
   and `K` (`StrictCategoricalPullback.lift_comp_π₁`, `StrictCategoricalPullback.lift_comp_π₂`,
   `StrictCategoricalPullback.functor_ext`).
+* `TauCeti.StrictCategoricalPullback.toCategoricalPullback`: the canonical comparison to the
+  categorical pullback, which is fully faithful and is an equivalence along an isofibration.
+* `TauCeti.StrictCategoricalPullback.categoricalPullbackEquivalence`: the equivalence between
+  strict and categorical pullbacks along an isofibration.
 -/
 
 public section
@@ -43,6 +48,7 @@ public section
 namespace TauCeti
 
 open CategoryTheory
+open CategoryTheory.Limits
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -199,6 +205,95 @@ theorem functor_ext {S T : X ⥤ StrictCategoricalPullback F G}
       (by simpa [π₂] using Functor.congr_hom h₂ f)
 
 end lift
+
+/-! ### Comparison with the categorical pullback -/
+
+/-- The canonical functor from the strict pullback to the categorical pullback, sending a strict
+object equality to its corresponding equality isomorphism. -/
+@[expose]
+def toCategoricalPullback (F : A ⥤ B) (G : C ⥤ B) :
+    StrictCategoricalPullback F G ⥤ CategoricalPullback F G where
+  obj X := ⟨X.fst, X.snd, eqToIso X.eq⟩
+  map f := ⟨f.fst, f.snd, f.eq⟩
+  map_id _ := CategoricalPullback.hom_ext rfl rfl
+  map_comp _ _ := CategoricalPullback.hom_ext rfl rfl
+
+/-- The first component of an object in the image of `toCategoricalPullback`. -/
+@[simp]
+theorem toCategoricalPullback_obj_fst (X : StrictCategoricalPullback F G) :
+    ((toCategoricalPullback F G).obj X).fst = X.fst := rfl
+
+/-- The second component of an object in the image of `toCategoricalPullback`. -/
+@[simp]
+theorem toCategoricalPullback_obj_snd (X : StrictCategoricalPullback F G) :
+    ((toCategoricalPullback F G).obj X).snd = X.snd := rfl
+
+/-- The structure isomorphism of an object in the image of `toCategoricalPullback`. -/
+@[simp]
+theorem toCategoricalPullback_obj_iso (X : StrictCategoricalPullback F G) :
+    ((toCategoricalPullback F G).obj X).iso = eqToIso X.eq := rfl
+
+/-- The first component of a morphism in the image of `toCategoricalPullback`. -/
+@[simp]
+theorem toCategoricalPullback_map_fst {X Y : StrictCategoricalPullback F G} (f : X ⟶ Y) :
+    ((toCategoricalPullback F G).map f).fst = f.fst := rfl
+
+/-- The second component of a morphism in the image of `toCategoricalPullback`. -/
+@[simp]
+theorem toCategoricalPullback_map_snd {X Y : StrictCategoricalPullback F G} (f : X ⟶ Y) :
+    ((toCategoricalPullback F G).map f).snd = f.snd := rfl
+
+/-- The comparison to the categorical pullback commutes with the first projections. -/
+@[simp]
+theorem toCategoricalPullback_comp_π₁ (F : A ⥤ B) (G : C ⥤ B) :
+    toCategoricalPullback F G ⋙ CategoricalPullback.π₁ F G = π₁ F G := rfl
+
+/-- The comparison to the categorical pullback commutes with the second projections. -/
+@[simp]
+theorem toCategoricalPullback_comp_π₂ (F : A ⥤ B) (G : C ⥤ B) :
+    toCategoricalPullback F G ⋙ CategoricalPullback.π₂ F G = π₂ F G := rfl
+
+instance full_toCategoricalPullback (F : A ⥤ B) (G : C ⥤ B) :
+    (toCategoricalPullback F G).Full where
+  map_surjective {_ _} f :=
+    ⟨⟨f.fst, f.snd, f.w⟩, CategoricalPullback.hom_ext rfl rfl⟩
+
+instance faithful_toCategoricalPullback (F : A ⥤ B) (G : C ⥤ B) :
+    (toCategoricalPullback F G).Faithful where
+  map_injective {_ _} _ _ h := hom_ext
+    (congrArg CategoricalPullback.Hom.fst h) (congrArg CategoricalPullback.Hom.snd h)
+
+/-- The comparison to the categorical pullback along an isofibration is essentially surjective. -/
+instance essSurj_toCategoricalPullback (F : A ⥤ B) (P : C ⥤ B) [P.IsIsofibration] :
+    (toCategoricalPullback F P).EssSurj where
+  mem_essImage Y := by
+    obtain ⟨c, φ, hφ⟩ := Functor.IsIsofibration.exists_iso_lift P
+      (R := F.obj Y.fst) rfl Y.iso
+    let _ := hφ
+    have hc : P.obj c = F.obj Y.fst := IsHomLift.domain_eq P Y.iso.hom φ.hom
+    have hmap : P.map φ.hom = eqToHom hc ≫ Y.iso.hom := by
+      simpa using IsHomLift.fac' P Y.iso.hom φ.hom
+    let X : StrictCategoricalPullback F P := ⟨Y.fst, c, hc.symm⟩
+    refine ⟨X, ⟨CategoricalPullback.mkIso (Iso.refl Y.fst) φ ?_⟩⟩
+    dsimp [X, toCategoricalPullback]
+    rw [hmap]
+    simp
+
+/-- The comparison to the categorical pullback along an isofibration is an equivalence. -/
+instance isEquivalence_toCategoricalPullback (F : A ⥤ B) (P : C ⥤ B) [P.IsIsofibration] :
+    (toCategoricalPullback F P).IsEquivalence where
+
+/-- The strict and categorical pullbacks along an isofibration are equivalent. -/
+-- The body is exposed: the forward-functor equation depends on it.
+@[expose]
+noncomputable def categoricalPullbackEquivalence (F : A ⥤ B) (P : C ⥤ B) [P.IsIsofibration] :
+    StrictCategoricalPullback F P ≌ CategoricalPullback F P :=
+  (toCategoricalPullback F P).asEquivalence
+
+/-- The forward functor of `categoricalPullbackEquivalence` is the canonical comparison. -/
+@[simp]
+theorem categoricalPullbackEquivalence_functor (F : A ⥤ B) (P : C ⥤ B) [P.IsIsofibration] :
+    (categoricalPullbackEquivalence F P).functor = toCategoricalPullback F P := rfl
 
 /-- The first projection from a strict pullback is an isofibration when the second functor is. -/
 instance isIsofibration_π₁ (F : A ⥤ B) (G : C ⥤ B) [G.IsIsofibration] :
