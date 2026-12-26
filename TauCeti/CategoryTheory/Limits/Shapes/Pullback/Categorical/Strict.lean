@@ -6,6 +6,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.FiberedCategory.Isofibration
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
 
 /-!
 # The strict pullback of categories
@@ -32,17 +33,24 @@ The category of composable pairs of loose arrows of an internal pseudo double ca
   the nose.
 * `TauCeti.StrictCategoricalPullback.isIsofibration_π₁`: the first projection is an
   isofibration when the second functor is an isofibration.
+* `TauCeti.StrictCategoricalPullback.toCategoricalPullback`: the fully faithful comparison
+  to the categorical pullback, using the equality of a strict object as an isomorphism.
 * `TauCeti.StrictCategoricalPullback.lift`: the functor to the strict pullback induced by functors
   `H : X ⥤ A` and `K : X ⥤ C` with `H ⋙ F = K ⋙ G`. It is the unique functor with projections `H`
   and `K` (`StrictCategoricalPullback.lift_comp_π₁`, `StrictCategoricalPullback.lift_comp_π₂`,
   `StrictCategoricalPullback.functor_ext`).
+
+## References
+
+* A. Joyal and R. Street, *Pullbacks equivalent to pseudopullbacks*, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques **34** (1993), no. 2, 153–156, Theorem 1.
 -/
 
 public section
 
 namespace TauCeti
 
-open CategoryTheory
+open CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -162,6 +170,67 @@ theorem π₁_comp_eq_π₂_comp :
     π₁ F G ⋙ F = π₂ F G ⋙ G :=
   CategoryTheory.Functor.ext (fun X => X.eq) fun _ Y φ =>
     ((comp_eqToHom_iff Y.eq _ _).mp φ.eq).trans (Category.assoc _ _ _)
+
+/-- The canonical functor from the strict pullback to the categorical pullback, sending an
+object to its two components and the isomorphism determined by its equality. -/
+-- The body is exposed: the component equations depend on the actions on objects and morphisms.
+@[expose]
+def toCategoricalPullback (F : A ⥤ B) (P : C ⥤ B) :
+    StrictCategoricalPullback F P ⥤ CategoricalPullback F P where
+  obj X := ⟨X.fst, X.snd, eqToIso X.eq⟩
+  map φ := ⟨φ.fst, φ.snd, φ.eq⟩
+
+/-- The first component of an object in the image of the canonical comparison. -/
+@[simp]
+theorem toCategoricalPullback_obj_fst (F : A ⥤ B) (P : C ⥤ B)
+    (X : StrictCategoricalPullback F P) :
+    ((toCategoricalPullback F P).obj X).fst = X.fst := (rfl)
+
+/-- The second component of an object in the image of the canonical comparison. -/
+@[simp]
+theorem toCategoricalPullback_obj_snd (F : A ⥤ B) (P : C ⥤ B)
+    (X : StrictCategoricalPullback F P) :
+    ((toCategoricalPullback F P).obj X).snd = X.snd := (rfl)
+
+/-- The structure isomorphism in the image of a strict object is determined by its equality. -/
+@[simp]
+theorem toCategoricalPullback_obj_iso (F : A ⥤ B) (P : C ⥤ B)
+    (X : StrictCategoricalPullback F P) :
+    ((toCategoricalPullback F P).obj X).iso = eqToIso X.eq := (rfl)
+
+/-- The first component of a morphism in the image of the canonical comparison. -/
+@[simp]
+theorem toCategoricalPullback_map_fst (F : A ⥤ B) (P : C ⥤ B)
+    {X Y : StrictCategoricalPullback F P} (φ : X ⟶ Y) :
+    ((toCategoricalPullback F P).map φ).fst = φ.fst := (rfl)
+
+/-- The second component of a morphism in the image of the canonical comparison. -/
+@[simp]
+theorem toCategoricalPullback_map_snd (F : A ⥤ B) (P : C ⥤ B)
+    {X Y : StrictCategoricalPullback F P} (φ : X ⟶ Y) :
+    ((toCategoricalPullback F P).map φ).snd = φ.snd := (rfl)
+
+/-- The canonical comparison commutes with the first projections. -/
+@[simp]
+theorem toCategoricalPullback_comp_π₁ (F : A ⥤ B) (P : C ⥤ B) :
+    toCategoricalPullback F P ⋙ CategoricalPullback.π₁ F P = π₁ F P := (rfl)
+
+/-- The canonical comparison commutes with the second projections. -/
+@[simp]
+theorem toCategoricalPullback_comp_π₂ (F : A ⥤ B) (P : C ⥤ B) :
+    toCategoricalPullback F P ⋙ CategoricalPullback.π₂ F P = π₂ F P := (rfl)
+
+/-- The canonical comparison from a strict pullback to a categorical pullback is full. -/
+instance full_toCategoricalPullback (F : A ⥤ B) (P : C ⥤ B) :
+    (toCategoricalPullback F P).Full where
+  map_surjective f := ⟨⟨f.fst, f.snd, f.w⟩, rfl⟩
+
+/-- The canonical comparison from a strict pullback to a categorical pullback is faithful. -/
+instance faithful_toCategoricalPullback (F : A ⥤ B) (P : C ⥤ B) :
+    (toCategoricalPullback F P).Faithful where
+  map_injective h := hom_ext
+    (congrArg CategoricalPullback.Hom.fst h)
+    (congrArg CategoricalPullback.Hom.snd h)
 
 /-! ### The universal property -/
 
