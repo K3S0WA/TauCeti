@@ -8513,3 +8513,13 @@ four-module --wfail build**, all four replays, three consumers with eight standa
 axiom reports, native **220/0**, exact-base lint (**220 declarations/13 linters/no findings**) and
 actual long lines. Recorded in SUBMISSIONS and `checks/sub-projective-spans-r1/`. Refresh the
 bundle, then reopen MC §5.1.3 with strict images; MC §6.1.3 stays blocked until that is done.
+
+## Strict-image MC §5.1.3 repair launched — 2026-12-26T14:00:00Z
+
+Started corrected `smy4hj9mf`: two selected Kimi members, maximum reasoning, **400 steps each and
+720 minutes**. Direction A repairs the criterion-first proof at `a39d0d24381`; B salvages the
+recognition route at `40d1a4dce47`. All generators and small-object premises use strictMap in
+universe `w`, with no artificial Arrow-smallness helpers or map-based alternative criteria. The
+original refs remain unchanged. An initial accidental default-size `smy4hiir2` was stopped
+immediately with no accepted work. Preflight: `checks/mc-5.1.3-strict/PREFLIGHT.md`. MC §6.1.3
+stays blocked. Review-fix branches and refreshed bundle are complete; MC §4.2.3 continues.
