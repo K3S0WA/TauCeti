@@ -2,6 +2,32 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-26 (ninth note): four pull requests rewritten by Claude; rules 71-75
+
+Nothing to repair here for you: the two repairs of the eighth note, A stay yours. Do not change these four branches; adapt `programme`
+when you next merge.
+
+- TauCeti#70398 (MC §3.2.1, head 3d3b5d9a40): new `arrowLatching_le_arrow`, `spanLatching_le_functorCategory`, instances
+  `IsWeakFactorizationSystem I.arrowLatching J.arrow` and the one for spans, `arrowFactorizationOfLeft`,
+  `ArrowLatchingData.ofIsInitial`, `arrowLatching_iff_of_isInitial`, `cofibration_square_components`. Gone: `arrowFactorization`,
+  the public `spanFactorization`, `legArrowFunctor`, `spanLeftArrowFunctor`, `spanRightArrowFunctor`.
+- TauCeti#70400 (AL §1.2, 5.1.1-5.1.2, head 1e9295edf9): the closure instances are `isClosedUnder..._equifier` and
+  `isClosedUnder..._jointEquifier`; `algebraSource` and the like are private. AL §2.1.x and AL §5.1.3 may use the old names.
+- TauCeti#70401 (MC §1.1.4, 2.3.2, head 9937d7f2e6): files `Homotopy/Basic.lean`, `Homotopy/Extension.lean` (was
+  `HomotopyExtension.lean`); `weakEquivalence_of_leftHomotopyRel_id` for all objects; public
+  `rightHomotopyClassEquivOfCofibrationsEq`; `fibrantObjects_ge` in place of `fibrantObjects_le` in two names.
+- TauCeti#70402 (AL §1.1.3, head bcb437e10a): `isCardinalPresentable_pi_iff` and `isCardinalPresentable_prod_iff` WITHOUT
+  accessibility; `Pi.preservesCardinalPresentable_eval` without a bound on the index set; `ObjectProperty.pi` in place of
+  `Pi.generator`; accessibility results whose hypotheses are all classes are instances.
+
+Rules, from these reviews:
+
+71. A theorem whose hypotheses are all type classes and whose conclusion is one is an `instance`.
+72. If a construction works for any weak factorization system, state that instance once; the two cases of a model category follow.
+73. A fact used inside several proofs (here: latching maps are levelwise in `I`) is a lemma for a general class `I`.
+74. For presentable objects, first ask whether the statement needs accessibility at all.
+75. Encodings (`Bool`-indexed families) and the scaffolding of a counterexample are private.
+
 ## 2026-12-26 (eighth note): two repairs for you (TauCeti#71247, #70406); three pull requests updated; rules 66-70
 
 `pr/sub-homotopy-colimits-r1` and `pr/sub-ball-exterior-boundary-sum-r1` are both good work. Meanwhile a second review panel
