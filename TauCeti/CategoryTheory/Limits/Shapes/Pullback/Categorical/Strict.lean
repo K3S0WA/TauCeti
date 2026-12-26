@@ -186,31 +186,31 @@ def toCategoricalPullback (F : A ⥤ B) (P : C ⥤ B) :
 
 /-- The first component of an object in the image of the canonical comparison. -/
 @[simp]
-theorem toCategoricalPullback_obj_fst
+theorem toCategoricalPullback_obj_fst (F : A ⥤ B) (P : C ⥤ B)
     (X : StrictCategoricalPullback F P) :
     ((toCategoricalPullback F P).obj X).fst = X.fst := (rfl)
 
 /-- The second component of an object in the image of the canonical comparison. -/
 @[simp]
-theorem toCategoricalPullback_obj_snd
+theorem toCategoricalPullback_obj_snd (F : A ⥤ B) (P : C ⥤ B)
     (X : StrictCategoricalPullback F P) :
     ((toCategoricalPullback F P).obj X).snd = X.snd := (rfl)
 
 /-- The structure isomorphism in the image of a strict object is determined by its equality. -/
 @[simp]
-theorem toCategoricalPullback_obj_iso
+theorem toCategoricalPullback_obj_iso (F : A ⥤ B) (P : C ⥤ B)
     (X : StrictCategoricalPullback F P) :
     ((toCategoricalPullback F P).obj X).iso = eqToIso X.eq := (rfl)
 
 /-- The first component of a morphism in the image of the canonical comparison. -/
 @[simp]
-theorem toCategoricalPullback_map_fst
+theorem toCategoricalPullback_map_fst (F : A ⥤ B) (P : C ⥤ B)
     {X Y : StrictCategoricalPullback F P} (φ : X ⟶ Y) :
     ((toCategoricalPullback F P).map φ).fst = φ.fst := (rfl)
 
 /-- The second component of a morphism in the image of the canonical comparison. -/
 @[simp]
-theorem toCategoricalPullback_map_snd
+theorem toCategoricalPullback_map_snd (F : A ⥤ B) (P : C ⥤ B)
     {X Y : StrictCategoricalPullback F P} (φ : X ⟶ Y) :
     ((toCategoricalPullback F P).map φ).snd = φ.snd := (rfl)
 
