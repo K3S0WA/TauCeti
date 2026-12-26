@@ -35,12 +35,17 @@ noncomputable def totalAttachment (j : J) (hj : ¬IsMax j) :
     Attachment (I := I) (total (h := h)).toOriginal (homOfLE (Order.le_succ j)) :=
   (total (h := h)).attachment j hj (Set.mem_univ _)
 
+/-- The stage objects of the total selected-cell diagram. -/
+@[simp] lemma total_F_obj (h : (pushouts I).TransfiniteCompositionOfShape J f) (j : J) :
+    (total (h := h)).F.obj j = h.F.obj j := rfl
+
 /-- Strict selected-cell attachment data using the total generator endpoints. -/
 structure StrictData (d : SubcellDiagram h) where
   /-- The bottom comparison is an isomorphism. -/
   bottom : IsIso (d.toOriginal.app ⊥)
   /-- The attaching map of each selected cell. -/
-  attaching : ∀ j (_hj : ¬IsMax j), j ∈ d.cells → ((totalAttachment (h := h) j _hj).A ⟶ d.F.obj j)
+  attaching : ∀ j (_hj : ¬IsMax j), j ∈ d.cells →
+    ((totalAttachment (h := h) j _hj).A ⟶ d.F.obj j)
   /-- The generator inclusion of each selected cell. -/
   inclusion : ∀ j (_hj : ¬IsMax j), j ∈ d.cells →
     ((totalAttachment (h := h) j _hj).B ⟶ d.F.obj (Order.succ j))
@@ -62,7 +67,8 @@ variable {d : SubcellDiagram h} (sd : StrictData d)
 
 /-- The original square of strict attachment data. -/
 lemma original {j : J} (hj : ¬IsMax j) (hc : j ∈ d.cells) :
-    IsPushout (sd.attaching j hj hc ≫ d.toOriginal.app j) (totalAttachment (h := h) j hj).generator
+    IsPushout (sd.attaching j hj hc ≫ d.toOriginal.app j)
+      (totalAttachment (h := h) j hj).generator
       (h.F.map (homOfLE (Order.le_succ j)))
       (sd.inclusion j hj hc ≫ d.toOriginal.app (Order.succ j)) := by
   rw [sd.overAttaching, sd.overInclusion]
@@ -82,6 +88,45 @@ noncomputable def attachment {j : J} (hj : ¬IsMax j) (hc : j ∈ d.cells) :
   original := sd.original hj hc
 
 end StrictData
+
+/-- A chosen generator at every nonmaximal cell of a presentation. -/
+abbrev GeneratorFamily (h : (pushouts I).TransfiniteCompositionOfShape J f) :=
+  ∀ (j : J) (_ : ¬IsMax j),
+    Attachment (I := I) (total (h := h)).toOriginal (homOfLE (Order.le_succ j))
+
+/-- Strict attachment data relative to an explicitly chosen generator family. -/
+structure StrictDataUsing {h : (pushouts I).TransfiniteCompositionOfShape J f}
+    (G : GeneratorFamily h) (d : SubcellDiagram h) where
+  /-- The bottom comparison is an isomorphism. -/
+  bottom : IsIso (d.toOriginal.app ⊥)
+  /-- The attaching map of each selected cell. -/
+  attaching : ∀ j (hj : ¬IsMax j), j ∈ d.cells → ((G j hj).A ⟶ d.F.obj j)
+  /-- The generator inclusion of each selected cell. -/
+  inclusion : ∀ j (hj : ¬IsMax j), j ∈ d.cells → ((G j hj).B ⟶ d.F.obj (Order.succ j))
+  /-- Each selected cell is a pushout. -/
+  sub : ∀ j (hj : ¬IsMax j) (hc : j ∈ d.cells),
+    IsPushout (attaching j hj hc) (G j hj).generator
+      (d.F.map (homOfLE (Order.le_succ j))) (inclusion j hj hc)
+  /-- The attaching maps lie over the total presentation. -/
+  overAttaching : ∀ j (hj : ¬IsMax j) (hc : j ∈ d.cells),
+    attaching j hj hc ≫ d.toOriginal.app j = (G j hj).attaching
+  /-- The generator inclusions lie over the total presentation. -/
+  overInclusion : ∀ j (hj : ¬IsMax j) (hc : j ∈ d.cells),
+    inclusion j hj hc ≫ d.toOriginal.app (Order.succ j) = (G j hj).inclusion
+
+/-- A selected-cell diagram with strict data relative to a chosen generator family. -/
+structure StrictObjectUsing {h : (pushouts I).TransfiniteCompositionOfShape J f}
+    (G : GeneratorFamily h) where
+  /-- The underlying selected-cell diagram. -/
+  toSubcell : SubcellDiagram h
+  /-- The strict attachment data. -/
+  data : StrictDataUsing G toSubcell
+
+/-- The generators of a cutoff are the ambient generators, reindexed once. -/
+noncomputable def cutoffGeneratorFamily (j : J) : GeneratorFamily (h.iic j) :=
+  fun k hk => (totalAttachment (h := h) k.val (not_isMax_of_cutoff hk)).reindex
+    (Set.initialSegIic j).monotone.functor (homOfLE (Order.le_succ k)) rfl
+      (Set.Iic.coe_succ_of_not_isMax hk).symm
 
 /-- A selected-cell diagram with strict attachment data. -/
 structure StrictObject (h : (pushouts I).TransfiniteCompositionOfShape J f) where
@@ -118,6 +163,62 @@ noncomputable def empty : StrictObject h where
       sub j _ hc := hc.elim
       overAttaching j _ hc := hc.elim
       overInclusion j _ hc := hc.elim }
+
+/-- Transport one strict attachment to a cutoff. -/
+noncomputable def cutoffStrictAttachment (d : StrictObject h) (j : J) (k : Set.Iic j)
+    (hk : ¬IsMax k) (hc : k.val ∈ d.toSubcell.cells) :
+    Attachment (I := I)
+      (Functor.whiskerLeft (Set.initialSegIic j).monotone.functor d.toSubcell.toOriginal)
+      (homOfLE (Order.le_succ k)) :=
+  (d.data.attachment (not_isMax_of_cutoff hk) hc).reindex
+    (Set.initialSegIic j).monotone.functor (homOfLE (Order.le_succ k)) rfl
+      (Set.Iic.coe_succ_of_not_isMax hk).symm
+
+/-- Strict data restricts to a cutoff relative to the reindexed ambient generator family. -/
+noncomputable def cutoffDataUsing (d : StrictObject h) (j : J) :
+    StrictDataUsing (cutoffGeneratorFamily (h := h) j) (d.toSubcell.cutoff j) where
+  bottom := d.data.bottom
+  attaching k hk hc := by
+    simpa only [cutoffStrictAttachment, cutoffGeneratorFamily, Attachment.reindex,
+      StrictData.attachment, SubcellDiagram.cutoff] using
+        (d.cutoffStrictAttachment j k hk hc).attaching
+  inclusion k hk hc := by
+    simpa only [cutoffStrictAttachment, cutoffGeneratorFamily, Attachment.reindex,
+      StrictData.attachment, SubcellDiagram.cutoff] using
+        (d.cutoffStrictAttachment j k hk hc).inclusion
+  sub k hk hc := by
+    simpa only [cutoffStrictAttachment, cutoffGeneratorFamily, id_eq,
+      Attachment.reindex, StrictData.attachment, SubcellDiagram.cutoff] using
+        (d.cutoffStrictAttachment j k hk hc).sub
+  overAttaching k hk hc := by
+    simpa [cutoffStrictAttachment, cutoffGeneratorFamily, StrictData.attachment,
+      Attachment.reindex_attaching, Attachment.reindex, id_eq,
+      CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.iic,
+      CategoryTheory.TransfiniteCompositionOfShape.iic] using
+        d.data.overAttaching k.val (not_isMax_of_cutoff hk) hc
+  overInclusion k hk hc := by
+    have hc' : k.val ∈ d.toSubcell.cells := hc
+    rw [show hc = hc' from Subsingleton.elim _ _]
+    simp only [cutoffStrictAttachment, cutoffGeneratorFamily, _root_.id,
+      Attachment.reindex_inclusion, Attachment.reindex_B,
+      StrictData.attachment, cutoff_toOriginal_app, cutoff_obj,
+      CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.iic,
+      CategoryTheory.TransfiniteCompositionOfShape.iic, total_F_obj]
+    let w : Order.succ k.val = (Order.succ k).val :=
+      (Set.Iic.coe_succ_of_not_isMax hk).symm
+    change (d.data.inclusion k.val (not_isMax_of_cutoff hk) hc' ≫
+        eqToHom (congrArg d.toSubcell.F.obj w)) ≫
+        d.toSubcell.toOriginal.app (Order.succ k).val =
+      (totalAttachment (h := h) k.val (not_isMax_of_cutoff hk)).inclusion ≫
+        eqToHom (congrArg h.F.obj w)
+    rw [Category.assoc, ← eqToHom_naturality, ← Category.assoc, d.data.overInclusion]
+    all_goals first | rfl | exact w
+
+/-- The coherent strict cutoff of a strict selected-cell object. -/
+noncomputable def cutoff (d : StrictObject h) (j : J) :
+    StrictObjectUsing (cutoffGeneratorFamily (h := h) j) where
+  toSubcell := d.toSubcell.cutoff j
+  data := d.cutoffDataUsing j
 
 end StrictObject
 

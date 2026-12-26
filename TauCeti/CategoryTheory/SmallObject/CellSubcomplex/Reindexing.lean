@@ -57,24 +57,60 @@ variable {F G : L ⥤ C} {τ : F ⟶ G} {j j' : L} {φ : j ⟶ j'}
 
 /-- Reindex an attachment along a functor, transporting both pushout squares and both attaching
 maps in one operation. The endpoint equalities are eliminated before thinness identifies the
-index arrows. -/
+index arrows. The generator endpoints stay definitionally unchanged; transports occur only in
+the fields which mention the index objects. -/
 @[expose]
 def reindex (E : K ⥤ L) (a : Attachment (I := I) τ φ) {k k' : K} (ψ : k ⟶ k')
     (hj : j = E.obj k) (hj' : j' = E.obj k') :
-    Attachment (I := I) (Functor.whiskerLeft E τ) ψ := by
+    Attachment (I := I) (Functor.whiskerLeft E τ) ψ where
+  A := a.A
+  B := a.B
+  generator := a.generator
+  attaching := by
+    subst j
+    exact a.attaching
+  inclusion := by
+    subst j'
+    exact a.inclusion
+  generator_mem := a.generator_mem
+  sub := by
+    subst j
+    subst j'
+    have e : φ = E.map ψ := Subsingleton.elim _ _
+    subst φ
+    exact a.sub
+  original := by
+    subst j
+    subst j'
+    have e : φ = E.map ψ := Subsingleton.elim _ _
+    subst φ
+    exact a.original
+
+/-- Reindexing does not change the generator's source. -/
+@[simp] lemma reindex_A (a : Attachment (I := I) τ φ) (E : K ⥤ L)
+    {k k' : K} (ψ : k ⟶ k') (hj : j = E.obj k) (hj' : j' = E.obj k') :
+    (a.reindex E ψ hj hj').A = a.A := rfl
+
+/-- Reindexing does not change the generator's target. -/
+@[simp] lemma reindex_B (a : Attachment (I := I) τ φ) (E : K ⥤ L)
+    {k k' : K} (ψ : k ⟶ k') (hj : j = E.obj k) (hj' : j' = E.obj k') :
+    (a.reindex E ψ hj hj').B = a.B := rfl
+
+/-- The attaching map after reindexing, with its endpoint transport made explicit. -/
+lemma reindex_attaching (a : Attachment (I := I) τ φ) (E : K ⥤ L)
+    {k k' : K} (ψ : k ⟶ k') (hj : j = E.obj k) (hj' : j' = E.obj k') :
+    (a.reindex E ψ hj hj').attaching =
+      a.attaching ≫ eqToHom (congrArg F.obj hj) := by
   subst j
+  simp [reindex]
+
+/-- The generator inclusion after reindexing, with its endpoint transport made explicit. -/
+lemma reindex_inclusion (a : Attachment (I := I) τ φ) (E : K ⥤ L)
+    {k k' : K} (ψ : k ⟶ k') (hj : j = E.obj k) (hj' : j' = E.obj k') :
+    (a.reindex E ψ hj hj').inclusion =
+      a.inclusion ≫ eqToHom (congrArg F.obj hj') := by
   subst j'
-  have e : φ = E.map ψ := Subsingleton.elim _ _
-  subst φ
-  exact
-    { A := a.A
-      B := a.B
-      generator := a.generator
-      attaching := a.attaching
-      inclusion := a.inclusion
-      generator_mem := a.generator_mem
-      sub := a.sub
-      original := a.original }
+  simp [reindex]
 
 /-- Transport an isomorphism transition along the same endpoint equalities used by `reindex`. -/
 lemma isIso_reindex (E : K ⥤ L) [IsIso (F.map φ)] {k k' : K} (ψ : k ⟶ k')
