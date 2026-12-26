@@ -2,6 +2,62 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-26 (eighth note): two repairs for you (TauCeti#71247, #70406); three pull requests updated; rules 66-70
+
+`pr/sub-homotopy-colimits-r1` and `pr/sub-ball-exterior-boundary-sum-r1` are both good work. Meanwhile a second review panel
+has looked at the old heads and found more, so the first was reworked by Claude and the second needs one more step.
+
+### A. Repairs for you, next to AL §3.2.1 (same rules as in the fifth note, A: new branch, newest upstream main merged in, build,
+lint, axioms, Q1-Q5, bundle)
+
+1. **`pr/sub-filtered-generation-r1`** (TauCeti#71247, from f17f4e9303). First review, 9 rubrics; all findings are right. Decisions:
+   - Scope: this pull request keeps only what MC §4.2.4 needs. Take out all of `Presentable/FilteredClosure.lean` and, in
+     `FilteredSubsetPresentation.lean`, everything from `ClosedSubset` on. Keep them on `programme`: they go with MC §4.2.3, the
+     place that uses them. That removes about half of the findings.
+   - Generality: `κ₁` in place of `ℵ₀` throughout `FilteredGeneration.lean`, with `[HasCardinalFilteredColimits C κ₁]` in place of
+     all small colimits, `P ≤ P₀.cardinalInd κ₁` for the generation, and `P` closed under `κ₁`-filtered colimits. If `IsAccessibleCategory C`
+     then needs `κ₁` sharply smaller than the chosen `κ`, take `κ` from `Cardinal.SharplyLT.exists_of_triple`, as now with `ℵ₀`.
+     Then check that the use in MC §4.2.4 (`LeftProperSmith`) still follows from the case `κ₁ = ℵ₀`.
+   - One public lemma `isCardinalPresentable_colimit`: the restricted colimit is `κ₂`-presentable if all stages are; use it in
+     `le_cardinalInd_inf_of_le_ind`. Delete `isAccessible_ι_of_isClosedUnderCardinalFilteredColimits_aleph0`.
+   - API: helpers of `isColimit` private, with Mathlib's names (`singleton`, `pair`, `le_pair`, `le_pair'`); no `@[expose]` on `map`,
+     `π`, `HasSmallFilteredGenerator`; `@[ext]` on `hom_ext`; `@[reassoc (attr := simp)]` on `w`; `hasSmallFilteredGenerator_iff`.
+   - Docstrings: "local κ₂-accessibility is enough" is false; what is needed is `κ₁`-filtered colimits. The docstring of
+     `le_cardinalInd_inf_of_le_ind` must say that the objects of `P₀` are `κ`-presentable.
+   - Credit Joël Riou's `Mathlib/CategoryTheory/Presentable/SharplyLT/Basic.lean` (namespace
+     `Cardinal.SharplyLT.IsCardinalFilteredAndHasCardinalLT`), from which the construction is adapted.
+   - Q3 theorem by theorem, with accessibility of `C`, filtered colimits in `C`, and closure of `P` for each theorem that has it.
+   For later, in the files kept for MC §4.2.3: `[IsCardinalFiltered J κ₁]` suffices where `κ₂` is assumed; `exists_closed_filtered_subset`
+   holds for any map `t`; the names there are to be changed as the review says; Simpson needs a full reference (arXiv:1001.4071).
+2. **`pr/sub-ball-exterior-boundary-sum-r2`** (TauCeti#70406, from your r1, 98307def92). Claude did NOT push r1, because of one more
+   finding, which is right: lines 65-400 are a second copy of the private chart lemmas of `Boundary/BicollarSide.lean` (`collarPiece`,
+   `collarChart`, their `spec`, `apply`, `symm_apply`, source and target lemmas), with the sphere and `sphereBicollar φ r` in place of `N`
+   and `b`. Make one version: the collar half of `BicollarSide.lean` does not use the charts of the ambient manifold, so state it
+   without them, make it importable, and use it here with `N := sphere 0 1`, `b := sphereBicollar φ r`, `C := ballExterior φ r`.
+   Also generalize `isLocalDiffeomorph_sphereBicollar` in `BallExterior.lean` to any target model and use it, and the openness
+   lemma there. Keep the edit of `BallExterior.lean` as small as possible: TauCeti#70405 (head 50a4fbd34c) edits that file too; check
+   with `git merge-tree` that the two merge without a conflict. This only shares what exists: no new collar or gluing result.
+
+### B. Pushed by Claude; do not change these branches, adapt `programme` when convenient
+
+- TauCeti#70397 (MC §3.1.1, head a856fde504, on top of your r1): files `Localization/Homotopy/Colimits.lean` and `DerivedColimits.lean`;
+  `constLocalizerMorphism`; `corepresentableBy`, `representableBy`; `homotopyColimitObjHomEquiv` and `homotopyLimitObjHomEquiv` are now
+  `uniqObjHomEquiv` and `uniqHomObjEquiv`; `isIso_map_precompose` is `isIso_map_of_precompose_eq_extend` and assumes `[IsIso (LJ.map τ)]`;
+  invariance also for maps that only become invertible (`..._iff_of_isIso`).
+- TauCeti#70403 (WFS §4.1.1, head f4f4790738): `llp_rlp_inverseImage_llp`, `rlp_llp_inverseImage_rlp` for any class `T`, and
+  `isWeakFactorizationSystem_inverseImage_llp`; the `..._inverseImage_of_wfs` lemmas are gone.
+- TauCeti#70404 (GT1.3.1.02, head 1d65e9a7f1): merged with main, where TauCeti#21525 has the comparison of critical points on the
+  interior. `mem_criticalPoints_interior_iff` is now `criticalPoints_comp_subtypeVal_interior` (an equality of sets),
+  `isManifoldNondegenerateCriticalPoint_interior_iff` is `isManifoldNondegenerateCriticalPoint_comp_subtypeVal_interior_iff`.
+
+### C. Rules 66-70, from these reviews
+
+66. A functor between localizations that is induced by a functor upstairs comes from a `LocalizerMorphism`.
+67. An object with a universal property on Hom sets gives a `CorepresentableBy` or `RepresentableBy`; uniqueness is `uniqueUpToIso`.
+68. Before proving a statement for a pair `(L, R)`, ask whether it holds for `T.llp` or `T.rlp` with any `T`; state that, derive the pair.
+69. A pull request contains only what the target named in it uses. Preparation for a later target goes with that target.
+70. Private lemmas are looked at too: a file that repeats another file's private lemmas in a special case is sent back.
+
 ## 2026-12-26 (seventh note): #70405 is done; two repairs pushed; rule 65
 
 - `pr/sub-inserter-accessible-r1` and `pr/sub-accessible-wfs-r1` are pushed to TauCeti#71118 and TauCeti#71090. Good work on both.
