@@ -1,0 +1,33 @@
+2026-12-26T08:44:11Z
+Clear rebuildable lint and native checkers before accessible-limits builds; recreate as needed.
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241702108  15364436      95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241283728  15782816      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-26T08:46:12Z
+Remove only rebuildable root importGraph/Batteries outputs after completed build attempt.
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241374692  15691852      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-26T08:46:44Z
+Remove rebuilt native checker to satisfy build-start margin; later axiom audits recreate it.
+2026-12-26T08:47:14Z
+Delete only abandoned P1c alternative build outputs; sources and refs retained.
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241320968  15745576      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-26T08:53:33Z
+Remove completed root checker/dependency outputs after native pass; shared worktree will run lint.
+596	.lake/packages/importGraph/.lake/build
+88	.lake/packages/batteries/.lake/build
+142	../.cache/tauceti/local-axioms
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241621636  15444908      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-26T08:53:45Z
+Remove rebuilt local-lint binary before integrated worktree build.
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241621644  15444900      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241347896  15718648      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-26T08:54:06Z
+Delete only ended P1c build outputs; helper sources and refs retained.
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+/dev/vda4        259180080 241285392  15781152      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

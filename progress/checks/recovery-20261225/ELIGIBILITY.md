@@ -17,9 +17,11 @@ not valid for the current upstream.
   import `ModelCategory/Quillen.lean`; reserved own prerequisites and files must land before their
   dependents can be submitted without stacking. No blanket zero-eligibility claim is made.
 - The eleven finished `pr/sub-*` refs remain unchanged, and off-limits rows remain off limits.
-- `Presentable/OrdinalChains.lean` remains an ineligible wrapper module. Its imports are being
-  removed from the accessible-limits files in favour of the Mathlib lemmas directly; AL §1.2.4 and
-  later become candidates only when those edits and their reserved prerequisites are complete.
+- `Presentable/OrdinalChains.lean` remains an ineligible wrapper module. Its imports have been
+  removed from all five accessible-limits consumers in favour of the Mathlib lemmas directly.
+  Integrated head `45bd855379635e85e6c66e78ed2323f981c9a550` passes build, scoped lint and
+  native LocalAxioms 207/0. AL §1.2.4 and later become candidates when their reserved
+  prerequisites are complete.
 
 The exact per-section waiting lines in `SUBMISSIONS.md` are historical except where superseded by
 this correction and the new submission entry.
