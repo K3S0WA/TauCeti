@@ -8799,3 +8799,26 @@ full-library build, external CI, push, PR, issue or comment is claimed.
 AL §5.1.3 is next: faithful/conservative instances for all six forgetful functors and creation of
 base limits/colimits, including pointed/copointed cases. AL §6.2.1 is ready after it. Refresh the
 safety bundle.
+
+
+## AL §5.1.3 launched — 2026-12-26T21:15:00Z
+
+The AL §3.2.2 acceptance was committed as `9fa02b99968…`, and its backup verified with **35 refs**,
+**21 prerequisites**, SHA-256 `ebcea749df7b566b17d33f196ff95aa24b53be42674fb56f410d014798fbf1c3`
+(size 7,379,698 bytes). Two original repair refs were added to the backup mappings before the
+successful refresh; see `checks/al-3.2.2-integrated/backup-refresh.log`.
+
+The standard four endofunctor/monad/comonad faithful/conservative and creation APIs were confirmed
+in the pinned source. The genuinely new work is the pointed/copointed faithful/conservative and
+underlying endofunctor creation APIs. Started `smy4x2azw`: two Kimi members at maximum reasoning,
+**400 steps and 720 minutes**. m1 owns `Endofunctor/Algebra/Limits.lean`, with underlying and
+pointed algebra creation of all base limits; m2 owns `Endofunctor/Coalgebra/Limits.lean`, with
+underlying and copointed coalgebra creation of all base colimits. No preservation premise or
+isofibration duplication is allowed. Consumers must also cover all six existing instances and
+real finite-limit/colimit witnesses.
+
+Launch preflight: `checks/next-al-5.1.3/PREFLIGHT.md`; branches were committed in programme
+`b9e6d53ef5f…`. Launch backup passed with **37 refs**, **21 prerequisites**, size **7,382,587
+bytes**, SHA-256 `6fc8c87454ce4b9fa6bf4cbede736d5b2779730da6a10e06da72ef9884065d7b`.
+AL §6.2.1 follows after independent verification and integration. MC §4.2.3 and excluded work
+remain stopped.
