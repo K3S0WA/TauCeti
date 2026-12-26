@@ -939,3 +939,32 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
 - **Verification status:** the requested new branch passed the complete three-check gate on the
   exact committed head. No full verifier, external CI, push, PR, issue or comment was made by this
   coordinator. Claude pushes it to TauCeti#71090. The safety bundle was refreshed after the result.
+
+
+### `pr/sub-inserter-accessible-r1` — exact-head review repair 2026-12-26
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; AccessibleLimits §2.1.3, §2.1.4 and the
+  inserter part of §6.1.1, repairing TauCeti#71118.
+- **Upstream base:** `c7483bbfab1e53caab482e0efec3939a7ed90ee5`.
+- **Exact head:** `bfba93d627e628beb1f5ab13a2b49a46fa9c3366`.
+- **Files / added lines:** `TauCeti/CategoryTheory/Inserter/Accessible/Basic.lean` (316),
+  `TauCeti/CategoryTheory/Inserter/Accessible/Limits.lean` (205),
+  `TauCeti/CategoryTheory/Inserter/Small.lean` (54), and
+  `TauCeti/CategoryTheory/Presentable/Dense.lean` (60); **635 total** relative to the exact
+  upstream base, where these four paths do not exist.
+- **Description.** Repairs the inserter accessibility API and proof organization. The modules move
+  under `Inserter/Accessible/`, generic smallness facts and common-stage construction have canonical
+  homes, empty-family finality and coequalization use the general APIs, and the unconditional
+  accessibility results are instances. Predicate-first renames, documentation, attribution and Q3
+  dispositions are included. The original submission commit `bb61ae844dba…` is preserved unchanged
+  as an ancestor.
+- **Three checks on exact head:** changed-module warning-fatal build **2,638 jobs**; exact-base lint
+  **38 declarations/13 environment linters/no findings**; native LocalAxioms **38 declarations/zero
+  violations**. All four exact-source replays, the ordinary-import consumer and nine standard-only
+  principal axiom reports pass. Actual long lines pass and declaration spans are at most **49**.
+  [Coordinator review](checks/sub-inserter-accessible-r1/REVIEW.md);
+  [Q1–Q5](checks/sub-inserter-accessible-r1/QUALITY.md).
+- **Verification status:** the requested new branch passed the complete three-check gate on the
+  exact committed head after correcting the prior Q5 span violation. No full verifier, full-library
+  build, external CI, push, PR, issue or comment was made by this coordinator. Claude pushes it to
+  TauCeti#71118. The safety bundle was refreshed after the result.

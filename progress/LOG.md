@@ -8619,3 +8619,24 @@ upstream `c7483bbfab1`); `pr/sub-ball-exterior-boundary-sum-r1` starts at merge 
 (`smy4otvua`, `smy4ou713`, `smy4oug94`, `smy4ouorj`, `smy4ouyhz`, `smy4ov9gp`, `smy4ovnbe`)
 were stopped before work. MC §4.2.3 stays stopped; collars and gluing remain off limits.
 Refresh the bundle.
+
+
+## `pr/sub-inserter-accessible-r1` accepted after Q5 repair — 2026-12-26T17:41:00Z
+
+Accepted `smy4mm6o6` Direction A at `bfba93d627e628beb1f5ab13a2b49a46fa9c3366`; the swarm ends
+solved with both review repairs accepted. The original submission commit `bb61ae844d` is unchanged
+and remains an ancestor. The previously rejected `exists_common_pentagon` span of 55 is now 49;
+MISTAKES.md entry 346 records the missed Q5 check. Independent exact-head checks passed the
+**2,638-job four-module `--wfail` build**, all four source replays, the ordinary consumer, nine
+standard-only principal axiom reports, native **38/0**, exact-base lint (**38 declarations/13
+linters/no findings**), actual long lines and declaration spans. Scope is four TauCeti files,
+**+635/−0** against `c7483bbfab1`. Review and quality records:
+`checks/sub-inserter-accessible-r1/`; coordinator logs:
+`.scratch/coordinator-review-smy4mm6o6-m1-r2/`. No full verifier, full-library build, external CI,
+push, PR, issue or comment is claimed. Claude pushes the accepted head to #71118.
+
+Upstream main was fetched successfully before the backup refresh and is now `97a439ed295d…`.
+TauCeti#67569's exact `d60f5d6…` remains approved and staged in merge batch 1872; #67588's strict
+pullback file is on upstream main. Homotopy-colimits and ball-exterior repairs remain live in
+`smy4ovz64`; after their acceptance, AL §3.2.1 reuses #67569 without reproving it, followed by
+AL §3.2.2. MC §4.2.3, collars, gluing, Reedy and other off-limits work remain stopped.

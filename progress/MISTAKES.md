@@ -1980,3 +1980,10 @@ Updated: 2026-12-22T09:10:00Z
     The gate itself passed on the first run; the assertions were corrected to the observed counts
     and no candidate source was changed. Kind: tooling/process. Rule 16: read checker output before
     fixing expected counts, and distinguish a harness assertion from a proof failure.
+
+346. **The first inserter review repair missed a 55-line Q5 declaration.** Compilation and the
+    member's other checks did not establish the 50-line limit; the independent span audit found
+    `exists_common_pentagon` at 55 lines. It was shortened without changing its statement to span
+    49 and the complete exact-head gate was rerun. Kind: process/proof quality. Rule 16: run the
+    declaration-span checker on the actual changed sources before accepting a review repair, not
+    only after a separate mathematical review.
