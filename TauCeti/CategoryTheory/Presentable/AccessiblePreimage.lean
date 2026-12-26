@@ -85,8 +85,9 @@ def inverseImageCategoricalPullbackEquivalence (P : ObjectProperty M)
     (fun X => CategoricalPullback.mkIso
       (x := (P.toCategoricalPullback F).obj ((P.ofCategoricalPullback F).obj X))
       (y := X) (Iso.refl X.fst) (P.isoMk X.iso) (by
-        simp [toCategoricalPullback]
-        exact (F.map_id X.fst =≫ X.iso.hom).trans (Category.id_comp _))) (by
+        simp only [ι_obj, Iso.refl_hom, isoMk_hom, ι_map, homMk_hom,
+          Iso.cancel_iso_hom_right]
+        exact F.map_id X.fst)) (by
       intro X Y f
       apply CategoricalPullback.hom_ext
       · simp [toCategoricalPullback, ofCategoricalPullback]
