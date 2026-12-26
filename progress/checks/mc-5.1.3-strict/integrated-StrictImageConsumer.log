@@ -1,0 +1,11 @@
+'HomotopicalAlgebra.rlp_strictMap_eq_inverseImage_trivialFibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.rlp_strictMap_eq_inverseImage_fibrations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.exists_rightInduced_of_isCofibrantlyGenerated_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.exists_cofibrantlyGenerated_rightInduced_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.exists_combinatorialModel_rightInduced' depends on axioms: [propext, Classical.choice, Quot.sound]

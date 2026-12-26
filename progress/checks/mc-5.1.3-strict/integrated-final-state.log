@@ -1,0 +1,8 @@
+2026-12-26T14:33:37Z
+## integrated/induced-generators-strict
+4a4d682f3cc325105e42a35db7c1b116005878df
+560db16c08b580666476c4bcae180f4d3bd458aa1fc1db1142e95872b870ff46  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessibility-completeness-r3/TauCeti/AlgebraicTopology/ModelCategory/InducedGenerators.lean
+c027efac25dd53cbb2af649530cd2f598b0becfc40ccc6ca379f3e2d5d0fd942  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessibility-completeness-r3/TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean
+26f37a9060efb8dba1766d26c2d128a312db30e0501c9005f6ba0243ef612a50  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy4hj9mf/m1/StrictImageConsumer.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  229G   17G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -8534,3 +8534,15 @@ while the five-class corollary retains its factorization premises. Exact-head ch
 missing-olean failure was bypassed only by using the known-good pinned cache, not by changing the
 statement. Review: `checks/mc-5.2.2-stronger/REVIEW.md`. Refresh the bundle. Strict-image MC
 §5.1.3 remains active; MC §6.1.3 remains blocked.
+
+## Strict-image MC §5.1.3 accepted and integrated — 2026-12-26T14:35:00Z
+
+Accepted Direction A `ab6b934a031a19339bbed0e7771ecb6a574c8792` and integrated it as
+`4a4d682f3cc325105e42a35db7c1b116005878df`. All generators and small-object premises use
+strictMap in universe `w`, with all five inverse-image equations and the exact acyclicity iff;
+artificial Arrow-smallness helpers and map-based alternatives are deleted. The ordinary Type w
+consumer applies without universe inflation. Candidate and integrated gates each passed the
+**2,772-job build**, both replays, five standard-only axiom reports, native **5/0**, exact-base
+lint (**5 declarations/13 linters/no findings**) and spans (maximum 43). B was reviewed and is also
+source-faithful; A was selected as the smaller current-base repair. QUEUE.md marks MC §5.1.3
+statement checked and MC §6.1.3 unblocked. Reviews: `checks/mc-5.1.3-strict/`. Refresh the bundle.

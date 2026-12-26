@@ -1,0 +1,7 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessibility-completeness-r3/TauCeti/AlgebraicTopology/ModelCategory/InducedGenerators.lean
+  rlp_strictMap_eq_inverseImage_trivialFibrations: lines 50-57, span 8
+  rlp_strictMap_eq_inverseImage_fibrations: lines 58-65, span 8
+  exists_rightInduced_of_isCofibrantlyGenerated_iff: lines 66-97, span 32
+  exists_cofibrantlyGenerated_rightInduced_iff: lines 98-133, span 36
+  exists_combinatorialModel_rightInduced: lines 134-176, span 43
+  declarations: 5; maximum span: 43
