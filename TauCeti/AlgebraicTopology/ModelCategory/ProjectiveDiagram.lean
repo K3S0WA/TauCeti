@@ -55,7 +55,7 @@ def diagramToPi (D : Type uD) [Category.{vD} D] (M : Type uM) [Category.{vM} M] 
 
 /-- Projective generators are the strict images under all representable left adjoints. -/
 noncomputable def projectiveGenerators (D : Type uD) [Category.{vD} D]
-    [Small.{w} D] [LocallySmall.{w} D]
+    [LocallySmall.{w} D]
     [HasColimitsOfSize.{w, w} M] (I : MorphismProperty M) :
     MorphismProperty (D ⥤ M) := by
   letI (a b : D) : HasCoproductsOfShape (a ⟶ b) M :=
@@ -73,7 +73,7 @@ instance isSmall_projectiveGenerators (D : Type uD) [Category.{vD} D]
   infer_instance
 
 /-- Strict images of an explicit family give the displayed representable family. -/
-lemma projectiveGenerators_ofHoms [Small.{w} D] [LocallySmall.{w} D]
+lemma projectiveGenerators_ofHoms [LocallySmall.{w} D]
     [HasColimitsOfSize.{w, w} M] {ι : Type w} {A B : ι → M}
     (f : ∀ i, A i ⟶ B i) :
     projectiveGenerators D (ofHoms f) = ofHoms (fun x : Σ _ : D, ι ↦
@@ -83,7 +83,7 @@ lemma projectiveGenerators_ofHoms [Small.{w} D] [LocallySmall.{w} D]
   simp only [projectiveGenerators, strictMap_ofHoms, iSup_ofHoms]
 
 /-- Right lifting against projective generators is levelwise right lifting. -/
-lemma rlp_projectiveGenerators [Small.{w} D] [LocallySmall.{w} D]
+lemma rlp_projectiveGenerators [LocallySmall.{w} D]
     [HasColimitsOfSize.{w, w} M] (I : MorphismProperty M) :
     (projectiveGenerators D I).rlp = I.rlp.functorCategory D := by
   let _ (a b : D) : HasCoproductsOfShape (a ⟶ b) M :=
@@ -156,7 +156,7 @@ lemma llp_fibrations_diagramToPi_le_weakEquivalences [ModelCategory M]
 
 /-- Generation identifies the levelwise trivial fibrations with the first lifting class. -/
 lemma trivialFibrations_diagramToPi_eq_rlp [ModelCategory M]
-    [Small.{w} D] [LocallySmall.{w} D] [HasColimitsOfSize.{w, w} M]
+    [LocallySmall.{w} D] [HasColimitsOfSize.{w, w} M]
     {I J : MorphismProperty M} [I.IsSmall.{w}] [J.IsSmall.{w}]
     (hgen : IsCofibrantlyGenerated.{w} M I J) :
     (trivialFibrations (D → M)).inverseImage (diagramToPi D M) =
@@ -167,7 +167,7 @@ lemma trivialFibrations_diagramToPi_eq_rlp [ModelCategory M]
 
 /-- Generation identifies the levelwise fibrations with the second lifting class. -/
 lemma fibrations_diagramToPi_eq_rlp [ModelCategory M]
-    [Small.{w} D] [LocallySmall.{w} D] [HasColimitsOfSize.{w, w} M]
+    [LocallySmall.{w} D] [HasColimitsOfSize.{w, w} M]
     {I J : MorphismProperty M} [I.IsSmall.{w}] [J.IsSmall.{w}]
     (hgen : IsCofibrantlyGenerated.{w} M I J) :
     (fibrations (D → M)).inverseImage (diagramToPi D M) =
