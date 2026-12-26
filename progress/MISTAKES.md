@@ -2003,3 +2003,11 @@ Updated: 2026-12-22T09:10:00Z
     limit or a proper background job. Kind: process/configuration. Rule 16: read the returned job
     limit, use an explicit long foreground limit or `background: true` for Lean checks, and do not
     interpret a launch timeout as a build error.
+
+349. **The first strict/pseudo comparison integration changed binders cosmetically before checking
+    both consumers.** Making the five component lemmas implicit caused elaboration failures, and
+    the other consumer's identity-map goal was only definitionally type-correct. The integration
+    reverted to m1's explicit binders and instantiated m2's consumer with them; direct application
+    of the typed map lemma passed. Kind: Lean formulation/integration. Rule 3/11/16: preserve the
+    already verified API during reconciliation, run both consumers on the merged source, and do not
+    repeat cosmetic binder changes after elaboration fails.

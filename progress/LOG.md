@@ -8772,3 +8772,30 @@ action is authorized.
 The launch bundle passed with **32 refs**, **20 prerequisites**, size **7,359,804 bytes**, SHA-256
 `ba5a268bb94e903bd15b2ec486e961510d3daea7c68c871c47426a917ac003a0`. Verification:
 `checks/next-al-3.2.2/backup-launch.log`. MC §4.2.3 and excluded work remain stopped.
+
+
+## AL §3.2.2 accepted and integrated — 2026-12-26T21:08:00Z
+
+Ultramath `smy4v2qsm` ended solved with both directions accepted. Comparison/full-faithfulness is
+accepted at `5c1471291ede937f12fde9c17c3cd335a636ca35`: 2,168-job build, replay, consumer,
+native **97/0**, exact-base lint **97 declarations/no findings**. Essential-surjectivity and the
+equivalence are accepted at `b95b3b3385390bc1fbdad0b05269b2a3fbd0d2ef`: 2,168-job build,
+replay, consumer, native **103/0**, exact-base lint **103 declarations/no findings**.
+
+Integrated final head `5c005618f7316a2c7386a3b654613db259a6def4` (m1 replay `db7dc65e69c…`)
+keeps exactly one comparison and one equivalence API. The integrated gate passed **2,168 jobs**,
+exact-source replay, both ordinary consumers, sixteen standard-only principal axiom reports,
+native **101/0**, exact-base lint (**101 declarations/13 linters/no findings**), long lines and
+spans at most **34**. Scope against the AL §3.2.1 base is **+106/−1** in the canonical Strict
+module. Review/Q1–Q5: `checks/al-3.2.2-integrated/`; logs: `.scratch/al-3.2.2-integrated/` and
+`.scratch/coordinator-review-smy4v2qsm-m{1,2}/`.
+
+A cosmetic implicit-binder experiment failed elaboration; m1's explicit component binders were
+restored, and m2's consumer was instantiated accordingly. MISTAKES.md entry 349 records this
+reconciliation lesson. No alias or mathematical weakening was introduced. TauCeti#71735 was checked
+and contains only `mkIso`/base change, not this comparison/equivalence. No full verifier,
+full-library build, external CI, push, PR, issue or comment is claimed.
+
+AL §5.1.3 is next: faithful/conservative instances for all six forgetful functors and creation of
+base limits/colimits, including pointed/copointed cases. AL §6.2.1 is ready after it. Refresh the
+safety bundle.
