@@ -136,6 +136,24 @@ theorem exists_leftProperModelCategory_of_solutionSetCondition
   rw [IsLeftProper, weakEquivalences_smithModelCategory, cofibrations_smithModelCategory]
   exact isStableUnderCobaseChangeAgainst_of_llp_rlp_le hP''
 
+/-- The left proper Smith theorem with small filtered-colimit generation. No accessibility or
+retract-closure hypothesis is needed: these follow from filtered generation and stability. -/
+theorem exists_leftProperModelCategory_of_hasSmallFilteredGenerator
+    [IsLocallyPresentable.{w} C] (W I : MorphismProperty C) [I.IsSmall.{w}]
+    [W.HasTwoOutOfThreeProperty] [W.IsStableUnderFilteredColimits.{w, w}]
+    (hgen : W.objectPropertyArrow.HasSmallFilteredGenerator.{w})
+    (hW : isomorphisms C ≤ W) (hI : I.rlp ≤ W)
+    (hP : I ≤ verticalPushoutStabilizer W) :
+    ∃ MC : ModelCategory C,
+      @weakEquivalences _ _ MC.categoryWithWeakEquivalences = W ∧
+      @cofibrations _ _ MC.categoryWithCofibrations = I.rlp.llp ∧
+      @fibrations _ _ MC.categoryWithFibrations = (I.rlp.llp ⊓ W).rlp ∧
+      (∃ J : MorphismProperty C, J.IsSmall.{w} ∧ J.rlp.llp = I.rlp.llp ⊓ W) ∧
+      @IsLeftProper C _ MC.categoryWithWeakEquivalences MC.categoryWithCofibrations := by
+  let _ : W.IsStableUnderRetracts := isStableUnderRetracts_of_isStableUnderFilteredColimits W
+  exact exists_leftProperModelCategory_of_solutionSetCondition W I hW hI hP
+    (solutionSetConditionAt_of_isStableUnderFilteredColimits W I hgen)
+
 /-- Accessibility supplies the solution-set condition for the left proper Smith theorem. -/
 theorem exists_leftProperModelCategory_of_isAccessible
     [IsLocallyPresentable.{w} C] (W I : MorphismProperty C) [I.IsSmall.{w}]
