@@ -2,7 +2,7 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
-## 2026-12-26 (third note): fix two reviewed pull requests; two others rewritten; rules 43-51
+## 2026-12-26 (third note): fix two reviewed pull requests; two others rewritten; rules 43-52; MC §5.1.3 to be restated
 
 ### A. Two review fixes for you, before new proofs (they can run next to MC §4.2.3)
 
@@ -82,7 +82,29 @@ Collars and gluing stay off limits: use what is upstream, prove nothing new ther
 
 ### D. Startable now
 
-MC §5.1.3 is done, so MC §6.1.3 can start (its other needs are in QUEUE.md: check them first). MC §4.2.3 goes on.
+MC §4.2.3 goes on. MC §6.1.3 can start after the correction in E.
+
+### E. MC §5.1.3 must be restated before anything uses it (MC §6.1.3 waits for this)
+
+The statements in `InducedGenerators.lean` are correct but nearly empty, so §5.1.3 goes back to "in progress".
+`I.map F` is closed under isomorphism. In a category such as sets it is a proper class, so `(I.map F).IsSmall.{w}` fails
+for the usual `w`. `exists_combinatorialModel_rightInduced` escapes by assuming `IsLocallyPresentable.{max w uC} C` with
+`C : Type uC`: then `C` is small in the universe in which it has all colimits, and such a category is a preorder (Freyd). The
+two criteria have the same defect, since `HasSmallObjectArgument.{w'} (I.map F)` also contains smallness of `I.map F`.
+
+Restate everything with the STRICT image, which is small by `isSmall_strictMap`:
+- generators `I.strictMap F`, `J.strictMap F`, in the universe `w` of `M`; right lifting classes by `Adjunction.rlp_strictMap`
+  (the same as for `map F`, by `rlp_map`, so `.rlp.llp` does not change);
+- combinatorial clause: `[IsLocallyPresentable.{w} C]` and conclusion `IsCombinatorialModel.{w} ... (I.strictMap F) (J.strictMap F)`;
+- second clause: `[HasSmallObjectArgument.{w} (I.strictMap F)] [HasSmallObjectArgument.{w} (J.strictMap F)]`.
+Delete `isSmall_of_isLocallyPresentable_max` and `isSmall_of_small_arrow`. The roadmap writes `I.map F`; say in the docstring why the
+strict image is meant. In §6.1.3 the generators `D(d, −) · i` are a small family in the same way: use `ofHoms`.
+
+52. After proving a statement with universe parameters, instantiate it at a large category (sets, simplicial sets, `Cat`) in the
+    usual universes. If the hypotheses cannot be met there, the statement is wrong, even if it is proved.
+
+In MC §5.2.2, `pathObject_acyclicity_aux` is private but stronger than the public `pathObject_acyclicity`, whose two
+factorization hypotheses and finite colimits are not needed: make the stronger one the public theorem.
 
 ## 2026-12-26 (second note): review rules 38-42, and what is submitted
 
