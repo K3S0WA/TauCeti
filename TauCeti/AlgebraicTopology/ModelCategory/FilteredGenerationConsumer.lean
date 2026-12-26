@@ -64,8 +64,26 @@ theorem solutionSetConditionAt_small_consumer [IsLocallyPresentable.{w} C]
     SolutionSetConditionAt.{w} W I :=
   solutionSetConditionAt_of_isSmall_filteredGeneration W I W₀ h₀ hgen
 
+/-- The standard morphism-level premise gives retract stability through ordinary imports. -/
+theorem stable_retracts_consumer [Limits.HasFilteredColimitsOfSize.{w, w} C]
+    (W : MorphismProperty C) [W.IsStableUnderFilteredColimits.{w, w}] :
+    W.IsStableUnderRetracts :=
+  isStableUnderRetracts_of_isStableUnderFilteredColimits W
+
+/-- The standard morphism-level premise and small generation give the solution-set condition. -/
+theorem solutionSetConditionAt_stable_consumer [IsLocallyPresentable.{w} C]
+    (W I : MorphismProperty C) [W.IsStableUnderFilteredColimits.{w, w}]
+    (h : W.objectPropertyArrow.HasSmallFilteredGenerator.{w}) :
+    SolutionSetConditionAt.{w} W I :=
+  solutionSetConditionAt_of_isStableUnderFilteredColimits W I h
+
 end CategoryTheory.MorphismProperty
 
+namespace CategoryTheory.MorphismProperty
+#print axioms isClosedUnderCardinalFilteredColimits_objectPropertyArrow_aleph0_iff
+#print axioms isStableUnderRetracts_of_isStableUnderFilteredColimits
+#print axioms solutionSetConditionAt_of_isStableUnderFilteredColimits
+end CategoryTheory.MorphismProperty
 #print axioms CategoryTheory.ObjectProperty.exists_cardinalInd_eq_of_hasSmallFilteredGenerator
 #print axioms CategoryTheory.ObjectProperty.isAccessibleCategory_of_hasSmallFilteredGenerator
 #print axioms

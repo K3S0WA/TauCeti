@@ -11,6 +11,7 @@ public import Mathlib.CategoryTheory.MorphismProperty.Retract
 public import Mathlib.CategoryTheory.Limits.Comma
 public import Mathlib.CategoryTheory.Presentable.SolutionSetCondition
 public import TauCeti.CategoryTheory.ObjectProperty.FilteredGeneration
+public import TauCeti.CategoryTheory.MorphismProperty.FilteredColimits
 
 import TauCeti.CategoryTheory.Limits.Retraction
 
@@ -134,6 +135,15 @@ theorem isStableUnderRetracts_of_isClosedUnderFilteredColimits (W : MorphismProp
       (ULift.orderIso : ULift.{w} ℕ ≃o ℕ).equivalence
     exact W.objectPropertyArrow.prop_of_isColimit hc (fun _ ↦ hg)
 
+/-- Mathlib's morphism-level filtered-colimit stability also implies stability under retracts. -/
+theorem isStableUnderRetracts_of_isStableUnderFilteredColimits
+    [Limits.HasFilteredColimitsOfSize.{w, w} C] (W : MorphismProperty C)
+    [W.IsStableUnderFilteredColimits.{w, w}] : W.IsStableUnderRetracts := by
+  let _ : W.objectPropertyArrow.IsClosedUnderCardinalFilteredColimits
+      (Cardinal.aleph0 : Cardinal.{w}) :=
+    (isClosedUnderCardinalFilteredColimits_objectPropertyArrow_aleph0_iff W).2 inferInstance
+  exact isStableUnderRetracts_of_isClosedUnderFilteredColimits W
+
 /-- An ordinary small class of maps can serve as the essentially small generating object property
 in `Arrow C`. -/
 theorem hasSmallFilteredGenerator_objectPropertyArrow_of_isSmall
@@ -164,6 +174,17 @@ theorem solutionSetConditionAt_of_hasSmallFilteredGenerator [IsLocallyPresentabl
     ObjectProperty.isAccessible_ι_of_isClosedUnderCardinalFilteredColimits_aleph0
       W.objectPropertyArrow
   exact solutionSetConditionAt_of_isAccessible W I
+
+/-- Small filtered generation and Mathlib's morphism-level filtered-colimit stability give the
+solution-set condition at every class `I`. -/
+theorem solutionSetConditionAt_of_isStableUnderFilteredColimits [IsLocallyPresentable.{w} C]
+    (W I : MorphismProperty C) [W.IsStableUnderFilteredColimits.{w, w}]
+    (h : W.objectPropertyArrow.HasSmallFilteredGenerator.{w}) :
+    SolutionSetConditionAt.{w} W I := by
+  let _ : W.objectPropertyArrow.IsClosedUnderCardinalFilteredColimits
+      (Cardinal.aleph0 : Cardinal.{w}) :=
+    (isClosedUnderCardinalFilteredColimits_objectPropertyArrow_aleph0_iff W).2 inferInstance
+  exact solutionSetConditionAt_of_hasSmallFilteredGenerator W I h
 
 /-- A small class of maps generating `W` under filtered colimits in the arrow category gives the
 solution-set condition at every class `I`. -/
