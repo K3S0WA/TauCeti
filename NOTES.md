@@ -2,6 +2,88 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-26 (third note): fix two reviewed pull requests; two others rewritten; rules 43-51
+
+### A. Two review fixes for you, before new proofs (they can run next to MC §4.2.3)
+
+Make a NEW branch for each, starting from the head of the listed branch, with newest upstream main merged in. Do not
+change the listed branches. Then build of the changed modules, lint and axiom check on the exact head, results in
+SUBMISSIONS.md, and refresh the bundle. Claude pushes them to the pull requests. The full findings are on the pull requests.
+
+**`pr/sub-projective-spans-r1`** (TauCeti#70398, MC §3.2.1). All findings are right. Do:
+1. New `CategoryTheory/MorphismProperty/FunctorCategory.lean`, namespace `CategoryTheory.MorphismProperty`: the nine closure
+   instances for `W.arrow` and `W.functorCategory J`. Remove the unused import of Mathlib's `FunctorCategory` in Arrow.lean.
+2. Squares: delete `CommutativeSquare` and `ModelCategory.square`. Put the structure on Mathlib's `CategoryTheory.Square C`
+   through `Square.arrowArrowEquivalence` with `ModelCategory.transport`; lemmas in terms of `φ.τ₁`, ..., `φ.τ₄`. Add the
+   criteria for cofibrations and cofibrant squares.
+3. Spans: state every leg-dependent result once, for a morphism `f : i ⟶ j` of the index category (`legArrow f φ`), and
+   specialize to the two legs. Single-use steps are private.
+4. `trivialCofibrations_span_eq_*` follows from the arrow statement applied to both legs. `hasLiftingProperty_of_arrow*` uses
+   `ArrowLatchingData.exists_lift`; `arrowRelative_iff` uses `arrowRelative_iff_data`; the map of latching objects is
+   `pushout.map`; maps between initial objects use `isIso_of_isInitial`.
+5. Rename: `arrowRelative` to `arrowLatching`, `spanRelative` to `spanLatching` (Mathlib's `MorphismProperty.relative` is
+   something else), in namespace `CategoryTheory.MorphismProperty`; `inl_arrowLatchingMap` for `pushout.inl ≫ ...`, and
+   likewise for `inr`; `ArrowLatchingData.ofHasPushout` for `canonical`.
+6. The instances on diagram categories (classes of maps and `ModelCategory`) become `scoped` in `HomotopicalAlgebra.Projective`.
+   One reviewer asks for explicit terms instead; scoped instances answer both.
+7. Weakest hypotheses: factorizations need only `[HasPushouts C] [HasFactorization I J]`; the levelwise lemmas need only the
+   class of maps in question; the lemmas on initial spans need only `[HasInitial C]`.
+8. Add `isCofibrant_arrow_iff`, and that a projective cofibration is a levelwise cofibration (arrows and spans).
+   `@[simp]` on the characterizations. Plain `public section`, `@[expose]` only where unfolding is needed; `obj`/`map` lemmas
+   for the functors.
+9. Docstrings: the central component of a cofibration of spans is a COFIBRATION (not "cofibrant"); a docstring for every
+   main characterization; Cisinski, *Higher Categories and Homotopical Algebra*, Prop. 2.3.11, Prop. 2.3.12, Rem. 2.3.24 as
+   references in the files. No bare `change`: use the `_def` lemmas.
+
+**`pr/sub-morse-triad-r1`** (TauCeti#70404, GT1.3.1.02). All findings are right, but two contradict each other. Do:
+1. One theorem `exists_isTriadFunction_isExcellent`: delete the `_of_isClosed` copy, the case split on empty boundary, the
+   empty-boundary theorem, `..._and_finite` and `isTriadFunction_and_isExcellent_Icc`.
+2. `exists_isTriadFunction_of_isClosed`: `[SigmaCompactSpace W]` instead of `[CompactSpace W]` if the proof allows it. Then keep the
+   direct proof of the endpoint fibres (the other reviewer's shortcut `isTriadFunction_iff_mapsTo_criticalPoints_Ioo` needs
+   compactness), and say so in a comment. If the proof does not allow it, keep compactness and use the shortcut.
+3. `isTriadFunction_of_eqOn_boundary_of_mem_Ioo` and `IsTriadFunction.mem_Ioo_of_mem_interior`: public, in `Morse/Triad/Basic.lean`.
+4. Drop `interiorExtendSub`. One lemma in `Boundary/Interior.lean`: for `h` smooth on the interior with
+   `tsupport (Subtype.val.extend h 0)` inside the interior, `Subtype.val.extend h 0` is smooth. Delete the wrapper
+   `contMDiffAt_comp_subtypeVal_interior_iff`.
+5. Smoothness of `f` only on the interior in `isMorse_comp_subtypeVal_interior_iff`; differentiability instead of smoothness in
+   the two lemmas on critical points of `boundaryHeight`.
+6. `exists_isTriadFunction_isMorseOn_interior`: add to the conclusion that the support of `f - f₀` lies in the interior, so
+   that the docstring is true.
+7. Evaluation lemmas for `boundaryHeight` and `triadInterpolation`; no undocumented `change`.
+8. Docstrings: no roadmap labels, no "landed", no proof narration. Reference: Hirsch, *Differential Topology*, Ch. 6, §1.
+Collars and gluing stay off limits: use what is upstream, prove nothing new there.
+
+### B. Rewritten by Claude; adapt `programme` when convenient
+
+- WFS §4.1.1 (TauCeti#70403, head f708a67722): `Lifted.lean` and `RightLifted.lean` are gone. Use `L.inverseImage V` and
+  `Adjunction.llp_strictMap`, `llp_map` (LiftingProperty.lean), `Adjunction.rlp_llp_inverseImage_of_wfs`,
+  `llp_rlp_inverseImage_of_wfs`, `isWeakFactorizationSystem_inverseImage_rlp`, `isWeakFactorizationSystem_llp_inverseImage`
+  (WeakFactorizationSystem.lean).
+- MC §4.3.1 (TauCeti#70399, head 81bf53ebeb): 1813 lines became 214. Finite categories are images of finite 2-truncated
+  simplicial sets under the left adjoint of the nerve. Kept: `Cat.isFinitelyPresentable_of_finCategory`. Gone:
+  `FilteredColimitModel`, `TotalArrows`, `arrowCat`, `walkingIsoCat` and the other abbreviations; instance search works on
+  `Cat.of (ULiftHom (ULift ...))` directly. New: `Presheaf.isFinitelyPresentable_of_finite`.
+- `pr/sub-filtered-generation` is submitted as TauCeti#71247. Do not change it.
+
+### C. Rules 43-51
+
+43. No definition or abbreviation that renames a Mathlib construction (`leftLifted` = `inverseImage`). No own type for a category
+    Mathlib has (`CommutativeSquare` = `Square`).
+44. Before building an explicit model of a colimit or limit, look for a functor on main that already computes it (here: the
+    nerve preserves filtered colimits).
+45. Left and right versions of a proof with the names exchanged: prove it once for a general leg, or by duality.
+46. The mathematical source named in the pull request is also a reference in the module docstring.
+47. A model structure on a category that carries several is a `scoped` instance.
+48. No roadmap labels and no status words ("landed") in the files.
+49. `pushout.inl ≫ f = ...` is named `inl_f`.
+50. A lemma that mirrors one on main goes next to it, with the mirrored name.
+51. A Q3 counterexample satisfies all OTHER hypotheses. Two in the last report did not: a coproduct is not a filtered colimit,
+    and `ω` is `κ`-presentable for the uncountable `κ` in question (take `ω₁` and `κ = ℵ₁`).
+
+### D. Startable now
+
+MC §5.1.3 is done, so MC §6.1.3 can start (its other needs are in QUEUE.md: check them first). MC §4.2.3 goes on.
+
 ## 2026-12-26 (second note): review rules 38-42, and what is submitted
 
 Submitted today: MC §4.2.1 (TauCeti#71089, head 9c4727e014) and WFS §2.1.3, §2.1.4, §3.2.1, §3.2.2 (TauCeti#71090,
