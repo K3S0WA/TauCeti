@@ -968,3 +968,30 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
   exact committed head after correcting the prior Q5 span violation. No full verifier, full-library
   build, external CI, push, PR, issue or comment was made by this coordinator. Claude pushes it to
   TauCeti#71118. The safety bundle was refreshed after the result.
+
+
+### `pr/sub-homotopy-colimits-r1` — exact-head review repair 2026-12-26
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §3.1.1–§3.1.3, repairing
+  TauCeti#70397.
+- **Upstream base:** `c7483bbfab1e53caab482e0efec3939a7ed90ee5`.
+- **Exact head:** `ed78985d5ff53b1ac4a118db62cdc0b5b3e799bf`.
+- **Files / added lines:** `TauCeti/CategoryTheory/Limits/HasLimits.lean` (35),
+  `TauCeti/CategoryTheory/Localization/HomEquiv.lean` (68),
+  `TauCeti/CategoryTheory/Localization/HomotopyColimits.lean` (727), and
+  `TauCeti/CategoryTheory/Localization/HomotopyDerivedColimits.lean` (114); **944 total**.
+- **Description.** Repairs the homotopy-(co)limit localization API. General constructions have
+  canonical homes, indexing-category universes are independent, implementation bodies are opaque,
+  cancellation uses Mathlib's shared API, and the derived criterion drops its unused derived
+  functor premise. The complete limit-side characteristic API and accepted simp computation rules
+  are included. Original `pr/sub-homotopy-colimits` remains unchanged at `60f84620bd…`.
+- **Three checks on exact head:** changed-module warning-fatal build **1,490 jobs**; exact-base lint
+  **97 declarations/13 environment linters/no findings**; native LocalAxioms **98 declarations/zero
+  violations**. All four exact-source replays, both ordinary consumers and eight standard-only
+  principal axiom reports pass. Actual long lines pass and declaration spans are at most **30**.
+  [Coordinator review](checks/sub-homotopy-colimits-r1/REVIEW.md);
+  [Q1–Q5](checks/sub-homotopy-colimits-r1/QUALITY.md).
+- **Verification status:** the requested new branch passed the complete three-check gate on the
+  exact committed head. No full verifier, full-library build, external CI, push, PR, issue or
+  comment was made by this coordinator. Claude pushes it to TauCeti#70397. The safety bundle was
+  refreshed after the result.

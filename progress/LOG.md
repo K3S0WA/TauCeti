@@ -8640,3 +8640,35 @@ TauCeti#67569's exact `d60f5d6…` remains approved and staged in merge batch 18
 pullback file is on upstream main. Homotopy-colimits and ball-exterior repairs remain live in
 `smy4ovz64`; after their acceptance, AL §3.2.1 reuses #67569 without reproving it, followed by
 AL §3.2.2. MC §4.2.3, collars, gluing, Reedy and other off-limits work remain stopped.
+
+
+## Inserter backup and AL §3.2.1 preflight — 2026-12-26T17:50:00Z
+
+The accepted-inserter bundle contains the exact head `bfba93d627e6` and programme `490a0623ee27`;
+`git bundle verify` passed with **28 refs**, **19 prerequisites**, size **7,324,047 bytes**, SHA-256
+`b779474c2841bb41a99121813ba1519e250170b15575807f7b3adf7a49c03524`. Upstream was fetched
+successfully before refresh. Verification: `checks/sub-inserter-accessible-r1/backup-refresh.log`.
+
+Prepared `checks/next-al-3.2.1/PREFLIGHT.md`. Public #70400 is now `5a134a36e7…`, with a different
+layout from the older local `a173959fef…`; new work will use the current public API. #67569's exact
+`d60f5d6…` is approved/staged and supplies all but base change and pointed/copointed forgetful
+isofibrations. #67588's strict-pullback API is present. No AL proof work was started before the
+remaining review repairs.
+
+## `pr/sub-homotopy-colimits-r1` accepted — 2026-12-26T18:50:00Z
+
+Accepted `smy4ovz64` Direction B at `ed78985d5ff53b1ac4a118db62cdc0b5b3e799bf`; original
+`pr/sub-homotopy-colimits` remains `60f84620bd`. The complete limit-side API, canonical helper
+homes, generalized universes, shared cancellation, requested renames/simp rules and Cisinski/
+adjunction-hunit documentation are present. Independent checks passed the **1,490-job four-module
+build**, all four replays, both consumers (including `Type 1`), eight standard-only principal axiom
+reports, native **98/0**, exact-base lint (**97 declarations/13 linters/no findings**), actual long
+lines and declaration spans (maximum **30**). Scope is four TauCeti files, **+944/−0** against
+`c7483bbfab1`. Review/Q1–Q5: `checks/sub-homotopy-colimits-r1/`; logs:
+`.scratch/coordinator-review-smy4ovz64-m1/`.
+
+Before that build, only **828 MiB** of rebuildable IR was removed from the clean, already accepted
+Morse-triad worktree at `0b4c775a26a…`, restoring 15.6 GiB free; no source, ref, receipt or active
+worktree was touched. No full verifier, full-library build, external CI, push, PR, issue or comment
+is claimed. Claude pushes the accepted head to #70397. Refresh the bundle after recording this
+result; ball-exterior remains live, then AL §3.2.1 and §3.2.2.
