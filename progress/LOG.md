@@ -8523,3 +8523,14 @@ universe `w`, with no artificial Arrow-smallness helpers or map-based alternativ
 original refs remain unchanged. An initial accidental default-size `smy4hiir2` was stopped
 immediately with no accepted work. Preflight: `checks/mc-5.1.3-strict/PREFLIGHT.md`. MC §6.1.3
 stays blocked. Review-fix branches and refreshed bundle are complete; MC §4.2.3 continues.
+
+## Stronger path-object API verified — 2026-12-26T14:07:00Z
+
+Completed section E's path repair at `bf9df6d0ea6cab0a7ee2c8ea21918aa6219e232b`.
+`pathObject_acyclicity` is now public with only finite limits; the redundant wrapper was removed,
+while the five-class corollary retains its factorization premises. Exact-head checks passed the
+**1,920-job --wfail build**, source/consumer replays, three standard-only axiom reports, native
+**7/0**, exact-base lint (**7 declarations/13 linters/no findings**) and actual long lines. A root
+missing-olean failure was bypassed only by using the known-good pinned cache, not by changing the
+statement. Review: `checks/mc-5.2.2-stronger/REVIEW.md`. Refresh the bundle. Strict-image MC
+§5.1.3 remains active; MC §6.1.3 remains blocked.

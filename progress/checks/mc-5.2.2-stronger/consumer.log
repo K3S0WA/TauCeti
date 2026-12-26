@@ -1,0 +1,59 @@
+@HomotopicalAlgebra.cylinder_acyclicity : ∀ {M : Type u_3} [inst : CategoryTheory.Category.{u_1, u_3} M]
+  [inst_1 : HomotopicalAlgebra.ModelCategory M] {K : Type u_4} [inst_2 : CategoryTheory.Category.{u_2, u_4} K]
+  [CategoryTheory.Limits.HasInitial K] [inst_4 : CategoryTheory.Limits.HasBinaryCoproducts K]
+  (V : CategoryTheory.Functor K M) [V.IsLeftAdjoint] (Q : K → K) (ε : (X : K) → Q X ⟶ X) (Cyl : K → K)
+  (j : (X : K) → Q X ⨿ Q X ⟶ Cyl X) (π : (X : K) → Cyl X ⟶ Q X),
+  (∀ (X : K), (HomotopicalAlgebra.weakEquivalences M).inverseImage V (ε X)) →
+    (∀ (X : K), HomotopicalAlgebra.IsCofibrant (V.obj (Q X))) →
+      (∀ {X Y : K} (f : X ⟶ Y),
+          ∃ Qf, CategoryTheory.CategoryStruct.comp Qf (ε Y) = CategoryTheory.CategoryStruct.comp (ε X) f) →
+        (∀ (X : K), CategoryTheory.CategoryStruct.comp (j X) (π X) = CategoryTheory.Limits.codiag (Q X)) →
+          (∀ (X : K), (HomotopicalAlgebra.cofibrations M).inverseImage V (j X)) →
+            (∀ (X : K), (HomotopicalAlgebra.weakEquivalences M).inverseImage V (π X)) →
+              ((HomotopicalAlgebra.cofibrations M).inverseImage V).rlp ≤
+                (HomotopicalAlgebra.weakEquivalences M).inverseImage V
+@HomotopicalAlgebra.pathObject_acyclicity : ∀ {M : Type u_3} [inst : CategoryTheory.Category.{u_1, u_3} M]
+  [inst_1 : HomotopicalAlgebra.ModelCategory M] {C : Type u_4} [inst_2 : CategoryTheory.Category.{u_2, u_4} C]
+  (U : CategoryTheory.Functor C M) [U.IsRightAdjoint] [inst_4 : CategoryTheory.Limits.HasFiniteLimits C] (R : C → C)
+  (ψ : (X : C) → X ⟶ R X),
+  (∀ (X : C), (HomotopicalAlgebra.weakEquivalences M).inverseImage U (ψ X)) →
+    (∀ (X : C), HomotopicalAlgebra.IsFibrant (U.obj (R X))) →
+      ∀ (Rα : {X Y : C} → (X ⟶ Y) → (R X ⟶ R Y)),
+        (∀ {X Y : C} (α : X ⟶ Y),
+            CategoryTheory.CategoryStruct.comp (ψ X) (Rα α) = CategoryTheory.CategoryStruct.comp α (ψ Y)) →
+          ∀ (Path : C → C) (w : (X : C) → R X ⟶ Path X) (p : (X : C) → Path X ⟶ R X ⨯ R X),
+            (∀ (X : C), CategoryTheory.CategoryStruct.comp (w X) (p X) = CategoryTheory.Limits.diag (R X)) →
+              (∀ (X : C), (HomotopicalAlgebra.weakEquivalences M).inverseImage U (w X)) →
+                (∀ (X : C), (HomotopicalAlgebra.fibrations M).inverseImage U (p X)) →
+                  ((HomotopicalAlgebra.fibrations M).inverseImage U).llp ≤
+                    (HomotopicalAlgebra.weakEquivalences M).inverseImage U
+@HomotopicalAlgebra.exists_rightInduced_of_pathObject : ∀ {M : Type u_3} [inst : CategoryTheory.Category.{u_1, u_3} M]
+  [inst_1 : HomotopicalAlgebra.ModelCategory M] {C : Type u_4} [inst_2 : CategoryTheory.Category.{u_2, u_4} C]
+  (U : CategoryTheory.Functor C M) [U.IsRightAdjoint] [inst_4 : CategoryTheory.Limits.HasFiniteLimits C]
+  [CategoryTheory.Limits.HasFiniteColimits C]
+  [((HomotopicalAlgebra.trivialFibrations M).inverseImage U).llp.HasFactorization
+      ((HomotopicalAlgebra.trivialFibrations M).inverseImage U)]
+  [((HomotopicalAlgebra.fibrations M).inverseImage U).llp.HasFactorization
+      ((HomotopicalAlgebra.fibrations M).inverseImage U)]
+  (R : C → C) (ψ : (X : C) → X ⟶ R X),
+  (∀ (X : C), (HomotopicalAlgebra.weakEquivalences M).inverseImage U (ψ X)) →
+    (∀ (X : C), HomotopicalAlgebra.IsFibrant (U.obj (R X))) →
+      ∀ (Rα : {X Y : C} → (X ⟶ Y) → (R X ⟶ R Y)),
+        (∀ {X Y : C} (α : X ⟶ Y),
+            CategoryTheory.CategoryStruct.comp (ψ X) (Rα α) = CategoryTheory.CategoryStruct.comp α (ψ Y)) →
+          ∀ (Path : C → C) (w : (X : C) → R X ⟶ Path X) (p : (X : C) → Path X ⟶ R X ⨯ R X),
+            (∀ (X : C), CategoryTheory.CategoryStruct.comp (w X) (p X) = CategoryTheory.Limits.diag (R X)) →
+              (∀ (X : C), (HomotopicalAlgebra.weakEquivalences M).inverseImage U (w X)) →
+                (∀ (X : C), (HomotopicalAlgebra.fibrations M).inverseImage U (p X)) →
+                  ∃ MC,
+                    HomotopicalAlgebra.weakEquivalences C = (HomotopicalAlgebra.weakEquivalences M).inverseImage U ∧
+                      HomotopicalAlgebra.fibrations C = (HomotopicalAlgebra.fibrations M).inverseImage U ∧
+                        HomotopicalAlgebra.cofibrations C =
+                            ((HomotopicalAlgebra.trivialFibrations M).inverseImage U).llp ∧
+                          HomotopicalAlgebra.trivialCofibrations C =
+                              ((HomotopicalAlgebra.fibrations M).inverseImage U).llp ∧
+                            HomotopicalAlgebra.trivialFibrations C =
+                              (HomotopicalAlgebra.trivialFibrations M).inverseImage U
+'HomotopicalAlgebra.cylinder_acyclicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.pathObject_acyclicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.exists_rightInduced_of_pathObject' depends on axioms: [propext, Classical.choice, Quot.sound]

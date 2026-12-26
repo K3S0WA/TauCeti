@@ -1,0 +1,7 @@
+2026-12-26T14:05:20Z
+## repair/path-object-stronger
+bf9df6d0ea6cab0a7ee2c8ea21918aa6219e232b
+e43602b616bd7f837d98a36f53702ada5c53bdea7eab828ff95f458168735133  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-mc-5.2.2-integrated/TauCeti/AlgebraicTopology/ModelCategory/PathObjectCriterion.lean
+7312b0637d5afbac764f3dced26b6968585701c56914a1349d97f6556b080b98  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy49fzef/m2/PathObjectCriterionConsumer.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  229G   17G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
