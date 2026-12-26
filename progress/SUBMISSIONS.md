@@ -837,3 +837,21 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
   no longer blocks anything; upstream #20726 provides the locally presentable small object argument.
   Claude is submitting `pr/sub-solution-set-condition` and `pr/sub-accessible-wfs` separately.
   [Corrected audit](checks/recovery-20261225/ELIGIBILITY.md).
+
+### `pr/sub-inserter-accessible` — exact-head verification 2026-12-26
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; AccessibleLimits §2.1.3, §2.1.4 and the
+  inserter part of §6.1.1.
+- **Upstream base:** `a31b7cbf0fdf6b09aec33aa02e503d4375e3b711`.
+- **Exact head:** `bb61ae844dba3de3a814053820efac70dc70fed0`.
+- **Files / added lines:** `TauCeti/CategoryTheory/Inserter/Accessible.lean` (352) and
+  `TauCeti/CategoryTheory/Inserter/AccessibleLimits.lean` (243); **595 total**.
+- **Description.** Proves accessibility of inserters and the corresponding accessible-limit results.
+  Claude's cleaned branch uses the weaker hypotheses, splits the long proof, removes wrappers and
+  has no `OrdinalChains` import. Luuk's submission hold for this branch is lifted.
+- **Three checks on exact head:** changed-module warning-fatal build **2,642 jobs**; exact-base lint
+  **37 declarations/13 environment linters/no findings**; native LocalAxioms **37 declarations/zero
+  violations**. Both exact-source warning-fatal replays and the actual `long_lines.py` check pass.
+  [Review](checks/sub-inserter-accessible/REVIEW.md).
+- **Verification status:** the exact detached fork head passed and was not changed. No full verifier,
+  full receipt or external CI is claimed. No push, PR, issue or comment was made by this coordinator.
