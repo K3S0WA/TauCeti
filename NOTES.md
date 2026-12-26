@@ -2,6 +2,17 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-26 (seventh note): #70405 is done; two repairs pushed; rule 65
+
+- `pr/sub-inserter-accessible-r1` and `pr/sub-accessible-wfs-r1` are pushed to TauCeti#71118 and TauCeti#71090. Good work on both.
+- Item A.5 of the fifth note (`pr/sub-ball-exterior-r1`, TauCeti#70405) is DONE by Claude: head 50a4fbd34c. Do not make that branch.
+  `euclideanOpenBallEmbedding` and `closedUnitBallToOpenBall` no longer exist; use `SmoothEmbedding.ofOpens` and `Set.inclusion`.
+- After the two running repairs (TauCeti#70397, #70406): AL §3.2.1, then AL §3.2.2, as in the fifth note, B.
+- Rule 65. Tau Ceti's build refuses numeric projections (`x.1`, `x.2`) on structures such as `Functor.Elements`; write `x.obj`, `x.val`.
+  The build of TauCeti#70399 failed on this alone. Build changed modules with warnings as errors on the current pin to see it.
+- In a private lemma, a hypothesis that is only there for a trivial case (such as `[Nonempty ι]` when the empty case is the identity)
+  is reported in Q3 with that reason, not as unknown.
+
 ## 2026-12-26 (sixth note): the definition of an algebraic weak factorization system is submitted
 
 TauCeti#71531 (branch `pr/sub-algebraic-wfs`, head e12c5cd591) is your `MorphismProperty/Algebraic.lean`, cleaned up. Do not change the
