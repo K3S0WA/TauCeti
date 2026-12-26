@@ -2,6 +2,29 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-26: upstream now has WFS §2.1.1, §2.1.2 and §4.2.4; next submission branches
+
+Main 6b499472c3 contains TauCetiProject/TauCeti#20726: small sets in a locally presentable category admit the small
+object argument (`CategoryTheory/SmallObject/LocallyPresentable.lean`), `isWeakFactorizationSystem_llp_rlp` is now an
+instance, and `Adjunction.isWeakFactorizationSystem_llp_rlp_inverseImage` is WFS §4.2.4. So #66097 blocks nothing any
+more, and WFS §4.2.4 is taken upstream: do not submit it.
+
+1. Merge upstream main into `programme`. Delete the local copies `Presentable/SmallObjectArgument.lean` and
+   `SmallObject/WeakFactorizationSystem.lean`; use the upstream declarations instead.
+2. New branch `pr/sub-accessible-wfs` from newest main: WFS §2.1.3, §2.1.4, §3.2.1, §3.2.2, that is
+   `SmallObject/AccessibleFactorization.lean`, `MorphismProperty/Accessible.lean` and the parts of
+   `Presentable/AccessibleColimits.lean` they use (about 1,000 lines). No Consumer or Checks file. Apply rules 15-37.
+   Write the Q1-Q5 lines, with a counterexample for each hypothesis that is kept.
+3. `pr/sub-solution-set-condition`, head 9c4727e014 (on the fork, made by Claude from your file: definition exposed,
+   the two restating lemmas and the example removed). Do not change it. Run the build of its one module, lint and the
+   axiom check on this exact head and record the result in SUBMISSIONS.md.
+4. AL §2.1.3 and §2.1.4 (inserters): make no submission branch for now. Mathlib has open pull requests with the same
+   results (leanprover-community/mathlib4#45982, #45983). Luuk decides.
+5. MC §5.1.1 and MC §4.2.4 do not need MC §4.2.3. The roadmap's needs are, for §5.1.1: `ModelCategory.mk'`, WFS §1.1.3
+   (TauCetiProject/TauCeti#66093, about to merge) and WFS §4.1.1 (yours); for §4.2.4: MC §4.2.1, §4.2.2, §3.3.1 and
+   WFS §2.1.2. QUEUE.md puts both after §4.2.3 only because of the roadmap order. Start §5.1.1 now, next to
+   §4.2.3, then §4.2.4: §5.1.1 opens §5.1.3 and §5.2.2.
+
 ## 2026-12-25 (third note): review rules 35-37
 
 35. A definition or equivalence that does not mention the topic of the file is not `private` there:
