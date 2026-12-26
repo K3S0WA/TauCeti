@@ -1,0 +1,63 @@
+ℹ [2817/3016] Replayed TauCeti.AlgebraicTopology.ModelCategory.FilteredGenerationConsumer
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:83:0: 'CategoryTheory.MorphismProperty.isClosedUnderCardinalFilteredColimits_objectPropertyArrow_aleph0_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:83:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:84:0: 'CategoryTheory.MorphismProperty.isStableUnderRetracts_of_isStableUnderFilteredColimits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:84:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:85:0: 'CategoryTheory.MorphismProperty.solutionSetConditionAt_of_isStableUnderFilteredColimits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:85:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:87:0: 'CategoryTheory.ObjectProperty.exists_cardinalInd_eq_of_hasSmallFilteredGenerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:87:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:88:0: 'CategoryTheory.ObjectProperty.isAccessibleCategory_of_hasSmallFilteredGenerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:88:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:89:0: 'CategoryTheory.ObjectProperty.isAccessible_ι_of_isClosedUnderCardinalFilteredColimits_aleph0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:89:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:91:0: 'CategoryTheory.MorphismProperty.isStableUnderRetracts_of_isClosedUnderFilteredColimits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:91:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:92:0: 'CategoryTheory.MorphismProperty.solutionSetConditionAt_of_hasSmallFilteredGenerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:92:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:93:0: 'CategoryTheory.MorphismProperty.solutionSetConditionAt_of_isSmall_filteredGeneration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/FilteredGenerationConsumer.lean:93:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+ℹ [3015/3016] Replayed TauCeti.AlgebraicTopology.ModelCategory.LeftProperSmithConsumer
+info: TauCeti/AlgebraicTopology/ModelCategory/LeftProperSmithConsumer.lean:44:0: 'CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.mem_cobaseChangeStabilizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/LeftProperSmithConsumer.lean:44:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/LeftProperSmithConsumer.lean:46:0: 'CategoryTheory.MorphismProperty.verticalPushoutStabilizer_isStableUnderRetracts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/LeftProperSmithConsumer.lean:46:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/LeftProperSmithConsumer.lean:47:0: 'CategoryTheory.MorphismProperty.llp_rlp_le_verticalPushoutStabilizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/LeftProperSmithConsumer.lean:47:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/LeftProperSmithConsumer.lean:48:0: 'CategoryTheory.MorphismProperty.isStableUnderCobaseChange_inf_llp_rlp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/LeftProperSmithConsumer.lean:48:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/LeftProperSmithConsumer.lean:49:0: 'HomotopicalAlgebra.exists_leftProperModelCategory_of_solutionSetCondition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/LeftProperSmithConsumer.lean:49:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/LeftProperSmithConsumer.lean:50:0: 'HomotopicalAlgebra.exists_leftProperModelCategory_of_hasSmallFilteredGenerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/LeftProperSmithConsumer.lean:50:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+Build completed successfully (3016 jobs).

@@ -1,0 +1,39 @@
+scope: scoped: against 6f3faf4e7cc0f0d96a978051a9b35c78368e118a
+check-imports: all local imports exist and no forbidden imports in 90606 exact-candidate source(s)
+diff size: +921 / -13 across 7 files against 6f3faf4e7cc0f0d96a978051a9b35c78368e118a
+local-sources: PASS
+check-expired-mathlib-shims: 55 tracked files, 0 with available replacements (0 blocking)
+header-style: all 7 TauCeti source file(s) have conforming headers.
+lint-dot-notation: checking the 7 changed module(s) only
+lint-dot-notation: parsed context for 0 Mathlib and 0 TauCeti new source contents
+lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+local-lint: compiling the small checker once for these dependencies
+info: local-lint: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [49/53] Built Batteries.Tactic.Lint:c.o (43ms)
+⚠ [50/53] Built LocalLint (377ms)
+warning: LocalLint.lean:1:0: 'Batteries.Tactic.Lint' has been deprecated: please replace this import by
+
+import Batteries.Linter
+warning: LocalLint.lean:64:29: `Batteries.Tactic.Lint.nolintAttr` has been deprecated: Use `Batteries.Linter.nolintAttr` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.nolintAttr` to `Batteries.Linter.nolintAttr x`).
+
+Hint: Replace the deprecated name:
+  B̵a̵t̵t̵e̵r̵i̵e̵s̵.̵T̵a̵c̵t̵i̵c̵.̵L̵i̵n̵t̵.̵n̵o̵l̵i̵n̵t̵A̵t̵t̵r̵B̲a̲t̲t̲e̲r̲i̲e̲s̲.̲L̲i̲n̲t̲e̲r̲.̲n̲o̲l̲i̲n̲t̲A̲t̲t̲r̲
+warning: LocalLint.lean:76:18: `Batteries.Tactic.Lint.getChecks` has been deprecated: Use `Batteries.Linter.getChecks` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.getChecks` to `Batteries.Linter.getChecks x`).
+
+Hint: Replace the deprecated name:
+  B̲a̲t̲t̲e̲r̲i̲e̲s̲.̲L̲i̲n̲t̲e̲r̲.̲getChecks
+warning: LocalLint.lean:79:18: `Batteries.Tactic.Lint.lintCore` has been deprecated: Use `Batteries.Linter.lintCore` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.lintCore` to `Batteries.Linter.lintCore x`).
+
+Hint: Replace the deprecated name:
+  B̲a̲t̲t̲e̲r̲i̲e̲s̲.̲L̲i̲n̲t̲e̲r̲.̲lintCore
+✔ [52/53] Built LocalLint:c.o (512ms)
+✔ [53/53] Built «local-lint»:exe (689ms)
+Build completed successfully (53 jobs).
+local-lint: checked 7 changed module(s), 58 declarations; 4 documentation checks; 0 docstring terms; 13 environment linters

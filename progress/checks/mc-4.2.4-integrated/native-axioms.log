@@ -1,0 +1,8 @@
+local-axioms: TauCeti.CategoryTheory.ObjectProperty.FilteredGeneration: checked 5 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.CobaseChangeStabilizer: checked 14 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.LeftProperSmithConsumer: checked 1 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.FilteredColimits: checked 11 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.SolutionSetCondition: checked 14 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.LeftProperSmith: checked 8 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.FilteredGenerationConsumer: checked 6 compiled declaration(s)
+local-axioms: checked 7 changed module(s), 59 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
