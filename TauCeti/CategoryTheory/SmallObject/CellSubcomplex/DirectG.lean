@@ -4,36 +4,25 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
 module
-
 public import TauCeti.CategoryTheory.SmallObject.CellSubcomplex.BaseExtension
 public import TauCeti.CategoryTheory.SmallObject.CellSubcomplex.TerminalCell
 public import TauCeti.CategoryTheory.SmallObject.CellSubcomplex.GenericStrict
-
 /-!
 # Strict data for direct cell constructions
-
 The direct base-extension and terminal-cell constructors carry Simpson's strict attachment data.
 Their canonical inclusions are strict as well.
 -/
-
 public section
-
 namespace CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram
-
 open CategoryTheory Limits
-
 universe wJ w v u
-
 variable {C : Type u} [Category.{v} C] [HasPushouts C] {I : MorphismProperty C}
 variable {J : Type wJ} [LinearOrder J] [SuccOrder J] [OrderBot J] [WellFoundedLT J]
 variable {X Y : C} {f : X ⟶ Y} {h : (pushouts I).TransfiniteCompositionOfShape J f}
 variable {G : ∀ (j : J) (_hj : ¬IsMax j), Attachment (I := I)
   (SubcellDiagram.total (h := h)).toOriginal (homOfLE (Order.le_succ j))}
-
 namespace BaseChange
-
 variable {d : SubcellDiagram h} (b : BaseChange d)
-
 /-- Strict attachment data transported through explicit pointwise base extension. -/
 noncomputable def strictData (sd : StrictDataG G d) (hb : IsIso b.toOriginal) :
     StrictDataG G (subdiagram b) where
@@ -72,20 +61,17 @@ noncomputable def strictData (sd : StrictDataG G d) (hb : IsIso b.toOriginal) :
       toOriginalApp b (Order.succ j) = (G j hj).inclusion
     rw [Category.assoc, inl_toOriginalApp]
     exact sd.overInclusion j hj hc
-
 /-- Base extension as a strict selected-cell object. -/
 @[expose, implicit_reducible]
 noncomputable def strictObject (sd : StrictDataG G d) (hb : IsIso b.toOriginal) :
     StrictObjectG h G where
   toSubcell := subdiagram b
   data := strictData b sd hb
-
 /-- The canonical old-to-extended stage natural transformation. -/
 @[expose, implicit_reducible]
 noncomputable def toSubdiagramStages : d.F ⟶ (subdiagram b).F where
   app j := PushoutExtension.inl d.F (bottomBase d.F) b.incl j
   naturality _ _ φ := (PushoutExtension.inl_map d.F (bottomBase d.F) b.incl φ).symm
-
 /-- The canonical inclusion into a base extension. -/
 @[expose, implicit_reducible]
 noncomputable def toSubdiagram : Hom d (subdiagram b) where
@@ -107,7 +93,6 @@ noncomputable def toSubdiagram : Hom d (subdiagram b) where
     exact PushoutExtension.inl_inclApp d.F (bottomBase d.F) b.incl d.incl d.arrow hq j
   cellular j _ _ a := PushoutExtension.isPushout_map d.F (bottomBase d.F) b.incl
     a.generator a.attaching a.inclusion (homOfLE (Order.le_succ j)) a.sub
-
 /-- The canonical strict inclusion into a base extension. -/
 @[expose, implicit_reducible]
 noncomputable def toStrictObjectG (sd : StrictDataG G d) (hb : IsIso b.toOriginal) :
@@ -122,13 +107,9 @@ noncomputable def toStrictObjectG (sd : StrictDataG G d) (hb : IsIso b.toOrigina
       PushoutExtension.inl d.F (bottomBase d.F) b.incl (Order.succ j) =
       sd.inclusion j hj hc ≫ PushoutExtension.inl d.F (bottomBase d.F) b.incl (Order.succ j)
     rfl
-
 end BaseChange
-
 namespace TerminalCell
-
 variable [OrderTop J] {d : SubcellDiagram h} (sd : StrictDataG G d)
-
 /-- A terminal cell with the total presentation's generator and original inclusion. -/
 @[expose, implicit_reducible]
 noncomputable def terminal (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
@@ -147,11 +128,9 @@ noncomputable def terminal (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
   original := by
     rw [hu]
     simpa [SubcellDiagram.total ] using (G j hj).original
-
 omit [WellFoundedLT J] [OrderTop J] in
 lemma bot_ne_terminal {j : J} (hj : ¬IsMax j) : ⊥ ≠ Order.succ j :=
   (Order.lt_succ_of_le_of_not_isMax bot_le hj).ne
-
 /-- The attaching map of a direct terminal extension at one selected cell. -/
 noncomputable def attachingTerminal (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
     (u : (G j hj).A ⟶ d.F.obj j)
@@ -165,7 +144,6 @@ noncomputable def attachingTerminal (j : J) (hj : ¬IsMax j) (htop : Order.succ 
     exact u ≫ oldToObj t (j_ne_top t)
   · have hc' : k ∈ d.cells := (Set.mem_insert_iff.mp hc).resolve_left hkj
     exact sd.attaching k hk hc' ≫ oldToObj t (not_terminal_of_not_isMax t hk)
-
 /-- The generator inclusion of a direct terminal extension at one selected cell. -/
 noncomputable def inclusionTerminal (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
     (u : (G j hj).A ⟶ d.F.obj j)
@@ -180,7 +158,6 @@ noncomputable def inclusionTerminal (j : J) (hj : ¬IsMax j) (htop : Order.succ 
   · have hc' : k ∈ d.cells := (Set.mem_insert_iff.mp hc).resolve_left hkj
     exact sd.inclusion k hk hc' ≫ oldToObj t
       (succ_ne_top_of_ne t (not_terminal_of_not_isMax t hk) hkj)
-
 lemma overAttachingTerminal (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
     (u : (G j hj).A ⟶ d.F.obj j)
     (hu : u ≫ d.toOriginal.app j = (G j hj).attaching)
@@ -219,7 +196,6 @@ lemma overAttachingTerminal (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
           simp only [Category.assoc]
         _ = _ := by rw [oldToObj_objToOld]; simp
     rw [e, sd.overAttaching]
-
 lemma overInclusionTerminal (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
     (u : (G j hj).A ⟶ d.F.obj j)
     (hu : u ≫ d.toOriginal.app j = (G j hj).attaching)
@@ -259,7 +235,6 @@ lemma overInclusionTerminal (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
               d.toOriginal.app (Order.succ k)) := by simp only [Category.assoc]
         _ = _ := by rw [oldToObj_objToOld]; simp
     rw [e, sd.overInclusion]
-
 /-- Strict attachment data for a direct terminal-cell extension. -/
 noncomputable def strictData (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
     (u : (G j hj).A ⟶ d.F.obj j)
@@ -283,7 +258,6 @@ noncomputable def strictData (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤
       exact old_attachment_sub (terminal (d := d) j hj htop u hu) hk hkj (sd.attachment hk hc')
   overAttaching := overAttachingTerminal sd j hj htop u hu
   overInclusion := overInclusionTerminal sd j hj htop u hu
-
 /-- A direct terminal-cell extension as a strict selected-cell object. -/
 @[expose, implicit_reducible]
 noncomputable def strictObject (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
@@ -292,7 +266,6 @@ noncomputable def strictObject (j : J) (hj : ¬IsMax j) (htop : Order.succ j = �
       (G j hj).attaching) : StrictObjectG h G where
   toSubcell := subdiagram (terminal (d := d) j hj htop u hu)
   data := strictData sd j hj htop u hu
-
 /-- The canonical strict inclusion into a direct terminal-cell extension. -/
 @[expose, implicit_reducible]
 noncomputable def toStrictObjectG (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
@@ -328,15 +301,10 @@ noncomputable def toStrictObjectG (j : J) (hj : ¬IsMax j) (htop : Order.succ j 
       change sd.inclusion k hk hc' ≫ oldStage (terminal (d := d) j hj htop u hu) hc
         (Order.succ k) = sd.inclusion k hk hc' ≫ oldToObj (terminal (d := d) j hj htop u hu) hs'
       rw [oldStage_of_ne]
-
 end TerminalCell
-
 universe wκ
-
 namespace BaseChange
-
 variable {d : SubcellDiagram h} (b : BaseChange d) (κ : Cardinal.{wJ}) [Fact κ.IsRegular]
-
 /-- Explicit base extension preserves boundedness when the new base is presentable. -/
 lemma bounded [LocallySmall.{wJ} C] (hd : Bounded κ d) (hb : IsCardinalPresentable b.base κ) :
     Bounded κ (subdiagram b) where
@@ -355,13 +323,9 @@ lemma bounded [LocallySmall.{wJ} C] (hd : Bounded κ d) (hb : IsCardinalPresenta
         | right => exact hb
     exact isCardinalPresentable_of_isColimit _
       (IsPushout.of_hasPushout ((bottomBase d.F).app ⊥) b.incl).isColimit κ hshape
-
 end BaseChange
-
 namespace TerminalCell
-
 variable [OrderTop J] {d : SubcellDiagram h} (κ : Cardinal.{wJ}) [Fact κ.IsRegular]
-
 /-- Terminal-cell attachment preserves boundedness. -/
 lemma bounded (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
     (u : (G j hj).A ⟶ d.F.obj j)
@@ -378,7 +342,5 @@ lemma bounded (j : J) (hj : ¬IsMax j) (htop : Order.succ j = ⊤)
     let _ := hd.bottom
     exact isCardinalPresentable_of_iso
       (oldStageIso (terminal (d := d) j hj htop u hu) (bot_ne_terminal hj)) κ
-
 end TerminalCell
-
 end CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.SubcellDiagram
