@@ -17,3 +17,7 @@ claimed because replaying upstream Mathlib dependencies emits their existing bib
 Only three rebuildable checker binaries from earlier accepted checks were removed to satisfy the
 15 GiB build-start rule; driver sources, the current axiom checker, all sources, commits, refs and
 receipts were retained. See `cleanup.log`.
+
+Follow-up commit `8bcfd8b4abc7759771bcd9f50daf7fa8d48f996a` contains the local-inverse repair,
+which was still unstaged in the original merge commit. The exact file at that follow-up head is the
+one that passed `model-change-focused-replay.log`.
