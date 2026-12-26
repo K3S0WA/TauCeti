@@ -6,12 +6,10 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
-public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.Immersion
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import TauCeti.Geometry.Manifold.ModelTransport.Diffeomorph
 public import TauCeti.Geometry.Manifold.ModelWithCorners.ModelHomeomorph
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Immersions and diffeomorphisms across a linear change of models
@@ -39,6 +37,8 @@ modelled on a half-space moves immersions between the two models.
   whose source model is linearly related to the old one preserves immersions.
 * `TauCeti.isImmersionAtOfComplement_diffeomorph_comp_of_image_range_eq` and
   `TauCeti.isImmersionAt_diffeomorph_comp_of_image_range_eq`: the same for postcomposing.
+* `TauCeti.isSmoothEmbedding_diffeomorph_comp_iff_of_image_range_eq`: postcomposing with such a
+  diffeomorphism neither creates nor destroys a smooth embedding.
 * `TauCeti.isImmersionAtOfComplement_isLocalDiffeomorphAt_comp_of_image_range_eq` and
   `TauCeti.isImmersionAt_isLocalDiffeomorphAt_comp_of_image_range_eq`: the local-diffeomorphism
   version of postcomposition, after shrinking the source chart.
@@ -238,6 +238,29 @@ theorem isImmersionAt_isLocalDiffeomorphAt_comp_of_image_range_eq [IsManifold J�
     IsImmersionAt I J₁ n (g ∘ f) x :=
   (isImmersionAtOfComplement_isLocalDiffeomorphAt_comp_of_image_range_eq B hB hg
     h.isImmersionAtOfComplement_complement).isImmersionAt
+
+/-- Postcomposing a `C^n` embedding with a `C^m` diffeomorphism, `n ≤ m`, whose target model is
+linearly related to the old one gives a `C^n` embedding. -/
+theorem isSmoothEmbedding_diffeomorph_comp_of_image_range_eq [IsManifold J₁ n N₁]
+    (B : E' ≃L[𝕜] E₁') (hB : B '' range J = range J₁) (e : N ≃ₘ^m⟮J, J₁⟯ N₁) (hnm : n ≤ m)
+    (h : IsSmoothEmbedding I J n f) : IsSmoothEmbedding I J₁ n (e ∘ f) :=
+  ⟨IsImmersionOfComplement.isImmersion fun x ↦
+    isImmersionAtOfComplement_diffeomorph_comp_of_image_range_eq B hB e hnm
+      (h.isImmersion.isImmersionOfComplement_complement x),
+    e.toHomeomorph.isEmbedding.comp h.isEmbedding⟩
+
+/-- Postcomposition with a `C^m` diffeomorphism, `n ≤ m`, whose target model is linearly related to
+the old one neither creates nor destroys a `C^n` embedding. -/
+theorem isSmoothEmbedding_diffeomorph_comp_iff_of_image_range_eq [IsManifold J n N]
+    [IsManifold J₁ n N₁] (B : E' ≃L[𝕜] E₁') (hB : B '' range J = range J₁)
+    (e : N ≃ₘ^m⟮J, J₁⟯ N₁) (hnm : n ≤ m) :
+    IsSmoothEmbedding I J₁ n (e ∘ f) ↔ IsSmoothEmbedding I J n f := by
+  refine ⟨fun h ↦ ?_, isSmoothEmbedding_diffeomorph_comp_of_image_range_eq B hB e hnm⟩
+  have hB' : B.symm '' range J₁ = range J := by
+    rw [← hB, ← image_comp]
+    simp
+  have hcomp : e.symm ∘ e ∘ f = f := funext fun x ↦ e.symm_apply_apply (f x)
+  exact hcomp ▸ isSmoothEmbedding_diffeomorph_comp_of_image_range_eq B.symm hB' e.symm hnm h
 
 /-! ### Changing the charts of the source -/
 
