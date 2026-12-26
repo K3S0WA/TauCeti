@@ -9,6 +9,7 @@ public import TauCeti.AlgebraicTopology.ModelCategory.Accessible
 public import TauCeti.AlgebraicTopology.ModelCategory.Induced
 public import TauCeti.AlgebraicTopology.ModelCategory.Recognition
 public import TauCeti.CategoryTheory.MorphismProperty.RightGenerated
+public import TauCeti.CategoryTheory.Presentable.LocallyPresentable
 
 /-!
 # Generation of right-induced model structures
@@ -32,6 +33,8 @@ essential images.
 * `HomotopicalAlgebra.exists_rightInduced_iff_maps`: the exact mapped acyclicity criterion.
 * `HomotopicalAlgebra.exists_rightInduced_cofibrantlyGenerated_iff_maps`: the criterion with
   cofibrant generation and all five inverse-image class equalities.
+* `HomotopicalAlgebra.exists_rightInduced_combinatorial_of_maps`: combinatorial generation by
+  the actual essential images at the object-universe-inclusive generation level.
 * `HomotopicalAlgebra.exists_rightInduced_combinatorial_strictMap`: combinatorial generation by
   the small strict images.
 
@@ -45,7 +48,7 @@ public section
 
 open CategoryTheory Limits
 
-universe w v v' u u'
+universe w w' v v' u u'
 
 namespace CategoryTheory.MorphismProperty
 
@@ -60,6 +63,22 @@ lemma isSmall_of_hasSmallObjectArgument (K : MorphismProperty C)
   let _ := hbot
   let _ := h
   exact SmallObject.isSmall K κ
+
+/-- Every morphism property is small when the whole arrow type is small. -/
+lemma isSmall_of_small_arrow [Small.{w} (Arrow C)] (K : MorphismProperty C) :
+    IsSmall.{w} K where
+  small_toSet := inferInstance
+
+/-- At a universe containing the object universe, local presentability makes every morphism
+property small. This uses smallness of the arrow type, not a false general smallness assertion
+for isomorphism closures at an arbitrary smaller universe. -/
+lemma isSmall_of_isLocallyPresentable_max [IsLocallyPresentable.{max w u} C]
+    (K : MorphismProperty C) : IsSmall.{max w u} K := by
+  let _ : LocallySmall.{max w u} C := by
+    obtain ⟨κ, _, _⟩ := IsLocallyPresentable.exists_cardinal.{max w u} C
+    infer_instance
+  let _ : Small.{max w u} C := small_max.{w} C
+  exact isSmall_of_small_arrow K
 
 /-- Strict and essential images have the same right lifting class. -/
 lemma rlp_strictMap_eq_rlp_map {D : Type u'} [Category.{v'} D]
@@ -135,7 +154,7 @@ theorem exists_rightInduced_of_maps {I J : MorphismProperty M}
     (hgen : IsCofibrantlyGenerated.{w} M I J)
     {F : M ⥤ C} {U : C ⥤ M} (adj : F ⊣ U)
     [HasFiniteLimits C] [HasFiniteColimits C]
-    [HasSmallObjectArgument.{w} (I.map F)] [HasSmallObjectArgument.{w} (J.map F)]
+    [HasSmallObjectArgument.{w'} (I.map F)] [HasSmallObjectArgument.{w'} (J.map F)]
     (h : (J.map F).rlp.llp ≤ (weakEquivalences M).inverseImage U) :
     ∃ MC : ModelCategory C,
       @weakEquivalences _ _ MC.categoryWithWeakEquivalences =
@@ -169,7 +188,7 @@ theorem exists_rightInduced_iff_maps {I J : MorphismProperty M}
     (hgen : IsCofibrantlyGenerated.{w} M I J)
     {F : M ⥤ C} {U : C ⥤ M} (adj : F ⊣ U)
     [HasFiniteLimits C] [HasFiniteColimits C]
-    [HasSmallObjectArgument.{w} (I.map F)] [HasSmallObjectArgument.{w} (J.map F)] :
+    [HasSmallObjectArgument.{w'} (I.map F)] [HasSmallObjectArgument.{w'} (J.map F)] :
     (∃ MC : ModelCategory C,
       @weakEquivalences _ _ MC.categoryWithWeakEquivalences =
           (weakEquivalences M).inverseImage U ∧
@@ -203,10 +222,10 @@ theorem exists_rightInduced_cofibrantlyGenerated_iff_maps
     (hgen : IsCofibrantlyGenerated.{w} M I J)
     {F : M ⥤ C} {U : C ⥤ M} (adj : F ⊣ U)
     [HasFiniteLimits C] [HasFiniteColimits C]
-    [HasSmallObjectArgument.{w} (I.map F)] [HasSmallObjectArgument.{w} (J.map F)] :
-    (∃ (MC : ModelCategory C) (hI : (I.map F).IsSmall.{w})
-        (hJ : (J.map F).IsSmall.{w}),
-      @IsCofibrantlyGenerated.{w} C _ MC (I.map F) (J.map F) hI hJ ∧
+    [HasSmallObjectArgument.{w'} (I.map F)] [HasSmallObjectArgument.{w'} (J.map F)] :
+    (∃ (MC : ModelCategory C) (hI : (I.map F).IsSmall.{w'})
+        (hJ : (J.map F).IsSmall.{w'}),
+      @IsCofibrantlyGenerated.{w'} C _ MC (I.map F) (J.map F) hI hJ ∧
       @weakEquivalences _ _ MC.categoryWithWeakEquivalences =
           (weakEquivalences M).inverseImage U ∧
         @fibrations _ _ MC.categoryWithFibrations = (fibrations M).inverseImage U ∧
@@ -223,8 +242,8 @@ theorem exists_rightInduced_cofibrantlyGenerated_iff_maps
     exact trivialCofibrations_sub_weakEquivalences C
   · intro h
     obtain ⟨MC, hW, hF, hC, hTC, hTF⟩ := exists_rightInduced_of_maps hgen adj h
-    let hI : (I.map F).IsSmall.{w} := isSmall_of_hasSmallObjectArgument _
-    let hJ : (J.map F).IsSmall.{w} := isSmall_of_hasSmallObjectArgument _
+    let hI : (I.map F).IsSmall.{w'} := isSmall_of_hasSmallObjectArgument _
+    let hJ : (J.map F).IsSmall.{w'} := isSmall_of_hasSmallObjectArgument _
     have hK := rlp_map_trivialFibrations hgen adj
     have hL := rlp_map_fibrations hgen adj
     refine ⟨MC, hI, hJ, ?_, hW, hF, hC, hTC, hTF⟩
@@ -233,6 +252,49 @@ theorem exists_rightInduced_cofibrantlyGenerated_iff_maps
       hasSmallObjectArgument_J := inferInstance
       cofibrations_eq := hC.trans (congrArg llp hK).symm
       trivialCofibrations_eq := hTC.trans (congrArg llp hL).symm }
+
+/-- Combinatorial right induction with the actual essential-image generators. The generation
+universe includes the object universe of `C`; hence the mapped classes are small and locally
+presentable supplies their small-object arguments. All five class equalities remain in
+inverse-image form. -/
+theorem exists_rightInduced_combinatorial_of_maps
+    {I J : MorphismProperty M} [I.IsSmall.{w}] [J.IsSmall.{w}]
+    (hcomb : IsCombinatorialModel.{w} M I J)
+    {F : M ⥤ C} {U : C ⥤ M} (adj : F ⊣ U)
+    [IsLocallyPresentable.{max w u'} C]
+    (h : (J.map F).rlp.llp ≤ (weakEquivalences M).inverseImage U) :
+    ∃ MC : ModelCategory C,
+      @IsCombinatorialModel.{max w u'} C _ MC (I.map F) (J.map F)
+        (isSmall_of_isLocallyPresentable_max _) (isSmall_of_isLocallyPresentable_max _) ∧
+      @weakEquivalences _ _ MC.categoryWithWeakEquivalences =
+          (weakEquivalences M).inverseImage U ∧
+        @fibrations _ _ MC.categoryWithFibrations = (fibrations M).inverseImage U ∧
+        @cofibrations _ _ MC.categoryWithCofibrations =
+          ((trivialFibrations M).inverseImage U).llp ∧
+        @trivialCofibrations _ _ MC.categoryWithCofibrations MC.categoryWithWeakEquivalences =
+          ((fibrations M).inverseImage U).llp ∧
+        @trivialFibrations _ _ MC.categoryWithFibrations MC.categoryWithWeakEquivalences =
+          (trivialFibrations M).inverseImage U := by
+  let _ : (I.map F).IsSmall.{max w u'} := isSmall_of_isLocallyPresentable_max _
+  let _ : (J.map F).IsSmall.{max w u'} := isSmall_of_isLocallyPresentable_max _
+  let _ : HasFiniteLimits C := inferInstance
+  let _ : HasFiniteColimits C := hasFiniteColimits_of_hasColimitsOfSize C
+  let _ : HasSmallObjectArgument.{max w u'} (I.map F) :=
+    hasSmallObjectArgument_of_isLocallyPresentable _
+  let _ : HasSmallObjectArgument.{max w u'} (J.map F) :=
+    hasSmallObjectArgument_of_isLocallyPresentable _
+  obtain ⟨MC, hW, hF, hC, hTC, hTF⟩ :=
+    exists_rightInduced_of_maps hcomb.isCofibrantlyGenerated adj h
+  have hK := rlp_map_trivialFibrations hcomb.isCofibrantlyGenerated adj
+  have hL := rlp_map_fibrations hcomb.isCofibrantlyGenerated adj
+  refine ⟨MC, ?_, hW, hF, hC, hTC, hTF⟩
+  exact {
+    isCofibrantlyGenerated := {
+      hasSmallObjectArgument_I := inferInstance
+      hasSmallObjectArgument_J := inferInstance
+      cofibrations_eq := hC.trans (congrArg llp hK).symm
+      trivialCofibrations_eq := hTC.trans (congrArg llp hL).symm }
+    isLocallyPresentable := inferInstance }
 
 /-- Combinatorial right induction with small strict-image generators. Their right lifting classes
 are equal to those of the essential images by `rlp_strictMap_eq_rlp_map`. This theorem deliberately

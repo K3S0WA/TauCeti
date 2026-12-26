@@ -31,7 +31,7 @@ public section
 
 open CategoryTheory Limits MorphismProperty HomotopicalAlgebra
 
-universe w v u
+universe w v v' u u'
 
 namespace HomotopicalAlgebra.InducedGeneratorsConsumer
 
@@ -359,9 +359,31 @@ theorem generator_map_not_isSmall : ¬ IsSmall.{w} (generator.{w}.map (𝟭 Obj.
 
 end CodiscreteCounterexample
 
+section MappedCombinatorialConsumer
+
+variable {M : Type u} [Category.{v} M] [ModelCategory M]
+variable {C : Type u'} [Category.{v'} C]
+variable {I J : MorphismProperty M} [I.IsSmall.{w}] [J.IsSmall.{w}]
+
+/-- The recognition-first construction supplies the actual essential-image combinatorial generators
+at the object-universe-inclusive generation level. -/
+example (hcomb : IsCombinatorialModel.{w} M I J) {F : M ⥤ C} {U : C ⥤ M} (adj : F ⊣ U)
+    [IsLocallyPresentable.{max w u'} C]
+    (h : (J.map F).rlp.llp ≤ (weakEquivalences M).inverseImage U) :
+    ∃ MC : ModelCategory C,
+      @IsCombinatorialModel.{max w u'} C _ MC (I.map F) (J.map F)
+        (isSmall_of_isLocallyPresentable_max _) (isSmall_of_isLocallyPresentable_max _) ∧
+      @weakEquivalences _ _ MC.categoryWithWeakEquivalences =
+        (weakEquivalences M).inverseImage U := by
+  obtain ⟨MC, hMC, hW, _⟩ := exists_rightInduced_combinatorial_of_maps hcomb adj h
+  exact ⟨MC, hMC, hW⟩
+
+end MappedCombinatorialConsumer
+
 #check @exists_rightInduced_of_maps
 #check @exists_rightInduced_iff_maps
 #check @exists_rightInduced_cofibrantlyGenerated_iff_maps
+#check @exists_rightInduced_combinatorial_of_maps
 #check @exists_rightInduced_combinatorial_strictMap
 #check @type_rightInduced_cofibrantlyGenerated
 #check @CodiscreteCounterexample.combinatorial
@@ -372,6 +394,7 @@ end CodiscreteCounterexample
 #print axioms HomotopicalAlgebra.exists_rightInduced_of_maps
 #print axioms HomotopicalAlgebra.exists_rightInduced_iff_maps
 #print axioms HomotopicalAlgebra.exists_rightInduced_cofibrantlyGenerated_iff_maps
+#print axioms HomotopicalAlgebra.exists_rightInduced_combinatorial_of_maps
 #print axioms HomotopicalAlgebra.exists_rightInduced_combinatorial_strictMap
 #print axioms HomotopicalAlgebra.InducedGeneratorsConsumer.type_rightInduced_cofibrantlyGenerated
 #print axioms CodiscreteCounterexample.combinatorial
