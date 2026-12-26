@@ -6,7 +6,13 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.MorphismProperty.IsSmall
+public import Mathlib.CategoryTheory.MorphismProperty.Comma
+public import Mathlib.CategoryTheory.MorphismProperty.Retract
+public import Mathlib.CategoryTheory.Limits.Comma
 public import Mathlib.CategoryTheory.Presentable.SolutionSetCondition
+public import TauCeti.CategoryTheory.ObjectProperty.FilteredGeneration
+
+import TauCeti.CategoryTheory.Limits.Retraction
 
 /-!
 # The solution-set condition for a class of morphisms
@@ -36,12 +42,13 @@ variable {C : Type u} [Category.{v} C]
 /-- For each map `i` of `I`, there is a small subset `W₀` of `W` through which every commutative
 square from `i` to a map of `W` factors. -/
 def SolutionSetConditionAt (W I : MorphismProperty C) : Prop :=
-  ∀ ⦃A B : C⦄ (i : A ⟶ B), I i → ∃ W₀ : MorphismProperty C, W₀.IsSmall.{w} ∧ W₀ ≤ W ∧
+  ∀ ⦃A B : C⦄ (i : A ⟶ B), I i →
+    ∃ W₀ : MorphismProperty C, W₀.IsSmall.{w} ∧ W₀ ≤ W ∧
     ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f →
-      ∀ sq : Arrow.mk i ⟶ Arrow.mk f,
+      ∀ sq : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk f,
         ∃ (X' Y' : C) (f' : X' ⟶ Y') (_ : W₀ f')
-          (a : Arrow.mk i ⟶ Arrow.mk f')
-          (b : Arrow.mk f' ⟶ Arrow.mk f), a ≫ b = sq
+          (a : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk f')
+          (b : CategoryTheory.Arrow.mk f' ⟶ CategoryTheory.Arrow.mk f), a ≫ b = sq
 
 namespace SolutionSetConditionAt
 
@@ -50,10 +57,10 @@ variable {W I I' : MorphismProperty C}
 /-- Introduce a solution-set condition from its defining per-source factorization property. -/
 lemma of (h : ∀ ⦃A B : C⦄ (i : A ⟶ B), I i → ∃ W₀ : MorphismProperty C,
     W₀.IsSmall.{w} ∧ W₀ ≤ W ∧ ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f →
-      ∀ sq : Arrow.mk i ⟶ Arrow.mk f,
+      ∀ sq : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk f,
         ∃ (X' Y' : C) (f' : X' ⟶ Y') (_ : W₀ f')
-          (a : Arrow.mk i ⟶ Arrow.mk f')
-          (b : Arrow.mk f' ⟶ Arrow.mk f), a ≫ b = sq) :
+          (a : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk f')
+          (b : CategoryTheory.Arrow.mk f' ⟶ CategoryTheory.Arrow.mk f), a ≫ b = sq) :
     SolutionSetConditionAt.{w} W I := h
 
 /-- Extract the small solution set attached to one source map, together with its factorization
@@ -61,10 +68,10 @@ property. -/
 lemma exists_solutionSet (h : SolutionSetConditionAt.{w} W I) {A B : C} (i : A ⟶ B)
     (hi : I i) : ∃ W₀ : MorphismProperty C, W₀.IsSmall.{w} ∧ W₀ ≤ W ∧
       ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f →
-        ∀ sq : Arrow.mk i ⟶ Arrow.mk f,
+        ∀ sq : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk f,
           ∃ (X' Y' : C) (f' : X' ⟶ Y') (_ : W₀ f')
-            (a : Arrow.mk i ⟶ Arrow.mk f')
-            (b : Arrow.mk f' ⟶ Arrow.mk f), a ≫ b = sq :=
+            (a : CategoryTheory.Arrow.mk i ⟶ CategoryTheory.Arrow.mk f')
+            (b : CategoryTheory.Arrow.mk f' ⟶ CategoryTheory.Arrow.mk f), a ≫ b = sq :=
   h i hi
 
 /-- The solution-set condition is antitone in the class of sources. -/
@@ -95,20 +102,80 @@ theorem solutionSetConditionAt_of_isAccessible (W I : MorphismProperty C)
     SolutionSetConditionAt.{w} W I := by
   intro A B i _
   obtain ⟨ι, X, s, hs⟩ := SolutionSetCondition.of_isCardinalAccessible.{w}
-    (ObjectProperty.ι (fun f : Arrow C ↦ W f.hom)) (Arrow.mk i)
+    (ObjectProperty.ι (fun f : Arrow C ↦ W f.hom)) (CategoryTheory.Arrow.mk i)
   refine ⟨ofHoms (fun j ↦ (X j).obj.hom), inferInstance,
     (ofHoms_le_iff _ _).2 (fun j ↦ (X j).property), ?_⟩
   intro X' Y' f hf sq
-  let x : ObjectProperty.FullSubcategory (fun f : Arrow C ↦ W f.hom) := ⟨Arrow.mk f, hf⟩
+  let x : ObjectProperty.FullSubcategory (fun f : Arrow C ↦ W f.hom) :=
+    ⟨CategoryTheory.Arrow.mk f, hf⟩
   obtain ⟨j, g, h⟩ := hs x sq
   let f' := (X j).obj.hom
-  let hX : (X j).obj = Arrow.mk f' := (Arrow.mk_eq _).symm
+  let hX : (X j).obj = CategoryTheory.Arrow.mk f' := (CategoryTheory.Arrow.mk_eq _).symm
   let a := s j ≫ eqToHom hX
   let b := eqToHom hX.symm ≫ g.hom
   refine ⟨_, _, f', .mk j, a, b, ?_⟩
   simp only [ObjectProperty.ι_map, ObjectProperty.ι_obj, x] at g h
   simpa only [a, b, Category.assoc, eqToHom_trans_assoc, eqToHom_trans, eqToHom_refl,
     Category.id_comp] using h
+
+/-- Filtered-colimit closure in the arrow category implies stability under retracts. A retract
+is the sequential colimit obtained by iterating the associated split idempotent. -/
+theorem isStableUnderRetracts_of_isClosedUnderFilteredColimits (W : MorphismProperty C)
+    [W.objectPropertyArrow.IsClosedUnderCardinalFilteredColimits
+      (Cardinal.aleph0 : Cardinal.{w})] : W.IsStableUnderRetracts where
+  of_retract h hg := by
+    let _ : IsSplitEpi h.r := ⟨⟨h.i, h.retract⟩⟩
+    let _ : IsCardinalFiltered (ULift.{w} ℕ) (Cardinal.aleph0 : Cardinal.{w}) :=
+      (isCardinalFiltered_aleph0_iff _).2 inferInstance
+    let _ : W.objectPropertyArrow.IsClosedUnderColimitsOfShape (ULift.{w} ℕ) :=
+      ObjectProperty.IsClosedUnderCardinalFilteredColimits.isCardinalClosedUnderColimitsOfShape'
+        W.objectPropertyArrow (Cardinal.aleph0 : Cardinal.{w}) (ULift.{w} ℕ)
+    have hc := h.r.isColimitOfSequenceOfIsSplitEpi.whiskerEquivalence
+      (ULift.orderIso : ULift.{w} ℕ ≃o ℕ).equivalence
+    exact W.objectPropertyArrow.prop_of_isColimit hc (fun _ ↦ hg)
+
+/-- An ordinary small class of maps can serve as the essentially small generating object property
+in `Arrow C`. -/
+theorem hasSmallFilteredGenerator_objectPropertyArrow_of_isSmall
+    (W W₀ : MorphismProperty C) [W₀.IsSmall.{w}] (h₀ : W₀ ≤ W)
+    (hgen : W.objectPropertyArrow ≤ ObjectProperty.ind.{w} W₀.objectPropertyArrow) :
+    W.objectPropertyArrow.HasSmallFilteredGenerator.{w} := by
+  let _ : ObjectProperty.Small.{w} W₀.objectPropertyArrow :=
+    IsSmall.small_toSet (W := W₀)
+  unfold ObjectProperty.HasSmallFilteredGenerator
+  refine ⟨W₀.objectPropertyArrow, inferInstance, ?_, hgen⟩
+  intro f hf
+  exact h₀ f.hom hf
+
+/-- Small filtered generation and filtered-colimit closure give the solution-set condition at
+every class `I`, without requiring `W` itself to be small. -/
+theorem solutionSetConditionAt_of_hasSmallFilteredGenerator [IsLocallyPresentable.{w} C]
+    (W I : MorphismProperty C)
+    [W.objectPropertyArrow.IsClosedUnderCardinalFilteredColimits
+      (Cardinal.aleph0 : Cardinal.{w})]
+    (h : W.objectPropertyArrow.HasSmallFilteredGenerator.{w}) :
+    SolutionSetConditionAt.{w} W I := by
+  let _ : Limits.HasColimitsOfSize.{w, w} (Arrow C) :=
+    inferInstanceAs (Limits.HasColimitsOfSize.{w, w} (Comma (𝟭 C) (𝟭 C)))
+  let _ : IsAccessibleCategory.{w}
+      (ObjectProperty.FullSubcategory (fun f : Arrow C ↦ W f.hom)) :=
+    ObjectProperty.isAccessibleCategory_of_hasSmallFilteredGenerator W.objectPropertyArrow h
+  let _ : (ObjectProperty.ι (fun f : Arrow C ↦ W f.hom)).IsAccessible.{w} :=
+    ObjectProperty.isAccessible_ι_of_isClosedUnderCardinalFilteredColimits_aleph0
+      W.objectPropertyArrow
+  exact solutionSetConditionAt_of_isAccessible W I
+
+/-- A small class of maps generating `W` under filtered colimits in the arrow category gives the
+solution-set condition at every class `I`. -/
+theorem solutionSetConditionAt_of_isSmall_filteredGeneration [IsLocallyPresentable.{w} C]
+    (W I W₀ : MorphismProperty C)
+    [W.objectPropertyArrow.IsClosedUnderCardinalFilteredColimits
+      (Cardinal.aleph0 : Cardinal.{w})]
+    [W₀.IsSmall.{w}] (h₀ : W₀ ≤ W)
+    (hgen : W.objectPropertyArrow ≤ ObjectProperty.ind.{w} W₀.objectPropertyArrow) :
+    SolutionSetConditionAt.{w} W I :=
+  solutionSetConditionAt_of_hasSmallFilteredGenerator W I
+    (hasSmallFilteredGenerator_objectPropertyArrow_of_isSmall W W₀ h₀ hgen)
 
 /-- Two identity maps in a discrete two-object category give a concrete small class satisfying the
 solution-set condition at the whole class of maps. -/
