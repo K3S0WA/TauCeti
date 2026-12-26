@@ -56,7 +56,7 @@ lemma exists_cofibrant_replacement_map {A B QA QB : C} (qA : QA ⟶ A) (qB : QB 
 
 /-- Middle-map cancellation between cofibrant objects, in the form giving the last map. -/
 lemma weakEquivalence_last_of_cofibrant {A B E D : C} (u : A ⟶ B) (v : B ⟶ E)
-    (w : E ⟶ D) [IsCofibrant A] [IsCofibrant B] [IsCofibrant E] [IsCofibrant D]
+    (w : E ⟶ D) [IsCofibrant A] [IsCofibrant E]
     [WeakEquivalence (u ≫ v)] [WeakEquivalence (v ≫ w)] : WeakEquivalence w := by
   let h : CofibrantBrownFactorization (u ≫ v) := Classical.arbitrary _
   let g : pushout u h.i ⟶ E := pushout.desc v h.p (by rw [h.fac])
@@ -83,7 +83,7 @@ lemma weakEquivalence_last_of_cofibrant {A B E D : C} (u : A ⟶ B) (v : B ⟶ E
 /-- Two-out-of-six between cofibrant objects. -/
 lemma weakEquivalence_of_comp_left_right_of_cofibrant {A B E D : C}
     (u : A ⟶ B) (v : B ⟶ E) (w : E ⟶ D)
-    [IsCofibrant A] [IsCofibrant B] [IsCofibrant E] [IsCofibrant D]
+    [IsCofibrant A] [IsCofibrant E]
     [WeakEquivalence (u ≫ v)] [WeakEquivalence (v ≫ w)] :
     WeakEquivalence u ∧ WeakEquivalence v ∧ WeakEquivalence w ∧
       WeakEquivalence (u ≫ v ≫ w) := by
@@ -226,6 +226,8 @@ theorem rightInduced_acyclicity_of_pathObject (U : N ⥤ M) [U.IsRightAdjoint]
     (hpath : ∀ X, ∃ (P : N) (w : R X ⟶ P) (p : P ⟶ R X ⨯ R X),
       w ≫ p = diag (R X) ∧ WeakEquivalence (U.map w) ∧ Fibration (U.map p)) :
     ((fibrations M).inverseImage U).llp ≤ (weakEquivalences M).inverseImage U := by
+  apply (exists_rightInduced_iff U).1
+  apply (exists_rightInduced_iff U).2
   intro X Y f hf
   obtain ⟨Rf, hRf⟩ := hRmap f
   let _ := hψ X; let _ := hψ Y
