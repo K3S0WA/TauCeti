@@ -1,0 +1,51 @@
+✔ [2643/2668] Unpacked TauCeti.SetTheory.Cardinal.HasCardinalLT
+✔ [2644/2668] Unpacked TauCeti.SetTheory.Ordinal.ToType
+✔ [2650/2668] Built TauCeti.CategoryTheory.Presentable.Equifier (678ms)
+✔ [2651/2673] Built TauCeti.SetTheory.Cardinal.Arithmetic (841ms)
+✔ [2653/2673] Built TauCeti.CategoryTheory.Endofunctor.Pointed (831ms)
+✔ [2656/2678] Built TauCeti.CategoryTheory.Inserter.Accessible (1.3s)
+✔ [2662/2678] Built TauCeti.CategoryTheory.Inserter.Algebra (1.1s)
+✔ [2668/2753] Built TauCeti.SetTheory.Cardinal.AlephOne (965ms)
+✔ [2813/2854] Unpacked TauCeti.CategoryTheory.Presentable.FullyFaithful
+✔ [2818/2855] Built TauCeti.CategoryTheory.Inserter.AccessibleLimits (1.0s)
+✔ [2832/2855] Unpacked TauCeti.CategoryTheory.ObjectProperty.Small
+✔ [2835/2942] Built TauCeti.CategoryTheory.Presentable.AlgebraEquifiers (2.1s)
+✔ [2903/2943] Built TauCeti.CategoryTheory.ObjectProperty.Retract (783ms)
+✔ [2911/2955] Built TauCeti.CategoryTheory.Presentable.Pi (1.7s)
+✔ [2920/2958] Built TauCeti.CategoryTheory.ObjectProperty.CardinalInd (877ms)
+✔ [2926/2958] Built TauCeti.CategoryTheory.Presentable.AccessibleColimits (1.1s)
+✔ [2933/2982] Built TauCeti.CategoryTheory.Inserter.JointAccessibleLimits (725ms)
+✔ [2949/2982] Unpacked TauCeti.CategoryTheory.Functor.KanExtension.Dense
+✔ [2951/2982] Unpacked TauCeti.CategoryTheory.Presentable.LocallyPresentable
+✔ [2953/2982] Built TauCeti.CategoryTheory.MorphismProperty.LiftingProperty (537ms)
+✔ [2955/2982] Built TauCeti.CategoryTheory.SmallObject.LocallyPresentable (612ms)
+✔ [2957/2982] Built TauCeti.CategoryTheory.MorphismProperty.RightLifted (513ms)
+✔ [2959/2982] Built TauCeti.CategoryTheory.MorphismProperty.WeakFactorizationSystem (1.1s)
+✔ [2961/2982] Built TauCeti.AlgebraicTopology.ModelCategory.Induced (701ms)
+✔ [2963/2982] Built TauCeti.CategoryTheory.SmallObject.AccessibleFactorization (1.7s)
+✔ [2965/2982] Built TauCeti.CategoryTheory.MorphismProperty.Accessible (448ms)
+✔ [2967/2982] Built TauCeti.CategoryTheory.Presentable.EquifierPresentable (5.1s)
+✔ [2969/2982] Built TauCeti.AlgebraicTopology.ModelCategory.Accessible (395ms)
+✔ [2971/2982] Built TauCeti.CategoryTheory.Presentable.EquifierAccessible (470ms)
+✔ [2973/2982] Built TauCeti.AlgebraicTopology.ModelCategory.InducedGenerators (466ms)
+✔ [2975/2982] Built TauCeti.CategoryTheory.Presentable.JointEquifierAccessible (469ms)
+✔ [2977/2982] Built TauCeti.CategoryTheory.Presentable.CoalgebraAccessible (978ms)
+✔ [2979/2982] Built TauCeti.CategoryTheory.Presentable.AlgebraAccessible (1.0s)
+ℹ [2981/2982] Built TauCeti.AlgebraicTopology.ModelCategory.InducedGeneratorsConsumer (9.0s)
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:52:0: 'HomotopicalAlgebra.rlp_map_eq_inverseImage_trivialFibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:52:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:53:0: 'HomotopicalAlgebra.rlp_map_eq_inverseImage_fibrations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:53:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:54:0: 'HomotopicalAlgebra.exists_rightInduced_of_isCofibrantlyGenerated_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:54:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:55:0: 'HomotopicalAlgebra.exists_cofibrantlyGenerated_rightInduced_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:55:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:56:0: 'HomotopicalAlgebra.exists_combinatorialModel_rightInduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:56:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+Build completed successfully (2982 jobs).

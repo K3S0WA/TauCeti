@@ -1,0 +1,12 @@
+2026-12-26T10:07:53Z
+## HEAD (no branch)
+96e01e121d6bd56d136dd72b24604d352b8621b9
+6646e22153886d92155da6012796b26f05d2d9101f4c8b0983d96fcc21442c36  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-mc-5.1.3-integrated/TauCeti/CategoryTheory/Inserter/Accessible.lean
+a77d00e19eadb38d20d82ca6b24a578c5be8ff03d1e788729fad412be2061bef  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-mc-5.1.3-integrated/TauCeti/CategoryTheory/Inserter/AccessibleLimits.lean
+cc06c2cc455fcf63e32f27f230da8c416343c4a228e23b15cab985c53fa6deb8  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-mc-5.1.3-integrated/TauCeti/CategoryTheory/Inserter/JointAccessibleLimits.lean
+d864d084051343941814e1d3c2c10b7b521bbb48b52981dede658040cad75efe  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-mc-5.1.3-integrated/TauCeti/CategoryTheory/Presentable/AlgebraAccessible.lean
+c0fa3cc4446aa5a3e7b5a423cde82b64378f24036890d1f3fd639c69c62765ad  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-mc-5.1.3-integrated/TauCeti/CategoryTheory/Presentable/CoalgebraAccessible.lean
+aed52e634afd0e1873a87064c166fa8fd37aa8ea723b511d03a26a1513adf79e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-mc-5.1.3-integrated/TauCeti/AlgebraicTopology/ModelCategory/InducedGenerators.lean
+19953a62e4fa4ab939e650c93eb4e9566416ea7a5b3a081da0590392e5cfde9f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-mc-5.1.3-integrated/TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  225G   22G  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

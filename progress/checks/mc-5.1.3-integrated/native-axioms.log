@@ -1,0 +1,8 @@
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.InducedGenerators: checked 8 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Inserter.JointAccessibleLimits: checked 17 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.AlgebraAccessible: checked 37 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Presentable.CoalgebraAccessible: checked 32 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Inserter.Accessible: checked 23 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.InducedGeneratorsConsumer: checked 0 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Inserter.AccessibleLimits: checked 14 compiled declaration(s)
+local-axioms: checked 7 changed module(s), 131 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

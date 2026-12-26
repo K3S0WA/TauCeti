@@ -8409,3 +8409,26 @@ warning-fatal replay and declaration spans (max 24) also pass. Result and Q1–Q
 `progress/SUBMISSIONS.md` and `checks/sub-solution-set-condition/QUALITY.md`. Initial count
 assertions were corrected; no source or branch was modified. Next: merge upstream main and prepare
 `pr/sub-accessible-wfs`.
+
+## MC §5.1.3 accepted and integrated; MC §5.2.2 launched — 2026-12-26T10:12:00Z
+
+Accepted Direction B of `smy45mujw` at `b347659008f1ed84f381564ef605b4f9c30c48d7`: exact mapped
+right-class identities, the five-class acyclicity iff and conditional combinatorial generation by
+`I.map F`/`J.map F`. The `max w uC` smallness argument uses smallness of `Arrow C`, not
+strictMap/isoClosure conflation. Independent checks passed the 2,772-job build, both replays,
+five standard-only axiom reports, native **8/0** and exact-base lint. The swarm is closed solved;
+the unselected alternative is preserved without acceptance. Review: `checks/mc-5.1.3-accepted/`.
+
+Integrated the accepted proof as `96e01e121d6bd56d136dd72b24604d352b8621b9`, together with the
+cleaned inserter adaptation `2b0e126c2af`. The adaptation restores public inserter-limit exports,
+uses the correct namespace and unfolds Bool-indexed projections explicitly. The initial private-
+import and downstream synthesis failures are resolved, not hidden. Combined checks passed the
+**2,982-job seven-module --wfail build**, all seven replays, native **131/0** and exact-base lint
+(**129 declarations/13 linters/no findings**). Review: `checks/mc-5.1.3-integrated/`. No full
+verifier, external CI, push or PR is claimed.
+
+Started two-member Ultramath `smy49fzef` for MC §5.2.2 at base `96e01e121d6`, with selected Kimi,
+maximum reasoning, **400 steps each and 720 minutes**. A takes the direct path-object lifting
+proof; B takes the cylinder/opposite route. The statement retains replacement naturality and adds
+no accessibility or local presentability. Fresh PR/Intention searches returned zero matches.
+Preflight: `checks/next-mc-5.2.2/PREFLIGHT.md`. MC §4.2.3 follows. Refresh the safety bundle.

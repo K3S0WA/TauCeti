@@ -753,7 +753,10 @@ the eleven `pr/sub-*` head queries had not yet returned PRs.
 - AL §1.2.3 — `Presentable/EquifierPresentable.lean` needs `Presentable/Equifier.lean`; waits for own `pr/sub-algebra-equifiers`.
 - AL §1.2.4 — `Presentable/EquifierAccessible.lean` needs `EquifierPresentable.lean` and `OrdinalChains.lean`; waits for own AL §1.2.3 and removal of the non-submittable OrdinalChains import.
 - AL §1.2.5 — `Presentable/JointEquifierAccessible.lean` needs `EquifierAccessible.lean` and `Presentable/Pi.lean`; waits for own AL §1.2.4 and `pr/sub-accessible-pi`.
-- AL §2.1.4 — `Inserter/AccessibleLimits.lean` needs `Inserter/Accessible.lean` and `OrdinalChains.lean`; waits for the reserved own inserter-accessible submission and removal of the OrdinalChains import.
+- AL §2.1.4 — `pr/sub-inserter-accessible` contains `Inserter/Accessible.lean` and
+  `Inserter/AccessibleLimits.lean` with no `OrdinalChains` import; its exact-head three-check gate
+  passed. The integrated downstream adaptation also passed. No PR has been opened by this
+  coordinator.
 - AL §2.1.5 — `Inserter/JointAccessibleLimits.lean` needs `Inserter/AccessibleLimits.lean` and `Presentable/Pi.lean`; waits for own AL §2.1.4 and `pr/sub-accessible-pi`.
 - AL §3.1.1 — categorical-pullback accessibility needs `JointEquifierAccessible.lean`, `Inserter/AccessibleLimits.lean` and `OrdinalChains.lean`; waits for own AL §1.2.5, AL §2.1.4 and removal of the wrapper import.
 - AL §3.1.2 — `Inserter/Iso/AccessibleLimits.lean` needs `Inserter/AccessibleLimits.lean` and `JointEquifierAccessible.lean`; waits for own AL §2.1.4 and AL §1.2.5 (`Iso/Basic.lean` can be carried by that package).

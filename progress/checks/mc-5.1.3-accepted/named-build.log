@@ -1,0 +1,18 @@
+ℹ [2771/2772] Replayed TauCeti.AlgebraicTopology.ModelCategory.InducedGeneratorsConsumer
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:52:0: 'HomotopicalAlgebra.rlp_map_eq_inverseImage_trivialFibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:52:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:53:0: 'HomotopicalAlgebra.rlp_map_eq_inverseImage_fibrations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:53:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:54:0: 'HomotopicalAlgebra.exists_rightInduced_of_isCofibrantlyGenerated_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:54:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:55:0: 'HomotopicalAlgebra.exists_cofibrantlyGenerated_rightInduced_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:55:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:56:0: 'HomotopicalAlgebra.exists_combinatorialModel_rightInduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TauCeti/AlgebraicTopology/ModelCategory/InducedGeneratorsConsumer.lean:56:0: `#`-commands, such as '#print', are not allowed in 'Mathlib' [linter.hashCommand]
+Build completed successfully (2772 jobs).
