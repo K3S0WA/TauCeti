@@ -8822,3 +8822,27 @@ Launch preflight: `checks/next-al-5.1.3/PREFLIGHT.md`; branches were committed i
 bytes**, SHA-256 `6fc8c87454ce4b9fa6bf4cbede736d5b2779730da6a10e06da72ef9884065d7b`.
 AL §6.2.1 follows after independent verification and integration. MC §4.2.3 and excluded work
 remain stopped.
+
+
+## AL §5.1.3 accepted and integrated — 2026-12-26T22:45:11Z
+
+Ultramath `smy4x2azw` ended solved with both reports accepted. Algebra head
+`d610d8f7b7c3308f2a5e5057416a442168410924` and coalgebra head
+`ef6db52dcf48361707586d8218ccc86b9bebe2b0` were cherry-picked onto
+`integrated/al-isofibration-suppliers`, giving exact integrated head
+`5f49f24ebe36f92487f2e7ff5a37227e02d9dd65`. The scope is exactly two new files, +453/−0 against
+`5c005618f7316a2c7386a3b654613db259a6def4`.
+
+The independent combined gate (job `jmy507ft5`, exit 0) passed one **2,168-job** warning-fatal
+build, both exact-source replays, the ordinary combined consumer and Q3 consumer. It checked all 18
+faithful/conservative/isofibration APIs, all six creation APIs and six concrete `Type 0` witnesses.
+Fourteen principal and two Q3 axiom reports are standard-only; native LocalAxioms reports **104/0**;
+exact-base lint reports **104 declarations**, 22 documentation checks, 13 environment linters and no
+findings. Long lines pass and declaration spans are at most **29**. Disk remained about **20 GiB**
+free, with the 15-GiB start threshold checked before every build/replay. Logs:
+`.scratch/integrated-al-5.1.3/`; review/Q1–Q5: `checks/al-5.1.3-integrated/`.
+
+AL §6.1.1 `b6daf0449b8ad803c7b4bd229e9ca5e58a39ac4f` is not an ancestor of the integrated head;
+the merge base is `acc4df3b149481dc82c441d5709f5221ef8b31c3`. AL §6.2.1 therefore needs a
+separately checked combined base. No full verifier, external CI, push, PR, issue or comment is
+claimed. Refresh the safety bundle with both accepted direction heads and the integrated head.
