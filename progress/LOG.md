@@ -8492,3 +8492,13 @@ checks passed the **12,772-job six-module --wfail build**, all six replays, two 
 standard-only axiom reports, native **223/0**, exact-base lint (**218 declarations/13 linters/no
 findings**), actual long lines and member spans (maximum 49). Recorded in SUBMISSIONS and
 `checks/sub-morse-triad-r1/`. Refresh the bundle. Projective-spans repair and MC §4.2.3 continue.
+
+## MC §4.2.3 P1c r2 A checkpoint reviewed — 2026-12-26T13:45:00Z
+
+Direction A's `17bd13e03e5bf9760825b77c8812bcc4ccfc1fc5` is a valid direct-construction
+checkpoint, not MC §4.2.3. It has explicit base extensions and terminal-cell attachments but no
+actual filtered exhaustive family or Smith assembly. Rejected as the full target with a concrete
+continuation request. Member evidence: 2,678-job build, eight replays and 13 standard-only axiom
+reports. Additional coordinator checks: native **672/0** and exact-base lint (**671 declarations/
+13 linters/no findings**). Review: `checks/mc-4.2.3-p1c-r2/A_CHECKPOINT_REVIEW.md`. Direction A
+continues once; B and the projective-spans repair remain active. Refresh the safety bundle.

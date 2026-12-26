@@ -1,0 +1,9 @@
+local-axioms: TauCeti.CategoryTheory.SmallObject.CellSubcomplex.Filtered: checked 77 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.SmallObject.CellSubcomplex.Union: checked 140 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.SmallObject.CellSubcomplex.Strict: checked 136 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.SmallObject.CellSubcomplex.Extension: checked 4 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.SmallObject.CellSubcomplex.Direct: checked 40 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.SmallObject.CellSubcomplex.TerminalCell: checked 146 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.SmallObject.CellSubcomplex.BaseExtension: checked 78 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.SmallObject.CellSubcomplex.Short: checked 51 compiled declaration(s)
+local-axioms: checked 8 changed module(s), 672 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
