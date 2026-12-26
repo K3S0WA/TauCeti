@@ -8607,3 +8607,15 @@ nine standard-only principal axiom reports, native **207/0**, exact-base lint (*
 13 linters/no findings**) and actual long lines. Recorded in SUBMISSIONS and
 `checks/sub-accessible-wfs-r1/`. Refresh the bundle. Inserter repair continues; homotopy-colimits
 and ball-exterior follow next.
+
+## Homotopy-colimits and ball-exterior repairs launched — 2026-12-26T17:29:00Z
+
+Started `smy4ovz64`: two selected Kimi members, maximum reasoning, **400 steps each and 720
+minutes**. `pr/sub-homotopy-colimits-r1` starts at merge `50d4e6ca0b5f` (original `60f84620bd` +
+upstream `c7483bbfab1`); `pr/sub-ball-exterior-boundary-sum-r1` starts at merge `667023c54a17`
+(original `d79b732660` + the same upstream). Original refs unchanged. Full launch:
+`checks/review-fixes-fifth-20261226/LAUNCH_NEXT.md`. Only the new ball file may move;
+`Boundary/BallExterior.lean` stays in place for #70405. Seven default-size launches
+(`smy4otvua`, `smy4ou713`, `smy4oug94`, `smy4ouorj`, `smy4ouyhz`, `smy4ov9gp`, `smy4ovnbe`)
+were stopped before work. MC §4.2.3 stays stopped; collars and gluing remain off limits.
+Refresh the bundle.
