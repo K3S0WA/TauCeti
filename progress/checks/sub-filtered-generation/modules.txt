@@ -1,0 +1,3 @@
+TauCeti.CategoryTheory.Presentable.FilteredClosure
+TauCeti.CategoryTheory.Presentable.FilteredSubsetPresentation
+TauCeti.CategoryTheory.ObjectProperty.FilteredGeneration

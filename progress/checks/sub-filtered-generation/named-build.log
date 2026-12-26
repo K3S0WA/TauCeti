@@ -1,0 +1,8 @@
+✔ [2759/2774] Unpacked TauCeti.CategoryTheory.ObjectProperty.Small
+✔ [2760/2774] Unpacked TauCeti.CategoryTheory.Presentable.FullyFaithful
+✔ [2765/2774] Built TauCeti.CategoryTheory.ObjectProperty.Retract (471ms)
+✔ [2767/2774] Built TauCeti.CategoryTheory.Presentable.FilteredClosure (687ms)
+✔ [2769/2774] Built TauCeti.CategoryTheory.ObjectProperty.CardinalInd (554ms)
+✔ [2771/2774] Built TauCeti.CategoryTheory.Presentable.FilteredSubsetPresentation (837ms)
+✔ [2773/2774] Built TauCeti.CategoryTheory.ObjectProperty.FilteredGeneration (457ms)
+Build completed successfully (2774 jobs).

@@ -811,3 +811,29 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
 - **Verification status:** current three-check submission gate satisfied on the exact committed
   head; no full verifier, full receipt or external CI is claimed. No push, PR, issue or comment
   was made by this coordinator. The safety bundle was refreshed after the final head and verified.
+
+### `pr/sub-filtered-generation` — exact-head verification 2026-12-26
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; prerequisite of ModelCategories §4.2.4 and of
+  the filtered-presentation work in AccessibleLimits.
+- **Upstream base:** `a31b7cbf0fdf6b09aec33aa02e503d4375e3b711`.
+- **Exact head:** `f17f4e93033edd4f1fb05e830f577d0acbcce119`.
+- **Files / added lines:** `TauCeti/CategoryTheory/Presentable/FilteredClosure.lean` (215),
+  `TauCeti/CategoryTheory/Presentable/FilteredSubsetPresentation.lean` (269), and
+  `TauCeti/CategoryTheory/ObjectProperty/FilteredGeneration.lean` (129); **613 total**. No Consumer
+  or Checks file is included.
+- **Description.** Produces small closed filtered subsets, bounded filtered-subset and closed-subset
+  colimit presentations, and accessibility from an essentially small filtered generator. The final
+  `cardinalInd` theorem supplies the accessibility and accessible-embedding premises used by the
+  left proper Smith theorem.
+- **Three checks on exact head:** changed-module warning-fatal build **2,774 jobs**; exact-base lint
+  **92 declarations/13 environment linters/no findings**; native LocalAxioms **93 declarations/zero
+  violations**. All three exact-source warning-fatal replays, actual `long_lines.py`, forbidden-
+  construct checks and declaration spans (maximum 41) pass. [Q1–Q5](checks/sub-filtered-generation/QUALITY.md).
+- **Verification status:** current three-check submission gate satisfied on the exact committed
+  head; no full verifier, full receipt or external CI is claimed. No push, PR, issue or comment was
+  made by this coordinator. The safety bundle was refreshed after this result and verified.
+- **Eligibility correction:** the earlier zero-eligibility conclusion is superseded. TauCeti#66097
+  no longer blocks anything; upstream #20726 provides the locally presentable small object argument.
+  Claude is submitting `pr/sub-solution-set-condition` and `pr/sub-accessible-wfs` separately.
+  [Corrected audit](checks/recovery-20261225/ELIGIBILITY.md).

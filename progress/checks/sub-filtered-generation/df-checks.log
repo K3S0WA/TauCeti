@@ -1,0 +1,24 @@
+2026-12-26T08:29:00Z
+submission gate 15 GiB start
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-26T08:29:03Z
+warning-fatal replay TauCeti_CategoryTheory_Presentable_FilteredClosure.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-26T08:29:04Z
+warning-fatal replay TauCeti_CategoryTheory_Presentable_FilteredSubsetPresentation.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-26T08:29:05Z
+warning-fatal replay TauCeti_CategoryTheory_ObjectProperty_FilteredGeneration.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-26T08:29:06Z
+native LocalAxioms
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-26T08:29:07Z
+exact-base scoped lint
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   15G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

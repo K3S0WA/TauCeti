@@ -1,0 +1,16 @@
+{
+  "date_utc": "2026-12-26T08:33:56Z",
+  "queries": [
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open HasSmallFilteredGenerator",
+      "total_count": 0,
+      "incomplete_results": false
+    },
+    {
+      "query": "repo:TauCetiProject/TauCeti is:pr is:open FilteredSubsetPresentation",
+      "total_count": 0,
+      "incomplete_results": false
+    }
+  ],
+  "scope": "Targeted GitHub open-PR lexical searches, not an exhaustive added-line scan of every open PR."
+}

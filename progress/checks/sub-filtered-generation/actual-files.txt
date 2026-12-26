@@ -1,0 +1,3 @@
+TauCeti/CategoryTheory/ObjectProperty/FilteredGeneration.lean
+TauCeti/CategoryTheory/Presentable/FilteredClosure.lean
+TauCeti/CategoryTheory/Presentable/FilteredSubsetPresentation.lean

@@ -1,0 +1,8 @@
+2026-12-26T08:33:19Z
+## pr/sub-filtered-generation
+f17f4e93033edd4f1fb05e830f577d0acbcce119
+871788cdd9167b9e14112f936179afdda498fbec2e92ce80a79689348b7d1e60  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessible-completeness-r2/TauCeti/CategoryTheory/Presentable/FilteredClosure.lean
+18b34410467ab7c7b387e746500a05b56b19bf9546326b695668c2aadec97aa2  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessible-completeness-r2/TauCeti/CategoryTheory/Presentable/FilteredSubsetPresentation.lean
+3b7a5cfde3f66e9af17e8f34461b2178b4035f44621624f31041f08b76a24375  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessible-completeness-r2/TauCeti/CategoryTheory/ObjectProperty/FilteredGeneration.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   15G  95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

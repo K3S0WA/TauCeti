@@ -1,0 +1,4 @@
+Q1 exact-name and defining-formula search for filtered generation
+2026-12-26T08:42:09Z
+PATTERN: HasSmallFilteredGenerator|FilteredSubsetPresentation|exists_closed_filtered_subset|exists_cardinalInd_eq_of_hasSmallFilteredGenerator|isCardinalFiltered_iUnion_supTransfiniteIterate|mk_functions_le_of_isRegular|power_succ_two_pow_le
+UPSTREAM MAIN
