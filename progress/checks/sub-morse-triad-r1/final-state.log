@@ -1,0 +1,11 @@
+2026-12-26T13:34:52Z
+## pr/sub-morse-triad-r1
+0b4c775a26ae89ecbef541cb9086d6c72f160385
+4792bcfb21da52d0c11668e315c0278880b7acf87551954f78ae8caae5812517  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-sub-morse-triad-r1/TauCeti/Algebra/Order/Ring/Basic.lean
+05cf59550219e52d669df6d555285dbc7c1164e85f294d7f6db92b43305fbb9d  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-sub-morse-triad-r1/TauCeti/Geometry/Manifold/Boundary/Interior.lean
+2976a67e9fdc71bc59ce9f31aead82df38ebdcd0de85451dfd9931fdebdc6c4c  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-sub-morse-triad-r1/TauCeti/Geometry/Manifold/Morse/Interior.lean
+3a173bbaa3a1fff58a8ad016a8a9d702a274962905d3f50e7104ac384c5b9f61  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-sub-morse-triad-r1/TauCeti/Geometry/Manifold/Morse/Triad/Basic.lean
+79c2fb08830fb2f68fb74e8f6051591b99f8210946896c9781421a56a2d2779b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-sub-morse-triad-r1/TauCeti/Geometry/Manifold/Morse/Triad/Existence.lean
+63eec537ff8adc0547ae514407a653ce26503fb9a9454996812305ba9affda91  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-sub-morse-triad-r1/TauCeti/Topology/Algebra/Support.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  229G   17G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -858,3 +858,29 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
   [Review](checks/sub-inserter-accessible/REVIEW.md).
 - **Verification status:** the exact detached fork head passed and was not changed. No full verifier,
   full receipt or external CI is claimed. No push, PR, issue or comment was made by this coordinator.
+
+
+### `pr/sub-morse-triad-r1` — exact-head review repair 2026-12-26
+
+- **Roadmap labels:** `Roadmap: GeometricTopology`; GT1.3.1.02, repairing TauCeti#70404.
+- **Upstream base:** `8595e2c236b64191c0b6e0b6f8cb527b70c54db9`.
+- **Exact head:** `0b4c775a26ae89ecbef541cb9086d6c72f160385`.
+- **Files / added lines:** 31 in `TauCeti/Algebra/Order/Ring/Basic.lean`, 37 in
+  `TauCeti/Geometry/Manifold/Boundary/Interior.lean`, 66 in
+  `TauCeti/Geometry/Manifold/Morse/Interior.lean`, 38 in
+  `TauCeti/Geometry/Manifold/Morse/Triad/Basic.lean`, 454 in
+  `TauCeti/Geometry/Manifold/Morse/Triad/Existence.lean`, and 12 in
+  `TauCeti/Topology/Algebra/Support.lean`; **638 additions and 1 deletion**.
+- **Description.** Consolidates the excellent-triad existence API and constructs the seed on a
+  Hausdorff sigma-compact manifold using the direct endpoint-fibre argument. Adds the reviewed
+  interior extension and Morse APIs, interior support of the perturbation, first-differentiability
+  critical-point lemmas, evaluation equations and Hirsch references. No collar or gluing result is
+  included, and the original `pr/sub-morse-triad` is unchanged.
+- **Three checks on exact head:** changed-module warning-fatal build **12,772 jobs**; exact-base
+  lint **218 declarations/13 environment linters/no findings**; native LocalAxioms **223
+  declarations/zero violations**. All six exact-source replays and both ordinary-import consumers
+  pass. [Coordinator review](checks/sub-morse-triad-r1/REVIEW.md);
+  [Q1–Q5](checks/sub-morse-triad-r1/QUALITY.md).
+- **Verification status:** the requested new branch passed the complete three-check gate on the
+  exact committed head. No full verifier, external CI, push, PR, issue or comment was made by this
+  coordinator. Claude pushes it to TauCeti#70404. The safety bundle was refreshed after the result.

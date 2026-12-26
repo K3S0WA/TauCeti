@@ -1,0 +1,10 @@
+TauCeti.one_sub_mul_add_mul_one_sub_eq_zero_iff.{u_1} {R : Type u_1} [CommRing R] [LinearOrder R]
+  [IsStrictOrderedRing R] {a r : R} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hr0 : 0 ≤ r) (hr1 : r < 1) :
+  (1 - a) * r + a * (1 - r) = 0 ↔ a = 0 ∧ r = 0
+TauCeti.one_sub_mul_add_mul_one_sub_eq_one_iff.{u_1} {R : Type u_1} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+  {a r : R} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hr0 : 0 ≤ r) (hr1 : r < 1) : (1 - a) * r + a * (1 - r) = 1 ↔ a = 1 ∧ r = 0
+TauCeti.eventuallyEq_of_tsupport_sub_subset_compl.{u_3, u_4} {Y : Type u_3} {M : Type u_4} [TopologicalSpace Y]
+  [AddGroup M] {f g : Y → M} {s : Set Y} (h : (tsupport fun y => f y - g y) ⊆ sᶜ) {x : Y} (hx : x ∈ s) : f =ᶠ[nhds x] g
+'TauCeti.one_sub_mul_add_mul_one_sub_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.one_sub_mul_add_mul_one_sub_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.eventuallyEq_of_tsupport_sub_subset_compl' depends on axioms: [propext, Classical.choice, Quot.sound]

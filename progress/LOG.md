@@ -8481,3 +8481,14 @@ MC §4.2.3 continues; MC §6.1.3 is not started while MC §5.1.3 requires strict
 Recorded `pr/sub-filtered-generation` as submitted unchanged by Claude as **TauCeti#71247**.
 RULES.md now includes 43–52. The rewritten APIs for TauCeti#70399/#70403 are queued for adaptation
 after these repairs, as is the stronger public path-object statement. Refresh the bundle.
+
+## `pr/sub-morse-triad-r1` accepted — 2026-12-26T13:36:00Z
+
+Accepted `smy4eerx2` Direction B at `0b4c775a26ae89ecbef541cb9086d6c72f160385`. The requested new
+branch was fast-forwarded from merge base `ed2608ce0d72` to that exact commit; original
+`pr/sub-morse-triad` remains `06951e00d82b`. All eight review repairs are present, including the
+sigma-compact seed and interior support conclusion, with no collar/gluing additions. Independent
+checks passed the **12,772-job six-module --wfail build**, all six replays, two consumers with seven
+standard-only axiom reports, native **223/0**, exact-base lint (**218 declarations/13 linters/no
+findings**), actual long lines and member spans (maximum 49). Recorded in SUBMISSIONS and
+`checks/sub-morse-triad-r1/`. Refresh the bundle. Projective-spans repair and MC §4.2.3 continue.
