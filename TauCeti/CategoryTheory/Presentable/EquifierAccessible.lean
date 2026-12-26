@@ -8,7 +8,6 @@ module
 public import TauCeti.CategoryTheory.ObjectProperty.CardinalInd
 public import TauCeti.CategoryTheory.Presentable.EquifierPresentable
 
-import TauCeti.CategoryTheory.Presentable.OrdinalChains
 import Mathlib.CategoryTheory.Presentable.Uniformization
 /-!
 # Accessibility of equifiers
@@ -146,17 +145,13 @@ theorem isAccessibleCategory_equifier (φ ψ : F ⟶ G)
   let _ : G.IsCardinalAccessible κ₀ := hF₀ true
   let _ : F.PreservesCardinalPresentable κ₀ := hP₀ false
   let _ : HasColimitsOfShape κ₀.ord.ToType K :=
-    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
-      κ₀ κ₀ le_rfl).1 K
+    HasCardinalFilteredColimits.hasColimitsOfShape K κ₀ κ₀.ord.ToType
   let _ : HasColimitsOfShape κ₀.ord.ToType L :=
-    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₂, v₁, w, u₂, u₁, w}
-      κ₀ κ₀ le_rfl).1 L
+    HasCardinalFilteredColimits.hasColimitsOfShape L κ₀ κ₀.ord.ToType
   let _ : PreservesColimitsOfShape κ₀.ord.ToType F :=
-    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
-      κ₀ κ₀ le_rfl).2 F).2
+    F.preservesColimitsOfShape_of_isCardinalAccessible κ₀ κ₀.ord.ToType
   let _ : PreservesColimitsOfShape κ₀.ord.ToType G :=
-    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
-      κ₀ κ₀ le_rfl).2 G).2
+    G.preservesColimitsOfShape_of_isCardinalAccessible κ₀ κ₀.ord.ToType
   obtain ⟨κ, _, hκ₀κ, -⟩ := Cardinal.SharplyLT.exists_of_pair κ₀ κ₀
   let _ : IsCardinalAccessibleCategory K κ := hκ₀κ.isCardinalAccessibleCategory K
   let _ : IsCardinalAccessibleCategory L κ := hκ₀κ.isCardinalAccessibleCategory L
@@ -188,17 +183,13 @@ theorem equifier_ι_isAccessible (φ ψ : F ⟶ G)
   let _ : F.IsCardinalAccessible κ₀ := hF₀ false
   let _ : G.IsCardinalAccessible κ₀ := hF₀ true
   let _ : HasColimitsOfShape κ₀.ord.ToType K :=
-    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
-      κ₀ κ₀ le_rfl).1 K
+    HasCardinalFilteredColimits.hasColimitsOfShape K κ₀ κ₀.ord.ToType
   let _ : HasColimitsOfShape κ₀.ord.ToType L :=
-    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₂, v₁, w, u₂, u₁, w}
-      κ₀ κ₀ le_rfl).1 L
+    HasCardinalFilteredColimits.hasColimitsOfShape L κ₀ κ₀.ord.ToType
   let _ : PreservesColimitsOfShape κ₀.ord.ToType F :=
-    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
-      κ₀ κ₀ le_rfl).2 F).2
+    F.preservesColimitsOfShape_of_isCardinalAccessible κ₀ κ₀.ord.ToType
   let _ : PreservesColimitsOfShape κ₀.ord.ToType G :=
-    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
-      κ₀ κ₀ le_rfl).2 G).2
+    G.preservesColimitsOfShape_of_isCardinalAccessible κ₀ κ₀.ord.ToType
   obtain ⟨κ, _, hκ₀κ, -⟩ := Cardinal.SharplyLT.exists_of_pair κ₀ κ₀
   let _ : IsCardinalAccessibleCategory K κ := hκ₀κ.isCardinalAccessibleCategory K
   let _ : IsCardinalAccessibleCategory L κ := hκ₀κ.isCardinalAccessibleCategory L

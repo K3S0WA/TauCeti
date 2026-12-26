@@ -10,7 +10,6 @@ public import TauCeti.CategoryTheory.Inserter.AccessibleLimits
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
 public import TauCeti.CategoryTheory.Products.Basic
 
-import TauCeti.CategoryTheory.Presentable.OrdinalChains
 import Mathlib.CategoryTheory.Presentable.Uniformization
 /-!
 # Accessible categorical pullbacks
@@ -759,20 +758,15 @@ theorem isAccessibleCategory_categoricalPullback
   have := Functor.isCardinalAccessible_of_le F hFlam.le
   have := Functor.isCardinalAccessible_of_le G hGlam.le
   let _ : HasColimitsOfShape lam.ord.ToType A :=
-    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
-      lam lam le_rfl).1 A
+    HasCardinalFilteredColimits.hasColimitsOfShape A lam lam.ord.ToType
   let _ : HasColimitsOfShape lam.ord.ToType B :=
-    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₂, v₁, w, u₂, u₁, w}
-      lam lam le_rfl).1 B
+    HasCardinalFilteredColimits.hasColimitsOfShape B lam lam.ord.ToType
   let _ : HasColimitsOfShape lam.ord.ToType C :=
-    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₃, v₂, w, u₃, u₂, w}
-      lam lam le_rfl).1 C
+    HasCardinalFilteredColimits.hasColimitsOfShape C lam lam.ord.ToType
   let _ : PreservesColimitsOfShape lam.ord.ToType F :=
-    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
-      lam lam le_rfl).2 F).2
+    F.preservesColimitsOfShape_of_isCardinalAccessible lam lam.ord.ToType
   let _ : PreservesColimitsOfShape lam.ord.ToType G :=
-    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₃, v₂, w, u₃, u₂, w}
-      lam lam le_rfl).2 G).2
+    G.preservesColimitsOfShape_of_isCardinalAccessible lam lam.ord.ToType
   obtain ⟨κ, _, hlamκ, -⟩ := Cardinal.SharplyLT.exists_of_pair lam lam
   let hFκ := hFlam.trans hlamκ; let hGκ := hGlam.trans hlamκ
   have := hFκ.isCardinalAccessibleCategory A; have := hFκ.isCardinalAccessibleCategory B
@@ -807,20 +801,15 @@ theorem π₁_isAccessible
   have := Functor.isCardinalAccessible_of_le F hFlam.le
   have := Functor.isCardinalAccessible_of_le G hGlam.le
   let _ : HasColimitsOfShape lam.ord.ToType A :=
-    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
-      lam lam le_rfl).1 A
+    HasCardinalFilteredColimits.hasColimitsOfShape A lam lam.ord.ToType
   let _ : HasColimitsOfShape lam.ord.ToType B :=
-    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₂, v₁, w, u₂, u₁, w}
-      lam lam le_rfl).1 B
+    HasCardinalFilteredColimits.hasColimitsOfShape B lam lam.ord.ToType
   let _ : HasColimitsOfShape lam.ord.ToType C :=
-    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₃, v₂, w, u₃, u₂, w}
-      lam lam le_rfl).1 C
+    HasCardinalFilteredColimits.hasColimitsOfShape C lam lam.ord.ToType
   let _ : PreservesColimitsOfShape lam.ord.ToType F :=
-    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
-      lam lam le_rfl).2 F).2
+    F.preservesColimitsOfShape_of_isCardinalAccessible lam lam.ord.ToType
   let _ : PreservesColimitsOfShape lam.ord.ToType G :=
-    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₃, v₂, w, u₃, u₂, w}
-      lam lam le_rfl).2 G).2
+    G.preservesColimitsOfShape_of_isCardinalAccessible lam lam.ord.ToType
   obtain ⟨κ, _, hlamκ, -⟩ := Cardinal.SharplyLT.exists_of_pair lam lam
   let hFκ := hFlam.trans hlamκ; let hGκ := hGlam.trans hlamκ
   have := hFκ.isCardinalAccessibleCategory A; have := hFκ.isCardinalAccessibleCategory B
@@ -856,20 +845,15 @@ theorem π₂_isAccessible
   have := Functor.isCardinalAccessible_of_le F hFlam.le
   have := Functor.isCardinalAccessible_of_le G hGlam.le
   let _ : HasColimitsOfShape lam.ord.ToType A :=
-    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
-      lam lam le_rfl).1 A
+    HasCardinalFilteredColimits.hasColimitsOfShape A lam lam.ord.ToType
   let _ : HasColimitsOfShape lam.ord.ToType B :=
-    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₂, v₁, w, u₂, u₁, w}
-      lam lam le_rfl).1 B
+    HasCardinalFilteredColimits.hasColimitsOfShape B lam lam.ord.ToType
   let _ : HasColimitsOfShape lam.ord.ToType C :=
-    (hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₃, v₂, w, u₃, u₂, w}
-      lam lam le_rfl).1 C
+    HasCardinalFilteredColimits.hasColimitsOfShape C lam lam.ord.ToType
   let _ : PreservesColimitsOfShape lam.ord.ToType F :=
-    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₁, v₂, w, u₁, u₂, w}
-      lam lam le_rfl).2 F).2
+    F.preservesColimitsOfShape_of_isCardinalAccessible lam lam.ord.ToType
   let _ : PreservesColimitsOfShape lam.ord.ToType G :=
-    ((hasColimitsOfShape_ord_toType_and_preservesColimitsOfShape.{w, v₃, v₂, w, u₃, u₂, w}
-      lam lam le_rfl).2 G).2
+    G.preservesColimitsOfShape_of_isCardinalAccessible lam lam.ord.ToType
   obtain ⟨κ, _, hlamκ, -⟩ := Cardinal.SharplyLT.exists_of_pair lam lam
   let hFκ := hFlam.trans hlamκ; let hGκ := hGlam.trans hlamκ
   have := hFκ.isCardinalAccessibleCategory A; have := hFκ.isCardinalAccessibleCategory B
