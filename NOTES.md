@@ -2,6 +2,45 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-26 (fourth note): five pull requests updated; rules 53-58; WFS Layer 5 moved to another roadmap
+
+### A. Pushed
+
+- `pr/sub-projective-spans-r1` (908d6428e5) is now TauCeti#70398, `pr/sub-morse-triad-r1` (0b4c775a26) is TauCeti#70404. Both good.
+  Do not change them.
+- Rewritten by Claude after review; adapt `programme` when convenient:
+  - TauCeti#70402 (AL 1.1.3, head f199c36fb7): `Pi.componentCocone` and `Pi.isColimitCoconeOfComponents` are gone. Use
+    `(Pi.eval C i).mapCocone c` and `Limits.Cocone.isColimitOfPiEval`; new instance `Pi.preservesColimitsOfSize_eval`; for two
+    categories `Limits.Cocone.isColimitOfProd`. `isCardinalPresentable_pi_of_forall` and `isCardinalAccessible_pi` no longer need
+    filtered colimits in the components. The binary versions no longer take `Cardinal.aleph0 <= k`; `C`, `D` and `k` are explicit
+    in `isCardinalAccessibleCategory_prod`.
+  - TauCeti#70400 (AL 1.2.1, 1.2.2, 5.1.1, 5.1.2, head 5a134a36e7): `Presentable/Equifier.lean` is now
+    `ObjectProperty/Equifier.lean`, `Presentable/AlgebraEquifiers.lean` is `Inserter/Equifier.lean`. The eight lemmas
+    `..._unit_app_f`, `..._counit_app_hom` are gone. New: closure instances for `jointEquifier`.
+  - TauCeti#70401 (MC 1.1.4, 2.3.2, head 825ecfdbce): new `ModelCategory/Homotopy.lean` with
+    `weakEquivalence_of_leftHomotopyRel_id` and `LeftHomotopyRel.exists_section`. `ModelCategory.weakEquivalence_of` is now
+    `weakEquivalences_le_of_cofibrations_eq_of_fibrantObjects_le`, with an inclusion of fibrant objects; `fibrations_eq` takes
+    equal trivial cofibrations; new `eq_of_cofibrations_eq_of_weakEquivalences_eq`.
+
+### B. Rules 53-58, from these reviews
+
+53. Before writing a natural transformation with a naturality proof, try to compose existing ones by whiskering (here Mathlib's
+    `Inserter.τ` with the unit, counit or multiplication).
+54. The version of a notion for a family has the same closure instances as the version for one pair.
+55. A comparison of two structures is proved in one direction under an inclusion; the equality applies it twice. A lemma about one
+    object assumes something about that object, not about all objects.
+56. Extensionality of a structure is a lemma of its own, not part of the proof of a uniqueness theorem.
+57. The name of a transfer lemma contains its hypotheses (`..._of_cofibrations_eq`). No name that repeats a Mathlib name with
+    another meaning in a smaller namespace (`ModelCategory.isCofibrant_iff`), and none ending in `_of`.
+58. A one-directional step of a proof is private when the final statement contains it.
+
+### C. WFS Layer 5 has moved
+
+Since 2026-12-25 (TauCetiRoadmap#7683) Layer 5 of WeakFactorizationSystems belongs to the roadmap AlgebraicWeakFactorizationSystems:
+the old §5.1.1, §5.1.2, §5.2.1 are now its §2.1.2, §2.1.3, §2.1.4, with the same definitions; the old §5.1.3 corresponds to §3.1.2
+and the old §5.1.4 to §3.2.2, whose statements have changed and must be compared. Keep what is proved. Mark the open rows §5.2.2,
+§5.2.3, §5.3.1, §5.3.2 "moved, wait for Luuk" and do not start them; start nothing else from the new roadmap.
+
 ## 2026-12-26 (third note): fix two reviewed pull requests; two others rewritten; rules 43-52; MC §5.1.3 to be restated
 
 ### A. Two review fixes for you, before new proofs (they can run next to MC §4.2.3)
