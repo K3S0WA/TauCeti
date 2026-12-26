@@ -769,3 +769,19 @@ Not proved and therefore not candidates: MC §4.2.3 (active; cell-presentation g
 MC §5.1.2 and MC §6.1.2. WFS §5.1.1 is already supplied by the upstream recognition/WFS API and needs
 no duplicate branch. AL §7.1.3 is already open as TauCeti#69366; MC §1.2.2 is already open as #68591.
 Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not recreated or modified.
+
+### `pr/sub-solution-set-condition` — exact-head verification 2026-12-26
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §4.2.1.
+- **Upstream base:** `6b499472c3d0a85cfd01265ba898e62e04b82f77`.
+- **Exact head:** `9c4727e01437e3455d8c618ae22d371cbaff76cb`.
+- **Files / added lines:** 96 in `TauCeti/AlgebraicTopology/ModelCategory/SolutionSetCondition.lean`.
+- **Description.** Exposes Beke's solution-set condition for morphism classes, with antitonicity,
+  small-class and accessible-class solutions. The definition is exposed and no anonymous example is
+  included. The exact head and ref were left unchanged.
+- **Three checks on exact head:** changed-module warning-fatal build **2,618 jobs**; exact-base lint
+  **4 declarations/13 environment linters/no findings**; native LocalAxioms **5 declarations/zero
+  violations**. The exact-source warning-fatal replay also passes. [Q1–Q5](checks/sub-solution-set-condition/QUALITY.md).
+- **Verification status:** current three-check submission gate satisfied on the exact committed
+  head; no full verifier or full receipt is required and no external CI is claimed. No push, PR,
+  issue or comment was made by this coordinator.

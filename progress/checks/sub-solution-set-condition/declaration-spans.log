@@ -1,0 +1,6 @@
+../verify-cat-presentability/TauCeti/AlgebraicTopology/ModelCategory/SolutionSetCondition.lean
+  SolutionSetConditionAt: lines 39-52, span 14
+  anti: lines 53-62, span 10
+  solutionSetConditionAt_of_isSmall: lines 63-72, span 10
+  solutionSetConditionAt_of_isAccessible: lines 73-96, span 24
+  declarations: 4; maximum span: 24

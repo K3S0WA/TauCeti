@@ -1974,3 +1974,9 @@ Updated: 2026-12-22T09:10:00Z
     counterexample. The unfinished constructor was removed and its exact failures preserved. Kind:
     Lean formulation/process. Rule 3/18/19: do not use an unfinished base-extension subdiagram as
     evidence for filtered small-subcomplex presentation.
+
+345. **The solution-set verification driver initially asserted the wrong declaration counts.** The
+    actual native audit is 5 declarations and scoped lint is 4, not the earlier guesses of 6 and 5.
+    The gate itself passed on the first run; the assertions were corrected to the observed counts
+    and no candidate source was changed. Kind: tooling/process. Rule 16: read checker output before
+    fixing expected counts, and distinguish a harness assertion from a proof failure.

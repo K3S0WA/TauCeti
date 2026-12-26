@@ -8399,3 +8399,13 @@ gap. The 2,672-job build, all replays, native **527/0** and scoped lint pass. Di
 elaboration. Both reports are preserved in `checks/mc-4.2.3-p1c-checkpoint/`. B continues toward
 coherent strict union/filteredness; A has abandoned its direction. Refresh the backup. No
 acceptance, full verifier, external CI, push or PR is claimed.
+
+## pr/sub-solution-set-condition exact-head checks — 2026-12-26T00:25:58Z
+
+Ran the required three-check gate on exact head `9c4727e01437e3455d8c618ae22d371cbaff76cb`
+without changing its ref: **2,618-job --wfail build**, exact-base lint against `6b499472c3`
+(**4 declarations/13 linters/no findings**), and native LocalAxioms **5/0**. The exact-source
+warning-fatal replay and declaration spans (max 24) also pass. Result and Q1–Q5 are recorded in
+`progress/SUBMISSIONS.md` and `checks/sub-solution-set-condition/QUALITY.md`. Initial count
+assertions were corrected; no source or branch was modified. Next: merge upstream main and prepare
+`pr/sub-accessible-wfs`.
