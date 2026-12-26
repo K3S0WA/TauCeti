@@ -1,0 +1,53 @@
+@exists_rightInduced_iff : ∀ {M : Type u_3} [inst : Category.{u_1, u_3} M] [inst_1 : ModelCategory M] {C : Type u_4}
+  [inst_2 : Category.{u_2, u_4} C] (U : C ⥤ M) [U.IsRightAdjoint] [HasFiniteLimits C] [HasFiniteColimits C]
+  [((trivialFibrations M).inverseImage U).llp.HasFactorization ((trivialFibrations M).inverseImage U)]
+  [((fibrations M).inverseImage U).llp.HasFactorization ((fibrations M).inverseImage U)],
+  (∃ MC,
+      weakEquivalences C = (weakEquivalences M).inverseImage U ∧
+        fibrations C = (fibrations M).inverseImage U ∧
+          cofibrations C = ((trivialFibrations M).inverseImage U).llp ∧
+            trivialCofibrations C = ((fibrations M).inverseImage U).llp ∧
+              trivialFibrations C = (trivialFibrations M).inverseImage U) ↔
+    ((fibrations M).inverseImage U).llp ≤ (weakEquivalences M).inverseImage U
+@ModelCategory.rightInduced : {M : Type u_3} →
+  [inst : Category.{u_1, u_3} M] →
+    [inst_1 : ModelCategory M] →
+      {C : Type u_4} →
+        [inst_2 : Category.{u_2, u_4} C] →
+          (U : C ⥤ M) →
+            [U.IsRightAdjoint] →
+              [HasFiniteLimits C] →
+                [HasFiniteColimits C] →
+                  [((trivialFibrations M).inverseImage U).llp.HasFactorization ((trivialFibrations M).inverseImage U)] →
+                    [((fibrations M).inverseImage U).llp.HasFactorization ((fibrations M).inverseImage U)] →
+                      ((fibrations M).inverseImage U).llp ≤ (weakEquivalences M).inverseImage U → ModelCategory C
+@exists_of_acyclicity : ∀ {M : Type u_3} [inst : Category.{u_1, u_3} M] [inst_1 : ModelCategory M] {C : Type u_4}
+  [inst_2 : Category.{u_2, u_4} C] (U : C ⥤ M) [U.IsRightAdjoint] [HasFiniteLimits C] [HasFiniteColimits C]
+  [((trivialFibrations M).inverseImage U).llp.HasFactorization ((trivialFibrations M).inverseImage U)]
+  [((fibrations M).inverseImage U).llp.HasFactorization ((fibrations M).inverseImage U)],
+  ((fibrations M).inverseImage U).llp ≤ (weakEquivalences M).inverseImage U → RightInducedExistence U
+@acyclicity_of_exists : ∀ {M : Type u_3} [inst : Category.{u_1, u_3} M] [inst_1 : ModelCategory M] {C : Type u_4}
+  [inst_2 : Category.{u_2, u_4} C] (U : C ⥤ M) [U.IsRightAdjoint] [HasFiniteLimits C] [HasFiniteColimits C]
+  [((trivialFibrations M).inverseImage U).llp.HasFactorization ((trivialFibrations M).inverseImage U)]
+  [((fibrations M).inverseImage U).llp.HasFactorization ((fibrations M).inverseImage U)],
+  RightInducedExistence U → ((fibrations M).inverseImage U).llp ≤ (weakEquivalences M).inverseImage U
+typeRightInducedModelCategory : ModelCategory (Type u_1)
+typeRightInduced_weakEquivalences : weakEquivalences (Type u_1) =
+  (weakEquivalences (Type u_1)).inverseImage (𝟭 (Type u_1))
+typeRightInduced_trivialCofibrations : trivialCofibrations (Type u_1) =
+  ((fibrations (Type u_1)).inverseImage (𝟭 (Type u_1))).llp
+'HomotopicalAlgebra.rightInduced_trivialCofibrations_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.ModelCategory.rightInduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.exists_rightInduced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.InducedModelConsumer.exists_of_acyclicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.InducedModelConsumer.acyclicity_of_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.InducedModelConsumer.typeRightInducedModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.InducedModelConsumer.typeRightInduced_trivialCofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

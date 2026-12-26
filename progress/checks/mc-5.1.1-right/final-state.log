@@ -1,0 +1,15 @@
+HEAD c21ae7f15f234c33e4b31b05e41e31c5b0a590ab
+BASE 8bcfd8b4abc7759771bcd9f50daf7fa8d48f996a
+## pr/induced-model
+changed files:
+TauCeti/AlgebraicTopology/ModelCategory/Induced.lean
+TauCeti/AlgebraicTopology/ModelCategory/InducedConsumer.lean
+commits ahead: 1
+diff summary:
+ .../AlgebraicTopology/ModelCategory/Induced.lean   | 131 +++++++++++++++++++++
+ .../ModelCategory/InducedConsumer.lean             | 130 ++++++++++++++++++++
+ 2 files changed, 261 insertions(+)
+a1ebf4d31f9a674caadd4fdabe75cc1dbdc3f3ade4ec783983ddff9d12f3c7b6  TauCeti/AlgebraicTopology/ModelCategory/Induced.lean
+10711beeeae88d03151a40ddc61baf5032a77f0ef85e01593480c1ae0aaac615  TauCeti/AlgebraicTopology/ModelCategory/InducedConsumer.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   15G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
