@@ -5,7 +5,7 @@ Authors: The Tau Ceti contributors
 -/
 module
 
-public import Mathlib.CategoryTheory.EqToHom
+public import TauCeti.CategoryTheory.FiberedCategory.Isofibration
 
 /-!
 # The strict pullback of categories
@@ -30,6 +30,8 @@ The category of composable pairs of loose arrows of an internal pseudo double ca
   projections to `A` and `C`.
 * `TauCeti.StrictCategoricalPullback.π₁_comp_eq_π₂_comp`: the strict pullback square commutes on
   the nose.
+* `TauCeti.StrictCategoricalPullback.isIsofibration_π₁`: the first projection is an
+  isofibration when the second functor is an isofibration.
 * `TauCeti.StrictCategoricalPullback.lift`: the functor to the strict pullback induced by functors
   `H : X ⥤ A` and `K : X ⥤ C` with `H ⋙ F = K ⋙ G`. It is the unique functor with projections `H`
   and `K` (`StrictCategoricalPullback.lift_comp_π₁`, `StrictCategoricalPullback.lift_comp_π₂`,
@@ -158,7 +160,7 @@ theorem π₂_map {X Y : StrictCategoricalPullback F G} (φ : X ⟶ Y) :
 /-- The strict pullback square commutes. -/
 theorem π₁_comp_eq_π₂_comp :
     π₁ F G ⋙ F = π₂ F G ⋙ G :=
-  Functor.ext (fun X => X.eq) fun _ Y φ =>
+  CategoryTheory.Functor.ext (fun X => X.eq) fun _ Y φ =>
     ((comp_eqToHom_iff Y.eq _ _).mp φ.eq).trans (Category.assoc _ _ _)
 
 /-! ### The universal property -/
@@ -190,13 +192,45 @@ theorem lift_comp_π₂ (H : X ⥤ A) (K : X ⥤ C) (w : H ⋙ F = K ⋙ G) :
 theorem functor_ext {S T : X ⥤ StrictCategoricalPullback F G}
     (h₁ : S ⋙ π₁ F G = T ⋙ π₁ F G)
     (h₂ : S ⋙ π₂ F G = T ⋙ π₂ F G) : S = T :=
-  Functor.ext
+  CategoryTheory.Functor.ext
     (fun x ↦ StrictCategoricalPullback.ext (Functor.congr_obj h₁ x) (Functor.congr_obj h₂ x))
     fun _ _ f ↦ hom_ext
       (by simpa [π₁] using Functor.congr_hom h₁ f)
       (by simpa [π₂] using Functor.congr_hom h₂ f)
 
 end lift
+
+/-- The first projection from a strict pullback is an isofibration when the second functor is. -/
+instance isIsofibration_π₁ (F : A ⥤ B) (G : C ⥤ B) [G.IsIsofibration] :
+    (π₁ F G).IsIsofibration where
+  exists_iso_lift' {a R} e := by
+    let e' : F.obj R ≅ G.obj a.snd := F.mapIso e ≪≫ eqToIso a.eq
+    obtain ⟨c, ψ, hψ⟩ := Functor.IsIsofibration.exists_iso_lift G (R := F.obj R) rfl e'
+    let _ := hψ
+    have hb : G.obj c = F.obj R := IsHomLift.domain_eq G e'.hom ψ.hom
+    have hmap : G.map ψ.hom = eqToHom hb ≫ e'.hom := by
+      simpa using IsHomLift.fac' G e'.hom ψ.hom
+    let _ : G.IsHomLift e'.inv ψ.inv := IsHomLift.inv_lift_inv G e' ψ
+    have hmapInv : G.map ψ.inv = e'.inv ≫ eqToHom hb.symm := by
+      simpa using IsHomLift.fac' G e'.inv ψ.inv
+    let b : StrictCategoricalPullback F G := ⟨R, c, hb.symm⟩
+    let φ : b ⟶ a := ⟨e.hom, ψ.hom, by
+      dsimp [b]
+      rw [hmap]
+      simp [e']
+      rfl⟩
+    let χ : a ⟶ b := ⟨e.inv, ψ.inv, by
+      dsimp [b]
+      rw [hmapInv, show e'.inv = eqToHom a.eq.symm ≫ F.map e.inv from rfl]
+      simp⟩
+    let Φ : b ≅ a :=
+      { hom := φ
+        inv := χ
+        hom_inv_id := hom_ext (by dsimp [φ, χ, b]; exact e.hom_inv_id)
+          (by dsimp [φ, χ]; exact ψ.hom_inv_id)
+        inv_hom_id := hom_ext (by dsimp [φ, χ]; exact e.inv_hom_id)
+          (by dsimp [φ, χ, b]; exact ψ.inv_hom_id) }
+    exact ⟨b, Φ, Functor.isHomLift_iff_map_eq.mpr rfl⟩
 
 end StrictCategoricalPullback
 
