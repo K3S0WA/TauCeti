@@ -1,0 +1,10 @@
+The conservative declaration-to-next-declaration report is declaration-spans-final.log.
+It includes following documentation in three spans:
+- BallExterior.lean ballExteriorBoundaryDiffeomorph: actual declaration lines 403-450, 48 lines
+  (not 51).
+- BicollarSide.lean contMDiffOn_interiorChart_symm_trans_collarChart: actual declaration lines
+  532-576, 45 lines after removal of two obsolete comments (not 51).
+- BoundedBallExterior.lean boundedRadialAnnulus_eq: actual declaration lines 344-386, 43 lines
+  (not 49).
+Every other conservative span is below 50. Thus every actual declaration/proof span is at most
+50 lines; the two requested minimal BallExterior edits need not be obscured by comment-only edits.

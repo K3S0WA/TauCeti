@@ -9011,3 +9011,29 @@ Records: `checks/sub-ball-exterior-boundary-sum-r2/`, `QUEUE.md` and `SUBMISSION
 repair. Both requested eighth-note repairs are now complete locally and ready for Claude to apply
 to TauCeti#71247 and #70406 respectively. No full verifier, external CI, push, PR, issue or comment
 was performed by this coordinator.
+
+
+## Second-note TauCeti#70405 repair accepted — 2026-12-27T05:35:00Z
+
+`pr/sub-ball-exterior-r2` is accepted at exact head `23d6fe21e8491c9414c7f7f907f27d62661768f8`,
+with merge `72a9c37eff0c45c7cebc7363b8197073a349221c` joining immutable PR head `50a4fbd34c…`
+and upstream `017645e1e70…`. Exact-base scope is six `TauCeti/` files, **+974/−4**, including the
+new 56-line `LocalDiffeomorph/Ball.lean`.
+
+The repair moves the open-ball/radial API canonically, generalizes the bounded exterior to `C^k`,
+derives the dimension `Fact`, replaces four membership `change` steps, and makes only the requested
+four `BallExterior` visibility edits. Original smooth statements specialize at `k = ∞`. Both
+proposed simp attributes were removed after actual `simpNF` failures, as allowed by the finding.
+No new collar/gluing declaration was introduced; the two such declarations discussed in audit are
+inherited from the mandated original PR head.
+
+The exact-head coordinator gate passed **11,974 jobs**, all six source replays, native LocalAxioms
+**310/0**, exact-base lint **299 declarations/no findings**, ordinary-import general-normed-space
+and finite-`C¹` consumers with **27 standard-only reports**, negative private-name checks, actual
+long lines and Q5. Final merge-tree with accepted #70406 `35da391c373c…` exits 0 at tree
+`86d98f1af003b30e13268a164d328411b2bb93c1`. Records: `checks/sub-ball-exterior-r2/` and
+`SUBMISSIONS.md`; logs: `.scratch/second-note-20261227/`.
+
+Ultramath `smy5dh4l9` ended solved with one accepted corrected source audit. No full verifier,
+external CI, push, PR, issue or comment was performed. Refresh the safety bundle, then make the
+single configured WFS §3.3.2 launcher attempt required by the second note before MC §4.3.2.

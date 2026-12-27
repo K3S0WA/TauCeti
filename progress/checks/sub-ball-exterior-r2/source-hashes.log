@@ -1,0 +1,6 @@
+350fec8937d253d91aa30cba4bfe6e6e71507986b611b541635e007b347976f1  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-ball-exterior-compact-full/TauCeti/Analysis/Normed/Module/Ball/Homeomorph.lean
+9b1263de70f2753c7f224c79fc8ebf927437ae5e1dfdc28add101c0efab067c5  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-ball-exterior-compact-full/TauCeti/Analysis/Normed/Module/Ball/Opens.lean
+37b7f7862f751534d4e624bed7643b67994fff03b134fb9adda23c7b4f2e1216  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-ball-exterior-compact-full/TauCeti/Geometry/Manifold/Boundary/BallExterior.lean
+d11adbe296b69c86f199ecba51cad3c96739fa0f043dcbb0bb7c80994e04652d  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-ball-exterior-compact-full/TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean
+264b41af9071ccba267db0ffaadccd9665c82865cf76a5243a95c16c8dfcbf78  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-ball-exterior-compact-full/TauCeti/Geometry/Manifold/Boundary/BoundedBallExterior.lean
+4735500638398b62a1c28a8faaa40693eb607219a83dc64525ca23562a18439f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-ball-exterior-compact-full/TauCeti/Geometry/Manifold/LocalDiffeomorph/Ball.lean

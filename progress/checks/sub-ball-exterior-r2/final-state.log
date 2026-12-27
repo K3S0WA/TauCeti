@@ -1,0 +1,23 @@
+2026-12-27T05:30:07Z
+## pr/sub-ball-exterior-r2
+23d6fe21e8491c9414c7f7f907f27d62661768f8
+350fec8937d253d91aa30cba4bfe6e6e71507986b611b541635e007b347976f1  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-compact-full/TauCeti/Analysis/Normed/Module/Ball/Homeomorph.lean
+9b1263de70f2753c7f224c79fc8ebf927437ae5e1dfdc28add101c0efab067c5  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-compact-full/TauCeti/Analysis/Normed/Module/Ball/Opens.lean
+37b7f7862f751534d4e624bed7643b67994fff03b134fb9adda23c7b4f2e1216  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-compact-full/TauCeti/Geometry/Manifold/Boundary/BallExterior.lean
+d11adbe296b69c86f199ecba51cad3c96739fa0f043dcbb0bb7c80994e04652d  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-compact-full/TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean
+264b41af9071ccba267db0ffaadccd9665c82865cf76a5243a95c16c8dfcbf78  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-compact-full/TauCeti/Geometry/Manifold/Boundary/BoundedBallExterior.lean
+4735500638398b62a1c28a8faaa40693eb607219a83dc64525ca23562a18439f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-compact-full/TauCeti/Geometry/Manifold/LocalDiffeomorph/Ball.lean
+73ea0007d5e6c1b4885d1ccb01a48343bba9f67b3201ff198daf3b4364895a84  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/second-note-20261227/ApiConsumer.lean
+Build completed successfully (11974 jobs).
+local-axioms: TauCeti.Analysis.Normed.Module.Ball.Homeomorph: checked 80 compiled declaration(s)
+local-axioms: TauCeti.Geometry.Manifold.Boundary.BicollarSide: checked 74 compiled declaration(s)
+local-axioms: TauCeti.Geometry.Manifold.LocalDiffeomorph.Ball: checked 2 compiled declaration(s)
+local-axioms: TauCeti.Geometry.Manifold.Boundary.BallExterior: checked 50 compiled declaration(s)
+local-axioms: TauCeti.Geometry.Manifold.Boundary.BoundedBallExterior: checked 66 compiled declaration(s)
+local-axioms: TauCeti.Analysis.Normed.Module.Ball.Opens: checked 38 compiled declaration(s)
+local-axioms: checked 6 changed module(s), 310 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+diff size: +974 / -4 across 6 files against 017645e1e702a05c75900a92601120c608b8fde3
+local-lint: checked 6 changed module(s), 299 declarations; 26 documentation checks; 0 docstring terms; 13 environment linters
+merge-tree: 86d98f1af003b30e13268a164d328411b2bb93c1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

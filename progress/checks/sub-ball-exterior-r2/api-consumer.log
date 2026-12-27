@@ -1,0 +1,227 @@
+@TauCeti.openBall : {E : Type u_1} → [inst : PseudoMetricSpace E] → E → ℝ → Opens E
+@TauCeti.coe_openBall : ∀ {E : Type u_1} [inst : PseudoMetricSpace E] (c : E) (r : ℝ),
+  ↑(TauCeti.openBall c r) = ball c r
+@TauCeti.univBallToOpenBall : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (c : E) → {r : ℝ} → 0 < r → E → ↥(TauCeti.openBall c r)
+@TauCeti.coe_univBallToOpenBall : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (c : E)
+  {r : ℝ} (hr : 0 < r) (x : E), ↑(TauCeti.univBallToOpenBall c hr x) = ↑(OpenPartialHomeomorph.univBall c r) x
+@TauCeti.surjective_univBallToOpenBall : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  (c : E) {r : ℝ} (hr : 0 < r), Function.Surjective (TauCeti.univBallToOpenBall c hr)
+@TauCeti.isEmbedding_univBallToOpenBall : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  (c : E) {r : ℝ} (hr : 0 < r), IsEmbedding (TauCeti.univBallToOpenBall c hr)
+@TauCeti.isOpenEmbedding_univBallToOpenBall : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  (c : E) {r : ℝ} (hr : 0 < r), IsOpenEmbedding (TauCeti.univBallToOpenBall c hr)
+TauCeti.unitBallParameter : ℝ → ℝ
+@TauCeti.unitBallParameter_pos : ∀ {R : ℝ}, 1 < R → 0 < TauCeti.unitBallParameter R
+@TauCeti.norm_coe_univBallToOpenBall : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {R : ℝ}
+  (hR : 0 < R) (x : E), ‖↑(TauCeti.univBallToOpenBall 0 hR x)‖ = R * ‖x‖ / √(1 + ‖x‖ ^ 2)
+@TauCeti.norm_univBallToOpenBall_lt_one_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {R : ℝ} (hR : 1 < R) (x : E), ‖↑(TauCeti.univBallToOpenBall 0 ⋯ x)‖ < 1 ↔ ‖x‖ < TauCeti.unitBallParameter R
+@TauCeti.norm_univBallToOpenBall_eq_one_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {R : ℝ} (hR : 1 < R) (x : E), ‖↑(TauCeti.univBallToOpenBall 0 ⋯ x)‖ = 1 ↔ ‖x‖ = TauCeti.unitBallParameter R
+@TauCeti.univBallToOpenBall_image_sphere : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {R : ℝ} (hR : 1 < R),
+  TauCeti.univBallToOpenBall 0 ⋯ '' sphere 0 (TauCeti.unitBallParameter R) = Subtype.val ⁻¹' sphere 0 1
+@TauCeti.isLocalDiffeomorph_univBallToOpenBall : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] (c : E) {r : ℝ} (hr : 0 < r),
+  IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (TauCeti.univBallToOpenBall c hr)
+fun x => TauCeti.univBallToOpenBall 0 ⋯ x : E → ↥(TauCeti.openBall 0 2)
+fun x =>
+  TauCeti.norm_coe_univBallToOpenBall
+    (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl false))
+    x : ∀ (x : E), ‖↑(TauCeti.univBallToOpenBall 0 ⋯ x)‖ = 2 * ‖x‖ / √(1 + ‖x‖ ^ 2)
+fun x =>
+  TauCeti.norm_univBallToOpenBall_lt_one_iff
+    (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl false))
+    x : ∀ (x : E), ‖↑(TauCeti.univBallToOpenBall 0 ⋯ x)‖ < 1 ↔ ‖x‖ < TauCeti.unitBallParameter 2
+TauCeti.univBallToOpenBall_image_sphere
+  (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+    (Eq.refl
+      false)) : TauCeti.univBallToOpenBall 0 ⋯ '' sphere 0 (TauCeti.unitBallParameter 2) = Subtype.val ⁻¹' sphere 0 1
+@TauCeti.SmoothEmbedding.boundedBallExterior : {m : ℕ} →
+  {k : ℕ∞ω} →
+    {M : Type u_1} →
+      [inst : TopologicalSpace M] →
+        [inst_1 : ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) M] →
+          {R : ℝ} → TauCeti.SmoothEmbedding (𝓡 m + 1) (𝓡 m + 1) k (↥(TauCeti.openBall 0 R)) M → Set M
+@TauCeti.SmoothEmbedding.mem_imageOpenUnitBall_iff : ∀ {m : ℕ} {k : ℕ∞ω} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) M] {R : ℝ}
+  (e : TauCeti.SmoothEmbedding (𝓡 m + 1) (𝓡 m + 1) k (↥(TauCeti.openBall 0 R)) M) (z : ↥(TauCeti.openBall 0 R)),
+  e z ∈ e.imageOpenUnitBall ↔ ‖↑z‖ < 1
+@TauCeti.SmoothEmbedding.isOpenEmbedding_bounded : ∀ {m : ℕ} {k : ℕ∞ω} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) M] [IsManifold (𝓡 m + 1) k M] {R : ℝ}
+  (e : TauCeti.SmoothEmbedding (𝓡 m + 1) (𝓡 m + 1) k (↥(TauCeti.openBall 0 R)) M), 1 ≤ k → IsOpenEmbedding ⇑e
+@TauCeti.SmoothEmbedding.boundedRadialBicollar_apply : ∀ {m : ℕ} {k : ℕ∞ω} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) M] {R : ℝ} (hR : 0 < R)
+  (e : TauCeti.SmoothEmbedding (𝓡 m + 1) (𝓡 m + 1) k (↥(TauCeti.openBall 0 R)) M) (q : ↑(sphere 0 1) × ℝ),
+  TauCeti.SmoothEmbedding.boundedRadialBicollar hR e q =
+    e (TauCeti.univBallToOpenBall 0 hR ((TauCeti.unitBallParameter R * Real.exp q.2) • ↑q.1))
+@TauCeti.SmoothEmbedding.isLocalDiffeomorph_boundedRadialBicollar : ∀ {m : ℕ} {k : ℕ∞ω} {M : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) M] [IsManifold (𝓡 m + 1) k M]
+  {R : ℝ} (hR : 1 < R) (e : TauCeti.SmoothEmbedding (𝓡 m + 1) (𝓡 m + 1) k (↥(TauCeti.openBall 0 R)) M),
+  1 ≤ k →
+    k ≤ ∞ → IsLocalDiffeomorph ((𝓡 m).prod 𝓘(ℝ, ℝ)) (𝓡 m + 1) k (TauCeti.SmoothEmbedding.boundedRadialBicollar ⋯ e)
+@TauCeti.SmoothEmbedding.contMDiff_boundedRadialBicollar : ∀ {m : ℕ} {k : ℕ∞ω} {M : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) M] {R : ℝ} (hR : 1 < R)
+  (e : TauCeti.SmoothEmbedding (𝓡 m + 1) (𝓡 m + 1) k (↥(TauCeti.openBall 0 R)) M),
+  k ≤ ∞ → ContMDiff ((𝓡 m).prod 𝓘(ℝ, ℝ)) (𝓡 m + 1) k (TauCeti.SmoothEmbedding.boundedRadialBicollar ⋯ e)
+@TauCeti.SmoothEmbedding.boundedBallExteriorSuccChartedSpace : {m : ℕ} →
+  {k : ℕ∞ω} →
+    {M : Type u_1} →
+      [inst : TopologicalSpace M] →
+        [T2Space M] →
+          [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) M] →
+            [IsManifold (𝓡 m + 1) k M] →
+              {R : ℝ} →
+                1 < R →
+                  (e : TauCeti.SmoothEmbedding (𝓡 m + 1) (𝓡 m + 1) k (↥(TauCeti.openBall 0 R)) M) →
+                    1 ≤ k → ChartedSpace (EuclideanHalfSpace (m + 1)) ↑e.boundedBallExterior
+@TauCeti.SmoothEmbedding.isManifold_boundedBallExteriorSuccChartedSpace : ∀ {m : ℕ} {k : ℕ∞ω} {M : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) M]
+  [inst_3 : IsManifold (𝓡 m + 1) k M] {R : ℝ} (hR : 1 < R)
+  (e : TauCeti.SmoothEmbedding (𝓡 m + 1) (𝓡 m + 1) k (↥(TauCeti.openBall 0 R)) M) (hk₁ : 1 ≤ k),
+  k ≤ ∞ → IsManifold (𝓡∂ m + 1) k ↑e.boundedBallExterior
+@TauCeti.SmoothEmbedding.boundedBallExteriorChartedSpace : {n : ℕ} →
+  {k : ℕ∞ω} →
+    {δ : ℝ} →
+      {M : Type u_1} →
+        [inst : TopologicalSpace M] →
+          [T2Space M] →
+            [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) M] →
+              [IsManifold (𝓡 n) k M] →
+                [BoundarylessManifold (𝓡 n) M] →
+                  (hn : 1 ≤ n) →
+                    0 < δ →
+                      (e : TauCeti.SmoothEmbedding (𝓡 n) (𝓡 n) k (↥(TauCeti.openBall 0 (1 + δ))) M) →
+                        1 ≤ k → ChartedSpace (EuclideanHalfSpace n) ↑(⇑e '' Subtype.val ⁻¹' ball 0 1)ᶜ
+@TauCeti.SmoothEmbedding.isManifold_boundedBallExteriorChartedSpace : ∀ {n : ℕ} {k : ℕ∞ω} {δ : ℝ} {M : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  [inst_3 : IsManifold (𝓡 n) k M] [inst_4 : BoundarylessManifold (𝓡 n) M] (hn : 1 ≤ n) (hδ : 0 < δ) (hk₁ : 1 ≤ k),
+  k ≤ ∞ →
+    ∀ (e : TauCeti.SmoothEmbedding (𝓡 n) (𝓡 n) k (↥(TauCeti.openBall 0 (1 + δ))) M),
+      IsManifold (𝓡∂ n) k ↑(⇑e '' Subtype.val ⁻¹' ball 0 1)ᶜ
+@TauCeti.SmoothEmbedding.boundary_boundedBallExteriorChartedSpace : ∀ {n : ℕ} {k : ℕ∞ω} {δ : ℝ} {M : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  [inst_3 : IsManifold (𝓡 n) k M] [inst_4 : BoundarylessManifold (𝓡 n) M] (hn : 1 ≤ n) (hδ : 0 < δ) (hk : 1 ≤ k)
+  (e : TauCeti.SmoothEmbedding (𝓡 n) (𝓡 n) k (↥(TauCeti.openBall 0 (1 + δ))) M),
+  ModelWithCorners.boundary ↑(⇑e '' Subtype.val ⁻¹' ball 0 1)ᶜ = Subtype.val ⁻¹' ⇑e '' Subtype.val ⁻¹' sphere 0 1
+@TauCeti.SmoothEmbedding.interior_boundedBallExteriorChartedSpace : ∀ {n : ℕ} {k : ℕ∞ω} {δ : ℝ} {M : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  [inst_3 : IsManifold (𝓡 n) k M] [inst_4 : BoundarylessManifold (𝓡 n) M] (hn : 1 ≤ n) (hδ : 0 < δ) (hk : 1 ≤ k)
+  (e : TauCeti.SmoothEmbedding (𝓡 n) (𝓡 n) k (↥(TauCeti.openBall 0 (1 + δ))) M),
+  ModelWithCorners.interior ↑(⇑e '' Subtype.val ⁻¹' ball 0 1)ᶜ = Subtype.val ⁻¹' (⇑e '' Subtype.val ⁻¹' closedBall 0 1)ᶜ
+@TauCeti.SmoothEmbedding.contMDiff_subtypeVal_boundedBallExteriorChartedSpace : ∀ {n : ℕ} {k : ℕ∞ω} {δ : ℝ}
+  {M : Type u_1} [inst : TopologicalSpace M] [inst_1 : T2Space M] [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  [inst_3 : IsManifold (𝓡 n) k M] [inst_4 : BoundarylessManifold (𝓡 n) M] (hn : 1 ≤ n) (hδ : 0 < δ) (hk₁ : 1 ≤ k),
+  k ≤ ∞ →
+    ∀ (e : TauCeti.SmoothEmbedding (𝓡 n) (𝓡 n) k (↥(TauCeti.openBall 0 (1 + δ))) M),
+      ContMDiff (𝓡∂ n) (𝓡 n) k Subtype.val
+TauCeti.boundedBallExterior_ofOpens_openBall : ∀ (m : ℕ) {R : ℝ},
+  1 < R → (TauCeti.SmoothEmbedding.ofOpens (TauCeti.openBall 0 R)).boundedBallExterior = (ball 0 1)ᶜ
+TauCeti.nonempty_boundedBallExterior_ofOpens_openBall : ∀ (m : ℕ) {R : ℝ},
+  1 < R → (TauCeti.SmoothEmbedding.ofOpens (TauCeti.openBall 0 R)).boundedBallExterior.Nonempty
+TauCeti.SmoothEmbedding.isManifold_boundedBallExteriorSuccChartedSpace
+  (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl false))
+  e (of_eq_true (Std.le_refl._simp_1 1))
+  (of_eq_true
+    (Eq.trans WithTop.le_coe_top._simp_1
+      (Eq.trans (congrArg Not WithTop.one_ne_top._simp_2)
+        not_false_eq_true))) : IsManifold (𝓡∂ m + 1) 1 ↑e.boundedBallExterior
+TauCeti.SmoothEmbedding.contMDiff_subtypeVal_boundedBallExteriorSuccChartedSpace
+  (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl false))
+  e (of_eq_true (Std.le_refl._simp_1 1))
+  (of_eq_true
+    (Eq.trans WithTop.le_coe_top._simp_1
+      (Eq.trans (congrArg Not WithTop.one_ne_top._simp_2)
+        not_false_eq_true))) : ContMDiff (𝓡∂ m + 1) (𝓡 m + 1) 1 Subtype.val
+@IsOpenEmbedding.ballExteriorChartedSpace : {E : Type u_1} →
+  {X : Type u_2} →
+    [inst : NormedAddCommGroup E] →
+      [inst_1 : TopologicalSpace X] →
+        {φ : E → X} →
+          {r : ℝ} →
+            {n : ℕ} →
+              [inst_2 : InnerProductSpace ℝ E] →
+                [Fact (Module.finrank ℝ E = n + 1)] →
+                  [T2Space X] →
+                    [ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) X] →
+                      IsOpenEmbedding φ → 0 < r → ChartedSpace (EuclideanHalfSpace (n + 1)) ↑(TauCeti.ballExterior φ r)
+@IsOpenEmbedding.ballExteriorBoundaryDiffeomorph : {E : Type u_1} →
+  {X : Type u_2} →
+    [inst : NormedAddCommGroup E] →
+      [inst_1 : TopologicalSpace X] →
+        {φ : E → X} →
+          {r : ℝ} →
+            {n : ℕ} →
+              [inst_2 : InnerProductSpace ℝ E] →
+                [inst_3 : Fact (Module.finrank ℝ E = n + 1)] →
+                  [inst_4 : T2Space X] →
+                    [inst_5 : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) X] →
+                      {k : ℕ∞ω} →
+                        [IsManifold (𝓡 n + 1) k X] →
+                          (hφ : IsOpenEmbedding φ) →
+                            IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡 n + 1) k φ →
+                              k ≤ ∞ →
+                                (hr : 0 < r) →
+                                  ↑(ModelWithCorners.boundary ↑(TauCeti.ballExterior φ r)) ≃ₘ^k⟮𝓡 n, 𝓡 n⟯ ↑(sphere 0 1)
+@IsOpenEmbedding.coe_ballExteriorBoundaryDiffeomorph_symm_apply : ∀ {E : Type u_1} {X : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X] {φ : E → X} {r : ℝ} {n : ℕ}
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) X] {k : ℕ∞ω} [inst_6 : IsManifold (𝓡 n + 1) k X]
+  (hφ : IsOpenEmbedding φ) (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡 n + 1) k φ) (hk : k ≤ ∞) (hr : 0 < r)
+  (u : ↑(sphere 0 1)), ↑↑((hφ.ballExteriorBoundaryDiffeomorph hφd hk hr).symm u) = φ (r • ↑u)
+@IsOpenEmbedding.apply_ballExteriorBoundaryDiffeomorph : ∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : TopologicalSpace X] {φ : E → X} {r : ℝ} {n : ℕ} [inst_2 : InnerProductSpace ℝ E]
+  [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) X] {k : ℕ∞ω} [inst_6 : IsManifold (𝓡 n + 1) k X]
+  (hφ : IsOpenEmbedding φ) (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡 n + 1) k φ) (hk : k ≤ ∞) (hr : 0 < r)
+  (x : ↑(ModelWithCorners.boundary ↑(TauCeti.ballExterior φ r))),
+  φ (r • ↑((hφ.ballExteriorBoundaryDiffeomorph hφd hk hr) x)) = ↑↑x
+'TauCeti.univBallToOpenBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.surjective_univBallToOpenBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.isEmbedding_univBallToOpenBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.isOpenEmbedding_univBallToOpenBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.unitBallParameter_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.norm_coe_univBallToOpenBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.norm_univBallToOpenBall_lt_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.norm_univBallToOpenBall_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.univBallToOpenBall_image_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.isLocalDiffeomorph_univBallToOpenBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.mem_imageOpenUnitBall_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.isOpenEmbedding_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.isBicollar_boundedRadialBicollar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.boundedRadialBicollar_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.isLocalDiffeomorph_boundedRadialBicollar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.SmoothEmbedding.contMDiff_boundedRadialBicollar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.boundedBallExteriorSuccChartedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.isManifold_boundedBallExteriorSuccChartedSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.SmoothEmbedding.boundedBallExteriorChartedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.isManifold_boundedBallExteriorChartedSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.SmoothEmbedding.boundary_boundedBallExteriorChartedSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.SmoothEmbedding.interior_boundedBallExteriorChartedSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.SmoothEmbedding.contMDiff_subtypeVal_boundedBallExteriorChartedSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Topology.IsOpenEmbedding.ballExteriorChartedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Topology.IsOpenEmbedding.ballExteriorBoundaryDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Topology.IsOpenEmbedding.coe_ballExteriorBoundaryDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Topology.IsOpenEmbedding.apply_ballExteriorBoundaryDiffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

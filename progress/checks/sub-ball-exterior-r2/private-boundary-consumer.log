@@ -1,0 +1,2 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/second-note-20261227/PrivateBoundaryConsumer.lean:3:8: error(lean.unknownIdentifier): Unknown constant `Topology.IsOpenEmbedding.exists_invFunOn_sphereBicollar_boundary`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/second-note-20261227/PrivateBoundaryConsumer.lean:4:8: error(lean.unknownIdentifier): Unknown constant `Topology.IsOpenEmbedding.contMDiff_invFunOn_sphereBicollar_boundary`

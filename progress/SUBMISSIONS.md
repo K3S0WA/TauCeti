@@ -1073,3 +1073,35 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
 - **Verification status:** accepted locally by the coordinator. No full verifier, external CI, push,
   PR, issue or comment was performed by this coordinator. The repair is ready for Claude to apply
   to TauCeti#70406. The safety bundle was refreshed after the result.
+
+
+### `pr/sub-ball-exterior-r2` — exact-head second-note repair 2026-12-27
+
+- **Roadmap labels:** `Roadmap: GeometricTopology`; GT1.2.01–1.2.04, repairing TauCeti#70405.
+- **Original PR head:** `50a4fbd34cf2534d48b41206531178d9e1361f5e`.
+- **Merged upstream base:** `017645e1e702a05c75900a92601120c608b8fde3`.
+- **Merge commit:** `72a9c37eff0c45c7cebc7363b8197073a349221c`.
+- **Exact head:** `23d6fe21e8491c9414c7f7f907f27d62661768f8`.
+- **Files / additions:** `Analysis/Normed/Module/Ball/Homeomorph.lean` (+156),
+  `Analysis/Normed/Module/Ball/Opens.lean` (+8),
+  `Geometry/Manifold/Boundary/BallExterior.lean` (+181/−2),
+  `Geometry/Manifold/Boundary/BicollarSide.lean` (+40/−2),
+  `Geometry/Manifold/Boundary/BoundedBallExterior.lean` (+533), and new
+  `Geometry/Manifold/LocalDiffeomorph/Ball.lean` (56 lines); **+974/−4 total**.
+- **Description.** Moves the literal open-ball/radial API to canonical modules, generalizes the
+  bounded exterior and radial atlas to `C^k`, derives the dimension `Fact` internally, and makes
+  the four requested visibility edits. The original smooth statements follow at `k = ∞`. Both
+  proposed simp attributes were omitted after actual `simpNF` rejected them, as the finding
+  permitted. No compatibility wrappers or new collar/gluing declarations were added.
+- **Three checks on exact head:** six-module warning-fatal build **11,974 jobs**; exact-base lint
+  **299 declarations/13 environment linters/no findings**; native LocalAxioms **310
+  declarations/zero violations**. All six exact-source replays, the ordinary-import finite-`C¹`
+  consumer, **27 standard-only reports**, negative private-name checks, actual long lines and Q5
+  pass. [Coordinator review](checks/sub-ball-exterior-r2/REVIEW.md);
+  [Q1–Q5](checks/sub-ball-exterior-r2/QUALITY.md).
+- **#70406 compatibility:** final `git merge-tree --write-tree --name-only HEAD 35da391c373c…`
+  exits 0 with exact output `86d98f1af003b30e13268a164d328411b2bb93c1`, no conflicts.
+- **Verification status:** accepted locally by the coordinator and independently source-audited by
+  Ultramath `smy5dh4l9`. No full verifier, external CI, push, PR, issue or comment was performed.
+  The repair is ready for Claude to apply to TauCeti#70405. The safety bundle is refreshed after
+  this result.
