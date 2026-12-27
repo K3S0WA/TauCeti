@@ -9306,3 +9306,32 @@ AL §6.2.2: the full small-family intersection of accessible, accessibly embedde
 subcategories is accessible and accessibly embedded. Upstream and open-PR checks found no competing
 implementation. Coordinator builds are paused in the worktree. No candidate is accepted yet, and
 no full verifier, external CI, push, PR, issue or comment is authorized by this launch.
+
+
+## AL §6.2.2 accepted and integrated locally — 2026-12-27T20:58:05Z
+
+Ultramath `smy6a7vzw` ended solved after coordinator acceptance. The full small-family intersection
+theorem is accepted at exact clean head `247190b03c31ef33412ab71252c9de30ed0b8ce6` on
+`integrated/mc-cat-model`, against base `34e02c832473d151d8d482d1b3f988cbabc08856`.
+Exact scope is one new 203-line file, `TauCeti/CategoryTheory/Presentable/AccessibleIntersection.lean`
+(+203/−0), SHA-256 `83da6ace2a3138da850624aac6b1e31259dc1d991c222f05252c5f21b46cd186`.
+
+`ObjectProperty.pi` is the componentwise predicate; its full subcategory is equivalent to the
+product of component full subcategories, and the infimum is its diagonal inverse image. A common
+regular cardinal dominates the small index, ambient accessibility and all component accessibility
+and closure witnesses. The accepted accessible-preimage route then proves accessibility and
+filtered-colimit closure. Repleteness follows from the standard closure-under-isomorphisms
+consequence. `typeTopFamily`, `typeTopIntersectionObject` and
+`typeTopIntersection_accessible_and_closed` give a concrete `Type 0`/`Fin 2`/`PUnit` instantiation.
+
+The coordinator independently reran the **2,886-job `--wfail` build**, exact-source and ordinary
+consumer warning-fatal replays, **14 standard-only axiom reports**, native LocalAxioms **27/0**, and
+exact-base scoped lint **27 declarations/no findings**. Long lines are clean and 14 source
+declarations have maximum span **33**. Exact hashes, +203/−0 scope, diff guards and final clean
+head passed; independent upstream-main and pinned-Mathlib principal-name searches found no hits.
+Evidence and Q1–Q5: `checks/al-6.2.2/{REVIEW,QUALITY}.md` and `checks/al-6.2.2/coordinator/`.
+
+The safety bundle was refreshed and verified with the accepted head: **9 refs**, **26 prerequisites**,
+**7,566,544 bytes**, SHA-256 `42e69006f1745fffbb7908cb1ebee3056c0ca35864f3e14e8e7d1e5e5403546a`.
+No full verifier, external CI, push, PR, issue or comment was performed. Next: WFS §4.1.2 after its
+fresh upstream/claim preflight; then WFS §4.1.3 and MC §4.1.3 in the fifth-note order.

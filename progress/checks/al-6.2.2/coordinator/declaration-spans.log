@@ -1,0 +1,16 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-cat-presentability/TauCeti/CategoryTheory/Presentable/AccessibleIntersection.lean
+  pi: lines 52-54, span 3
+  prop_pi_iff: lines 55-58, span 4
+  toPiFullSubcategory: lines 59-64, span 6
+  ofPiFullSubcategory: lines 65-70, span 6
+  piFullSubcategoryEquivalence: lines 71-82, span 12
+  iInf_eq_inverseImage_pi: lines 83-88, span 6
+  isClosedUnderCardinalFilteredColimits_of_le: lines 89-96, span 8
+  isClosedUnderCardinalFilteredColimits_pi: lines 97-111, span 15
+  exists_common_cardinal: lines 112-138, span 27
+  isAccessibleCategory_iInf_and_isClosedUnderCardinalFilteredColimits: lines 139-171, span 33
+  typeTopFamily: lines 172-174, span 3
+  typeTopFamily_iInf_iff: lines 175-179, span 5
+  typeTopIntersectionObject: lines 180-183, span 4
+  typeTopIntersection_accessible_and_closed: lines 184-203, span 20
+  declarations: 14; maximum span: 33

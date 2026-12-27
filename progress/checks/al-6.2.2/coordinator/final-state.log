@@ -1,0 +1,13 @@
+2026-12-27T20:56:22Z
+## integrated/mc-cat-model
+247190b03c31ef33412ab71252c9de30ed0b8ce6
+83da6ace2a3138da850624aac6b1e31259dc1d991c222f05252c5f21b46cd186  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-cat-presentability/TauCeti/CategoryTheory/Presentable/AccessibleIntersection.lean
+114d6b49f5c6ae813afd14d8d14358420302cf64890294c141029d879fd3b491  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy6a7vzw/m1/AccessibleIntersectionConsumer.lean
+Build completed successfully (2886 jobs).
+local-axioms: TauCeti.CategoryTheory.Presentable.AccessibleIntersection: checked 27 compiled declaration(s)
+local-axioms: checked 1 changed module(s), 27 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+diff size: +203 / -0 across 1 files against 34e02c832473d151d8d482d1b3f988cbabc08856
+local-lint: checked 1 changed module(s), 27 declarations; 6 documentation checks; 0 docstring terms; 13 environment linters
+  declarations: 14; maximum span: 33
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244462133248 18774007808  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -1,0 +1,12 @@
+2026-12-27T20:53:02Z source-replay
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244461899776 18774241280  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T20:53:02Z ordinary-consumer
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244461899776 18774241280  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T20:53:04Z native-local-axioms
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244461907968 18774233088  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T20:53:05Z exact-base-lint
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244461912064 18774228992  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

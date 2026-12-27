@@ -1,0 +1,20 @@
+'CategoryTheory.ObjectProperty.pi' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.ObjectProperty.prop_pi_iff' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.ObjectProperty.toPiFullSubcategory' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.ObjectProperty.ofPiFullSubcategory' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.ObjectProperty.piFullSubcategoryEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.ObjectProperty.iInf_eq_inverseImage_pi' depends on axioms: [propext, Quot.sound]
+'CategoryTheory.ObjectProperty.isAccessibleCategory_iInf_and_isClosedUnderCardinalFilteredColimits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.ObjectProperty.typeTopFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.ObjectProperty.typeTopFamily_iInf_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.ObjectProperty.typeTopIntersectionObject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.ObjectProperty.typeTopIntersection_accessible_and_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AccessibleIntersectionConsumer.punit_mem_typeTopIntersection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AccessibleIntersectionConsumer.diagonal_predicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AccessibleIntersectionConsumer.accessible_and_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
