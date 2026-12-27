@@ -9352,3 +9352,33 @@ image `L.inverseImage V`, plus a named `Type 0` identity-adjunction instantiatio
 `checks/wfs-4.1.2/PREFLIGHT.md`. Coordinator builds are paused in the worktree. No candidate is
 accepted yet, and no full verifier, external CI, push, PR, issue or comment is authorized by this
 launch. WFS §4.1.3 and MC §4.1.3 remain queued, not started.
+
+
+## WFS §4.1.2 accepted and integrated locally — 2026-12-27T22:54:28Z
+
+Ultramath `smy6caxig` ended solved after coordinator acceptance. WFS §4.1.2 is accepted at exact
+clean head `db4b56294660d5b66d82922a2cf3b014b7eb78f3` on `integrated/mc-cat-model`, with parent
+`247190b03c31ef33412ab71252c9de30ed0b8ce6`. Exact scope is one new 391-line
+`MorphismProperty/LeftLiftedAccessible.lean` (+391/−0), SHA-256
+`a40052375f3d558c6b7c00aed643ae6b48fadaff0a9899af6876829f89e36b0b`.
+
+The actual strict pullback of `ClovL.forget` along `V.mapArrow` is locally presentable, and its
+first projection is a left-adjoint isofibration with strict image exactly `L.inverseImage V`.
+Colimits are created by the first projection using preservation by `V.mapArrow`, creation by
+`ClovL.forget`, and isofibrant strictification of the second component. Accessibility transfers
+through the strict/categorical-pullback equivalence. The `Type 0` identity package, exact `IsIso`
+membership theorem and `Bool` identity witness are included.
+
+The coordinator independently reran the **3,116-job `--wfail` build**, source and ordinary-consumer
+replays, **6 standard-only reports**, native LocalAxioms **70/0**, exact-base scoped lint **70
+declarations/zero new findings**, long lines and spans (26 declarations, maximum **46**). Scoped
+lint printed **1,111 informational baseline-ratcheting entries** and stale baseline entries with
+zero new findings and no baseline edit. A coordinator-only assertion incorrectly requiring zero
+ratchetable entries was corrected; the candidate did not change. Exact hashes, +391/−0 scope,
+duplicate searches and final clean-head checks passed. Evidence:
+`checks/wfs-4.1.2/{REVIEW,QUALITY}.md` and `coordinator/`.
+
+The safety bundle was refreshed and verified with the accepted head: **9 refs**, **26 prerequisites**,
+**7,592,206 bytes**, SHA-256 `b3f70ecfd379729014b3789c0a22e4d2c089d03c76dc3836f0ab14f0cfdc97a2`.
+No full verifier, external CI, push, PR, issue or comment was performed. Next: WFS §4.1.3 after
+checking its dual/limit and accessible-completeness prerequisites; MC §4.1.3 remains queued.

@@ -1,0 +1,19 @@
+PASS exact clean head, source identity, scope, and source guards
+PASS long lines and declaration spans (26 declarations, maximum 46)
+2026-12-27T22:42:38Z source-replay
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244478910464 18757230592  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact-source warning-fatal replay
+2026-12-27T22:42:39Z ordinary-consumer
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244478910464 18757230592  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS ordinary consumer and 6 standard-only axiom reports
+2026-12-27T22:42:42Z native-local-axioms
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244478918656 18757222400  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS native LocalAxioms (70 declarations, zero violations)
+2026-12-27T22:42:43Z exact-base-lint
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244478922752 18757218304  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact-base scoped lint (70 declarations, zero new findings; baseline-ratcheting informational)
+ALL COORDINATOR EXACT-HEAD LOCAL CHECKS PASS

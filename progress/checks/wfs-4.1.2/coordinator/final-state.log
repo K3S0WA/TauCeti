@@ -1,0 +1,15 @@
+2026-12-27T22:52:47Z
+## integrated/mc-cat-model
+db4b56294660d5b66d82922a2cf3b014b7eb78f3
+a40052375f3d558c6b7c00aed643ae6b48fadaff0a9899af6876829f89e36b0b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-cat-presentability/TauCeti/CategoryTheory/MorphismProperty/LeftLiftedAccessible.lean
+7cb07fe043ac02964bcab00360b340040e23ab067ae016d6a19fc8440a9757f3  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy6caxig/m1/LeftLiftedAccessibleConsumer.lean
+Build completed successfully (3116 jobs).
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.LeftLiftedAccessible: checked 70 compiled declaration(s)
+local-axioms: checked 1 changed module(s), 70 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+diff size: +391 / -0 across 1 files against 247190b03c31ef33412ab71252c9de30ed0b8ce6
+lint-dot-notation: 182 total, 1293 grandfathered, 0 new, 1111 ratchetable
+lint-dot-notation: baseline entries no longer found; regenerate with --write-baseline
+local-lint: checked 1 changed module(s), 70 declarations; 0 documentation checks; 0 docstring terms; 13 environment linters
+  declarations: 26; maximum span: 46
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244478996480 18757144576  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
