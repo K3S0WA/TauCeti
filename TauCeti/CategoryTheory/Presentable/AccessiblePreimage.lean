@@ -101,7 +101,30 @@ def inverseImageCategoricalPullbackEquivalence (P : ObjectProperty M)
     · apply ObjectProperty.hom_ext
       simp [toCategoricalPullback, ofCategoricalPullback]
 
+private lemma isClosedUnderCardinalFilteredColimits_of_le (P : ObjectProperty M)
+    {κ κ' : Cardinal.{w}} [Fact κ.IsRegular] [Fact κ'.IsRegular]
+    [P.IsClosedUnderCardinalFilteredColimits κ] (h : κ ≤ κ') :
+    P.IsClosedUnderCardinalFilteredColimits κ' where
+  isCardinalClosedUnderColimitsOfShape' J _ _ := by
+    have := IsCardinalFiltered.of_le J h
+    exact IsClosedUnderCardinalFilteredColimits.isCardinalClosedUnderColimitsOfShape' P κ J
+
 private lemma exists_common_cardinal (P : ObjectProperty M) (F : K ⥤ M)
+    [F.IsAccessible.{w}] (hP : ∃ (κ : Cardinal.{w}) (_ : Fact κ.IsRegular),
+      P.IsClosedUnderCardinalFilteredColimits κ) :
+    ∃ (κ : Cardinal.{w}) (_ : Fact κ.IsRegular),
+      F.IsCardinalAccessible κ ∧ P.IsClosedUnderCardinalFilteredColimits κ := by
+  obtain ⟨κF, _, hF⟩ := Functor.IsAccessible.exists_cardinal (F := F)
+  obtain ⟨κP, _, hP⟩ := hP
+  obtain ⟨κ, _, hFκ, hPκ⟩ := Cardinal.SharplyLT.exists_of_pair κF κP
+  let _ : F.IsCardinalAccessible κF := hF
+  let _ : P.IsClosedUnderCardinalFilteredColimits κP := hP
+  let _ : F.IsCardinalAccessible κ := F.isCardinalAccessible_of_le hFκ.le
+  let _ : P.IsClosedUnderCardinalFilteredColimits κ :=
+    isClosedUnderCardinalFilteredColimits_of_le P hPκ.le
+  exact ⟨κ, inferInstance, inferInstance, inferInstance⟩
+
+private lemma exists_common_cardinal_with_ι (P : ObjectProperty M) (F : K ⥤ M)
     [IsAccessibleCategory.{w} M] [F.IsAccessible.{w}]
     (hP : ∃ (κ : Cardinal.{w}) (_ : Fact κ.IsRegular),
       P.IsClosedUnderCardinalFilteredColimits κ) :
@@ -118,10 +141,7 @@ private lemma exists_common_cardinal (P : ObjectProperty M) (F : K ⥤ M)
   let _ : F.IsCardinalAccessible κ := F.isCardinalAccessible_of_le hFκ.le
   let _ : HasCardinalFilteredColimits M κ := HasCardinalFilteredColimits.of_le hMκ.le
   let _ : P.IsClosedUnderCardinalFilteredColimits κ :=
-    { isCardinalClosedUnderColimitsOfShape' J _ _ := by
-        have := IsCardinalFiltered.of_le J hPκ.le
-        exact IsClosedUnderCardinalFilteredColimits.isCardinalClosedUnderColimitsOfShape'
-          P κP J }
+    isClosedUnderCardinalFilteredColimits_of_le P hPκ.le
   let _ : P.ι.IsCardinalAccessible κ := inferInstance
   exact ⟨κ, inferInstance, inferInstance, inferInstance, inferInstance⟩
 
@@ -132,7 +152,7 @@ theorem isAccessibleCategory_inverseImage (P : ObjectProperty M) (F : K ⥤ M)
     (hP : ∃ (κ : Cardinal.{w}) (_ : Fact κ.IsRegular),
       P.IsClosedUnderCardinalFilteredColimits κ) :
     IsAccessibleCategory.{w} (P.inverseImage F).FullSubcategory := by
-  obtain ⟨κ, _, hF, hP, hι⟩ := exists_common_cardinal P F hP
+  obtain ⟨κ, _, hF, hP, hι⟩ := exists_common_cardinal_with_ι P F hP
   let _ : F.IsCardinalAccessible κ := hF
   let _ : P.IsClosedUnderCardinalFilteredColimits κ := hP
   let _ : P.ι.IsCardinalAccessible κ := hι
@@ -143,12 +163,11 @@ theorem isAccessibleCategory_inverseImage (P : ObjectProperty M) (F : K ⥤ M)
 /-- Inverse images of accessible accessibly embedded full subcategories are accessibly embedded. -/
 theorem exists_isClosedUnderCardinalFilteredColimits_inverseImage
     (P : ObjectProperty M) (F : K ⥤ M)
-    [IsAccessibleCategory.{w} M] [F.IsAccessible.{w}]
-    (hP : ∃ (κ : Cardinal.{w}) (_ : Fact κ.IsRegular),
+    [F.IsAccessible.{w}] (hP : ∃ (κ : Cardinal.{w}) (_ : Fact κ.IsRegular),
       P.IsClosedUnderCardinalFilteredColimits κ) :
     ∃ (κ : Cardinal.{w}) (_ : Fact κ.IsRegular),
       (P.inverseImage F).IsClosedUnderCardinalFilteredColimits κ := by
-  obtain ⟨κ, _, hF, hPκ, -⟩ := exists_common_cardinal P F hP
+  obtain ⟨κ, _, hF, hPκ⟩ := exists_common_cardinal P F hP
   let _ : F.IsCardinalAccessible κ := hF
   let _ : P.IsClosedUnderCardinalFilteredColimits κ := hPκ
   exact ⟨κ, inferInstance, inferInstance⟩
