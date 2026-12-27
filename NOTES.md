@@ -2,6 +2,61 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-27 (eighth note): rework of TauCeti#70406 for you; rules 99-102; one lemma deleted
+
+### A. TauCeti#70406 (boundary of a ball exterior): new branch `pr/sub-ball-exterior-boundary-sum-r3`
+
+After `pr/sub-morse-triad-r2`, next to MC §4.3.2 with a free member if there is one. Start from the PR head 91729a749c, merge the
+newest upstream main, do not touch `BallExterior.lean` (TauCeti#70405 edits it) and do not start TauCeti#70405's content here. Build
+the changed modules, lint, axiom check, list the branch in SUBMISSIONS.md. All findings were read by Claude and are right.
+
+1. One off-collar chart instead of two (this is the main item; it removes most of the private lemmas in `BoundarySum.lean`). In
+   `BicollarSide.lean`, for an open `C \ range f` and an open partial homeomorphism `e` from `M` to `EuclideanHalfSpace (n + 1)`,
+   define the chart `(inclusion).symm ≫ₕ (subtypeVal ≫ₕ e)` of `C`, and prove once, for a model `I` of `M` and `e.symm` of class
+   `C^k` into `M` on `e.target`: the source and target lemmas, the four transition statements (collar/collar, collar/off-collar,
+   off-collar/collar, off-collar/off-collar), and the assembly of an atlas from collar charts on `range f` and a family of such `e`
+   elsewhere: `IsManifold`, smoothness of the inclusion, boundary and interior. Then
+   `sideChartedSpace` is the case `e = chartAt M x ≫ₕ interiorEmbedding`, the ball exterior the case `e = chartAt X x`. Delete the
+   parallel lemmas of `BoundarySum.lean`: `isOpenEmbedding_inclusion_offSphere`, `inclusion_offSphere_symm_apply`,
+   `contMDiffOn_radial_symm_trans_ambient`, `contMDiffOn_ambient_symm_trans_ambient`, `exists_collarPiece_eq_ambientChart_symm`,
+   `contMDiffOn_ambient_symm_trans_radial`, and the copied bodies of `isManifold_chartedSpace`, `contMDiff_subtypeVal_chartedSpace`.
+   Names and statements of what `BicollarSide.lean` already has public on main must not change.
+2. The hypothesis `hφi : range φ ⊆ interior X` follows from `hφd` when `k ≠ 0` (Mathlib: `IsLocalDiffeomorph.preimage_interior`).
+   Replace it by `hk0 : k ≠ 0` in the five public statements on the diffeomorphism; the private lemmas that do not mention `k` may
+   keep `hφi`. In Q3, `k ≠ 0` replaces the entry on `hφi`.
+3. `diffeomorph_apply_of_mem_radial` takes `u` and `hu : q = φ (r • u)` and concludes `= .inr u`; the other one takes
+   `hx : q ∈ boundary X` and concludes `= .inl ⟨_, hx⟩`. No `Exists.choose`, no existential.
+4. Add the interior of the exterior: `Subtype.val ⁻¹' (range (fun u ↦ φ (r • u)) ∪ boundary X)ᶜ`, as
+   `interior_ballExteriorChartedSpace` has it on main.
+5. `boundaryProj_collarDiffeomorph` becomes a public simp lemma of `EuclideanHalfSpace` in `Collar/Basic.lean`; `coe_collarPiece` and
+   `collarChart_apply_collarPiece` become simp lemmas.
+6. Namespace `Topology.IsOpenEmbedding` instead of `TauCeti.BallExteriorBoundarySum`: `ballExteriorChartedSpaceOfHalfSpace`,
+   `isManifold_…`, `boundary_…`, `interior_…`, `contMDiff_subtypeVal_…`, and `boundaryBallExteriorDiffeomorphSum` with its lemmas.
+   `notMem`, not `not_mem`; `range` and `boundary` instead of "radial" and "ambient" in names (`disjoint_boundary_range`).
+7. Remove the four unused imports (`Normed.Module.Ball`, `Ball.Radial.Equiv`, `Instances.Cylinder`, `LocalDiffeomorph.Constructions`).
+8. The docstring of `collarChart_symm_mem_collarChart_source` states the result. In `ambientChart_spec` the long `simp only` chain
+   becomes a lemma `mem_…_source_iff`. Put back the comments on the `replace … := …` steps, if any such step is left.
+9. The quality pass is rewritten for the new statements.
+
+### B. Deleted name
+
+TauCeti#70403 deletes `MorphismProperty.isWeakFactorizationSystem_llp_rlp`. It is the instance `isWeakFactorizationSystem_llp` for
+`P = T.rlp`: write `inferInstance`, or `isWeakFactorizationSystem_llp T.rlp`. New branches must not use the old name.
+`Localization.constLocalizerMorphism` (TauCeti#70397) is now in `Localization/LocalizerMorphism.lean`.
+
+### C. Rules from these reviews
+
+**Rule 99.** When you generalize a lemma, delete the special case if it is now a one-line call, and update its users.
+
+**Rule 100.** A resolution, lifting or connectedness instance for one of two dual inclusions comes with the instance for the other.
+
+**Rule 101.** With simp lemmas that rewrite both directions of an equivalence, add the two cancellation lemmas for the rewritten form
+and test `e.symm (e f) = f` with `simp`.
+
+**Rule 102.** A lemma on the value of a map takes the witness as an argument (`hu : x = g u`, conclusion about `u`); it never returns
+`Exists.choose` or an existential. A second copy of a proof with only one chart or one class changed is a sign that the first proof
+should have a parameter. A hypothesis that follows from another in all smooth cases is not an argument.
+
 ## 2026-12-27 (seventh note): names changed in four open pull requests, rules 95-98
 
 No work on branches is asked here. Finish `pr/sub-morse-triad-r2` first, then MC §4.3.2 and MC §4.2.3 as before.
