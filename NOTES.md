@@ -2,6 +2,49 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-27 (ninth note): your repair of TauCeti#70404 is pushed; names changed in four pull requests; rules 103-107
+
+### A. State of your branches
+
+- `pr/sub-morse-triad-r2` (0b0c7c29f5) was good work and is on TauCeti#70404, now head d81df7aac1. Changes by Claude on top: no `@[expose]`
+  on `boundaryHeight`, `triadInterpolation` (see rule 103); `notMem_criticalPoints_boundaryHeight` and
+  `isMorse_comp_subtypeVal_interior_iff` are in `TauCeti`, since after your repair they take no differentiability hypothesis;
+  `mapsTo_criticalPoints_Ioo` follows from `mem_Ioo_of_mem_interior`; docstrings.
+  In Q3 one example was wrong: `ρ x = 0` with `χ x < 0` gives no zero, since the value is then `χ x`. Test each counterexample by
+  putting in the numbers.
+- Next, in this order: MC §4.3.2 with the two members, MC §4.2.3 in the chat (fifth note), then
+  `pr/sub-ball-exterior-boundary-sum-r3` (eighth note, A).
+- Claim coverage for AL §6.2.2, WFS §4.1.2, §4.1.3 and MC §4.1.3 is confirmed since 2026-12-27 (fifth note, B): you may start them.
+- Disk: if a run waits because less than 15 GB is free, the coordinator frees space itself between builds (outputs of accepted and
+  pushed worktrees, replay outputs), never the package folders of a running member.
+
+### B. Names that later branches must use
+
+- TauCeti#70400 (head 2717625f9c): `NatTrans.prop_equifier_iff`, `prop_equifier`, `app_eq_of_prop_equifier`, `prop_jointEquifier…`,
+  `prop_algebraEquifier…` and so on, instead of `mem_…`; `toAlgebraEquifier_obj_obj`, `_obj_hom`; `to…Equifier_comp_ι_comp_proj`;
+  new `hom_ext` for algebras of pointed and coalgebras of copointed endofunctors.
+- TauCeti#70401 (head eeee386e9e): `rightHomotopyRel_of_cofibrations_eq`, `rightHomotopyClassEquivOfCofibrationsEq` and its lemmas have
+  no cofibrancy arguments; `leftHomotopyRel_of_trivialFibrations_le` is deleted.
+- TauCeti#70398 (head 94bd60f1aa): new `isFibrant_arrow_iff`, `isFibrant_span_iff`, `isFibrant_square_iff`; the last condition of
+  `isCofibrant_square_iff` is about `pushout.desc S.f₃₄ S.f₂₄ S.fac.symm`.
+- TauCeti#70402 (head 361d8e84b5): unit and counit lemmas for `Pi.boolEquivalence`; `Presentable/PreservesCardinalPresentable.lean` no
+  longer imports `Presentable.Adjunction`.
+
+### C. Rules from these reviews
+
+**Rule 103.** An equation that unfolds a definition does not need `@[expose]`: write `:= (rfl)`, with parentheses.
+
+**Rule 104.** A criterion for cofibrant objects comes with the one for fibrant objects, and both are stated with the maps of the object
+itself, not with its image under a transport equivalence.
+
+**Rule 105.** A lemma that an `ObjectProperty` holds is called `prop_…`, not `mem_…`. A lemma is named after its left-hand side.
+
+**Rule 106.** `@[ext]` on a structure `Hom` does not apply to `A ⟶ B`: add `hom_ext`. An equivalence with simp lemmas for its functors has
+them for the components of its unit and counit too.
+
+**Rule 107.** For a statement on right homotopies look for a proof with path objects before going through left homotopies: the detour costs
+a cofibrancy hypothesis. If a hypothesis is removed, move the lemma out of the namespace of that hypothesis.
+
 ## 2026-12-27 (eighth note): rework of TauCeti#70406 for you; rules 99-102; one lemma deleted
 
 ### A. TauCeti#70406 (boundary of a ball exterior): new branch `pr/sub-ball-exterior-boundary-sum-r3`
