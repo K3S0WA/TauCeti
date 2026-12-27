@@ -8906,3 +8906,37 @@ Current main `017645e1e702a05c75900a92601120c608b8fde3` and fresh open-PR exact 
 none of the new names. m2's direct pseudopullback route is still running; integration waits for its
 review and selection of at most one canonical route. Refresh the safety bundle with the accepted
 head. No full verifier, external CI, push, PR, issue or comment is claimed.
+
+
+## AL §6.2.1 accepted and integrated; eighth-note repairs started — 2026-12-27T00:33:21Z
+
+Ultramath `smy51h73k` ended solved with both preimage routes accepted. The direct pseudopullback
+route was selected for its direct construction, minimized closure-only API and genuine
+non-repleteness counterexample. `integrated/al-preimage-suppliers` now points to exact accepted head
+`1fc9cbd0b80e849b5f97b22c9633ea7607a2dc47`, adding only
+`TauCeti/CategoryTheory/Presentable/AccessiblePreimage.lean` (+189/−0). The strict alternative
+`0d6ba1bab43d42335d18556933646ed64bde4ce6` remains accepted and preserved but is not integrated.
+
+Both the direct candidate gate and the integrated-ref gate passed **2,884 jobs**, exact-source and
+consumer replays, nine principal and four Q3 standard-only reports, native LocalAxioms **25/0**,
+exact-base lint **25 declarations/no findings**, and spans at most **27**. The inverse uses
+repleteness along `X.iso.symm`; uniformization supplies a common regular cardinal for `F`, the
+closure of `P`, and ambient filtered colimits. The independent closure theorem needs only
+`F.IsAccessible` and existential closure of `P`. Current main and open-PR exact searches found no
+duplicates. Review/Q1–Q5: `checks/al-6.2.1-integrated/`; logs:
+`.scratch/integrated-al-6.2.1/`. AL §6.2.2 is now ready locally but was not started.
+
+The eighth and ninth notes were fetched at `8ced2fb77c3997991f5d8b0cdd2ce575c766da93`. Following
+the user's explicit order, started `smy53qquz` beside the completed AL work: **one** Kimi member at
+maximum reasoning, **400 steps/720 minutes**, on `pr/sub-filtered-generation-r1` for TauCeti#71247.
+Its original head is `f17f4e93033edd4f1fb05e830f577d0acbcce119`, with upstream main
+`017645e1e702a05c75900a92601120c608b8fde3` merged first. All three original files are already
+preserved byte-identically on `programme`, including the out-of-scope MC §4.2.3 material. The member
+has committed merge `5740f4547e0e9596f4c9a7edcd71de6963c523b2` and is editing the three intended
+files. Launch contract: `checks/review-fixes-eighth-20261227/FILTERED-PREFLIGHT.md`.
+
+After its acceptance and a bundle refresh, `pr/sub-ball-exterior-boundary-sum-r2` follows from r1
+`98307def922b26dc8c7a1fcf9680eb199c755a41`. The ninth note requires no repairs; rules 71–75 apply.
+No full verifier, external CI, push, PR, issue or comment was performed by this coordinator. MC
+§4.2.3, Reedy, collars, gluing and all other excluded rows remain stopped. Refresh the bundle with
+the integrated AL §6.2.1 head and active filtered-repair ref.
