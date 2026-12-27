@@ -1,0 +1,22 @@
+'CategoryTheory.MorphismProperty.PseudoGeneratingData.ofCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.transfiniteCompositions_pushouts_le_llp_rlp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.llp_rlp_transfiniteCompositions_pushouts_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.solutionSetConditionAt_of_isAccessible_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.solutionSetConditionAt_pseudoGeneratingWeakEquivalences_llp_rlp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.llp_rlp_le_pseudoGeneratingWeakEquivalences' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.pseudoGeneratingWeakEquivalences_eq_llp_rlp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.exists_modelCategory_of_pseudoGenerating' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

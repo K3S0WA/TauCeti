@@ -2082,3 +2082,30 @@ Updated: 2026-12-22T09:10:00Z
     to have passed; integrated scoped lint is clean. Kind: documentation/naming/process. Rule 8/16:
     run scoped lint on the actual delivery shape and distinguish library findings from test-harness
     findings rather than suppressing either.
+
+359. **The first accessible pseudo-generating formulation used product functors with different
+    source categories.** `prod'` only handles functors with one common source, and a triple product
+    could not be formed. The construction was changed to three categorical pullbacks, as the fifth
+    note explicitly permits, so every accessibility proof uses the existing single-functor API.
+    Kind: Lean formulation. Rule 3/13: change the construction to one whose objects agree by
+    construction rather than repairing unsuitable product elaboration.
+
+360. **The first pullback data constructor confused `I` with `LI = I.rlp.llp` and bypassed the
+    public eliminator.** Its target class therefore did not match Simpson's `I.rlp`. The data
+    constructor now specializes to `FI : FunctorialFactorizationData I.rlp.llp I.rlp`, and the
+    surjectivity proof uses `PseudoGeneratingData.exists_square` rather than unfolding the opaque
+    `pseudoGeneratingWeakEquivalences`. Kind: statement/Lean formulation. Rule 1/2/4/12:
+    preserve the exact class arguments and use public introduction/elimination APIs instead of
+    relying on definitional unfolding.
+
+361. **The elementary pseudo-generating inclusion retained two unused premises.** Scoped lint
+    identified `I.IsSmall` and two-out-of-three on `llp_rlp_le_pseudoGeneratingWeakEquivalences`.
+    They were removed only from that lemma; the final theorem retains them where Smith's argument
+    uses them. Kind: hypothesis/process. Rule 5/23/64: weaken every lemma to the hypotheses its own
+    proof uses, and rerun Q3 after weakening.
+
+362. **The first MC4.2.3 consumer replay used a relative path after the wrapper changed directory.**
+    Lean reported only that the consumer was missing; the three source replays had already passed.
+    The consumer was rerun by absolute path and all eight reports passed. Kind: tooling/process.
+    Rule 16: pass absolute consumer and checker paths to `tauceti.py --repo`, which changes
+    directory into the worktree before invoking Lean.

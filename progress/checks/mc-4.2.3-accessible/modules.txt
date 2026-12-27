@@ -1,0 +1,3 @@
+TauCeti.AlgebraicTopology.ModelCategory.PseudoGenerating
+TauCeti.AlgebraicTopology.ModelCategory.PseudoGeneratingAccessible
+TauCeti.AlgebraicTopology.ModelCategory.SolutionSetCondition

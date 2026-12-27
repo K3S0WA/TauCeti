@@ -1,0 +1,4 @@
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.PseudoGeneratingAccessible: checked 31 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.SolutionSetCondition: checked 15 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.PseudoGenerating: checked 35 compiled declaration(s)
+local-axioms: checked 3 changed module(s), 81 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

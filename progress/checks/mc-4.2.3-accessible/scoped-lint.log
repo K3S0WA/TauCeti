@@ -1,0 +1,17 @@
+✔ [3/6] Built scripts.LocalLintMain (158ms)
+✔ [5/6] Built scripts.LocalLintMain:c.o (59ms)
+✔ [6/6] Built localLint:exe (117ms)
+scope: scoped: against 798ebb9af0db5b45bb584c8c438ef6dbe52c8d3a
+check-imports: all local imports exist and no forbidden imports in 94581 exact-candidate source(s)
+diff size: +579 / -20 across 3 files against 798ebb9af0db5b45bb584c8c438ef6dbe52c8d3a
+local-sources: PASS
+check-expired-mathlib-shims: 55 tracked files, 0 with available replacements (0 blocking)
+header-style: all 3 TauCeti source file(s) have conforming headers.
+lint-dot-notation: checking the 3 changed module(s) only
+lint-dot-notation: parsed context for 8801 Mathlib and 94581 TauCeti new source contents
+lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+local-lint: checked 3 changed module(s), 81 declarations; 7 documentation checks; 0 docstring terms; 13 environment linters
+unusedArguments CategoryTheory.MorphismProperty.llp_rlp_le_pseudoGeneratingWeakEquivalences: 2 unused arguments:
+  argument 6: [CategoryTheory.MorphismProperty.IsSmall.{w, v, u} I]
+  argument 9: [(CategoryTheory.MorphismProperty.pseudoGeneratingWeakEquivalences.{w, v, u} I
+     K).HasTwoOutOfThreeProperty]

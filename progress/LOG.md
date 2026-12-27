@@ -9213,3 +9213,35 @@ passed. Upstream main remains `28c6021624fd…`.
 claimed and will be retried at a later milestone. Remote `programme` has concurrently advanced to
 `c70e5c16b6c8…`; it was not overwritten. No PR, issue, comment, full verifier or external CI was
 performed.
+
+
+## MC §4.2.3 accepted by the accessible-cloven route — 2026-12-27T18:36:11Z
+
+MC §4.2.3 is accepted at exact head `fea8042498ad7a91afb70db835f57a81832cf7fe` on
+`mc/pseudo-generating-smith-accessible`, against base `798ebb9af0db5b45bb584c8c438ef6dbe52c8d3a`.
+Exact scope is three files, **+578/−20**: new `PseudoGenerating.lean` (125 lines), new
+`PseudoGeneratingAccessible.lean` (415), and `SolutionSetCondition.lean` (+38/−20).
+
+The fifth-note proof is complete. `K` and `I.rlp` are included in `W`, then `K.rlp.llp` follows by
+small-object saturation. Cellular horizontals are replaced by `K.rlp.llp` using two out of three.
+Three categorical pullbacks add cloven structures on top, bottom and lower maps, realizing the
+relaxed class as the strict image of an accessible upper-arrow functor and giving its solution set.
+The original class follows by the class equality, and Smith's named model gives exact weak
+equivalences, cofibrations, `I.rlp` trivial fibrations and `IsCombinatorialModel`. No cell-complex
+presentation, map counting, `StrictObjectG` or cofibrant-source hypothesis is used.
+
+The exact gate passed a **3,154-job warning-fatal build**, all three source replays, **8 standard-only
+principal reports**, native LocalAxioms **81/0**, and exact-base scoped lint **81 declarations/7
+documentation checks/13 environment linters/no findings**. Long lines and declaration spans are
+clean (maximum 40). Duplicate searches on upstream main and pinned Mathlib found no exact names;
+GitHub open-PR searches for `pseudoGeneratingWeakEquivalences` and
+`solutionSetConditionAt_of_isAccessible_image` returned zero. Evidence and Q1–Q5:
+`checks/mc-4.2.3-accessible/{REVIEW,QUALITY}.md`; MISTAKES.md entries 359–362 record the
+sequential-pullback, exact-class/API, unused-hypothesis and consumer-path corrections.
+
+Publication attempts for `integrated/mc-cat-model` and this head both returned
+`service_error: github_unavailable: the platform's git did not finish in time`; subsequent public
+ref queries returned no ref, so neither is claimed as pushed. Remote `programme` was not
+overwritten. No full verifier, external CI, PR, issue or comment was performed. Refresh the safety
+bundle with this accepted result and the pending publication errors. Next:
+`pr/sub-ball-exterior-boundary-sum-r3` by the eighth note.
