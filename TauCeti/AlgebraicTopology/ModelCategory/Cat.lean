@@ -430,4 +430,88 @@ theorem hasLiftingProperty_of_injectiveOnObjects_of_trivialFibration
         simpa only [Cat.Hom.comp_toFunctor, Functor.toCatHom_toFunctor] using
           trivialFibrationLift_comp i p U V hpSurj sq) }
 
+/-- Faithfulness passes to a retract of a functor between categories. -/
+private theorem faithful_of_retract {A B X Y : Cat.{v, v}} {f : A ⟶ B} {g : X ⟶ Y}
+    (h : RetractArrow f g) [g.toFunctor.Faithful] : f.toFunctor.Faithful := by
+  have hiw := congrArg Cat.Hom.toFunctor h.i_w
+  let _ : (𝟙 A : A ⟶ A).toFunctor.Faithful := by
+    rw [Cat.Hom.id_toFunctor]
+    infer_instance
+  have hiL : h.i.left.toFunctor.Faithful :=
+    Functor.Faithful.of_comp_eq (congrArg Cat.Hom.toFunctor h.retract_left)
+  exact
+    { map_injective := by
+        intro a a' u v huv
+        apply hiL.map_injective
+        apply g.toFunctor.map_injective
+        apply eq_of_heq
+        exact (Functor.hcongr_hom hiw u).trans
+          ((heq_of_eq (congrArg h.i.right.toFunctor.map huv)).trans
+            (Functor.hcongr_hom hiw v).symm) }
+
+/-- Essential surjectivity passes to a retract of a functor between categories. -/
+private theorem essSurj_of_retract {A B X Y : Cat.{v, v}} {f : A ⟶ B} {g : X ⟶ Y}
+    (h : RetractArrow f g) [g.toFunctor.EssSurj] : f.toFunctor.EssSurj := by
+  have hrw := congrArg Cat.Hom.toFunctor h.r.w
+  have hrr := congrArg Cat.Hom.toFunctor h.retract_right
+  exact
+    { mem_essImage := fun b ↦ by
+        obtain ⟨x, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage g.toFunctor (h.i.right.toFunctor.obj b)
+        refine ⟨h.r.left.toFunctor.obj x, ⟨?_⟩⟩
+        exact eqToIso (Functor.congr_obj hrw x) ≪≫ h.r.right.toFunctor.mapIso e ≪≫
+          eqToIso (Functor.congr_obj hrr b) }
+
+/-- Fullness passes to a retract of a functor between categories. -/
+private theorem full_of_retract {A B X Y : Cat.{v, v}} {f : A ⟶ B} {g : X ⟶ Y}
+    (h : RetractArrow f g) [g.toFunctor.Full] [g.toFunctor.Faithful] :
+    f.toFunctor.Full := by
+  have hiw := congrArg Cat.Hom.toFunctor h.i_w
+  have hrw := congrArg Cat.Hom.toFunctor h.r.w
+  have hrl := congrArg Cat.Hom.toFunctor h.retract_left
+  have hrr := congrArg Cat.Hom.toFunctor h.retract_right
+  let _ : (𝟙 B : B ⟶ B).toFunctor.Faithful := by
+    rw [Cat.Hom.id_toFunctor]
+    infer_instance
+  have hiR : h.i.right.toFunctor.Faithful :=
+    Functor.Faithful.of_comp_eq (congrArg Cat.Hom.toFunctor h.retract_right)
+  exact
+    { map_surjective := by
+        intro a a' k
+        let hcomm (a : A) := Functor.congr_obj hiw a
+        let kX : g.toFunctor.obj (h.i.left.toFunctor.obj a) ⟶
+            g.toFunctor.obj (h.i.left.toFunctor.obj a') :=
+          eqToHom (hcomm a) ≫ h.i.right.toFunctor.map k ≫ eqToHom (hcomm a').symm
+        let x : h.i.left.toFunctor.obj a ⟶ h.i.left.toFunctor.obj a' :=
+          g.toFunctor.preimage kX
+        let u : a ⟶ a' :=
+          eqToHom (Functor.congr_obj hrl a).symm ≫ h.r.left.toFunctor.map x ≫
+            eqToHom (Functor.congr_obj hrl a')
+        refine ⟨u, ?_⟩
+        apply hiR.map_injective
+        have hx := Functor.congr_hom hrw x
+        have hk := Functor.congr_hom hrr k
+        simp only [Cat.Hom.comp_map] at hx hk
+        -- Match the arrow constructor to its underlying morphism.
+        change f.toFunctor.map (h.r.left.toFunctor.map x) =
+          eqToHom _ ≫ h.r.right.toFunctor.map (g.toFunctor.map x) ≫ eqToHom _ at hx
+        dsimp only [u]
+        simp only [Functor.map_comp]
+        rw [hx]
+        dsimp only [x]
+        rw [g.toFunctor.map_preimage]
+        dsimp only [kX]
+        simp only [Functor.map_comp]
+        rw [hk]
+        simp [eqToHom_map] }
+
+/-- Equivalences of categories are stable under retracts. -/
+instance : equivalences.{v}.IsStableUnderRetracts where
+  of_retract {A B X Y f g} h hg := by
+    rw [mem_equivalences_iff] at hg ⊢
+    let _ : g.toFunctor.IsEquivalence := hg
+    exact
+      { faithful := faithful_of_retract h
+        full := full_of_retract h
+        essSurj := essSurj_of_retract h }
+
 end CategoryTheory.Cat.CanonicalModel
