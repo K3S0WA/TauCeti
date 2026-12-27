@@ -8963,3 +8963,23 @@ Records: `checks/sub-filtered-generation-r1/` and `SUBMISSIONS.md`; coordinator 
 `.scratch/coordinator-review-smy53qquz-m1/`. Refresh the bundle, then allocate the second requested
 repair `pr/sub-ball-exterior-boundary-sum-r2` from r1 `98307def922b26dc8c7a1fcf9680eb199c755a41`.
 No full verifier, external CI, push, PR, issue or comment was performed.
+
+
+## Eighth-note A.2 ball-exterior repair launched — 2026-12-27T01:31:00Z
+
+The filtered-repair bundle verified with **42 refs**, **23 prerequisites**, size **7,337,268
+bytes**, SHA-256 `a63d88a1b1913f52b3a9cbdb6ee30b18ac4687a1edcefb16fd7019f778c90d63`.
+
+`pr/sub-ball-exterior-boundary-sum-r2` was created from immutable r1
+`98307def922b26dc8c7a1fcf9680eb199c755a41`. Upstream main at allocation is `017645e1e70…`, and
+TauCeti#70405 is fixed at exact head `50a4fbd34cf2534d48b41206531178d9e1361f5e`. The base
+`git merge-tree` preview was conflict-free at tree `824114c8dc83bc5a3bc60539288155837c887019`;
+the member must repeat it on the final repair head.
+
+The first launch accidentally used defaults (`smy569wre`, eight members/100 steps/360 minutes) and
+was stopped before any repair work. Corrected run `smy56au5x` has **one** Kimi member at maximum
+reasoning, **400 steps/720 minutes**. MISTAKES.md entry 350 records the process correction. The
+assigned work only shares the existing `BicollarSide` collar chart API, removes its duplicate in
+`BoundarySum`, and minimally generalizes `BallExterior`; no new collar/gluing result is permitted.
+Launch contract: `checks/review-fixes-eighth-20261227/BALL-PREFLIGHT.md`. Refresh the bundle with
+the active r2 ref. No full verifier, external CI, push, PR, issue or comment was performed.

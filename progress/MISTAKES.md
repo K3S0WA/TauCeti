@@ -2011,3 +2011,9 @@ Updated: 2026-12-22T09:10:00Z
     of the typed map lemma passed. Kind: Lean formulation/integration. Rule 3/11/16: preserve the
     already verified API during reconciliation, run both consumers on the merged source, and do not
     repeat cosmetic binder changes after elaboration fails.
+
+350. **The first ball-r2 launch omitted the explicit member limits again.** It returned eight
+    members, 100 steps and 360 minutes despite the requested single free member. `smy569wre` was
+    stopped before any repair work and restarted as `smy56au5x` with one member, 400 steps and 720
+    minutes. Kind: process/configuration. Rule 16/23: pass `members`, `member_steps` and `minutes`
+    on every launch, inspect the returned values, and do not announce a default-parameter run.
