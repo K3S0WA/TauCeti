@@ -316,7 +316,7 @@ The proof uses only `K ≤ I.rlp.llp`, the two elementary inclusions and the sta
 `I.rlp.llp ⊓ W`; no cofibrant-source hypothesis is needed. -/
 theorem llp_rlp_le_pseudoGeneratingWeakEquivalences
     [IsLocallyPresentable.{w} C] (I K : MorphismProperty C)
-    [I.IsSmall.{w}] [K.IsSmall.{w}] (hK : K ≤ I.rlp.llp)
+    [K.IsSmall.{w}] (hK : K ≤ I.rlp.llp)
     [(pseudoGeneratingWeakEquivalences.{w} I K).IsStableUnderRetracts]
     [(I.rlp.llp ⊓ pseudoGeneratingWeakEquivalences.{w} I K).IsStableUnderCobaseChange]
     [(I.rlp.llp ⊓
