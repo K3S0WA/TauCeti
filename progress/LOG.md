@@ -9245,3 +9245,21 @@ ref queries returned no ref, so neither is claimed as pushed. Remote `programme`
 overwritten. No full verifier, external CI, PR, issue or comment was performed. Refresh the safety
 bundle with this accepted result and the pending publication errors. Next:
 `pr/sub-ball-exterior-boundary-sum-r3` by the eighth note.
+
+
+## Boundary-sum r3 launched — 2026-12-27T18:44:06Z
+
+`pr/sub-ball-exterior-boundary-sum-r3` was created at PR head `91729a749cc2…` and merged cleanly
+with upstream main `47b8dff129a73cc13dc623c8148b27374112d02d`, producing exact start
+`cd078cc4917472ac9a19bc095b808d31c0e9b993`. The merged diff against main is limited to
+`BicollarSide.lean`, `BallExterior/BoundarySum.lean` and the already-owned `BallExterior.lean` diff;
+`Collar/Basic.lean` is allowed only for the required simp lemma. `BallExterior.lean` must not be
+edited by this repair.
+
+Ultramath `smy67571n` has **one** Kimi member at maximum reasoning, **400 steps/720 minutes**, with
+the eighth-note repair list and the permanent #285 boundary stated in
+`checks/sub-ball-exterior-boundary-sum-r3/PREFLIGHT.md`. Coordinator builds are paused in this
+worktree. The final gate is warning-fatal build, exact-source replays, exact-base scoped lint,
+native LocalAxioms, ordinary consumers and standard-only reports, long lines/spans and Q1–Q5. No
+full verifier, external CI, push, PR, issue or comment is authorized by this launch. The accepted
+MC4.3.2 and MC4.2.3 publication attempts remain transport failures with absent public refs.
