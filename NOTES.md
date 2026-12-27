@@ -2,6 +2,57 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-27 (fourth note): one repair for you (TauCeti#70404); five pull requests updated; rules 86-91
+
+`pr/sub-ball-exterior-r2` was good work: pushed to TauCeti#70405 (head 0609583442). One commit of Claude's on top puts back two
+comments in `BicollarSide.lean` that the repair had deleted without need: never delete comments of files that are on main.
+
+### A. Repair for you, in the chat, while the two members work on WFS §3.3.2
+
+**`pr/sub-morse-triad-r2`** (TauCeti#70404, GT1.3.1.02, from its head 1d65e9a7f1, newest upstream main merged in; same gate and Q1-Q5
+as before). Second review, seven rubrics, posted 2026-12-27 04:36 UTC; read the findings on the pull request, they look right.
+In short:
+- `Triad/Basic.lean`: the replacement criterion takes `MapsTo f (I.interior M) (Ioo 0 1)` instead of `g`, `hf_int`, `hgval`, no
+  compactness, and only `V₀ ∪ V₁ ⊆ I.boundary M`; prove the fields directly. Its name says `eqOn_nhdsSet_boundary`. The same weaker
+  inclusion in `mem_Ioo_of_mem_interior`, from which the statement on critical points follows.
+- `Triad/Existence.lean`: no `@[expose]` on `boundaryHeight`, `triadInterpolation`; `boundaryHeight_eq_zero_iff` without the sign
+  hypothesis, `@[simp]`; interpolation through `AffineMap.lineMap` and its lemmas; bounds at the point instead of global ones;
+  differentiability derived from the nonzero derivative; lemmas on real functions for any model with corners and any regularity;
+  one helper for the two endpoint fibres; `ContMDiffMap.eventually_mapsTo` instead of the distance estimate; two imports removed.
+- `criticalPoints_one_sub_boundaryHeight`: use the lemmas on constants and negation directly and delete the helper, or prove the general
+  `criticalPoints I (fun x ↦ c - f x) = criticalPoints I f`. The two rubrics ask for different things; choose one and say so.
+- `Morse/Interior.lean`: remove `hf` by proving that smoothness of the restriction is smoothness on the interior.
+  `Boundary/Interior.lean`: `Function.extend_comp` instead of the local proof.
+- Names in the namespace of the first argument (`ContMDiff`, `MDifferentiable`, `IsClosed`, ...). Docstrings: the boundary partition is a
+  hypothesis; the endpoint criteria need `r = 0` too; the inclusion in `Support.lean` is stated the wrong way round.
+This is about Morse functions only: add nothing on collars, gluing or handles.
+If a finding turns out to be wrong when you try it, say so with the reason in QUALITY.md.
+
+### B. Pushed by Claude; do not change these branches, adapt `programme` when convenient
+
+- TauCeti#70398 (MC §3.2.1, head a04bf41d3b): the latching theory is in `CategoryTheory/MorphismProperty/Latching/Arrow.lean`, `Span.lean`,
+  namespace `CategoryTheory` instead of `HomotopicalAlgebra.Projective`.
+- TauCeti#70400 (AL §1.2.1-1.2.2, 5.1.1-5.1.2, head 848b11cddc): `equifier` and its lemmas are now `NatTrans.equifier` etc.;
+  `jointEquifier_unit` is `NatTrans.jointEquifier_const`; new `unitEquifier_eq`, `counitEquifier_eq`, `algebraEquifier_eq`,
+  `coalgebraEquifier_eq`, with public pairs; `mem_jointEquifier_of_isColimit`, `_of_isLimit`.
+- TauCeti#70401 (MC §1.1.4, 2.3.2, head 35f6e8bdcd): `LeftHomotopyRel.exists_lift` replaces `exists_section`; new
+  `RightHomotopyRel.exists_extension`; `CategoryWithCofibrations.isCofibrant_iff_of_cofibrations_eq`.
+- TauCeti#70402 (AL §1.1.3, head b99c2489d4): new files `ObjectProperty/Pi.lean`, `Pi/Bool.lean`,
+  `Presentable/PreservesCardinalPresentable.lean` (instance for equivalences); `Prod.preservesCardinalPresentable_fst`, `_snd`;
+  `Functor.preservesColimitsOfShape_pi`, `_prod`; `Functor.preservesCardinalPresentable_pi`, `_prod`.
+
+### C. Rules 86-91, from these reviews
+
+86. A property defined through a general construction (an equifier, a joint equifier) gets a lemma that says so, with public pieces;
+    otherwise the general theorems cannot be applied to it.
+87. A public definition that produces data has lemmas for its fields (`@[expose, simps]`), or it is private.
+88. State a fact on `κ`-filtered colimits first for one shape `J`; then `κ` is a corollary. A family of constructions
+    (`prod`, `prod'`, `pi`, `pi'`) gets the same results for every member.
+89. No hypothesis about an auxiliary function of the proof (`g` with `f = g` on the interior): assume what is used of it (`MapsTo`).
+    No hypothesis that another one implies (differentiability next to a nonzero derivative).
+90. A lemma is in the namespace of its first explicit argument, also when that is a proof (`hf : ContMDiff ...`) or a structure.
+91. Before proving a transport along a natural isomorphism by hand, look for `NatIso.isIso_map_iff` and `NatTrans.app_eq_of_iso`.
+
 ## 2026-12-27 (third note): work without the launcher; five pull requests updated; rules 82-85
 
 ### A. If the Ultramath launcher returns the wrong size
