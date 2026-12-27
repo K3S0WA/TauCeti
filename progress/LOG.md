@@ -9164,3 +9164,37 @@ filesystem had **15,586,717,696 bytes = 14.51 GiB** available, below the **15 Gi
 start gate. The active run forbids deletion, so no cleanup, build or replay was attempted; only
 source/static inspection proceeded. No candidate or integrated target is accepted yet, and no full
 verifier, external CI, push, PR, issue or comment was performed.
+
+
+## MC §4.3.2 accepted and integrated — 2026-12-27T17:05:54Z
+
+The ninth note was fetched at `13e1cecc8923f1a6dfc41417c1be822887dda04c`. Its cleanup boundary
+was applied exactly: completed Morse/MC4.2.3 replay outputs and the exhausted generator overlay were
+removed only after active package paths were checked. No running member package, source, ref,
+receipt or custom generator package folder was deleted. One shared Mathlib cache restore was used
+for both candidates and retained.
+
+Direct candidate `658f99b4253d48c947a99182914c2067e481e97c` and generator candidate
+`3d252467f8757d30159900c182f74ad340411520` passed their builds, source replays, consumers and
+axiom checks. Their scoped lints found the same three missing `pathObject` field docstrings and a
+consumer-only underscore; neither candidate lint is claimed as passed. The generator consumer also
+exposed a scoped-instance mismatch and undetermined finiteness universes, both repaired before its
+63 reports passed.
+
+The full target is accepted at integrated head `1a67c51c6baaf4eb374f7bf3961fd54ab73bff0c` on
+`integrated/mc-cat-model`, against base `798ebb9af0db5b45bb584c8c438ef6dbe52c8d3a`. Exact scope is
+four library files, **+1844/−0**: direct Cat 929 lines, Generating 789, Generators 96 and a 30-line
+canonical isofibration addition. No Consumer/Checks module is included. The generic
+equivalence/isofibration criterion now lives once in `Functor`, and the generator specializes it in
+one line without a reverse model-category import. `pathObject` fields are documented.
+
+The exact integrated gate passed a **5,080-job warning-fatal build**, all four source replays, the
+combined direct/generator consumer with **13 standard-only reports**, **57 principal standard-only
+reports**, native LocalAxioms **354/0**, and exact-base scoped lint **353 declarations/70
+documentation checks/13 environment linters/no findings**. Long lines and declaration spans are
+clean (library maximum 49). Final worktree is clean. Evidence and Q1–Q5:
+`checks/mc-4.3.2-final/{REVIEW,QUALITY}.md`; MISTAKES.md entries 356–358 record the corrections.
+
+No full verifier, external CI, PR, issue or comment was performed. Refresh the safety bundle with
+the integrated head and these records. Next, in the ninth note's order: MC §4.2.3 in the chat by
+the fifth-note accessible-cloven route, then `pr/sub-ball-exterior-boundary-sum-r3`.

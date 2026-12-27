@@ -1,0 +1,58 @@
+PASS exact head/parents/direct blobs/scope/static layout
+2026-12-27T16:54:00Z
+ordinary-named-build
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241538023424 21698117632  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS ordinary changed-module build
+2026-12-27T16:54:01Z
+warning-fatal-named-build
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241538023424 21698117632  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS --wfail changed-module build
+2026-12-27T16:54:02Z
+exact-source-replay-Cat
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241538027520 21698113536  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T16:54:03Z
+exact-source-replay-CatConsumer
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241538027520 21698113536  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T16:54:04Z
+exact-source-replay-Generating
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241538027520 21698113536  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T16:54:05Z
+exact-source-replay-Generators
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241538027520 21698113536  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS all exact-source warning-fatal replays
+2026-12-27T16:54:06Z
+expanded-integration-consumer
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241538027520 21698113536  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS 12 standard-only axiom reports
+2026-12-27T16:54:09Z
+original-generator-consumer
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241538027520 21698113536  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS 10 standard-only axiom reports
+2026-12-27T16:54:11Z
+original-integration-consumer
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241538101248 21698039808  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS 1 standard-only axiom reports
+PASS expanded and original ordinary-import consumers
+2026-12-27T16:54:13Z
+principal-axioms
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241538105344 21698035712  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS 40 standard-only axiom reports
+2026-12-27T16:54:18Z
+native-local-axioms
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241538117632 21698023424  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS native LocalAxioms
+2026-12-27T16:54:18Z
+exact-base-scoped-lint
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241538121728 21698019328  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

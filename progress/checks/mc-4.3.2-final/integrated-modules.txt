@@ -1,0 +1,4 @@
+TauCeti.CategoryTheory.FiberedCategory.Isofibration
+TauCeti.AlgebraicTopology.ModelCategory.Cat
+TauCeti.CategoryTheory.Category.Cat.Generating
+TauCeti.AlgebraicTopology.ModelCategory.Cat.Generators

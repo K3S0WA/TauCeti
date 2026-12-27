@@ -1,0 +1,9 @@
+2026-12-27T16:44:21Z
+Previous generator package link: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessibility-completeness-r3/.scratch/cat-generators/packages
+Shared dependency pin: cc78b6a6ba5a9c4113e9ad733250f783d25cf19e3438dc6f21acd4ad29e1a570
+Shared mathlib revision: 3b556f815b813d7d43e156c4ffc2c07abb413ce0
+The old custom package directory is preserved; only the ignored .lake/packages symlink changes.
+New generator package link: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages
+Resolved: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 239938916352 23297224704  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

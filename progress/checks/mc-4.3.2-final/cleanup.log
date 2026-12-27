@@ -1,0 +1,45 @@
+2026-12-27T16:41:25Z
+Ninth-note cleanup: replay outputs only; no running-member package path is targeted.
+Before:
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 247651983360 15584157696  95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Active build processes (must be empty):
+Worktree states:
+## pr/sub-morse-triad-r2
+## mc/pseudo-generating-smith-accessible
+Resolved active package paths (protected):
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessibility-completeness-r3/.scratch/cat-generators/packages
+Deleting exactly:
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/morse-triad-r2/packages/mathlib/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.2.3-accessible/packages/mathlib/.lake/build
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/morse-triad-r2/ir-archives
+7532060672	.scratch/morse-triad-r2/packages/mathlib/.lake/build
+7983104	.scratch/mc-4.2.3-accessible/packages/mathlib/.lake/build
+171692032	.scratch/morse-triad-r2/ir-archives
+After:
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 239940251648 23295889408  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Remaining source/package roots:
+PRESERVED .scratch/morse-triad-r2/packages/mathlib/Mathlib
+PRESERVED .scratch/mc-4.2.3-accessible/packages/mathlib/Mathlib
+PRESERVED ../verify-cat-presentability/.lake/packages
+PRESERVED ../verify-accessibility-completeness-r3/.lake/packages
+Active candidate heads/statuses:
+658f99b4253d48c947a99182914c2067e481e97c fix: polish direct Cat model gate
+## mc/cat-model-direct
+3d252467f8757d30159900c182f74ad340411520 fix: reuse canonical isofibration equivalence criterion
+## mc/cat-generators
+2026-12-27T16:46:36Z
+Before second replay cleanup:
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 248055214080 15180926976  95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+No running member remains in smy61k4z1; no Lean/Lake process is active:
+Deleting generated replay overlay: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessibility-completeness-r3/.scratch/cat-generators/overlay
+6965497856	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessibility-completeness-r3/.scratch/cat-generators/overlay
+Preserving the custom package directory, buildroot, sources, commits and all consumers.
+After second replay cleanup:
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241114939392 22121201664  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## mc/cat-generators
+## mc/cat-model-direct

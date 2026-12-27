@@ -1,0 +1,66 @@
+import TauCeti.AlgebraicTopology.ModelCategory.Cat
+import TauCeti.AlgebraicTopology.ModelCategory.Cat.Generators
+
+open CategoryTheory MorphismProperty HomotopicalAlgebra
+open scoped CategoryTheory.Cat.CanonicalModel
+
+#print axioms CategoryTheory.Functor.obj_surjective_of_isEquivalence
+#print axioms CategoryTheory.Functor.isIsofibration_and_isEquivalence_iff
+#print axioms CategoryTheory.Cat.CanonicalModel.cylinderFactorization
+#print axioms CategoryTheory.Cat.CanonicalModel.pathFactorization
+#print axioms
+  CategoryTheory.Cat.CanonicalModel.hasLiftingProperty_of_injectiveOnObjects_of_trivialFibration
+#print axioms CategoryTheory.Cat.CanonicalModel.hasLiftingProperty_of_trivialCofibration
+#print axioms CategoryTheory.Cat.CanonicalModel.modelCategory
+#print axioms CategoryTheory.Cat.CanonicalModel.canonicalModelCategory
+#print axioms CategoryTheory.Cat.CanonicalModel.weakEquivalences_modelCategory
+#print axioms CategoryTheory.Cat.CanonicalModel.cofibrations_modelCategory
+#print axioms CategoryTheory.Cat.CanonicalModel.fibrations_modelCategory
+#print axioms CategoryTheory.Cat.CanonicalModel.trivialCofibrations_modelCategory
+#print axioms CategoryTheory.Cat.CanonicalModel.trivialFibrations_modelCategory
+#print axioms CategoryTheory.Cat.CanonicalModel.isCofibrant
+#print axioms CategoryTheory.Cat.CanonicalModel.isFibrant
+#print axioms CategoryTheory.Cat.CanonicalModel.isLeftProper
+#print axioms CategoryTheory.Cat.CanonicalModel.isRightProper
+
+#print axioms CategoryTheory.Cat.Generating.parallelPairUp
+#print axioms CategoryTheory.Cat.Generating.parallelPairDown
+#print axioms CategoryTheory.Cat.Generating.walkingIsoUp
+#print axioms CategoryTheory.Cat.Generating.walkingIsoDown
+#print axioms CategoryTheory.Cat.Generating.finCategoryWalkingIso
+#print axioms CategoryTheory.Cat.Generating.isFinitelyPresentable_parallelPairCat
+#print axioms CategoryTheory.Cat.Generating.isFinitelyPresentable_walkingIsoCat
+#print axioms CategoryTheory.Cat.Generating.arrowFunctor
+#print axioms CategoryTheory.Cat.Generating.twoPointFunctor
+#print axioms CategoryTheory.Cat.Generating.parallelPairFunctor
+#print axioms CategoryTheory.Cat.Generating.walkingIsoFunctor
+#print axioms CategoryTheory.Cat.Generating.emptyToPoint
+#print axioms CategoryTheory.Cat.Generating.twoPointToArrow
+#print axioms CategoryTheory.Cat.Generating.parallelPairToArrow
+#print axioms CategoryTheory.Cat.Generating.pointToWalkingIso
+#print axioms CategoryTheory.Cat.Generating.isFinitelyPresentable_emptyCat
+#print axioms CategoryTheory.Cat.Generating.isFinitelyPresentable_pointCat
+#print axioms CategoryTheory.Cat.Generating.isFinitelyPresentable_twoPointDiscreteCat
+#print axioms CategoryTheory.Cat.Generating.isFinitelyPresentable_arrowCat
+#print axioms CategoryTheory.Cat.Generating.CofibrationGenerator.finitelyPresentable_source
+#print axioms CategoryTheory.Cat.Generating.hasLiftingProperty_emptyToPoint_iff
+#print axioms CategoryTheory.Cat.Generating.hasLiftingProperty_twoPointToArrow_iff
+#print axioms CategoryTheory.Cat.Generating.hasLiftingProperty_parallelPairToArrow_iff
+#print axioms CategoryTheory.Cat.Generating.hasLiftingProperty_pointToWalkingIso_iff
+#print axioms CategoryTheory.Cat.Generating.isSmall_cofibrationGenerators
+#print axioms CategoryTheory.Cat.Generating.isSmall_fibrationGenerators
+#print axioms CategoryTheory.Cat.Generating.hasSmallObjectArgument_cofibrationGenerators
+#print axioms CategoryTheory.Cat.Generating.hasSmallObjectArgument_fibrationGenerators
+#print axioms CategoryTheory.Cat.Generating.isIsofibration_and_isEquivalence_iff
+#print axioms CategoryTheory.Cat.Generating.rlp_cofibrationGenerators_iff
+#print axioms
+  CategoryTheory.Cat.Generating.rlp_cofibrationGenerators_iff_isIsofibration_and_isEquivalence
+#print axioms CategoryTheory.Cat.Generating.rlp_fibrationGenerators_iff
+#print axioms CategoryTheory.Cat.Generating.cofibrationGenerators
+#print axioms CategoryTheory.Cat.Generating.fibrationGenerators
+#print axioms CategoryTheory.Cat.Generating.isofibrationEquivalences
+#print axioms CategoryTheory.Cat.Generating.isofibrations
+#print axioms CategoryTheory.Cat.Generating.cofibrations_eq_of_trivialFibrations_eq
+#print axioms CategoryTheory.Cat.Generating.trivialCofibrations_eq_of_fibrations_eq
+#print axioms CategoryTheory.Cat.Generating.isCofibrantlyGenerated_of_class_eq
+#print axioms CategoryTheory.Cat.Generating.isCombinatorialModel_of_class_eq

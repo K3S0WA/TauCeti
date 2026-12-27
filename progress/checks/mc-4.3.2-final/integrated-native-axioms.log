@@ -1,0 +1,5 @@
+local-axioms: TauCeti.CategoryTheory.FiberedCategory.Isofibration: checked 34 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Cat.Generators: checked 8 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Category.Cat.Generating: checked 151 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.Cat: checked 161 compiled declaration(s)
+local-axioms: checked 4 changed module(s), 354 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

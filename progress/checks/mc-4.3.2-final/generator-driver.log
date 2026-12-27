@@ -1,0 +1,32 @@
+PASS exact head/parents/direct blobs/scope/static layout
+2026-12-27T16:46:51Z
+ordinary-named-build
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241114984448 22121156608  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS ordinary changed-module build
+2026-12-27T16:47:27Z
+warning-fatal-named-build
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241194610688 22041530368  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS --wfail changed-module build
+2026-12-27T16:47:28Z
+exact-source-replay-Cat
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241194614784 22041526272  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T16:47:29Z
+exact-source-replay-CatConsumer
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241194614784 22041526272  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T16:47:30Z
+exact-source-replay-Generating
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241194614784 22041526272  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T16:47:31Z
+exact-source-replay-Generators
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241194614784 22041526272  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS all exact-source warning-fatal replays
+2026-12-27T16:47:32Z
+expanded-integration-consumer
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241194614784 22041526272  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

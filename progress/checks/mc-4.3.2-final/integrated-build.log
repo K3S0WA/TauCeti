@@ -1,0 +1,36 @@
+✔ [4924/4946] Unpacked TauCeti.AlgebraicTopology.SimplicialSet.BoundaryColimits
+✔ [4927/4946] Built TauCeti.AlgebraicTopology.SimplexCategory.Truncated (495ms)
+✔ [4932/4991] Built TauCeti.CategoryTheory.FiberedCategory.Isofibration (1.2s)
+✔ [4934/4991] Built TauCeti.AlgebraicTopology.SimplexCategory.Basic (735ms)
+✔ [4938/4991] Unpacked TauCeti.CategoryTheory.Core
+✔ [4962/4991] Unpacked TauCeti.AlgebraicTopology.SimplicialSet.Truncated
+✔ [4964/4992] Unpacked TauCeti.AlgebraicTopology.SimplicialSet.Colimits
+✔ [4967/5002] Built TauCeti.AlgebraicTopology.SimplicialSet.Vertex (970ms)
+✔ [4969/5002] Unpacked TauCeti.CategoryTheory.Presentable.FullyFaithful
+✔ [4975/5002] Built TauCeti.Order.Fin.Basic (825ms)
+✔ [4977/5002] Built TauCeti.CategoryTheory.FinCategory.Constructions (600ms)
+✔ [4979/5028] Built TauCeti.AlgebraicTopology.SimplicialSet.CompStruct (1.3s)
+✔ [5001/5063] Built TauCeti.CategoryTheory.Presentable.Presheaf (1.1s)
+✔ [5031/5063] Built TauCeti.AlgebraicTopology.ModelCategory.Cat (2.5s)
+✔ [5038/5066] Built TauCeti.CategoryTheory.SmallObject.LocallyPresentable (1.1s)
+✔ [5041/5080] Built TauCeti.AlgebraicTopology.SimplicialSet.StdSimplex (2.7s)
+✔ [5042/5080] Built TauCeti.CategoryTheory.Presentable.AccessibleColimits (1.6s)
+✔ [5044/5080] Built TauCeti.CategoryTheory.MorphismProperty.LiftingProperty (889ms)
+✔ [5047/5080] Built TauCeti.CategoryTheory.LiftingProperties.Products (857ms)
+✔ [5049/5080] Built TauCeti.CategoryTheory.MorphismProperty.Retract (557ms)
+✔ [5050/5080] Built TauCeti.CategoryTheory.MorphismProperty.Factorization (782ms)
+✔ [5053/5080] Built TauCeti.AlgebraicTopology.SimplicialSet.Horn.Boundary (989ms)
+✔ [5055/5080] Built TauCeti.CategoryTheory.MorphismProperty.WeakFactorizationSystem (797ms)
+✔ [5057/5080] Built TauCeti.CategoryTheory.SmallObject.AccessibleFactorization (2.4s)
+✔ [5059/5080] Built TauCeti.AlgebraicTopology.SimplicialSet.StrictSegal (1.7s)
+✔ [5061/5080] Built TauCeti.CategoryTheory.MorphismProperty.Accessible (706ms)
+✔ [5063/5080] Built TauCeti.AlgebraicTopology.ModelCategory.Accessible (541ms)
+✔ [5065/5080] Built TauCeti.AlgebraicTopology.SimplicialSet.Op (3.3s)
+✔ [5067/5080] Built TauCeti.AlgebraicTopology.Quasicategory.Core (1.3s)
+✔ [5069/5080] Built TauCeti.AlgebraicTopology.Quasicategory.HomotopyCategory (822ms)
+✔ [5071/5080] Built TauCeti.AlgebraicTopology.SimplicialSet.Nerve.EssImage (621ms)
+✔ [5073/5080] Built TauCeti.AlgebraicTopology.SimplicialSet.Nerve.FilteredColimit (481ms)
+✔ [5075/5080] Built TauCeti.CategoryTheory.Category.Cat.Presentable (448ms)
+✔ [5077/5080] Built TauCeti.CategoryTheory.Category.Cat.Generating (1.0s)
+✔ [5079/5080] Built TauCeti.AlgebraicTopology.ModelCategory.Cat.Generators (434ms)
+Build completed successfully (5080 jobs).

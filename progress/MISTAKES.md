@@ -2056,3 +2056,29 @@ Updated: 2026-12-22T09:10:00Z
     snapshot was restored before the exact-head gate. Kind: process/resource management. Rule 16:
     inspect actual cleanup commands, do not call another worktree's active package inactive, and
     pause destructive concurrent work before verifying.
+
+356. **The expanded Cat integration consumer mixed two model instances and left six universes
+    undetermined.** A global `open scoped CanonicalModel` made its conditional `htf`/`hf` premises
+    refer to the canonical structure while the generator theorem expected the explicit model
+    argument. Separately, `IsFinitelyPresentable.{0} emptyCat` did not pin `emptyCat` itself to
+    universe zero, so instance synthesis failed. The consumer now opens the scoped namespace only
+    for canonical conclusions and writes all six objects with `.{0}`; the conditional and canonical
+    interfaces both elaborate with standard-only axioms. Kind: Lean formulation/consumer testing.
+    Rule 3/12/16: scope test instances locally and instantiate every universe of a polymorphic
+    witness, rather than diagnosing these harness failures as library proof failures.
+
+357. **The first one-proof Cat dedup introduced a reverse dependency.** `Cat/Generating.lean`
+    imported the full model-category module solely to reuse a generic functor theorem. The integrated
+    proof moves `obj_surjective_of_isEquivalence` and
+    `isIsofibration_and_isEquivalence_iff` to the existing `Functor` isofibration API, deletes the
+    direct duplicate and leaves the generator theorem as a one-line specialization. Kind:
+    placement/integration. Rule 10/13/21: put a generic characterization at its canonical
+    first-argument API, not behind a roadmap-specific reverse import.
+
+358. **Candidate Cat lint found undocumented structure fields and a consumer-only underscore.**
+    The three `pathObject` fields lacked docstrings, and `modelCategory_consumer` violated the
+    naming linter. The fields are documented in the integrated library; the Consumer module is
+    retained only as a scratch test and is absent from integration. Candidate lint is not claimed
+    to have passed; integrated scoped lint is clean. Kind: documentation/naming/process. Rule 8/16:
+    run scoped lint on the actual delivery shape and distinguish library findings from test-harness
+    findings rather than suppressing either.

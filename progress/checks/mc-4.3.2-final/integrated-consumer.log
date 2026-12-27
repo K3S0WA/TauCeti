@@ -1,0 +1,17 @@
+'CategoryTheory.Cat.Generating.canonical_direct_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.four_generators_integration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.empty_lifting_integration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.pair_lifting_integration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.parallel_lifting_integration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.iso_lifting_integration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.trivial_fibration_lifting_integration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.fibration_lifting_integration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.finite_sources_integration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.finite_generator_categories_integration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.smallness_integration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.model_interface_integration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.canonical_generator_interface' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,34 @@
+PASS exact head/scope/static layout
+2026-12-27T16:46:51Z
+ordinary-named-build
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241114980352 22121160704  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS ordinary changed-module build
+2026-12-27T16:47:23Z
+warning-fatal-named-build
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241185869824 22050271232  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS --wfail changed-module build
+2026-12-27T16:47:25Z
+exact-source-replay-Cat
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241191976960 22044164096  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T16:47:29Z
+exact-source-replay-CatConsumer
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241194614784 22041526272  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS both exact-source warning-fatal replays; CatConsumer is the ordinary-import interface consumer
+2026-12-27T16:47:30Z
+principal-axioms
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241194614784 22041526272  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS 29 principal standard-only axiom reports
+2026-12-27T16:47:38Z
+native-local-axioms
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241194631168 22041509888  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS native LocalAxioms
+2026-12-27T16:47:38Z
+exact-base-scoped-lint
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 241194635264 22041505792  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

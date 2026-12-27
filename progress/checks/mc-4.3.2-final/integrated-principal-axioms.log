@@ -1,0 +1,107 @@
+'CategoryTheory.Functor.obj_surjective_of_isEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Functor.isIsofibration_and_isEquivalence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.cylinderFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.pathFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.hasLiftingProperty_of_injectiveOnObjects_of_trivialFibration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.hasLiftingProperty_of_trivialCofibration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.modelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.canonicalModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.weakEquivalences_modelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.cofibrations_modelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.fibrations_modelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.trivialCofibrations_modelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.trivialFibrations_modelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.isCofibrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.isFibrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.isLeftProper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.isRightProper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.parallelPairUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.parallelPairDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.walkingIsoUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.walkingIsoDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.finCategoryWalkingIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.isFinitelyPresentable_parallelPairCat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.isFinitelyPresentable_walkingIsoCat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.arrowFunctor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.twoPointFunctor' depends on axioms: [propext]
+'CategoryTheory.Cat.Generating.parallelPairFunctor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.walkingIsoFunctor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.emptyToPoint' depends on axioms: [propext]
+'CategoryTheory.Cat.Generating.twoPointToArrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.parallelPairToArrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.pointToWalkingIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.isFinitelyPresentable_emptyCat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.isFinitelyPresentable_pointCat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.isFinitelyPresentable_twoPointDiscreteCat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.isFinitelyPresentable_arrowCat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.CofibrationGenerator.finitelyPresentable_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.hasLiftingProperty_emptyToPoint_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.hasLiftingProperty_twoPointToArrow_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.hasLiftingProperty_parallelPairToArrow_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.hasLiftingProperty_pointToWalkingIso_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.isSmall_cofibrationGenerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.isSmall_fibrationGenerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.hasSmallObjectArgument_cofibrationGenerators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.hasSmallObjectArgument_fibrationGenerators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.isIsofibration_and_isEquivalence_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.rlp_cofibrationGenerators_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.rlp_cofibrationGenerators_iff_isIsofibration_and_isEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.rlp_fibrationGenerators_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.cofibrationGenerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.fibrationGenerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.isofibrationEquivalences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.isofibrations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.Generating.cofibrations_eq_of_trivialFibrations_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.trivialCofibrations_eq_of_fibrations_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.isCofibrantlyGenerated_of_class_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.Generating.isCombinatorialModel_of_class_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
