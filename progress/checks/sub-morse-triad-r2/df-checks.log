@@ -1,0 +1,32 @@
+2026-12-27T15:14:11Z
+Exact head: 0b0c7c29f51bc69991acbaace1d95499f88a4ea3
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T15:53:29Z
+warning-fatal replay TauCeti_Algebra_Order_Ring_Basic.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  234G   12G  96% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T15:53:30Z
+warning-fatal replay TauCeti_Geometry_Manifold_Boundary_Interior.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  234G   12G  96% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T15:53:33Z
+warning-fatal replay TauCeti_Geometry_Manifold_Morse_Interior.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  234G   12G  96% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T15:53:34Z
+warning-fatal replay TauCeti_Geometry_Manifold_Morse_Triad_Basic.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  234G   12G  96% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T15:53:35Z
+warning-fatal replay TauCeti_Geometry_Manifold_Morse_Triad_Existence.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  234G   12G  96% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T15:53:36Z
+warning-fatal replay TauCeti_Topology_Algebra_Support.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  234G   12G  96% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T15:53:55Z
+exact-base scoped lint
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  234G   12G  96% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

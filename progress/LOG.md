@@ -9110,3 +9110,29 @@ generators/combinatorial glue. The full target is not claimed until their integr
 No candidate is accepted yet; coordinator builds in those worktrees are paused. Refresh the safety
 bundle with the integrated base and both active refs. No full verifier, external CI, push, PR,
 issue or comment was performed.
+
+
+## Morse triad r2 accepted; Cat paused for verification — 2026-12-27T16:05:00Z
+
+`pr/sub-morse-triad-r2` is accepted at exact head `0b0c7c29f51bc69991acbaace1d95499f88a4ea3`,
+one commit over merge head `7a47e5a960…`, against upstream base `c564c6809e20…`. Exact scope is six
+`TauCeti/` files, **+620/−1**, including the 460-line `Triad/Existence.lean`. The second-review repair
+is complete: generalized interpolation/interior APIs, direct `MapsTo` replacement, boundary inclusion,
+pointwise endpoint bounds, proper Euclidean seed scope, canonical line-map and extension APIs, names
+and documentation. No collar, gluing or handle result was added.
+
+The exact-head gate passed the **12,898-job ordinary build**, all six direct warning-fatal replays,
+the ordinary-import consumer with **15 standard-only reports**, native LocalAxioms **230/0**, and
+exact-base scoped lint **225 declarations/no findings**, plus long lines and spans at most **50**.
+`boundaryHeight` and `triadInterpolation` require `@[expose]` for exported `rfl` equations at this
+toolchain. A separate global `lake build --wfail` is **not claimed to pass**: it replays pre-existing
+Mathlib bibliography warnings and exits 1. This distinction is recorded in
+`checks/sub-morse-triad-r2/{REVIEW,QUALITY}.md` and `SUBMISSIONS.md`. No full verifier, external CI,
+push, PR, issue or comment was performed.
+
+Ultramath `smy5hz0je` was paused after its direct member repeatedly deleted shared and Morse package
+inputs; all Cat sources, commits, worktrees and transcripts are preserved. Resume it after the Morse
+safety refresh. Next after the bundle: MC §4.2.3 by Claude's fifth-note accessible-cloven route,
+without cell complexes, map counting, `StrictObjectG` or the unused cofibrant-source hypothesis.
+MISTAKES.md entries 353–355 record the source and concurrency lessons. AL §6.2.2, WFS §4.1.2 and
+§4.1.3 remain on hold until Claude confirms claim coverage.

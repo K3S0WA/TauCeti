@@ -1,0 +1,14 @@
+2026-12-27T15:14:11Z
+Exact head: 0b0c7c29f51bc69991acbaace1d95499f88a4ea3
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact head, immutable predecessors, six-file scope, size and forbidden scans
+NOTE boundaryHeight and triadInterpolation require @[expose] for their exported rfl equations
+PASS actual long_lines.py and declaration spans at most 50
+PASS six-module exact-head ordinary build; all six direct warning-fatal replays follow
+NOTE global --wfail replays upstream bibliography warnings and is not a valid candidate verdict
+PASS all six exact-source warning-fatal replays
+PASS ordinary-import consumer and 15 standard-only axiom reports
+PASS native LocalAxioms
+PASS exact-base scoped lint
+MORSE R2 COORDINATOR CHECKS PASS

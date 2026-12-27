@@ -1,0 +1,24 @@
+Mathlib exact-name and related-API duplicate search:
+2026-12-27T08:28:48Z
+--- boundaryHeight
+--- triadInterpolation
+--- criticalPoints_const_sub
+--- isMorse_comp_subtypeVal_interior_iff
+--- isTriadFunction_of_eqOn_nhdsSet_boundary_of_mem_Ioo
+--- exists_isTriadFunction_isExcellent
+Related existing APIs used by the repair:
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/Topology/UniformSpace/AbstractCompletion.lean:164:theorem extend_comp_coe {f : hatα → Y} (hf : UniformContinuous f) : pkg.extend (f ∘ ι) = f :=
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/LinearAlgebra/AffineSpace/AffineMap.lean:526:def lineMap (p₀ p₁ : P1) : k →ᵃ[k] P1 :=
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/LinearAlgebra/AffineSpace/AffineMap.lean:541:theorem lineMap_apply_ring' (a b c : k) : lineMap a b c = c * (b - a) + a :=
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/LinearAlgebra/AffineSpace/AffineMap.lean:544:theorem lineMap_apply_ring (a b c : k) : lineMap a b c = (1 - c) * a + c * b :=
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/Topology/Path.lean:234:theorem extend_comp_subtype_val {a b : X} (γ : Path a b) :
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/Data/Set/Restrict.lean:97:theorem domRestrict_extend_compl_range (f : α → β) (g : α → γ) (g' : β → γ) :
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/Topology/ContinuousMap/Bounded/Basic.lean:444:nonrec theorem extend_comp (f : X ↪ Y) (g : X →ᵇ β) (h : Y →ᵇ β) : extend f g h ∘ f = g :=
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/Topology/Algebra/ContinuousAffineMap.lean:164:def lineMap (p₀ p₁ : P) [TopologicalSpace R] [TopologicalSpace V]
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/SimpleFunc.lean:361:theorem extend_comp_eq' [MeasurableSpace β] (f₁ : α →ₛ γ) {g : α → β} (hg : MeasurableEmbedding g)
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/SimpleFunc.lean:366:theorem extend_comp_eq [MeasurableSpace β] (f₁ : α →ₛ γ) {g : α → β} (hg : MeasurableEmbedding g)
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/Geometry/Manifold/IsManifold/ExtChartAt.lean:248:theorem tendsto_extend_comp_iff {α : Type*} {l : Filter α} {g : α → M}
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/Dynamics/OmegaLimit.lean:253:theorem eventually_mapsTo_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset [T2Space X]
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/Dynamics/OmegaLimit.lean:267:theorem eventually_mapsTo_of_isOpen_of_omegaLimit_subset [CompactSpace X] {v : Set X}
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/Logic/Function/Basic.lean:881:theorem Injective.extend_comp {α₁ α₂ α₃ : Sort*} {f₁₂ : α₁ → α₂} (h₁₂ : Function.Injective f₁₂)
+../verify-inserter-universal/.lake/packages/mathlib/Mathlib/Logic/Function/Basic.lean:924:theorem extend_comp (hf : Injective f) (g : α → γ) (e' : β → γ) : extend f g e' ∘ f = g :=

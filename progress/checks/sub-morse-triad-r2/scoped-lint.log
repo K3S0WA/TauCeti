@@ -1,0 +1,88 @@
+✔ [3/6] Built scripts.LocalLintMain (115ms)
+✔ [5/6] Built scripts.LocalLintMain:c.o (85ms)
+scope: scoped: against c564c6809e20ce0e993ffd41f1f2b6197a11b1ac
+check-imports: all local imports exist and no forbidden imports in 94787 exact-candidate source(s)
+diff size: +620 / -1 across 6 files against c564c6809e20ce0e993ffd41f1f2b6197a11b1ac
+local-sources: PASS
+check-expired-mathlib-shims: 55 tracked files, 0 with available replacements (0 blocking)
+header-style: all 6 TauCeti source file(s) have conforming headers.
+✔ [262/337] Built Mathlib.Lean.Linter:c.o (39ms)
+✔ [263/337] Built Mathlib.Tactic.Lemma:c.o (55ms)
+✔ [265/337] Built Mathlib.Tactic.AdaptationNote:c.o (147ms)
+✔ [266/337] Built Mathlib.Lean.Environment:c.o (45ms)
+✔ [267/337] Built Mathlib.Lean.Elab.InfoTree:c.o (249ms)
+✔ [268/337] Built Mathlib.Tactic.Linter.DirectoryDependency:c.o (543ms)
+✔ [269/337] Built Mathlib.Tactic.Linter.Header:c.o (608ms)
+✔ [270/337] Built Mathlib.Tactic.Linter.DeclType:c.o (302ms)
+✔ [271/337] Built Mathlib.Tactic.Linter.UnusedInstancesInType:c.o (553ms)
+✔ [272/337] Built Mathlib.Tactic.Linter.DeprecatedSyntaxLinter:c.o (283ms)
+✔ [273/337] Built Mathlib.Lean.Expr.Basic:c.o (843ms)
+✔ [274/337] Built Mathlib.Tactic.Linter.DocPrime:c.o (176ms)
+✔ [275/337] Built Mathlib.Tactic.Linter.OverlappingInstances:c.o (1.2s)
+✔ [276/337] Built Mathlib.Tactic.Linter.EmptyLine:c.o (452ms)
+✔ [277/337] Built Mathlib.Tactic.Linter.HashCommandLinter:c.o (298ms)
+✔ [279/337] Built Mathlib.Tactic.Linter.DocString:c.o (630ms)
+✔ [280/337] Built Mathlib.Tactic.Linter.HaveILetI:c.o (165ms)
+✔ [281/337] Built Mathlib.Tactic.Linter.InternalConstructor:c.o (209ms)
+✔ [295/337] Built Mathlib.Tactic.DeclarationNames:c.o (72ms)
+✔ [296/337] Built Mathlib.Tactic.Linter.Lint:c.o (343ms)
+✔ [297/337] Built Mathlib.Tactic.Linter.LongDeclaration:c.o (217ms)
+✔ [298/337] Built Mathlib.Tactic.Linter.Multigoal:c.o (335ms)
+✔ [299/337] Built Mathlib.Tactic.Linter.FlexibleLinter:c.o (1.0s)
+✔ [300/337] Built Mathlib.Tactic.Linter.NumericProjection:c.o (281ms)
+✔ [301/337] Built Mathlib.Tactic.Linter.PrivateModule:c.o (187ms)
+✔ [303/337] Built Mathlib.Tactic.Linter.TacticDocumentation:c.o (125ms)
+✔ [304/337] Built Mathlib.Tactic.Linter.SyntaxBased:c.o (318ms)
+✔ [305/337] Built Mathlib.Tactic.Linter.Style:c.o (634ms)
+✔ [306/337] Built Mathlib.Util.VersoRoles:c.o (577ms)
+✔ [307/337] Built Mathlib.Lean.Elab.Tactic.Meta:c.o (220ms)
+✔ [308/337] Built Mathlib.Tactic.Linter.Whitespace:c.o (600ms)
+✔ [309/337] Built Mathlib.Tactic.Linter.UnusedTactic:c.o (970ms)
+✔ [311/337] Built Mathlib.Lean.ContextInfo:c.o (350ms)
+✔ [312/337] Built Mathlib.Util.ParseCommand:c.o (87ms)
+✔ [313/337] Built Mathlib.Tactic.TacticAnalysis:c.o (590ms)
+✔ [314/337] Built Mathlib.Tactic.MinImports:c.o (1.1s)
+✔ [315/337] Built Mathlib.Tactic.TypeStar:c.o (81ms)
+✔ [323/337] Built Mathlib.Util.CodeActions.BinderPlicity:c.o (121ms)
+✔ [324/337] Built Mathlib.Util.CodeActions:c.o (37ms)
+✔ [325/337] Built Mathlib.Init:c.o (58ms)
+✔ [329/337] Built Mathlib.Tactic.ExtractGoal:c.o (715ms)
+✔ [330/337] Built Mathlib.Data.Nat.Notation:c.o (44ms)
+✔ [331/337] Built Mathlib.Tactic.Linter.TextBased.UnicodeLinter:c.o (351ms)
+✔ [332/337] Built Mathlib.Tactic.Linter.TextBased:c.o (803ms)
+✔ [333/337] Built Mathlib.Tactic.TacticAnalysis.Declarations:c.o (1.4s)
+✔ [334/337] Built «lint-style» (1.2s)
+✔ [336/337] Built «lint-style»:c.o (678ms)
+lint-dot-notation: checking the 6 changed module(s) only
+lint-dot-notation: parsed context for 0 Mathlib and 7428 TauCeti new source contents
+lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+local-lint: compiling the small checker once for these dependencies
+info: local-lint: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [49/53] Built Batteries.Tactic.Lint:c.o (39ms)
+⚠ [50/53] Built LocalLint (405ms)
+warning: LocalLint.lean:1:0: 'Batteries.Tactic.Lint' has been deprecated: please replace this import by
+
+import Batteries.Linter
+warning: LocalLint.lean:64:29: `Batteries.Tactic.Lint.nolintAttr` has been deprecated: Use `Batteries.Linter.nolintAttr` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.nolintAttr` to `Batteries.Linter.nolintAttr x`).
+
+Hint: Replace the deprecated name:
+  B̵a̵t̵t̵e̵r̵i̵e̵s̵.̵T̵a̵c̵t̵i̵c̵.̵L̵i̵n̵t̵.̵n̵o̵l̵i̵n̵t̵A̵t̵t̵r̵B̲a̲t̲t̲e̲r̲i̲e̲s̲.̲L̲i̲n̲t̲e̲r̲.̲n̲o̲l̲i̲n̲t̲A̲t̲t̲r̲
+warning: LocalLint.lean:76:18: `Batteries.Tactic.Lint.getChecks` has been deprecated: Use `Batteries.Linter.getChecks` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.getChecks` to `Batteries.Linter.getChecks x`).
+
+Hint: Replace the deprecated name:
+  B̲a̲t̲t̲e̲r̲i̲e̲s̲.̲L̲i̲n̲t̲e̲r̲.̲getChecks
+warning: LocalLint.lean:79:18: `Batteries.Tactic.Lint.lintCore` has been deprecated: Use `Batteries.Linter.lintCore` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.lintCore` to `Batteries.Linter.lintCore x`).
+
+Hint: Replace the deprecated name:
+  B̲a̲t̲t̲e̲r̲i̲e̲s̲.̲L̲i̲n̲t̲e̲r̲.̲lintCore
+✔ [52/53] Built LocalLint:c.o (514ms)
+✔ [53/53] Built «local-lint»:exe (750ms)
+Build completed successfully (53 jobs).
+local-lint: checked 6 changed module(s), 225 declarations; 6 documentation checks; 0 docstring terms; 13 environment linters

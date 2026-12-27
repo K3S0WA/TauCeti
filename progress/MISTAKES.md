@@ -2033,3 +2033,26 @@ Updated: 2026-12-22T09:10:00Z
     three parameters explicit. Kind: process/configuration. Rule 16: pass `members`,
     `member_steps` and `minutes` on every launch, inspect the returned values, and do not announce
     or use a default-parameter run.
+
+353. **The first Morse r2 source edit retained stale API names and overgeneralized the seed scope.**
+    Static review found the removed `contMDiff_triadInterpolation` caller, while compilation showed
+    that `IsBoundaryDefiningFunctionOn` cannot be used with an arbitrary model. The scalar API stayed
+    general, but the fibre and seed results moved back to an explicit Euclidean-half-space section.
+    Kind: statement/Lean formulation/process. Rule 1/2/16: search removed names before building and
+    generalize only declarations whose defining hypotheses support the broader scope.
+
+354. **The generalized interior and boundary-height proofs initially used wrong derivative and
+    module-system forms.** `mvfderiv` takes only the source model, not a target model, and exported
+    `rfl` equations at Lean 4.38.0-rc2 require exposed definitions. Direct warning-fatal replays
+    isolated both issues; the reverse interior equivalence was then proved from chart identities,
+    and the two interpolation definitions were exposed with the reason recorded. Kind: Lean
+    formulation/module system. Rule 3/11/16: check exact signatures and use short exact-source
+    replays before attempting another full build.
+
+355. **Repeated shared-package cleanup by the direct Cat member invalidated concurrent Morse builds.**
+    Its commands removed the shared Mathlib build and then `.scratch/morse-triad-r2/packages`,
+    producing missing `.olean`, source and temporary-output errors. The run was paused only after
+    these commands were identified, all sources and refs were preserved, and an independent package
+    snapshot was restored before the exact-head gate. Kind: process/resource management. Rule 16:
+    inspect actual cleanup commands, do not call another worktree's active package inactive, and
+    pause destructive concurrent work before verifying.

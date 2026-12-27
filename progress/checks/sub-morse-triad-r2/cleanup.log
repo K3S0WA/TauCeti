@@ -1,0 +1,40 @@
+2026-12-27T08:18:05Z
+Pre-build cleanup: accepted ball-exterior r2 outputs only.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## pr/sub-ball-exterior-r2
+23d6fe21e8491c9414c7f7f907f27d62661768f8
+23d6fe21e8491c9414c7f7f907f27d62661768f8
+23d6fe21e8491c9414c7f7f907f27d62661768f8 refs/heads/pr/sub-ball-exterior-r2
+Cleanup complete; source, branch and worktree retained.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  229G   17G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## pr/sub-ball-exterior-r2
+2026-12-27T09:35:49Z
+Morse package link before: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal/.lake/packages
+Morse package link requested: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  226G   20G  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Morse package link after: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages
+No source, manifest or toolchain change.
+2026-12-27T10:22:55Z
+Morse isolated package snapshot: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/morse-triad-r2/packages
+Created with cp -aL --link from the project package at the same revision.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  229G   17G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T11:33:47Z
+Paused-Cat dependency-output cleanup; sources and refs are untouched.
+## mc/cat-model-direct
+d088ab34534c16cfbe4071c9fd1e2cc40fd98be3
+## mc/cat-generators
+7d23fe8082b0f225dbd0f189204fd8ba018a0efc
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  238G  7.7G  97% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   15G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-27T11:39:00Z
+Remove only accepted inserter-universal candidate build outputs; source/ref/package stay.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   15G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   15G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

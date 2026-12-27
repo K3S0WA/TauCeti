@@ -1,0 +1,17 @@
+'TauCeti.triadInterpolation_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContMDiff.triadInterpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.criticalPoints_const_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContMDiffOn.isMorse_comp_subtypeVal_interior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.isTriadFunction_of_eqOn_nhdsSet_boundary_of_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsTriadFunction.exists_isTriadFunction_isMorseOn_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IsClosed.exists_isTriadFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsClosed.exists_isTriadFunction_isExcellent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MorseTriadR2Consumer.general_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MorseTriadR2Consumer.finite_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.one_sub_mul_add_mul_one_sub_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.one_sub_mul_add_mul_one_sub_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.eventuallyEq_of_tsupport_sub_subset_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContMDiff.extend_zero_of_tsupport_subset_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsTriadFunction.mem_Ioo_of_mem_interior' depends on axioms: [propext, Classical.choice, Quot.sound]

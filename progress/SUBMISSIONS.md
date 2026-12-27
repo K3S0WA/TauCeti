@@ -1105,3 +1105,35 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
   Ultramath `smy5dh4l9`. No full verifier, external CI, push, PR, issue or comment was performed.
   The repair is ready for Claude to apply to TauCeti#70405. The safety bundle is refreshed after
   this result.
+
+
+### `pr/sub-morse-triad-r2` — exact-head second-review repair 2026-12-27
+
+- **Roadmap labels:** `Roadmap: GeometricTopology`; GT1.3.1.02, repairing TauCeti#70404.
+- **Merged upstream base:** `c564c6809e20ce0e993ffd41f1f2b6197a11b1ac`.
+- **Exact head:** `0b0c7c29f51bc69991acbaace1d95499f88a4ea3`, one commit over merge head
+  `7a47e5a960ea755156cd8f896b14822c7bf31d4c`.
+- **Files / additions:** `TauCeti/Algebra/Order/Ring/Basic.lean` (+33),
+  `TauCeti/Geometry/Manifold/Boundary/Interior.lean` (+16),
+  `TauCeti/Geometry/Manifold/Morse/Interior.lean` (+44),
+  `TauCeti/Geometry/Manifold/Morse/Triad/Basic.lean` (+55/−1),
+  new `TauCeti/Geometry/Manifold/Morse/Triad/Existence.lean` (460 lines), and
+  `TauCeti/Topology/Algebra/Support.lean` (+12); **+620/−1 total**.
+- **Description.** Implements the seven-rubric second-review repair: direct interior `MapsTo`
+  replacement data, weaker boundary inclusion, generalized interpolation and interior-Morse APIs,
+  pointwise endpoint bounds, canonical line-map and extension-composition APIs, and corrected
+  placement, names and documentation. The Euclidean boundary-defining-function results retain their
+  proper scope, and no collar, gluing or handle result is added.
+- **Exact-head checks:** six-module ordinary build **12,898 jobs**; all six exact-source
+  warning-fatal replays; exact-base scoped lint **225 declarations/13 environment linters/no
+  findings**; native LocalAxioms **230 declarations/zero violations**. The ordinary-import consumer
+  passes with **15 standard-only axiom reports**. Actual long lines and declaration spans at most 50
+  also pass. [Coordinator review](checks/sub-morse-triad-r2/REVIEW.md);
+  [Q1–Q5](checks/sub-morse-triad-r2/QUALITY.md).
+- **Verification status:** accepted locally by the coordinator. `boundaryHeight` and
+  `triadInterpolation` require `@[expose]` for their exported defining equations at Lean 4.38.0-rc2.
+  A separate global `lake build --wfail` is **not claimed to pass**: it replays pre-existing Mathlib
+  bibliography warnings and exits 1. The successful ordinary build and all six direct warning-fatal
+  replays are recorded separately. No full verifier, external CI, push, PR, issue or comment was
+  performed. The repair is ready for Claude to apply to TauCeti#70404. The safety bundle is
+  refreshed after this result.
