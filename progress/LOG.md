@@ -8882,3 +8882,27 @@ a direct pseudopullback equivalence in `Presentable/AccessiblePreimage.lean`. La
 `checks/next-al-6.2.1/PREFLIGHT.md`. Refresh the safety bundle with the new base and direction refs.
 No full verifier, external CI, push, PR, issue or comment is claimed. MC §4.2.3, Reedy, collars,
 gluing and all other excluded rows remain stopped.
+
+
+## AL §6.2.1 strict route accepted — 2026-12-27T00:13:19Z
+
+m1's strict-pullback proof was accepted at `0d6ba1bab43d42335d18556933646ed64bde4ce6`, based on
+`7b7744f215b7f7f361fce5383e082c3120c0e9c4`. It adds only
+`TauCeti/CategoryTheory/Presentable/InverseImageAccessible.lean` (+192/−0), constructs the canonical
+preimage/strict-pullback equivalence, composes the accepted strict/pseudo equivalence using
+repleteness, and proves cardinal-free accessibility plus existential inverse-image closure. Regular
+maxima reconcile the independent closure, ambient-accessibility and functor-accessibility witnesses.
+Mathlib's existing inverse-image closure instance is consumed.
+
+The independent coordinator gate passed a **2,966-job** warning-fatal build, exact-source and both
+consumer replays, thirteen principal and one Q3 standard-only axiom reports, native LocalAxioms
+**19/0**, and exact-base lint on **19 declarations** with 13 environment linters and no findings.
+Long lines pass and declaration spans are at most **36**. The ordinary `Type 0` consumer checks both
+equivalences on a genuine `PUnit` preimage object, applies the final theorem and infers `ℵ₀`
+closure. Disk remained about **21 GiB**. Logs: `.scratch/coordinator-review-smy51h73k-m1/`;
+review/Q1–Q5: `checks/al-6.2.1-strict/`.
+
+Current main `017645e1e702a05c75900a92601120c608b8fde3` and fresh open-PR exact searches contain
+none of the new names. m2's direct pseudopullback route is still running; integration waits for its
+review and selection of at most one canonical route. Refresh the safety bundle with the accepted
+head. No full verifier, external CI, push, PR, issue or comment is claimed.
