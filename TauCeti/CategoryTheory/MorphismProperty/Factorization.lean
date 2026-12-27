@@ -129,7 +129,7 @@ lemma rFun_map_right {f g : Arrow C} (φ : f ⟶ g) : ((rFun F).map φ).right = 
 
 /-- The copoint of the first-factor endofunctor. At `f`, it is the square from `i_f` to `f` with
 components `𝟙 f.left` and `p_f`; its commutativity is the factorization identity `i_f ≫ p_f = f`. -/
-def copoint : lFun F ⟶ 𝟭 (Arrow C) where
+@[expose] def copoint : lFun F ⟶ 𝟭 (Arrow C) where
   app f := Arrow.homMk (𝟙 f.left) (F.p.app f) (by simp [lFun])
   naturality f g φ := by
     -- The components are built with `Arrow.homMk` between the objects `(lFun F).obj f` and
@@ -142,7 +142,7 @@ def copoint : lFun F ⟶ 𝟭 (Arrow C) where
 
 /-- The point of the second-factor endofunctor. At `f`, it is the square from `f` to `p_f` with
 components `i_f` and `𝟙 f.right`; its commutativity is the factorization identity. -/
-def point : 𝟭 (Arrow C) ⟶ rFun F where
+@[expose] def point : 𝟭 (Arrow C) ⟶ rFun F where
   app f := Arrow.homMk (F.i.app f) (𝟙 f.right) (by simp [rFun])
   naturality f g φ := by
     -- The components are built with `Arrow.homMk` between the objects `(rFun F).obj f` and
