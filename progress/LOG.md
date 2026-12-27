@@ -9335,3 +9335,20 @@ The safety bundle was refreshed and verified with the accepted head: **9 refs**,
 **7,566,544 bytes**, SHA-256 `42e69006f1745fffbb7908cb1ebee3056c0ca35864f3e14e8e7d1e5e5403546a`.
 No full verifier, external CI, push, PR, issue or comment was performed. Next: WFS §4.1.2 after its
 fresh upstream/claim preflight; then WFS §4.1.3 and MC §4.1.3 in the fifth-note order.
+
+
+## WFS §4.1.2 launched — 2026-12-27T21:09:11Z
+
+The exact integrated base remains `247190b03c31ef33412ab71252c9de30ed0b8ce6`, with upstream main
+`cfcbe3fbcc2f79cbc65825f61a23f7f969c61212`. The accepted cloven-left, strict/categorical-pullback,
+accessible-limit and adjoint-functor prerequisites passed a **3,114-job** exact-base build. Claim
+#7256 explicitly covers the target. Current-main and open-PR checks found no competing
+implementation; TauCeti#70403 is the distinct §4.1.1 lifting-class PR.
+
+Ultramath `smy6caxig` has **one** Kimi member at maximum reasoning, **400 steps/720 minutes**, on
+WFS §4.1.2. The assigned public conclusion uses the actual strict pullback of `ClovL.forget` along
+`V.mapArrow`, with local presentability, a left-adjoint isofibration projection and exact strict
+image `L.inverseImage V`, plus a named `Type 0` identity-adjunction instantiation. Launch contract:
+`checks/wfs-4.1.2/PREFLIGHT.md`. Coordinator builds are paused in the worktree. No candidate is
+accepted yet, and no full verifier, external CI, push, PR, issue or comment is authorized by this
+launch. WFS §4.1.3 and MC §4.1.3 remain queued, not started.
