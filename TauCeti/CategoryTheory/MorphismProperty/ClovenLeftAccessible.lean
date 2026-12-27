@@ -44,7 +44,7 @@ instance isAccessibleCategory [IsAccessibleCategory.{w} C] [F.Z.IsAccessible.{w}
   exact CopointedEndofunctor.Coalgebra.isAccessibleCategory F.lFun F.copoint
 
 /-- The forgetful functor from cloven left maps creates all small colimits. -/
-instance forget_createsColimitsOfSize :
+instance forgetCreatesColimitsOfSize :
     CreatesColimitsOfSize.{w, w} (forget F) :=
   inferInstanceAs (CreatesColimitsOfSize.{w, w}
     (CopointedEndofunctor.Coalgebra.forget F.lFun F.copoint))
