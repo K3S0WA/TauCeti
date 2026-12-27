@@ -1,0 +1,8 @@
+2026-12-27T23:06:48Z
+upstream_main=d89d081dfa4866acdec50b435b954df4ebe3b944
+merged_head=317e48a258d0465b14d18051e8204352441fd701
+parents=db4b56294660d5b66d82922a2cf3b014b7eb78f3 d89d081dfa4866acdec50b435b954df4ebe3b944
+merge_result=clean
+pins=unchanged
+accepted_source_conflicts=none
+## integrated/mc-cat-model

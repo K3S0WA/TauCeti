@@ -1,0 +1,19 @@
+2026-12-27T23:03:14Z
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244503576576 18732564480  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+✔ [3097/3126] Built TauCeti.CategoryTheory.Functor.Basic (557ms)
+✔ [3099/3126] Built TauCeti.CategoryTheory.FiberedCategory.Fiber (1.0s)
+✔ [3101/3126] Built TauCeti.CategoryTheory.Products.Basic (1.6s)
+✔ [3103/3126] Built TauCeti.CategoryTheory.FiberedCategory.Cartesian.Basic (656ms)
+✔ [3105/3126] Built TauCeti.CategoryTheory.FiberedCategory.Opposite (1.1s)
+✔ [3107/3126] Built TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.AccessibleLimits (2.0s)
+✔ [3109/3126] Built TauCeti.CategoryTheory.FiberedCategory.Isofibration (862ms)
+✔ [3111/3126] Built TauCeti.CategoryTheory.Endofunctor.Pointed (852ms)
+✔ [3113/3126] Built TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.Strict (1.2s)
+✔ [3115/3126] Built TauCeti.CategoryTheory.Endofunctor.Algebra.Limits (1.2s)
+✔ [3116/3126] Built TauCeti.CategoryTheory.MorphismProperty.Realization (1.2s)
+✔ [3119/3126] Built TauCeti.CategoryTheory.Presentable.AlgebraEquifiers (1.9s)
+✔ [3121/3126] Built TauCeti.CategoryTheory.MorphismProperty.Cloven (801ms)
+✔ [3123/3126] Built TauCeti.CategoryTheory.Presentable.AlgebraAccessible (888ms)
+✔ [3125/3126] Built TauCeti.CategoryTheory.MorphismProperty.ClovenRightAccessible (584ms)
+Build completed successfully (3126 jobs).
