@@ -9142,3 +9142,25 @@ SHA-256 `cb583354ddc651cdb2879ad3426bf8b7809c4d69f8a38dd04c51be3ce919550e`. It i
 `pr/sub-morse-triad-r2` at `0b0c7c29f51…`, both active Cat heads and `programme` at `37aa267bb4…`.
 Upstream main was fetched at `28c6021624fd…`; every prerequisite is on it. This paragraph is being
 committed before the final refresh so that record is included too.
+
+
+## MC §4.3.2 final gates resumed — 2026-12-27T16:16:00Z
+
+After the Morse r2 acceptance and safety refresh, the stopped Cat run was replaced by Ultramath
+`smy61k4z1`: **two** Kimi members at maximum reasoning, **400 steps/720 minutes**, with an explicit
+no-deletion contract. The direct final gate started at clean head
+`d088ab34534c16cfbe4071c9fd1e2cc40fd98be3` in `verify-cat-presentability`; the generator final gate
+and one-proof deduplication started at clean head
+`7d23fe8082b0f225dbd0f189204fd8ba018a0efc` in `verify-accessibility-completeness-r3`.
+The earlier scratch `IntegrationConsumer.lean` discharges the direct `htf`/`hf` interface and returns
+both combinatorial-generation packages and both exact `llp_rlp` equalities, but this is not final
+acceptance: the duplicate elementary equivalence/isofibration proof, complete independent gates and
+a combined direct-plus-generator consumer remain open.
+
+Coordinator source audit against Rezk Proposition 2.1, Theorem 3.1, Remark 3.2 and Proposition 4.1
+found the committed direct cylinder/path factorizations, both lifting arguments, exact five-class
+API, bifibrancy and properness present, with no new mathematical gap identified. At 16:14 UTC the
+filesystem had **15,586,717,696 bytes = 14.51 GiB** available, below the **15 GiB** build/replay
+start gate. The active run forbids deletion, so no cleanup, build or replay was attempted; only
+source/static inspection proceeded. No candidate or integrated target is accepted yet, and no full
+verifier, external CI, push, PR, issue or comment was performed.
