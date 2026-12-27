@@ -1045,3 +1045,31 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
   `LeftProperSmith` application with explicit `ℵ₀` specialization. No full verifier, external CI,
   push, PR, issue or comment was performed by this coordinator. The repair is ready for Claude to
   apply to TauCeti#71247. The safety bundle was refreshed after the result.
+
+
+### `pr/sub-ball-exterior-boundary-sum-r2` — exact-head eighth-note repair 2026-12-27
+
+- **Roadmap labels:** `Roadmap: GeometricTopology`; GT1.2.08, repairing TauCeti#70406.
+- **Original / immutable r1:** `d79b7326604fa226583dc5c79a01c8616bb9352a` and
+  `98307def922b26dc8c7a1fcf9680eb199c755a41`, both unchanged.
+- **Merged upstream base:** `017645e1e702a05c75900a92601120c608b8fde3`.
+- **Merge commit:** `2fb7318c3f1ec7e4f5758fe81e51345c296fec8c`.
+- **Exact head:** `35da391c373cdcbb2434f0ecb4a89000d5fbbc58`.
+- **Files / additions:** `TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean` (+39/−23),
+  `TauCeti/Geometry/Manifold/Boundary/BallExterior.lean` (+7/−5), and new
+  `TauCeti/Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean` (798 lines); **+844/−28**.
+- **Description.** Shares one canonical `BicollarSide` collar-piece/chart API without fixed ambient
+  charts and consumes it for the unit sphere, `sphereBicollar`, and `ballExterior`, removing the
+  duplicated specialized chart proofs. `BallExterior.lean` has only the arbitrary-target-model
+  local-diffeomorphism and public-openness edits. No new collar or gluing result is introduced.
+- **Three checks on exact head:** three-module warning-fatal build **11,962 jobs**; exact-base lint
+  **196 declarations/13 environment linters/no findings**; native LocalAxioms **207 declarations/zero
+  violations**. All three exact-source replays, the ordinary shared-chart/boundary-sum consumer and
+  **28 standard-only reports** pass. Actual long lines pass; declaration-span maxima are **50/28/49**.
+  [Coordinator review](checks/sub-ball-exterior-boundary-sum-r2/REVIEW.md);
+  [Q1–Q5](checks/sub-ball-exterior-boundary-sum-r2/QUALITY.md).
+- **#70405 compatibility:** final `git merge-tree --write-tree --name-only HEAD 50a4fbd34c…` exits 0
+  with exact output `e26160b4103a0069cb8beaa70598b7fbfbce4a31`, no conflicts; #70405 unchanged.
+- **Verification status:** accepted locally by the coordinator. No full verifier, external CI, push,
+  PR, issue or comment was performed by this coordinator. The repair is ready for Claude to apply
+  to TauCeti#70406. The safety bundle was refreshed after the result.

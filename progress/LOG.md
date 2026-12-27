@@ -8983,3 +8983,31 @@ assigned work only shares the existing `BicollarSide` collar chart API, removes 
 `BoundarySum`, and minimally generalizes `BallExterior`; no new collar/gluing result is permitted.
 Launch contract: `checks/review-fixes-eighth-20261227/BALL-PREFLIGHT.md`. Refresh the bundle with
 the active r2 ref. No full verifier, external CI, push, PR, issue or comment was performed.
+
+
+## Eighth-note A.2 ball-exterior repair accepted — 2026-12-27T02:31:47Z
+
+Ultramath `smy56au5x` ended solved. `pr/sub-ball-exterior-boundary-sum-r2` is accepted at
+`35da391c373cdcbb2434f0ecb4a89000d5fbbc58`, with upstream merge
+`2fb7318c3f1ec7e4f5758fe81e51345c296fec8c` joining immutable r1 `98307def92…` and upstream
+`017645e1e70…`. Exact-base scope is `BicollarSide.lean` (+39/−23), `BallExterior.lean` (+7/−5),
+and new `BallExterior/BoundarySum.lean` (798 lines), **+844/−28**. Original and r1 refs are
+unchanged.
+
+The repair exports one canonical `BicollarSide` collar chart API without a fixed ambient chart and
+consumes it for the unit sphere/`sphereBicollar`/`ballExterior`, eliminating the duplicated chart
+construction. `BallExterior` has only arbitrary-target-model local-diffeomorphism and public
+openness edits. No new collar/gluing result was introduced.
+
+The independent gate passed **11,962 jobs**, all three exact-source warning-fatal replays, the
+ordinary shared-chart/boundary-sum consumer with **28 standard-only reports**, native LocalAxioms
+**207/0**, exact-base lint **196 declarations/no findings**, actual long lines and spans at most
+**50**. The final merge-tree with #70405 `50a4fbd34c…` independently exited 0 with exact output
+`e26160b4103a0069cb8beaa70598b7fbfbce4a31`, no conflicts. Fresh open-PR searches found zero for
+`collarChart` and only original #70406 for `BallExteriorBoundarySum`.
+
+Records: `checks/sub-ball-exterior-boundary-sum-r2/`, `QUEUE.md` and `SUBMISSIONS.md`; logs:
+`.scratch/coordinator-review-smy56au5x-m1/`. Refresh the safety bundle after this second accepted
+repair. Both requested eighth-note repairs are now complete locally and ready for Claude to apply
+to TauCeti#71247 and #70406 respectively. No full verifier, external CI, push, PR, issue or comment
+was performed by this coordinator.
