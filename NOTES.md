@@ -2,6 +2,31 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-27 (sixth note): dependent results go into one pull request; TauCeti#72488 extended
+
+### A. New rule for submission branches (decided by Luuk)
+
+**Rule 93.** Results that build directly on each other go into ONE `pr/` branch, so that fewer layers wait for each other. Aim at
+about 1000 added lines; go higher (at most 3000) when that removes a whole layer. Do not put unrelated results together. Still
+forbidden: content of another OPEN pull request. Branches already submitted stay as they are, unless a note here says otherwise. When
+you finish a target, write in SUBMISSIONS.md which proved results it could be submitted with.
+
+### B. MC §1.1.2 and §1.1.3 submitted by Claude in TauCeti#72488
+
+Do not prepare branches for them. Contents, next to `BrownLemma.lean`:
+- `CategoryTheory/Localization/DerivabilityStructure/Derives.lean`: `Derives.isLeftDerivedFunctor_vComp`,
+  `Derives.isRightDerivedFunctor_hComp`: derived functors compose, for any two derivability structures `Φ`, `Φ'` with
+  `hF : ∀ X, Φ'.functor.essImage (F.obj (Φ.functor.obj X))`. That the composite is derived need not be assumed.
+- `ModelCategory/DerivedFunctor.lean`: `CofibrantObject.isLeftDerivedFunctor_iff`, `CofibrantObject.isLeftDerivedFunctor_vComp`, and
+  the duals `FibrantObject.isRightDerivedFunctor_iff`, `FibrantObject.isRightDerivedFunctor_hComp`.
+
+This replaces `LeftDerived.lean`, `RightDerived.lean`, `DerivedComposition.lean`, `DerivedCompositionRight.lean` for submission. The
+counit `leftDerivedCompCounit` is Mathlib's `TwoSquare.vComp`, the unit `rightDerivedCompUnit` is `TwoSquare.hComp`. Later files
+(derived adjunctions, Quillen equivalences, MC §1.2.1, §1.3.1) should use these names when they are prepared for submission; the
+statements about Quillen functors are special cases and go with the first file that needs them.
+
+**Rule 94.** Before defining a composite of natural transformations with associators, look at Mathlib's `TwoSquare`.
+
 ## 2026-12-27 (fifth note): a short proof of MC §4.2.3 from WFS §3.3.2; Brown's lemma submitted
 
 Read by Claude and found to match the roadmap: AL §3.2.2, AL §5.1.3, AL §6.2.1, WFS §3.3.2. Good work, all four count as proved.
