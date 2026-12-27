@@ -1018,3 +1018,30 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
   exact committed head. No full verifier, full-library build, external CI, push, PR, issue or
   comment was made by this coordinator. Claude pushes it to TauCeti#70406. The safety bundle was
   refreshed after the result.
+
+
+### `pr/sub-filtered-generation-r1` — exact-head eighth-note repair 2026-12-27
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §4.2.4 only, repairing
+  TauCeti#71247.
+- **Original head:** `f17f4e93033edd4f1fb05e830f577d0acbcce119`.
+- **Merged upstream base:** `017645e1e702a05c75900a92601120c608b8fde3`.
+- **Merge commit:** `5740f4547e0e9596f4c9a7edcd71de6963c523b2`.
+- **Exact head:** `914c58e61630d41f07d68eaf75a58c8928ee9a34`.
+- **Files / added lines:** `TauCeti/CategoryTheory/ObjectProperty/FilteredGeneration.lean` (127)
+  and `TauCeti/CategoryTheory/Presentable/FilteredSubsetPresentation.lean` (210); **337 total**.
+- **Description.** Generalizes small filtered generation from `ℵ₀` to regular `κ₁`, assumes only
+  `κ₁`-filtered colimits, refines presentations by bounded filtered subpresentations, and proves
+  accessibility through a presentable `cardinalInd` presentation. The PR is restricted to the
+  MC §4.2.4 prerequisite: `FilteredClosure.lean` and all `ClosedSubset` material are absent and
+  remain preserved byte-identically on `programme`. The original submission ref is unchanged.
+- **Three checks on exact head:** two-module warning-fatal build **2,772 jobs**; exact-base lint
+  **55 declarations/13 environment linters/no findings**; native LocalAxioms **59 declarations/zero
+  violations**. Both exact-source replays, the external six-module overlay, generalized API and
+  `LeftProperSmith` `ℵ₀` consumers, eight standard-only principal reports, actual long lines and
+  declaration spans at most **35** pass. [Coordinator review](checks/sub-filtered-generation-r1/REVIEW.md);
+  [Q1–Q5](checks/sub-filtered-generation-r1/QUALITY.md).
+- **Verification status:** accepted locally by the coordinator. The downstream overlay confirms the
+  `LeftProperSmith` application with explicit `ℵ₀` specialization. No full verifier, external CI,
+  push, PR, issue or comment was performed by this coordinator. The repair is ready for Claude to
+  apply to TauCeti#71247. The safety bundle was refreshed after the result.

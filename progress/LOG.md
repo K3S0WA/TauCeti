@@ -8940,3 +8940,26 @@ After its acceptance and a bundle refresh, `pr/sub-ball-exterior-boundary-sum-r2
 No full verifier, external CI, push, PR, issue or comment was performed by this coordinator. MC
 §4.2.3, Reedy, collars, gluing and all other excluded rows remain stopped. Refresh the bundle with
 the integrated AL §6.2.1 head and active filtered-repair ref.
+
+
+## Eighth-note A.1 filtered-generation repair accepted — 2026-12-27T01:27:27Z
+
+Ultramath `smy53qquz` ended solved. `pr/sub-filtered-generation-r1` is accepted at
+`914c58e61630d41f07d68eaf75a58c8928ee9a34`, with merge
+`5740f4547e0e9596f4c9a7edcd71de6963c523b2` joining original `f17f4e9303…` and upstream
+`017645e1e70…`. Exact-base scope is only `ObjectProperty/FilteredGeneration.lean` (127 lines) and
+`Presentable/FilteredSubsetPresentation.lean` (210), **337 additions**. `FilteredClosure` and all
+`ClosedSubset` material are absent from the PR and preserved byte-identically on `programme`; the
+original submission ref is unchanged.
+
+The independent gate passed **2,772 jobs**, both exact-source warning-fatal replays, exact-base lint
+**55 declarations/no findings**, native LocalAxioms **59/0**, actual long lines and spans at most
+**35**. The external six-module overlay and generalized/LeftProperSmith consumers passed with eight
+standard-only principal reports. Downstream differences are exactly explicit `ℵ₀` specializations
+in `SolutionSetCondition` and `LeftProperSmith`; the other four modules match `programme`. Current
+main lacks both paths and the fresh open-PR search returns only original TauCeti#71247.
+
+Records: `checks/sub-filtered-generation-r1/` and `SUBMISSIONS.md`; coordinator logs:
+`.scratch/coordinator-review-smy53qquz-m1/`. Refresh the bundle, then allocate the second requested
+repair `pr/sub-ball-exterior-boundary-sum-r2` from r1 `98307def922b26dc8c7a1fcf9680eb199c755a41`.
+No full verifier, external CI, push, PR, issue or comment was performed.
