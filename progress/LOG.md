@@ -9136,3 +9136,9 @@ safety refresh. Next after the bundle: MC §4.2.3 by Claude's fifth-note accessi
 without cell complexes, map counting, `StrictObjectG` or the unused cofibrant-source hypothesis.
 MISTAKES.md entries 353–355 record the source and concurrency lessons. AL §6.2.2, WFS §4.1.2 and
 §4.1.3 remain on hold until Claude confirms claim coverage.
+
+The Morse r2 safety refresh verified **6 refs**, **24 prerequisites**, size **7,462,314 bytes**,
+SHA-256 `cb583354ddc651cdb2879ad3426bf8b7809c4d69f8a38dd04c51be3ce919550e`. It includes
+`pr/sub-morse-triad-r2` at `0b0c7c29f51…`, both active Cat heads and `programme` at `37aa267bb4…`.
+Upstream main was fetched at `28c6021624fd…`; every prerequisite is on it. This paragraph is being
+committed before the final refresh so that record is included too.
