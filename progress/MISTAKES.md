@@ -2026,3 +2026,10 @@ Updated: 2026-12-22T09:10:00Z
     first, because it was still importing the old artifact. Kind: Lean/module-system diagnosis.
     Rule 16/76: read the opacity diagnostic before applying a namespace repair, and rebuild an
     edited dependency before replaying its consumer.
+
+352. **The first MC §4.3.2 launch omitted the explicit member limits.** It returned eight members,
+    100 steps and 360 minutes despite the intended two members at 400 steps/720 minutes.
+    `smy5hxv5o` was stopped immediately with no proof work and restarted as `smy5hz0je` with all
+    three parameters explicit. Kind: process/configuration. Rule 16: pass `members`,
+    `member_steps` and `minutes` on every launch, inspect the returned values, and do not announce
+    or use a default-parameter run.

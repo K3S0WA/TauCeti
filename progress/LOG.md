@@ -9085,3 +9085,28 @@ The full GKR Lemma 2.11 package is now proved locally: both cloven categories ar
 presentable, their forgetful functors are left/right adjoint isofibrations, and their strict
 images are exactly `L` and `R`. No full verifier, external CI, push, PR, issue or comment was
 performed. Refresh the safety bundle and allocate MC §4.3.2 to the two now-free members.
+
+
+## MC §4.3.2 launched on integrated Cat suppliers — 2026-12-27T07:00:00Z
+
+The WFS §3.3.2 safety refresh verified **51 refs**, **23 prerequisites**, size **7,435,020
+bytes**, SHA-256 `41f7e798714adcbf71991e3040918c0057cb43f9c2bd10e1c2b104b51e82c6be`.
+
+MC §4.3.2 supplier integration is exact head `798ebb9af0db5b45bb584c8c438ef6dbe52c8d3a` on
+`integrated/mc-cat-model-suppliers`. It combines current main, the accepted AL/WFS/MC
+prerequisites, and reviewed MC §4.3.1 `28500331b2…`; only `Category/Cat/Presentable.lean`
+conflicted, and the reviewed supplier version was preserved. The base passed a **5,000-job**
+`--wfail` build of the Cat presentability, nerve, recognition, properness and small-object
+prerequisites. Launch contract: `checks/review-fixes-second-20261227/MC-4.3.2-PREFLIGHT.md`.
+Rezk Proposition 2.1, Theorem 3.1, Remark 3.2 and Proposition 4.1 were checked from the primary
+PDF preserved in `.scratch/integrated-wfs-cloven/`.
+
+The first launch `smy5hxv5o` returned the platform defaults and was stopped unused; MISTAKES.md
+entry 352 records the correction. Corrected run `smy5hz0je` has **two** Kimi members at maximum
+reasoning, **400 steps/720 minutes**: `mc/cat-model-direct` in `verify-cat-presentability` and
+`mc/cat-generators` in `verify-accessibility-completeness-r3`, both at base `798ebb9af0d…`.
+They respectively prove the elementary model structure/properness and the finite
+generators/combinatorial glue. The full target is not claimed until their integration closes it.
+No candidate is accepted yet; coordinator builds in those worktrees are paused. Refresh the safety
+bundle with the integrated base and both active refs. No full verifier, external CI, push, PR,
+issue or comment was performed.
