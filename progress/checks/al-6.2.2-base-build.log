@@ -1,0 +1,25 @@
+✔ [2722/2831] Unpacked TauCeti.CategoryTheory.ObjectProperty.Small
+✔ [2806/2831] Unpacked TauCeti.SetTheory.Cardinal.HasCardinalLT
+✔ [2812/2840] Built TauCeti.SetTheory.Ordinal.ToType (724ms)
+✔ [2816/2852] Built TauCeti.CategoryTheory.ObjectProperty.Retract (816ms)
+✔ [2818/2852] Built TauCeti.CategoryTheory.Presentable.Equifier (849ms)
+✔ [2820/2852] Built TauCeti.SetTheory.Cardinal.Arithmetic (809ms)
+✔ [2835/2853] Built TauCeti.SetTheory.Cardinal.AlephOne (918ms)
+✔ [2837/2853] Built TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic (857ms)
+✔ [2840/2898] Built TauCeti.CategoryTheory.ObjectProperty.CardinalInd (982ms)
+✔ [2876/2905] Built TauCeti.CategoryTheory.Inserter.Accessible (1.3s)
+✔ [2883/2926] Built TauCeti.CategoryTheory.Inserter.AccessibleLimits (1.2s)
+✔ [2899/2926] Unpacked TauCeti.CategoryTheory.Functor.KanExtension.Dense
+✔ [2900/2926] Unpacked TauCeti.CategoryTheory.Generator.StrongGenerator
+✔ [2905/2926] Built TauCeti.CategoryTheory.Presentable.Pi (1.6s)
+✔ [2907/2926] Built TauCeti.CategoryTheory.Products.Basic (1.9s)
+✔ [2909/2926] Unpacked TauCeti.CategoryTheory.Presentable.AdjointFunctorTheorems
+✔ [2910/2926] Built TauCeti.CategoryTheory.Presentable.LocallyPresentable (437ms)
+✔ [2911/2926] Built TauCeti.CategoryTheory.Presentable.RestrictedYoneda (494ms)
+✔ [2915/2926] Built TauCeti.CategoryTheory.Presentable.AccessibleLimits (543ms)
+✔ [2917/2926] Built TauCeti.CategoryTheory.Presentable.EquifierPresentable (4.4s)
+✔ [2919/2926] Built TauCeti.CategoryTheory.Presentable.EquifierAccessible (418ms)
+✔ [2921/2926] Built TauCeti.CategoryTheory.Presentable.JointEquifierAccessible (429ms)
+✔ [2923/2926] Built TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.AccessibleLimits (1.3s)
+✔ [2925/2926] Built TauCeti.CategoryTheory.Presentable.AccessiblePreimage (491ms)
+Build completed successfully (2926 jobs).

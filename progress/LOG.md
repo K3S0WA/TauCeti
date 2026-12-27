@@ -9290,3 +9290,19 @@ MISTAKES.md entry 363 records the `simpNF` normalization.
 `github_push` returned `service_error: github_unavailable: the platform's git did not finish in
 time`; the public r3 ref is absent, so no publication is claimed. Refresh the safety bundle with
 this accepted head. Next ready target: AL §6.2.2, whose Needs are available locally.
+
+
+## AL §6.2.2 launched — 2026-12-27T20:10:39Z
+
+After the r3 safety refresh verified **9 refs**, **25 prerequisites**, size **7,553,319 bytes**,
+SHA-256 `4ecf867e7e4ac45f3b728a509c971316bb1b9e5ca65c372a8bebc4853a681400`, the integrated
+base advanced to `34e02c832473d151d8d482d1b3f988cbabc08856` on main `cfcbe3fbcc2…`. Three add/add
+conflicts in `Quillen.lean`, `Inserter/UniversalProperty.lean` and `Presentable/AccessibleLimits.lean`
+were resolved with upstream implementations; accepted local versions remain in history. The exact
+`AccessiblePreimage`/`AccessibleLimits` prerequisite build passed **2,926 jobs**.
+
+Ultramath `smy6a7vzw` has **one** Kimi member at maximum reasoning, **400 steps/720 minutes**, on
+AL §6.2.2: the full small-family intersection of accessible, accessibly embedded replete full
+subcategories is accessible and accessibly embedded. Upstream and open-PR checks found no competing
+implementation. Coordinator builds are paused in the worktree. No candidate is accepted yet, and
+no full verifier, external CI, push, PR, issue or comment is authorized by this launch.
