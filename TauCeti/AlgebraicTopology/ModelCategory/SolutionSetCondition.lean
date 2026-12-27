@@ -36,7 +36,7 @@ public section
 
 namespace CategoryTheory.MorphismProperty
 
-universe w v u
+universe w v u vE uE
 
 variable {C : Type u} [Category.{v} C]
 
@@ -93,31 +93,49 @@ theorem solutionSetConditionAt_of_isSmall (W I : MorphismProperty C) [W.IsSmall.
   intro X Y f hf sq
   exact ⟨X, Y, f, hf, sq, 𝟙 _, Category.comp_id _⟩
 
+/-- An accessible functor whose strict object image is `W` gives the solution-set condition for
+`W` at every class `I`. The two hypotheses say that every image lies in `W` and every arrow of `W`
+is equal to an image, so no additional accessibility or smallness assumption on `W` is needed. -/
+theorem solutionSetConditionAt_of_isAccessible_image {E : Type uE} [Category.{vE} E]
+    (P : E ⥤ Arrow C) (W I : MorphismProperty C)
+    [IsAccessibleCategory.{w} E] [IsAccessibleCategory.{w} (Arrow C)] [P.IsAccessible.{w}]
+    (hmem : ∀ e, W (P.obj e).hom)
+    (hsurj : ∀ f : Arrow C, W f.hom → ∃ e, P.obj e = f) :
+    SolutionSetConditionAt.{w} W I := by
+  intro A B i _
+  obtain ⟨ι, X, s, hs⟩ := SolutionSetCondition.of_isCardinalAccessible.{w} P
+    (CategoryTheory.Arrow.mk i)
+  refine ⟨ofHoms (fun j ↦ (P.obj (X j)).hom), inferInstance,
+    (ofHoms_le_iff _ _).2 (fun j ↦ hmem (X j)), ?_⟩
+  intro X' Y' f hf sq
+  obtain ⟨x, hx⟩ := hsurj (CategoryTheory.Arrow.mk f) hf
+  obtain ⟨j, g, h⟩ := hs x (sq ≫ eqToHom hx.symm)
+  let f' := (P.obj (X j)).hom
+  let hX : P.obj (X j) = CategoryTheory.Arrow.mk f' := (CategoryTheory.Arrow.mk_eq _).symm
+  let a := s j ≫ eqToHom hX
+  let b := eqToHom hX.symm ≫ P.map g ≫ eqToHom hx
+  refine ⟨_, _, f', .mk j, a, b, ?_⟩
+  calc
+    a ≫ b = s j ≫ P.map g ≫ eqToHom hx := by
+      simp only [a, b, Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
+    _ = sq ≫ eqToHom hx.symm ≫ eqToHom hx := by rw [← Category.assoc, h, Category.assoc]
+    _ = sq := by simp
+
 /-- An accessible, accessibly embedded class of maps satisfies the solution-set condition at every
-class `I`. -/
+class `I`. This is the special case of `solutionSetConditionAt_of_isAccessible_image` for the
+inclusion of the full subcategory of arrows whose underlying map belongs to `W`. -/
 theorem solutionSetConditionAt_of_isAccessible (W I : MorphismProperty C)
     [IsAccessibleCategory.{w}
       (ObjectProperty.FullSubcategory (fun f : Arrow C ↦ W f.hom))]
     [IsAccessibleCategory.{w} (Arrow C)]
     [(ObjectProperty.ι (fun f : Arrow C ↦ W f.hom)).IsAccessible.{w}] :
     SolutionSetConditionAt.{w} W I := by
-  intro A B i _
-  obtain ⟨ι, X, s, hs⟩ := SolutionSetCondition.of_isCardinalAccessible.{w}
-    (ObjectProperty.ι (fun f : Arrow C ↦ W f.hom)) (CategoryTheory.Arrow.mk i)
-  refine ⟨ofHoms (fun j ↦ (X j).obj.hom), inferInstance,
-    (ofHoms_le_iff _ _).2 (fun j ↦ (X j).property), ?_⟩
-  intro X' Y' f hf sq
-  let x : ObjectProperty.FullSubcategory (fun f : Arrow C ↦ W f.hom) :=
-    ⟨CategoryTheory.Arrow.mk f, hf⟩
-  obtain ⟨j, g, h⟩ := hs x sq
-  let f' := (X j).obj.hom
-  let hX : (X j).obj = CategoryTheory.Arrow.mk f' := (CategoryTheory.Arrow.mk_eq _).symm
-  let a := s j ≫ eqToHom hX
-  let b := eqToHom hX.symm ≫ g.hom
-  refine ⟨_, _, f', .mk j, a, b, ?_⟩
-  simp only [ObjectProperty.ι_map, ObjectProperty.ι_obj, x] at g h
-  simpa only [a, b, Category.assoc, eqToHom_trans_assoc, eqToHom_trans, eqToHom_refl,
-    Category.id_comp] using h
+  apply solutionSetConditionAt_of_isAccessible_image
+    (ObjectProperty.ι (fun f : Arrow C ↦ W f.hom)) W I
+  · intro x
+    exact x.property
+  · intro f hf
+    exact ⟨⟨f, hf⟩, rfl⟩
 
 /-- Filtered-colimit closure in the arrow category implies stability under retracts. A retract
 is the sequential colimit obtained by iterating the associated split idempotent. -/
@@ -200,7 +218,7 @@ theorem solutionSetConditionAt_of_isSmall_filteredGeneration [IsLocallyPresentab
 
 /-- Two identity maps in a discrete two-object category give a concrete small class satisfying the
 solution-set condition at the whole class of maps. -/
-example : SolutionSetConditionAt.{0}
+private theorem discrete_identity_solutionSetCondition : SolutionSetConditionAt.{0}
     (ofHoms (fun x : Fin 2 ↦ 𝟙 (Discrete.mk x))) (⊤ : MorphismProperty (Discrete (Fin 2))) :=
   solutionSetConditionAt_of_isSmall _ _
 
