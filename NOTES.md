@@ -2,6 +2,19 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-27: two pull requests updated by Claude; rules 76-77
+
+Nothing to repair here. The two repairs of the eighth note of 2026-12-26, section A, stay yours.
+
+- TauCeti#69363 (head 5a7252e630): `final_monotone_stepIndex_functor` is in `ComposableArrows/Step.lean`, for a linear order without
+  maximum; new public `mk₁ArrowIso_hom_right_comp`, `stepFunctorArrowIso_hom_right_comp`; `attachStageArrowIso` is gone.
+- TauCeti#71089 (head 7bc0c65357): only a repair of the build, see rule 76.
+
+76. In the namespace `CategoryTheory.MorphismProperty`, `Arrow.mk`, `Arrow.homMk` and `Arrow.isoMk` mean the versions of
+    `MorphismProperty.Arrow`. Write `CategoryTheory.Arrow.mk` there. After moving a file to another namespace, build it again.
+77. When a construction moves to a general file, all its general lemmas and instances move with it, also the private ones, in the
+    same generality; the old names are deleted, not kept as renamings.
+
 ## 2026-12-26 (ninth note): four pull requests rewritten by Claude; rules 71-75
 
 Nothing to repair here for you: the two repairs of the eighth note, A stay yours. Do not change these four branches; adapt `programme`
