@@ -1,0 +1,36 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-pointed-isofibrations/TauCeti/CategoryTheory/MorphismProperty/ClovenLeftAccessible.lean
+  isAccessibleCategory: lines 41-46, span 6
+  forgetCreatesColimitsOfSize: lines 47-52, span 6
+  forget_isIsofibration: lines 53-56, span 4
+  hasColimitsOfSize: lines 57-61, span 5
+  isLocallyPresentable: lines 62-68, span 7
+  forget_isLeftAdjoint: lines 69-73, span 5
+  retractArrow: lines 74-79, span 6
+  leftRetracts: lines 80-83, span 4
+  ofLeftClass: lines 84-93, span 10
+  ofLeftClass_obj: lines 94-98, span 5
+  mem_image_iff: lines 99-109, span 11
+  image_forget: lines 110-115, span 6
+  declarations: 12; maximum span: 11
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-pointed-isofibrations/TauCeti/CategoryTheory/MorphismProperty/ClovenRightAccessible.lean
+  isAccessibleCategory: lines 57-62, span 6
+  forgetCreatesLimits: lines 63-67, span 5
+  hasLimitsOfSize: lines 68-73, span 6
+  isLocallyPresentable: lines 74-84, span 11
+  forget_isRightAdjoint: lines 85-93, span 9
+  forget_isIsofibration: lines 94-98, span 5
+  retractSecondFactor: lines 99-105, span 7
+  rightRetracts_obj: lines 106-110, span 5
+  right_obj: lines 111-117, span 7
+  rightClassSelfSquare: lines 118-122, span 5
+  rightClassLiftStruct: lines 123-129, span 7
+  rightClassRetraction: lines 130-135, span 6
+  i_rightClassRetraction: lines 136-141, span 6
+  rightClassRetraction_hom: lines 142-147, span 6
+  ofRightClass: lines 148-153, span 6
+  ofRightClass_obj: lines 154-158, span 5
+  ofRightClass_retractionMap: lines 159-163, span 5
+  right_iff_exists_forget_obj_eq: lines 164-173, span 10
+  image_eq: lines 174-192, span 19
+  clovR_package: lines 193-206, span 14
+  declarations: 20; maximum span: 19

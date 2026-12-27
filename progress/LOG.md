@@ -9062,3 +9062,26 @@ They prove the full local-presentability/adjoint-isofibration/exact-image packag
 modules. No candidate is accepted yet. Coordinator builds in those worktrees are paused while
 members are active. Refresh the safety bundle with the base and both active refs. MC §4.3.2 follows
 when a member is free; no full verifier, external CI, push, PR, issue or comment was performed.
+
+
+## WFS §3.3.2 accepted and integrated — 2026-12-27T06:45:00Z
+
+Ultramath `smy5fhvyj` ended solved with both directions accepted. Left head
+`802a6b2237367e9a24aad52c20e608c599c88470` and right head
+`994ccd7a6b734fb66776bfa329c217dd59d7d3c0` were independently gated at **3,082** and **3,092**
+jobs respectively, with ordinary consumers, standard-only axioms, native **21/0** and **24/0**,
+exact-base lint and Q1–Q5. Live left open-PR searches returned zero.
+
+Integrated head `0737f86e39159ab791cc638a4daa4beb23d77980` has parents supplier base
+`987aa4c88476…`, left and right. It adds exactly `ClovenLeftAccessible.lean` and
+`ClovenRightAccessible.lean`, **+321/−0**, both byte-identical to their accepted sources. The
+combined gate passed **3,098 jobs**, both source replays, both original consumers and a joint
+consumer with both creation witnesses, **41** consumer-side standard-only reports plus twelve
+left principal reports, native **45/0**, exact-base lint **45 declarations/no findings**, and
+spans at most **19**. Records: `checks/wfs-3.3.2-integrated/`; logs:
+`.scratch/integrated-wfs-cloven/` and `.scratch/coordinator-review-smy5fhvyj-m{1,2}/`.
+
+The full GKR Lemma 2.11 package is now proved locally: both cloven categories are locally
+presentable, their forgetful functors are left/right adjoint isofibrations, and their strict
+images are exactly `L` and `R`. No full verifier, external CI, push, PR, issue or comment was
+performed. Refresh the safety bundle and allocate MC §4.3.2 to the two now-free members.

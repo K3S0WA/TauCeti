@@ -1,0 +1,4 @@
+✔ [3089/3098] Unpacked TauCeti.CategoryTheory.Presentable.LocallyPresentable
+✔ [3095/3098] Built TauCeti.CategoryTheory.Presentable.AccessibleLimits (405ms)
+✔ [3097/3098] Built TauCeti.CategoryTheory.MorphismProperty.ClovenRightAccessible (496ms)
+Build completed successfully (3098 jobs).

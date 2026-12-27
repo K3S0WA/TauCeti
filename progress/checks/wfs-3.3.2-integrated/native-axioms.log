@@ -1,0 +1,3 @@
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.ClovenRightAccessible: checked 24 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.ClovenLeftAccessible: checked 21 compiled declaration(s)
+local-axioms: checked 2 changed module(s), 45 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

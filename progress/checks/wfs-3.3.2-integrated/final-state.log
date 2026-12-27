@@ -1,0 +1,14 @@
+2026-12-27T06:43:02Z
+## integrated/wfs-cloven-suppliers
+0737f86e39159ab791cc638a4daa4beb23d77980
+56031625ce1e5565dc9d0e731281cdb018011fd72ef7a25d2f7b9581f6b73da4  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-pointed-isofibrations/TauCeti/CategoryTheory/MorphismProperty/ClovenLeftAccessible.lean
+c336b308fbca8a7c98bf94fe22dd60547e5c08a3a7a55abba2577f1e6fd76320  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-pointed-isofibrations/TauCeti/CategoryTheory/MorphismProperty/ClovenRightAccessible.lean
+a54a8b336c0e1d7082d897c5c08f84584dd31aa0b252234cfb36b6a6b9c645d9  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/integrated-wfs-cloven/IntegratedConsumer.lean
+Build completed successfully (3098 jobs).
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.ClovenRightAccessible: checked 24 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.ClovenLeftAccessible: checked 21 compiled declaration(s)
+local-axioms: checked 2 changed module(s), 45 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+diff size: +321 / -0 across 2 files against 987aa4c88476e11c0d453331c1898c14f27192a0
+local-lint: checked 2 changed module(s), 45 declarations; 6 documentation checks; 0 docstring terms; 13 environment linters
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
