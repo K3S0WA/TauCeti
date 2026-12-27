@@ -2017,3 +2017,12 @@ Updated: 2026-12-22T09:10:00Z
     stopped before any repair work and restarted as `smy56au5x` with one member, 400 steps and 720
     minutes. Kind: process/configuration. Rule 16/23: pass `members`, `member_steps` and `minutes`
     on every launch, inspect the returned values, and do not announce a default-parameter run.
+
+351. **The current-main WFS supplier replay initially looked like an `Arrow.mk` namespace issue, but the
+    decisive error was opaque `copoint` and `point`.** Component-lemma rewrites fixed only local
+    equality goals; `HasFirstFactorCoalgebra` still required the actual copoint structure to be
+    definitionally visible. Exposing both definitions consistently with `lFun` and `rFun` repaired
+    the unchanged original `Realization.lean`. A direct replay then had to rebuild `Factorization`
+    first, because it was still importing the old artifact. Kind: Lean/module-system diagnosis.
+    Rule 16/76: read the opacity diagnostic before applying a namespace repair, and rebuild an
+    edited dependency before replaying its consumer.

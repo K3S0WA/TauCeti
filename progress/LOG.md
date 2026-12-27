@@ -9037,3 +9037,28 @@ long lines and Q5. Final merge-tree with accepted #70406 `35da391c373c…` exits
 Ultramath `smy5dh4l9` ended solved with one accepted corrected source audit. No full verifier,
 external CI, push, PR, issue or comment was performed. Refresh the safety bundle, then make the
 single configured WFS §3.3.2 launcher attempt required by the second note before MC §4.3.2.
+
+
+## WFS §3.3.2 launched with integrated suppliers — 2026-12-27T05:43:00Z
+
+The second-note TauCeti#70405 safety refresh verified **47 refs**, **23 prerequisites**, size
+**7,390,178 bytes**, SHA-256 `ce46bf9ec1313ff4bcf8cd0f8ffd0f34aeee6da17f62b587d44c4a7a18eb658c`.
+
+WFS §3.3.2 supplier integration starts from accepted AL/preimage head `1fc9cbd0b8…`. Current
+upstream `017645e1e70…` was merged as `c3d942c4c08ab9a650b1cb1130f736ff436314df`; its only
+conflict was unrelated `Morse/Interior.lean`, resolved by preserving the byte-identical
+supplier/programme version. Current-main realization then required the small module-system repair
+`987aa4c88476e11c0d453331c1898c14f27192a0`: expose `copoint` and `point`, matching `lFun` and
+`rFun`. The original `Realization.lean` is unchanged. MISTAKES.md entry 351 records the diagnosis.
+
+The exact integrated base passes a **2,956-job** `--wfail` build of accessible WFS, cloven maps,
+both composition modules, both algebra/coalgebra creation modules and adjoint functor theorems.
+Launch contract: `checks/review-fixes-second-20261227/WFS-3.3.2-PREFLIGHT.md`.
+
+Ultramath `smy5fhvyj` has **two** Kimi members at maximum reasoning, **400 steps/720 minutes**:
+`wfs/cloven-left-accessible` in `verify-pointed-isofibrations` and
+`wfs/cloven-right-accessible` in `verify-al-isofibrations`, both at exact base `987aa4c88476…`.
+They prove the full local-presentability/adjoint-isofibration/exact-image packages in separate
+modules. No candidate is accepted yet. Coordinator builds in those worktrees are paused while
+members are active. Refresh the safety bundle with the base and both active refs. MC §4.3.2 follows
+when a member is free; no full verifier, external CI, push, PR, issue or comment was performed.
