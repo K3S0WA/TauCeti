@@ -8,7 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.CoherentIso
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
 public import Mathlib.Order.ULift
-public import TauCeti.AlgebraicTopology.ModelCategory.Cat
 public import TauCeti.CategoryTheory.Category.Cat.Presentable
 public import TauCeti.CategoryTheory.FiberedCategory.Isofibration
 public import TauCeti.CategoryTheory.SmallObject.LocallyPresentable
@@ -747,7 +746,7 @@ equivalence of categories. -/
 theorem isIsofibration_and_isEquivalence_iff {X Y : Cat.{v, v}} (p : X ⟶ Y) :
     p.toFunctor.IsIsofibration ∧ p.toFunctor.IsEquivalence ↔
       Function.Surjective p.toFunctor.obj ∧ p.toFunctor.Full ∧ p.toFunctor.Faithful :=
-  CanonicalModel.isIsofibration_and_isEquivalence_iff p.toFunctor
+  Functor.isIsofibration_and_isEquivalence_iff p.toFunctor
 
 /-- Right lifting against the first three generators characterizes surjective fully faithful
 functors. -/

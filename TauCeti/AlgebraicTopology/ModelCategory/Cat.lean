@@ -175,8 +175,11 @@ def cylinderFactorization {C D : Cat.{v, v}} (f : C ⟶ D) :
 /-- An object of Rezk's path category: an object of the source, an object of the target,
 and an isomorphism between their images. -/
 structure pathObject {C D : Cat.{v, v}} (F : C ⥤ D) where
+  /-- The object of the source category. -/
   source : C
+  /-- The object of the target category. -/
   target : D
+  /-- The isomorphism from the image of `source` to `target`. -/
   iso : F.obj source ≅ target
 
 /-- Rezk's path category, with homs induced from the source category. -/
@@ -272,32 +275,6 @@ def pathFactorization {C D : Cat.{v, v}} (f : C ⟶ D) :
   hp := (mem_isofibrations_iff _).2 (by
     simpa only [Functor.toCatHom_toFunctor] using
       (pathProjection_isIsofibration f.toFunctor))
-
-/-- An essentially surjective isofibration is strictly surjective on objects. -/
-theorem obj_surjective_of_isEquivalence {C D : Type v} [Category.{v} C] [Category.{v} D]
-    (p : C ⥤ D) [p.IsEquivalence] [p.IsIsofibration] : Function.Surjective p.obj := by
-  intro d
-  obtain ⟨c, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage p d
-  obtain ⟨b, φ, hφ⟩ := Functor.IsIsofibration.exists_iso_lift_dom p rfl e
-  let _ : p.IsHomLift e.hom φ.hom := hφ
-  exact ⟨b, IsHomLift.codomain_eq p e.hom φ.hom⟩
-
-/-- A functor is both an isofibration and an equivalence exactly when it is strictly surjective
-on objects, full, and faithful. -/
-theorem isIsofibration_and_isEquivalence_iff {C D : Type v} [Category.{v} C] [Category.{v} D]
-    (p : C ⥤ D) :
-    p.IsIsofibration ∧ p.IsEquivalence ↔ Function.Surjective p.obj ∧ p.Full ∧ p.Faithful := by
-  constructor
-  · intro h
-    let _ : p.IsIsofibration := h.1
-    let _ : p.IsEquivalence := h.2
-    exact ⟨obj_surjective_of_isEquivalence p, inferInstance, inferInstance⟩
-  · rintro ⟨hs, hf, hff⟩
-    let _ : p.Full := hf
-    let _ : p.Faithful := hff
-    let _ : p.EssSurj := Functor.essSurj_of_surj hs
-    have he : p.IsEquivalence := {}
-    exact ⟨Functor.IsIsofibration.of_obj_surjective p hs, he⟩
 
 /-- Rezk's cylinder factorization is functional as a factorization axiom witness. -/
 instance : HasFactorization (injectiveOnObjects.{v}) (isofibrations ⊓ equivalences) where
@@ -420,7 +397,7 @@ theorem hasLiftingProperty_of_injectiveOnObjects_of_trivialFibration
   let hi' := (mem_injectiveOnObjects_iff i).1 hi
   let _ : p.toFunctor.IsIsofibration := (mem_isofibrations_iff p).1 hp.1
   let _ : p.toFunctor.IsEquivalence := (mem_equivalences_iff p).1 hp.2
-  have hpSurj := obj_surjective_of_isEquivalence p.toFunctor
+  have hpSurj := Functor.obj_surjective_of_isEquivalence p.toFunctor
   constructor
   intro U V sq
   exact CommSq.HasLift.mk'
