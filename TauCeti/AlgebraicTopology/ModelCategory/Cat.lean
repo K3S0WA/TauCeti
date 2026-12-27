@@ -8,7 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.ModelCategory.Basic
 public import Mathlib.CategoryTheory.Category.Cat.Colimit
 public import Mathlib.CategoryTheory.Category.Cat.Limit
+public import Mathlib.CategoryTheory.Category.Cat.Terminal
 public import Mathlib.CategoryTheory.InducedCategory
+public import TauCeti.AlgebraicTopology.ModelCategory.FibrantPullback
 public import TauCeti.CategoryTheory.FiberedCategory.Isofibration
 
 /-!
@@ -833,5 +835,61 @@ theorem hasLiftingProperty_of_trivialCofibration
 end
 
 end TrivialCofibrationLifting
+
+/-- The canonical weak-equivalence class structure on `Cat`. -/
+scoped instance categoryWithWeakEquivalencesCat : CategoryWithWeakEquivalences Cat.{v, v} where
+  weakEquivalences := equivalences
+
+/-- The canonical cofibration class structure on `Cat`. -/
+scoped instance categoryWithCofibrationsCat : CategoryWithCofibrations Cat.{v, v} where
+  cofibrations := injectiveOnObjects
+
+/-- The canonical fibration class structure on `Cat`. -/
+scoped instance categoryWithFibrationsCat : CategoryWithFibrations Cat.{v, v} where
+  fibrations := isofibrations
+
+/-- Rezk's canonical model structure on small categories. -/
+@[expose, instance_reducible]
+noncomputable def modelCategory : ModelCategory Cat.{v, v} where
+  categoryWithFibrations := categoryWithFibrationsCat
+  categoryWithCofibrations := categoryWithCofibrationsCat
+  categoryWithWeakEquivalences := categoryWithWeakEquivalencesCat
+  cm1a := inferInstance
+  cm1b := inferInstance
+  cm2 := (inferInstance : equivalences.HasTwoOutOfThreeProperty)
+  cm3a := (inferInstance : equivalences.IsStableUnderRetracts)
+  cm3b := (inferInstance : isofibrations.IsStableUnderRetracts)
+  cm3c := (inferInstance : injectiveOnObjects.IsStableUnderRetracts)
+  cm4a i p _ _ _ := hasLiftingProperty_of_trivialCofibration i p
+    ⟨mem_cofibrations i, mem_weakEquivalences i⟩ (mem_fibrations p)
+  cm4b i p _ _ _ := hasLiftingProperty_of_injectiveOnObjects_of_trivialFibration i p
+    (mem_cofibrations i) ⟨mem_fibrations p, mem_weakEquivalences p⟩
+  cm5a := (inferInstance : HasFactorization (injectiveOnObjects ⊓ equivalences) isofibrations)
+  cm5b := (inferInstance : HasFactorization injectiveOnObjects (isofibrations ⊓ equivalences))
+
+/-- The canonical model structure is available when its namespace is opened. -/
+noncomputable scoped instance canonicalModelCategory : ModelCategory Cat.{v, v} := modelCategory
+
+/-- The weak equivalences of `modelCategory` are the equivalences of categories. -/
+theorem weakEquivalences_modelCategory :
+    @weakEquivalences _ _ (modelCategory.{v}).categoryWithWeakEquivalences = equivalences := rfl
+
+/-- The cofibrations of `modelCategory` are the injective-on-objects functors. -/
+theorem cofibrations_modelCategory :
+    @cofibrations _ _ (modelCategory.{v}).categoryWithCofibrations = injectiveOnObjects := rfl
+
+/-- The fibrations of `modelCategory` are the isofibrations. -/
+theorem fibrations_modelCategory :
+    @fibrations _ _ (modelCategory.{v}).categoryWithFibrations = isofibrations := rfl
+
+/-- The trivial cofibrations of `modelCategory` are injective-on-objects equivalences. -/
+theorem trivialCofibrations_modelCategory :
+    @trivialCofibrations _ _ (modelCategory.{v}).categoryWithCofibrations
+      (modelCategory.{v}).categoryWithWeakEquivalences = injectiveOnObjects ⊓ equivalences := rfl
+
+/-- The trivial fibrations of `modelCategory` are isofibrations that are equivalences. -/
+theorem trivialFibrations_modelCategory :
+    @trivialFibrations _ _ (modelCategory.{v}).categoryWithFibrations
+      (modelCategory.{v}).categoryWithWeakEquivalences = isofibrations ⊓ equivalences := rfl
 
 end CategoryTheory.Cat.CanonicalModel
