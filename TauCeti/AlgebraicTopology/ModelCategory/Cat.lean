@@ -892,4 +892,61 @@ theorem trivialFibrations_modelCategory :
     @trivialFibrations _ _ (modelCategory.{v}).categoryWithFibrations
       (modelCategory.{v}).categoryWithWeakEquivalences = isofibrations ⊓ equivalences := rfl
 
+/-- The initial object of `Cat` has no objects. -/
+private theorem isEmpty_initial : IsEmpty (⊥_ Cat.{v, v}) := by
+  rw [isEmpty_iff]
+  intro x
+  let F : (⊥_ Cat.{v, v}) ⟶ Cat.of (Discrete (ULift.{v} Bool)) :=
+    ((Functor.const _).obj (Discrete.mk (ULift.up false))).toCatHom
+  let G : (⊥_ Cat.{v, v}) ⟶ Cat.of (Discrete (ULift.{v} Bool)) :=
+    ((Functor.const _).obj (Discrete.mk (ULift.up true))).toCatHom
+  have h := initialIsInitial.hom_ext F G
+  have hx := congrArg (fun k : (⊥_ Cat.{v, v}) ⟶ Cat.of (Discrete (ULift.{v} Bool)) ↦
+    k.toFunctor.obj x) h
+  cases hx
+
+/-- Every small category is cofibrant. -/
+scoped instance isCofibrant (C : Cat.{v, v}) : IsCofibrant C := by
+  rw [HomotopicalAlgebra.isCofibrant_iff, HomotopicalAlgebra.cofibration_iff]
+  let _ := isEmpty_initial.{v}
+  exact (mem_injectiveOnObjects_iff _).2 (fun x ↦ (IsEmpty.false x).elim)
+
+/-- The functor from a small category to the discrete point. -/
+private def toPoint (C : Cat.{v, v}) : C ⟶ Cat.of (Discrete PUnit) :=
+  ((Functor.const C).obj (Discrete.mk PUnit.unit)).toCatHom
+
+/-- Every functor to the discrete point is an isofibration. -/
+private theorem isIsofibration_toPoint (C : Cat.{v, v}) :
+    (toPoint C).toFunctor.IsIsofibration := by
+  apply Functor.IsIsofibration.of_exists_iso_lift_dom
+  intro x S e
+  -- Expose the point's underlying discrete type.
+  change Discrete PUnit at S
+  cases S with | mk s =>
+    cases s
+    refine ⟨x, Iso.refl x, Functor.isHomLift_iff_map_eq.mpr ?_⟩
+    unfold toPoint
+    -- Expose the identity hom in the discrete point.
+    change 𝟙 (Discrete.mk PUnit.unit) = e.hom
+    apply Subsingleton.elim
+
+/-- Every small category is fibrant. -/
+scoped instance isFibrant (C : Cat.{v, v}) : IsFibrant C := by
+  rw [isFibrant_iff_of_isTerminal (toPoint C) Cat.isTerminalDiscretePUnit,
+    HomotopicalAlgebra.fibration_iff]
+  exact (mem_isofibrations_iff _).2 (isIsofibration_toPoint C)
+
+/-- The canonical model structure on `Cat` is left proper. -/
+scoped instance isLeftProper : IsLeftProper Cat.{v, v} := by
+  let _ : ∀ C : Cat.{v, v}, IsCofibrant C := fun C ↦ isCofibrant C
+  infer_instance
+
+/-- The canonical model structure on `Cat` is right proper. -/
+scoped instance isRightProper : IsRightProper Cat.{v, v} := by
+  rw [isRightProper_iff]
+  intro A B X Y t l r b h _ _
+  let _ : IsFibrant X := isFibrant X
+  let _ : IsFibrant Y := isFibrant Y
+  exact weakEquivalence_of_isPullback_of_isFibrant h
+
 end CategoryTheory.Cat.CanonicalModel
