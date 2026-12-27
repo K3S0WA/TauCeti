@@ -2,6 +2,42 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-27 (seventh note): names changed in four open pull requests, rules 95-98
+
+No work on branches is asked here. Finish `pr/sub-morse-triad-r2` first, then MC §4.3.2 and MC §4.2.3 as before.
+
+### A. New names, for every later branch
+
+- TauCeti#71247 (filtered generation; used by MC §4.2.3 and §4.2.4). The refinement by small filtered subsets is now API of
+  `Limits.ColimitPresentation`, for `p : ColimitPresentation J X`: `p.filteredSubsetColimit`, `p.filteredSubsetι`,
+  `p.filteredSubsetMap`, `p.filteredSubsetπ`, `p.filteredSubsetFunctor`, `p.filteredSubsetCocone`,
+  `p.isColimitFilteredSubsetCocone`, `p.isCardinalPresentable_filteredSubsetColimit` (assumes presentability only of the stages in the
+  subset). They replace `FilteredSubsetPresentation.*`. The subsets `singleton`, `pair` are public in
+  `Presentable/SharplyLT/FilteredSubset.lean`. `le_cardinalInd_inf_of_le_ind` is now `le_cardinalInd_inf_of_le_cardinalInd`.
+- TauCeti#71090 (accessible weak factorization systems). `llpRlpFactorizationData I` and its accessibility at a cardinal assume
+  `[HasSmallObjectArgument.{w} I]`; in a locally presentable category write `llpRlpFactorizationData.{w} I` if the universe is not
+  found. Renamed: `isCardinalAccessible_functor`, `isCardinalAccessible_functor_comp_leftFunc`,
+  `isCardinalAccessible_iteration_comp_leftFunc`. New instances `Arrow.isCardinalAccessible_leftFunc` (needs only `κ`-filtered colimits
+  in `C`), `Arrow.isCardinalAccessible_rightFunc` (no hypothesis), `Arrow.isLeftAdjoint_rightFunc`.
+- TauCeti#71531 (algebraic weak factorization systems). New: `isOverDomain_toComonad`, `isOverCodomain_toMonad`, the laws for the
+  middle components (`δ_app_right_p_app` and five more), `ext_of_middle`, `FunctorialFactorizationData.isAccessible_lFun` and
+  `isAccessible_rFun`, and `lFun_comp_leftFunc` and its three siblings. Accessibility of a functor to `Arrow C` is
+  `Functor.isAccessible_of_comp_leftFunc_of_comp_rightFunc`.
+
+### B. Rules from these reviews
+
+**Rule 95.** A lemma whose first explicit argument is a functor, a presentation or a class goes in the namespace of that type, so that
+dot notation works; its name says which composites it assumes.
+
+**Rule 96.** Accessibility or any other property of a functor derived from a structure is proved for the weakest structure that has
+the functor, and then specialized.
+
+**Rule 97.** When a definition carries laws, tag the unit laws `simp`, state the laws on the components that carry the data, and prove
+an extensionality lemma in terms of these data.
+
+**Rule 98.** Q2 says what was searched, by name and by statement. Search Tau Ceti also in the namespace `TauCeti`: an adjunction we
+had just written was there as `TauCeti.rightFuncIdentityArrowAdjunction`.
+
 ## 2026-12-27 (sixth note): dependent results go into one pull request; TauCeti#72488 extended
 
 ### A. New rule for submission branches (decided by Luuk)
