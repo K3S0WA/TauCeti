@@ -9198,3 +9198,18 @@ clean (library maximum 49). Final worktree is clean. Evidence and Q1–Q5:
 No full verifier, external CI, PR, issue or comment was performed. Refresh the safety bundle with
 the integrated head and these records. Next, in the ninth note's order: MC §4.2.3 in the chat by
 the fifth-note accessible-cloven route, then `pr/sub-ball-exterior-boundary-sum-r3`.
+
+
+## MC §4.3.2 safety refresh and publication attempt — 2026-12-27T17:16:57Z
+
+The acceptance safety bundle verified with **7 refs**, **24 prerequisites**, size **7,557,599
+bytes**, SHA-256 `21126856f4f1a42907735a6fefc7e8cb8f0e84f669797d627845b24ac819133d`. It
+contains integrated `1a67c51c6ba…` and programme `bffc2ffc988…`; installed `git bundle verify`
+passed. Upstream main remains `28c6021624fd…`.
+
+`github_push` for new branch `integrated/mc-cat-model` at exact head `1a67c51c6ba…` returned
+`service_error: github_unavailable: the platform's git did not finish in time`. A subsequent public
+`git ls-remote --heads omm refs/heads/integrated/mc-cat-model` returned no ref, so the push is not
+claimed and will be retried at a later milestone. Remote `programme` has concurrently advanced to
+`c70e5c16b6c8…`; it was not overwritten. No PR, issue, comment, full verifier or external CI was
+performed.
