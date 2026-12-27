@@ -170,4 +170,105 @@ def cylinderFactorization {C D : Cat.{v, v}} (f : C ⟶ D) :
       simpa only [Functor.toCatHom_toFunctor] using
         (cylinderProjection_isEquivalence f.toFunctor))⟩
 
+/-- An object of Rezk's path category: an object of the source, an object of the target,
+and an isomorphism between their images. -/
+structure pathObject {C D : Cat.{v, v}} (F : C ⥤ D) where
+  source : C
+  target : D
+  iso : F.obj source ≅ target
+
+/-- Rezk's path category, with homs induced from the source category. -/
+abbrev path {C D : Cat.{v, v}} (F : C ⥤ D) :=
+  InducedCategory C (fun X : pathObject F ↦ X.source)
+
+/-- The projection from Rezk's path category to the target. -/
+def pathProjection {C D : Cat.{v, v}} (F : C ⥤ D) : path F ⥤ D where
+  obj X := X.target
+  map {X Y} f := X.iso.inv ≫ F.map f.hom ≫ Y.iso.hom
+  map_id X := by
+    -- Expose the underlying identity hom in the induced category.
+    change X.iso.inv ≫ F.map (𝟙 X.source) ≫ X.iso.hom = 𝟙 X.target
+    simp
+  map_comp {X Y Z} f g := by
+    -- Expose the underlying composite hom in the induced category.
+    change X.iso.inv ≫ F.map (f.hom ≫ g.hom) ≫ Z.iso.hom =
+      (X.iso.inv ≫ F.map f.hom ≫ Y.iso.hom) ≫
+        (Y.iso.inv ≫ F.map g.hom ≫ Z.iso.hom)
+    rw [F.map_comp]
+    simp [Category.assoc]
+
+/-- The inclusion of the source into Rezk's path category. -/
+def pathInclusion {C D : Cat.{v, v}} (F : C ⥤ D) : C ⥤ path F where
+  obj c := ⟨c, F.obj c, Iso.refl _⟩
+  map f := InducedCategory.homMk f
+  map_id _ := rfl
+  map_comp _ _ := rfl
+
+/-- The path inclusion followed by projection is the original functor. -/
+theorem pathInclusion_comp_projection {C D : Cat.{v, v}} (F : C ⥤ D) :
+    pathInclusion F ⋙ pathProjection F = F := by
+  refine Functor.hext (F := pathInclusion F ⋙ pathProjection F) (G := F)
+    (fun X ↦ rfl) ?_
+  intro X Y f
+  apply heq_of_eq
+  -- Expose the underlying hom mapped by the path inclusion.
+  change (Iso.refl (F.obj X)).inv ≫ F.map f ≫ (Iso.refl (F.obj Y)).hom = F.map f
+  simp
+
+/-- The path inclusion is injective on objects. -/
+theorem pathInclusion_obj_injective {C D : Cat.{v, v}} (F : C ⥤ D) :
+    Function.Injective (pathInclusion F).obj :=
+  fun _ _ h ↦ congrArg pathObject.source h
+
+/-- The path inclusion is full. -/
+instance pathInclusion_full {C D : Cat.{v, v}} (F : C ⥤ D) :
+    (pathInclusion F).Full where
+  map_surjective f := ⟨f.hom, by apply InducedCategory.hom_ext; rfl⟩
+
+/-- The path inclusion is faithful. -/
+instance pathInclusion_faithful {C D : Cat.{v, v}} (F : C ⥤ D) :
+    (pathInclusion F).Faithful where
+  map_injective h := congrArg InducedCategory.Hom.hom h
+
+/-- The path inclusion is essentially surjective. -/
+instance pathInclusion_essSurj {C D : Cat.{v, v}} (F : C ⥤ D) :
+    (pathInclusion F).EssSurj where
+  mem_essImage X := ⟨X.source, ⟨InducedCategory.isoMk (Iso.refl X.source)⟩⟩
+
+/-- The path inclusion is an equivalence of categories. -/
+instance pathInclusion_isEquivalence {C D : Cat.{v, v}} (F : C ⥤ D) :
+    (pathInclusion F).IsEquivalence where
+
+/-- The path projection is an isofibration. -/
+instance pathProjection_isIsofibration {C D : Cat.{v, v}} (F : C ⥤ D) :
+    (pathProjection F).IsIsofibration := by
+  apply Functor.IsIsofibration.of_exists_iso_lift_dom
+  intro X S e
+  -- Expose the target object before composing the isomorphisms.
+  change X.target ≅ S at e
+  let Y : pathObject F := ⟨X.source, S, X.iso ≪≫ e⟩
+  let φ : X ≅ Y := InducedCategory.isoMk (Iso.refl X.source)
+  refine ⟨Y, φ, Functor.isHomLift_iff_map_eq.mpr ?_⟩
+  -- Expose the underlying identity hom in the induced category.
+  change X.iso.inv ≫ F.map (𝟙 X.source) ≫ (X.iso ≪≫ e).hom = e.hom
+  rw [F.map_id, Iso.trans_hom]
+  simp
+
+/-- Rezk's factorization into a trivial cofibration and an isofibration. -/
+def pathFactorization {C D : Cat.{v, v}} (f : C ⟶ D) :
+    MapFactorizationData (injectiveOnObjects ⊓ equivalences) isofibrations f where
+  Z := Cat.of (path f.toFunctor)
+  i := (pathInclusion f.toFunctor).toCatHom
+  p := (pathProjection f.toFunctor).toCatHom
+  fac := Cat.Hom.ext (by
+    simpa only [Cat.Hom.comp_toFunctor, Functor.toCatHom_toFunctor] using
+      pathInclusion_comp_projection f.toFunctor)
+  hi := ⟨(mem_injectiveOnObjects_iff _).2 (pathInclusion_obj_injective f.toFunctor),
+    (mem_equivalences_iff _).2 (by
+      simpa only [Functor.toCatHom_toFunctor] using
+        (pathInclusion_isEquivalence f.toFunctor))⟩
+  hp := (mem_isofibrations_iff _).2 (by
+    simpa only [Functor.toCatHom_toFunctor] using
+      (pathProjection_isIsofibration f.toFunctor))
+
 end CategoryTheory.Cat.CanonicalModel
