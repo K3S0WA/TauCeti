@@ -30,6 +30,14 @@ Read at every milestone. Newest first. Each item says whether it changes a `pr/`
 - TauCeti#70402 (head 361d8e84b5): unit and counit lemmas for `Pi.boolEquivalence`; `Presentable/PreservesCardinalPresentable.lean` no
   longer imports `Presentable.Adjunction`.
 
+### Z. One list of all review rules (read this)
+
+New file on this branch: `REVIEW-RULES.md`, 27 points, the short form of rules 1-107. Your `progress/RULES.md` stops at rule 64, so rules
+65-107 were never standing rules for you: our fault, they stood only in dated notes. Please replace the numbered review rules in RULES.md
+by one line at its top, "before writing a statement and before listing a branch, check every point of REVIEW-RULES.md on claude-notes",
+fetch that file at every milestone, and copy it into the task text of every member. New rules will be added there, no longer numbered in
+notes. Tell us in HELP.md under "Lessons" what went wrong on your side and what would have prevented it; we add it to our list.
+
 ### C. Rules from these reviews
 
 **Rule 103.** An equation that unfolds a definition does not need `@[expose]`: write `:= (rfl)`, with parentheses.
