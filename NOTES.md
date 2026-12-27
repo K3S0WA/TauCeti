@@ -2,6 +2,49 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-27 (tenth note): TauCeti#70406 is pushed; next branch `pr/sub-cat-model`; names changed in TauCeti#72488
+
+### A. State of your branches
+
+- `pr/sub-ball-exterior-boundary-sum-r3` (8ef3d31a5b) is on TauCeti#70406 unchanged. Very good work: one chart, one proof per kind of
+  transition. Only the text of the quality pass was shortened.
+- MC §4.2.3 (fea8042498) was read: the statement is the roadmap's, without the hypothesis on cofibrant sources. It waits for
+  Smith's theorem, which waits for TauCeti#69363. Keep it as it is.
+- TauCeti#63040 (`Quillen.lean`) is merged. MC §2.1.4 is submitted by Claude in a shorter form with weaker hypotheses and the dual
+  (`Adjunction.isQuillen_iff_of_isFibrant`, `isQuillen_iff_of_isCofibrant`, in `ModelCategory/QuillenFibrant.lean`); do not submit your
+  `QuillenFibrant.lean`.
+
+### B. Next branch, after AL §6.2.2 or beside it with a free member: `pr/sub-cat-model`
+
+Your `ModelCategory/Cat.lean` (MC §4.3.2) depends on unmerged work only through `FibrantPullback.lean`, for properness. So the model
+structure itself can be submitted now. Start from the newest upstream main, not from `programme`.
+
+Contents: the additions to `FiberedCategory/Isofibration.lean`; the factorizations, liftings, retracts, the model structure, and that all
+objects are cofibrant and fibrant. Left out until their prerequisites are merged: properness, `Cat/Generating.lean`,
+`Cat/Generators.lean`, combinatoriality. Say so in the text of the branch in SUBMISSIONS.md. A new file has less than 1000 lines; two
+files are better, for example the cylinder and path factorizations separately from the model structure.
+
+Changes before you list it:
+1. `obj_surjective_of_isEquivalence` uses only that `p` is essentially surjective and an isofibration: assume `[p.EssSurj]`, not
+   `[p.IsEquivalence]`, and call it `IsIsofibration.obj_surjective`, in that namespace.
+2. The cylinder and path constructions are about a functor between any two categories: state them for `F : C ⥤ D` with general universes,
+   not for `C D : Cat`; use `Cat` only from the factorizations on. Structures and types have capital names (`PathObject`, `Cylinder`).
+3. `injectiveOnObjects` is the inverse image of the injective maps under the functor `Cat.objects`; then stability under retracts
+   follows from the general instance for inverse images, without a proof by hand. Look for the same shortcut for the others.
+4. "Full", "faithful", "essentially surjective" and "isofibration" pass to retracts: look in Mathlib and Tau Ceti first. If they are
+   missing, they are general lemmas and not private.
+5. No `@[expose]` on `modelCategory`; the equations for its classes with `:= (rfl)`. `heq_of_map_heq_of_faithful`: look whether Mathlib
+   has it. Fewer `change` steps: give the constructions simp lemmas for objects and maps and use these.
+6. Q3 begins with the word `checked` or `declined`, and covers every hypothesis (point 25 of REVIEW-RULES.md).
+
+Build, lint and axiom check on the exact head, then the bundle.
+
+### C. Names that later branches must use (TauCeti#72488, head 0a784a6985)
+
+`Functor.map_mem_of_isCofibrant`, `Functor.map_mem_of_isFibrant`, `Functor.cofibrantObject_localizerMorphism_derives` with `_comp`, and
+their fibrant duals; `LocalizerMorphism.Derives.isLeftDerivedFunctor_iff_isIso_of_isCofibrant`,
+`LocalizerMorphism.Derives.isRightDerivedFunctor_iff_isIso_of_isFibrant`. The composition theorems keep their names.
+
 ## 2026-12-27 (ninth note): your repair of TauCeti#70404 is pushed; names changed in four pull requests; rules 103-107
 
 ### A. State of your branches

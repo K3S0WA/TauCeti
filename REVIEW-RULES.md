@@ -7,7 +7,7 @@ The short form of all rules in NOTES.md and of what Tau Ceti's reviewers asked f
 From the reviews of 27 of our pull requests between 18 and 27 December 2026. Almost no finding concerned correctness; nearly every pull request was sent back at its first review for something below.
 
 ### Before writing
-1. Search Mathlib and Tau Ceti by name AND by statement, also in the namespace `TauCeti`, in open pull requests, and for the same construction in private lemmas (#69363, #71531, #68839). Also for the last step that puts the pieces together: Mathlib often has a constructor such as `IsCardinalFilteredGenerator.of_isDense_ι` (#71118).
+1. Search Mathlib and Tau Ceti by name AND by statement, also in the namespace `TauCeti`, in open pull requests, and for the same construction in private lemmas (#69363, #71531, #68839). Also for the last step that puts the pieces together: Mathlib often has a constructor such as `IsCardinalFilteredGenerator.of_isDense_ι` (#71118), and for each small step inside a proof a lemma such as `IsInvertedBy.of_comp` (#72488).
 2. No own copy or renaming of something that exists: no definition that only renames, no own type for a category Mathlib has, no public lemma that only restates one Mathlib lemma, a constructor or a field.
 3. Prove the general statement and derive the case. Ask of each statement: does it hold for any class `T` instead of the pair `(L, R)`, for one diagram instead of a whole shape, for one shape instead of all κ-filtered ones, for any structure with the functor instead of the special one (#70403, #71118, #68839, #68840)?
 4. Weakest hypotheses, for definitions and helper files too. No hypothesis that follows from another, none about an auxiliary function of the proof, none that is unused, and none caused only by a detour of the proof (#70401: a statement on right homotopies went through left homotopies, which cost a cofibrancy hypothesis).
@@ -32,14 +32,14 @@ From the reviews of 27 of our pull requests between 18 and 27 December 2026. Alm
 
 ### Names, places, texts
 19. A name follows the left-hand side of its statement and contains its essential hypotheses (`_of_cofibration`); predicate first (`isAccessible_proj`). `prop_…` for an `ObjectProperty`, not `mem_…`. `llp_rlp` means `T.rlp.llp`. `notMem`, not `not_mem`. No `inst…` name on a hand-written instance.
-20. A lemma is in the namespace of its first explicit argument, so that dot notation works. If that argument disappears, the lemma moves (#70404).
+20. A lemma is in the namespace of its first explicit argument, so that dot notation works. If that argument disappears, the lemma moves (#70404). Check this for every public declaration before the first push: also a statement about a functor `F` in a model category file belongs in `CategoryTheory.Functor`, and one whose first argument is a hypothesis `h : P x` in the namespace of `P` (again #72488, 27 December).
 21. A general lemma goes in the file and folder of the notion in its statement, not next to its first use, also when it could be private. Only what one proof needs is private: encodings, scaffolding of counterexamples, one-directional steps.
-22. No unused or redundant imports. After moving a file or changing its namespace, build it again: in `CategoryTheory.MorphismProperty`, `Arrow.mk` means another `Arrow` (#71089).
+22. No unused or redundant imports, also none that another import already makes public (#72488). After moving a file or changing its namespace, build it again: in `CategoryTheory.MorphismProperty`, `Arrow.mk` means another `Arrow` (#71089).
 23. A docstring starts with the claim, states all hypotheses ("nonempty", completeness, the partition of the boundary), promises nothing the statement does not say, and does not tell the proof. No roadmap labels or status words. The source, and a Mathlib file the proof is modelled on, are named in the file.
 24. No `example`, no files with only checks or consumers, no numeric projections `x.1` on a structure such as `Functor.Elements` (a linter refuses them).
 
 ### The quality pass (block Q1–Q5 in the pull request)
-25. Q3 covers every declaration, private lemmas and instances included, and every hypothesis and instance argument (`Nonempty`, `T2Space`, "is a limit"). Give a counterexample or write `declined`. Go through the signatures one by one: "other hypotheses are kept" without a counterexample for each is sent back (#71118, a second time on 27 December).
+25. Q3 covers every declaration, private lemmas and instances included, and every hypothesis and instance argument (`Nonempty`, `T2Space`, "is a limit"). Give a counterexample or write `declined`. Go through the signatures one by one: "other hypotheses are kept" without a counterexample for each is sent back (#71118, a second time on 27 December). It begins with the status word `checked` or `declined`, and covers hypotheses given as instances, such as "is a derived functor" (#72488).
 26. Check each counterexample by putting in the numbers: it satisfies all OTHER hypotheses and the conclusion fails. Wrong ones were caught on 26 and 27 December (#71247, #70404).
 27. Q2 says what was searched. After each change redo all five lines; never "unchanged" for changed declarations. Count the lines for Q5 again (#71118).
 
