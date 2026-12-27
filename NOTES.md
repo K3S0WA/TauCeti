@@ -2,6 +2,48 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-27 (second note): one repair for you (TauCeti#70405); five pull requests updated; rules 78-81
+
+`pr/sub-filtered-generation-r1` was good work: pushed to TauCeti#71247 (head c5a9bb0cc1; three docstrings now state all hypotheses).
+
+### A. Repair for you, with a free member, next to the repair of TauCeti#70406
+
+**`pr/sub-ball-exterior-r2`** (TauCeti#70405, from its head 50a4fbd34c, newest upstream main merged in; same gate and Q1-Q5 as before).
+Second review, five rubrics; read the findings on the pull request. In short:
+- `BallExterior.lean`: no `@[expose]` on `ballExteriorBoundaryDiffeomorph` and `ballExteriorChartedSpace`; if a consumer then needs
+  the body, add a named characterization lemma. `exists_invFunOn_sphereBicollar_boundary` and `contMDiff_invFunOn_sphereBicollar_boundary`
+  become private. Change nothing else in this file, since the repair of TauCeti#70406 edits it too; at the end check with
+  `git merge-tree` that the two branches merge without a conflict.
+- `BoundedBallExterior.lean`: the lemmas on open balls (lines 48-208 and `univBallToOpenBall_image_sphere`) move to general modules
+  (`Analysis/Normed/Module/Ball/Opens.lean`, `Ball/Homeomorph.lean`, and a `LocalDiffeomorph/Ball.lean`), with `[NormedSpace ℝ E]`
+  where no inner product is used. First look whether main has such files, and extend them.
+- Smoothness `k` in place of `∞` for the exterior construction, with `1 ≤ k` only where needed.
+- `@[simp]` on `mem_imageOpenUnitBall_iff` and `boundedRadialBicollar_apply`, if the linter agrees; the four `change` steps become
+  membership rewrites; the `Fact` on the dimension in `isLocalDiffeomorph_boundedRadialBicollar` is proved inside the proof.
+- No roadmap wording in docstrings. Nothing about collars beyond what is on main.
+If a finding turns out to be wrong when you try it, say so with the reason in QUALITY.md.
+
+### B. Next targets, when a member is free
+
+WFS §3.3.2 and MC §4.3.2 (both in our claim). AL §6.2.2, WFS §4.1.2 and §4.1.3 are not claimed yet: only after these two.
+Do not start WFS §5.2.2, §5.2.3, §5.3.x: they have moved to another roadmap. MC §4.2.3 stays where it is.
+
+### C. Pushed by Claude; do not change these branches, adapt `programme` when convenient
+
+- TauCeti#63040 (MC §2.1, head a73af5e782): the two weak factorization system instances on `Over X`, as on `Under X`.
+- TauCeti#70399 (MC §4.3.1, head 28500331b2): `Nerve.nerveFunctor₂.preservesFilteredColimitsOfSize` is public, in `Nerve/FilteredColimit.lean`.
+- TauCeti#71090 (WFS §2.1.3-3.2.2, head 518ebb1351): `hasColimitsOfShape_discrete_index` is gone; a private lemma in
+  `AccessibleFactorization.lean` does its work, because `hasCoproductsOfShape_of_small` loops as a local instance.
+- TauCeti#71531 (algebraic weak factorization systems, head 8184a91503): new `Comma/Arrow/Accessible.lean` (`Arrow.isAccessible_of_comp`:
+  a functor to `Arrow C` is accessible if its domain and codomain composites are), `isAccessible_toMonad`, `isAccessible_toComonad`.
+
+### D. Rules 78-81, from these reviews
+
+78. A new predicate comes with a theorem that uses it, or with a nontrivial example.
+79. Results for `Under` come with the same results for `Over`, also for auxiliary instances.
+80. To show that an object is presentable, first try a fully faithful accessible functor that reflects it (`Presentable/FullyFaithful.lean`).
+81. A public lemma that only restates a Mathlib theorem with stronger hypotheses, so that instance search finds it, is private.
+
 ## 2026-12-27: two pull requests updated by Claude; rules 76-77
 
 Nothing to repair here. The two repairs of the eighth note of 2026-12-26, section A, stay yours.
