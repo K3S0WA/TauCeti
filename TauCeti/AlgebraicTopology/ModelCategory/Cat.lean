@@ -559,4 +559,92 @@ instance : isofibrations.{v}.IsStableUnderRetracts where
     let _ : g.toFunctor.IsIsofibration := hg
     exact isIsofibration_of_retract h
 
+section TrivialCofibrationLifting
+
+noncomputable section
+
+variable {A B : Cat.{v, v}} (i : A ⟶ B) [i.toFunctor.IsEquivalence]
+
+/-- A quasi-inverse object, strictly normalized on the image of `i`. -/
+private noncomputable def inverseObj (b : B) : A := by
+  classical
+  exact if h : ∃ a, i.toFunctor.obj a = b then h.choose else i.toFunctor.objPreimage b
+
+/-- The counit isomorphism of the normalized quasi-inverse. -/
+private noncomputable def inverseObjIso (b : B) : i.toFunctor.obj (inverseObj i b) ≅ b := by
+  classical
+  exact if h : ∃ a, i.toFunctor.obj a = b then eqToIso (by
+      unfold inverseObj
+      rw [dite_eq_left h]
+      exact h.choose_spec)
+    else (by
+      unfold inverseObj
+      rw [dite_eq_right h]
+      exact i.toFunctor.objObjPreimageIso b)
+
+/-- The normalized quasi-inverse is strict on the image. -/
+private theorem inverseObj_inclusion (hi : Function.Injective i.toFunctor.obj) (a : A) :
+    inverseObj i (i.toFunctor.obj a) = a := by
+  unfold inverseObj
+  split_ifs with h
+  · exact hi h.choose_spec
+  · exact (h ⟨a, rfl⟩).elim
+
+/-- The normalized counit is the identity on the image. -/
+private theorem inverseObjIso_inclusion (hi : Function.Injective i.toFunctor.obj) (a : A) :
+    inverseObjIso i (i.toFunctor.obj a) =
+      eqToIso (congrArg i.toFunctor.obj (inverseObj_inclusion i hi a)) := by
+  unfold inverseObjIso
+  split_ifs with h
+  · apply Iso.ext
+    simp_all
+  · exact (h ⟨a, rfl⟩).elim
+
+/-- The normalized quasi-inverse functor. -/
+private noncomputable def inverse : B ⥤ A where
+  obj := inverseObj i
+  map {b b'} f := i.toFunctor.preimage
+    ((inverseObjIso i b).hom ≫ f ≫ (inverseObjIso i b').inv)
+  map_id _ := i.toFunctor.map_injective (by simp)
+  map_comp _ _ := i.toFunctor.map_injective (by simp)
+
+/-- The counit of the normalized quasi-inverse. -/
+private noncomputable def inverseCounit : inverse i ⋙ i.toFunctor ≅ 𝟭 B :=
+  NatIso.ofComponents (inverseObjIso i) (by
+    intro b b' f
+    simp [inverse])
+
+/-- The normalized quasi-inverse preserves morphisms in the image, up to their strict
+endpoint identifications. -/
+private theorem inverse_map_inclusion (hi : Function.Injective i.toFunctor.obj)
+    {a a' : A} (f : a ⟶ a') : (i.toFunctor ⋙ inverse i).map f ≍ f := by
+  apply heq_of_map_heq_of_faithful i.toFunctor
+    (inverseObj_inclusion i hi a) (inverseObj_inclusion i hi a')
+  apply (conj_eqToHom_iff_heq _ _
+    (congrArg i.toFunctor.obj (inverseObj_inclusion i hi a))
+    (congrArg i.toFunctor.obj (inverseObj_inclusion i hi a'))).1
+  rw [← Category.assoc]
+  refine (comp_eqToHom_iff (congrArg i.toFunctor.obj (inverseObj_inclusion i hi a'))
+    (i.toFunctor.map ((i.toFunctor ⋙ inverse i).map f))
+    (eqToHom (congrArg i.toFunctor.obj (inverseObj_inclusion i hi a)) ≫
+      i.toFunctor.map f)).1 ?_
+  have hn := (inverseCounit i).hom.naturality (i.toFunctor.map f)
+  -- Expose the components of the natural isomorphism.
+  change i.toFunctor.map ((i.toFunctor ⋙ inverse i).map f) ≫
+    (inverseObjIso i (i.toFunctor.obj a')).hom =
+      (inverseObjIso i (i.toFunctor.obj a)).hom ≫ i.toFunctor.map f at hn
+  rw [inverseObjIso_inclusion i hi a, inverseObjIso_inclusion i hi a'] at hn
+  exact hn
+
+/-- The normalized quasi-inverse is strictly a section of `i`. -/
+private theorem inverse_comp_inclusion (hi : Function.Injective i.toFunctor.obj) :
+    i.toFunctor ⋙ inverse i = 𝟭 A := by
+  apply Functor.hext (fun a ↦ inverseObj_inclusion i hi a)
+  intro a a' f
+  exact inverse_map_inclusion i hi f
+
+end
+
+end TrivialCofibrationLifting
+
 end CategoryTheory.Cat.CanonicalModel
