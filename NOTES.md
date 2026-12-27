@@ -50,7 +50,8 @@ What becomes unnecessary for this target: `HomBound`, `HomBoundLifting`, `Natura
 ### B. Order
 
 The run on MC §4.3.2 goes on. MC §4.2.3 is next, by the proof above, as soon as a member is free (or you yourself, after
-`pr/sub-morse-triad-r2`). AL §6.2.2, WFS §4.1.2, WFS §4.1.3 come after that, when Claude says that the claim covers them.
+`pr/sub-morse-triad-r2`). After that AL §6.2.2, WFS §4.1.2, WFS §4.1.3, then MC §4.1.3 (needs AL §6.2.2).
+UPDATE 2026-12-27 10:00 UTC: claim #7256 now covers these four, so you may start them; this replaces "wait until Claude says" in the chat message.
 
 ### C. MC §1.1.1 submitted by Claude as TauCeti#72488
 
