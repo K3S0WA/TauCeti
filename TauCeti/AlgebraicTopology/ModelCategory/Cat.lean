@@ -514,4 +514,49 @@ instance : equivalences.{v}.IsStableUnderRetracts where
         full := full_of_retract h
         essSurj := essSurj_of_retract h }
 
+/-- Isofibrations are stable under retracts of functors. -/
+private theorem isIsofibration_of_retract {A B X Y : Cat.{v, v}} {f : A ⟶ B} {g : X ⟶ Y}
+    (h : RetractArrow f g) [g.toFunctor.IsIsofibration] : f.toFunctor.IsIsofibration := by
+  have hiw := congrArg Cat.Hom.toFunctor h.i_w
+  have hrw := congrArg Cat.Hom.toFunctor h.r.w
+  have hrl := congrArg Cat.Hom.toFunctor h.retract_left
+  have hrr := congrArg Cat.Hom.toFunctor h.retract_right
+  apply Functor.IsIsofibration.of_exists_iso_lift_dom
+  intro a S e
+  let eY : g.toFunctor.obj (h.i.left.toFunctor.obj a) ≅ h.i.right.toFunctor.obj S :=
+    eqToIso (Functor.congr_obj hiw a) ≪≫ h.i.right.toFunctor.mapIso e
+  obtain ⟨x, ψ, hψ⟩ := Functor.IsIsofibration.exists_iso_lift_dom g.toFunctor rfl eY
+  let _ : g.toFunctor.IsHomLift eY.hom ψ.hom := hψ
+  have hb : f.toFunctor.obj (h.r.left.toFunctor.obj x) = S := by
+    calc
+      _ = h.r.right.toFunctor.obj (g.toFunctor.obj x) := Functor.congr_obj hrw x
+      _ = h.r.right.toFunctor.obj (h.i.right.toFunctor.obj S) :=
+        congrArg h.r.right.toFunctor.obj (IsHomLift.codomain_eq g.toFunctor eY.hom ψ.hom)
+      _ = S := Functor.congr_obj hrr S
+  subst S
+  let φ : a ≅ h.r.left.toFunctor.obj x :=
+    eqToIso (Functor.congr_obj hrl a).symm ≪≫ h.r.left.toFunctor.mapIso ψ
+  refine ⟨h.r.left.toFunctor.obj x, φ, Functor.isHomLift_iff_map_eq.mpr ?_⟩
+  have hx := Functor.congr_hom hrw ψ.hom
+  have he := Functor.congr_hom hrr e.hom
+  simp only [Cat.Hom.comp_map] at hx he
+  -- Match the arrow constructors to their underlying morphisms.
+  change f.toFunctor.map (h.r.left.toFunctor.map ψ.hom) =
+    eqToHom _ ≫ h.r.right.toFunctor.map (g.toFunctor.map ψ.hom) ≫ eqToHom _ at hx
+  dsimp only [φ]
+  simp only [Iso.trans_hom, Functor.mapIso_hom, eqToIso.hom, Functor.map_comp]
+  rw [hx]
+  rw [IsHomLift.fac' g.toFunctor eY.hom ψ.hom]
+  dsimp only [eY]
+  simp only [Iso.trans_hom, Functor.mapIso_hom, eqToIso.hom, Functor.map_comp]
+  rw [he]
+  simp [eqToHom_map]
+
+/-- Isofibrations are stable under retracts. -/
+instance : isofibrations.{v}.IsStableUnderRetracts where
+  of_retract {A B X Y f g} h hg := by
+    rw [mem_isofibrations_iff] at hg ⊢
+    let _ : g.toFunctor.IsIsofibration := hg
+    exact isIsofibration_of_retract h
+
 end CategoryTheory.Cat.CanonicalModel
