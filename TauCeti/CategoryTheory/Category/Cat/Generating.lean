@@ -8,6 +8,7 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.CoherentIso
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
 public import Mathlib.Order.ULift
+public import TauCeti.AlgebraicTopology.ModelCategory.Cat
 public import TauCeti.CategoryTheory.Category.Cat.Presentable
 public import TauCeti.CategoryTheory.FiberedCategory.Isofibration
 public import TauCeti.CategoryTheory.SmallObject.LocallyPresentable
@@ -745,25 +746,8 @@ instance hasSmallObjectArgument_fibrationGenerators :
 equivalence of categories. -/
 theorem isIsofibration_and_isEquivalence_iff {X Y : Cat.{v, v}} (p : X ⟶ Y) :
     p.toFunctor.IsIsofibration ∧ p.toFunctor.IsEquivalence ↔
-      Function.Surjective p.toFunctor.obj ∧ p.toFunctor.Full ∧ p.toFunctor.Faithful := by
-  constructor
-  · rintro ⟨hp, he⟩
-    let _ := hp
-    let _ := he
-    refine ⟨?_, inferInstance, inferInstance⟩
-    intro d
-    obtain ⟨c, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage p.toFunctor d
-    obtain ⟨b, φ, hφ⟩ := Functor.IsIsofibration.exists_iso_lift_dom p.toFunctor rfl e
-    let _ := hφ
-    exact ⟨b, IsHomLift.codomain_eq p.toFunctor e.hom φ.hom⟩
-  · rintro ⟨hs, hf, ht⟩
-    let _ := hf
-    let _ := ht
-    let _ : p.toFunctor.EssSurj := ⟨fun d => by
-      obtain ⟨c, rfl⟩ := hs d
-      exact ⟨c, ⟨Iso.refl _⟩⟩⟩
-    let _ : p.toFunctor.IsEquivalence := {}
-    exact ⟨Functor.IsIsofibration.of_obj_surjective p.toFunctor hs, inferInstance⟩
+      Function.Surjective p.toFunctor.obj ∧ p.toFunctor.Full ∧ p.toFunctor.Faithful :=
+  CanonicalModel.isIsofibration_and_isEquivalence_iff p.toFunctor
 
 /-- Right lifting against the first three generators characterizes surjective fully faithful
 functors. -/
