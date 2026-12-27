@@ -42,7 +42,8 @@ theorem fibrations_consumer : fibrations Cat.{v, v} = CanonicalModel.isofibratio
 
 /-- The trivial cofibrations are exactly injective-on-objects equivalences. -/
 theorem trivialCofibrations_consumer :
-    trivialCofibrations Cat.{v, v} = CanonicalModel.injectiveOnObjects ⊓ CanonicalModel.equivalences :=
+    trivialCofibrations Cat.{v, v} =
+      CanonicalModel.injectiveOnObjects ⊓ CanonicalModel.equivalences :=
   CanonicalModel.trivialCofibrations_modelCategory
 
 /-- The trivial fibrations are exactly isofibrations that are equivalences. -/

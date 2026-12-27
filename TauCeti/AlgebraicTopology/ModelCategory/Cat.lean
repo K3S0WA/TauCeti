@@ -465,8 +465,7 @@ private theorem essSurj_of_retract {A B X Y : Cat.{v, v}} {f : A ⟶ B} {g : X �
 
 /-- Fullness passes to a retract of a functor between categories. -/
 private theorem full_of_retract {A B X Y : Cat.{v, v}} {f : A ⟶ B} {g : X ⟶ Y}
-    (h : RetractArrow f g) [g.toFunctor.Full] [g.toFunctor.Faithful] :
-    f.toFunctor.Full := by
+    (h : RetractArrow f g) [g.toFunctor.Full] : f.toFunctor.Full := by
   have hiw := congrArg Cat.Hom.toFunctor h.i_w
   have hrw := congrArg Cat.Hom.toFunctor h.r.w
   have hrl := congrArg Cat.Hom.toFunctor h.retract_left
@@ -758,7 +757,8 @@ private theorem rezkObj_over (sq : CommSq U i p V) [p.toFunctor.IsIsofibration]
 
 /-- Rezk's lifted functor makes the lower triangle commute strictly. -/
 private theorem rezkLiftFunctor_comp (sq : CommSq U i p V) [p.toFunctor.IsIsofibration]
-    (hi : Function.Injective i.toFunctor.obj) : rezkLiftFunctor i p U V sq ⋙ p.toFunctor = V.toFunctor := by
+    (hi : Function.Injective i.toFunctor.obj) :
+    rezkLiftFunctor i p U V sq ⋙ p.toFunctor = V.toFunctor := by
   refine Functor.ext (fun b ↦ rezkObj_over i p U V sq hi b) ?_
   intro b b' f
   let _ : p.toFunctor.IsHomLift (rezkBaseIso i p U V sq b).hom (rezkIso i p U V sq b).hom :=
