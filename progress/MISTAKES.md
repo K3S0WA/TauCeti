@@ -2109,3 +2109,9 @@ Updated: 2026-12-22T09:10:00Z
     The consumer was rerun by absolute path and all eight reports passed. Kind: tooling/process.
     Rule 16: pass absolute consumer and checker paths to `tauceti.py --repo`, which changes
     directory into the worktree before invoking Lean.
+
+363. **The first collar projection simp statement was not in simp-normal form.** The initial
+    `boundaryProj_collarDiffeomorph` statement passed the build but triggered the `simpNF` linter.
+    It was normalized to the first product coordinate, after which the exact-base scoped lint and
+    the ordinary `simp` consumer both passed. Kind: Lean formulation/lint. Rule 13/16: validate simp
+    attributes with the actual linter and an ordinary-import `simp` use, not just elaboration.

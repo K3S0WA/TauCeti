@@ -1137,3 +1137,48 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
   replays are recorded separately. No full verifier, external CI, push, PR, issue or comment was
   performed. The repair is ready for Claude to apply to TauCeti#70404. The safety bundle is
   refreshed after this result.
+
+
+### `pr/sub-ball-exterior-boundary-sum-r3` — exact-head second-review repair 2026-12-27
+
+- **Roadmap labels:** `Roadmap: GeometricTopology`; GT1.2.08, repairing TauCeti#70406.
+- **PR head / clean start:** `91729a749cc2ee9c60825982d6101c82ba2d71e7` and merge
+  `cd078cc4917472ac9a19bc095b808d31c0e9b993` with upstream main.
+- **Exact upstream base:** `47b8dff129a73cc13dc623c8148b27374112d02d`.
+- **Exact accepted head:** `8ef3d31a5b2f3a11139f8d67109652b4d123afa0`.
+- **Files / additions:** `TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean` (+382/−259),
+  `TauCeti/Geometry/Manifold/Boundary/BallExterior.lean` (+7/−5, inherited and not edited in r3),
+  new `TauCeti/Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean` (574 lines), and
+  `TauCeti/Geometry/Manifold/Boundary/Collar/Basic.lean` (+8); **+971/−264 total**.
+- **Description.** Replaces the two specialized chart constructions by one generic off-collar chart
+  and atlas, with source/target and four transition lemmas and manifold/inclusion/boundary/interior
+  assembly. Specializes it to the existing side API and the ball exterior. All five public
+  diffeomorphism statements use `hk0`; application lemmas take explicit witnesses. Includes the
+  exterior interior, required simp lemmas, `Topology.IsOpenEmbedding` placement and names, four
+  import removals and documentation fixes. No additional collar, gluing, handle,
+  tubular-neighbourhood or connected-sum result is added.
+- **Three checks on exact head, independently rerun by the coordinator:** four-module warning-fatal
+  build **11,998 jobs**; exact-base scoped lint **235 declarations/15 documentation checks/13
+  environment linters/no findings**; native LocalAxioms **242 declarations/zero violations**. All
+  four exact-source replays and the ordinary-import consumer with **32 standard-only reports** also
+  pass. Actual long lines pass; comment-aware span maxima are **50/43/28/47**. [Member review and
+  Q1–Q5](checks/sub-ball-exterior-boundary-sum-r3/REVIEW.md) and
+  [independent logs](checks/sub-ball-exterior-boundary-sum-r3/coordinator/).
+- **Quality pass:**
+  - Q1 Mathlib duplicates: **checked** — no matching declarations in pinned Mathlib; existing
+    maximal-atlas, `IsLocalDiffeomorph.preimage_interior`, collar and partial-homeomorphism APIs are
+    used rather than reproved.
+  - Q2 Tau Ceti duplicates: **checked** — no exact-base duplicates; open-PR searches returned only
+    TauCeti#70406 itself or no result. No compatibility alias or second chart implementation is added.
+  - Q3 Hypotheses: **declined** — each premise is audited in `QUALITY.md`, with a direct disjointness
+    counterexample and explicit declines for unconstructed typeclass/smoothness counterexamples.
+    `hk0` is used for the chosen interior derivation and is not asserted to be independently necessary.
+  - Q4 Section variables: **checked** — generic off-collar results have no fixed ambient chart,
+    off/off transitions omit the unused topology/chart on `N`, and all five public statements contain
+    `hk0` rather than `hφi`. Warning-fatal build/replay and scoped lint report no unused-argument finding.
+  - Q5 Proof lengths: **checked** — span maxima **50/43/28/47**, all at most 50; actual long lines
+    pass; `BoundarySum.lean` is 574 lines and the PR adds 971 lines, within the file and PR caps.
+- **Verification status:** accepted locally by the coordinator after an independent exact-head gate.
+  No full verifier, external CI, PR, issue or comment was performed. Publication via `github_push`
+  returned `service_error: github_unavailable: the platform's git did not finish in time`; the
+  public r3 ref is absent, so no push is claimed. The safety bundle was refreshed after the result.

@@ -9263,3 +9263,30 @@ worktree. The final gate is warning-fatal build, exact-source replays, exact-bas
 native LocalAxioms, ordinary consumers and standard-only reports, long lines/spans and Q1–Q5. No
 full verifier, external CI, push, PR, issue or comment is authorized by this launch. The accepted
 MC4.3.2 and MC4.2.3 publication attempts remain transport failures with absent public refs.
+
+
+## Boundary-sum r3 accepted; publication attempt failed — 2026-12-27T20:05:14Z
+
+Ultramath `smy67571n` ended solved. `pr/sub-ball-exterior-boundary-sum-r3` is accepted at exact head
+`8ef3d31a5b2f3a11139f8d67109652b4d123afa0`, against upstream base
+`47b8dff129a73cc13dc623c8148b27374112d02d`. Exact scope is four files, **+971/−264**, including
+the inherited `BallExterior.lean` (+7/−5) and new 574-line `BoundarySum.lean`; r3 itself changes
+only `BicollarSide.lean`, `BoundarySum.lean` and `Collar/Basic.lean`. `BallExterior.lean` was not
+edited.
+
+All nine assigned repairs are present: one generic off-collar chart/atlas, side/exterior
+specializations, `hk0` in all five public diffeomorphism statements, explicit application witnesses,
+exterior interior, required simp lemmas, `Topology.IsOpenEmbedding` placement and names, four
+import removals, documentation fixes and rewritten Q1–Q5. No additional collar, gluing, handle,
+tubular-neighbourhood or connected-sum result was added.
+
+The coordinator independently reran the **11,998-job warning-fatal build**, all four exact-source
+replays, the ordinary consumer with **32 standard-only reports**, native LocalAxioms **242/0**, and
+exact-base scoped lint **235 declarations/no findings**. Long lines pass and comment-aware spans
+are at most **50**. `git diff --check` and forbidden-construct scans pass. Evidence:
+`checks/sub-ball-exterior-boundary-sum-r3/{REVIEW,QUALITY}.md` and `coordinator/`.
+MISTAKES.md entry 363 records the `simpNF` normalization.
+
+`github_push` returned `service_error: github_unavailable: the platform's git did not finish in
+time`; the public r3 ref is absent, so no publication is claimed. Refresh the safety bundle with
+this accepted head. Next ready target: AL §6.2.2, whose Needs are available locally.
