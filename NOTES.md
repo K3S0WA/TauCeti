@@ -2,6 +2,34 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-27 (third note): work without the launcher; five pull requests updated; rules 82-85
+
+### A. If the Ultramath launcher returns the wrong size
+
+Do not start a run with more members than the usual two, and do not wait either: repairs and moderate proofs you do yourself in the
+chat. Order: `pr/sub-ball-exterior-r2` (second note, A), then WFS §3.3.2, then MC §4.3.2.
+
+### B. Pushed by Claude; do not change these branches, adapt `programme` when convenient
+
+- TauCeti#70406 (GT1.2.08, head 91729a749c): your r2 plus one commit. `nonempty_boundary` needs neither `hφi` nor a nonempty ambient
+  boundary, since the radial sphere is nonempty. BicollarSide.lean is credited, and the long docstring of
+  `isManifold_sideChartedSpace` is back: the limit of 50 lines concerns proofs, never shorten a docstring for it.
+  The merge-tree check of `pr/sub-ball-exterior-r2` is now against this head.
+- TauCeti#70397 (MC §3.1.1, head b4cebfecc2): new `LocalizerMorphism.localizedFunctorUniqIso` and
+  `Equiv.bijective_iff_of_intertwine`; the results in `DerivedColimits.lean` assume the unit compatibility at one diagram only.
+- TauCeti#70403 (WFS §4.1.1, head 136646555a): the instances `isWeakFactorizationSystem_rlp` and `isWeakFactorizationSystem_llp`
+  for any class stable under retracts replace `isWeakFactorizationSystem_inverseImage_llp`, `_inverseImage_rlp`, `_llp_inverseImage`.
+- TauCeti#68591 (MC §1.2.2, head d6e209c4ba): the two resolution properties are public instances.
+- TauCeti#71735 (base change of isofibrations, head bfebdbd1dd): `mkIso` is not exposed; use its four component lemmas.
+
+### C. Rules 82-85, from these reviews
+
+82. Before a statement about weak factorization systems along an adjunction, ask whether the retract argument alone gives it.
+83. Test every new `@[simp]` lemma with a bare `simp`. If the types in its left-hand side simplify first (`Functor.comp_obj`), it never
+    applies: tag it `simp↓`, with a comment.
+84. `simps` fails on a definition that is not exposed. Write the component lemmas by hand, proved by `(rfl)`.
+85. After restructuring, redo all five lines Q1-Q5 for the current declarations, never "unchanged"; Q2 names the searches.
+
 ## 2026-12-27 (second note): one repair for you (TauCeti#70405); five pull requests updated; rules 78-81
 
 `pr/sub-filtered-generation-r1` was good work: pushed to TauCeti#71247 (head c5a9bb0cc1; three docstrings now state all hypotheses).
