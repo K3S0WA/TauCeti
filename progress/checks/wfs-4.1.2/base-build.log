@@ -1,0 +1,26 @@
+2026-12-27T21:03:33Z
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244463042560 18773098496  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+✔ [3026/3082] Built TauCeti.CategoryTheory.Functor.Basic (454ms)
+✔ [3034/3082] Built TauCeti.CategoryTheory.MorphismProperty.LiftingProperty (647ms)
+✔ [3045/3114] Built TauCeti.CategoryTheory.ObjectProperty.FullSubcategory (942ms)
+✔ [3047/3114] Built TauCeti.CategoryTheory.Inserter.Algebra (799ms)
+✔ [3079/3114] Built TauCeti.CategoryTheory.FiberedCategory.Fiber (1.0s)
+✔ [3081/3114] Built TauCeti.CategoryTheory.SmallObject.LocallyPresentable (535ms)
+✔ [3083/3114] Built TauCeti.CategoryTheory.MorphismProperty.WeakFactorizationSystem (558ms)
+✔ [3085/3114] Built TauCeti.CategoryTheory.FiberedCategory.Cartesian.Basic (552ms)
+✔ [3087/3114] Built TauCeti.CategoryTheory.FiberedCategory.Opposite (905ms)
+✔ [3089/3114] Built TauCeti.CategoryTheory.SmallObject.AccessibleFactorization (1.5s)
+✔ [3091/3114] Built TauCeti.CategoryTheory.MorphismProperty.Accessible (448ms)
+✔ [3093/3114] Built TauCeti.CategoryTheory.FiberedCategory.Isofibration (698ms)
+✔ [3095/3114] Built TauCeti.AlgebraicTopology.ModelCategory.Accessible (423ms)
+✔ [3097/3114] Built TauCeti.CategoryTheory.Endofunctor.Pointed (762ms)
+✔ [3099/3114] Built TauCeti.AlgebraicTopology.ModelCategory.AccessibleFactorization (832ms)
+✔ [3101/3114] Built TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.Strict (1.1s)
+✔ [3103/3114] Built TauCeti.CategoryTheory.Endofunctor.Coalgebra.Limits (881ms)
+✔ [3105/3114] Built TauCeti.CategoryTheory.MorphismProperty.Realization (908ms)
+✔ [3107/3114] Built TauCeti.CategoryTheory.Presentable.AlgebraEquifiers (1.4s)
+✔ [3109/3114] Built TauCeti.CategoryTheory.MorphismProperty.Cloven (592ms)
+✔ [3111/3114] Built TauCeti.CategoryTheory.Presentable.CoalgebraAccessible (619ms)
+✔ [3113/3114] Built TauCeti.CategoryTheory.MorphismProperty.ClovenLeftAccessible (419ms)
+Build completed successfully (3114 jobs).
