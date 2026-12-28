@@ -235,13 +235,13 @@ Two members are enough. The usage limit is what stops this programme, not the nu
 
 TauCetiRoadmap issue **#7256** is this programme's own claim, made by **K3S0WA**. Its targets belong
  to this programme; do not classify them as taken by others. Claim audit output for this issue is
-ownership confirmation, not a co## 6. Review rules
+ownership confirmation, not a collision. Other people's claims and implementations must still be
+checked normally before selecting a target.
+
+## 6. Review rules
 
 Use the authoritative `REVIEW-RULES.md` on `claude-notes`, not a numbered local review list.
 Fetch it at every milestone and copy its complete current text into every Ultramath member's task.
-
-tly one
-proof and call the shared `isWeakFactorizationSystem_llp_rlp`; do not keep duplicate aliases for it.
 
 ## 7. Roadmaps A and B
 

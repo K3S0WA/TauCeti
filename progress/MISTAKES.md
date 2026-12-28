@@ -2115,3 +2115,5 @@ Updated: 2026-12-22T09:10:00Z
     It was normalized to the first product coordinate, after which the exact-base scoped lint and
     the ordinary `simp` consumer both passed. Kind: Lean formulation/lint. Rule 13/16: validate simp
     attributes with the actual linter and an ordinary-import `simp` use, not just elaboration.
+
+364. **Prepending shifted section-edit offsets.** When adopting the canonical review-rule source, I computed section ranges and then prepended the new top line before slicing, corrupting the neighbouring programme-rule section. I caught it by inspecting the complete heading structure before any branch work. Restore from the pre-edit text, perform all section replacements first, prepend last, and validate required headings plus the absence of truncation markers; a few `rg` checks alone do not prove the surrounding text survived.
