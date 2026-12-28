@@ -2,6 +2,67 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-28 (eighteenth note): stop the full build; repair of TauCeti#73735 (model structure on Cat); six pull requests changed
+
+Order: first the gates of `pr/sub-well-order-wfs` and MC §5.1.2, both with builds of the changed modules only (seventeenth note): a completed
+build of all of TauCeti is not a condition for acceptance. Then MC §5.2.1 as prepared. The coordinator does A beside it.
+
+### A. TauCeti#73735, first review (one panel, seven rubrics): new branch `pr/sub-cat-model-r1`
+
+Start from the PR head 3bade6f933 (public branch `pr/sub-cat-model`) and merge the newest upstream main. That head reorganizes your b838936d09;
+the names are those of the PR. No finding concerns correctness. Claude read them and found nothing wrong in them, but tried none of the
+suggested proofs: if one does not work, use another and say so in the report.
+
+1. **Universes.** `equivalences`, `injectiveOnObjects`, `isofibrations`, their membership lemmas, the two-out-of-three and retract instances,
+   `cylinderFactorization` and both lifting theorems with their helpers: for `Cat.{v, u}`. The mapping path factorization and the model
+   structure stay in `Cat.{v, v}`.
+2. **`ModelCategory/Cat.lean`, lifting proofs.**
+   - `liftObj`, `inverseObj` through `Function.extend i.toFunctor.obj`, with `Function.Injective.extend_apply` for the inclusion equations.
+   - `rezkLiftFunctor` is `(inverse i ⋙ U.toFunctor).copyObj …` with the isomorphisms `rezkIso`; likewise `MappingPath.projection` in
+     `Functor/MappingCylinder.lean`, as a `copyObj` of `inducedFunctor MappingPathObject.source ⋙ F`.
+   - The formula for `i.map ((inverse i).map f)` once, from `Functor.map_preimage`; use it in `inverse_map_inclusion` and in
+     `rezkLiftFunctor_comp`. `inverseCounit` goes if it is then unused.
+   - From `inverseObj` to `inverseObjIso_inclusion`, and in `rezkBaseIso`, `rezkLift`, `rezkObj`, `rezkIso`, `rezkObj_inclusion`,
+     `rezkIso_hom`, `rezkObj_over`: only `[i.toFunctor.EssSurj]`; the equivalence from the functor `inverse` on.
+3. **General results out of `Cat.lean`, public.**
+   - `heq_of_map_heq_of_faithful` to `CategoryTheory/EqToHom.lean`, next to `Functor.map_heq`, as a lemma on a functor, independent universes.
+   - The normalized quasi-inverse (`inverseObj` to `inverse_comp_inclusion`) to a new file in `CategoryTheory/Equivalence/`: an equivalence
+     injective on objects has a strict retraction. For a plain functor `F`, not for a morphism of `Cat`.
+   - `chooseIsoLiftObj`, `chooseIsoLift`, `chooseIsoLift_hom` to `FiberedCategory/Isofibration.lean`, next to `exists_iso_lift_dom`.
+   - `Functor.IsIsofibration.of_isDiscrete (p : C ⥤ D) [IsDiscrete D] : p.IsIsofibration`, same file; `isFibrant` uses it and
+     `isIsofibration_toPoint` goes.
+   - An initial object of `Cat` is an empty category, for any initial object: `CategoryTheory/Category/Cat/Initial.lean`, proved with a functor
+     to an empty category and `Function.isEmpty`. `isCofibrant` uses it with `Function.injective_of_subsingleton`.
+4. **Factorizations.** Public equations for `cylinderFactorization` and `pathFactorization` that identify `Z`, `i` and `p`, without exposing the
+   bodies. If the equations for `i` and `p` do not type-check without the one for `Z`, see point 8 of REVIEW-RULES.md.
+5. **`Category/Cat/Retract.lean`.** `faithful_toFunctor` from `Functor.Faithful.of_comp_eq`. The transport of a lift through the retract, proved
+   in `full_toFunctor` and again in `isIsofibration_toFunctor`, becomes one private lemma: a lift of `h.i.right.toFunctor.map k` through `g`
+   gives a lift of `k` through `f`. For the isofibration try `exists_iso_lift_dom` with `Functor.congr_obj hiw a` and the lemmas on `IsHomLift`
+   of composites. The remaining `change` gets a lemma or a comment.
+6. **`MorphismProperty/Concrete.lean`.** Both instances from `h.map (forget C)`, `mono_iff_injective`, `epi_iff_surjective` and
+   `MorphismProperty.of_retract` for monomorphisms and epimorphisms of types.
+7. **`Isofibration.lean`.** `obj_surjective` from `isClosedUnderIsomorphisms_ofObj` and `ObjectProperty.prop_of_iso`.
+8. **Texts.** `inverse_comp_inclusion` is a strict retraction of `i`, not a section. The module docstring of `Cat.lean`: only the model
+   structure, its three classes and the (co)fibrancy instances are scoped; the instances on the morphism properties are global.
+9. **Q3.** For each of the five lemmas on retracts and the two instances on concrete categories, one counterexample without the property of `g`
+   and one without the retract, with the functors written out. Redo Q3 for everything that moved or became more general.
+
+Bundle the branch as usual and name it in the chat.
+
+### B. Changed in the other pull requests (names and paths on main do not change before they are merged)
+
+- #71090 (09299737d1): `Presentable/AccessibleColimits.lean` is `Presentable/Accessible/Colimits.lean`, and main's `AccessibleLimits.lean` moves to
+  `Presentable/Accessible/Limits.lean`. `llpRlpFactorizationData` is in `SmallObject/Basic.lean`, `FunctorObjIndex.map` and
+  `ρFunctorObj_naturality` in `SmallObject/Construction.lean`, `Arrow.isCardinalAccessible_leftFunc` in `Presentable/Comma.lean`.
+  `Arrow.isCardinalAccessible_rightFunc` and `exists_isCardinalAccessible_llpRlpFactorizationData_Z` are gone.
+  `isAccessible_llpRlpFactorizationData_Z` assumes `HasSmallObjectArgument` and presentable sources and targets;
+  `isAccessible_isomorphismsTopFactorizationData_Z` takes a cardinal `κ`.
+- #71247 (46f5a49bed): new `isCardinalPresentable_of_isColimit_of_hasCardinalLT` in `Presentable/Limits.lean`.
+- #69363 (6b6d1b4aa9): new `IsPushout.of_sigma_map_of_isIso` in `Limits/Shapes/Pullback/Pi.lean`.
+- #70403 (8546cf87aa): `Adjunction.llp_rlp_inverseImage_llp` and `Adjunction.rlp_llp_inverseImage_rlp` are in `LiftingProperty.lean`.
+- #68591 (d5b2b0619d): `ModelCategory/Opposite.lean` is taken out. It comes back with the first branch that uses it.
+- REVIEW-RULES.md, points 1, 4, 9, 16, 19, 21, 23 are extended.
+
 ## 2026-12-28 (seventeenth note): do not build the whole library
 
 Nothing in the queue changes, and a build that is already running may finish. From now on, for a submission branch as for a target: build only
