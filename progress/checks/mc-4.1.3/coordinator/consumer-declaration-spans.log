@@ -1,0 +1,15 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy6lsq2n/m1/AccessibleClassesConsumer.lean
+  typeModel: lines 17-18, span 2
+  emptySmall: lines 19-23, span 5
+  typeWeak: lines 24-25, span 2
+  typeFib: lines 26-28, span 3
+  weakEquivalences_type_eq_top: lines 29-31, span 3
+  fibrations_type_eq_top: lines 32-34, span 3
+  trivialFibrations_type_eq_top: lines 35-40, span 6
+  type_weakEquivalences_accessible_and_closed: lines 41-49, span 9
+  type_fibrations_accessible_and_closed: lines 50-57, span 8
+  type_trivialFibrations_accessible_and_closed: lines 58-66, span 9
+  type_weakEquivalences_replete: lines 67-71, span 5
+  type_fibrations_replete: lines 72-76, span 5
+  type_trivialFibrations_replete: lines 77-94, span 18
+  declarations: 13; maximum span: 18

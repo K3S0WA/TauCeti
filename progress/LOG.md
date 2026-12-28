@@ -9486,3 +9486,32 @@ The safety bundle was refreshed: **10 refs**, **28 prerequisites**, **7,661,775 
 included at `b838936d099`. MC §4.1.3 is now ready locally after merging current main and checking
 its representable-lifting APIs and open PRs. The separate bijections check remains unstarted.
 No full verifier, external CI, push, PR, issue or comment was performed.
+
+
+## MC §4.1.3 accepted and integrated locally — 2026-12-28T02:29:07Z
+
+Ultramath `smy6lsq2n` ended solved after coordinator acceptance. MC §4.1.3 is accepted at exact clean
+head `069475bc8dbc2e8d2a01e14e9a74ad98a3d10fcc` on `integrated/mc-cat-model`, against base
+`faf3eece0d7690dffb8f6237a79093751bc21b49`: one new 387-line
+`AlgebraicTopology/ModelCategory/AccessibleClasses.lean` (+387/−0), SHA-256
+`14c048b0d908da15f28929c209f46a2fcd5536a5cccfd233609478fe6859652f`.
+
+The explicit Hom/pullback comparison sends `g : B ⟶ X` to `(g ≫ p, i ≫ g)`, and surjectivity is
+proved equivalent to RLP in both directions. Endpoint presentability supplies hom accessibility,
+the finite cospan pullback supplies target accessibility, and small type-surjection preimages and
+intersections give the two fibration classes. Weak equivalences are the preimage of trivial
+fibrations under the chosen accessible `rFun`; two-out-of-three proves the exact criterion.
+Repleteness uses the existing arrow-property instance. The empty-generator `Type` consumer confirms
+all three `⊤` class identities and repleteness.
+
+The coordinator independently reran the **3,014-job build**, source and ordinary-consumer replays,
+**9 standard-only reports**, native LocalAxioms **47/0**, scoped lint **47 declarations/zero
+findings**, long lines and spans (library 28/max 34, consumer 13/max 18). Current upstream and exact
+pinned-Mathlib/open-PR searches found no competing implementation. Evidence:
+`checks/mc-4.1.3/{REVIEW,QUALITY}.md` and `coordinator/`.
+
+The safety bundle was refreshed with the accepted head and `pr/sub-cat-model`: **10 refs**, **28
+prerequisites**, **7,752,703 bytes**, SHA-256
+`b96aa2dc297e605049b302dee07a8760f2f952291990c23074436f3e37b619a5`. No full verifier,
+external CI, push, PR, issue or comment was performed. Review the next queue dependency order before
+starting another target; do not infer claim coverage for it from MC §4.1.3 alone.

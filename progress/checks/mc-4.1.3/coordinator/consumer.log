@@ -1,0 +1,21 @@
+'HomotopicalAlgebra.IsCombinatorialModel.isAccessibleCategory_weakEquivalences_and_isClosedUnderCardinalFilteredColimits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsCombinatorialModel.isAccessibleCategory_fibrations_and_isClosedUnderCardinalFilteredColimits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsCombinatorialModel.isAccessibleCategory_trivialFibrations_and_isClosedUnderCardinalFilteredColimits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AccessibleClassesConsumer.type_weakEquivalences_accessible_and_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AccessibleClassesConsumer.type_fibrations_accessible_and_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AccessibleClassesConsumer.type_trivialFibrations_accessible_and_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AccessibleClassesConsumer.type_weakEquivalences_replete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AccessibleClassesConsumer.type_fibrations_replete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AccessibleClassesConsumer.type_trivialFibrations_replete' depends on axioms: [propext, Classical.choice, Quot.sound]

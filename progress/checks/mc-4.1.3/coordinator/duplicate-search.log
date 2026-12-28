@@ -1,0 +1,10 @@
+--- current upstream 4deea3d41f ---
+isAccessibleCategory_weakEquivalences_and_isClosedUnderCardinalFilteredColimits: absent
+isAccessibleCategory_fibrations_and_isClosedUnderCardinalFilteredColimits: absent
+isAccessibleCategory_trivialFibrations_and_isClosedUnderCardinalFilteredColimits: absent
+liftingComparisonFunctor: absent
+surjective_liftingComparison_iff: absent
+--- pinned Mathlib exact names ---
+liftingComparisonFunctor: absent
+surjective_liftingComparison_iff: absent
+exact head and worktree clean
