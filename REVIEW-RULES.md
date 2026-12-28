@@ -3,7 +3,6 @@
 The short form of all rules in NOTES.md and of what Tau Ceti's reviewers asked for. Numbers such as #70400 are pull requests of TauCetiProject/TauCeti.
 
 ## A. Writing Lean that passes review
-
 From the reviews of 27 of our pull requests between 18 and 27 December 2026. Almost no finding concerned correctness; nearly every pull request was sent back at its first review for something below.
 
 ### Before writing
@@ -29,7 +28,6 @@ From the reviews of 27 of our pull requests between 18 and 27 December 2026. Alm
 16. No silent definitional unfolding (`change`, `show`, `rfl` across a wrapper): use a lemma, or add a comment. Before the first push look at every `rfl`, `.trans rfl`, `exact` and `.symm` that closes a goal stated with other terms; approval by an earlier panel does not settle it (#69363, 28 December, after six rounds; #70402, #70404 the same day: `hX : P.inverseImage F X` used as a statement on `F.obj X`, a cocone used for a definitionally equal diagram, `have : f = g := rfl`). A public theorem does not join separate statements by `∧` (#70405). No existential or `Exists.choose` in a statement about a value: take the witness as an argument.
 17. At most 50 lines per proof, 100 characters per line, comments included (count characters, not bytes: use Python, not awk). A build failed on this alone, after waiting 16 hours (#73321, 28 December).
 18. Compose existing natural transformations by whiskering instead of proving naturality by hand; look at `ObjectProperty`, `MorphismProperty`, `LocalizerMorphism`, `CorepresentableBy`, `TwoSquare`, `NatIso.isIso_map_iff` first. Pass a morphism of a comma category as one argument, not as its underlying map with a hypothesis that the triangle commutes; callers then do not take it apart and rebuild it, private lemmas included (#71118).
-- 28 Dec 2026: in David Jordan's library, unknown names in a theorem statement become variables without an error (`thickenGraph` whose namespace was not open). After compiling, print the statement with `#check @name` and look for unexpected `{name : ...}` arguments.
 
 ### Names, places, texts
 19. A name follows the left-hand side of its statement and contains its essential hypotheses (`_of_cofibration`); predicate first (`isAccessible_proj`). `prop_…` for an `ObjectProperty`, not `mem_…`. `llp_rlp` means `T.rlp.llp`. `notMem`, not `not_mem`. No `inst…` name on a hand-written instance. A projection lemma names every projection of its left side (`_obj_obj_hom`); a lemma that unfolds a definition is `_def`, not `_eq`; two lemmas on the same left side are told apart by their right sides, not by `_apply`; a one-directional lemma is named after its conclusion, `…_of_hypothesis`, not after its hypothesis, and says of which object it speaks (#70406, 28 December); the generalization of a Mathlib lemma keeps its name pattern (#70400, #70402, #70404, 28 December).
@@ -39,13 +37,7 @@ From the reviews of 27 of our pull requests between 18 and 27 December 2026. Alm
 23. A docstring starts with the claim, states all hypotheses ("nonempty", completeness, the partition of the boundary), promises nothing the statement does not say, and does not tell the proof; it says what kind of object is defined (a radius, not a sphere) (#70405). No roadmap labels or status words. The source, and a Mathlib file the proof is modelled on, are named in the file. After a generalization the module docstring describes the general construction first and lists it (#70406, 28 December). When instances modelled on another Mathlib file are added later, name that file too (#68591). Docstrings of main that the change does not concern stay as they are (#70405, 28 December).
 24. No `example`, no files with only checks or consumers, no numeric projections `x.1` on a structure such as `Functor.Elements` (a linter refuses them).
 
-### Useful imports
-
-- 28 Dec 2026: for a singular contraction, reuse `TopCat.Homotopy.toSSet` from `Mathlib.Topology.Homotopy.TopCat.ToSSet`.
-- 28 Dec 2026: to check a restriction of a fibration on a full union of components, look for `Quasicategory.kanComplex_of_forall_isEquivalence` and `TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.TrivialFibration`.
-
 ### The quality pass (block Q1–Q5 in the pull request)
 25. Q3 covers every declaration, private lemmas and instances included, and every hypothesis and instance argument (`Nonempty`, `T2Space`, "is a limit"). Give a counterexample or write `declined`. Go through the signatures one by one: "other hypotheses are kept" without a counterexample for each is sent back (#71118, a second time on 27 December). It begins with the status word `checked` or `declined`, and covers hypotheses given as instances, such as "is a derived functor" (#72488). "Needed to state it" is allowed only after looking at what the definition really uses: a linear order was called needed where `≤` suffices. Try partial orders and preorders for each declaration; if the stronger class stays for convenience, write `declined` and say so (#69363).
 26. Check each counterexample by putting in the numbers: it satisfies all OTHER hypotheses and the conclusion fails. Wrong ones were caught on 26 and 27 December (#71247, #70404).
 27. Q2 says what was searched. After each change redo all five lines; never "unchanged" for changed declarations. Count the lines for Q5 again (#71118).
-

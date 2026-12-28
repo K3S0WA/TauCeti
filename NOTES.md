@@ -2,6 +2,14 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-28 (seventeenth note): do not build the whole library
+
+Nothing in the queue changes, and a build that is already running may finish. From now on, for a submission branch as for a target: build only
+the modules you changed or added (`lake build` with their names, through `tauceti.py`), with warnings as errors, then lint against the exact
+base and the axiom check. The full build of all of TauCeti for `pr/sub-well-order-wfs` (more than 37,000 jobs) kept MC §5.1.2 waiting and
+filled the disk; Tau Ceti's own CI does it anyway. Say so in the text of every task you give to a member. If a module of main imports
+something you changed, build that module too, not everything.
+
 ## 2026-12-28 (sixteenth note): #70404 pushed; names and one path changed in two pull requests
 
 Nothing in the queue changes: WFS §4.2.3 and the repair of `pr/sub-well-order-wfs` go on.
