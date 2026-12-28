@@ -16,12 +16,13 @@ An accessible weak factorization system `(L, R)` and a right-adjoint projection 
 pullback of cloven right maps determine a functorial factorization for the right-lifted pair
 `((R.inverseImage U).llp, R.inverseImage U)`. Strict cloven composition and the normalized unit
 exhibit the first factor as a retract, proving its left lifting property. With a chosen projection
-adjunction, this gives the factorization half of the lifted weak factorization system.
+adjunction, this gives the factorization half of the lifted weak factorization system. The
+middle-object functor is accessible, so the lifted system is accessible.
 
 ## References
 
 * R. Garner, M. Kędziorek and E. Riehl, *Lifting accessible model structures*, Proposition 2.17
-  and its dual.
+  and Theorem 2.6, together with their duals.
 -/
 
 public section
@@ -913,5 +914,49 @@ theorem isWeakFactorizationSystem_rightLifted_of_isLocallyPresentable [IsLocally
     { rlp := rightLifted_llp_rlp L R U
       llp := rfl
       hasFactorization := rightLiftedHasFactorizationChosen U h }
+
+end CategoryTheory.MorphismProperty
+
+namespace CategoryTheory.MorphismProperty
+
+open CategoryTheory.Limits FunctorialFactorizationData
+
+universe w v₁ v₂ u₁ u₂
+
+variable {K : Type u₁} {C : Type u₂} [Category.{v₁} K] [Category.{v₂} C]
+  {L R : MorphismProperty C} (h : IsAccessibleWFS.{w} L R)
+
+include h
+
+/-- For an accessible weak factorization system on `C`, a locally presentable category `K`, and
+a right adjoint `U : K ⥤ C`, the right-lifted pair is an accessible weak factorization system. -/
+theorem isAccessibleWFS_rightLifted [IsLocallyPresentable.{w} K]
+    (U : K ⥤ C) [U.IsRightAdjoint] :
+    IsAccessibleWFS.{w} (R.inverseImage U).llp (R.inverseImage U) := by
+  let _ : IsLocallyPresentable.{w} C := h.isLocallyPresentable
+  let _ : IsLocallyPresentable.{w} (StrictCategoricalPullback U.mapArrow
+      (ClovR.forget h.functorialFactorizationData)) :=
+    isLocallyPresentable_clovR_rightLifted U h
+  let _ : (StrictCategoricalPullback.π₁ U.mapArrow
+      (ClovR.forget h.functorialFactorizationData)).IsRightAdjoint :=
+    isRightAdjoint_clovR_rightLifted_π₁ U h
+  let _ : (StrictCategoricalPullback.π₁ U.mapArrow
+      (ClovR.forget h.functorialFactorizationData)).IsAccessible.{w} :=
+    Functor.isAccessible_of_isRightAdjoint _
+  let _ : PreservesColimitsOfSize.{w, w} (StrictCategoricalPullback.π₁ U.mapArrow
+      (ClovR.forget h.functorialFactorizationData)).leftAdjoint :=
+    (Adjunction.ofIsLeftAdjoint _).leftAdjoint_preservesColimits
+  let _ : (StrictCategoricalPullback.π₁ U.mapArrow
+      (ClovR.forget h.functorialFactorizationData)).leftAdjoint.IsAccessible.{w} :=
+    Functor.isAccessible_of_isCardinalAccessible _ Cardinal.aleph0
+  refine IsAccessibleWFS.of inferInstance
+    (isWeakFactorizationSystem_rightLifted_of_isLocallyPresentable U h)
+    (rightLiftedFactorizationChosen U h) ?_
+  -- The chosen factorization's middle functor is this exact composite.
+  change ((StrictCategoricalPullback.π₁ U.mapArrow
+      (ClovR.forget h.functorialFactorizationData)).leftAdjoint ⋙
+    StrictCategoricalPullback.π₁ U.mapArrow
+      (ClovR.forget h.functorialFactorizationData) ⋙ Arrow.leftFunc).IsAccessible.{w}
+  infer_instance
 
 end CategoryTheory.MorphismProperty
