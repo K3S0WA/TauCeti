@@ -1,0 +1,3 @@
+isAccessibleWFS_isomorphisms_top : (isomorphisms Type).IsAccessibleWFS ⊤
+AccessibleLiftingCounterexamples.emptyConst_isLeftAdjoint : emptyConst.IsLeftAdjoint
+AccessibleLiftingCounterexamples.unitConst_isRightAdjoint : unitConst.IsRightAdjoint

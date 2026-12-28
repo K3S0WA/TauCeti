@@ -1,0 +1,53 @@
+PASS exact clean head, +94/-3 scope and source guards
+PASS long lines and declaration spans
+2026-12-28T14:36:08Z build
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246258716672 16977424384  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Build completed successfully (3150 jobs).
+2026-12-28T14:36:09Z left-replay
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246258720768 16977420288  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T14:36:10Z right-replay
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246258720768 16977420288  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS warning-fatal build and both source replays
+2026-12-28T14:36:12Z GeneralConsumer
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246258720768 16977420288  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T14:36:13Z TypeZeroConsumer
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246258720768 16977420288  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T14:36:14Z Counterexamples
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246258720768 16977420288  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T14:36:15Z LocalPresentabilityCounterexample
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246258724864 16977416192  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T14:36:15Z SignatureAxioms
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246258728960 16977412096  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS general/Type0 consumers, Q3 counterexamples and two standard-only axiom reports
+2026-12-28T14:36:17Z native-local-axioms
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246258733056 16977408000  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T14:36:17Z focused-module-system
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246258741248 16977399808  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS native LocalAxioms and focused module-system
+2026-12-28T14:36:19Z exact-base-lint
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246258753536 16977387520  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+diff size: +94 / -3 across 2 files against 97470e1b997e8fe16b206699936724fff8ccc0af
+lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+local-lint: checked 2 changed module(s), 236 declarations; 4 documentation checks; 0 docstring terms; 13 environment linters
+PASS exact-base scoped lint
+2026-12-28T14:38:56Z
+## wfs/accessible-lifting
+fe09e95b0e6614f277850b7e4b8793f1facc74e0
+ff4d5acc9abbaa1e2be01e48c42646d67a80618aaea0e250687ebc19d0ed4a20  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-lifting/TauCeti/CategoryTheory/MorphismProperty/LeftLiftedWeakFactorization.lean
+3ff699a867385734ac3f6b03dd47f92db85ca497c3ea185f23b51f56ae6be837  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-lifting/TauCeti/CategoryTheory/MorphismProperty/RightLiftedWeakFactorization.lean
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/wfs-4.2.3/coordinator/left-spans.log:  declarations: 94; maximum span: 44
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/wfs-4.2.3/coordinator/right-spans.log:  declarations: 84; maximum span: 44
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246258814976 16977326080  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+ALL COORDINATOR EXACT-HEAD LOCAL CHECKS PASS

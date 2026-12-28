@@ -1,0 +1,2 @@
+47	1	TauCeti/CategoryTheory/MorphismProperty/LeftLiftedWeakFactorization.lean
+47	2	TauCeti/CategoryTheory/MorphismProperty/RightLiftedWeakFactorization.lean

@@ -1,0 +1,8 @@
+{
+  "path": "/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/backup/tauceti-unpushed.bundle",
+  "size_bytes": 8165775,
+  "sha256": "3a21b7d1ab34ae852c16721c827725f1dce96fb4e2e35901ab243a0a035ea5e9",
+  "refs": 9,
+  "prerequisites": 28,
+  "upstream_only_omitted": 2
+}

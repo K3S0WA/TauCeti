@@ -1,0 +1,3 @@
+Types.instIsLocallyPresentableType
+Functor.isLeftAdjoint_of_isEquivalence
+Functor.isRightAdjoint_of_isEquivalence

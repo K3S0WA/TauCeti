@@ -1,0 +1,26 @@
++ set -euo pipefail
++ ROOT=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo
++ WT=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-lifting
++ D=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/wfs-4.2.3/coordinator
++ S=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/accessible-lifting-m1
++ WRAP=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.skill/tauceti-contribute/scripts/tauceti.py
++ TOOLS=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../.cache/uv/git-v2/checkouts/b7be95417f7fc7fa/c00ad20/tauceti_tools/assets/scripts
++ BASE=97470e1b997e8fe16b206699936724fff8ccc0af
++ HEAD=fe09e95b0e6614f277850b7e4b8793f1facc74e0
++ L=TauCeti/CategoryTheory/MorphismProperty/LeftLiftedWeakFactorization.lean
++ R=TauCeti/CategoryTheory/MorphismProperty/RightLiftedWeakFactorization.lean
++ LM=TauCeti.CategoryTheory.MorphismProperty.LeftLiftedWeakFactorization
++ RM=TauCeti.CategoryTheory.MorphismProperty.RightLiftedWeakFactorization
++ export TMPDIR=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch
++ TMPDIR=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch
++ :
+++ git -C /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-lifting rev-parse HEAD
++ test fe09e95b0e6614f277850b7e4b8793f1facc74e0 = fe09e95b0e6614f277850b7e4b8793f1facc74e0
+++ git -C /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-lifting status --porcelain=v1
++ test -z ''
+++ git -C /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-lifting merge-base 97470e1b997e8fe16b206699936724fff8ccc0af fe09e95b0e6614f277850b7e4b8793f1facc74e0
++ test 97470e1b997e8fe16b206699936724fff8ccc0af = 97470e1b997e8fe16b206699936724fff8ccc0af
+++ git -C /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-lifting diff --name-only 97470e1b997e8fe16b206699936724fff8ccc0af..fe09e95b0e6614f277850b7e4b8793f1facc74e0
++ test $'TauCeti/CategoryTheory/MorphismProperty/LeftLiftedWeakFactorization.lean\nTauCeti/CategoryTheory/MorphismProperty/RightLiftedWeakFactorization.lean' = $'TauCeti/CategoryTheory/MorphismProperty/LeftLiftedWeakFactorization.lean\nTauCeti/CategoryTheory/MorphismProperty/RightLiftedWeakFactorization.lean'
+++ git -C /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-lifting diff --numstat 97470e1b997e8fe16b206699936724fff8ccc0af..fe09e95b0e6614f277850b7e4b8793f1facc74e0
++ test $'47\t1\tTauCeti/CategoryTheory/MorphismProperty/LeftLiftedWeakFactorization.lean\n47\t2\tTauCeti/CategoryTheory/MorphismProperty/RightLiftedWeakFactorization.lean' = $'47\t1\tTauCeti/CategoryTheory/MorphismProperty/LeftLiftedWeakFactorization.lean\n47\\t2\\tTauCeti/CategoryTheory/MorphismProperty/RightLiftedWeakFactorization.lean'

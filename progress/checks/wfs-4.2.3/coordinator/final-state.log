@@ -1,0 +1,9 @@
+2026-12-28T14:38:56Z
+## wfs/accessible-lifting
+fe09e95b0e6614f277850b7e4b8793f1facc74e0
+ff4d5acc9abbaa1e2be01e48c42646d67a80618aaea0e250687ebc19d0ed4a20  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-lifting/TauCeti/CategoryTheory/MorphismProperty/LeftLiftedWeakFactorization.lean
+3ff699a867385734ac3f6b03dd47f92db85ca497c3ea185f23b51f56ae6be837  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-lifting/TauCeti/CategoryTheory/MorphismProperty/RightLiftedWeakFactorization.lean
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/wfs-4.2.3/coordinator/left-spans.log:  declarations: 94; maximum span: 44
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/wfs-4.2.3/coordinator/right-spans.log:  declarations: 84; maximum span: 44
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246258814976 16977326080  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

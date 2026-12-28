@@ -1,0 +1,14 @@
+@CategoryTheory.MorphismProperty.isAccessibleWFS_leftLifted : ∀ {K : Type u_4} {C : Type u_5}
+  [inst : CategoryTheory.Category.{u_2, u_4} K] [inst_1 : CategoryTheory.Category.{u_3, u_5} C]
+  {L R : CategoryTheory.MorphismProperty C},
+  L.IsAccessibleWFS R →
+    ∀ [CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_4} K] (V : CategoryTheory.Functor K C) [V.IsLeftAdjoint],
+      (L.inverseImage V).IsAccessibleWFS (L.inverseImage V).rlp
+@CategoryTheory.MorphismProperty.isAccessibleWFS_rightLifted : ∀ {K : Type u_4} {C : Type u_5}
+  [inst : CategoryTheory.Category.{u_2, u_4} K] [inst_1 : CategoryTheory.Category.{u_3, u_5} C]
+  {L R : CategoryTheory.MorphismProperty C},
+  L.IsAccessibleWFS R →
+    ∀ [CategoryTheory.IsLocallyPresentable.{u_1, u_2, u_4} K] (U : CategoryTheory.Functor K C) [U.IsRightAdjoint],
+      (R.inverseImage U).llp.IsAccessibleWFS (R.inverseImage U)
+'CategoryTheory.MorphismProperty.isAccessibleWFS_leftLifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isAccessibleWFS_rightLifted' depends on axioms: [propext, Classical.choice, Quot.sound]

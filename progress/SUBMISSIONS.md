@@ -1301,3 +1301,26 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
   reports**, native LocalAxioms **236/0**, focused module-system, and exact-base scoped lint
   **234 declarations/zero new findings**. No full verifier, external CI, push, PR, issue or comment
   was performed. The safety bundle was refreshed after acceptance and integration.
+
+
+### `wfs/accessible-lifting` — accessible left and right lifting 2026-12-28
+
+- **Roadmap labels:** `Roadmap: WeakFactorizationSystems`; WFS §4.2.3 (GKR Theorem 2.6 and dual).
+- **Upstream base:** accepted §4.2.2 head `97470e1b997e8fe16b206699936724fff8ccc0af`.
+- **Exact head:** `fe09e95b0e6614f277850b7e4b8793f1facc74e0`; `integrated/mc-cat-model` is at the
+  same head after a fast-forward integration.
+- **Files / additions:** `LeftLiftedWeakFactorization.lean` and
+  `RightLiftedWeakFactorization.lean`; **+94/−3**.
+- **Description.** Proves `isAccessibleWFS_leftLifted` and `isAccessibleWFS_rightLifted` using the
+  accepted chosen factorizations and accessibility of their actual middle composites. Existing
+  projection accessibility, adjoints and endpoint-functor APIs are reused; no old top package or
+  weaker WFS-only result is returned.
+- **Quality pass:** Q1–Q5 covers both declarations and all hypotheses, with explicit counterexamples
+  for the accessible-WFS premise and source local presentability, specific `declined` reasons for
+  the adjoint directions, and spans 30 including documentation. See
+  `checks/wfs-4.2.3/{REVIEW,QUALITY}.md`.
+- **Verification status:** accepted locally and integrated. Independent exact-head **3,150-job**
+  build, both source replays, general and `Type 0` consumers, both Q3 counterexample suites, two
+  standard-only reports, native LocalAxioms **238/0**, focused module-system, and exact-base scoped
+  lint **236 declarations/zero new findings**. No full verifier, external CI, push, PR, issue or
+  comment was performed. The safety bundle was refreshed after acceptance and integration.
