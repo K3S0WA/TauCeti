@@ -28,7 +28,6 @@ category of `T`-algebras.
   induced model structures*, Section 2.3.
 -/
 
-set_option backward.defeqAttrib.useBackward true
 
 @[expose] public section
 
@@ -64,13 +63,17 @@ variable {T : Monad C} {P : Comonad C} (χ : DistributiveLaw T P)
 
 /-- The identity distributive law between the identity monad and identity comonad. -/
 def id : DistributiveLaw (Monad.id C) (Comonad.id C) where
-  toNatTrans := { app := fun _ => 𝟙 _ }
+  toNatTrans :=
+    { app := fun _ => 𝟙 _
+      naturality := by intros; simp [Monad.id, Comonad.id] }
   app_η X := by simp [Monad.id, Comonad.id]
-  app_μ X := by simp [Monad.id]
+  app_μ X := by
+    change 𝟙 X ≫ 𝟙 X = 𝟙 X ≫ 𝟙 X ≫ 𝟙 X
+    simp
   app_ε X := by simp [Monad.id, Comonad.id]
   app_δ X := by
-    change 𝟙 _ ≫ 𝟙 _ = 𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _
-    simp [Monad.id, Comonad.id]
+    change 𝟙 X ≫ 𝟙 X = 𝟙 X ≫ 𝟙 X ≫ 𝟙 X
+    simp
 
 /-- The action of the lifted monad on a `P`-coalgebra. -/
 def liftMonadObj (X : P.Coalgebra) : P.Coalgebra where
