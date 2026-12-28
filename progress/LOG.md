@@ -9625,3 +9625,28 @@ package's `.lake/build` directories and isolated `.lake/build`/dot-notation cach
 publicly preserved finished worktrees. No sources, refs, receipts, shared `.lake` links, running-
 member packages, or either active worktree's build folders were deleted. The public #70405 ref is
 unchanged. No full verifier, external CI, push, PR, issue or comment was performed.
+
+
+## `pr/sub-ball-exterior-r3` bundled; `pr/sub-well-order-wfs` started — 2026-12-28T09:31:00Z
+
+The finished #70405 safety bundle was refreshed and installed verification passed:
+**4 refs, 19 prerequisites, 7,529,782 bytes**, SHA-256
+`7cbb63fcc93307ea609b1f9220704c8caa2433de90a9ceba75ef2592352e2ee9`. It contains
+`pr/sub-ball-exterior-r3` at `b215155384b0` and `programme` at
+`edb17e210f91bac8d51334aba332b1b94ac07a95`. Other accepted heads are preserved on the fork or
+upstream as recorded in the manifest. Logs: `checks/sub-ball-exterior-r3/coordinator/backup-*`.
+
+Created `pr/sub-well-order-wfs` directly from upstream `889d196cf3a0de6adc10f4af973ade7627be7052`.
+The accepted #70405 worktree was finished and bundled, so only its rebuildable `.lake/build` and
+dot-notation outputs were removed to restore the 15-GiB gate; sources, refs, receipts and every
+active/shared cache were preserved. Upstream Reedy modules `LatchingMatching` and `Pair` passed a
+warning-fatal **1,776-job** preflight build.
+
+Ultramath `smy72yj4g` started one `moonshotai/kimi-k3.1-pro` member at maximum reasoning,
+**400 steps / 720 minutes**, with the complete current review rules. Target:
+`IsWeakFactorizationSystem (reedyLeft (⊤ : MorphismProperty J) L) (R.functorCategory J)` for any
+well-ordered `J`, including empty. The task requires the upstream latching bridge and sound
+transfinite factorization/lifting only; no second latching theory, model structure, cofibrant
+objects, final-colimit invariance, general Reedy categories or second-half results. The two prior
+transfinite implementations are references only, not branches for wholesale resubmission. No full
+verifier, external CI, push, PR, issue or comment was performed.
