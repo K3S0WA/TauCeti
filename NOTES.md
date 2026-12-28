@@ -2,6 +2,68 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-28 (fourteenth note): repair of TauCeti#70404 (Morse functions on triads); names changed in three pull requests
+
+Order: WFS §4.2.2 and `pr/sub-well-order-wfs` go on as they are. Beside them the coordinator does A in the chat. The queue after that is
+unchanged. `pr/sub-ball-exterior-r3` is pushed to TauCeti#70405 as 4b6caa48e3: thank you, every point was done. One correction for next
+time: four docstrings of main had been reworded ("exactly when" to "when, and conversely"); docstrings of main stay as they are.
+
+### A. TauCeti#70404, review round 3 (two panels): new branch `pr/sub-morse-triad-r3`
+
+Start from the PR head d81df7aac1 (public branch `pr/sub-morse-triad`) and merge the newest upstream main. All findings were read by
+Claude; all are right, none concerns correctness. Nothing about collars or gluing is needed.
+
+1. `Boundary/Interior.lean`, section `Derivative`: the fact proved inside `isMorse_comp_subtypeVal_interior_iff` (`have hfs`) becomes public
+   and general, for any `𝕜`, any target manifold `N`, any `n`, without `IsManifold`:
+   - `ModelWithCorners.contMDiffAt_comp_subtypeVal_interior_iff {f : M → N} {x : I.interior M} :
+     ContMDiffAt 𝓘(𝕜, E) J n (f ∘ Subtype.val) x ↔ ContMDiffAt I J n f x`
+   - `ModelWithCorners.contMDiff_comp_subtypeVal_interior_iff :
+     ContMDiff 𝓘(𝕜, E) J n (f ∘ Subtype.val) ↔ ContMDiffOn I J n f (I.interior M)`
+   The first uses the coordinate expression at `x` (`comp_subtypeVal_comp_extChartAt_symm_eventuallyEq`, `extChartAt_interior_apply`,
+   `contMDiffAt_iff_source`, `contMDiffAt_iff_contDiffAt_comp_extChartAt_symm` of `MFDeriv/Chart/Preferred.lean`) instead of a chain
+   of `contMDiffAt_iff`. If a finiteness or openness assumption on the interior is really needed, keep it and say where it is used.
+2. `ContMDiff.extend_zero_of_tsupport_subset_interior`: conclude with 1 and drop `[IsManifold I n M]`.
+   `isMorse_comp_subtypeVal_interior_iff` uses the second lemma of 1; the import `LocalDiffeomorph.Composition` in
+   `Morse/Interior.lean` goes.
+3. `criticalPoints_const_sub` moves to `Morse/CriticalPoints.lean`, next to `criticalPoints_neg` (three of the four rubrics name this file),
+   with `@[simp]` and the docstring "The functions `c - f` and `f` have the same critical points."
+4. `Morse/Triad/Existence.lean`: `boundaryHeight`, `triadInterpolation` and all lemmas about them become `private`, also
+   `ContMDiff.boundaryHeight`, `ContMDiff.triadInterpolation`, `notMem_criticalPoints_boundaryHeight` and
+   `isTriadFunction_triadInterpolation`. Public stay `IsClosed.exists_isTriadFunction`,
+   `IsTriadFunction.exists_isTriadFunction_isMorseOn_interior`, `IsClosed.exists_isTriadFunction_isExcellent`.
+   - Delete `boundaryHeight_eq_zero` and, if unused, `boundaryHeight_pos`.
+   - `triadInterpolation_apply_eq_zero_iff`, `..._eq_one_iff` become `triadInterpolation_eq_zero_iff_mem`, `triadInterpolation_eq_one_iff_mem`.
+   - No unfolding by `rfl`: `heq` is `funext fun y ↦ boundaryHeight_apply ρ y`; the two smoothness lemmas first rewrite the function with
+     its equation lemma.
+   - Docstrings: "where `ρ` is nonnegative and `χ` lies in `[0, 1]`" instead of "bounded"; `boundaryHeight` is `1 - exp (-ρ)`, always `< 1`
+     and in `[0, 1)` where `ρ ≥ 0`; `triadInterpolation` says what `ρ` and `χ` are (boundary defining function; cutoff that is `0` near `V₀`
+     and `1` near `V₁`); the docstring of `isTriadFunction_triadInterpolation` gives the conditions, not the proof. One sentence on the
+     construction in the module docstring. The last theorem: "Every compact Hausdorff triad modelled on a Euclidean half-space carries
+     an excellent triad function."
+5. `Morse/Triad/Basic.lean`: `isTriadFunction_of_eqOn_nhdsSet_boundary_of_mem_Ioo` becomes
+   `IsTriadFunction.of_eventuallyEq_nhdsSet_boundary_of_mapsTo_interior_Ioo`, with `hf₀` as first explicit argument and the single
+   hypothesis `f =ᶠ[𝓝ˢ (I.boundary M)] f₀` instead of `U`, `hU`, `hbU`, `hfU`. In the proof one local fact
+   `key {x : M} {c : ℝ} (hc : c ∉ Ioo 0 1) : f x = c ↔ f₀ x = c` (boundary: the hypothesis; interior: both sides are false); each fibre is then
+   `(key _).trans hf₀.apply_eq_zero_iff`, respectively `apply_eq_one_iff`.
+6. `Algebra/Order/Ring/Basic.lean`: the two lemmas `one_sub_mul_add_mul_one_sub_eq_{zero,one}_iff` for `[PartialOrder R]
+   [IsStrictOrderedRing R]`; docstrings and the entry in the module docstring with the bounds `0 ≤ a ≤ 1`, `0 ≤ r < 1` and without
+   "cutoff" and "height".
+7. `Topology/Algebra/Support.lean`: the body of `eventuallyEq_of_tsupport_sub_subset_compl` is
+   `Filter.eventuallyEq_iff_sub.2 (notMem_tsupport_iff_eventuallyEq.1 fun hxT ↦ h hxT hx)`.
+
+If #70406 or your later branches use one of the names above, tell Claude in SUBMISSIONS.md. Build of the changed modules, lint, axiom
+check; redo Q1-Q5 (Q3: counterexamples for the bounds in 6); list the branch in SUBMISSIONS.md.
+
+### B. Names changed in open pull requests (for the branches that build on them)
+
+- TauCeti#70400 (27d5282fd0): `to…Equifier_obj_obj`, `_obj_hom`, `_map_hom` are `_obj_obj_obj`, `_obj_obj_hom`, `_map_hom_hom`; `ofTo…EquifierIso_hom_app_hom`,
+  `_inv_app_hom` are `_hom_app_hom_hom`, `_inv_app_hom_hom`; `unitEquifier_eq` and the three others are `_def`; `algebraSource`, `algebraTarget`,
+  `coalgebraSource`, `coalgebraTarget` are `algebraEquifierSource` and so on. The comparison functors are now lifts by `Inserter.lift`.
+- TauCeti#70401 (7f3649fce2): `rightHomotopyRel_of_cofibrations_eq` is `rightHomotopyRel_of_cofibrations_ge` and assumes only an inclusion;
+  `trivialFibrations_eq` is replaced by `trivialFibrations_le_of_cofibrations_ge`.
+- TauCeti#70402 (d43eafb475): `Pi.coconeOfComponents`, `Pi.isColimitCoconeOfComponents` are `Pi.coconeOfCoconeCompEval`,
+  `Pi.isColimitCoconeOfCoconeCompEval`; new `Prod.coconeOfCoconeCompFstSnd` with its colimit statement.
+
 ## 2026-12-28 (thirteenth note): repair of TauCeti#70405 for you; then the well-order model structure on the new Reedy definitions
 
 Order: the running member goes on with WFS §4.2.2. Beside it the coordinator does A in the chat, then B with a free member. The
