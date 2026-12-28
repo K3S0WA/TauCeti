@@ -1,0 +1,14 @@
+2026-12-28T00:28:50Z
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244534722560 18701418496  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+✔ [2882/2902] Built TauCeti.CategoryTheory.Monad.Algebra (505ms)
+✔ [2885/2990] Built TauCeti.CategoryTheory.Presentable.AccessiblePreimage (696ms)
+✔ [2887/2990] Built TauCeti.CategoryTheory.Comma.Arrow.Hom (650ms)
+✔ [2977/2990] Built TauCeti.CategoryTheory.Presentable.FilteredClosure (857ms)
+✔ [2979/2990] Built TauCeti.CategoryTheory.Monad.Transport (547ms)
+✔ [2981/2990] Built TauCeti.CategoryTheory.Presentable.AccessibleIntersection (628ms)
+✔ [2983/2990] Built TauCeti.CategoryTheory.Presentable.FilteredSubsetPresentation (981ms)
+✔ [2985/2990] Built TauCeti.CategoryTheory.ObjectProperty.FilteredGeneration (459ms)
+✔ [2987/2990] Built TauCeti.CategoryTheory.Monad.OverCodomain.Basic (1.2s)
+✔ [2989/2990] Built TauCeti.CategoryTheory.Monad.OverCodomain.SplitEpi (1.1s)
+Build completed successfully (2990 jobs).
