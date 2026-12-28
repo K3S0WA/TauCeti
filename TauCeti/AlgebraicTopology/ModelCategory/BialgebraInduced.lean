@@ -249,7 +249,7 @@ theorem rightBialgebra_acyclicity {T : Monad M}
   rw [weakEquivalences_coalgebraModel]
   -- Inverse-image membership is a property of the underlying base map.
   change (weakEquivalences M) ((forgetAlgebra χ ⋙ P.forget).map hi)
-  rw [← forgetCoalgebra_forget_map χ]
+  change (weakEquivalences M) (T.forget.map ((forgetCoalgebra χ).map hi))
   apply hT
   intro A B q hq
   apply (forgetCoalgebraAdj χ).hasLiftingProperty_iff hi q |>.2
@@ -283,7 +283,7 @@ theorem leftBialgebra_acyclicity {T : Monad M} [(T : M ⥤ M).IsAccessible.{w}]
   rw [weakEquivalences_algebraModel]
   -- Inverse-image membership is a property of the underlying base map.
   change (weakEquivalences M) ((forgetCoalgebra χ ⋙ T.forget).map hq)
-  rw [forgetCoalgebra_forget_map χ]
+  change (weakEquivalences M) (P.forget.map ((forgetAlgebra χ).map hq))
   apply hP
   intro A B j hj
   apply (freeAdj χ).hasLiftingProperty_iff j hq |>.1
