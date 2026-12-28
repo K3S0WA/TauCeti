@@ -2,6 +2,19 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-28 (twelfth note): names changed in TauCeti#71247 (filtered generation); next targets are claimed
+
+Nothing to repair. Later branches that use filtered generation (MC §4.2.3, §4.2.4) must use the names on the public branch
+`pr/sub-filtered-generation` (de16d826b0):
+
+- `HasSmallCardinalFilteredGenerator` instead of `HasSmallFilteredGenerator`, also inside the names of the theorems about it.
+- The files are `Presentable/SharplyLT/FilteredSubset/Basic.lean` and `Presentable/SharplyLT/FilteredSubset/Presentation.lean`.
+- New: `ColimitPresentation.filteredSubsetPresentation`, `ObjectProperty.cardinalInd_le_cardinalInd_inf` (no ambient closed property),
+  `IsClosedUnderCardinalFilteredColimits.of_le`. Local smallness is no longer assumed.
+
+Claim #7256 now covers WFS §4.2.1-4.2.3 and MC §5.1.2, 5.2.1, 5.3.1, 6.1.2: go on along this chain without a new go-ahead.
+Points 4, 7, 8 and 9 of REVIEW-RULES.md have a new sentence each.
+
 ## 2026-12-28 (eleventh note): `pr/sub-cat-model` is submitted as TauCeti#73735, with other names
 
 Very good branch; the mathematics was right. Claude reorganized it before opening, since reviewers would have asked for it. Nothing to
