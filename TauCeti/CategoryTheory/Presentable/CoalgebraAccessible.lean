@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.Presentable.AlgebraEquifiers
 public import TauCeti.CategoryTheory.Presentable.JointEquifierAccessible
 public import Mathlib.CategoryTheory.Presentable.Adjunction
 public import Mathlib.CategoryTheory.Presentable.Type
+public import Mathlib.CategoryTheory.Monad.Limits
+public import TauCeti.CategoryTheory.Presentable.LocallyPresentable
 
 import Mathlib.CategoryTheory.Presentable.Uniformization
 /-!
@@ -543,6 +545,17 @@ end Comonad
 namespace Comonad
 
 variable (T : Comonad K)
+
+/-- The forgetful functor from Eilenberg–Moore coalgebras for an accessible comonad is
+accessible. -/
+theorem isLocallyPresentable [IsLocallyPresentable.{w} K]
+    [(T : K ⥤ K).IsAccessible.{w}] : IsLocallyPresentable.{w} T.Coalgebra := by
+  let _ : IsAccessibleCategory.{w} T.Coalgebra := T.isAccessibleCategory
+  let _ : HasColimitsOfSize.{w, w} T.Coalgebra :=
+    ⟨fun _ _ => ⟨fun D => Comonad.hasColimit_of_comp_forget_hasColimit D⟩⟩
+  obtain ⟨κ, _, hκ⟩ := IsAccessibleCategory.exists_cardinal.{w} T.Coalgebra
+  let _ : IsCardinalAccessibleCategory T.Coalgebra κ := hκ
+  exact ⟨κ, inferInstance, IsCardinalLocallyPresentable.mk⟩
 
 /-- The forgetful functor from Eilenberg–Moore coalgebras for an accessible comonad is
 accessible. -/

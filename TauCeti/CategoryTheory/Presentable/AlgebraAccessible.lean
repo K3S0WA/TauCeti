@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.Presentable.AlgebraEquifiers
 public import TauCeti.CategoryTheory.Presentable.JointEquifierAccessible
 public import Mathlib.CategoryTheory.Presentable.Adjunction
 public import Mathlib.CategoryTheory.Presentable.Type
+public import Mathlib.CategoryTheory.Monad.Limits
+public import TauCeti.CategoryTheory.Presentable.AccessibleLimits
 
 import Mathlib.CategoryTheory.Presentable.Uniformization
 /-!
@@ -623,6 +625,18 @@ end Monad
 namespace Monad
 
 variable (T : Monad K)
+
+/-- Eilenberg–Moore algebras for an accessible monad form a locally presentable category. -/
+theorem isLocallyPresentable [IsLocallyPresentable.{w} K]
+    [(T : K ⥤ K).IsAccessible.{w}] : IsLocallyPresentable.{w} T.Algebra := by
+  let _ : IsAccessibleCategory.{w} T.Algebra := T.isAccessibleCategory
+  let _ : HasLimitsOfSize.{w, w} T.Algebra :=
+    ⟨fun _ _ => ⟨fun D => Monad.hasLimit_of_comp_forget_hasLimit D⟩⟩
+  let _ : HasColimitsOfSize.{w, w} T.Algebra :=
+    IsAccessibleCategory.hasColimitsOfSize T.Algebra
+  obtain ⟨κ, _, hκ⟩ := IsAccessibleCategory.exists_cardinal.{w} T.Algebra
+  let _ : IsCardinalAccessibleCategory T.Algebra κ := hκ
+  exact ⟨κ, inferInstance, IsCardinalLocallyPresentable.mk⟩
 
 /-- The forgetful functor from Eilenberg–Moore algebras for an accessible monad is accessible. -/
 theorem forget_isAccessible [IsAccessibleCategory.{w} K]
