@@ -1,0 +1,12 @@
+2026-12-28T13:41:27Z
+Removing only accepted and bundled WFS4.2.2 and Morse r3 rebuildable build outputs.
+147M	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-cat-presentability/.lake/build
+1.1G	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-morse-triad-r3/.lake/build
+97470e1b997e8fe16b206699936724fff8ccc0af
+4c2bfdc499deae0c61c9ad81510f889a1be561bc
+## wfs/accessible-lifting
+97470e1b997e8fe16b206699936724fff8ccc0af fix: satisfy lifted factorization lint
+leanprover/lean4:v4.38.0-rc2
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+/dev/vda4        259180080 240408676  16657868      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
