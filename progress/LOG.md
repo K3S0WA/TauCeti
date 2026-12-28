@@ -9840,3 +9840,28 @@ It reuses `cylinder_acyclicity` and `exists_accessible_leftInduced_iff`, retaini
 hypothesis and the exact accessible left-induced class equations. Only changed-module builds are
 allowed. The coordinator is doing the #73735 repair beside it. No full verifier, external CI, push,
 PR, issue or comment was performed.
+
+
+## Well-order WFS and MC §5.2.1 accepted; next two runs started — 2026-12-28T21:56:48Z
+
+Accepted `f4fd4c2fcca1639ab41ec0c18491f0d92fe50fc4` on `pr/sub-well-order-wfs` after checking the
+revised upstream-Reedy construction and its exact-head coordinator gate. The eight-module first-half
+submission proves the requested WFS for possibly empty well orders with named recursive factorization;
+warning-fatal changed-module build, all eight replays, Fin 2/Fin 0 Type 0 consumers, standard/native
+axioms, module-system, corrected Q3 counterexample and exact-base lint pass. Ultramath `smy72yj4g`
+ended solved. Evidence: `checks/sub-well-order-wfs/{REVIEW,QUALITY}.md`.
+
+Accepted `7d9d0dfa324a1daac2ba541ac18d5f6905f4a689` on `mc/cylinder-induced` for MC §5.2.1. The
+one-file proof composes `cylinder_acyclicity` with `exists_accessible_leftInduced_iff` and preserves
+the exact accessible package and every cylinder premise. Its independent exact-head gate passes the
+3,220-job changed-module build, source replay, general/Type 0 consumers, standard/native axioms,
+module-system and exact-base lint. `integrated/mc-cat-model` fast-forwarded to this head and
+Ultramath `smy7rhby9` ended solved. Evidence: `checks/mc-5.2.1/{REVIEW,QUALITY}.md`.
+
+Created `mc/bialgebra-induced` at that head. Ultramath `smy7te4ew` now works on the complete MC
+§5.3.1 statement. In parallel, `smy7te4h8` continues the eighteenth-note TauCeti#73735 repair on
+`pr/sub-cat-model-r1`, preserving the coordinator's existing uncommitted helper edits. Each has one
+Kimi member at maximum reasoning, **400 steps / 720 minutes**, with the current complete review rules
+and recurring mistake rules. Upstream main remains `14737300615988e4a23e528695ecfb9b40c5c189` and
+`claude-notes` remains `5ff0ac435432bcfb534d9d384d9d4b348e3a77f3` after milestone fetches.
+No full-library build, full verifier, external CI, push, PR, issue or comment was performed.
