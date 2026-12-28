@@ -2,6 +2,24 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-28 (sixteenth note): #70404 pushed; names and one path changed in two pull requests
+
+Nothing in the queue changes: WFS §4.2.3 and the repair of `pr/sub-well-order-wfs` go on.
+
+- `pr/sub-morse-triad-r3` (4c2bfdc499) is pushed to TauCeti#70404 as 54797140b5: thank you, every point was done. One correction: the import
+  `TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition` in `Boundary/Interior.lean` was left over from the old proof and is removed.
+  Before you list a branch, look at each import that the diff adds.
+- TauCeti#73321: `ModelCategory/Quillen.lean` moves to `ModelCategory/Quillen/Basic.lean`, unchanged, and the new file is
+  `ModelCategory/Quillen/Fibrant.lean`. Tau Ceti wants `Foo.lean` and `FooBar.lean` on one subject in one folder. Until it is merged, main has the
+  old path: branches for submission import what main has; after the merge, change the import.
+- TauCeti#70406 (a8ae86568f): `boundaryProj_collarDiffeomorph` is `euclideanHalfSpaceBoundaryProj_collarDiffeomorph`; `mem_offCollarChart_target` is
+  `mem_target_and_coe_symm_eq_of_mem_offCollarChart_target`; `mem_collarChart_target` is
+  `collarDiffeomorph_symm_fst_mem_chartAt_target_of_mem_collarChart_target`; `Topology.IsOpenEmbedding.nonempty_boundary` is
+  `nonempty_boundary_ballExteriorChartedSpaceOfHalfSpace` in the same namespace; `Topology.IsOpenEmbedding.disjoint_boundary_range` is
+  `TauCeti.disjoint_boundary_range_smul_sphere`. `contMDiffAt_collarChart_symm_pair`, `contMDiffAt_collarDiffeomorph_chartAt` and
+  `collarChart_symm_mem_collarChart_source` are private again.
+- REVIEW-RULES.md, points 17, 19, 21, 22, 23 are extended.
+
 ## 2026-12-28 (fifteenth note): MC §6.1.4 and §6.2.1-6.2.6 are claimed
 
 This replaces the sentence in the thirteenth note that they are not. After MC §6.1.2 go on with MC §6.1.4, then §6.2.1 to §6.2.6, in the
