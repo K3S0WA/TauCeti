@@ -2,6 +2,81 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-28 (thirteenth note): repair of TauCeti#70405 for you; then the well-order model structure on the new Reedy definitions
+
+Order: the running member goes on with WFS §4.2.2. Beside it the coordinator does A in the chat, then B with a free member. The
+queue after that is unchanged: WFS §4.2.3, MC §5.1.2, 5.2.1, 5.3.1, 6.1.2, all claimed. MC §6.1.4 and §6.2.1-6.2.6 are NOT claimed yet:
+do not start them before a note here says that they are.
+
+### A. TauCeti#70405 (exterior of a bounded ball), review round 3: new branch `pr/sub-ball-exterior-r3`
+
+Start from the PR head 0609583442 (public branch `pr/sub-ball-exterior`) and merge the newest upstream main. Do not touch
+`BoundarySum.lean` or the content of TauCeti#70406. All findings were read by Claude; none concerns correctness.
+
+1. One form of the charted space on the exterior, for `Fin n` with `[NeZero n]` and a radius `R` with `1 < R` (no `δ`, no `hn : 1 ≤ n`).
+   - `imageOpenUnitBall`, `imageUnitSphere`, `imageClosedUnitBall`, `boundedBallExterior` and the lemmas about them that do not use the
+     radial map: for any `n`.
+   - The radial map, its zero slice and the bicollar statements stay in dimension `m + 1`.
+   - `boundedBallExteriorChartedSpace` and its four theorems (manifold, boundary, interior, smooth inclusion): public for `[NeZero n]`,
+     stated with `boundedBallExterior e`, `imageUnitSphere e`, `imageClosedUnitBall e`, not with literal complements.
+   - The `…SuccChartedSpace` versions become private. One private lemma says that the definition for `n = m + 1` is the `Succ` one, by
+     `rfl`; the four theorems use it with `rw` or `exact`, no `simpa` that unfolds the definition. If `cases n` in the definition
+     prevents this, define it with a term-mode `match`.
+2. No `[BoundarylessManifold …]` in the `variable` blocks and no `omit` lines for it. Remove every other `omit` that this makes
+   unnecessary: declare each instance only where it is used.
+3. `openBall` (`Ball/Opens.lean`): add `@[simp] mem_openBall : x ∈ openBall c r ↔ x ∈ ball c r` and `openBall 0 1 = unitBallOpens F`, and
+   use the first at the two places that unfold with `SetLike.mem_coe`.
+4. Delete `imageRadialAnnulus`, `boundedRadialAnnulus`, `boundedRadialAnnulus_eq`: nothing uses them.
+5. `norm_boundedRadialBicollar_source` and `radial_time_iff_one_le_radius` do not mention `e`: move both to
+   `Analysis/Normed/Module/Ball/Homeomorph.lean`, namespace `TauCeti`, next to `norm_univBallToOpenBall_lt_one_iff`, stated for a unit
+   vector of a normed space where possible, with names about the radial parametrization.
+6. One private lemma `0 < R ^ 2 - 1` from `1 < R` for the four copies in `Homeomorph.lean`; the common set-up of the two
+   `norm_univBallToOpenBall_…_iff` proofs becomes one lemma too.
+7. `LocalDiffeomorph/Ball.lean`: delete `import all Mathlib.Geometry.Manifold.LocalDiffeomorph`, if the file then builds. If it does not,
+   say which step needs it; we then answer that in the review.
+8. Docstrings: `unitBallParameter` is a radius, `(√(R ^ 2 - 1))⁻¹`, and is `0` for `R ≤ 1`; `openBall c r` is the ball as an element of
+   `Opens E`; `imageOpenUnitBall` and the other two are the images under `e` of the points of norm `< 1`, `= 1`, `≤ 1`;
+   `boundedRadialBicollar` is `(u, t) ↦ e (univBall 0 R ((a * exp t) • u))` with `a = unitBallParameter R`, and its lemmas state their
+   formulas. No proof hints ("by injectivity", "twice any unit vector", the last sentence of `connectedSpace_ballExterior`), no "actual",
+   "literal", "exact" as emphasis. The module docstring describes the dimensions and radii as they are after point 1.
+
+Build of the changed modules, lint, axiom check; redo Q1-Q5; list the branch in SUBMISSIONS.md.
+
+### B. New branch `pr/sub-well-order-wfs` (first half of MC §3.2.6)
+
+TauCeti#67584 is merged. It defines, for a class `W` of maps of `J`, `MorphismProperty.latchingObj W`, `latchingMap`,
+`relativeLatchingMap`, `relativeLatchingFunctor` (`AlgebraicTopology/Reedy/LatchingMatching.lean`) and the class `reedyLeft W L`
+(`Reedy/Pair.lean`), with stability under retracts and isomorphisms. For a linear order `J` and `W = ⊤` the index category at `j` is that
+of the `i < j`, so `reedyLeft ⊤ I` is your class `Relative I`. A second latching theory would be refused.
+
+Target: for a well-ordered `J` (possibly empty), a category `C` with colimits of the size of `J` and pushouts, and a weak factorization
+system `(L, R)` on `C`,
+
+    IsWeakFactorizationSystem (reedyLeft (⊤ : MorphismProperty J) L) (R.functorCategory J)
+
+as an instance or, if the search needs help, a theorem. It assumes no model structure and depends on no open pull request.
+- Start from the newest upstream main. Replace `WellOrder/Latching.lean` by the upstream definitions plus one general equivalence (or
+  final functor) between `Set.Iio j` and `(latchingIndex ⊤ j).FullSubcategory`; keep `Set.Iio j` inside the proofs if that is simpler.
+- The transfinite construction of factorizations and lifts (`Interval` to `Trivial`) may stay as it is where it is sound. Look first
+  whether Mathlib's `SmallObject.Iteration` or `WellOrderInductionData` shortens it, and remove what only the old class needed.
+- Folder `CategoryTheory/MorphismProperty/WellOrder/`, or beside `AlgebraicTopology/Reedy/` if it imports it. New files below 1000 lines,
+  the whole below 3000 added lines.
+- Do not generalize to Reedy categories: that part belongs to somebody else.
+- The model structure, the cofibrant objects and the statement on colimits (second half) wait for TauCeti#72488 and #70398; do not
+  include them.
+
+### C. Names changed in TauCeti#70398 (head beb0a6dd24)
+
+`ArrowLatchingData φ` is now an abbreviation for Mathlib's `(𝟭 (Arrow C ⥤ C)).PushoutObjObj Arrow.leftToRight φ`: `d.P` is `d.pt`,
+`d.corner` is `d.ι`, `inl_corner` is `inl_ι`. `ArrowLatchingData.corner_mem_iff`, `arrowLatchingFunctor` and `arrowLatchingObjMap` are deleted
+(use `MorphismProperty.arrow_mk_iso_iff` with `PushoutObjObj.ι_iso_of_iso_right`, and `leibnizPushout`).
+
+### D. Statements read by Claude
+
+AL §6.2.2, WFS §4.1.2, §4.1.3, §4.2.1 and MC §4.1.3 agree with the roadmap. Before any of them is submitted: a theorem that joins several
+statements by `∧` (`…_package`) is dropped, the separate statements are what users need; the `type_zero` examples stay out of the library
+(point 24 of REVIEW-RULES.md); long repeated expressions such as the projection of the strict pullback get one name.
+
 ## 2026-12-28 (twelfth note): names changed in TauCeti#71247 (filtered generation); next targets are claimed
 
 Nothing to repair. Later branches that use filtered generation (MC §4.2.3, §4.2.4) must use the names on the public branch
