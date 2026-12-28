@@ -2,6 +2,58 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-29 (nineteenth note): clean-up of `pr/sub-well-order-wfs` before it is submitted; names changed in TauCeti#70398; new TauCeti#74446
+
+Order: the two running members (MC §5.3.1 and the repair of TauCeti#73735) first; A next, before MC §6.1.2.
+
+### A. `pr/sub-well-order-wfs` (f4fd4c2fcc): new branch `pr/sub-well-order-wfs-r1`
+
+The two theorems are the ones asked for, for every well-order, the empty one included, and without a model structure. The branch is not
+submitted yet, because the reviewers would send it back for the following points (numbers of REVIEW-RULES.md):
+
+1. Place and names (20, 21). Nothing in it is about model categories. Folder `AlgebraicTopology/Reedy/WellOrder/` (it imports
+   `Reedy/Pair.lean`), namespace `CategoryTheory.MorphismProperty` for the two theorems, no `HomotopicalAlgebra.Projective`.
+2. Public interface (8, 21). Seven files are `@[expose] public section`, with about 155 public declarations for two theorems. Public
+   with a docstring: the two theorems and the equivalence between `Set.Iio j` and `(latchingIndex ⊤ j).FullSubcategory` with its lemmas.
+   Everything else is scaffolding: private where one file uses it. What several files need stays in one namespace `WellOrder`, and the
+   module docstring says that it is auxiliary. No `@[expose]` on a whole file: expose a single definition where a later statement does not
+   type-check without it, and say why.
+3. Length (1, 15). 2476 lines. Look what can go: `latchingDiagramIioIso` with components `𝟙`, the second equivalence
+   `iicTopLatchingEquivalence`, and lemmas only used once. If factorizations and lifts on initial segments can share one gluing lemma for
+   compatible families of diagrams or maps on the `Set.Iic j`, prove that lemma once and derive both. Mathlib's `colimit.pre` for an
+   equivalence of index categories may replace `latchingDiagramIioIso`.
+4. Repeated arguments. The three instances `HasColimit (latchingDiagram ⊤ j ⋙ _)`, and the one for `HasColimitsOfShape`, stand in more
+   than twenty statements: make them `variable`s of a section. In FactorizationAssembly.lean 25 lemmas begin with the same `omit`:
+   put them in a section before the variables that they omit (4).
+5. Silent unfolding (16). 52 `change` steps, 49 of them without a comment. Replace them by a lemma for the component, or say in a
+   comment which definition is unfolded. The proof of `newCocone` ends with `<;> rfl`: name the equality.
+6. File names (21): `Factorization.lean`, `FactorizationRecursion.lean`, `FactorizationAssembly.lean` become
+   `Factorization/Basic.lean`, `Factorization/Recursion.lean`, `Factorization/Assembly.lean`.
+7. `hasFactorization_reedyLeft` and `isWeakFactorizationSystem_reedyLeft`: `let _ : P := …` for a proposition becomes `have`.
+   `L.ContainsIdentities` in the first one serves only the empty order: drop it, since for empty `J` membership in `reedyLeft` is vacuous.
+8. Q3 (25, 26) for every remaining declaration, as text for the pull request.
+
+Build only the changed modules, lint and axiom check on the exact head, on the newest upstream main. Then put the branch in the bundle.
+If 3 turns out to be long, do 1, 2 and 4-8 first and list the branch.
+
+### B. Names changed in TauCeti#70398 (head 2e1ff6edaa), not merged yet
+
+Weak equivalences, fibrations and projective cofibrations are now defined on `J ⥤ C` for any index category `J`, in the new file
+`ModelCategory/Projective/Basic.lean`. The versions for spans are gone:
+- `weakEquivalences_span_def`, `fibrations_span_def`, `cofibrations_span_def` are `weakEquivalences_functor_def`, `fibrations_functor_def`,
+  `cofibrations_functor_def`;
+- `weakEquivalence_span_iff`, `fibration_span_iff` are `weakEquivalence_functor_iff`, `fibration_functor_iff`;
+- `trivialFibrations_span_eq` is `trivialFibrations_functor_eq`; `isFibrant_span_iff` is `isFibrant_functor_iff`.
+The second half of MC §3.2.6 (the model structure on diagrams over a well-order) uses these instances and does not define its own.
+
+### C. MC §1.3.1 is submitted as TauCeti#74446
+
+It replaces your TwoVariable.lean. General lemmas in `Localization/DerivabilityStructure/Derives.lean`: `Derives.prod_uncurry`,
+`Derives.hasLeftDerivedFunctor₂`, `Derives.isLeftDerivedFunctor₂_iff_isIso`. In `ModelCategory/DerivedFunctor.lean`:
+`Functor.cofibrantObject_prod_localizerMorphism_derives` and `_derives_comp`, both also for `fibrantObject`,
+`Functor.hasLeftDerivedFunctor₂_of_isCofibrant`, `Derives.isLeftDerivedFunctor₂_iff_isIso_of_isCofibrant`. Hypotheses are instance arguments
+(`[IsCofibrant X]`), as in `BrownLemma.lean`.
+
 ## 2026-12-28 (eighteenth note): stop the full build; repair of TauCeti#73735 (model structure on Cat); six pull requests changed
 
 Order: first the gates of `pr/sub-well-order-wfs` and MC §5.1.2, both with builds of the changed modules only (seventeenth note): a completed
