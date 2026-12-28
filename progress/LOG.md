@@ -9382,3 +9382,34 @@ The safety bundle was refreshed and verified with the accepted head: **9 refs**,
 **7,592,206 bytes**, SHA-256 `b3f70ecfd379729014b3789c0a22e4d2c089d03c76dc3836f0ab14f0cfdc97a2`.
 No full verifier, external CI, push, PR, issue or comment was performed. Next: WFS §4.1.3 after
 checking its dual/limit and accessible-completeness prerequisites; MC §4.1.3 remains queued.
+
+
+## WFS §4.1.3 accepted and integrated locally — 2026-12-28T00:21:31Z
+
+Ultramath `smy6gkf4d` ended solved after coordinator acceptance. WFS §4.1.3 is accepted at exact
+clean head `fb3be1611f5f317993bedb98549f4f4ad424944b` on `integrated/mc-cat-model`, with parent
+`317e48a258d0465b14d18051e8204352441fd701`. Exact scope is one new 445-line
+`MorphismProperty/RightLiftedAccessible.lean` (+445/−0), SHA-256
+`8d71911b1f9b016b3b2d1b14784c68877bf2d634cfd2e1f473ce9b8925f19961`.
+
+The actual strict pullback of `ClovR.forget` along `U.mapArrow` is locally presentable, and its
+first projection is a right-adjoint isofibration with strict image exactly `R.inverseImage U`.
+Limits are created by the first projection using limit preservation by `U.mapArrow`, limit creation
+by `ClovR.forget`, and isofibrant strictification. `U` is accessible by the right-adjoint theorem;
+`mapArrow` accessibility uses a uniform cardinal, never assumed colimit preservation. The complete
+accessible strict pullback gains colimits from upstream AL §7.1.3. The categorical-pullback
+projection's accessibility transfers to the strict projection before applying the right-adjoint
+functor theorem. The `Type 0` identity package, exact `↔ True` membership and `Bool` witness are
+included.
+
+The coordinator independently reran the **3,128-job `--wfail` build**, source/consumer replays,
+**12 standard-only reports**, native LocalAxioms **72/0**, focused module-system check, exact-base
+scoped lint **72 declarations/zero new findings**, long lines and spans (module 29/max **45**,
+consumer 4/max **21**). Informational baseline-ratcheting remained separate from new findings and
+no baseline was edited. Exact hashes, +445/−0 scope, duplicate searches and final clean-head checks
+passed. Evidence: `checks/wfs-4.1.3/{REVIEW,QUALITY}.md` and `coordinator/`.
+
+The safety bundle was refreshed and verified with the accepted head: **9 refs**, **27 prerequisites**,
+**7,615,164 bytes**, SHA-256 `fd9fc4663be2fe57c3a1e23fd1a65b10fc9ee49cd39868bd063852c8ea670ef8`.
+No full verifier, external CI, push, PR, issue or comment was performed. Next: inspect the named
+`Arrow (Type w)` surjections-check prerequisite for MC §4.1.3 before launching that target.

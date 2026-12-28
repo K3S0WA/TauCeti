@@ -1,0 +1,24 @@
+'CategoryTheory.MorphismProperty.image_clovR_rightLifted_π₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isLocallyPresentable_clovR_rightLifted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isRightAdjoint_clovR_rightLifted_π₁' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isIsofibration_clovR_rightLifted_π₁' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.clovR_rightLifted_package' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.clovR_rightLifted_type_zero_package' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.clovR_rightLifted_type_zero_mem_image_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.clovR_rightLifted_type_zero_id_mem_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RightLiftedAccessibleConsumer.general_package' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RightLiftedAccessibleConsumer.type_zero_package' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RightLiftedAccessibleConsumer.type_zero_mem_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RightLiftedAccessibleConsumer.bool_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

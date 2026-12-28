@@ -1,0 +1,6 @@
+--- current upstream main ---
+no principal names in upstream MorphismProperty sources
+--- pinned Mathlib ---
+no principal names in pinned Mathlib
+--- final identity ---
+exact head and worktree clean
