@@ -9785,3 +9785,19 @@ Ultramath `smy7eb30j` started one `moonshotai/kimi-k3.1-pro` member at maximum r
 names `exists_accessible_rightInduced_iff` and `exists_accessible_leftInduced_iff`, prove both exact
 propositions, and supply general and `Type 0` consumers. No full verifier, external CI, push, PR,
 issue or comment was performed.
+
+
+## MC §5.1.2 resumed after disk cleanup — 2026-12-28T15:10:00Z
+
+The first member `smy7eb30j` ended without a solution only because its mandatory pre-replay check
+found 14,991,840 KiB free, below 15,728,640 KiB. Its 190-line `AccessibleInduced.lean` remains
+unverified and uncommitted; no Lean error was reported and no source was discarded. An old generated
+integration replay was removed only after checking exact commit preservation under
+`backup/al/homotopy-colimit-preservation` and the absence of added/modified source content. Its
+`REPORT.md`, `Proof.lean` and `direction-b.patch` remain outside the deleted directory. Free space
+rose above the threshold.
+
+Ultramath `smy7f2l7l` now resumes the same target with one `moonshotai/kimi-k3.1-pro` member at
+maximum reasoning, **400 steps / 720 minutes**, starting from the preserved draft. This is a
+resource-limited restart, not a new proof direction. No full verifier, external CI, push, PR, issue
+or comment was performed.

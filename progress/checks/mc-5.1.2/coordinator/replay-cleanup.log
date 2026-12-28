@@ -1,0 +1,5 @@
+2026-12-28T15:09:39Z
+Removing only generated integration replay checkout; exact head is fork-preserved under backup/al, report and patch remain outside.
+1.3G	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy0o9c2c/m2/integration
+/dev/vda4        259180080 240577180  16489364      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+/dev/vda4        259180080 239258052  17808492      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

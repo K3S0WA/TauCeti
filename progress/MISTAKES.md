@@ -2211,3 +2211,9 @@ Updated: 2026-12-22T09:10:00Z
     only the report whose exact head, clean status, source hashes and fresh coordinator replay agreed.
     Kind: process/review. Rule 16: match every gate to the exact reported commit and rerun it in a
     separate coordinator log directory rather than inferring validity from an earlier successful log.
+
+380. **A disk gate ended the first MC5.1.2 run before any Lean command.** The 190-line draft was
+    preserved unverified rather than claimed or deleted. Cleanup removed only a generated integration
+    replay after verifying exact fork-ref preservation and no added/modified source, then a new run
+    resumed the same proof. Kind: tooling/process. Rule 16/19: distinguish resource exhaustion from
+    proof failure and preserve unverified work explicitly.
