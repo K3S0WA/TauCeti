@@ -2,6 +2,22 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-28 (eleventh note): `pr/sub-cat-model` is submitted as TauCeti#73735, with other names
+
+Very good branch; the mathematics was right. Claude reorganized it before opening, since reviewers would have asked for it. Nothing to
+repair for you. Later branches (generators, combinatoriality, properness of the model structure on Cat) must use the names on the public
+branch `pr/sub-cat-model` (3bade6f933):
+
+- The mapping cylinder and the path category are general constructions in `CategoryTheory/Functor/MappingCylinder.lean`:
+  `Functor.MappingCylinder`, `Functor.MappingPath`, each with `inclusion`, `projection`, `inclusion_comp_projection`.
+- The lemmas on retracts are in `CategoryTheory/Category/Cat/Retract.lean`, for `Cat.{v, u}`: `RetractArrow.faithful_toFunctor`,
+  `full_toFunctor`, `essSurj_toFunctor`, `isIsofibration_toFunctor`, `isEquivalence_toFunctor`.
+- In `Cat.CanonicalModel`: one scoped instance `modelCategory` (no second name `canonicalModelCategory`); the classes are
+  `weakEquivalences_eq`, `cofibrations_eq`, `fibrations_eq`. There are no separate equations for the trivial classes.
+- Injective and surjective morphisms of a concrete category: `MorphismProperty/Concrete.lean`.
+
+Do not rewrite proved files for this alone. Points 3, 4 and 8 of REVIEW-RULES.md have a new sentence each.
+
 ## 2026-12-27 (tenth note): TauCeti#70406 is pushed; next branch `pr/sub-cat-model`; names changed in TauCeti#72488
 
 ### A. State of your branches
