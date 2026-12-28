@@ -1,0 +1,2 @@
+TauCeti/CategoryTheory/MorphismProperty/LeftLiftedWeakFactorization.lean
+TauCeti/CategoryTheory/MorphismProperty/RightLiftedWeakFactorization.lean

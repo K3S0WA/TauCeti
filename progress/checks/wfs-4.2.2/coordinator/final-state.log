@@ -1,0 +1,7 @@
+2026-12-28T13:36:11Z
+## wfs/lifted-weak-factorization
+97470e1b997e8fe16b206699936724fff8ccc0af
+133392396f4cb43f32b215e6994ac8a98e7084ccd601feec5d105a6b863f4e3a  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/MorphismProperty/LeftLiftedWeakFactorization.lean
+b8106516df22164a137386d3f8a8309d134352c3794926ddf7990b95546d2465  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability/TauCeti/CategoryTheory/MorphismProperty/RightLiftedWeakFactorization.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   17G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -1278,3 +1278,26 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
   **337/0**, focused seven-module module-system check, and exact-base scoped lint
   **329 declarations/zero new findings**. No full verifier, external CI, push, PR, issue or comment
   was performed. The safety bundle was refreshed after acceptance.
+
+
+### `wfs/lifted-weak-factorization` — lifted factorizations are WFS 2026-12-28
+
+- **Roadmap labels:** `Roadmap: WeakFactorizationSystems`; WFS §4.2.2 (GKR Proposition 2.17 and dual).
+- **Upstream base:** accepted §4.2.1 head `2de8e7ccdbb5f82ad5d80c3110f8c4edb041f6e6`.
+- **Exact head:** `97470e1b997e8fe16b206699936724fff8ccc0af`; `integrated/mc-cat-model` is at the
+  same head after a fast-forward integration.
+- **Files / additions:** new `TauCeti/CategoryTheory/MorphismProperty/LeftLiftedWeakFactorization.lean`
+  (971 lines) and `RightLiftedWeakFactorization.lean` (917 lines); **+1888/−0**.
+- **Description.** Proves the actual lifted second-factor RLP and dual first-factor LLP using strict
+  cloven composition and normalized adjunction terminality. Packages exact functorial factorization
+  data, HasFactorization and WFS declarations in explicit-adjunction and chosen forms, with full
+  computation APIs and no duplicate class-identity proof.
+- **Quality pass:** Q1–Q5 covers all **176 declarations**, including private helpers and instances.
+  Q3 gives declaration-specific reasons for each retained hypothesis and instance. Q4 checks explicit
+  versus chosen adjunction hypotheses, and Q5 gives spans at most 44 and lines at most 100 characters.
+  See `checks/wfs-4.2.2/{REVIEW,QUALITY}.md`.
+- **Verification status:** accepted locally and integrated. Independent exact-head **3,150-job** build,
+  both source replays, general and concrete `Type 0` consumers, eight simp checks, **24 standard-only
+  reports**, native LocalAxioms **236/0**, focused module-system, and exact-base scoped lint
+  **234 declarations/zero new findings**. No full verifier, external CI, push, PR, issue or comment
+  was performed. The safety bundle was refreshed after acceptance and integration.

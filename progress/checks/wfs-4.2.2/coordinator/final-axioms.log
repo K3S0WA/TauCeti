@@ -1,0 +1,58 @@
+final-axioms start 2026-12-28 13:32:28 UTC
+'CategoryTheory.MorphismProperty.clovLLeftLiftedP_rlp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.leftLiftedFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.leftLiftedFactorization_Z_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.leftLiftedFactorization_Z_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.leftLiftedFactorization_i_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.leftLiftedFactorization_p_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.leftLiftedHasFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isWeakFactorizationSystem_leftLifted_of_adjunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.leftLiftedFactorizationChosen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.leftLiftedHasFactorizationChosen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isWeakFactorizationSystem_leftLifted_of_isLocallyPresentable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.clovRRightLiftedI_llp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.rightLiftedFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.rightLiftedFactorization_Z_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.rightLiftedFactorization_Z_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.rightLiftedFactorization_i_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.rightLiftedFactorization_p_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.rightLiftedHasFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.isWeakFactorizationSystem_rightLifted_of_adjunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.rightLiftedFactorizationChosen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.rightLiftedHasFactorizationChosen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.isWeakFactorizationSystem_rightLifted_of_isLocallyPresentable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.typeZeroLeftAxiomConsumer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.typeZeroRightAxiomConsumer' depends on axioms: [propext, Classical.choice, Quot.sound]
+final-axioms end 2026-12-28 13:32:33 UTC

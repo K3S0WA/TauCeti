@@ -1,0 +1,5 @@
+final-native-axioms start 2026-12-28 13:32:33 UTC
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.LeftLiftedWeakFactorization: checked 122 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.RightLiftedWeakFactorization: checked 114 compiled declaration(s)
+local-axioms: checked 2 changed module(s), 236 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+final-native-axioms end 2026-12-28 13:32:33 UTC

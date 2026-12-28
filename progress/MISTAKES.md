@@ -2205,3 +2205,9 @@ Updated: 2026-12-22T09:10:00Z
     declaration individually (maximum 48) and records the baseline exception instead of editing
     unrelated upstream code. Kind: process/review. Rule 16/17: distinguish inherited checker
     artifacts from new declaration spans.
+
+379. **Intermediate WFS heads could not substantiate the final report.** A successful driver log first
+    belonged to `97470e1b997e…`, while a later worktree temporarily pointed elsewhere. Acceptance used
+    only the report whose exact head, clean status, source hashes and fresh coordinator replay agreed.
+    Kind: process/review. Rule 16: match every gate to the exact reported commit and rerun it in a
+    separate coordinator log directory rather than inferring validity from an earlier successful log.
