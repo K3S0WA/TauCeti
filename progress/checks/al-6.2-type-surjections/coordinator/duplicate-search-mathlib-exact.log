@@ -1,0 +1,5 @@
+--- pinned Mathlib exact identifiers ---
+typeSurjections: absent
+emptyToPUnit: absent
+single_emptyToPUnit_rlp_iff_surjective: absent
+exact head and worktree clean

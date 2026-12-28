@@ -1,0 +1,9 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy6jkdzf/m1/TypeSurjectionsConsumer.lean
+  exact_predicate: lines 11-14, span 4
+  exact_split_epi_equivalence: lines 15-18, span 4
+  replete: lines 19-21, span 3
+  accessible: lines 22-24, span 3
+  accessibly_embedded: lines 25-29, span 5
+  positive: lines 30-32, span 3
+  negative: lines 33-55, span 23
+  declarations: 7; maximum span: 23

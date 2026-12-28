@@ -1,0 +1,10 @@
+--- current upstream 4deea3d41f ---
+typeSurjections: absent
+emptyToPUnit: absent
+TypeSurjections: absent
+single_emptyToPUnit_rlp_iff_surjective: absent
+isAccessibleCategory_typeSurjections: absent
+--- pinned Mathlib ---
+typeSurjections: absent
+emptyToPUnit: FOUND
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-cat-presentability/.lake/packages/mathlib/Mathlib/Order/InitialSeg.lean:457:abbrev pemptyToPUnit : @emptyRelation PEmpty ≺i @emptyRelation PUnit :=

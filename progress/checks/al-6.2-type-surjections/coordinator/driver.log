@@ -1,0 +1,34 @@
+PASS exact clean head, source identity, scope, and source guards
+PASS long lines and declaration spans (source 22/max 32)
+2026-12-28T01:23:24Z source-replay
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244493348864 18742792192  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact-source warning-fatal replay
+2026-12-28T01:23:24Z ordinary-consumer
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244493348864 18742792192  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS ordinary consumer and 16 standard-only axiom reports
+2026-12-28T01:23:26Z native-local-axioms
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244493357056 18742784000  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS native LocalAxioms (23 declarations, zero violations)
+2026-12-28T01:23:26Z exact-base-lint
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244493361152 18742779904  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact-base scoped lint (23 declarations, zero new findings)
+2026-12-28T01:25:59Z
+## integrated/mc-cat-model
+8785d191edf4f08a0013d490afe57efb4d49d1f5
+95d4ea75188d6ab5ba1cb2ebabeb8e5cce3720efc2f3642e476cb84af968821f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-cat-presentability/TauCeti/CategoryTheory/Presentable/TypeSurjections.lean
+d5f1b7b38987aa997ff0a975d8e8df812d1c4608883ef337232642fabccb51a8  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy6jkdzf/m1/TypeSurjectionsConsumer.lean
+Build completed successfully (2816 jobs).
+local-axioms: TauCeti.CategoryTheory.Presentable.TypeSurjections: checked 23 compiled declaration(s)
+local-axioms: checked 1 changed module(s), 23 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.
+diff size: +268 / -0 across 1 files against fb3be1611f5f317993bedb98549f4f4ad424944b
+lint-dot-notation: 0 total, 1293 grandfathered, 0 new, 0 ratchetable
+local-lint: checked 1 changed module(s), 23 declarations; 4 documentation checks; 0 docstring terms; 13 environment linters
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/al-6.2-type-surjections/coordinator/consumer-declaration-spans.log:  declarations: 7; maximum span: 23
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/al-6.2-type-surjections/coordinator/declaration-spans.log:  declarations: 22; maximum span: 32
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244493385728 18742755328  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+ALL COORDINATOR EXACT-HEAD LOCAL CHECKS PASS

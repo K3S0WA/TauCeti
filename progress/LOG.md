@@ -9461,3 +9461,28 @@ bytes**, SHA-256 `58f0cbff60939a8f18823088b543245baf6bc1e3e8b99fa46cd0f95825b7e3
 Before lint, only the accepted and bundled boundary-sum r3 `.lake/build` output was removed to
 restore the 15-GiB start gate; no active member package, source, ref or receipt was deleted. The
 surjections run continues; no further proof member was started during this submission work.
+
+
+## AL §6.2 surjections check accepted — 2026-12-28T01:27:58Z
+
+Ultramath `smy6jkdzf` ended solved after coordinator acceptance. The exact prerequisite is accepted at
+`8785d191edf4f08a0013d490afe57efb4d49d1f5` on `integrated/mc-cat-model`, against base
+`fb3be1611f5f317993bedb98549f4f4ad424944b`: one new 268-line `Presentable/TypeSurjections.lean`
+(+268/−0), SHA-256 `95d4ea75188d6ab5ba1cb2ebabeb8e5cce3720efc2f3642e476cb84af968821f`.
+The literal `Function.Surjective` full subcategory has the split-epi and singleton-RLP
+characterizations, repleteness, accessibility and ordinary filtered-colimit closure. Accessibility
+uses `rlp_closedPresentation` and the existing small-filtered-generator theorem, with all smallness
+obligations proved, not split-epi algebras or an unproved strict-image shortcut. The required
+`Bool ⟶ PUnit` positive and `PUnit ⟶ Bool` negative witnesses are included.
+
+The coordinator independently reran the **2,816-job build**, source and ordinary-consumer replays,
+**16 standard-only reports**, native LocalAxioms **23/0**, scoped lint **23 declarations/zero new
+findings**, long lines and spans (source 22/max 32, consumer 7/max 23). Current upstream `4deea3d41f`
+and exact pinned-Mathlib/open-PR searches found no competing implementation. Evidence:
+`checks/al-6.2-type-surjections/{REVIEW,QUALITY}.md` and `coordinator/`.
+
+The safety bundle was refreshed: **10 refs**, **28 prerequisites**, **7,661,775 bytes**, SHA-256
+`18701bac851bbc6962d6726136222e58314b0b194c2d8b61b50e3355a706cb48`. `pr/sub-cat-model` remains
+included at `b838936d099`. MC §4.1.3 is now ready locally after merging current main and checking
+its representable-lifting APIs and open PRs. The separate bijections check remains unstarted.
+No full verifier, external CI, push, PR, issue or comment was performed.

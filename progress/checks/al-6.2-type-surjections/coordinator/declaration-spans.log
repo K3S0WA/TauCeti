@@ -1,0 +1,24 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-cat-presentability/TauCeti/CategoryTheory/Presentable/TypeSurjections.lean
+  emptyToPUnit: lines 36-46, span 11
+  typeSurjections: lines 47-50, span 4
+  typeSurjections_iff: lines 51-55, span 5
+  typeSurjections_iff_isSplitEpi: lines 56-60, span 5
+  typeSurjections_eq_splitEpimorphisms_objectPropertyArrow: lines 61-68, span 8
+  single_emptyToPUnit_rlp_iff_surjective: lines 69-95, span 27
+  typeSurjections_eq_single_emptyToPUnit_rlp_objectPropertyArrow: lines 96-103, span 8
+  typeSurjections_iff_single_emptyToPUnit_rlp: lines 104-110, span 7
+  isClosedUnderIsomorphisms_typeSurjections: lines 111-115, span 5
+  isFinitelyPresentable_left_single_emptyToPUnit: lines 116-122, span 7
+  isFinitelyPresentable_right_single_emptyToPUnit: lines 123-129, span 7
+  isStableUnderFilteredColimits_single_emptyToPUnit_rlp: lines 130-161, span 32
+  isClosedUnderCardinalFilteredColimits_typeSurjections: lines 162-168, span 7
+  hasCardinalLT_single_emptyToPUnit_liftingSquare: lines 169-186, span 18
+  exists_typeSurjections_presentation: lines 187-216, span 30
+  hasSmallFilteredGenerator_typeSurjections: lines 217-234, span 18
+  isAccessibleCategory_typeSurjections: lines 235-240, span 6
+  exists_isClosedUnderCardinalFilteredColimits_typeSurjections: lines 241-246, span 6
+  boolToPUnit: lines 247-250, span 4
+  boolToPUnit_mem_typeSurjections: lines 251-256, span 6
+  pUnitToBool: lines 257-260, span 4
+  pUnitToBool_not_mem_typeSurjections: lines 261-268, span 8
+  declarations: 22; maximum span: 32
