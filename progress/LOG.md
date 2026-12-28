@@ -9515,3 +9515,37 @@ prerequisites**, **7,752,703 bytes**, SHA-256
 `b96aa2dc297e605049b302dee07a8760f2f952291990c23074436f3e37b619a5`. No full verifier,
 external CI, push, PR, issue or comment was performed. Review the next queue dependency order before
 starting another target; do not infer claim coverage for it from MC §4.1.3 alone.
+
+
+## WFS §4.2.1 started; authorized build-output cleanup — 2026-12-28T04:34:00Z
+
+The user confirmed claim #7256 coverage for WFS §4.2.1, §4.2.2, §4.2.3 and MC §5.1.2,
+§5.2.1, §5.3.1, §6.1.2, with no competing claim or PR found, and directed continuous work in
+that queue order. The self-renewing two-hour reminder was restored (`r2013872`).
+
+Before starting, only rebuildable `.lake/build` outputs of finished worktrees whose exact clean
+heads are preserved in the verified safety bundle were removed:
+`verify-mc-4.2.3-accessible` at `fea8042498ad` (59 MiB), `sub-cat-model` at `b838936d099`
+(14 MiB), `verify-sub-morse-triad-r1` at `0b0c7c29f51` (1 MiB), and
+`verify-accessibility-completeness-r3` at `3d252467f875` (86 MiB). No sources, refs, receipts,
+packages or running-member outputs were touched. `verify-programme-rc2` was skipped because its
+`.lake` is a symlink shared with `verify-inserter-universal`; the active
+`verify-cat-presentability` cache was preserved. Free space remained about 18 GiB
+(**18,443,564 KiB** after cleanup), above the 15-GiB build-start gate but below the 25-GiB
+cleanup threshold; no unauthorized cleanup was used to enlarge it.
+
+Fetched `tauceti/main` at `80b89c936facdaf723a5451ea31c9b50aa6b64b6` and `claude-notes` at
+`97409c0372bbc0f0d99be27f0b6304764d3f4170`; read the complete current 27-point
+`REVIEW-RULES.md` and included it verbatim in the member task. The eleventh note says
+`pr/sub-cat-model` was reorganized and submitted as TauCeti#73735 at `3bade6f933cf`; later Cat
+work must use those public names. Current main does not contain the accepted cloven WFS modules,
+so the proof base remains `069475bc8dbc2e8d2a01e14e9a74ad98a3d10fcc`.
+
+New branch `wfs/cloven-factorization` in `verify-cat-presentability` passed a warning-fatal
+**3,136-job** preflight build of `LeftLiftedAccessible` and `RightLiftedAccessible`; log:
+`.scratch/wfs-4.2.1/preflight-build.log`. The primary source GKR Proposition 2.15 was read at
+https://arxiv.org/html/1802.09889v1. Ultramath `smy6sg5d8` started one
+`moonshotai/kimi-k3.1-pro` member at maximum reasoning, **400 steps / 720 minutes**, for the full
+left and dual counit/factorization result. The task size launcher limit rejected the first task
+before starting anything; the complete review rules were retained and coordination text compacted
+for the successful start. No full verifier, external CI, push, PR, issue or comment was performed.
