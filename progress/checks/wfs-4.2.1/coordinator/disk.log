@@ -1,0 +1,27 @@
+2026-12-28T06:50:20Z named-build
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244382724096 18853416960  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T06:50:21Z cloven-replay
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244382728192 18853412864  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T06:50:22Z lifted-replay
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244382728192 18853412864  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T06:50:24Z ordinary-consumer
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244382728192 18853412864  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T06:50:25Z simp-audit
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244382732288 18853408768  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T06:50:26Z public-axioms
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244382732288 18853408768  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T06:50:29Z native-local-axioms
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244382748672 18853392384  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T06:50:30Z focused-module-system
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244382752768 18853388288  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T06:50:32Z exact-base-lint
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 244382765056 18853376000  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

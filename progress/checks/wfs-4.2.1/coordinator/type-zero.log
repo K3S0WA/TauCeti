@@ -1,0 +1,43 @@
+clovLLeftLiftedCounitSourceIso V F
+  adj : (f : Arrow K) →
+  ((StrictCategoricalPullback.π₁ V.mapArrow (FunctorialFactorizationData.ClovL.forget F)).obj (G.obj f)).left ≅ f.left
+clovLLeftLiftedCounitSourceNatIso V
+  adj : G ⋙ StrictCategoricalPullback.π₁ V.mapArrow (FunctorialFactorizationData.ClovL.forget F) ⋙ Arrow.leftFunc ≅
+  Arrow.leftFunc
+clovLLeftLiftedI V
+  adj : Arrow.leftFunc ⟶
+  G ⋙ StrictCategoricalPullback.π₁ V.mapArrow (FunctorialFactorizationData.ClovL.forget F) ⋙ Arrow.rightFunc
+clovLLeftLiftedP V
+  adj : G ⋙ StrictCategoricalPullback.π₁ V.mapArrow (FunctorialFactorizationData.ClovL.forget F) ⋙ Arrow.rightFunc ⟶
+  Arrow.rightFunc
+clovLLeftLiftedTransport V
+  adj : Arrow K → StrictCategoricalPullback V.mapArrow (FunctorialFactorizationData.ClovL.forget F)
+clovLLeftLiftedTransport_counit V
+  adj : ∀ (f : Arrow K),
+  eqToHom ⋯ ≫
+      (StrictCategoricalPullback.π₁ V.mapArrow (FunctorialFactorizationData.ClovL.forget F)).map
+          (clovLLeftLiftedTransportIso V adj f).inv ≫
+        adj.counit.app f =
+    clovLLeftLiftedCounitHom V adj f
+clovRRightLiftedUnitTargetIso U F₀
+  adj : (f : Arrow C) →
+  f.right ≅
+    ((StrictCategoricalPullback.π₁ U.mapArrow (FunctorialFactorizationData.ClovR.forget F₀)).obj (F.obj f)).right
+clovRRightLiftedUnitTargetNatIso U F₀
+  adj : Arrow.rightFunc ≅
+  F ⋙ StrictCategoricalPullback.π₁ U.mapArrow (FunctorialFactorizationData.ClovR.forget F₀) ⋙ Arrow.rightFunc
+clovRRightLiftedI U F₀
+  adj : Arrow.leftFunc ⟶
+  F ⋙ StrictCategoricalPullback.π₁ U.mapArrow (FunctorialFactorizationData.ClovR.forget F₀) ⋙ Arrow.leftFunc
+clovRRightLiftedP U F₀
+  adj : F ⋙ StrictCategoricalPullback.π₁ U.mapArrow (FunctorialFactorizationData.ClovR.forget F₀) ⋙ Arrow.leftFunc ⟶
+  Arrow.rightFunc
+clovRRightLiftedTransport U F₀
+  adj : Arrow C → StrictCategoricalPullback U.mapArrow (FunctorialFactorizationData.ClovR.forget F₀)
+clovRRightLiftedTransport_unit U F₀
+  adj : ∀ (f : Arrow C),
+  adj.unit.app f ≫
+      (StrictCategoricalPullback.π₁ U.mapArrow (FunctorialFactorizationData.ClovR.forget F₀)).map
+          (clovRRightLiftedTransportIso U F₀ adj f).hom ≫
+        eqToHom ⋯ =
+    clovRRightLiftedUnitHom U F₀ adj f

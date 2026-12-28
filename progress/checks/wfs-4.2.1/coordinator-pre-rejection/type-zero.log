@@ -1,0 +1,66 @@
+clovLLeftLiftedCounitSourceIso V h
+  adj : (f : Arrow K) →
+  ((StrictCategoricalPullback.π₁ V.mapArrow
+            (FunctorialFactorizationData.ClovL.forget h.functorialFactorizationData)).obj
+        (G.obj f)).left ≅
+    f.left
+clovLLeftLiftedCounitSourceNatIso V h
+  adj : G ⋙
+    StrictCategoricalPullback.π₁ V.mapArrow (FunctorialFactorizationData.ClovL.forget h.functorialFactorizationData) ⋙
+      Arrow.leftFunc ≅
+  Arrow.leftFunc
+clovLLeftLiftedI V h
+  adj : Arrow.leftFunc ⟶
+  G ⋙
+    StrictCategoricalPullback.π₁ V.mapArrow (FunctorialFactorizationData.ClovL.forget h.functorialFactorizationData) ⋙
+      Arrow.rightFunc
+clovLLeftLiftedP V h
+  adj : G ⋙
+    StrictCategoricalPullback.π₁ V.mapArrow (FunctorialFactorizationData.ClovL.forget h.functorialFactorizationData) ⋙
+      Arrow.rightFunc ⟶
+  Arrow.rightFunc
+clovLLeftLiftedTransport V h
+  adj : Arrow K →
+  StrictCategoricalPullback V.mapArrow (FunctorialFactorizationData.ClovL.forget h.functorialFactorizationData)
+clovLLeftLiftedTransport_counit V h
+  adj : ∀ (f : Arrow K),
+  eqToHom ⋯ ≫
+      (StrictCategoricalPullback.π₁ V.mapArrow
+              (FunctorialFactorizationData.ClovL.forget h.functorialFactorizationData)).map
+          (clovLLeftLiftedTransportIso V h adj f).inv ≫
+        adj.counit.app f =
+    clovLLeftLiftedCounitHom V h adj f
+clovLLeftLiftedFactorization V h adj : (L.inverseImage V).FunctorialFactorizationData ⊤
+clovRRightLiftedUnitTargetIso U h
+  adj : (f : Arrow C) →
+  f.right ≅
+    ((StrictCategoricalPullback.π₁ U.mapArrow
+            (FunctorialFactorizationData.ClovR.forget h.functorialFactorizationData)).obj
+        (F.obj f)).right
+clovRRightLiftedUnitTargetNatIso U h
+  adj : Arrow.rightFunc ≅
+  F ⋙
+    StrictCategoricalPullback.π₁ U.mapArrow (FunctorialFactorizationData.ClovR.forget h.functorialFactorizationData) ⋙
+      Arrow.rightFunc
+clovRRightLiftedI U h
+  adj : Arrow.leftFunc ⟶
+  F ⋙
+    StrictCategoricalPullback.π₁ U.mapArrow (FunctorialFactorizationData.ClovR.forget h.functorialFactorizationData) ⋙
+      Arrow.leftFunc
+clovRRightLiftedP U h
+  adj : F ⋙
+    StrictCategoricalPullback.π₁ U.mapArrow (FunctorialFactorizationData.ClovR.forget h.functorialFactorizationData) ⋙
+      Arrow.leftFunc ⟶
+  Arrow.rightFunc
+clovRRightLiftedTransport U h
+  adj : Arrow C →
+  StrictCategoricalPullback U.mapArrow (FunctorialFactorizationData.ClovR.forget h.functorialFactorizationData)
+clovRRightLiftedTransport_unit U h
+  adj : ∀ (f : Arrow C),
+  adj.unit.app f ≫
+      (StrictCategoricalPullback.π₁ U.mapArrow
+              (FunctorialFactorizationData.ClovR.forget h.functorialFactorizationData)).map
+          (clovRRightLiftedTransportIso U h adj f).hom ≫
+        eqToHom ⋯ =
+    clovRRightLiftedUnitHom U h adj f
+clovRRightLiftedFactorization U h adj : ⊤.FunctorialFactorizationData (R.inverseImage U)

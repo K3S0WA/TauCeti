@@ -2117,3 +2117,16 @@ Updated: 2026-12-22T09:10:00Z
     attributes with the actual linter and an ordinary-import `simp` use, not just elaboration.
 
 364. **Prepending shifted section-edit offsets.** When adopting the canonical review-rule source, I computed section ranges and then prepended the new top line before slicing, corrupting the neighbouring programme-rule section. I caught it by inspecting the complete heading structure before any branch work. Restore from the pre-edit text, perform all section replacements first, prepend last, and validate required headings plus the absence of truncation markers; a few `rg` checks alone do not prove the surrounding text survived.
+
+
+365. **A coordinator log glob matched only the old `final-*` files.** The member had correctly
+    written revised checks to `final2-*`; the old logs were superseded, not missing repairs.
+    Kind: process/review. Rule 16: inspect the report's exact filenames and timestamps before
+    describing logs as stale, and still replay the exact head independently.
+
+366. **The scratch `TypeZeroConsumer` exceeded the 100-character line limit in fourteen places.**
+    The library sources were clean. The coordinator copy introduces a short factorization-data
+    abbreviation and wraps the two chosen-factorization declarations; its assertions are unchanged
+    and the actual long-line checker passes. Kind: style/process. Rule 16/17: run the character-
+    counted line checker on consumers as well as library sources rather than inferring their
+    formatting from the source result.

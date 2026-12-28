@@ -9549,3 +9549,31 @@ https://arxiv.org/html/1802.09889v1. Ultramath `smy6sg5d8` started one
 left and dual counit/factorization result. The task size launcher limit rejected the first task
 before starting anything; the complete review rules were retained and coordination text compacted
 for the successful start. No full verifier, external CI, push, PR, issue or comment was performed.
+
+
+## WFS §4.2.1 accepted and integrated; §4.2.2 ready — 2026-12-28T06:56:00Z
+
+Ultramath `smy6sg5d8` ended solved. The first report at `5f81751b692` was independently built and
+its mathematics checked, but rejected for generic Q3 usage assertions, a full-h general API and
+roadmap-label docstrings. The revised head `2de8e7ccdbb5f82ad5d80c3110f8c4edb041f6e6` fixes all
+three: the normalized core takes arbitrary `FunctorialFactorizationData`, GKR Lemma 2.14 replaces
+roadmap labels, and all 78 declarations have specific Q3 `declined` justifications.
+
+The exact head adds only `Cloven.lean` and new `LiftedFactorization.lean`, **+1131/−0**, and is now
+fast-forward integrated on `integrated/mc-cat-model`. It proves the actual counit-source and dual
+unit-target isomorphisms, their naturality, strict isofibration transports and projection
+equalities, normalized `(𝟙_X, ρ_f)` and `(i_f, 𝟙_Y)` squares, natural factorization identities
+and both lifted-class memberships. No mathematical gap was found in the GKR terminality argument.
+
+Fresh coordinator checks passed: **3,138-job build**, both source replays, arbitrary-F and concrete
+`Type 0` consumers, **38 simp checks**, **74 standard-only reports**, native LocalAxioms **190/0**,
+focused module-system check, exact-base scoped lint **190 declarations/zero new findings**, and
+spans (Cloven 51/max 15, Lifted 64/max 50, coordinator consumer 18/max 9). Current upstream
+`d5fb059f8d1` and pinned-Mathlib duplicate searches found no implementation. The twelfth note on
+`claude-notes` `7a57f360d98d` and the current review rules were read. Evidence:
+`checks/wfs-4.2.1/{REVIEW,QUALITY}.md` and `coordinator/`.
+
+The member's `final2-*` logs are current; older `final-*` logs are superseded. The coordinator
+consumer was formatting-wrapped without changing assertions. MISTAKES entries 365–366 record the
+log-glob and consumer-formatting lessons. WFS §4.2.2 is next under the user's claim and queue
+instruction. No full verifier, external CI, push, PR, issue or comment was performed.

@@ -1,0 +1,20 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/wfs-4.2.1/Consumer.lean
+  typeWFS: lines 45-46, span 2
+  typeF: lines 47-48, span 2
+  leftTypeProjection: lines 49-51, span 3
+  <anonymous>: lines 52-54, span 3
+  leftTypeAdj: lines 55-56, span 2
+  rightTypeProjection: lines 57-59, span 3
+  <anonymous>: lines 60-62, span 3
+  rightTypeAdj: lines 63-64, span 2
+  leftTypeFactorization: lines 65-67, span 3
+  rightTypeFactorization: lines 68-70, span 3
+  boolId: lines 71-72, span 2
+  left_type_zero_bool_fac: lines 73-76, span 4
+  left_type_zero_bool_i_isIso: lines 77-79, span 3
+  right_type_zero_bool_fac: lines 80-83, span 4
+  left_type_zero_transport_counit: lines 84-91, span 8
+  left_type_zero_counitHom_components: lines 92-99, span 8
+  right_type_zero_transport_unit: lines 100-107, span 8
+  right_type_zero_unitHom_components: lines 108-116, span 9
+  declarations: 18; maximum span: 9
