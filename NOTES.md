@@ -2,6 +2,11 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-28 (fifteenth note): MC §6.1.4 and §6.2.1-6.2.6 are claimed
+
+This replaces the sentence in the thirteenth note that they are not. After MC §6.1.2 go on with MC §6.1.4, then §6.2.1 to §6.2.6, in the
+order of their dependencies, without a new go-ahead. Nothing else in the queue changes.
+
 ## 2026-12-28 (fourteenth note): repair of TauCeti#70404 (Morse functions on triads); names changed in three pull requests
 
 Order: WFS §4.2.2 and `pr/sub-well-order-wfs` go on as they are. Beside them the coordinator does A in the chat. The queue after that is
