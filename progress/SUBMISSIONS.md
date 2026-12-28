@@ -1246,6 +1246,35 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
   `checks/sub-ball-exterior-r3/{REVIEW,QUALITY}.md`.
 - **Verification status:** accepted locally. Exact-head **12,078-job build**, five source replays,
   **27 standard-only reports**, native LocalAxioms **241/0**, focused module-system check, and
-  exact-base scoped lint **234 declarations/zero new findings**. No full verifier, external CI,
-  push, PR, issue or comment was performed. The public #70405 ref remains `06095834422…`. The
-  safety bundle is refreshed after this result.
+  exact-base scoped lint **234 declarations/zero new findings**. No full verifier or external CI was
+  performed. Claude subsequently pushed this work to TauCeti#70405 as `4b6caa48e3`; no push was made
+  from this chat. The safety bundle is refreshed after this result.
+
+
+### `pr/sub-morse-triad-r3` — third-review Morse triad repair 2026-12-28
+
+- **Roadmap labels:** `Roadmap: GeometricTopology`; GT1.3.1.02, repairing TauCeti#70404.
+- **Public predecessor:** `d81df7aac147a389ab3ba94ee39bc5c95ca31cdb`.
+- **Upstream base:** `889d196cf3a0de6adc10f4af973ade7627be7052`; clean merge
+  `5d1114ddbb9089618b52ab06c62afda3c67eba79`.
+- **Exact head:** `4c2bfdc499deae0c61c9ad81510f889a1be561bc`.
+- **Files / additions:** `Algebra/Order/Ring/Basic.lean`, `Geometry/Manifold/Boundary/Interior.lean`,
+  `Morse/CriticalPoints.lean`, `Morse/Interior.lean`, `Morse/Triad/Basic.lean`,
+  `Morse/Triad/Existence.lean`, and `Topology/Algebra/Support.lean`; **+613/−6 across seven existing
+  files**. No new file and no coordinator path is included in the branch diff.
+- **Description.** Implements every fourteenth-note part-A repair: general manifold-free interior
+  restriction equivalences, removal of the manifold premise/import, relocation of
+  `criticalPoints_const_sub`, private documented interpolation, the eventual-equality triad
+  criterion, ordered-ring generalization and the exact support proof. The three existence theorems
+  and concrete interval witness remain public. No collar, gluing, handle or other result is added.
+- **Quality pass:** Q1–Q5 covers every added/changed declaration including private helpers, with
+  specific `declined` reasons and eight independently checked exact-rational ordered-ring
+  counterexamples. Q4 includes the explicit omission of the newly unused `IsManifold` instance. Q5
+  gives every changed declaration span at most 48; the inherited Boundary/Interior parser artifact is
+  documented separately. See `checks/sub-morse-triad-r3/{REVIEW,QUALITY,MEMBER-REPORT}.md`.
+- **Verification status:** accepted locally by the coordinator after a complete exact-head gate:
+  **13,012-job** warning-fatal build, seven warning-fatal source replays, ordinary-import consumer
+  with **15 standard-only reports**, **23** inaccessible private/deleted names, native LocalAxioms
+  **337/0**, focused seven-module module-system check, and exact-base scoped lint
+  **329 declarations/zero new findings**. No full verifier, external CI, push, PR, issue or comment
+  was performed. The safety bundle was refreshed after acceptance.

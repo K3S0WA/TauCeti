@@ -9678,3 +9678,30 @@ and `mc/pseudo-generating-smith-accessible`); no sources, receipts, refs, active
 build folders were deleted. The 15-GiB check passed before launch. The new member must recheck it
 before every build and may not clean up itself. No full verifier, external CI, push, PR, issue or
 comment was performed.
+
+
+## `pr/sub-morse-triad-r3` accepted and bundled — 2026-12-28T13:26:00Z
+
+The third-review Morse repair is accepted locally at
+`4c2bfdc499deae0c61c9ad81510f889a1be561bc`, based on upstream
+`889d196cf3a0de6adc10f4af973ade7627be7052`, with scope **+613/−6 across seven existing files**.
+It implements every fourteenth-note part-A item and no collar, gluing or handle result.
+
+The member's source was preserved in the safety bundle before its disk-blocked run was stopped. The
+coordinator then repaired the neighbourhood applications, same-named `ContMDiff` qualification,
+unused manifold instance and span, and completed the exact-head gate: **13,012-job** warning-fatal
+build, all seven warning-fatal source replays, ordinary consumer with **15 standard-only reports**,
+**23 inaccessible private/deleted names**, native LocalAxioms **337/0**, focused module-system
+check, and exact-base scoped lint **329 declarations/zero new findings**. Every changed declaration
+has span at most 48. The inherited Boundary/Interior generic-parser artifact is documented; it is
+not a new long proof.
+
+Cleanup preserved every required `.olean`, `.olean.private` and `.olean.server` artifact. Earlier
+attempts to remove the latter two were correctly rejected by replay and were rebuilt, not treated
+as mathematical failures. Old text logs were compressed losslessly with receipt JSON untouched, and
+only the ended run's generated dot-notation replay context was removed. The final gate ran above
+the 15-GiB start threshold and never below 10 GiB. Evidence is in
+`checks/sub-morse-triad-r3/{REVIEW,QUALITY,MEMBER-REPORT}.md` and `coordinator/`.
+`SUBMISSIONS.md` now lists the accepted branch and also records Claude's push of the ball-exterior
+repair to TauCeti#70405 as `4b6caa48e3`. The safety bundle was refreshed after acceptance. No full
+verifier, external CI, push, PR, issue or comment was performed.

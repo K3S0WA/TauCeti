@@ -1,0 +1,8 @@
+local-axioms: TauCeti.Geometry.Manifold.Morse.Triad.Basic: checked 55 compiled declaration(s)
+local-axioms: TauCeti.Topology.Algebra.Support: checked 63 compiled declaration(s)
+local-axioms: TauCeti.Geometry.Manifold.Boundary.Interior: checked 56 compiled declaration(s)
+local-axioms: TauCeti.Geometry.Manifold.Morse.CriticalPoints: checked 107 compiled declaration(s)
+local-axioms: TauCeti.Geometry.Manifold.Morse.Interior: checked 6 compiled declaration(s)
+local-axioms: TauCeti.Algebra.Order.Ring.Basic: checked 22 compiled declaration(s)
+local-axioms: TauCeti.Geometry.Manifold.Morse.Triad.Existence: checked 28 compiled declaration(s)
+local-axioms: checked 7 changed module(s), 337 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

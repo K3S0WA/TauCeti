@@ -1,0 +1,10 @@
+2026-12-28T11:43:22Z
+Stopped smy75aqds after bundling exact head; removing only its rebuildable Lake build output.
+1.3G	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-morse-triad-r3/.lake/build
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  232G   14G  95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Preserved shared packages: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages
+Preserved exact source head: 156221e1ca426d83cb815aa121e2f9534e7a44f2
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+/dev/vda4        259180080 241272244  15794300      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

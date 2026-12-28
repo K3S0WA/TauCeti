@@ -1,0 +1,15 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-morse-triad-r3/Consumer.lean
+  interior_contMDiffAt: lines 21-26, span 6
+  interior_contMDiff: lines 27-32, span 6
+  extend_zero: lines 33-45, span 13
+  translation_criticalPoints: lines 46-50, span 5
+  ordered_zero: lines 51-55, span 5
+  ordered_one: lines 56-69, span 14
+  triad_replacement: lines 70-77, span 8
+  interior_morse: lines 78-87, span 10
+  support_eventually: lines 88-101, span 14
+  general_existence: lines 102-109, span 8
+  empty_existence: lines 110-116, span 7
+  finite_existence: lines 117-127, span 11
+  interval_nonvacuity: lines 128-152, span 25
+  declarations: 13; maximum span: 25

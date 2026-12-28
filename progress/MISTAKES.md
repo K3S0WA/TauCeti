@@ -2174,3 +2174,34 @@ Updated: 2026-12-22T09:10:00Z
     finished source branches remain intact, after checking active links and processes. Kind:
     tooling/process. Rule 16: inspect the actual output state before cleanup, keep the guard fail-
     closed, and record precisely which rebuildable artifacts were removed.
+
+374. **The two neighbourhood eliminators were initially treated as having the same binder shape.**
+    `EventuallyEq.self_of_nhdsSet` returns `EqOn`, whose point is implicit and takes only the
+    membership proof; ordinary `Eventually.self_of_nhdsSet` takes the point and proof explicitly.
+    The final code uses `heq.self_of_nhdsSet hx` and `hχ.self_of_nhdsSet y hy` respectively. Kind:
+    Lean formulation. Rule 16/20: check the actual eliminator signature instead of generalizing from
+    similarly named APIs.
+
+375. **The smoothness rewrites resolved to the same-named theorem rather than the function.** Inside
+    `ContMDiff.boundaryHeight` and `ContMDiff.triadInterpolation`, unqualified function names were
+    ambiguous. Qualifying them as `TauCeti.boundaryHeight` and `TauCeti.triadInterpolation` fixed the
+    goals. The neighbourhood equality uses `filter_upwards`, and the newly unused `IsManifold`
+    instance is explicitly omitted. Kind: Lean formulation/module system. Rule 3/4/16: disambiguate
+    same-named declarations and recheck section variables after generalizing an API.
+
+376. **Two attempted artifact cleanups removed required `.olean.server` and `.olean.private`
+    files.** Replay failed on those missing files, not on the proof. They were rebuilt, and the final
+    cleanup removed only IR while preserving every `.olean`, `.olean.private`, `.olean.server` and
+    `.ilean` file. Kind: tooling/process. Rule 16: determine import requirements by replay before
+    treating a build artifact as disposable.
+
+377. **The negative-consumer assertion guessed the wrong count and diagnostic wording.** There are
+    23 private/deleted names, with 21 `Unknown identifier` and two `Unknown constant` reports. The
+    final check counts both forms and all 23 pass. Kind: process/tooling. Rule 16: derive assertions
+    from the actual test inputs and diagnostics rather than an assumed count.
+
+378. **The generic whole-file span checker flagged an inherited doc-comment artifact.** The same
+    parser reports a long span on the untouched Boundary/Interior base. Final Q5 checks every changed
+    declaration individually (maximum 48) and records the baseline exception instead of editing
+    unrelated upstream code. Kind: process/review. Rule 16/17: distinguish inherited checker
+    artifacts from new declaration spans.

@@ -1,0 +1,4 @@
+2026-12-28T12:01:31Z
+Discarding failed-build outputs only; bundled head and six unbuilt neighbourhood fixes are preserved in source.
+2.0G	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-morse-triad-r3/.lake/build
+/dev/vda4        259180080 241273328  15793216      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

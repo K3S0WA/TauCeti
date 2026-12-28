@@ -1,0 +1,10 @@
+2026-12-28T12:41:39Z
+Removing regenerable IR, ilean/server data, dependency-private artifacts, and three finished upstream-preserved caches.
+844M	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-morse-triad-r3/.lake/build/ir
+203M	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-programme-rc2/.lake/packages
+36M	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-mc-5.1.3-integrated/.lake/build
+/dev/vda4        259180080 243269844  13796700      95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+removed_generated_files 4406
+all target olean/private artifacts preserved
+/dev/vda4        259180080 241300632  15765912      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+263M	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-morse-triad-r3/.lake/build

@@ -1,0 +1,1472 @@
+✔ [5803/5833] Unpacked TauCeti.Algebra.BigOperators.Finset.NormalizeWeights
+✔ [5805/5833] Unpacked TauCeti.Topology.Algebra.NormalizeWeights
+✔ [5806/5833] Unpacked TauCeti.Algebra.GroupWithZero.Indicator
+✔ [5823/5846] Built TauCeti.Algebra.Order.Ring.Basic (882ms)
+✔ [5825/5846] Unpacked TauCeti.GroupTheory.Perm.DomMulAct
+✔ [5827/5846] Built TauCeti.SetTheory.Cardinal.Finite (1.0s)
+✔ [5833/5853] Built TauCeti.Data.Finset.Card (1.5s)
+✔ [5837/5862] Built TauCeti.Algebra.BigOperators.Finset.Powerset (2.5s)
+✔ [5841/5862] Unpacked TauCeti.Order.Shuffle
+✔ [5843/5870] Built TauCeti.Data.Fintype.Fiber.Basic (1.5s)
+✔ [5845/5870] Built TauCeti.Data.List.TakeDrop (1.1s)
+✔ [5851/5882] Built TauCeti.Data.List.Zip (552ms)
+✔ [5863/5891] Built TauCeti.Data.List.GetD (632ms)
+✔ [5865/5896] Built TauCeti.Logic.Equiv.Basic (2.8s)
+✔ [5867/5896] Built TauCeti.Data.Fintype.Sort (688ms)
+✔ [5869/5896] Unpacked TauCeti.Logic.Function.Extend
+✔ [5873/6195] Built TauCeti.Data.List.Sort (695ms)
+✔ [5875/6195] Built TauCeti.Data.Set.Function (755ms)
+✔ [6033/6195] Unpacked TauCeti.AlgebraicTopology.SimplicialSet.Homology.Coproduct
+✔ [6163/6259] Unpacked TauCeti.Algebra.Category.ModuleCat.AB
+✔ [6233/6277] Built TauCeti.Data.Finsupp.MapDomain (1.1s)
+✔ [6256/6298] Unpacked TauCeti.Topology.Category.TopCat.Subspace
+✔ [6273/6299] Built TauCeti.Topology.ContinuousMap.RestrictPreimage (1.6s)
+✔ [6275/6301] Built TauCeti.Data.Fintype.Card.Embedding (2.7s)
+✔ [6278/6325] Built TauCeti.Data.Finset.Sort (2.4s)
+✔ [6294/6325] Unpacked TauCeti.Topology.Sets.Opens.SubtypeVal
+✔ [6295/6325] Built TauCeti.Topology.Maps.IsInducing (1.1s)
+✔ [6299/6325] Unpacked TauCeti.Topology.Separation.InvFunOn
+✔ [6301/6325] Built TauCeti.Topology.Category.TopCat.Fiber (1.9s)
+✔ [6303/6325] Built TauCeti.Data.Set.PowersetCard (1.8s)
+✔ [6305/6326] Built TauCeti.CategoryTheory.Limits.Shapes.Products (4.2s)
+✔ [6307/6336] Built TauCeti.Topology.Compactness.Compact (1.6s)
+✔ [6311/6381] Built TauCeti.Algebra.Homology.ShortComplex.Colimit (1.4s)
+✔ [6354/6381] Built TauCeti.Topology.Sets.Opens (1.2s)
+✔ [6358/6381] Unpacked TauCeti.CategoryTheory.Functor.RingEquivEnd
+✔ [6362/6381] Built TauCeti.Data.Finset.Basic (2.8s)
+✔ [6364/6384] Built TauCeti.CategoryTheory.Endomorphism (1.3s)
+✔ [6366/6384] Built TauCeti.Topology.Sets.Compacts (1.2s)
+✔ [6367/6384] Built TauCeti.Algebra.BigOperators.Finset.PartialSum (1.8s)
+✔ [6371/6418] Built TauCeti.AlgebraicTopology.SimplicialSet.Homology.Basic (3.2s)
+✔ [6372/6418] Built TauCeti.CategoryTheory.Linear.Endomorphism (2.2s)
+✔ [6390/6548] Built TauCeti.Topology.Category.TopPair (6.5s)
+✔ [6520/6548] Unpacked TauCeti.AlgebraicTopology.SimplicialSet.BoundaryColimits
+✔ [6526/6548] Built TauCeti.Geometry.Convex.ConvexSpace.Defs (1.9s)
+✔ [6529/6548] Built TauCeti.Order.Fin.Basic (834ms)
+✔ [6532/6548] Unpacked TauCeti.AlgebraicTopology.SimplicialSet.Restrict
+✔ [6533/6548] Built TauCeti.AlgebraicTopology.SimplicialSet.Homology.Zero (1.5s)
+✔ [6534/6586] Built TauCeti.AlgebraicTopology.SimplicialSet.Homology.Relative.Basic (1.8s)
+✔ [6535/6586] Built TauCeti.AlgebraicTopology.SimplexCategory.Basic (854ms)
+✔ [6546/6586] Unpacked TauCeti.Algebra.Homology.Linear
+✔ [6551/6586] Unpacked TauCeti.Topology.Category.TopCat.Opens
+✔ [6557/6586] Built TauCeti.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex (840ms)
+✔ [6559/6586] Unpacked TauCeti.CategoryTheory.Limits.Shapes.Equalizers
+✔ [6567/6586] Built TauCeti.Geometry.Convex.ConvexSpace.Topology (941ms)
+✔ [6569/6586] Built TauCeti.AlgebraicTopology.SimplicialSet.Homology.Excision (1.3s)
+✔ [6570/6589] Built TauCeti.AlgebraicTopology.SimplicialSet.StdSimplex (2.1s)
+✔ [6573/6596] Built TauCeti.CategoryTheory.Limits.Shapes.Kernels (1.7s)
+✔ [6580/6605] Built TauCeti.AlgebraicTopology.SimplicialSet.Homology.Terminal (901ms)
+✔ [6582/6605] Built TauCeti.AlgebraicTopology.Singular.Basic (2.2s)
+✔ [6584/6605] Unpacked TauCeti.Algebra.Homology.HomologicalComplex.Biprod
+✔ [6586/6605] Unpacked TauCeti.Algebra.Homology.HomologySequenceBiprod
+✔ [6587/6605] Unpacked TauCeti.Order.CompleteLattice.MulticoequalizerDiagram
+✔ [6591/6605] Unpacked TauCeti.Algebra.Homology.ShortComplex.FunctorEquivalence
+✔ [6593/6672] Built TauCeti.AlgebraicTopology.SimplicialSet.TopAdj (1.7s)
+✔ [6595/6672] Built TauCeti.CategoryTheory.Subfunctor.Basic (973ms)
+✔ [6598/6672] Unpacked TauCeti.Algebra.Homology.Opposite
+✔ [6599/6672] Unpacked TauCeti.CategoryTheory.Abelian.Images
+✔ [6615/6672] Unpacked TauCeti.LinearAlgebra.Graded.LinearMap
+✔ [6656/6674] Built TauCeti.AlgebraicTopology.SimplicialSet.Homology.Relative.Vanishing (607ms)
+✔ [6658/6674] Built TauCeti.CategoryTheory.Limits.Preserves.Shapes.Kernels (645ms)
+✔ [6660/6674] Built TauCeti.Algebra.Ring.Units (738ms)
+✔ [6661/6675] Built TauCeti.LinearAlgebra.End.LocallyNilpotent (1.7s)
+✔ [6663/6675] Built TauCeti.LinearAlgebra.Dimension.RankNullity (938ms)
+✔ [6664/6683] Built TauCeti.Algebra.Homology.ShortComplex.PreservesHomology (1.5s)
+✔ [6666/6683] Built TauCeti.Algebra.Exact.Ladder (1.1s)
+✔ [6669/6683] Built TauCeti.Algebra.Module.LinearMap.End (1.4s)
+✔ [6671/6686] Built TauCeti.LinearAlgebra.LinearMap.Ker (1.3s)
+✔ [6674/6691] Built TauCeti.Order.CompactlyGenerated (871ms)
+✔ [6677/6691] Built TauCeti.RingTheory.Ideal.Colon (1.2s)
+✔ [6678/6691] Unpacked TauCeti.Data.Fin.Basic
+✔ [6679/6691] Built TauCeti.AlgebraicTopology.Singular.Relative (4.8s)
+✔ [6682/6701] Built TauCeti.Algebra.Category.ModuleCat.End (2.2s)
+✔ [6683/6701] Unpacked TauCeti.LinearAlgebra.Dual.Basic
+✔ [6684/6701] Built TauCeti.Algebra.Module.Submodule.Finite (947ms)
+✔ [6685/6707] Built TauCeti.Algebra.Homology.HomologicalComplex.Basic (3.9s)
+✔ [6688/6707] Built TauCeti.LinearAlgebra.Basis.Basic (1.8s)
+✔ [6691/6707] Built TauCeti.LinearAlgebra.Finsupp.Supported (1.5s)
+✔ [6695/6707] Built TauCeti.LinearAlgebra.Finsupp.LinearCombination (2.4s)
+✔ [6697/6746] Built TauCeti.LinearAlgebra.Dual.Basis (1.6s)
+✔ [6731/6759] Built TauCeti.Algebra.Module.Projective.Complement (1.5s)
+✔ [6735/6759] Built TauCeti.LinearAlgebra.Exact (3.7s)
+✔ [6736/6759] Built TauCeti.LinearAlgebra.Dual.FiniteProjective (827ms)
+✔ [6745/6759] Built TauCeti.LinearAlgebra.Quotient.Basic (1.4s)
+✔ [6746/6760] Built TauCeti.Algebra.Homology.ShortComplex.ModuleCat (1.5s)
+✔ [6750/6783] Built TauCeti.Algebra.Category.ModuleCat.Biproducts (1.7s)
+✔ [6751/6783] Built TauCeti.LinearAlgebra.Dimension.Prod (1.4s)
+✔ [6760/6783] Unpacked TauCeti.Algebra.Homology.Embedding.Add
+✔ [6765/6783] Unpacked TauCeti.Algebra.Homology.Embedding.Restriction.Homology
+✔ [6769/6797] Built TauCeti.Algebra.Homology.ModuleCat.Biprod (2.2s)
+✔ [6787/6834] Built TauCeti.AlgebraicTopology.Singular.DirectedUnion (9.4s)
+✔ [6820/6834] Built TauCeti.Algebra.Homology.Augment (2.8s)
+✔ [6822/6834] Built TauCeti.CategoryTheory.Endomorphism.Power.Basic (468ms)
+✔ [6824/6836] Built TauCeti.AlgebraicTopology.Singular.Subspace (1.0s)
+✔ [6825/6837] Unpacked TauCeti.Data.Int.Cast.Basic
+✔ [6827/6838] Built TauCeti.Algebra.BigOperators.Module (1.3s)
+✔ [6828/6855] Built TauCeti.Data.Multiset.Fintype (780ms)
+✔ [6830/6856] Built TauCeti.Logic.Function.Iterate (601ms)
+✔ [6832/6856] Unpacked TauCeti.Dynamics.ForwardOrbit
+✔ [6839/6857] Built TauCeti.AlgebraicTopology.SimplicialSet.Homology.Reduced (3.2s)
+✔ [6842/6861] Built TauCeti.Algebra.Group.Action.Basic (507ms)
+✔ [6846/6864] Built TauCeti.Algebra.Homology.ModuleCat.Basic (6.6s)
+✔ [6851/6865] Built TauCeti.Algebra.Homology.Homotopy (4.2s)
+✔ [6855/6866] Built TauCeti.GroupTheory.GroupAction.Orbit.Basic (931ms)
+✔ [6859/6866] Built TauCeti.GroupTheory.GroupAction.Orbit.Card (1.7s)
+✔ [6862/7221] Built TauCeti.AlgebraicTopology.SimplicialSet.Homology.DeformationRetract (2.2s)
+✔ [7991/8011] Unpacked TauCeti.Data.Fin.SuccAbove
+✔ [7994/8011] Unpacked TauCeti.Geometry.Convex.ConvexSpace.Barycenter
+✔ [7996/8011] Built TauCeti.AlgebraicTopology.Singular.Reduced (3.7s)
+✔ [7997/8019] Built TauCeti.AlgebraicTopology.SimplicialSet.Homology.MayerVietoris (3.6s)
+✔ [7998/8019] Unpacked TauCeti.LinearAlgebra.AffineSpace.Centroid
+✔ [8000/8030] Built TauCeti.Order.Filter.AtTopBot.BigOperators (523ms)
+✔ [8002/8030] Unpacked TauCeti.Analysis.Normed.Affine.Centroid
+✔ [8006/8038] Built TauCeti.GroupTheory.Perm.Basic (2.1s)
+✔ [8008/8038] Unpacked TauCeti.Data.Set.Lattice
+✔ [8009/8038] Unpacked TauCeti.Topology.Sets.FinTwo
+✔ [8014/8044] Built TauCeti.Logic.Equiv.Fin.Rotate (1.8s)
+✔ [8016/8056] Built TauCeti.Geometry.Convex.ConvexSpace.Dist (1.3s)
+✔ [8029/8056] Unpacked TauCeti.Geometry.Convex.ConvexSpace.ContractibleSpaceStdSimplex
+✔ [8030/8111] Built TauCeti.Algebra.BigOperators.AlternatingSum (1.4s)
+✔ [8032/8111] Unpacked TauCeti.Topology.Category.TopCat.Action
+✔ [8033/8111] Unpacked TauCeti.Topology.Homotopy.Contractible
+✔ [8072/8111] Unpacked TauCeti.Analysis.Normed.Module.Ball.Homeomorph
+✔ [8073/8111] Unpacked TauCeti.Topology.PiCurry
+✔ [8077/8111] Built TauCeti.Analysis.Convex.StdSimplex.Faces (1.1s)
+✔ [8079/8112] Built TauCeti.AlgebraicTopology.Singular.ReducedRelative (2.4s)
+✔ [8081/8112] Built TauCeti.Geometry.Convex.ConvexSpace.LocallyPathConnectedSpaceStdSimplex (1.1s)
+✔ [8083/8122] Built TauCeti.GroupTheory.Perm.Fin (2.5s)
+✔ [8086/8122] Built TauCeti.AlgebraicTopology.TopologicalSimplex (1.9s)
+✔ [8088/8122] Unpacked TauCeti.Order.Interval.Set.Inclusion
+✔ [8091/8123] Built TauCeti.AlgebraicTopology.Singular.Contractible (2.1s)
+✔ [8093/8133] Built TauCeti.AlgebraicTopology.Singular.Subdivision.Basic (1.9s)
+✔ [8095/8133] Built TauCeti.Topology.Homotopy.Cube.Basic (4.0s)
+✔ [8101/8133] Unpacked TauCeti.Analysis.Convex.Contractible
+✔ [8103/8133] Built TauCeti.AlgebraicTopology.Singular.Subdivision.AffineChain (2.7s)
+✔ [8104/8133] Built TauCeti.Topology.Order.Interval.Basic (2.9s)
+✔ [8106/8133] Built TauCeti.AlgebraicTopology.Singular.ModuleChains.Basic (2.7s)
+✔ [8108/8133] Unpacked TauCeti.Topology.Homotopy.Affine
+✔ [8110/8133] Built TauCeti.Topology.Homotopy.Cube.Radius (3.2s)
+✔ [8112/8147] Built TauCeti.Topology.ContinuousMap.CodRestrict (549ms)
+✔ [8125/8147] Unpacked TauCeti.Analysis.Normed.Module.Normalize
+✔ [8126/8164] Built TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Basic (1.1s)
+✔ [8137/8173] Built TauCeti.Topology.UnitInterval.Basic (1.1s)
+✔ [8141/8173] Built TauCeti.AlgebraicTopology.Singular.Subdivision.Homotopy (2.3s)
+✔ [8148/8173] Built TauCeti.Topology.Homotopy.Trans (1.2s)
+✔ [8153/8178] Built TauCeti.Topology.UnitInterval (1.8s)
+✔ [8157/8281] Built TauCeti.Analysis.Convex.Segment.Basic (2.4s)
+✔ [8264/8281] Unpacked TauCeti.Algebra.BigOperators.Finset.WeightedCauchySchwarz
+✔ [8265/8281] Built TauCeti.AlgebraicTopology.Singular.Subdivision.Subcomplex (3.7s)
+✔ [8267/8286] Built TauCeti.Topology.Homotopy.Path (5.3s)
+✔ [8269/8292] Built TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Chains (2.3s)
+✔ [8271/8292] Built TauCeti.Algebra.Order.Field.Basic (5.4s)
+✔ [8274/8295] Built TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Equiv (1.2s)
+✔ [8276/8295] Built TauCeti.AlgebraicTopology.Sphere.Puncture (1.4s)
+✔ [8282/8300] Built TauCeti.Analysis.SpecialFunctions.Log.Basic (1.3s)
+✔ [8284/8300] Unpacked TauCeti.Algebra.BigOperators.Finset.Superset
+✔ [8286/8308] Built TauCeti.Algebra.BigOperators.Finset.ProductWeight (484ms)
+✔ [8287/8308] Built TauCeti.Algebra.Order.Interval.Set.Group (347ms)
+✔ [8291/8316] Built TauCeti.AlgebraicTopology.Singular.MayerVietoris.Basic (2.3s)
+✔ [8297/8316] Built TauCeti.Analysis.Convex.Function.Basic (1.9s)
+✔ [8304/8316] Built TauCeti.Analysis.SpecialFunctions.Log.MulLog (3.5s)
+✔ [8305/8316] Built TauCeti.AlgebraicTopology.Singular.MayerVietoris.Reduced (2.1s)
+✔ [8307/8373] Built TauCeti.Order.Monotone.Basic (893ms)
+✔ [8363/8376] Built TauCeti.Analysis.SpecialFunctions.Log.NegMulLog (1.5s)
+✔ [8364/8377] Built TauCeti.Analysis.Normed.MulAction (1.6s)
+✔ [8366/8378] Built TauCeti.Logic.Equiv.Set (807ms)
+✔ [8369/8379] Built TauCeti.Topology.Homotopy.Extension.Basic (14s)
+✔ [8371/8384] Unpacked TauCeti.Topology.Homotopy.Extension.Ball
+✔ [8372/8384] Built TauCeti.Order.Hom.Basic (898ms)
+✔ [8373/8384] Built TauCeti.RingTheory.PowerSeries.Rescale (1.6s)
+✔ [8374/8391] Built TauCeti.Analysis.Real.Sqrt (6.0s)
+✔ [8376/8391] Built TauCeti.Logic.Equiv.Fin.Basic (1.7s)
+✔ [8378/8391] Unpacked TauCeti.Algebra.BigOperators.Group.Finset.Basic
+✔ [8380/8403] Built TauCeti.Data.Fin.PartialProd (1.4s)
+✔ [8382/8403] Built TauCeti.Data.Fin.PrefixCount (1.2s)
+✔ [8387/8403] Built TauCeti.Data.Fin.Sum (1.3s)
+✔ [8389/8421] Built TauCeti.Algebra.BigOperators.Finset.OffDiagonal (1.6s)
+✔ [8399/8421] Unpacked TauCeti.Algebra.Order.BigOperators.GroupWithZero.Multiset
+✔ [8401/8421] Unpacked TauCeti.Algebra.Order.BigOperators.Ring.Multiset
+✔ [8406/8423] Built TauCeti.Analysis.SpecialFunctions.Pow.Real (3.2s)
+✔ [8407/8423] Built TauCeti.Algebra.Ring.Parity (799ms)
+✔ [8418/8441] Unpacked TauCeti.GroupTheory.OrderOfElement.NegOne
+✔ [8423/8442] Built TauCeti.RingTheory.Bezout.LinearCongruence (580ms)
+✔ [8425/8442] Built TauCeti.Algebra.Field.Basic (973ms)
+✔ [8426/8447] Built TauCeti.Data.Finset.Inversions (3.8s)
+✔ [8428/8447] Built TauCeti.Data.Nat.GCD (969ms)
+✔ [8429/8447] Unpacked TauCeti.Data.ZMod.GCD
+✔ [8430/8448] Built TauCeti.NumberTheory.Multiplicity (1.3s)
+✔ [8432/8471] Built TauCeti.Algebra.BigOperators.Fin (3.9s)
+✔ [8434/8471] Unpacked TauCeti.Data.Nat.Factorization.MulDvd
+✔ [8439/8471] Built TauCeti.Algebra.BigOperators.Finset.Filter (1.6s)
+✔ [8444/8478] Built TauCeti.GroupTheory.Perm.Inversion (2.4s)
+✔ [8447/8478] Unpacked TauCeti.GroupTheory.Coset.Fiber
+✔ [8449/8478] Unpacked TauCeti.Data.Int.Round
+✔ [8452/8480] Built TauCeti.Algebra.Group.Coprime (1.5s)
+✔ [8454/8480] Unpacked TauCeti.Algebra.Ring.Semireal
+✔ [8457/8480] Built TauCeti.Data.ZMod.OrderOf (1.9s)
+✔ [8460/8480] Built TauCeti.Algebra.Ring.IsFormallyReal (859ms)
+✔ [8461/8488] Built TauCeti.Data.ZMod.MulCastHom (1.3s)
+✔ [8466/8495] Built TauCeti.GroupTheory.OrderOfElement.Basic (1.9s)
+✔ [8468/8495] Unpacked TauCeti.Algebra.Polynomial.Degree.PrimeQuotient
+✔ [8470/8495] Built TauCeti.Algebra.BigOperators.Finset.Pairs (2.9s)
+✔ [8472/8496] Built TauCeti.Algebra.Polynomial.BigOperators (1.5s)
+✔ [8474/8496] Built TauCeti.Algebra.Polynomial.Degree.Operations (1.4s)
+✔ [8476/8496] Built TauCeti.Algebra.Polynomial.Degree.Comp (1.3s)
+✔ [8477/8496] Built TauCeti.Data.ZMod.Units (1.6s)
+✔ [8480/8496] Built TauCeti.Order.Hom.PowersetCard (1.0s)
+✔ [8482/8496] Built TauCeti.Algebra.Polynomial.LinearFactor.Basic (2.1s)
+✔ [8484/8496] Built TauCeti.Data.Nat.Choose.Cast (1.4s)
+✔ [8485/8534] Built TauCeti.Algebra.Polynomial.Splits (2.2s)
+✔ [8508/8534] Unpacked TauCeti.FieldTheory.RealClosure.FiniteExtension
+✔ [8520/8534] Unpacked TauCeti.Algebra.Order.Ring.Square
+✔ [8522/8534] Unpacked TauCeti.Algebra.QuadraticAlgebra.Square
+✔ [8524/8581] Unpacked TauCeti.FieldTheory.RealClosure.Galois
+✔ [8535/8581] Unpacked TauCeti.FieldTheory.RealClosure.Sqrt
+✔ [8553/8581] Unpacked TauCeti.Algebra.Polynomial.Eval.Infinity
+✔ [8554/8581] Built TauCeti.Data.Int.Progression (1.7s)
+✔ [8558/8581] Built TauCeti.Algebra.Polynomial.Taylor (2.1s)
+✔ [8560/8581] Built TauCeti.Algebra.Order.Ring.Ordering.Basic (1.4s)
+✔ [8562/8584] Built TauCeti.Algebra.Polynomial.Eval.Degree (1.3s)
+✔ [8564/8586] Built TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary (3.4s)
+✔ [8568/8586] Built TauCeti.Algebra.Order.Ring.Ordering.Extension (1.4s)
+✔ [8570/8587] Unpacked TauCeti.Algebra.Polynomial.Eval.Sign
+✔ [8571/8601] Built TauCeti.Algebra.Order.Ring.Ordering.Semireal (1.0s)
+✔ [8574/8601] Built TauCeti.Algebra.Polynomial.Reverse (3.1s)
+✔ [8578/8602] Built TauCeti.Algebra.QuadraticDiscriminant (5.1s)
+✔ [8580/8602] Built TauCeti.Data.Nat.Factorial.Basic (1.8s)
+✔ [8581/8605] Built TauCeti.Algebra.BigOperators.Finset.Range (4.4s)
+✔ [8584/8606] Built TauCeti.FieldTheory.RealClosure.Complexification (2.4s)
+✔ [8586/8606] Unpacked TauCeti.FieldTheory.RealClosure.AlgebraicClosed
+✔ [8588/8606] Built TauCeti.Data.Nat.Factorial.NatCast (1.2s)
+✔ [8590/8606] Unpacked TauCeti.Algebra.Polynomial.OddDegreeFactor
+✔ [8591/8606] Built TauCeti.FieldTheory.RealClosure.OrderExtension (1.6s)
+✔ [8593/8611] Built TauCeti.Algebra.Polynomial.QuadraticDiscriminant (2.3s)
+✔ [8595/8611] Built TauCeti.FieldTheory.RealClosure.OrderedIntermediateField (2.4s)
+✔ [8599/8612] Built TauCeti.FieldTheory.RealClosure.PolynomialCone (1.3s)
+✔ [8600/8622] Built TauCeti.GroupTheory.Index.Comap (1.2s)
+✔ [8601/8622] Unpacked TauCeti.Algebra.Module.Equiv.Basic
+✔ [8605/8661] Built TauCeti.Algebra.Module.Submodule.Map (1.5s)
+✔ [8607/8661] Unpacked TauCeti.RingTheory.CompositionSeries.Basic
+✔ [8609/8661] Unpacked TauCeti.LinearAlgebra.Trace.Prod
+✔ [8611/8661] Unpacked TauCeti.LinearAlgebra.Trace.Exact
+✔ [8625/8670] Built TauCeti.Algebra.Polynomial.Derivative (2.4s)
+✔ [8627/8670] Unpacked TauCeti.Topology.UniformSpace.Pi
+✔ [8628/8671] Built TauCeti.LinearAlgebra.Span.ScalarTower (608ms)
+✔ [8630/8671] Unpacked TauCeti.Topology.ContinuousOn.JointLimit
+✔ [8635/8671] Built TauCeti.Algebra.Algebra.Subalgebra.Basic (1.1s)
+✔ [8637/8674] Built TauCeti.Algebra.Polynomial.Rolle (1.2s)
+✔ [8640/8701] Built TauCeti.Topology.UniformSpace.UniformConvergence.Comp (826ms)
+✔ [8665/8707] Built TauCeti.Algebra.Polynomial.RealClosed.Quadratic (2.4s)
+✔ [8667/8707] Built TauCeti.LinearAlgebra.Span.Basic (1.7s)
+✔ [8671/8707] Built TauCeti.RingTheory.MvPolynomial.Symmetric.NewtonIdentities (1.4s)
+✔ [8673/8708] Built TauCeti.Algebra.BigOperators.Finset.Fiber.Basic (1.2s)
+✔ [8674/8708] Unpacked TauCeti.Topology.Algebra.Module.Submodule
+✔ [8675/8708] Built TauCeti.FieldTheory.RealClosure.IVT (1.4s)
+✔ [8678/8708] Built TauCeti.Analysis.Asymptotics.Lemmas (1.7s)
+✔ [8679/8708] Built TauCeti.Topology.Bases (854ms)
+✔ [8680/8713] Built TauCeti.Topology.Algebra.Module.Span (1.3s)
+✔ [8683/8713] Built TauCeti.Algebra.Module.Submodule.Quotient.Basic (3.0s)
+✔ [8687/8717] Built TauCeti.FieldTheory.RealClosure.AbstractRolle (1.9s)
+✔ [8692/8717] Unpacked TauCeti.Data.Fin.Parity
+✔ [8694/8734] Built TauCeti.Analysis.InnerProductSpace.Orthonormal.Basic (2.4s)
+✔ [8706/8734] Built TauCeti.LinearAlgebra.Quotient.Subquotient (3.2s)
+✔ [8708/8734] Built TauCeti.LinearAlgebra.BilinearForm.PosSemidef (1.6s)
+✔ [8709/8734] Built TauCeti.Data.Fin.Tuple.Basic (5.9s)
+✔ [8722/8793] Built TauCeti.Data.Matrix.Block (3.9s)
+✔ [8746/8793] Unpacked TauCeti.LinearAlgebra.Prod.Shear
+✔ [8754/8794] Built TauCeti.RingTheory.CompositionSeries.Multiplicity (1.5s)
+✔ [8758/8794] Unpacked TauCeti.LinearAlgebra.Determinant.Prod
+✔ [8760/8794] Built TauCeti.LinearAlgebra.BilinearForm.Isometry.Basic (1.7s)
+✔ [8762/8794] Built TauCeti.LinearAlgebra.QuadraticForm.Basic (2.1s)
+✔ [8765/8794] Built TauCeti.Analysis.Normed.Module.Ball.Rescale.Basic (1.9s)
+✔ [8766/8821] Built TauCeti.Topology.Homotopy.HomotopyEquiv.Basic (1.5s)
+✔ [8794/8845] Built TauCeti.RingTheory.CompositionSeries.AdditiveFunctions (1.3s)
+✔ [8812/8845] Built TauCeti.Data.Rat.NumDenDvd (902ms)
+✔ [8813/8846] Built TauCeti.LinearAlgebra.QuadraticForm.Isometry (1.6s)
+✔ [8816/8846] Built TauCeti.RingTheory.CompositionSeries.Finrank (1.4s)
+✔ [8818/8846] Built TauCeti.LinearAlgebra.BilinearForm.Basic (2.3s)
+✔ [8819/8846] Built TauCeti.Algebra.Order.BigOperators.Group.Multiset (1.3s)
+✔ [8821/8846] Built TauCeti.Algebra.Field.LinearFractional (1.5s)
+✔ [8823/8855] Built TauCeti.LinearAlgebra.Matrix.ToQuadraticForm (1.6s)
+✔ [8825/8855] Built TauCeti.Analysis.Complex.ReImTopology (1.1s)
+✔ [8832/8863] Built TauCeti.Analysis.RCLike.Basic (2.8s)
+✔ [8839/8873] Built TauCeti.FieldTheory.RealClosure.OddExtension (1.1s)
+✔ [8844/8873] Built TauCeti.Topology.PathComponent (884ms)
+✔ [8848/8875] Built TauCeti.LinearAlgebra.QuadraticForm.Even (1.1s)
+✔ [8851/8875] Built TauCeti.Topology.Clopen (686ms)
+✔ [8854/8875] Built TauCeti.Topology.Connected.Basic (2.2s)
+✔ [8855/8888] Built TauCeti.FieldTheory.RealClosure.Basic (2.7s)
+✔ [8858/8888] Built TauCeti.LinearAlgebra.Complex.Module (2.7s)
+✔ [8864/8888] Built TauCeti.LinearAlgebra.QuadraticForm.PosDef (1.0s)
+✔ [8866/8888] Built TauCeti.LinearAlgebra.LinearMap.Range (1.2s)
+✔ [8868/8893] Built TauCeti.Topology.ConnectedComponents (2.1s)
+✔ [8870/8895] Built TauCeti.RingTheory.MvPolynomial.Symmetric.NewtonMaclaurin (2.0s)
+✔ [8872/8895] Built TauCeti.LinearAlgebra.LinearMap.RestrictScalars (2.4s)
+✔ [8878/8930] Built TauCeti.Analysis.Normed.Module.Connected (1.6s)
+✔ [8914/8931] Built TauCeti.LinearAlgebra.Complex.Finrank (1.1s)
+✔ [8916/8931] Built TauCeti.Analysis.SpecialFunctions.Hyperbolic (3.0s)
+✔ [8918/8933] Built TauCeti.Analysis.MeanInequalities (3.3s)
+✔ [8920/8933] Built TauCeti.Analysis.SpecialFunctions.Trigonometric.ExpForm (2.1s)
+✔ [8921/8933] Built TauCeti.Basic.Complex.Basic (616ms)
+✔ [8922/8952] Unpacked TauCeti.Analysis.Normed.Algebra.NoSmallSubgroups
+✔ [8928/8952] Unpacked TauCeti.Topology.Algebra.Group.NoSmallSubgroups
+✔ [8939/8952] Unpacked TauCeti.Algebra.Group.Hom.Lift
+✔ [8941/8952] Built TauCeti.GroupTheory.OrderOfElement.Cauchy (1.4s)
+✔ [8942/9005] Built TauCeti.Algebra.Group.Hom.Instances (1.4s)
+✔ [8956/9005] Unpacked TauCeti.Geometry.Euclidean.Angle.Unoriented.Basic
+✔ [8963/9005] Unpacked TauCeti.Topology.LocallyConnected
+✔ [8964/9005] Unpacked TauCeti.Topology.Homeomorph.CompactQuotient
+✔ [8973/9017] Built TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds (3.7s)
+✔ [8985/9020] Built TauCeti.Analysis.Normed.Lp.PiLp.Basic (3.8s)
+✔ [8987/9021] Built TauCeti.Analysis.Complex.Basic (14s)
+✔ [8989/9021] Unpacked TauCeti.LinearAlgebra.Multilinear.Basis
+✔ [8991/9021] Built TauCeti.GroupTheory.Exponent (949ms)
+✔ [8993/9021] Unpacked TauCeti.Topology.Algebra.Module.Multilinear.ModuleTopology
+✔ [8994/9022] Built TauCeti.Algebra.Module.LinearMap.CompHom (884ms)
+✔ [8996/9022] Built TauCeti.Analysis.Normed.Lp.MeasurableSpace (949ms)
+✔ [8998/9023] Built TauCeti.Data.Matrix.Basic (980ms)
+✔ [9000/9023] Built TauCeti.GroupTheory.SpecificGroups.Cyclic.Range (1.1s)
+✔ [9002/9032] Built TauCeti.Algebra.GroupWithZero.Basic (1.4s)
+✔ [9003/9033] Built TauCeti.LinearAlgebra.Basis.Semilinear (2.5s)
+✔ [9004/9033] Unpacked TauCeti.Algebra.Module.Submodule.LocalGlobal
+✔ [9008/9039] Built TauCeti.Analysis.Complex.SlitPlane (3.9s)
+✔ [9011/9057] Built TauCeti.RingTheory.RootsOfUnity.Basic (2.1s)
+✔ [9014/9057] Built TauCeti.Algebra.Star.Basic (2.1s)
+✔ [9021/9057] Built TauCeti.Algebra.Module.Submodule.Saturation (3.3s)
+✔ [9023/9057] Built TauCeti.Data.Matrix.Mul (2.3s)
+✔ [9025/9057] Built TauCeti.LinearAlgebra.Matrix.Submatrix.Basic (1.8s)
+✔ [9026/9060] Built TauCeti.Analysis.Complex.Circle.Basic (3.3s)
+✔ [9029/9060] Built TauCeti.LinearAlgebra.Matrix.ConjTranspose (2.5s)
+✔ [9030/9063] Built TauCeti.Analysis.InnerProductSpace.PiL2 (10s)
+✔ [9032/9063] Built TauCeti.Algebra.Module.Torsion.Basic (4.4s)
+✔ [9035/9063] Built TauCeti.Topology.JordanCurve.Basic (2.0s)
+✔ [9036/9063] Built TauCeti.Topology.Homotopy.Cube.OpenBox (2.5s)
+✔ [9038/9064] Built TauCeti.LinearAlgebra.Matrix.Congruence (3.1s)
+✔ [9041/9064] Unpacked TauCeti.Topology.ContinuousMap.Sigma
+✔ [9042/9078] Built TauCeti.Analysis.SpecialFunctions.Complex.Arg (6.2s)
+✔ [9044/9078] Built TauCeti.LinearAlgebra.Matrix.Module (2.5s)
+✔ [9046/9078] Unpacked TauCeti.Topology.Homotopy.Homotopic.With
+✔ [9049/9078] Built TauCeti.Topology.Homotopy.GenLoop.Map (1.2s)
+✔ [9051/9078] Unpacked TauCeti.Topology.Homotopy.GenLoop.Homotopic
+✔ [9053/9078] Unpacked TauCeti.Topology.Homotopy.Homotopic.Rel
+✔ [9054/9079] Built TauCeti.Analysis.Complex.Circle.Rotation (1.6s)
+✔ [9056/9079] Built TauCeti.Topology.Homotopy.HomotopyGroup.Collar (2.0s)
+✔ [9057/9079] Built TauCeti.Topology.Homotopy.HomotopyGroup.Map (1.4s)
+✔ [9061/9079] Built TauCeti.LinearAlgebra.Matrix.Adjugate.Basic (1.7s)
+✔ [9063/9079] Built TauCeti.Topology.Homotopy.HomotopyGroup.PathComponent (909ms)
+✔ [9065/9185] Built TauCeti.Topology.Homotopy.HomotopyGroup.Product (1.4s)
+✔ [9155/9185] Unpacked TauCeti.LinearAlgebra.Multilinear.Span
+✔ [9156/9185] Unpacked TauCeti.LinearAlgebra.Alternating.Basic
+✔ [9158/9185] Unpacked TauCeti.LinearAlgebra.Alternating.LinearDependent
+✔ [9160/9185] Unpacked TauCeti.Algebra.Polynomial.Eval.AlgebraMap
+✔ [9163/9185] Built TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse (1.6s)
+✔ [9167/9186] Built TauCeti.Topology.Homotopy.Punctured.StarConvex (2.1s)
+✔ [9169/9189] Built TauCeti.Topology.Homotopy.HomotopyGroup.BasepointChange (1.8s)
+✔ [9171/9189] Built TauCeti.LinearAlgebra.BilinearMap.Multilinear (1.3s)
+✔ [9174/9189] Built TauCeti.LinearAlgebra.Multilinear.Polynomial (1.5s)
+✔ [9178/9243] Built TauCeti.Topology.Homotopy.HomotopyGroup.HomotopyEquiv (1.4s)
+✔ [9228/9243] Built TauCeti.Topology.UnitInterval.OpenSquare (2.5s)
+✔ [9235/9285] Built TauCeti.Algebra.Group.Semiconj (1.2s)
+✔ [9611/9620] Built TauCeti.LinearAlgebra.Determinant.Basic (3.3s)
+✔ [9614/9646] Built TauCeti.Analysis.InnerProductSpace.Symmetric.Basic (1.4s)
+✔ [9615/9646] Unpacked TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Shear
+✔ [9616/9646] Unpacked TauCeti.LinearAlgebra.Prod
+✔ [9618/9646] Unpacked TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Coprod
+✔ [9621/9646] Unpacked TauCeti.Analysis.Normed.Operator.Prod
+✔ [9626/9655] Built TauCeti.Topology.Algebra.Module.FiniteDimension (4.9s)
+✔ [9631/9655] Built TauCeti.Analysis.Normed.Operator.LinearIsometryEquiv.Determinant (1.3s)
+✔ [9632/9655] Built TauCeti.Algebra.Ring.Commute (931ms)
+✔ [9634/9655] Built TauCeti.LinearAlgebra.Eigenspace.KernelChain (1.2s)
+✔ [9636/9655] Built TauCeti.AlgebraicTopology.Disk (5.1s)
+✔ [9637/9664] Unpacked TauCeti.LinearAlgebra.Projection.IdealSMul
+✔ [9639/9664] Unpacked TauCeti.Analysis.Normed.Group.Real
+✔ [9641/9665] Built TauCeti.Analysis.Normed.Module.Dual.Basic (3.5s)
+✔ [9643/9666] Built TauCeti.Algebra.Ring.Idempotent.Basic (1.8s)
+✔ [9645/9666] Unpacked TauCeti.Topology.Closure
+✔ [9646/9678] Built TauCeti.Analysis.Normed.Module.FiniteDimension (3.4s)
+✔ [9647/9687] Built TauCeti.Analysis.InnerProductSpace.Lipschitz (948ms)
+✔ [9650/9687] Built TauCeti.Topology.Sets.KuratowskiLimit (1.0s)
+✔ [9654/9688] Built TauCeti.Algebra.Ring.Idempotent.Units (1.6s)
+✔ [9656/9688] Built TauCeti.Order.Filter.Cofinite.Basic (971ms)
+✔ [9658/9688] Unpacked TauCeti.Analysis.InnerProductSpace.Projection.Dimension
+✔ [9660/9706] Built TauCeti.Topology.Sets.OuterInnerLimit (1.0s)
+✔ [9663/9707] Built TauCeti.Algebra.BigOperators.Intervals (3.4s)
+✔ [9665/9707] Unpacked TauCeti.Data.Set.Prod
+✔ [9673/9707] Built TauCeti.LinearAlgebra.End.Idempotent (1.9s)
+✔ [9674/9712] Built TauCeti.Analysis.InnerProductSpace.QuadraticForm.OpNorm (2.1s)
+✔ [9677/9712] Unpacked TauCeti.Topology.Maps.Proper.Basic
+✔ [9679/9712] Built TauCeti.Topology.MetricSpace.HausdorffDistance (1.2s)
+✔ [9681/9715] Built TauCeti.AlgebraicTopology.Sphere.Zero (1.9s)
+✔ [9682/9722] Built TauCeti.Algebra.BigOperators.Field (2.2s)
+✔ [9684/9723] Built TauCeti.Analysis.Normed.Ring.Basic (2.3s)
+✔ [9687/9723] Built TauCeti.Topology.Algebra.ProperAction.Basic (2.0s)
+✔ [9688/9723] Built TauCeti.Algebra.BigOperators.Finset.WeightedVariance (980ms)
+✔ [9691/9723] Built TauCeti.Analysis.InnerProductSpace.Positive.Basic (3.7s)
+✔ [9693/9723] Built TauCeti.Topology.MetricSpace.Reach (1.5s)
+✔ [9695/9723] Unpacked TauCeti.Analysis.Normed.Group.BallSphere
+✔ [9696/9724] Built TauCeti.Analysis.Normed.Module.RCLike.Real (723ms)
+✔ [9698/9724] Built TauCeti.LinearAlgebra.Dimension.FinrankOne (1.0s)
+✔ [9700/9729] Built TauCeti.Analysis.Normed.Group.WeightedVariance (727ms)
+✔ [9704/9729] Built TauCeti.Analysis.Normed.Module.Ball.Action (1.8s)
+✔ [9709/9744] Unpacked TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.SpecialUnitary
+✔ [9719/9744] Built TauCeti.Analysis.Normed.Module.Ball (2.7s)
+✔ [9722/9757] Built TauCeti.Analysis.InnerProductSpace.CompleteSquare (4.3s)
+✔ [9724/9757] Built TauCeti.LinearAlgebra.Matrix.Determinant.Basic (3.2s)
+✔ [9725/9757] Built TauCeti.LinearAlgebra.Matrix.DetailedBalance (1.7s)
+✔ [9731/9757] Built TauCeti.Analysis.InnerProductSpace.Projection.Basic (4.9s)
+✔ [9733/9763] Built TauCeti.Algebra.Star.PartialIsometry (875ms)
+✔ [9735/9763] Unpacked TauCeti.Algebra.Group.Action.SemiconjBy
+✔ [9737/9763] Built TauCeti.Algebra.BigOperators.Ring.List (1.0s)
+✔ [9739/9772] Built TauCeti.LinearAlgebra.Matrix.Diagonal (1.5s)
+✔ [9741/9772] Built TauCeti.Algebra.Group.Subgroup.Finite (901ms)
+✔ [9743/9775] Built TauCeti.Data.List.ProdOfFn (1.4s)
+✔ [9745/9775] Built TauCeti.Analysis.InnerProductSpace.OrthogonalSpanSingleton (2.2s)
+✔ [9749/9775] Built TauCeti.LinearAlgebra.Matrix.Trace.Basic (1.6s)
+✔ [9751/9777] Built TauCeti.Algebra.Group.Subgroup.Map (2.9s)
+✔ [9753/9777] Unpacked TauCeti.LinearAlgebra.Matrix.Unique
+✔ [9754/9777] Built TauCeti.Analysis.InnerProductSpace.Projection.OrthogonalVector (1.0s)
+✔ [9755/9777] Built TauCeti.Algebra.BigOperators.Group.List (3.2s)
+✔ [9758/9777] Built TauCeti.Algebra.Group.Pi.Lemmas (1.0s)
+✔ [9759/9779] Unpacked TauCeti.Geometry.Sphere.Equator
+✔ [9761/9779] Built TauCeti.Algebra.Group.Subgroup.Pointwise (1.7s)
+✔ [9763/9793] Built TauCeti.Data.Int.SumSquares (1.8s)
+✔ [9765/9793] Built TauCeti.GroupTheory.QuotientGroup.Basic (1.0s)
+✔ [9771/9796] Built TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic (5.7s)
+✔ [9773/9796] Built TauCeti.Algebra.BigOperators.Ring.Finset (1.7s)
+✔ [9775/9796] Built TauCeti.Algebra.BigOperators.Finprod (3.4s)
+✔ [9776/9799] Built TauCeti.Topology.Algebra.Group.ClosedSubgroup (1000ms)
+✔ [9778/9799] Built TauCeti.Algebra.Star.Unitary.Basic (1.3s)
+✔ [9780/9799] Built TauCeti.Algebra.BigOperators.Finset.SumComm (777ms)
+✔ [9782/9799] Built TauCeti.Data.Matrix.DotProduct (2.1s)
+✔ [9784/9799] Built TauCeti.Topology.Algebra.Star.Unitary (759ms)
+✔ [9785/9806] Built TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Block (3.6s)
+✔ [9786/9811] Built TauCeti.Data.Matrix.Basis (1.8s)
+✔ [9787/9811] Unpacked TauCeti.Data.ZMod.MonoidHomEquiv
+✔ [9789/9811] Built TauCeti.Algebra.Group.Torsion (981ms)
+✔ [9792/9811] Built TauCeti.Analysis.InnerProductSpace.Reflection (13s)
+✔ [9794/9811] Built TauCeti.LinearAlgebra.Matrix.DotProduct (2.3s)
+✔ [9796/9811] Built TauCeti.RingTheory.Localization.IntegerMultiple (1.2s)
+✔ [9797/9820] Built TauCeti.Algebra.Group.Subgroup.Centralizer (1.1s)
+✔ [9799/9833] Built TauCeti.GroupTheory.GroupAction.ConjAct (2.3s)
+✔ [9802/9834] Built TauCeti.Geometry.Sphere.LinearIsometry (1.8s)
+✔ [9806/9834] Unpacked TauCeti.RingTheory.Nilpotent.Pi
+✔ [9813/9842] Built TauCeti.Algebra.Ring.Commutator (1.5s)
+✔ [9817/9842] Unpacked TauCeti.Algebra.Group.NormalizerQuotient.Basic
+✔ [9818/9843] Built TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Form (3.1s)
+✔ [9824/9843] Built TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic (3.2s)
+✔ [9826/9846] Built TauCeti.RingTheory.DividedPowers.Associative (1.6s)
+✔ [9829/9846] Built TauCeti.AlgebraicTopology.Sphere.CubeQuotient (3.7s)
+✔ [9831/9847] Built TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Equivalence (1.8s)
+✔ [9835/9848] Built TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Basic (3.4s)
+✔ [9836/9859] Built TauCeti.RingTheory.Nilpotent.Exp.Basic (2.3s)
+✔ [9841/9861] Built TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.Basic (4.1s)
+✔ [9843/9861] Unpacked TauCeti.Algebra.Group.Submonoid.Pointwise
+✔ [9849/9861] Built TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer (2.7s)
+✔ [9850/9868] Built TauCeti.LinearAlgebra.Matrix.Transvection.Basic (2.2s)
+✔ [9853/9868] Unpacked TauCeti.LinearAlgebra.GeneralLinearGroup.Prod
+✔ [9854/9868] Built TauCeti.GroupTheory.Commutator.Basic (2.7s)
+✔ [9856/9868] Unpacked TauCeti.Data.Finset.Sum
+✔ [9859/9883] Built TauCeti.LinearAlgebra.Matrix.Block (2.1s)
+✔ [9863/9883] Built TauCeti.LinearAlgebra.Pi.Sum (1.1s)
+✔ [9870/9890] Built TauCeti.LinearAlgebra.Matrix.Intertwining (1.3s)
+✔ [9873/9890] Unpacked TauCeti.Analysis.InnerProductSpace.Euclidean.Space
+✔ [9876/9890] Built TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection (3.8s)
+✔ [9878/9904] Built TauCeti.AlgebraicTopology.Sphere.Equator (7.0s)
+✔ [9880/9905] Built TauCeti.Analysis.Matrix.DotProduct (1.4s)
+✔ [9887/9907] Built TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Diagonal (2.2s)
+✔ [9889/9907] Built TauCeti.Algebra.Group.Submonoid.Units (743ms)
+✔ [9891/9907] Built TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.Basic (1.9s)
+✔ [9893/9907] Built TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map (3.4s)
+✔ [9895/9910] Built TauCeti.Analysis.Matrix.UnitaryGroup.Basic (2.9s)
+✔ [9898/9928] Built TauCeti.Topology.Algebra.Group.Units (1.6s)
+✔ [9900/9928] Unpacked TauCeti.Algebra.DirectSum.HomogeneousExtend
+✔ [9903/9928] Unpacked TauCeti.LinearAlgebra.BilinearForm.LinearIndependent
+✔ [9909/9928] Unpacked TauCeti.LinearAlgebra.BilinearMap.QuotKer
+✔ [9911/9933] Built TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection (4.7s)
+✔ [9913/9933] Built TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Centralizer (1.5s)
+✔ [9914/9933] Built TauCeti.Algebra.DirectSum.Component (760ms)
+✔ [9916/9937] Built TauCeti.Data.Finsupp.Pi (469ms)
+✔ [9918/9944] Built TauCeti.LinearAlgebra.QuadraticForm.TotallyIsotropic (1.3s)
+✔ [9920/9944] Unpacked TauCeti.LinearAlgebra.ExtendByZero
+✔ [9925/9944] Unpacked TauCeti.Algebra.Module.Equiv.AutCongr
+✔ [9926/9950] Built TauCeti.Logic.Function.Basic (395ms)
+✔ [9929/9954] Built TauCeti.Algebra.Ring.Invertible (893ms)
+✔ [9933/9954] Built TauCeti.LinearAlgebra.SesquilinearForm.Orthogonal (1.0s)
+✔ [9934/9954] Built TauCeti.LinearAlgebra.Basis.Pi (2.2s)
+✔ [9937/9955] Built TauCeti.LinearAlgebra.Matrix.IdealEntries (1.7s)
+✔ [9939/9955] Built TauCeti.LinearAlgebra.Matrix.Alternating.Basic (1.5s)
+✔ [9941/9959] Built TauCeti.Algebra.Ring.Involution (927ms)
+✔ [9943/9959] Unpacked TauCeti.LinearAlgebra.PerfectPairing.Prod
+✔ [9944/9959] Unpacked TauCeti.LinearAlgebra.Dual.Pi
+✔ [9946/9959] Built TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary (5.2s)
+✔ [9948/9959] Built TauCeti.LinearAlgebra.Matrix.IsometryMatrices.Basic (3.0s)
+✔ [9950/9959] Built TauCeti.LinearAlgebra.Matrix.ToLin (4.5s)
+✔ [9951/9963] Built TauCeti.LinearAlgebra.BilinearForm.Orthogonal (5.4s)
+✔ [9953/9968] Built TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup (3.7s)
+✔ [9956/9968] Built TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Block (1.1s)
+✔ [9959/9969] Built TauCeti.LinearAlgebra.BilinearForm.Prod (2.5s)
+✔ [9961/9970] Built TauCeti.LinearAlgebra.QuadraticForm.Radical (4.9s)
+✔ [9963/9989] Unpacked TauCeti.Algebra.GroupAction.AlgHom
+✔ [9982/9993] Built TauCeti.LinearAlgebra.TensorProduct.Tower (4.7s)
+✔ [9986/10018] Built TauCeti.Topology.Algebra.UnitaryGroup (4.5s)
+✔ [9987/10018] Unpacked TauCeti.Algebra.Ring.Subgroup
+✔ [9989/10018] Unpacked TauCeti.RingTheory.Ideal.Span.Pair
+✔ [9998/10021] Built TauCeti.LinearAlgebra.TensorProduct.Basic (5.4s)
+✔ [10000/10038] Built TauCeti.LinearAlgebra.Submodule.Quotient (1.9s)
+✔ [10002/10038] Unpacked TauCeti.Algebra.Colimit.DirectLimit
+✔ [10004/10038] Unpacked TauCeti.RingTheory.TensorProduct.DirectLimit
+✔ [10005/10038] Unpacked TauCeti.RingTheory.IntegralClosure.FilteredColimits
+✔ [10008/10038] Unpacked TauCeti.RingTheory.TensorProduct.IsIntegral
+✔ [10011/10121] Built TauCeti.RingTheory.Regular.Pair (1.6s)
+✔ [10013/10121] Unpacked TauCeti.RingTheory.PruferDomain.Basic
+✔ [10014/10121] Unpacked TauCeti.Algebra.Module.Projective.FiniteSubmodule
+✔ [10022/10121] Unpacked TauCeti.Algebra.Module.LocalizedModule.Lift
+✔ [10025/10121] Unpacked TauCeti.LinearAlgebra.Dimension.Localization
+✔ [10091/10123] Built TauCeti.RingTheory.Ideal.Maps (1.0s)
+✔ [10094/10123] Unpacked TauCeti.Algebra.Group.Submonoid.MulAction
+✔ [10095/10123] Unpacked TauCeti.GroupTheory.Index.Exact
+✔ [10098/10123] Unpacked TauCeti.LinearAlgebra.Pi.Detection
+✔ [10100/10130] Built TauCeti.RingTheory.TensorProduct.MvPolynomial (2.3s)
+✔ [10102/10130] Unpacked TauCeti.Logic.Equiv.Pi
+✔ [10103/10138] Built TauCeti.Algebra.Module.Submodule.Pointwise (2.2s)
+✔ [10105/10138] Unpacked TauCeti.Algebra.Group.Equiv.Pi
+✔ [10107/10138] Unpacked TauCeti.LinearAlgebra.FiniteDimensional.Kernel
+✔ [10108/10139] Built TauCeti.Data.Finset.Pi (1.2s)
+✔ [10111/10142] Built TauCeti.RingTheory.Ideal.Operations (3.7s)
+✔ [10113/10142] Built TauCeti.LinearAlgebra.Submodule.Pi.Coordinate (1.5s)
+✔ [10116/10173] Built TauCeti.LinearAlgebra.Dimension.Pi (1.3s)
+✔ [10141/10179] Built TauCeti.LinearAlgebra.TensorProduct.ScalarExtension (6.5s)
+✔ [10142/10179] Built TauCeti.RingTheory.Ideal.Extended (1.3s)
+✔ [10145/10179] Built TauCeti.Algebra.Group.Pi.Finset (1.3s)
+✔ [10147/10179] Unpacked TauCeti.RingTheory.FractionalIdeal.CoprimeRepresentative
+✔ [10148/10179] Unpacked TauCeti.RingTheory.Ideal.LinearEquiv
+✔ [10150/10179] Unpacked TauCeti.RingTheory.Localization.Submodule
+✔ [10151/10179] Built TauCeti.Order.Chain (1.0s)
+✔ [10154/10180] Built TauCeti.LinearAlgebra.TensorProduct.Submodule.Basic (2.3s)
+✔ [10156/10190] Built TauCeti.RingTheory.Ideal.IsAugmentation (2.5s)
+✔ [10159/10190] Built TauCeti.Order.KrullDimension (1.0s)
+✔ [10160/10190] Built TauCeti.RingTheory.FiniteType.EqualizerIdeal (1.1s)
+✔ [10165/10206] Built TauCeti.LinearAlgebra.LinearIndependent.Extend (1.3s)
+✔ [10167/10206] Built TauCeti.LinearAlgebra.Pi (4.5s)
+✔ [10168/10207] Built TauCeti.LinearAlgebra.TensorProduct.Basis (2.8s)
+✔ [10170/10207] Built TauCeti.LinearAlgebra.LinearMap.Comp (1.5s)
+✔ [10176/10207] Built TauCeti.RingTheory.KrullDimension.Regular (1.2s)
+✔ [10178/10208] Built TauCeti.LinearAlgebra.TensorProduct.Cyclic (635ms)
+✔ [10180/10208] Built TauCeti.RingTheory.TensorProduct.LiftEquiv (1.4s)
+✔ [10182/10208] Built TauCeti.RingTheory.Jacobson.Basic (1.7s)
+✔ [10183/10209] Built TauCeti.LinearAlgebra.Unimodular (2.7s)
+✔ [10184/10218] Built TauCeti.LinearAlgebra.Dual.Lemmas (3.9s)
+✔ [10186/10219] Built TauCeti.RingTheory.PicardGroup.Contraction (2.1s)
+✔ [10189/10221] Built TauCeti.Data.Nat.Carry (1.4s)
+✔ [10190/10221] Unpacked TauCeti.Data.Nat.Periodic.Basic
+✔ [10194/10221] Unpacked TauCeti.Algebra.Module.Projective.Schanuel
+✔ [10195/10221] Built TauCeti.RingTheory.Length (5.6s)
+✔ [10197/10224] Built TauCeti.RingTheory.Ideal.Dual (2.1s)
+✔ [10199/10226] Built TauCeti.Algebra.Group.Pow (1.5s)
+✔ [10201/10227] Built TauCeti.RingTheory.Ideal.Quotient.Semilocal (722ms)
+✔ [10203/10227] Unpacked TauCeti.LinearAlgebra.Quotient.Pi.Basic
+✔ [10205/10227] Built TauCeti.Algebra.Module.SpanRank (1.2s)
+✔ [10206/10227] Built TauCeti.RingTheory.TensorProduct.Maps (4.8s)
+✔ [10207/10227] Unpacked TauCeti.RingTheory.Ideal.IsPrincipal
+✔ [10209/10230] Built TauCeti.RingTheory.PicardGroup.Submodule (1.2s)
+✔ [10211/10230] Built TauCeti.RingTheory.LocalRing.Basic (1.1s)
+✔ [10212/10245] Built TauCeti.RingTheory.FractionalIdeal.LinearEquiv (1.5s)
+✔ [10222/10245] Built TauCeti.RingTheory.LocalRing.Residue (986ms)
+✔ [10230/10248] Built TauCeti.RingTheory.FractionalIdeal.Operations (1.6s)
+✔ [10232/10248] Built TauCeti.LinearAlgebra.Pi.Map (2.5s)
+✔ [10234/10249] Unpacked TauCeti.RingTheory.FractionalIdeal.Basic
+✔ [10236/10249] Built TauCeti.LinearAlgebra.Span.Pi (813ms)
+✔ [10238/10249] Unpacked TauCeti.RingTheory.FractionalIdeal.Inverse
+✔ [10239/10258] Built TauCeti.Algebra.Prime.Basic (549ms)
+✔ [10240/10258] Unpacked TauCeti.RingTheory.Localization.Annihilator
+✔ [10245/10282] Built TauCeti.RingTheory.Jacobson.MulOpposite (1.6s)
+✔ [10253/10283] Built TauCeti.RingTheory.FractionalIdeal.Projective (1.6s)
+✔ [10257/10284] Built TauCeti.RingTheory.Support.Basic (1.3s)
+✔ [10259/10284] Unpacked TauCeti.RingTheory.Valuation.ValuationRing.Localization
+✔ [10261/10285] Built TauCeti.RingTheory.TensorProduct.Quotient (4.9s)
+✔ [10263/10285] Built TauCeti.RingTheory.FractionalIdeal.FiniteProjective (1.2s)
+✔ [10265/10285] Unpacked TauCeti.LinearAlgebra.Dimension.Basis
+✔ [10266/10292] Built TauCeti.RingTheory.LocalRing.Module (2.3s)
+✔ [10268/10292] Unpacked TauCeti.Data.DFinsupp.ExtendDomain
+✔ [10269/10292] Unpacked TauCeti.LinearAlgebra.Submodule.Independent
+✔ [10272/10292] Unpacked TauCeti.Algebra.Group.Even
+✔ [10273/10296] Built TauCeti.RingTheory.Localization.Ideal (1.8s)
+✔ [10275/10296] Built TauCeti.LinearAlgebra.BilinearForm.Restrict (1.7s)
+✔ [10276/10296] Unpacked TauCeti.Algebra.DirectSum.Internal
+✔ [10278/10296] Built TauCeti.LinearAlgebra.BilinearForm.Dual.Basis (1.6s)
+✔ [10280/10297] Built TauCeti.LinearAlgebra.BilinearMap.Sum (1.4s)
+✔ [10281/10311] Built TauCeti.RingTheory.PruferDomain.Localization (1.4s)
+✔ [10283/10311] Unpacked TauCeti.LinearAlgebra.Pi.Blocks
+✔ [10284/10311] Unpacked TauCeti.Algebra.Exact.Pi
+✔ [10291/10311] Built TauCeti.LinearAlgebra.SesquilinearForm.Basic (1.6s)
+✔ [10292/10320] Built TauCeti.RingTheory.PruferDomain.Flat (1.7s)
+✔ [10296/10320] Built TauCeti.RingTheory.TensorProduct.IsBaseChange (5.2s)
+✔ [10298/10329] Built TauCeti.LinearAlgebra.Matrix.Symmetric (2.7s)
+✔ [10302/10330] Built TauCeti.LinearAlgebra.PerfectPairing.Basis (2.1s)
+✔ [10306/10330] Built TauCeti.RingTheory.PruferDomain.Projective (1.3s)
+✔ [10308/10330] Unpacked TauCeti.Algebra.CharP.Two
+✔ [10309/10337] Built TauCeti.LinearAlgebra.TensorProduct.Pi.Basic (2.8s)
+✔ [10311/10337] Built TauCeti.LinearAlgebra.Matrix.Gram.Basic (1.7s)
+✔ [10313/10337] Built TauCeti.LinearAlgebra.TensorProduct.Separation (1.6s)
+✔ [10319/10358] Built TauCeti.LinearAlgebra.SesquilinearForm.Separating (1.0s)
+✔ [10324/10358] Unpacked TauCeti.Algebra.LinearRecurrence.OrderTwo
+✔ [10326/10358] Unpacked TauCeti.Algebra.LinearRecurrence.Monotone
+✔ [10327/10366] Built TauCeti.LinearAlgebra.BilinearForm.TensorProduct (2.3s)
+✔ [10330/10366] Unpacked TauCeti.RingTheory.Polynomial.Chebyshev.Growth
+✔ [10334/10370] Built TauCeti.LinearAlgebra.SymplecticGroup (3.4s)
+✔ [10337/10370] Built TauCeti.RingTheory.Polynomial.Chebyshev.Divisibility (2.0s)
+✔ [10341/10374] Built TauCeti.Algebra.LinearRecurrence.Alternating (1.1s)
+✔ [10343/10379] Built TauCeti.LinearAlgebra.Matrix.BilinearForm (4.6s)
+✔ [10345/10387] Built TauCeti.QuantumGroups.QuantumInteger.Chebyshev (911ms)
+✔ [10347/10391] Built TauCeti.Algebra.Algebra.Hom (2.4s)
+✔ [10349/10391] Unpacked TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Basic
+✔ [10354/10391] Built TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec (1.0s)
+✔ [10355/10394] Built TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis (2.6s)
+✔ [10357/10394] Built TauCeti.QuantumGroups.QuantumInteger.TwoColored (934ms)
+✔ [10360/10394] Unpacked TauCeti.Topology.Homotopy.LinearIsometryEquiv
+✔ [10362/10394] Built TauCeti.LinearAlgebra.BilinearForm.BaseChange (6.5s)
+✔ [10364/10394] Unpacked TauCeti.Topology.Algebra.SeparationQuotient.Basic
+✔ [10366/10394] Built TauCeti.Algebra.Polynomial.Laurent.Basic (2.0s)
+✔ [10368/10412] Unpacked TauCeti.Analysis.Normed.Operator.LinearIsometry
+✔ [10369/10412] Unpacked TauCeti.LinearAlgebra.Complex.Realification
+✔ [10371/10412] Unpacked TauCeti.LinearAlgebra.Complex.Realification.Index
+✔ [10372/10412] Unpacked TauCeti.Analysis.Complex.Euclidean.Space
+✔ [10382/10419] Built TauCeti.LinearAlgebra.Reflection (3.1s)
+✔ [10386/10426] Built TauCeti.LinearAlgebra.Complex.Determinant (2.9s)
+✔ [10388/10426] Built TauCeti.LinearAlgebra.Complex.Conjugation (3.2s)
+✔ [10390/10426] Unpacked TauCeti.Topology.Algebra.Module.Equiv.Pi
+✔ [10392/10426] Built TauCeti.LinearAlgebra.BilinearForm.Isometry (3.0s)
+✔ [10394/10426] Built TauCeti.Topology.Algebra.Module.Equiv.Fin (2.3s)
+✔ [10396/10427] Built TauCeti.LinearAlgebra.Matrix.Realify (3.0s)
+✔ [10398/10464] Built TauCeti.Analysis.Complex.Euclidean.Matrix (1.3s)
+✔ [10400/10464] Unpacked TauCeti.LinearAlgebra.Dimension.CardEqFinrank
+✔ [10410/10464] Unpacked TauCeti.Algebra.GroupWithZero.Action.Basic
+✔ [10414/10465] Built TauCeti.LinearAlgebra.Complex.Complexification (4.6s)
+✔ [10416/10465] Unpacked TauCeti.Analysis.Normed.Module.Complexification
+✔ [10422/10465] Built TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic (2.5s)
+✔ [10426/10465] Built TauCeti.LinearAlgebra.Ray (1.9s)
+✔ [10427/10465] Unpacked TauCeti.LinearAlgebra.Alternating.ConsCons
+✔ [10428/10465] Built TauCeti.Analysis.InnerProductSpace.OrthogonalLast (1.8s)
+✔ [10429/10525] Built TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.QuadraticForm (1.8s)
+✔ [10431/10525] Built TauCeti.Analysis.Matrix.EuclideanLin (14s)
+✔ [10433/10525] Built TauCeti.Analysis.Complex.CoordinateRealification (2.6s)
+✔ [10437/10525] Unpacked TauCeti.AlgebraicTopology.SimplicialObject.Homotopy
+✔ [10439/10525] Unpacked TauCeti.AlgebraicTopology.SimplicialObject.ChainHomotopy
+✔ [10488/10619] Built TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Restrict (1.3s)
+✔ [10565/10619] Unpacked TauCeti.CategoryTheory.Subfunctor.Pullback
+✔ [10567/10619] Unpacked TauCeti.CategoryTheory.Monoidal.Closed.Cartesian
+✔ [10568/10619] Unpacked TauCeti.CategoryTheory.Monoidal.Closed.Curry
+✔ [10571/10619] Unpacked TauCeti.CategoryTheory.Monoidal.Closed.InternalCurrying
+✔ [10572/10630] Built TauCeti.AlgebraicTopology.SimplicialSet.Vertex (886ms)
+✔ [10574/10630] Unpacked TauCeti.CategoryTheory.Monoidal.Closed.Unit
+✔ [10583/10631] Built TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection (2.3s)
+✔ [10585/10631] Built TauCeti.LinearAlgebra.Orientation.Basic (2.3s)
+✔ [10587/10631] Built TauCeti.AlgebraicTopology.SimplicialSet.CompStruct (1.3s)
+✔ [10588/10631] Built TauCeti.AlgebraicTopology.SimplicialSet.Homotopy.OfEdge (520ms)
+✔ [10589/10634] Built TauCeti.AlgebraicTopology.SimplicialSet.Op (4.7s)
+✔ [10593/10634] Unpacked TauCeti.Algebra.Category.ModuleCat.Products
+✔ [10594/10634] Built TauCeti.LinearAlgebra.QuadraticForm.CartanDieudonne.Basic (2.5s)
+✔ [10598/10637] Built TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Reflection (2.6s)
+✔ [10600/10638] Built TauCeti.LinearAlgebra.Orientation.Basis (2.5s)
+✔ [10604/10638] Built TauCeti.LinearAlgebra.QuadraticForm.CartanDieudonne.SpecialOrthogonal (1.3s)
+✔ [10606/10639] Built TauCeti.AlgebraicTopology.SimplicialSet.Horn (1.8s)
+✔ [10609/10639] Built TauCeti.Algebra.Category.ModuleCat.Monoidal.Unit (1.2s)
+✔ [10610/10644] Built TauCeti.AlgebraicTopology.Singular.Additivity (3.4s)
+✔ [10615/10645] Built TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.LeftRight.Basic (1.5s)
+✔ [10618/10645] Built TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Generation (2.5s)
+✔ [10620/10646] Built TauCeti.Algebra.Module.LocalizedModule.Map (986ms)
+✔ [10621/10647] Built TauCeti.LinearAlgebra.Orientation.Prod (4.5s)
+✔ [10624/10661] Built TauCeti.Algebra.Category.Grp.FilteredColimits (988ms)
+✔ [10626/10661] Unpacked TauCeti.LinearAlgebra.DirectSum.Filtration
+✔ [10628/10667] Built TauCeti.Algebra.DirectSum.Module (1.1s)
+✔ [10633/10672] Built TauCeti.Topology.Algebra.OrthogonalGroup (2.6s)
+✔ [10635/10672] Unpacked TauCeti.LinearAlgebra.FreeModule.Filtration
+✔ [10636/10672] Built TauCeti.CategoryTheory.Limits.Preserves.NatTrans (720ms)
+✔ [10645/10672] Built TauCeti.LinearAlgebra.Complex.Orientation (2.4s)
+✔ [10647/10672] Built TauCeti.AlgebraicTopology.SimplicialSet.Fiber (4.2s)
+✔ [10649/10672] Built TauCeti.AlgebraicTopology.SimplicialSet.Homology.MapCoefficients (1.2s)
+✔ [10650/10672] Built TauCeti.Algebra.Category.ModuleCat.Colimits (1.9s)
+✔ [10653/10672] Built TauCeti.AlgebraicTopology.Singular.Coefficients.MapCoefficients (2.1s)
+✔ [10654/10681] Built TauCeti.Analysis.InnerProductSpace.Euclidean.Complex (3.2s)
+✔ [10656/10681] Built TauCeti.AlgebraicTopology.SimplicialSet.InternalHom.Basic (2.8s)
+✔ [10660/10687] Built TauCeti.Algebra.Category.ModuleCat.FilteredColimits (1.4s)
+✔ [10666/10688] Built TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates (2.2s)
+✔ [10674/10689] Built TauCeti.Algebra.Category.ModuleCat.ULift (1.4s)
+✔ [10676/10689] Built TauCeti.AlgebraicTopology.Disk.LinearIsometry (7.3s)
+✔ [10679/10691] Built TauCeti.RingTheory.Finiteness.Basic (810ms)
+✔ [10680/10691] Built TauCeti.Algebra.Category.ModuleCat.Basic (1.4s)
+✔ [10681/10696] Built TauCeti.AlgebraicTopology.SimplicialSet.Homotopy.Basic (3.0s)
+✔ [10683/10696] Built TauCeti.CategoryTheory.ObjectProperty.Retract (721ms)
+✔ [10684/10738] Built TauCeti.AlgebraicTopology.Singular.Homotopy.Basic (991ms)
+✔ [10686/10738] Built TauCeti.CategoryTheory.ObjectProperty.FullSubcategory (1.2s)
+✔ [10695/10738] Unpacked TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
+✔ [10696/10738] Unpacked TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
+✔ [10704/10738] Unpacked TauCeti.Algebra.Homology.ShortComplex.Biproduct
+✔ [10712/10738] Unpacked TauCeti.CategoryTheory.Monoidal.Limits
+✔ [10716/10738] Built TauCeti.Analysis.InnerProductSpace.LinearIsometry (3.1s)
+✔ [10717/10738] Built TauCeti.AlgebraicTopology.SimplicialSet.Homology.HomotopyInvariance (1.2s)
+✔ [10719/10754] Built TauCeti.CategoryTheory.Exact.KernelCokernelPair (1.2s)
+✔ [10721/10754] Built TauCeti.AlgebraicTopology.Singular.Empty (1.4s)
+✔ [10729/10759] Built TauCeti.AlgebraicTopology.SimplicialSet.Homology.Pairing (1.4s)
+✔ [10731/10759] Unpacked TauCeti.LinearAlgebra.LinearIndependent.SpanEq
+✔ [10733/10759] Unpacked TauCeti.Analysis.InnerProductSpace.BasisSpan
+✔ [10737/10766] Built TauCeti.Algebra.Category.FGModuleCat.Basic (2.2s)
+✔ [10739/10766] Unpacked TauCeti.Analysis.Normed.Module.Ball.Radial.Extension
+✔ [10740/10766] Unpacked TauCeti.Data.Set.InjOnUnion
+✔ [10741/10766] Unpacked TauCeti.Order.Interval.Set.ProjIcc
+✔ [10745/10766] Built TauCeti.CategoryTheory.ObjectProperty.Kernels (915ms)
+✔ [10748/10797] Built TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance (1.8s)
+✔ [10765/10797] Unpacked TauCeti.Topology.UnitInterval.PathConnected
+✔ [10768/10798] Built TauCeti.Topology.ContinuousMap.Glue.ClosedEmbeddings (1.0s)
+✔ [10770/10799] Built TauCeti.Analysis.InnerProductSpace.Orthonormal.Extension (1.6s)
+✔ [10772/10799] Unpacked TauCeti.Geometry.Manifold.IsManifold.Interior.Boundary
+✔ [10774/10799] Built TauCeti.Topology.MetricSpace.Antilipschitz.Basic (1.5s)
+✔ [10775/10816] Built TauCeti.Topology.Connected.PathConnected (1.3s)
+✔ [10778/10816] Unpacked TauCeti.Geometry.Manifold.IsManifold.Interior.Connected
+✔ [10786/10821] Built TauCeti.Algebra.Category.ModuleCat.RestrictScalars (2.7s)
+✔ [10791/10822] Built TauCeti.Algebra.Ring.Idempotent.Pair (1.1s)
+✔ [10793/10822] Unpacked TauCeti.Topology.Maps.Strict.Module
+✔ [10794/10822] Unpacked TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Restrict
+✔ [10796/10822] Built TauCeti.Geometry.Manifold.IsManifold.Interior.Chart (1.3s)
+✔ [10798/10822] Built TauCeti.Topology.Algebra.Module.Equiv.SMul (1.3s)
+✔ [10799/10825] Built TauCeti.Topology.Algebra.Module.ContinuousLinearMap.IdempotentRange (1.2s)
+✔ [10802/10825] Built TauCeti.AlgebraicTopology.Singular.Coefficients.RestrictScalars (2.9s)
+✔ [10803/10825] Built TauCeti.Topology.Algebra.Module.ContinuousLinearMap.LeftInverse (2.5s)
+✔ [10805/10826] Built TauCeti.Topology.Algebra.Module.ContinuousLinearMap.GeneralizedInverse (1.6s)
+✔ [10806/10828] Built TauCeti.Algebra.Module.Basic (1.9s)
+✔ [10809/10846] Built TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible (2.6s)
+✔ [10812/10846] Unpacked TauCeti.Combinatorics.Additive.ImageCard
+✔ [10817/10846] Built TauCeti.Analysis.InnerProductSpace.Hemisphere (7.5s)
+✔ [10820/10847] Built TauCeti.Data.ENNReal.NatCastDiv (1.1s)
+✔ [10822/10857] Built TauCeti.Analysis.Normed.Module.Seminorm.Basic (1.7s)
+✔ [10829/10863] Unpacked TauCeti.Topology.Algebra.Module.ContinuousLinearMap.ProjKerAlong
+✔ [10831/10863] Built TauCeti.Analysis.Normed.Module.Basic (3.2s)
+✔ [10832/10865] Built TauCeti.Topology.MetricSpace.CoveringNumbers (1.6s)
+✔ [10835/10865] Unpacked TauCeti.Analysis.Normed.Operator.LinearIsometryEquiv.Prod
+✔ [10836/10865] Built TauCeti.Topology.Algebra.Module.Complement (1.0s)
+✔ [10838/10876] Built TauCeti.Analysis.Normed.Group.Cover (817ms)
+✔ [10842/10876] Built TauCeti.Topology.Algebra.Module.ContinuousLinearMap.FiniteDimensional (1.0s)
+✔ [10844/10877] Built TauCeti.Analysis.Calculus.FDeriv.Basic (1.0s)
+✔ [10846/10877] Built TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic (1.0s)
+✔ [10848/10877] Built TauCeti.Analysis.Normed.Module.Seminorm.Net (1.5s)
+✔ [10850/10882] Built TauCeti.AlgebraicTopology.Singular.Coefficients.ULift (6.4s)
+✔ [10852/10882] Built TauCeti.Analysis.Normed.Operator.ApproximateInverse (1.4s)
+✔ [10854/10887] Built TauCeti.Geometry.Manifold.ContMDiff.Subtype (1.5s)
+✔ [10855/10887] Unpacked TauCeti.Geometry.Manifold.ContMDiff.Defs
+✔ [10857/10887] Unpacked TauCeti.Geometry.Manifold.ContMDiff.Prod
+✔ [10858/10887] Built TauCeti.Topology.SeparatedMap (1.3s)
+✔ [10861/10887] Built TauCeti.AlgebraicTopology.Singular.BettiNumber (2.1s)
+✔ [10863/10890] Built TauCeti.Analysis.Calculus.FDeriv.Comp (3.1s)
+✔ [10867/10890] Built TauCeti.Topology.IsLocalHomeomorph.Basic (1.1s)
+✔ [10868/10890] Built TauCeti.Geometry.Manifold.Diffeomorph.OpenSubset (1.5s)
+✔ [10869/10891] Built TauCeti.Analysis.Normed.Operator.Basic (4.8s)
+✔ [10873/10897] Built TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions (2.8s)
+✔ [10917/10949] Unpacked TauCeti.Topology.PartitionOfUnity.Basic
+✔ [10920/10949] Unpacked TauCeti.Geometry.Manifold.PartitionOfUnity.Basic
+✔ [10922/10949] Unpacked TauCeti.Geometry.Manifold.Algebra.SmoothFunctions
+✔ [10923/10949] Unpacked TauCeti.Geometry.Manifold.BumpFunction
+✔ [10929/10953] Built TauCeti.Analysis.Normed.Module.ContinuousInverse (1.0s)
+✔ [10932/10957] Built TauCeti.Geometry.Manifold.PartitionOfUnity.Compact (2.8s)
+✔ [10938/10961] Built TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective (3.8s)
+✔ [10942/10962] Built TauCeti.AlgebraicTopology.Singular.Sphere (9.2s)
+✔ [10945/10968] Built TauCeti.Analysis.Calculus.FDeriv.Prod (9.3s)
+✔ [10947/10968] Built TauCeti.Topology.OpenPartialHomeomorph.Continuity (949ms)
+✔ [10949/10968] Unpacked TauCeti.Geometry.Manifold.ExtChartAt.PartialHomeomorph
+✔ [10950/10968] Unpacked TauCeti.Topology.ContinuousOn.PuncturedNhds
+✔ [10953/10976] Built TauCeti.Geometry.Manifold.ExtChartAt.LocallyCompact (836ms)
+✔ [10955/10976] Unpacked TauCeti.Geometry.Manifold.ExtChartAt.ExtendCoordChange
+✔ [10957/10977] Built TauCeti.Geometry.Manifold.ChartedSpace (830ms)
+✔ [10959/10983] Built TauCeti.Analysis.Calculus.ContinuousLinearMapInverse (7.3s)
+✔ [10962/10983] Built TauCeti.AlgebraicTopology.Singular.CubeComplement (1.5s)
+✔ [10965/10983] Unpacked TauCeti.Geometry.Manifold.VectorBundle.MaximalAtlas
+✔ [10969/10991] Built TauCeti.Geometry.Manifold.MFDeriv.Basic (1.9s)
+✔ [10971/10991] Unpacked TauCeti.Geometry.Manifold.VectorBundle.FrameTrivialization
+✔ [10975/11000] Built TauCeti.Analysis.Calculus.InverseFunctionTheorem (2.4s)
+✔ [10976/11000] Unpacked TauCeti.Topology.Discrete
+✔ [10978/11000] Unpacked TauCeti.Algebra.Ring.Submonoid
+✔ [10979/11001] Built TauCeti.RingTheory.Ideal.Quotient.Defs (1.3s)
+✔ [10982/11010] Built TauCeti.Geometry.Manifold.ExtChartAt (3.5s)
+✔ [10984/11010] Built TauCeti.Topology.Algebra.TopologicallyNilpotent.Basic (1.3s)
+✔ [10985/11015] Built TauCeti.Topology.Algebra.Module.Bounded (1.4s)
+✔ [10988/11015] Unpacked TauCeti.RingTheory.Subsemiring.SpanSingleton
+✔ [10989/11015] Unpacked TauCeti.Topology.Algebra.Group.FirstCountable
+✔ [10995/11015] Built TauCeti.AlgebraicTopology.Singular.JordanBrouwer (3.5s)
+✔ [10998/11029] Built TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic (1.6s)
+✔ [11011/11039] Built TauCeti.RingTheory.Huber.Bounded (1.5s)
+✔ [11014/11039] Unpacked TauCeti.Algebra.Group.BackwardDiff
+✔ [11016/11042] Built TauCeti.Combinatorics.Enumerative.Lah (1.6s)
+✔ [11018/11042] Unpacked TauCeti.Algebra.Polynomial.Sequence
+✔ [11023/11042] Built TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred (3.3s)
+✔ [11025/11046] Built TauCeti.Algebra.Order.Ring.IsPowMul (814ms)
+✔ [11027/11046] Built TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain (3.8s)
+✔ [11029/11055] Built TauCeti.RingTheory.Huber.PowerBounded (3.0s)
+✔ [11031/11055] Built TauCeti.Algebra.Polynomial.Eval.Nonarchimedean (2.2s)
+✔ [11032/11055] Built TauCeti.Algebra.Order.Archimedean.Basic (2.9s)
+✔ [11037/11055] Built TauCeti.RingTheory.Polynomial.Pochhammer (3.0s)
+✔ [11038/11055] Built TauCeti.Topology.MetricSpace.Ultra.Basic (796ms)
+✔ [11039/11060] Built TauCeti.Geometry.Manifold.MFDeriv.NormedSpace (4.0s)
+✔ [11042/11060] Built TauCeti.Analysis.Normed.Group.Ultra (1.2s)
+✔ [11044/11060] Built TauCeti.Geometry.Manifold.Boundary.Invariance (1.5s)
+✔ [11072/11118] Built TauCeti.Analysis.Normed.Field.Basic (1.5s)
+✔ [11074/11118] Unpacked TauCeti.Topology.MetricSpace.Ultra.Completion
+✔ [11078/11118] Unpacked TauCeti.RingTheory.Valuation.AbsoluteValue
+✔ [11089/11118] Unpacked TauCeti.Analysis.Normed.Monoid.MulUnit
+✔ [11095/11122] Built TauCeti.Algebra.Group.ForwardDiff.Basic (2.2s)
+✔ [11097/11122] Unpacked TauCeti.Topology.Algebra.ZeroSequenceOfUnits
+✔ [11098/11122] Built TauCeti.RingTheory.Huber.Basic (2.0s)
+✔ [11101/11128] Built TauCeti.Analysis.AbsoluteValue.Rpow (2.0s)
+✔ [11103/11128] Built TauCeti.RingTheory.Valuation.Integers (1.7s)
+✔ [11104/11128] Built TauCeti.Analysis.Normed.Group.CompatibleNorm (961ms)
+✔ [11107/11130] Built TauCeti.RingTheory.Huber.ZeroSequenceOfUnits (1.1s)
+✔ [11108/11130] Unpacked TauCeti.Analysis.SpecialFunctions.Log.TwoAdd
+✔ [11110/11136] Built TauCeti.RingTheory.Huber.RingOfDefinition (2.2s)
+✔ [11116/11143] Built TauCeti.Analysis.Normed.Ring.Ultra (3.6s)
+✔ [11117/11143] Built TauCeti.Analysis.AbsoluteValue.Nonarchimedean (2.1s)
+✔ [11125/11143] Unpacked TauCeti.Algebra.GroupWithZero.Units.Finite
+✔ [11128/11144] Built TauCeti.Analysis.SpecialFunctions.Log.Base (2.0s)
+✔ [11130/11156] Built TauCeti.RingTheory.Huber.Uniform (1.2s)
+✔ [11143/11156] Built TauCeti.Analysis.Normed.Ring.MulUnit (1.1s)
+✔ [11145/11156] Built TauCeti.RingTheory.LocalRing.ResidueField.Quotient (1.1s)
+✔ [11147/11160] Built TauCeti.Analysis.Normed.Group.Rounding (1.4s)
+✔ [11148/11160] Built TauCeti.Analysis.SpecialFunctions.Exp.RpowMul (1.0s)
+✔ [11150/11192] Built TauCeti.Analysis.SpecialFunctions.Exp.Shift (1.3s)
+✔ [11153/11192] Built TauCeti.Analysis.Normed.Ring.UnitBall (1.6s)
+✔ [11155/11192] Built TauCeti.Algebra.Order.BigOperators.GroupWithZero.Finset (986ms)
+✔ [11167/11192] Built TauCeti.Algebra.Order.Floor.Semiring (1.1s)
+✔ [11169/11192] Built TauCeti.Analysis.Normed.Unbundled.RingSeminorm (2.1s)
+✔ [11171/11223] Built TauCeti.Algebra.Order.BigOperators.Fin (1.6s)
+✔ [11172/11223] Built TauCeti.Analysis.SpecialFunctions.Pow.Scaling (1.7s)
+✔ [11177/11223] Unpacked TauCeti.Topology.Algebra.IsUniformGroup.Submodule
+✔ [11178/11223] Built TauCeti.Topology.Algebra.Valued.NormedValued (1.9s)
+✔ [11181/11224] Built TauCeti.Topology.Algebra.Group.Pointwise (1.2s)
+✔ [11183/11224] Unpacked TauCeti.Topology.VectorBundle.Smul
+✔ [11186/11224] Built TauCeti.Topology.Baire.Lemmas (1.4s)
+✔ [11187/11224] Built TauCeti.Algebra.Order.Floor.Semifield (2.4s)
+✔ [11190/11224] Built TauCeti.Topology.FiberBundle.Trivialization (1.2s)
+✔ [11191/11224] Built TauCeti.Topology.Algebra.OpenMapping.Basic (950ms)
+✔ [11194/11246] Built TauCeti.Topology.Algebra.OpenMapping.Sequence (932ms)
+✔ [11196/11246] Built TauCeti.Topology.Algebra.Group.Baire (1.6s)
+✔ [11210/11246] Unpacked TauCeti.Geometry.Manifold.ExtChartAt.ExtendTrans
+✔ [11212/11259] Built TauCeti.RingTheory.Huber.Normed (2.3s)
+✔ [11214/11259] Built TauCeti.Topology.Algebra.OpenMapping.Complete (1.1s)
+✔ [11220/11267] Unpacked TauCeti.Topology.Maps.LocalSections
+✔ [11223/11267] Built TauCeti.Geometry.Manifold.MFDeriv.Chart.Comp (1.7s)
+✔ [11226/11267] Unpacked TauCeti.Topology.PartialHomeomorph.Basic
+✔ [11230/11274] Built TauCeti.Topology.OpenPartialHomeomorph.Constructions (1.0s)
+✔ [11232/11280] Built TauCeti.Analysis.SpecialFunctions.Pow.Bounds (3.3s)
+✔ [11236/11281] Built TauCeti.Topology.Algebra.OpenMapping.Henkel (1.2s)
+✔ [11240/11281] Unpacked TauCeti.Geometry.Manifold.Diffeomorph.NormedSpace
+✔ [11242/11291] Built TauCeti.Topology.OpenPartialHomeomorph.Basic (583ms)
+✔ [11247/11291] Unpacked TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+✔ [11250/11294] Built TauCeti.Logic.Equiv.PartialEquiv (591ms)
+✔ [11252/11294] Built TauCeti.Geometry.Manifold.ContMDiff.Atlas (2.0s)
+✔ [11253/11294] Built TauCeti.Topology.Algebra.OpenMapping.FSpace (1.0s)
+✔ [11256/11295] Built TauCeti.Geometry.Manifold.IsManifold.Basic (1.4s)
+✔ [11260/11295] Built TauCeti.Topology.OpenPartialHomeomorph.Composition (820ms)
+✔ [11263/11300] Built TauCeti.Geometry.Manifold.Diffeomorph.Basic (2.6s)
+✔ [11265/11305] Built TauCeti.Geometry.Manifold.MFDeriv.IsInvertible (2.3s)
+✔ [11268/11305] Unpacked TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Prod
+✔ [11271/11305] Built TauCeti.Analysis.SpecialFunctions.Exp.Bounds (5.4s)
+✔ [11273/11305] Built TauCeti.Geometry.Manifold.Submersion.Basic (3.1s)
+✔ [11275/11305] Built TauCeti.Geometry.Manifold.LocalDiffeomorph.Recenter (1.4s)
+✔ [11276/11305] Built TauCeti.Topology.Homeomorph.SetCongr (532ms)
+✔ [11277/11310] Built TauCeti.Topology.OpenPartialHomeomorph.Box (842ms)
+✔ [11280/11310] Built TauCeti.Analysis.Calculus.TangentCone.Basic (1.1s)
+✔ [11281/11313] Built TauCeti.Analysis.SpecialFunctions.Exp.BinomialApproximation (1.3s)
+✔ [11283/11313] Unpacked TauCeti.LinearAlgebra.Determinant.LinearIndependent
+✔ [11284/11314] Built TauCeti.Geometry.Manifold.VectorBundle.Submersion (1.0s)
+✔ [11287/11315] Built TauCeti.Topology.Algebra.Module.Alternating.TopDegree (2.2s)
+✔ [11289/11315] Unpacked TauCeti.Topology.Instances.Matrix.Trace
+✔ [11290/11315] Built TauCeti.Geometry.Manifold.LocallyFlat.Basic (3.1s)
+✔ [11292/11318] Built TauCeti.LinearAlgebra.Trace.Basic (2.2s)
+✔ [11294/11318] Unpacked TauCeti.GroupTheory.QuotientGroup.Map
+✔ [11295/11325] Built TauCeti.Analysis.Normed.Module.Alternating.TopDegree (2.1s)
+✔ [11296/11325] Built TauCeti.GroupTheory.QuotientGroup.KerEquiv (1.5s)
+✔ [11297/11325] Unpacked TauCeti.Topology.Algebra.Group.OpenNormalSubgroup
+✔ [11298/11334] Built TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics (3.9s)
+✔ [11300/11334] Built TauCeti.Topology.Algebra.Module.Trace (1.3s)
+✔ [11304/11334] Built TauCeti.Algebra.Group.Subgroup.MulOpposite (655ms)
+✔ [11306/11335] Built TauCeti.Topology.Algebra.Group.Quotient.RightRel (1.2s)
+✔ [11308/11335] Built TauCeti.Topology.Algebra.GroupAction.Minimal (676ms)
+✔ [11309/11340] Built TauCeti.Algebra.Group.Subgroup.Ker (1.5s)
+✔ [11312/11340] Built TauCeti.Analysis.Normed.Unbundled.SmoothingSeminorm (1.2s)
+✔ [11314/11340] Built TauCeti.Topology.LocallyConstant.Basic (588ms)
+✔ [11315/11362] Built TauCeti.Topology.Algebra.Group.OpenQuotient (702ms)
+✔ [11323/11362] Unpacked TauCeti.Topology.ContinuousMap.LocallyConstant
+✔ [11327/11364] Built TauCeti.Data.Finset.Update (769ms)
+✔ [11330/11364] Built TauCeti.Topology.Constructions.Pi (1.2s)
+✔ [11333/11367] Built TauCeti.Topology.Algebra.IsOpenUnits (1.5s)
+✔ [11335/11368] Built TauCeti.Analysis.Normed.Ring.PseudoUniformizer (2.1s)
+✔ [11337/11369] Built TauCeti.Data.Matrix.ColumnRowPartitioned (796ms)
+✔ [11338/11369] Built TauCeti.GroupTheory.Coset.Basic (3.3s)
+✔ [11340/11369] Built TauCeti.Topology.LocallyConstant.Compact (853ms)
+✔ [11342/11383] Built TauCeti.LinearAlgebra.Matrix.Kronecker.Basic (1.9s)
+✔ [11344/11383] Built TauCeti.LinearAlgebra.Matrix.Charpoly.FinTwo (1.7s)
+✔ [11345/11390] Built TauCeti.LinearAlgebra.Matrix.Trace.Partial (1.9s)
+✔ [11351/11390] Built TauCeti.Analysis.Normed.Operator.Banach (2.3s)
+✔ [11353/11390] Built TauCeti.LinearAlgebra.Matrix.TensorProduct (1.5s)
+✔ [11360/11395] Built TauCeti.Topology.Algebra.Group.Quotient.Basic (2.1s)
+✔ [11361/11395] Built TauCeti.Topology.Algebra.Group.LocallyConstant (1.7s)
+✔ [11364/11395] Unpacked TauCeti.Analysis.Polynomial.RealRoots.Quadratic
+✔ [11366/11395] Unpacked TauCeti.Analysis.Polynomial.RealRoots.Product
+✔ [11367/11396] Built TauCeti.LinearAlgebra.Matrix.Adjugate.FinTwo (1.7s)
+✔ [11369/11396] Built TauCeti.Data.Multiset.Filter (1.1s)
+✔ [11370/11396] Built TauCeti.Data.SignType.Basic (1.7s)
+✔ [11371/11396] Built TauCeti.Topology.Algebra.Group.OpenSubgroup.Basic (1.6s)
+✔ [11373/11408] Built TauCeti.RingTheory.Polynomial.RootEnumeration (2.4s)
+✔ [11374/11408] Unpacked TauCeti.LinearAlgebra.Charpoly.Trace
+✔ [11376/11409] Unpacked TauCeti.Algebra.Divisibility.Hom
+✔ [11378/11414] Built TauCeti.Topology.Algebra.Group.Connected (2.8s)
+✔ [11382/11422] Built TauCeti.LinearAlgebra.Matrix.Trace.FinTwo (4.1s)
+✔ [11384/11422] Unpacked TauCeti.LinearAlgebra.Matrix.Determinant.Involution
+✔ [11389/11423] Built TauCeti.Topology.VectorBundle.Trivialization (5.7s)
+✔ [11392/11423] Unpacked TauCeti.LinearAlgebra.Charpoly.FinrankTwo
+✔ [11393/11423] Built TauCeti.Algebra.Polynomial.AlgebraMap (1.3s)
+✔ [11397/11423] Built TauCeti.LinearAlgebra.End.Aeval (2.1s)
+✔ [11399/11432] Built TauCeti.Analysis.Normed.Ring.Units (2.6s)
+✔ [11400/11432] Built TauCeti.Topology.Instances.Matrix (2.5s)
+✔ [11407/11432] Built TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation (2.2s)
+✔ [11409/11433] Built TauCeti.LinearAlgebra.Charpoly.Inverse (1.6s)
+✔ [11411/11433] Built TauCeti.Analysis.Matrix.Normed (2.6s)
+✔ [11413/11439] Built TauCeti.Algebra.Polynomial.RingDivision (1.4s)
+✔ [11415/11439] Unpacked TauCeti.LinearAlgebra.Matrix.Determinant.Pencil
+✔ [11417/11439] Built TauCeti.Geometry.Manifold.VectorBundle.LocalFrame (3.2s)
+✔ [11418/11439] Unpacked TauCeti.Algebra.Order.Antidiag.Finsupp.Multiples
+✔ [11419/11460] Built TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic (3.4s)
+✔ [11423/11460] Unpacked TauCeti.Data.Multiset.Rel
+✔ [11424/11460] Built TauCeti.RingTheory.MvPowerSeries.Inverse (2.0s)
+✔ [11430/11460] Built TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut (2.8s)
+✔ [11431/11460] Built TauCeti.RingTheory.Polynomial.Resultant.Basic (2.5s)
+✔ [11432/11460] Built TauCeti.Analysis.Calculus.FDeriv.Det.Basic (2.8s)
+✔ [11435/11460] Built TauCeti.Geometry.Manifold.MFDeriv.Chart.Slice (2.4s)
+✔ [11439/11460] Built TauCeti.RingTheory.Polynomial.Vieta (2.3s)
+✔ [11440/11472] Built TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv (2.8s)
+✔ [11442/11472] Built TauCeti.LinearAlgebra.Matrix.Polynomial.Basic (2.0s)
+✔ [11444/11490] Built TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse (3.1s)
+✔ [11446/11490] Unpacked TauCeti.Topology.Algebra.Module.ContinuousLinearMap.RealAlgebra
+✔ [11458/11496] Built TauCeti.RingTheory.Polynomial.Roots (2.8s)
+✔ [11460/11496] Unpacked TauCeti.Geometry.Manifold.ContMDiff.Groupoid
+✔ [11463/11497] Built TauCeti.LinearAlgebra.Matrix.Charpoly.Resultant (1.6s)
+✔ [11465/11498] Built TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pairing (2.3s)
+✔ [11468/11502] Built TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic (8.6s)
+✔ [11470/11502] Built TauCeti.LinearAlgebra.Matrix.Charpoly.Roots (1.3s)
+✔ [11472/11502] Built TauCeti.Analysis.InnerProductSpace.Projection.Gap.Basic (3.0s)
+✔ [11476/11502] Built TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset (2.5s)
+✔ [11478/11503] Built TauCeti.LinearAlgebra.Matrix.Charpoly.DetSign (3.4s)
+✔ [11480/11503] Built TauCeti.Analysis.InnerProductSpace.Complexification (5.2s)
+✔ [11483/11505] Built TauCeti.Algebra.Order.Ring.Abs (3.7s)
+✔ [11485/11505] Built TauCeti.Topology.Algebra.Module.Determinant (4.2s)
+✔ [11487/11506] Built TauCeti.Analysis.InnerProductSpace.QuadraticForm.Bounds (4.2s)
+✔ [11489/11506] Built TauCeti.Analysis.Normed.Operator.Bilinear (9.8s)
+✔ [11491/11506] Built TauCeti.Analysis.SpecialFunctions.Pow.NNReal (3.3s)
+✔ [11492/11506] Built TauCeti.Analysis.Calculus.ContDiff.Cutoff (2.5s)
+✔ [11493/11511] Built TauCeti.Topology.Algebra.InfiniteSum.Basic (1.9s)
+✔ [11497/11535] Built TauCeti.Data.Int.Interval (1.0s)
+✔ [11498/11535] Unpacked TauCeti.Order.Filter.AtTopBot.Parity
+✔ [11499/11535] Unpacked TauCeti.Topology.Algebra.InfiniteSum.Constructions
+✔ [11509/11540] Built TauCeti.Data.ZMod.FinEquiv (1.2s)
+✔ [11510/11540] Built TauCeti.Topology.Algebra.InfiniteSum.Ring (1.2s)
+✔ [11514/11540] Unpacked TauCeti.Analysis.Calculus.IteratedFDeriv.Bilinear.Basic
+✔ [11515/11540] Built TauCeti.Analysis.Calculus.FDeriv.Equiv (3.2s)
+✔ [11517/11540] Unpacked TauCeti.Analysis.Normed.Group.CompactSupport
+✔ [11518/11541] Built TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds (1.0s)
+✔ [11519/11545] Built TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear (2.8s)
+✔ [11521/11545] Built TauCeti.Topology.Algebra.InfiniteSum.NatInt (3.3s)
+✔ [11523/11546] Built TauCeti.Analysis.Calculus.TangentCone.Chart (1.5s)
+✔ [11525/11546] Unpacked TauCeti.Topology.UniformSpace.HeineCantor
+✔ [11527/11546] Built TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap (6.4s)
+✔ [11528/11566] Built TauCeti.Analysis.Normed.Group.Basic (1.3s)
+✔ [11531/11566] Built TauCeti.Topology.Compactness.Normed (2.3s)
+✔ [11541/11586] Built TauCeti.Analysis.Calculus.IteratedFDeriv.Prod (4.2s)
+✔ [11547/11588] Built TauCeti.Topology.Algebra.InfiniteSum.Real (5.0s)
+✔ [11550/11589] Built TauCeti.Data.Nat.Choose.Basic (2.5s)
+✔ [11553/11589] Built TauCeti.Geometry.Manifold.MFDeriv.ModelChart (5.2s)
+✔ [11556/11594] Built TauCeti.Topology.Algebra.Module.Spaces.ContinuousLinearMap (2.2s)
+✔ [11558/11595] Built TauCeti.Data.Nat.Choose.Sum (2.0s)
+✔ [11562/11596] Built TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Basic (3.6s)
+✔ [11566/11601] Built TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic (4.3s)
+✔ [11572/11625] Built TauCeti.Data.Nat.Choose.Bounds (1.9s)
+✔ [11590/11630] Built TauCeti.Analysis.SpecificLimits.DyadicSum (5.2s)
+✔ [11594/11630] Unpacked TauCeti.Topology.Semicontinuity.Basic
+✔ [11597/11630] Built TauCeti.Topology.Algebra.Module.DualContinuity (636ms)
+✔ [11598/11630] Built TauCeti.Analysis.Calculus.FDeriv.Pi.Basic (1.7s)
+✔ [11601/11630] Built TauCeti.Analysis.Calculus.Lojasiewicz.Comparison (1.4s)
+✔ [11603/11636] Built TauCeti.Geometry.Manifold.Boundary.Interior (1.9s)
+✔ [11607/11636] Unpacked TauCeti.LinearAlgebra.Submodule.Prod.Basic
+✔ [11608/11647] Built TauCeti.Data.Finset.Max (1.1s)
+✔ [11610/11647] Built TauCeti.Analysis.Matrix.PosDef (2.6s)
+✔ [11611/11648] Built TauCeti.Topology.MetricSpace.Holder (3.8s)
+✔ [11613/11648] Built TauCeti.Topology.Algebra.Module.ModuleTopology (2.9s)
+✔ [11617/11649] Built TauCeti.Algebra.Order.BigOperators.Ring.Finset (2.3s)
+✔ [11619/11658] Built TauCeti.LinearAlgebra.BilinearForm.Ideals (1.6s)
+✔ [11623/11677] Built TauCeti.LinearAlgebra.QuadraticForm.Prod (5.7s)
+✔ [11644/11677] Unpacked TauCeti.Analysis.SpecialFunctions.Pochhammer
+✔ [11645/11698] Built TauCeti.Topology.Algebra.Module.BilinearForm (5.9s)
+✔ [11647/11698] Unpacked TauCeti.Algebra.Module.Submodule.Lattice
+✔ [11651/11698] Unpacked TauCeti.Topology.Algebra.Star.RealModule
+✔ [11653/11701] Built TauCeti.Algebra.Ring.Hom (941ms)
+✔ [11655/11701] Built TauCeti.Analysis.Calculus.IteratedFDeriv.Basic (7.1s)
+✔ [11659/11701] Built TauCeti.LinearAlgebra.BilinearForm.Diagonalization (7.0s)
+✔ [11661/11704] Built TauCeti.RingTheory.Binomial (2.3s)
+✔ [11663/11704] Built TauCeti.Analysis.Complex.NormSq (2.3s)
+✔ [11667/11769] Built TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Basic (3.7s)
+✔ [11729/11769] Unpacked TauCeti.Algebra.Lie.Subalgebra.Automorphism
+✔ [11732/11769] Built TauCeti.Analysis.Complex.Sector.Bounds (4.1s)
+✔ [11734/11769] Built TauCeti.Analysis.Calculus.ContDiff.Bounds (6.4s)
+✔ [11736/11769] Built TauCeti.LinearAlgebra.QuadraticForm.Signature (5.2s)
+✔ [11738/11770] Built TauCeti.LinearAlgebra.End.Basic (1.4s)
+✔ [11739/11797] Built TauCeti.Algebra.Lie.Basic (3.3s)
+✔ [11755/11797] Unpacked TauCeti.Algebra.Module.Submodule.Invariant
+✔ [11756/11797] Unpacked TauCeti.Algebra.Module.Submodule.Ker
+✔ [11757/11817] Built TauCeti.Analysis.Calculus.IteratedFDeriv.Reciprocal (2.8s)
+✔ [11758/11817] Built TauCeti.LinearAlgebra.Matrix.Signature (1.7s)
+✔ [11760/11817] Unpacked TauCeti.Algebra.BigOperators.ModEq
+✔ [11769/11817] Unpacked TauCeti.LinearAlgebra.Submodule.Compl
+✔ [11771/11817] Built TauCeti.Analysis.SpecialFunctions.Exp.Deriv (2.4s)
+✔ [11773/11822] Built TauCeti.Algebra.BigOperators.Finset.Periodic (1.6s)
+✔ [11775/11827] Built TauCeti.Algebra.Lie.Perfect (877ms)
+✔ [11777/11827] Unpacked TauCeti.LinearAlgebra.Matrix.StdBasis
+✔ [11779/11827] Unpacked TauCeti.LinearAlgebra.Matrix.Trace.LinearMap
+✔ [11780/11828] Built TauCeti.Analysis.Matrix.Hermitian.Signature.Basic (2.1s)
+✔ [11783/11830] Built TauCeti.Analysis.SpecialFunctions.Log.Deriv (1.9s)
+✔ [11785/11830] Unpacked TauCeti.Algebra.Lie.Weights.Span
+✔ [11786/11830] Built TauCeti.Algebra.Ring.GeomSum (1.6s)
+✔ [11788/11830] Unpacked TauCeti.LinearAlgebra.Charpoly.Dual
+✔ [11789/11833] Built TauCeti.Algebra.Lie.Weights.Central (1.7s)
+✔ [11791/11839] Built TauCeti.RingTheory.Idempotents.RootOfOne (843ms)
+✔ [11793/11839] Built TauCeti.LinearAlgebra.Matrix.SkewAdjoint (1.5s)
+✔ [11794/11852] Built TauCeti.Analysis.Calculus.Deriv.Second (2.1s)
+✔ [11796/11852] Unpacked TauCeti.LinearAlgebra.Matrix.Charpoly.Neg
+✔ [11798/11856] Built TauCeti.Algebra.Lie.Schur (1.5s)
+✔ [11799/11856] Built TauCeti.LinearAlgebra.Eigenspace.Smul (1.4s)
+✔ [11805/11856] Built TauCeti.LinearAlgebra.Dimension.Submodule (2.8s)
+✔ [11806/11859] Built TauCeti.Analysis.Calculus.Deriv.Mobius (1.2s)
+✔ [11808/11859] Built TauCeti.LinearAlgebra.End.OrderTwoThree (1.7s)
+✔ [11814/11859] Built TauCeti.LinearAlgebra.Eigenspace.Anticommute (1.5s)
+✔ [11815/11859] Built TauCeti.Algebra.Lie.Quotient (2.5s)
+✔ [11816/11859] Unpacked TauCeti.Data.SignType.Finite
+✔ [11819/11860] Built TauCeti.Algebra.Lie.Dual (3.2s)
+✔ [11822/11860] Built TauCeti.Algebra.Lie.Solvable.Basic (2.9s)
+✔ [11823/11860] Built TauCeti.LinearAlgebra.Trace.Idempotent (4.9s)
+✔ [11824/11860] Built TauCeti.Analysis.SpecialFunctions.Pow.Complex (6.4s)
+✔ [11828/11861] Unpacked TauCeti.Data.SignType.Cardinality
+✔ [11829/11861] Built TauCeti.LinearAlgebra.QuadraticForm.Representation (3.3s)
+✔ [11830/11871] Built TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair (3.2s)
+✔ [11836/11875] Built TauCeti.LinearAlgebra.Trace.Nilpotent (2.1s)
+✔ [11838/11875] Built TauCeti.Analysis.SpecialFunctions.Pow.Sector (1.9s)
+✔ [11840/11875] Built TauCeti.LinearAlgebra.QuadraticForm.Diagonal.SquareClass (1.2s)
+✔ [11842/11875] Built TauCeti.Algebra.Lie.InvariantForm.Basic (2.4s)
+✔ [11844/11883] Built TauCeti.Analysis.Calculus.SecondDerivative (13s)
+✔ [11846/11883] Built TauCeti.Algebra.Lie.TraceForm (818ms)
+✔ [11849/11883] Built TauCeti.Algebra.Lie.Killing.Basic (1.6s)
+✔ [11852/11884] Built TauCeti.Analysis.Analytic.Binomial (2.5s)
+✔ [11855/11885] Built TauCeti.Algebra.Lie.Killing.Perfect (1.6s)
+✔ [11857/11885] Built TauCeti.LinearAlgebra.QuadraticForm.Binary.Basic (3.6s)
+✔ [11860/11885] Unpacked TauCeti.Algebra.Polynomial.Homogenize.Evaluation
+✔ [11862/11885] Unpacked TauCeti.Algebra.GroupWithZero.Fin.Tuple
+✔ [11863/11886] Built TauCeti.RingTheory.MvPolynomial.Homogeneous.Anisotropic (1.8s)
+✔ [11865/11886] Built TauCeti.Algebra.Lie.Killing.DualBasis (1.6s)
+✔ [11867/11886] Unpacked TauCeti.LinearAlgebra.QuadraticForm.MvPolynomial
+✔ [11869/11896] Built TauCeti.Analysis.Normed.Algebra.SquareRoot (1.0s)
+✔ [11871/11897] Built TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Basic (2.7s)
+✔ [11876/11897] Built TauCeti.Analysis.Calculus.Bilinear (6.3s)
+✔ [11878/11898] Built TauCeti.Algebra.Lie.SkewAdjoint (1.9s)
+✔ [11885/11899] Built TauCeti.LinearAlgebra.QuadraticForm.Witt.Cancellation (1.8s)
+✔ [11886/11899] Built TauCeti.LinearAlgebra.QuadraticForm.Hyperbolic (2.4s)
+✔ [11887/11903] Built TauCeti.Analysis.Calculus.FDeriv.QuadraticMap (1.9s)
+✔ [11894/11912] Built TauCeti.Analysis.Matrix.Hermitian.Signature.Continuity (4.6s)
+✔ [11898/11912] Built TauCeti.LinearAlgebra.QuadraticForm.Standard (1.4s)
+✔ [11901/11924] Built TauCeti.Analysis.Calculus.Morse.Basic (2.0s)
+✔ [11902/11924] Unpacked TauCeti.RingTheory.Polynomial.Cyclotomic.RootEvaluation
+✔ [11906/11924] Unpacked TauCeti.Data.Finsupp.Order
+✔ [11910/11944] Built TauCeti.LinearAlgebra.QuadraticForm.Witt.Decomposition (1.8s)
+✔ [11911/11944] Built TauCeti.Algebra.Polynomial.IterateComp (708ms)
+✔ [11927/11945] Unpacked TauCeti.Data.Nat.ModEq
+✔ [11929/11945] Unpacked TauCeti.Data.Finsupp.Pointwise
+✔ [11932/11946] Built TauCeti.Algebra.Group.Action.Pow (1.5s)
+✔ [11934/11946] Built TauCeti.Data.Finsupp.DivMod (1.5s)
+✔ [11936/11946] Built TauCeti.Algebra.MvPolynomial.Eval (2.2s)
+✔ [11937/11949] Unpacked TauCeti.Data.Finsupp.Choose
+✔ [11938/11964] Built TauCeti.Algebra.MvPolynomial.Monomial (2.1s)
+✔ [11946/11964] Built TauCeti.Data.Finsupp.Weight (3.5s)
+✔ [11948/11967] Built TauCeti.Algebra.MvPolynomial.Expand.Basic (1.1s)
+✔ [11951/11968] Built TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots (2.1s)
+✔ [11955/11968] Built TauCeti.Data.Finsupp.Interval (892ms)
+✔ [11958/11986] Built TauCeti.Algebra.Order.Antidiag.Finsupp.Equiv (769ms)
+✔ [11959/11986] Built TauCeti.Algebra.Order.AbsoluteValue.Basic (1.3s)
+✔ [11964/12002] Built TauCeti.Algebra.Module.NatInt (701ms)
+✔ [11966/12002] Unpacked TauCeti.Algebra.MvPolynomial.Division
+✔ [11967/12004] Built TauCeti.Algebra.Module.GradedModule.HomogeneousGenerators (1.2s)
+✔ [11973/12004] Built TauCeti.RingTheory.RootsOfUnity.Orthogonality (1.7s)
+✔ [11976/12012] Built TauCeti.Order.Fin.Tuple (928ms)
+✔ [11978/12012] Built TauCeti.Algebra.MvPolynomial.Units (1.2s)
+✔ [11981/12015] Built TauCeti.Algebra.MvPolynomial.HasseDeriv.Basic (2.3s)
+✔ [11985/12015] Built TauCeti.RingTheory.Nullstellensatz (2.7s)
+✔ [11986/12018] Built TauCeti.Data.Finsupp.Fin (2.3s)
+✔ [11991/12019] Built TauCeti.Algebra.Module.GradedModule.Internal (4.2s)
+✔ [11997/12026] Built TauCeti.Algebra.MvPolynomial.Rename (1.5s)
+✔ [12005/12027] Built TauCeti.Algebra.MvPolynomial.PDeriv (3.6s)
+✔ [12007/12027] Unpacked TauCeti.RingTheory.IntegralClosure.GoingDown
+✔ [12008/12043] Built TauCeti.Algebra.MvPolynomial.Degrees (1.7s)
+✔ [12011/12043] Unpacked TauCeti.Algebra.Module.Submodule.Subtractive
+✔ [12014/12043] Built TauCeti.Algebra.Module.GradedModule.Trivial (1.0s)
+✔ [12016/12043] Unpacked TauCeti.RingTheory.KrullDimension.Basic
+✔ [12017/12051] Built TauCeti.RingTheory.Ideal.MinimalPrime.Localization (677ms)
+✔ [12018/12051] Built TauCeti.RingTheory.Congruence.Hom (587ms)
+✔ [12021/12051] Unpacked TauCeti.Data.ENat.Monoid
+✔ [12023/12056] Built TauCeti.RingTheory.MvPolynomial.Rescale (1.2s)
+✔ [12025/12056] Built TauCeti.Topology.Sober (736ms)
+✔ [12027/12056] Built TauCeti.RingTheory.Congruence.Ideal (1.3s)
+✔ [12029/12061] Built TauCeti.Algebra.Module.GradedModule.Coarsen (1.0s)
+✔ [12031/12063] Built TauCeti.Topology.KrullDimension.Basic (1.2s)
+✔ [12033/12063] Built TauCeti.Order.Interval.Set.OrdConnected (1.3s)
+✔ [12038/12074] Built TauCeti.RingTheory.Congruence.Subtractive (772ms)
+✔ [12047/12074] Built TauCeti.Topology.KrullDimension.Local (665ms)
+✔ [12048/12074] Built TauCeti.Topology.PureDimension (684ms)
+✔ [12051/12090] Built TauCeti.RingTheory.GradedAlgebra.Basic (1.3s)
+✔ [12060/12090] Built TauCeti.Order.Catenary (1.3s)
+✔ [12061/12114] Built TauCeti.RingTheory.Congruence.Ring (874ms)
+✔ [12066/12114] Built TauCeti.RingTheory.Ideal.MinimalPrime.Finite (865ms)
+✔ [12071/12114] Built TauCeti.Topology.KrullDimension.Irreducible (769ms)
+✔ [12081/12114] Built TauCeti.RingTheory.Ideal.LiesOver (1.1s)
+✔ [12082/12114] Built TauCeti.RingTheory.Catenary (1.1s)
+✔ [12086/12120] Built TauCeti.Algebra.Algebra.Subalgebra.Lattice (1.3s)
+✔ [12091/12128] Built TauCeti.Topology.KrullDimension.ClosedCover (1.3s)
+✔ [12093/12130] Built TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous (2.5s)
+✔ [12094/12130] Unpacked TauCeti.Data.Fin.VecNotation
+✔ [12097/12130] Built TauCeti.RingTheory.Ideal.Quotient.Operations (1.8s)
+✔ [12099/12130] Built TauCeti.LinearAlgebra.SesquilinearForm.Isotropic.Family (1.2s)
+✔ [12101/12130] Built TauCeti.LinearAlgebra.LinearIndependent.Fin (1.1s)
+✔ [12103/12130] Built TauCeti.FieldTheory.Galois.Basic (1.3s)
+✔ [12104/12138] Built TauCeti.LinearAlgebra.Dimension.IsQuadraticExtension (1.0s)
+✔ [12108/12138] Unpacked TauCeti.Data.Nat.Factorization.Basic
+✔ [12110/12140] Built TauCeti.RingTheory.MvPolynomial.Initial.Weight (1.1s)
+✔ [12113/12141] Built TauCeti.RingTheory.Ideal.Height (1.1s)
+✔ [12115/12141] Built TauCeti.LinearAlgebra.BilinearForm.Lagrangian.Basis (1.2s)
+✔ [12117/12141] Built TauCeti.RingTheory.Norm.NonZeroDivisors (919ms)
+✔ [12118/12147] Built TauCeti.Algebra.Group.PowMonoidHom (1.0s)
+✔ [12119/12147] Built TauCeti.RingTheory.NormTrace.Evaluation (694ms)
+✔ [12120/12147] Built TauCeti.RingTheory.TensorProduct.Finite (878ms)
+✔ [12121/12153] Built TauCeti.RingTheory.TensorProduct.Free (1.9s)
+✔ [12125/12179] Built TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic (3.1s)
+✔ [12127/12179] Unpacked TauCeti.RingTheory.NormTrace.Prod
+✔ [12131/12180] Built TauCeti.RingTheory.KrullDimension.Quotient (2.3s)
+✔ [12133/12180] Unpacked TauCeti.LinearAlgebra.Matrix.Commute
+✔ [12144/12180] Built TauCeti.LinearAlgebra.Trace.RestrictScalars (1.2s)
+✔ [12145/12181] Built TauCeti.LinearAlgebra.QuadraticForm.CharTwo (3.9s)
+✔ [12148/12181] Unpacked TauCeti.LinearAlgebra.Matrix.RationalCanonicalFormFinTwo
+✔ [12150/12181] Built TauCeti.RingTheory.KrullDimension.Integral (1.2s)
+✔ [12152/12183] Built TauCeti.RingTheory.MvPolynomial.Dehomogenization (1.5s)
+✔ [12155/12231] Built TauCeti.Geometry.Manifold.Morse.Basic (1.8s)
+✔ [12194/12237] Built TauCeti.LinearAlgebra.QuadraticForm.Witt.Nonsingular (2.5s)
+✔ [12195/12237] Built TauCeti.RingTheory.NormTrace.BaseChange (2.8s)
+✔ [12200/12237] Built TauCeti.RingTheory.KrullDimension.FiniteType (2.6s)
+✔ [12202/12238] Built TauCeti.RingTheory.Norm.Units (1.6s)
+✔ [12204/12238] Built TauCeti.RingTheory.PowerSeries.Trunc (2.0s)
+✔ [12206/12242] Built TauCeti.Analysis.Calculus.Deriv.Slope (1.8s)
+✔ [12208/12243] Built TauCeti.Analysis.Calculus.ContDiff.Differentiable (1.7s)
+✔ [12210/12243] Built TauCeti.RingTheory.MvPolynomial.CommonZero (1.4s)
+✔ [12212/12244] Built TauCeti.Geometry.Manifold.ModelWithCorners.LinearEquiv (1.8s)
+✔ [12214/12244] Built TauCeti.Analysis.Asymptotics.TruncatedPowerSeries (1.7s)
+✔ [12216/12244] Built TauCeti.RingTheory.Norm.Quadratic (2.1s)
+✔ [12218/12246] Built TauCeti.Analysis.Calculus.Deriv.Basic (891ms)
+✔ [12219/12251] Built TauCeti.FieldTheory.IsCi.Basic (946ms)
+✔ [12221/12251] Built TauCeti.Geometry.Manifold.LocalDiffeomorph.Sum (972ms)
+✔ [12222/12251] Built TauCeti.FieldTheory.IsCi.Finite (775ms)
+✔ [12223/12252] Built TauCeti.LinearAlgebra.QuadraticForm.Complex (1.1s)
+✔ [12226/12262] Built TauCeti.Topology.VectorBundle.Coordinates (2.9s)
+✔ [12228/12262] Built TauCeti.Analysis.Calculus.Taylor.Basic (2.4s)
+✔ [12230/12262] Built TauCeti.Geometry.Manifold.VectorBundle.Tangent.Dual (1.2s)
+✔ [12234/12262] Built TauCeti.Topology.Maps.Proper.LocallyCompact (879ms)
+✔ [12235/12263] Built TauCeti.LinearAlgebra.QuadraticForm.FiniteField (1.9s)
+✔ [12237/12263] Built TauCeti.Analysis.Normed.Operator.Surjective (2.4s)
+✔ [12240/12267] Built TauCeti.Topology.Order.OrderClosed (1.0s)
+✔ [12242/12267] Built TauCeti.LinearAlgebra.QuadraticForm.UInvariant (1.8s)
+✔ [12244/12267] Built TauCeti.Geometry.Manifold.RegularValue (2.7s)
+✔ [12246/12267] Built TauCeti.Analysis.Normed.Operator.CompactFamily (1.7s)
+✔ [12248/12268] Built TauCeti.LinearAlgebra.QuadraticForm.Real (3.1s)
+✔ [12250/12280] Built TauCeti.Analysis.Calculus.ApproximatesLinearOn.Basic (4.2s)
+✔ [12252/12280] Unpacked TauCeti.Geometry.Manifold.ContMDiffMap.WeakWhitney.Basic
+✔ [12253/12280] Unpacked TauCeti.Geometry.Manifold.ContMDiffMap.Basic
+✔ [12256/12286] Built TauCeti.Geometry.Manifold.RegularValue.Rank (1.7s)
+✔ [12258/12286] Built TauCeti.Topology.Compactness.SigmaCompact (851ms)
+✔ [12260/12286] Built TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Jet (2.1s)
+✔ [12261/12288] Built TauCeti.Geometry.Manifold.RegularValue.Open (1.2s)
+✔ [12264/12288] Unpacked TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Topology
+✔ [12266/12288] Unpacked TauCeti.Geometry.Manifold.ExtChartAt.Comp
+✔ [12267/12290] Unpacked TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Seminorm
+✔ [12269/12290] Unpacked TauCeti.Geometry.Manifold.ContMDiffMap.Chart.WithSeminorms
+✔ [12270/12290] Built TauCeti.Topology.LocallyFinite.Basic (1.1s)
+✔ [12272/12290] Built TauCeti.Geometry.Manifold.MFDeriv.Chart.CoordChange (1.2s)
+✔ [12275/12305] Built TauCeti.Analysis.Calculus.Morse.Index (4.3s)
+✔ [12277/12305] Built TauCeti.Geometry.Manifold.ContMDiffMap.Chart.CoordinateChange (1.3s)
+✔ [12278/12315] Built TauCeti.Analysis.Calculus.Taylor.Integral (9.7s)
+✔ [12281/12315] Built TauCeti.Geometry.Manifold.MFDeriv.Constancy (1.1s)
+✔ [12282/12315] Unpacked TauCeti.Geometry.Manifold.ExtChartAt.Prod
+✔ [12288/12315] Built TauCeti.Geometry.Manifold.IsManifold.Prod (987ms)
+✔ [12290/12315] Built TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Evaluation (1.6s)
+✔ [12291/12315] Built TauCeti.Analysis.Calculus.Morse.Persistence (2.7s)
+✔ [12294/12319] Built TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Strong (3.7s)
+✔ [12295/12319] Built TauCeti.Geometry.Manifold.ContMDiffMap.Chart.ManifoldFamily (2.1s)
+✔ [12298/12319] Unpacked TauCeti.Analysis.Calculus.FormalMultilinearSeries
+✔ [12299/12319] Unpacked TauCeti.Analysis.Calculus.FDeriv.Submodule
+✔ [12300/12319] Built TauCeti.Analysis.Calculus.DerivativeTest (2.0s)
+✔ [12302/12319] Unpacked TauCeti.Topology.Order.ExtendIoo
+✔ [12303/12319] Built TauCeti.Geometry.Manifold.Morse.Index (1.8s)
+✔ [12305/12326] Built TauCeti.Analysis.Calculus.IteratedDeriv.Within (2.3s)
+✔ [12308/12326] Unpacked TauCeti.Analysis.Calculus.ContDiff.DifferentialEquation
+✔ [12309/12332] Built TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Differential (2.7s)
+✔ [12313/12334] Built TauCeti.Geometry.Manifold.MFDeriv.Prod (4.7s)
+✔ [12315/12334] Built TauCeti.Algebra.Order.Group.Lattice (610ms)
+✔ [12318/12338] Built TauCeti.Analysis.Calculus.PeriodicDeriv (2.0s)
+✔ [12320/12338] Unpacked TauCeti.MeasureTheory.Function.Lp.LinearIsometry
+✔ [12321/12347] Built TauCeti.Geometry.Manifold.Morse.CriticalPoints (3.3s)
+✔ [12327/12348] Built TauCeti.Analysis.Normed.Order.OrderUnit (2.9s)
+✔ [12329/12348] Unpacked TauCeti.Topology.MetricSpace.MetricSeparated
+✔ [12330/12364] Built TauCeti.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus (2.3s)
+✔ [12332/12364] Unpacked TauCeti.Data.Finsupp.Single
+✔ [12333/12364] Unpacked TauCeti.Algebra.Order.Antidiag.Prod
+✔ [12339/12371] Unpacked TauCeti.Data.Nat.DiffMin
+✔ [12340/12371] Unpacked TauCeti.Order.Filter.AtTopBot.Finset
+✔ [12348/12371] Built TauCeti.Algebra.Star.SelfAdjoint (1.7s)
+✔ [12349/12371] Built TauCeti.Analysis.Normed.Order.PositiveLinearMap (1.4s)
+✔ [12352/12374] Built TauCeti.Topology.Algebra.InfiniteSum.Sigma (1.5s)
+✔ [12354/12378] Built TauCeti.Data.ENNReal.Inv (1.6s)
+✔ [12355/12384] Built TauCeti.Geometry.Manifold.MFDeriv.Curve (5.6s)
+✔ [12357/12384] Built TauCeti.MeasureTheory.Group.Arithmetic (1.3s)
+✔ [12359/12384] Built TauCeti.Topology.Algebra.InfiniteSum.Finsupp (866ms)
+✔ [12361/12384] Built TauCeti.Basic.ENNReal.Real (772ms)
+✔ [12364/12384] Built TauCeti.Order.Filter.AtTopBot.CompleteLattice (519ms)
+✔ [12366/12384] Built TauCeti.MeasureTheory.Integral.Lebesgue.Basic (1.2s)
+✔ [12367/12406] Built TauCeti.MeasureTheory.Function.AEStronglyMeasurable (1.9s)
+✔ [12370/12406] Built TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure (1.4s)
+✔ [12375/12406] Built TauCeti.Order.Pi (1.3s)
+✔ [12378/12407] Built TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality (1.9s)
+✔ [12380/12408] Built TauCeti.Geometry.Manifold.VectorField.Regularity (3.1s)
+✔ [12382/12408] Built TauCeti.MeasureTheory.Function.LpSeminorm.Support (1.6s)
+✔ [12385/12408] Built TauCeti.Order.Interval.Set.Pi (565ms)
+✔ [12387/12408] Built TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral (1.5s)
+✔ [12389/12408] Built TauCeti.Topology.Algebra.Support (2.1s)
+✔ [12391/12409] Built TauCeti.MeasureTheory.Measure.Restrict (1.6s)
+✔ [12393/12431] Built TauCeti.Basic.Real.Sign (3.7s)
+✔ [12397/12431] Unpacked TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+✔ [12402/12431] Built TauCeti.MeasureTheory.Function.Lp.LIntegralRpow (1.6s)
+✔ [12403/12433] Built TauCeti.Geometry.Manifold.Morse.Hessian (5.5s)
+✔ [12407/12436] Built TauCeti.Algebra.Order.Floor.Lattice (779ms)
+✔ [12410/12442] Built TauCeti.MeasureTheory.Measure.Dirac (2.3s)
+✔ [12412/12468] Built TauCeti.Algebra.Order.Floor.Abs (972ms)
+✔ [12416/12468] Built TauCeti.MeasureTheory.Function.Lp.Basic (5.5s)
+✔ [12418/12468] Unpacked TauCeti.Topology.UniformSpace.Ascoli
+✔ [12425/12468] Built TauCeti.Topology.EMetricSpace.Bounded (799ms)
+✔ [12428/12468] Built TauCeti.Topology.Order.ProjIcc (885ms)
+✔ [12430/12468] Built TauCeti.Geometry.Manifold.Morse.Persistence (2.8s)
+✔ [12432/12475] Built TauCeti.Algebra.Order.Floor.Ring (2.4s)
+✔ [12434/12482] Built TauCeti.Topology.MetricSpace.Bounded (1.6s)
+✔ [12438/12482] Built TauCeti.Topology.Path.Extend.Basic (1.5s)
+✔ [12442/12482] Built TauCeti.MeasureTheory.Integral.Bochner.Basic (4.7s)
+✔ [12446/12482] Built TauCeti.Analysis.Calculus.Morse.ScalarComposition (1.0s)
+✔ [12448/12485] Built TauCeti.Topology.ContinuousMap.Ascoli (3.5s)
+✔ [12450/12485] Built TauCeti.MeasureTheory.Function.Lp.Norm (6.1s)
+✔ [12454/12495] Built TauCeti.Geometry.Manifold.Morse.CriticalPoints.Icc (898ms)
+✔ [12466/12495] Built TauCeti.MeasureTheory.Integral.Bochner.Set (2.8s)
+✔ [12468/12496] Built TauCeti.Geometry.Manifold.Morse.ScalarComposition (1.6s)
+✔ [12470/12496] Built TauCeti.MeasureTheory.Function.Lp.One (1.0s)
+✔ [12472/12497] Built TauCeti.Geometry.Manifold.PartitionOfUnity.MVFDeriv (1.7s)
+✔ [12473/12497] Built TauCeti.Geometry.Manifold.Boundary.Basic (1.2s)
+✔ [12474/12510] Built TauCeti.Geometry.Manifold.Morse.Triad.Basic (2.4s)
+✔ [12476/12516] Built TauCeti.Geometry.Manifold.ModelWithCorners.ContMDiff (1.3s)
+✔ [12478/12517] Built TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic (3.5s)
+✔ [12481/12522] Built TauCeti.Data.Setoid.Basic (927ms)
+✔ [12483/12544] Built TauCeti.Topology.Homeomorph.Prod (872ms)
+✔ [12495/12551] Built TauCeti.Geometry.Manifold.Boundary.OfHomeomorph (1.7s)
+✔ [12499/12551] Unpacked TauCeti.Geometry.Manifold.MFDeriv.Slice
+✔ [12502/12551] Built TauCeti.Topology.Maps.OpenQuotient (1.3s)
+✔ [12504/12551] Unpacked TauCeti.Geometry.Manifold.PartitionOfUnity.LocallyConstant
+✔ [12505/12551] Built TauCeti.Geometry.Manifold.MFDeriv.OfCompLeft (1.4s)
+✔ [12507/12553] Built TauCeti.Topology.DiscreteSubset (891ms)
+✔ [12509/12570] Built TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Vanishing (1.4s)
+✔ [12523/12570] Unpacked TauCeti.MeasureTheory.Function.LusinN.Basic
+✔ [12524/12570] Built TauCeti.MeasureTheory.Function.Holder (5.5s)
+✔ [12526/12570] Built TauCeti.Topology.Perfect (791ms)
+✔ [12528/12570] Built TauCeti.Geometry.Manifold.IntegralCurve.Basic (1.8s)
+✔ [12530/12586] Built TauCeti.MeasureTheory.Function.LpSeminorm.Comp (1.5s)
+✔ [12539/12586] Unpacked TauCeti.MeasureTheory.Measure.LocallyNull
+✔ [12540/12586] Unpacked TauCeti.MeasureTheory.Measure.PowerBound
+✔ [12544/12604] Built TauCeti.Geometry.Manifold.ModelWithCorners.Perfect (971ms)
+✔ [12546/12604] Built TauCeti.MeasureTheory.Measure.Count.Basic (1.0s)
+✔ [12554/12604] Built TauCeti.Topology.UniformSpace.Complete (502ms)
+✔ [12557/12607] Built TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar (3.1s)
+✔ [12560/12607] Built TauCeti.Geometry.Manifold.Boundary.Model (3.2s)
+✔ [12562/12607] Built TauCeti.MeasureTheory.Function.LocallyIntegrable (3.7s)
+✔ [12564/12607] Built TauCeti.MeasureTheory.Measure.Haar.Unique (2.9s)
+✔ [12566/12610] Built TauCeti.Geometry.Manifold.VectorBundle.Tangent.ExtChartAt (1.1s)
+✔ [12567/12610] Built TauCeti.Topology.EMetricSpace.Lipschitz (1.1s)
+✔ [12570/12610] Built TauCeti.MeasureTheory.Measure.Hausdorff (1.8s)
+✔ [12572/12610] Unpacked TauCeti.Geometry.Manifold.ContMDiffMap.CLMApply
+✔ [12573/12610] Built TauCeti.Geometry.Manifold.Boundary.LinearAlgebra (1.7s)
+✔ [12576/12614] Built TauCeti.Geometry.Manifold.Boundary.Charts (2.7s)
+✔ [12578/12614] Unpacked TauCeti.Geometry.Manifold.ContMDiffMap.Chart.CLMApply
+✔ [12580/12615] Built TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive (3.1s)
+✔ [12582/12615] Built TauCeti.MeasureTheory.Measure.Haar.Lipschitz (2.3s)
+✔ [12584/12615] Built TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Covector (2.7s)
+✔ [12588/12615] Built TauCeti.Geometry.Manifold.Boundary.TransitionNormal (1.6s)
+✔ [12590/12615] Built TauCeti.Analysis.Calculus.Sard.EqualDimension (1.5s)
+✔ [12592/12615] Built TauCeti.Analysis.Calculus.BumpFunction.Basic (1.5s)
+✔ [12593/12617] Built TauCeti.Analysis.Calculus.ContDiff.ClosedInterval (1.6s)
+✔ [12595/12617] Built TauCeti.Geometry.Manifold.Boundary.Derivative (3.1s)
+✔ [12599/12630] Built TauCeti.Analysis.Calculus.UniformLimitsDeriv (2.6s)
+✔ [12601/12630] Unpacked TauCeti.Analysis.Calculus.ContDiff.FTaylorSeries
+✔ [12603/12631] Built TauCeti.Analysis.Calculus.Morse.Generic (2.9s)
+✔ [12606/12632] Built TauCeti.Algebra.Group.Subgroup.ModularLaw (815ms)
+✔ [12608/12640] Built TauCeti.Geometry.Manifold.Boundary.SmoothMap (1.7s)
+✔ [12610/12640] Built TauCeti.GroupTheory.Coset.Card (1.6s)
+✔ [12612/12640] Built TauCeti.Geometry.Manifold.Boundary.Orientation (5.2s)
+✔ [12614/12640] Built TauCeti.Algebra.GroupWithZero.Units.Basic (965ms)
+✔ [12615/12641] Built TauCeti.MeasureTheory.MeasurableSpace.Embedding (1.3s)
+✔ [12618/12646] Built TauCeti.MeasureTheory.Measure.AEMeasurable (1.8s)
+✔ [12623/12646] Unpacked TauCeti.GroupTheory.Index.Ratio
+✔ [12625/12646] Built TauCeti.GroupTheory.Index.Basic (2.5s)
+✔ [12627/12722] Built TauCeti.MeasureTheory.Measure.Typeclasses.Finite (1.7s)
+✔ [12683/12722] Unpacked TauCeti.Order.SymmDiff
+✔ [12685/12722] Unpacked TauCeti.MeasureTheory.Measure.Prod.Extension
+✔ [12690/12723] Unpacked TauCeti.MeasureTheory.OuterMeasure.SymmDiff
+✔ [12695/12731] Built TauCeti.MeasureTheory.Measure.ZeroOne (1.5s)
+✔ [12697/12732] Built TauCeti.Geometry.Manifold.Boundary.TangentSpace (4.7s)
+✔ [12699/12732] Unpacked TauCeti.MeasureTheory.MeasurableSpace.CountablyGenerated
+✔ [12701/12732] Unpacked TauCeti.GroupTheory.Coset.Pi
+✔ [12703/12732] Built TauCeti.Analysis.Calculus.ContDiff.FaaDiBruno (7.0s)
+✔ [12704/12732] Built TauCeti.Algebra.GroupAction.OrbitRelQuotient (3.1s)
+✔ [12707/12751] Unpacked TauCeti.GroupTheory.Index.Coatom
+✔ [12713/12751] Built TauCeti.Algebra.Group.Subgroup.Pi (1.2s)
+✔ [12714/12751] Built TauCeti.MeasureTheory.Measure.Atom (1.1s)
+✔ [12715/12752] Built TauCeti.Geometry.Manifold.Boundary.DefiningFunction.Basic (1.9s)
+✔ [12717/12752] Built TauCeti.Algebra.Group.Subgroup.Conjugates (1.2s)
+✔ [12719/12752] Built TauCeti.Algebra.Group.Subgroup.Prod (1.6s)
+✔ [12721/12752] Unpacked TauCeti.Analysis.Calculus.ContDiff.FDeriv.Apply
+✔ [12722/12752] Built TauCeti.GroupTheory.Index.Pi (857ms)
+✔ [12724/12752] Built TauCeti.MeasureTheory.Measure.Typeclasses.NoAtoms (1.3s)
+✔ [12727/12752] Built TauCeti.GroupTheory.GroupAction.Stabilizer.Basic (2.1s)
+✔ [12729/12761] Built TauCeti.GroupTheory.Commensurable (780ms)
+✔ [12730/12761] Built TauCeti.GroupTheory.Index.Map (1.2s)
+✔ [12734/12764] Built TauCeti.MeasureTheory.Measure.Prod (1.9s)
+✔ [12735/12764] Built TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex (1.4s)
+✔ [12741/12770] Built TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Comp (5.6s)
+✔ [12743/12770] Unpacked TauCeti.Analysis.Normed.Module.RCLike.Rpow
+✔ [12745/12770] Built TauCeti.Topology.Algebra.ConstMulAction (1.8s)
+✔ [12747/12774] Built TauCeti.LinearAlgebra.Basis.Submodule (987ms)
+✔ [12749/12774] Built TauCeti.Geometry.Manifold.Morse.Interior (1.5s)
+✔ [12751/12774] Built TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp (1.5s)
+✔ [12752/12775] Built TauCeti.MeasureTheory.Constructions.BorelSpace.Basic (1.5s)
+✔ [12754/12775] Built TauCeti.Data.ENNReal.InterpolatedExponent (2.3s)
+✔ [12757/12775] Built TauCeti.MeasureTheory.Group.Measure (3.9s)
+✔ [12758/12781] Built TauCeti.MeasureTheory.Measure.Ball.Semicontinuity (789ms)
+✔ [12759/12787] Built TauCeti.MeasureTheory.Measure.Comap (691ms)
+✔ [12763/12787] Built TauCeti.LinearAlgebra.AffineSpace.AffineMap (1.5s)
+✔ [12765/12795] Built TauCeti.MeasureTheory.Function.Lp.IntermediateExponent (1.8s)
+✔ [12767/12795] Built TauCeti.Algebra.Order.Group.MinMax (1.3s)
+✔ [12769/12795] Built TauCeti.MeasureTheory.Function.Lp.OfMeasureLE (4.2s)
+✔ [12770/12802] Built TauCeti.MeasureTheory.Integral.OddSymmetric (1.4s)
+✔ [12773/12802] Built TauCeti.Topology.Algebra.Order.Group (646ms)
+✔ [12778/12803] Built TauCeti.MeasureTheory.Measure.OpenPos (1.1s)
+✔ [12779/12803] Built TauCeti.Analysis.Normed.Affine.Isometry.Basic (1.7s)
+✔ [12781/12803] Built TauCeti.MeasureTheory.Function.Lp.Exponent (2.6s)
+✔ [12784/12805] Unpacked TauCeti.MeasureTheory.Measure.IntegerSlabs
+✔ [12786/12805] Unpacked TauCeti.Analysis.Calculus.ContDiff.Integrable
+✔ [12787/12805] Built TauCeti.MeasureTheory.Measure.InterBall (1.0s)
+✔ [12788/12805] Unpacked TauCeti.MeasureTheory.Integral.Bochner.Periodic
+✔ [12789/12805] Built TauCeti.Analysis.Calculus.BumpFunction.Normed (2.7s)
+✔ [12792/12816] Built TauCeti.MeasureTheory.Integral.IntegralEqImproper (2.0s)
+✔ [12799/12823] Built TauCeti.MeasureTheory.Function.StronglyMeasurable.Basic (1.2s)
+✔ [12802/12823] Built TauCeti.MeasureTheory.Integral.Bochner.MeanZero (1.5s)
+✔ [12803/12823] Built TauCeti.MeasureTheory.Function.Lp.Restriction (2.7s)
+✔ [12806/12829] Built TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap (2.5s)
+✔ [12807/12829] Built TauCeti.MeasureTheory.Measure.AbsolutelyContinuous (1.1s)
+✔ [12809/12829] Unpacked TauCeti.MeasureTheory.Function.Lp.CastMeasure
+✔ [12811/12836] Built TauCeti.MeasureTheory.Constructions.BorelSpace.Prod (1.4s)
+✔ [12815/12836] Built TauCeti.MeasureTheory.Measure.Regular (1.4s)
+✔ [12817/12836] Built TauCeti.MeasureTheory.Constructions.Baire.Basic (1.9s)
+✔ [12819/12837] Built TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv (3.2s)
+✔ [12821/12837] Built TauCeti.MeasureTheory.Measure.Haar.NormedSpace (4.1s)
+✔ [12823/12837] Built TauCeti.MeasureTheory.Integral.Lebesgue.Support (975ms)
+✔ [12825/12837] Built TauCeti.MeasureTheory.Constructions.Baire.Regular (679ms)
+✔ [12826/12846] Built TauCeti.MeasureTheory.Integral.ComapSubtype (972ms)
+✔ [12828/12846] Built TauCeti.MeasureTheory.Function.Lp.ExtendByZero (3.6s)
+✔ [12830/12847] Built TauCeti.MeasureTheory.Integral.Bochner.Affine (1.6s)
+✔ [12832/12847] Built TauCeti.Algebra.Order.Antidiag.Pi (1.5s)
+✔ [12834/12859] Built TauCeti.MeasureTheory.Group.Integral (2.7s)
+✔ [12835/12859] Built TauCeti.Topology.Algebra.InfiniteSum.Group (1.0s)
+✔ [12838/12859] Unpacked TauCeti.Algebra.GroupAction.TypeTags
+✔ [12840/12859] Unpacked TauCeti.Algebra.Group.Prod
+✔ [12844/12859] Built TauCeti.Topology.Algebra.Group.Basic (1.1s)
+✔ [12845/12860] Built TauCeti.Topology.Algebra.Group.Neighborhood (1.8s)
+✔ [12846/12860] Built TauCeti.MeasureTheory.Function.Lp.Subtype (3.9s)
+✔ [12847/12869] Unpacked TauCeti.Topology.Homeomorph.Pi
+✔ [12848/12877] Built TauCeti.MeasureTheory.Integral.Dilation (3.7s)
+✔ [12850/12877] Unpacked TauCeti.Topology.Algebra.IsUniformGroup.Defs
+✔ [12856/12877] Built TauCeti.GroupTheory.GroupAction.FixedPoints (3.6s)
+✔ [12858/12877] Unpacked TauCeti.MeasureTheory.Measure.Count.Topology
+✔ [12861/12878] Built TauCeti.Topology.Algebra.Group.DenseRange (901ms)
+✔ [12863/12878] Built TauCeti.Topology.Instances.NNReal (1.2s)
+✔ [12865/12884] Built TauCeti.Analysis.Calculus.BumpFunction.Rescale (1.5s)
+✔ [12866/12884] Built TauCeti.Topology.Algebra.InfiniteSum.ENNReal (2.1s)
+✔ [12868/12896] Built TauCeti.MeasureTheory.Function.StronglyMeasurable.SigmaCompact (701ms)
+✔ [12874/12913] Unpacked TauCeti.MeasureTheory.Integral.PeakFunction
+✔ [12875/12913] Unpacked TauCeti.MeasureTheory.Measure.Subtype
+✔ [12879/12913] Built TauCeti.Topology.Algebra.Group.SigmaCompact (939ms)
+✔ [12881/12913] Unpacked TauCeti.Topology.GDelta.Basic
+✔ [12888/12916] Built TauCeti.MeasureTheory.Measure.Real (1.5s)
+✔ [12890/12917] Built TauCeti.MeasureTheory.Measure.Typeclasses.SFinite (1.0s)
+✔ [12892/12929] Built TauCeti.Topology.Algebra.Group.OpenSubgroup.SigmaCompact (799ms)
+✔ [12894/12929] Built TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic (2.7s)
+✔ [12900/12929] Built TauCeti.Algebra.Group.Pointwise.Set.Pow (501ms)
+✔ [12902/12929] Unpacked TauCeti.MeasureTheory.Measure.Haar.Unimodular
+✔ [12904/12930] Built TauCeti.MeasureTheory.Group.SigmaCompactSupport (1.2s)
+✔ [12906/12931] Built TauCeti.MeasureTheory.Measure.WithDensity (2.0s)
+✔ [12908/12931] Unpacked TauCeti.Algebra.Order.Field.SquareGap
+✔ [12909/12933] Built TauCeti.MeasureTheory.Integral.Bochner.Convergence (1.9s)
+✔ [12911/12942] Built TauCeti.Analysis.Normed.Group.Pointwise (1.2s)
+✔ [12913/12942] Built TauCeti.Analysis.Calculus.Deriv.AffineProfile (816ms)
+✔ [12916/12942] Built TauCeti.Topology.Algebra.Group.Subgroup (3.3s)
+✔ [12918/12946] Built TauCeti.Analysis.Normed.Module.Multilinear.Basis (1.4s)
+✔ [12920/12946] Built TauCeti.Analysis.Normed.Module.Ball.Radial.Cone (2.1s)
+✔ [12921/12955] Built TauCeti.Analysis.Convolution.Measure (1.9s)
+✔ [12924/12955] Unpacked TauCeti.Analysis.InnerProductSpace.Projection.Inner
+✔ [12925/12962] Built TauCeti.Analysis.InnerProductSpace.Complex.Basic (2.4s)
+✔ [12927/12962] Unpacked TauCeti.Analysis.Calculus.IteratedGradient.Basic
+✔ [12929/12963] Built TauCeti.MeasureTheory.Group.ModularCharacter (2.9s)
+✔ [12932/12963] Unpacked TauCeti.Analysis.Calculus.MeanValue.PolynomialGrowth
+✔ [12933/12972] Built TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear (2.7s)
+✔ [12936/12972] Built TauCeti.Analysis.Complex.Inner (938ms)
+✔ [12937/12973] Built TauCeti.Analysis.Calculus.IteratedFDeriv.DirectionList (3.1s)
+✔ [12942/12987] Unpacked TauCeti.Analysis.Calculus.IteratedGradient.Contraction
+✔ [12944/12987] Unpacked TauCeti.Analysis.Calculus.IteratedGradient.RankOne
+✔ [12946/12987] Built TauCeti.Analysis.Calculus.SmoothSeries (2.6s)
+✔ [12948/12987] Unpacked TauCeti.Analysis.Calculus.ContDiff.IsOpen
+✔ [12949/12987] Unpacked TauCeti.Analysis.Normed.Group.Prod
+✔ [12953/12987] Built TauCeti.MeasureTheory.Group.OpenSubgroup.Basic (3.5s)
+✔ [12956/12987] Built TauCeti.Analysis.Calculus.FDeriv.Norm (4.3s)
+✔ [12958/13004] Built TauCeti.Analysis.SpecialFunctions.SmoothTransition (5.3s)
+✔ [12960/13004] Built TauCeti.Analysis.Calculus.FDeriv.Smul (3.5s)
+✔ [12962/13004] Unpacked TauCeti.Geometry.Manifold.ContMDiff.Log
+✔ [12968/13005] Built TauCeti.Analysis.Calculus.MeanValue.Lipschitz (934ms)
+✔ [12970/13012] Built TauCeti.Analysis.Calculus.IteratedGradient.Multilinear (2.8s)
+✔ [12974/13012] Unpacked TauCeti.Topology.Algebra.Ring.InjectiveAffine
+✔ [12976/13012] Unpacked TauCeti.Geometry.Manifold.ContMDiff.LineMap
+✔ [12978/13012] Built TauCeti.MeasureTheory.Constructions.Baire.Haar (1.4s)
+✔ [12981/13012] Built TauCeti.Analysis.Calculus.FDeriv.RadialField (1.7s)
+✔ [12983/13012] Built TauCeti.Analysis.SpecialFunctions.SmoothTransition.Radial (2.0s)
+✔ [12985/13012] Built TauCeti.Geometry.Manifold.ContMDiffMap.Extension (1.0s)
+✔ [12987/13012] Built TauCeti.MeasureTheory.Group.Prod (1.7s)
+✔ [12989/13012] Built TauCeti.Analysis.Calculus.Gradient (2.9s)
+✔ [12991/13012] Built TauCeti.Analysis.Convolution.Basic (4.2s)
+✔ [12993/13012] Built TauCeti.Analysis.Calculus.BumpFunction.Cutoff (4.2s)
+✔ [12995/13012] Unpacked TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
+✔ [12997/13012] Built TauCeti.Analysis.Calculus.ContDiff.Convolution (3.6s)
+✔ [12999/13012] Built TauCeti.Analysis.Calculus.BumpFunction.Convolution (1.5s)
+✔ [13001/13012] Built TauCeti.Analysis.Calculus.BumpFunction.DerivativeApproximation (1.2s)
+✔ [13003/13012] Built TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Smoothing (1.2s)
+✔ [13005/13012] Built TauCeti.Geometry.Manifold.Morse.Generic.Basic (986ms)
+✔ [13007/13012] Built TauCeti.Geometry.Manifold.Morse.Generic.Relative (745ms)
+✔ [13009/13012] Built TauCeti.Geometry.Manifold.Morse.Triad.Excellent (1.2s)
+✔ [13011/13012] Built TauCeti.Geometry.Manifold.Morse.Triad.Existence (1.1s)
+Build completed successfully (13012 jobs).

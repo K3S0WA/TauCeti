@@ -1,0 +1,8 @@
+2026-12-28T12:59:21Z
+Keeping all olean.server files; removing IR, ilean and dependency-private outputs; compressing old verifier logs losslessly.
+/dev/vda4        259180080 243026332  14040212      95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+removed_ir_ilean_dependency_private 2935
+all olean.server and target private artifacts preserved
+verifier_logs_compressed_bytes 276257095 to 38988819
+/dev/vda4        259180080 241075244  15991300      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+287M	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-morse-triad-r3/.lake/build

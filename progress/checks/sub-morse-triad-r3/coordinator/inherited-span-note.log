@@ -1,0 +1,7 @@
+The conservative generic declaration parser reports Boundary/Interior.lean maximum span 80.
+The same parser reports maximum span 75 on the untouched upstream-base file, including a doc-comment
+fragment as a declaration. This is an inherited parser artifact, not a new 80-line proof. The exact
+declaration-specific preflight gives contMDiffAt_comp_subtypeVal_interior_iff span 16,
+contMDiff_comp_subtypeVal_interior_iff span 13, and extend_zero_of_tsupport_subset_interior span 23.
+After the coordinator's proof-only repairs, exists_extended_of_approximation has span 48; every other
+current module maximum reported by the generic checker is at most 48.

@@ -1,0 +1,36 @@
+2026-12-28T13:19:50Z replay-TauCeti_Algebra_Order_Ring_Basic.lean
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 245875556352 17360584704  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T13:19:51Z replay-TauCeti_Geometry_Manifold_Boundary_Interior.lean
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 245875556352 17360584704  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T13:19:52Z replay-TauCeti_Geometry_Manifold_Morse_CriticalPoints.lean
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 245875556352 17360584704  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T13:19:54Z replay-TauCeti_Geometry_Manifold_Morse_Interior.lean
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 245875556352 17360584704  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T13:19:55Z replay-TauCeti_Geometry_Manifold_Morse_Triad_Basic.lean
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 245875556352 17360584704  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T13:19:57Z replay-TauCeti_Geometry_Manifold_Morse_Triad_Existence.lean
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 245875556352 17360584704  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T13:19:58Z replay-TauCeti_Topology_Algebra_Support.lean
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 245875556352 17360584704  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T13:19:59Z ordinary-consumer
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 245875556352 17360584704  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T13:20:18Z negative-private
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 245875572736 17360568320  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T13:20:20Z native-local-axioms
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 245875576832 17360564224  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T13:20:20Z focused-module-system
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 245875580928 17360560128  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T13:20:23Z exact-base-lint
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 245875597312 17360543744  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

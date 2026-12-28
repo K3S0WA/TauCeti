@@ -1,0 +1,21 @@
+2026-12-28T13:25:58Z
+## pr/sub-morse-triad-r3...omm/pr/sub-morse-triad [ahead 2115]
+4c2bfdc499deae0c61c9ad81510f889a1be561bc
+fb8478de8ab8526c1c1420f35b4a8a93034bbf0ef18bd47f4571e1c86e40834e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-morse-triad-r3/TauCeti/Algebra/Order/Ring/Basic.lean
+b872cbfc34a9698bad6b89e7c75be92c7e1724db6f5cd27caba2d99f8ba1af1c  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-morse-triad-r3/TauCeti/Geometry/Manifold/Boundary/Interior.lean
+08bbab9d04a29168e3113efc73422717e62fd371c83af740ae5c58a027f83675  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-morse-triad-r3/TauCeti/Geometry/Manifold/Morse/CriticalPoints.lean
+35c3e9e3cb92631a95d0f906343b39c8dbe1ea689a8cfb3d2f7f4b94a22a2d4d  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-morse-triad-r3/TauCeti/Geometry/Manifold/Morse/Interior.lean
+ea40f98b13205fe5dbcbbb06c9725377c15a742224fa0af97102617ff346325f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-morse-triad-r3/TauCeti/Geometry/Manifold/Morse/Triad/Basic.lean
+2f74bfee5f798f3e0ec9edd3f8b9a740bd6c636983f4a51e897a3d88394eb8b5  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-morse-triad-r3/TauCeti/Geometry/Manifold/Morse/Triad/Existence.lean
+8a3be43fb0c838ae55287cb94bd567eefe991dc1d129f3a81f42027bd03f2ee0  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-morse-triad-r3/TauCeti/Topology/Algebra/Support.lean
+8ae4feec9804048bda08e92cc87e816cfc268ac549afcae3f34d32bef42ac698  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-morse-triad-r3/Consumer.lean
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-morse-triad-r3/coordinator/consumer-spans.log:  declarations: 13; maximum span: 25
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-morse-triad-r3/coordinator/declaration-spans.log:  declarations: 21; maximum span: 24
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-morse-triad-r3/coordinator/declaration-spans.log:  declarations: 35; maximum span: 80
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-morse-triad-r3/coordinator/declaration-spans.log:  declarations: 81; maximum span: 37
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-morse-triad-r3/coordinator/declaration-spans.log:  declarations: 6; maximum span: 42
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-morse-triad-r3/coordinator/declaration-spans.log:  declarations: 29; maximum span: 42
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-morse-triad-r3/coordinator/declaration-spans.log:  declarations: 26; maximum span: 48
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-morse-triad-r3/coordinator/declaration-spans.log:  declarations: 38; maximum span: 29
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 245889970176 17346170880  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

@@ -1,0 +1,6 @@
+2026-12-28T12:01:41Z
+156221e1ca426d83cb815aa121e2f9534e7a44f2
+ M TauCeti/Geometry/Manifold/Morse/Triad/Basic.lean
+ M TauCeti/Geometry/Manifold/Morse/Triad/Existence.lean
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 247063900160 16172240896  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
