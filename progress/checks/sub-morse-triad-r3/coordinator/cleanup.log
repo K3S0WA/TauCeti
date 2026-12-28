@@ -1,0 +1,15 @@
+2026-12-28T10:31:51Z
+2026-12-28T10:34:13Z
+Published heads containing the isolated caches:
+d81df7aac147a389ab3ba94ee39bc5c95ca31cdb	refs/heads/pr/sub-morse-triad
+No active worktree uses the MC cache; only the finished public r2 worktree links to the Morse cache.
+1.4G	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/morse-triad-r2/packages
+6.5M	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/mc-4.2.3-accessible/packages
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  232G   14G  95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Deleted only the two isolated, rebuildable package caches of finished publicly preserved work.
+Active r3 package link: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages
+Active WFS package link: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages
+Active well-order package link: /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

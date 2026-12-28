@@ -2163,3 +2163,14 @@ Updated: 2026-12-22T09:10:00Z
     hidden. The negative consumer reports `Unknown identifier`, not `Unknown constant`, so its
     assertion uses the actual text. Kind: process/tooling. Rule 16: read checker exit codes and
     diagnostics, and distinguish inherited baseline issues from candidate defects.
+
+372. **The #70405 repair reworded four unrelated upstream docstrings.** The fourteenth note asks that
+    docstrings of main stay as they are when the change does not concern them; the accepted branch is
+    already pushed and is not being rewritten. Kind: documentation/process. Rule 23: limit wording
+    changes to declarations concerned by the repair and check the diff for unrelated prose edits.
+
+373. **A guarded cleanup stopped because the expected old build directory was already absent.** No
+    deletion occurred in that attempt. The follow-up removed only two isolated package caches whose
+    finished source branches remain intact, after checking active links and processes. Kind:
+    tooling/process. Rule 16: inspect the actual output state before cleanup, keep the guard fail-
+    closed, and record precisely which rebuildable artifacts were removed.

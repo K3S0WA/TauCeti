@@ -9650,3 +9650,31 @@ transfinite factorization/lifting only; no second latching theory, model structu
 objects, final-colimit invariance, general Reedy categories or second-half results. The two prior
 transfinite implementations are references only, not branches for wholesale resubmission. No full
 verifier, external CI, push, PR, issue or comment was performed.
+
+
+## Fourteenth note; `pr/sub-morse-triad-r3` started — 2026-12-28T10:40:14Z
+
+Fetched `claude-notes` at `08575d82e5142ccf402f9f3750f25411175fa729` and read the fourteenth note
+and complete updated `REVIEW-RULES.md`. Public #70404 head `d81df7aac147a389ab3ba94ee39bc5c95ca31cdb`
+was fetched, and upstream main was verified as `889d196cf3a0de6adc10f4af973ade7627be7052`.
+Created `pr/sub-morse-triad-r3` and merged main cleanly at
+`5d1114ddbb9089618b52ab06c62afda3c67eba79`.
+
+Ultramath `smy75aqds` started one `moonshotai/kimi-k3.1-pro` member at maximum reasoning,
+**400 steps / 720 minutes**, with the complete current review rules and recurring mistake rules. Its
+task is exactly part A: the general interior restriction equivalences, manifold-premise/import
+removal, critical-point relocation, private documented interpolation, the eventual-equality triad
+criterion, ordered-ring lemmas and support proof. The three existence theorems remain public; no
+collar, gluing or handle result is in scope. Public #70406 head `91729a749cc2…` has no use of the
+renamed Morse identifiers. The current `programme` tree still contains the previous r2 API and must
+adopt the r3 API on integration. Part B records the current names for #70400–#70402; the queue is
+unchanged.
+
+Materializing the worktree lowered free space below 15 GiB before any build. The cleanup safeguard
+first stopped because the old Morse `.lake/build` was already absent. Only two isolated, rebuildable
+package caches of finished work were then removed: `.scratch/morse-triad-r2/packages` and
+`.scratch/mc-4.2.3-accessible/packages`. Their source refs remain intact (`pr/sub-morse-triad-r2`
+and `mc/pseudo-generating-smith-accessible`); no sources, receipts, refs, active packages or active
+build folders were deleted. The 15-GiB check passed before launch. The new member must recheck it
+before every build and may not clean up itself. No full verifier, external CI, push, PR, issue or
+comment was performed.
