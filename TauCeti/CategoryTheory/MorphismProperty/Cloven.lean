@@ -144,6 +144,48 @@ lemma forget_homMk {A B : ClovL F} (φ : A.obj ⟶ B.obj)
   rfl
 
 
+
+/-- The canonical cloven left structure on an isomorphism. -/
+noncomputable abbrev ofIsIso (F : FunctorialFactorizationData L R) (f : Arrow C)
+    [IsIso f.hom] : ClovL F :=
+  ofSection F f (inv f.hom ≫ F.i.app f) (by simp) (by simp [F.fac_app])
+
+/-- The underlying arrow of the canonical iso-cloven structure is the given arrow. -/
+@[simp] lemma ofIsIso_obj (F : FunctorialFactorizationData L R)
+    (f : Arrow C) [IsIso f.hom] : (ofIsIso F f).obj = f := rfl
+
+/-- The section of the canonical left iso-cloven structure is `inv f ≫ i_f`. -/
+@[simp] lemma ofIsIso_sectionMap (F : FunctorialFactorizationData L R)
+    (f : Arrow C) [IsIso f.hom] :
+    sectionMap (ofIsIso F f) = inv f.hom ≫ F.i.app f := rfl
+
+/-- Every square out of an isomorphism is compatible with its canonical cloven structure. -/
+lemma ofIsIso_compatibility (F : FunctorialFactorizationData L R)
+    {A : Arrow C} [IsIso A.hom] (B : ClovL F) (φ : A ⟶ B.obj) :
+    (inv A.hom ≫ F.i.app A) ≫ F.Z.map φ = φ.right ≫ sectionMap B := by
+  simp only [Category.assoc]
+  rw [← F.i.naturality, ← hom_sectionMap, Arrow.leftFunc_map,
+    ← Category.assoc φ.left B.obj.hom (sectionMap B), φ.w]
+  simp
+
+/-- Lift a square out of an isomorphism to a morphism of cloven left maps. -/
+noncomputable def homMkOfIsIso (F : FunctorialFactorizationData L R)
+    {A : Arrow C} [IsIso A.hom] (B : ClovL F) (φ : A ⟶ B.obj) :
+    ofIsIso F A ⟶ B :=
+  homMk φ (by
+    simpa only [ofIsIso_obj, ofIsIso_sectionMap] using
+      ofIsIso_compatibility F B φ)
+
+/-- The square underlying `homMkOfIsIso` is the given square. -/
+@[simp] lemma homMkOfIsIso_f (F : FunctorialFactorizationData L R)
+    {A : Arrow C} [IsIso A.hom] (B : ClovL F) (φ : A ⟶ B.obj) :
+    (homMkOfIsIso F B φ).f = φ := rfl
+
+/-- The forgetful image of `homMkOfIsIso` is the given square. -/
+@[simp] lemma homMkOfIsIso_forget (F : FunctorialFactorizationData L R)
+    {A : Arrow C} [IsIso A.hom] (B : ClovL F) (φ : A ⟶ B.obj) :
+    (forget F).map (homMkOfIsIso F B φ) = φ := rfl
+
 end ClovL
 
 namespace ClovR
@@ -240,6 +282,47 @@ lemma forget_homMk {A B : ClovR F} (φ : A.obj ⟶ B.obj)
     (forget F).map (homMk φ h) = φ :=
   rfl
 
+
+
+/-- The canonical cloven right structure on an isomorphism. -/
+noncomputable abbrev ofIsIso (F : FunctorialFactorizationData L R) (f : Arrow C)
+    [IsIso f.hom] : ClovR F :=
+  ofRetraction F f (F.p.app f ≫ inv f.hom) (by simp) (by simp)
+
+/-- The underlying arrow of the canonical iso-cloven structure is the given arrow. -/
+@[simp] lemma ofIsIso_obj (F : FunctorialFactorizationData L R)
+    (f : Arrow C) [IsIso f.hom] : (ofIsIso F f).obj = f := rfl
+
+/-- The retraction of the canonical right iso-cloven structure is `p_f ≫ inv f`. -/
+@[simp] lemma ofIsIso_retractionMap (F : FunctorialFactorizationData L R)
+    (f : Arrow C) [IsIso f.hom] :
+    retractionMap (ofIsIso F f) = F.p.app f ≫ inv f.hom := rfl
+
+/-- Every square into an isomorphism is compatible with its canonical cloven structure. -/
+lemma ofIsIso_compatibility (F : FunctorialFactorizationData L R)
+    (A : ClovR F) {B : Arrow C} [IsIso B.hom] (φ : A.obj ⟶ B) :
+    F.Z.map φ ≫ F.p.app B ≫ inv B.hom = retractionMap A ≫ φ.left := by
+  rw [← Category.assoc, F.p.naturality, ← retractionMap_hom,
+    Arrow.rightFunc_map, Category.assoc A.retractionMap A.obj.hom φ.right, ← φ.w]
+  simp only [Category.assoc, IsIso.hom_inv_id, Category.comp_id]
+
+/-- Lift a square into an isomorphism to a morphism of cloven right maps. -/
+noncomputable def homMkIntoIsIso (F : FunctorialFactorizationData L R)
+    (A : ClovR F) {B : Arrow C} [IsIso B.hom] (φ : A.obj ⟶ B) :
+    A ⟶ ofIsIso F B :=
+  homMk φ (by
+    simpa only [ofIsIso_obj, ofIsIso_retractionMap, Category.assoc] using
+      ofIsIso_compatibility F A φ)
+
+/-- The square underlying `homMkIntoIsIso` is the given square. -/
+@[simp] lemma homMkIntoIsIso_f (F : FunctorialFactorizationData L R)
+    (A : ClovR F) {B : Arrow C} [IsIso B.hom] (φ : A.obj ⟶ B) :
+    (homMkIntoIsIso F A φ).f = φ := rfl
+
+/-- The forgetful image of `homMkIntoIsIso` is the given square. -/
+@[simp] lemma homMkIntoIsIso_forget (F : FunctorialFactorizationData L R)
+    (A : ClovR F) {B : Arrow C} [IsIso B.hom] (φ : A.obj ⟶ B) :
+    (forget F).map (homMkIntoIsIso F A φ) = φ := rfl
 
 end ClovR
 
