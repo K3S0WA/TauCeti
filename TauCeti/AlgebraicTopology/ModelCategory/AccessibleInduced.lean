@@ -5,8 +5,8 @@ Authors: The Tau Ceti contributors
 -/
 module
 
-public import TauCeti.AlgebraicTopology.ModelCategory.Induced
 public import TauCeti.AlgebraicTopology.ModelCategory.LeftInduced
+public import TauCeti.AlgebraicTopology.ModelCategory.PathObjectCriterion
 public import TauCeti.AlgebraicTopology.ModelCategory.Accessible
 public import TauCeti.CategoryTheory.MorphismProperty.RightLiftedWeakFactorization
 public import TauCeti.CategoryTheory.MorphismProperty.LeftLiftedWeakFactorization
@@ -20,7 +20,8 @@ accessible. The dual result holds for a left adjoint and the left acyclicity con
 
 The constructions are the induced model structures from `Induced` and `LeftInduced`. Their two
 factorization systems are obtained by accessible lifting, and accessibility of the model
-structure is packaged by `IsAccessibleModel.of_isAccessibleWFS`.
+structure is packaged by `IsAccessibleModel.of_isAccessibleWFS`. The cylinder criterion
+supplies left acyclicity from replacements and factorizations of fold maps.
 
 ## Main results
 
@@ -30,12 +31,14 @@ structure is packaged by `IsAccessibleModel.of_isAccessibleWFS`.
   left-induced construction.
 * `HomotopicalAlgebra.exists_accessible_rightInduced_iff`: the right acyclicity criterion.
 * `HomotopicalAlgebra.exists_accessible_leftInduced_iff`: the left acyclicity criterion.
+* `HomotopicalAlgebra.exists_accessible_leftInduced_of_cylinder`: the accessible structure
+  obtained from the cylinder criterion.
 
 ## References
 
 * R. Garner, M. Kędziorek and E. Riehl, *Lifting accessible model structures*, Corollary 2.7.
 * K. Hess, M. Kędziorek, E. Riehl and B. Shipley, *A necessary and sufficient condition for
-  induced model structures*, Corollary 3.3.4.
+  induced model structures*, Theorem 2.2.1 and Corollary 3.3.4.
 -/
 
 public section
@@ -161,6 +164,29 @@ theorem exists_accessible_leftInduced_iff [IsAccessibleModel.{w} M]
       ModelCategory.isAccessibleModel_leftInduced V h,
       ModelCategory.weakEquivalences_leftInduced V h,
       ModelCategory.cofibrations_leftInduced V h⟩
+
+/-- Let `M` be accessible, `K` locally presentable, and `V` a left adjoint. If the images of
+the replacement maps are weak equivalences, the images of the replacements are cofibrant, every
+map has a compatible replacement, and each fold map factors through a cylinder by a map whose
+image is a cofibration followed by one whose image is a weak equivalence, then the accessible
+left-induced model structure exists and its weak equivalences and cofibrations are created by
+`V`. -/
+theorem exists_accessible_leftInduced_of_cylinder [IsAccessibleModel.{w} M]
+    {K : Type u'} [Category.{v'} K] [IsLocallyPresentable.{w} K]
+    (V : K ⥤ M) [V.IsLeftAdjoint] (Q : K → K) (ε : ∀ X, Q X ⟶ X)
+    (Cyl : K → K) (j : ∀ X, Q X ⨿ Q X ⟶ Cyl X) (π : ∀ X, Cyl X ⟶ Q X)
+    (hε : ∀ X, (weakEquivalences M).inverseImage V (ε X))
+    (hcof : ∀ X, IsCofibrant (V.obj (Q X)))
+    (hQ : ∀ {X Y : K} (f : X ⟶ Y), ∃ Qf : Q X ⟶ Q Y, Qf ≫ ε Y = ε X ≫ f)
+    (hfac : ∀ X, j X ≫ π X = codiag (Q X))
+    (hj : ∀ X, (cofibrations M).inverseImage V (j X))
+    (hπ : ∀ X, (weakEquivalences M).inverseImage V (π X)) :
+    ∃ MK : ModelCategory K, @IsAccessibleModel.{w} K _ MK ∧
+      @weakEquivalences _ _ MK.categoryWithWeakEquivalences =
+        (weakEquivalences M).inverseImage V ∧
+      @cofibrations _ _ MK.categoryWithCofibrations = (cofibrations M).inverseImage V :=
+  (exists_accessible_leftInduced_iff V).2
+    (cylinder_acyclicity V Q ε Cyl j π hε hcof hQ hfac hj hπ)
 
 /-- The identity right adjoint on `Type 0` gives an accessible right-induced structure for
 any accessible model structure on `Type 0`. -/
