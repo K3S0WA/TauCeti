@@ -247,17 +247,17 @@ lemma cofree_forgetAlgebra_map {X Y : T.Algebra} (f : X ⟶ Y) :
 /-- Forgetting a free bialgebra's coalgebra is the free-algebra map on the carrier. -/
 @[simp]
 lemma free_forgetCoalgebra_map_f {X Y : P.Coalgebra} (f : X ⟶ Y) :
-    ((free χ ⋙ forgetCoalgebra χ).map f).f = T.map f.f := rfl
+    ((forgetCoalgebra χ).map ((free χ).map f)).f = T.map f.f := rfl
 
 /-- Forgetting a cofree bialgebra's algebra is the cofree-coalgebra map on the carrier. -/
 @[simp]
 lemma cofree_forgetAlgebra_map_f {X Y : T.Algebra} (f : X ⟶ Y) :
-    ((cofree χ ⋙ forgetAlgebra χ).map f).f = P.map f.f := rfl
+    ((forgetAlgebra χ).map ((cofree χ).map f)).f = P.map f.f := rfl
 
 /-- The two forgetful functors to the base have the same underlying map. -/
 @[simp]
 lemma forgetCoalgebra_forget_map {X Y : Bialgebra χ} (f : X ⟶ Y) :
-    (forgetCoalgebra χ ⋙ T.forget).map f = (forgetAlgebra χ ⋙ P.forget).map f := rfl
+    ((forgetCoalgebra χ).map f).f = (forgetAlgebra χ ⋙ P.forget).map f := rfl
 
 /-- The forgetful functor to `P`-coalgebras is a right adjoint. -/
 instance : (forgetAlgebra χ).IsRightAdjoint := ⟨free χ, ⟨freeAdj χ⟩⟩

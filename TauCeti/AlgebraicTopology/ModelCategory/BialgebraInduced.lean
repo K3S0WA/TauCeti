@@ -234,7 +234,7 @@ lemma trivialFibrations_coalgebraModel (P : Comonad M) [(P : M ⥤ M).IsAccessib
   exact ModelCategory.trivialFibrations_leftInduced P.forget hP
 
 /-- Right-induced acyclicity for bialgebras, obtained from algebra and coalgebra acyclicity. -/
-theorem rightBialgebra_acyclicity {T : Monad M} [(T : M ⥤ M).IsAccessible.{w}]
+theorem rightBialgebra_acyclicity {T : Monad M}
     {P : Comonad M} [(P : M ⥤ M).IsAccessible.{w}]
     (χ : CategoryTheory.DistributiveLaw T P)
     (hT : ((fibrations M).inverseImage T.forget).llp ≤
@@ -269,7 +269,7 @@ theorem rightBialgebra_acyclicity {T : Monad M} [(T : M ⥤ M).IsAccessible.{w}]
 
 /-- Left-induced acyclicity for bialgebras, obtained from algebra and coalgebra acyclicity. -/
 theorem leftBialgebra_acyclicity {T : Monad M} [(T : M ⥤ M).IsAccessible.{w}]
-    {P : Comonad M} [(P : M ⥤ M).IsAccessible.{w}]
+    {P : Comonad M}
     (χ : CategoryTheory.DistributiveLaw T P)
     (hT : ((fibrations M).inverseImage T.forget).llp ≤
       (weakEquivalences M).inverseImage T.forget)
