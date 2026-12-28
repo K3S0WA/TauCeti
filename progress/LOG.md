@@ -9768,3 +9768,20 @@ spans are 30 and other spans remain at most 44. `integrated/mc-cat-model` fast-f
 head. Evidence: `checks/wfs-4.2.3/{REVIEW,QUALITY}.md` and `coordinator/`. QUEUE and SUBMISSIONS were
 updated and the safety bundle refreshed. No full verifier, external CI, push, PR, issue or comment
 was performed.
+
+
+## MC §5.1.2 started — 2026-12-28T14:45:00Z
+
+Read the exact induced-structure target in `ModelCategories/Suggested.lean`: both existential
+`IsAccessibleModel` packages with created weak-equivalence and fibration/cofibration classes are
+equivalent to the corresponding acyclicity inclusion. Created `mc/accessible-induced` at accepted
+WFS §4.2.3 head `fe09e95b0e6614f277850b7e4b8793f1facc74e0`, reusing
+`../verify-accessible-lifting` rather than materializing another full worktree; the 15-GiB check
+passed. The accepted induced constructors and `IsAccessibleModel.of_isAccessibleWFS` supply the
+construction, while the distinct five-class MC5.1.1 criteria remain unchanged.
+
+Ultramath `smy7eb30j` started one `moonshotai/kimi-k3.1-pro` member at maximum reasoning,
+**400 steps / 720 minutes**, with the complete current review rules. It will use the canonical new
+names `exists_accessible_rightInduced_iff` and `exists_accessible_leftInduced_iff`, prove both exact
+propositions, and supply general and `Type 0` consumers. No full verifier, external CI, push, PR,
+issue or comment was performed.

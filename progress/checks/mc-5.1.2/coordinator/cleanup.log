@@ -1,0 +1,15 @@
+2026-12-28T14:42:41Z
+Removing only accepted and bundled WFS4.2.3 build output before creating MC5.1.2 worktree.
+64M	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-lifting/.lake/build
+fe09e95b0e6614f277850b7e4b8793f1facc74e0
+## mc/accessible-induced
+fe09e95b0e6614f277850b7e4b8793f1facc74e0 feat: lift accessible weak factorization systems
+leanprover/lean4:v4.38.0-rc2
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   15G  95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+/dev/vda4        259180080 241966268  15100276      95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+## mc/accessible-induced
+fe09e95b0e6614f277850b7e4b8793f1facc74e0 feat: lift accessible weak factorization systems
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+/dev/vda4        259180080 240423252  16643292      94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
