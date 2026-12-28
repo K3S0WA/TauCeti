@@ -9413,3 +9413,21 @@ The safety bundle was refreshed and verified with the accepted head: **9 refs**,
 **7,615,164 bytes**, SHA-256 `fd9fc4663be2fe57c3a1e23fd1a65b10fc9ee49cd39868bd063852c8ea670ef8`.
 No full verifier, external CI, push, PR, issue or comment was performed. Next: inspect the named
 `Arrow (Type w)` surjections-check prerequisite for MC §4.1.3 before launching that target.
+
+
+## Canonical review rules adopted; `pr/sub-cat-model` requested — 2026-12-28T00:31:00Z
+
+Fetched `claude-notes` at `79b8aec578b8e42783f97e8d16791f24109fe38f` and read `REVIEW-RULES.md`
+and `NOTES.md` (sixth through tenth notes). The top of `progress/RULES.md` now requires checking
+every point of `REVIEW-RULES.md` on `claude-notes` before writing a statement and before listing a
+branch. The stale numbered review lists have been replaced by that single source. Fetch it at every
+milestone and copy its full current text into every new member task. `progress/HELP.md` now records
+under Lessons how the dated-note split caused the gap and the preventive workflow.
+
+WFS §4.1.3 and its independent gate were already complete before this instruction. The next
+submission is `pr/sub-cat-model`, from newest upstream main: the Cat model structure and bifibrancy
+with the isofibration additions, excluding properness, generators and combinatoriality. The tenth
+note requires general-universe cylinder/path constructions and `IsIsofibration.obj_surjective` with
+only `[EssSurj]`. The accepted AL §6.2 surjections run `smy6jkdzf` predates this rule update and
+continues; its review will use the current 27-point list. No further proof member starts before the
+submission work. No push, PR, issue or comment is authorized by this record.

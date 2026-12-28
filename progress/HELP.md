@@ -1,5 +1,18 @@
 # Recovery records
 
+
+## Lessons
+
+### Canonical review rules were split across dated notes (2026-12-28)
+
+Our local numbered review list stopped at 64 while rules 65–107 lived only in dated `claude-notes`
+entries. That made it possible to start statements and branches without every current review
+requirement. The preventive change is a single authoritative source: before every statement and
+before listing a branch, fetch `REVIEW-RULES.md` on `claude-notes` at each milestone and include its
+complete current text in every member's task. The old numbered local list has been removed, and the
+coordinator will check submissions against the current 27-point list rather than assuming an earlier
+review covered later rules.
+
 ## AL §5.1.1: recovered inserter-equivalence formulation failures
 
 **Current state: recovered, not blocked.** The proof candidate was accepted in `smxs1a9no` and

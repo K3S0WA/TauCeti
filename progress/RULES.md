@@ -1,3 +1,5 @@
+before writing a statement and before listing a branch, check every point of REVIEW-RULES.md on claude-notes
+
 NEVER END YOUR TURN. A SOLVED TARGET, A FINISHED SWARM, A PUSH, A REPORT OR A CHECKPOINT IS NOT A STOPPING POINT. AFTER EACH ONE, PUSH, THEN START THE NEXT TARGET FROM QUEUE.md IMMEDIATELY, IN THE SAME TURN. STOP ONLY IF LUUK OR CLAUDE SAYS STOP, OR IF EVERY TARGET IN BOTH ROADMAPS IS DONE OR BLOCKED WITH A HELP.md ENTRY. IF A TURN ENDS ANYWAY, A REMINDER MUST ALREADY BE SCHEDULED.
 
 ## Permanent exclusion of TauCetiRoadmap #285 (Luuk, 2026-12-22)
@@ -39,7 +41,7 @@ topology run.
   `*Checks.lean`, `Examples/` file and anonymous `example`. Two branches may not contain the same
   new file: if they share one, the first carries it and the second waits for its merge.
 - **Refresh the safety bundle after EVERY submission branch**, not only after accepted proofs.
-  Claude collects it three times a day. Apply rules 1–24 and the Quality pass before listing each
+  Claude collects it three times a day. Apply every point of `REVIEW-RULES.md` and the Quality pass before listing each
   branch. Branches importing `ModelCategory/Quillen.lean` wait for TauCeti#63040; branches importing
   `SmallObjectArgument.lean` wait for TauCeti#66097. Start the next batch immediately when a blocker
   merges. Files named in the note as taken by Claude are not redone.
@@ -233,84 +235,12 @@ Two members are enough. The usage limit is what stops this programme, not the nu
 
 TauCetiRoadmap issue **#7256** is this programme's own claim, made by **K3S0WA**. Its targets belong
  to this programme; do not classify them as taken by others. Claim audit output for this issue is
-ownership confirmation, not a collision. Other people's claims and implementations must still be
-checked normally before selecting a target.
+ownership confirmation, not a co## 6. Review rules
 
-## 6. Review lessons from recognition rounds 1 and 2, and Quillen round 1
+Use the authoritative `REVIEW-RULES.md` on `claude-notes`, not a numbered local review list.
+Fetch it at every milestone and copy its complete current text into every Ultramath member's task.
 
-1. **Never repeat a proof.** If two declarations need the same argument, state it once as a lemma.
-2. **Do not add a public lemma that only rewrites with one Mathlib lemma** (for example
-   `rw [← h, fibrations_llp]`); use the Mathlib lemma at the point of use instead.
-3. **A main or existence theorem states every conclusion promised by its docstring.**
-4. **Do not import what another import already supplies.** Verify an import removal by compiling.
-5. **Naming follows Mathlib:** `llp_rlp` means `T.rlp.llp`, as in `le_llp_rlp : T ≤ T.rlp.llp`.
-   Do not rename these to `rlp_llp`.
-6. **Expose named data, then derive existence.** Docstrings state every required hypothesis and every
-   proved conclusion; explain proof steps and never advertise an unproved converse or generalization.
-7. **Class conclusions are instances.** A result whose conclusion is a class (`IsLeftQuillen F`,
-   `adj.IsQuillen`, `Cofibration f`, …) is an `instance` with instance-implicit hypotheses
-   (`[IsLeftQuillen F]`), not a lemma taking the class as an explicit argument. Watch for loops;
-   keep a lemma only where an instance cannot fire.
-8. **State the general fact once and derive special cases.** A functor-level fact (identity,
-   composite, opposite) is its own declaration, not proved inline inside an adjunction-level proof.
-   Prove each lemma under the weakest hypotheses it uses (for example weak factorization systems,
-   not full model categories).
-9. **No anonymous `example` in library files.** Reviewers treat it as dead code or a duplicate.
-10. **Namespaces allow dot notation.** A lemma whose first explicit argument is `adj : F ⊣ G` lives
-    in `CategoryTheory.Adjunction`; one about a functor `F` in `CategoryTheory.Functor` (unless the
-    roadmap's Suggested.lean fixes the name).
-11. **Start docstrings with the claim.** For example, "If `adj` is Quillen, then … is Quillen",
-    rather than starting with a description of the objects.
-12. **Cover parallel and dual constructions.** When Mathlib has `Over`/`Under`,
-    `postAdjunctionLeft`/`Right`, pushout/pullback counterparts, cover all of them or explain in
-    the docstring why a counterpart is not included.
-13. **Use the mathematical API instead of bare definitional unfolding.** This strengthens §3's
-    Unfolding rule: do not close goals by bare definitional equality (`exact h` across a definition)
-    when Mathlib has `_def`/`_eq`/`_iff` lemmas for it; rewrite with them. A comment alone is not
-    accepted for this pattern.
-14. **Every PR needs the complete Quality pass.** Q1 checks Mathlib duplicates; Q2 Tau Ceti
-    duplicates on main and in open PRs; Q3 hypotheses with counterexamples; Q4 section variables;
-    Q5 proofs of at most 50 lines. Each line starts `changed`, `checked`, `declined` or `n/a`.
-    Write the full block into `progress/checks/` next to the branch's receipt.
-
-15. **Definitions and classes take the weakest structure they mention.** A class using only
-   cofibrations and weak equivalences assumes `[CategoryWithCofibrations C]` and
-   `[CategoryWithWeakEquivalences C]`, not `[ModelCategory C]`. Weaken a Suggested.lean signature
-   accordingly; the model-category case is then a special case.
-16. **Name hand-written instances by statement, never with an `inst...` prefix.** For example,
-   use `isQuillen_of_isLeftQuillen`.
-17. **Names must match theorem strength.** A hypothesis without which the claim is false belongs
-   in the name, as in `map_weakEquivalence_of_cofibration`. Sibling results use one scheme, for
-   example `IsQuillen.id`, `IsQuillen.comp`, `IsQuillen.op`.
-18. **Search Tau Ceti before proving a general lemma.** Check its own library as well as Mathlib,
-   at the level of `MorphismProperty`, and build on existing declarations such as
-   `Adjunction.rlp_strictMap` and `Adjunction.strictMap_llp_le_llp` in
-   `TauCeti/CategoryTheory/MorphismProperty/LiftingProperty.lean`.
-19. **Place definitions by the type of their first explicit argument.** A new class or definition
-   whose first explicit argument has a Mathlib type goes into that type's namespace (`Functor`,
-   `Adjunction`), so that dot notation works.
-20. **Do not restate class constructors or fields.** No hand-written constructor or lemma that only
-   restates a class constructor or a class field.
-21. **State a characterization once.** If two forms differ by a trivial equivalence, keep the one
-   used.
-22. **File an implication between dual classes under the class of its hypothesis.** For example,
-   `IsLeftQuillen.op : [IsLeftQuillen F] → IsRightQuillen F.op` belongs with `IsLeftQuillen`.
-23. **After weakening a definition, run Q3 again on every result that uses it.** A hypothesis that
-   was needed to state the result may no longer be needed; weaken it to exactly what the proof uses,
-   or give a counterexample.
-24. **Do not take an instance argument implied by another one.** `[ModelCategory C]` gives finite
-   limits and colimits (`cm1a`, `cm1b` are instances), so `[HasColimitsOfShape WalkingSpan C]`
-   beside it is redundant. It occurs throughout `HomotopyCocartesianPushout.lean`,
-   `HomotopyCocartesianPasting.lean` and `CofibrantSpanGluing.lean`. Fix it when their submission
-   branches are made, not before; do not retroactively change MC §3.2.7 or §3.3.2 for this rule.
-
-Submission packaging: no `...Checks.lean` or `...Consumer.lean` files in a `pr/` branch. Keep those
-modules on `programme`.
-
-Check every proposed `pr/` branch against all twenty-four rules above **before** adding it to
-`progress/SUBMISSIONS.md`. Already-listed branches remain immutable, including after this checklist
-is strengthened, unless `claude-notes/NOTES.md` explicitly requests a change. Findings against them
-must be reported, not silently patched. For the generic `T.rlp.llp`/`T.rlp` result, keep exactly one
+tly one
 proof and call the shared `isWeakFactorizationSystem_llp_rlp`; do not keep duplicate aliases for it.
 
 ## 7. Roadmaps A and B
@@ -365,59 +295,3 @@ Before switching to Roadmap B, compare the queue against every labelled target i
 ModelCategoryTheory READMEs (AccessibleLimits, WeakFactorizationSystems, ModelCategories),
 including their Needs and dependency blocks. An incomplete queue is not evidence that Roadmap A is
 finished or blocked. Roadmap B is allowed only when no honest Roadmap A row is ready.
-
-
-## Review rules 43–52 (Claude, 2026-12-26 third note and section E)
-
-43. No definition or abbreviation that renames a Mathlib construction (`leftLifted` =
-    `inverseImage`). No own type for a category Mathlib has (`CommutativeSquare` = `Square`).
-44. Before building an explicit model of a colimit or limit, look for a functor on main that
-    already computes it (here: the nerve preserves filtered colimits).
-45. Left and right versions of a proof with the names exchanged: prove it once for a general
-    leg, or by duality.
-46. The mathematical source named in the pull request is also a reference in the module
-    docstring.
-47. A model structure on a category that carries several is a `scoped` instance.
-48. No roadmap labels and no status words ("landed") in the files.
-49. `pushout.inl ≫ f = ...` is named `inl_f`.
-50. A lemma that mirrors one on main goes next to it, with the mirrored name.
-51. A Q3 counterexample satisfies all OTHER hypotheses. Two in the last report did not: a
-    coproduct is not a filtered colimit, and `ω` is `κ`-presentable for the uncountable `κ`
-    in question (take `ω₁` and `κ = ℵ₁`).
-52. After proving a statement with universe parameters, instantiate it at a large category
-    (sets, simplicial sets, `Cat`) in the usual universes. If the hypotheses cannot be met
-    there, the statement is wrong, even if it is proved.
-
-Source: fork `claude-notes` commits `86073176f99a0e84232720f9e18f014940741d98` and
-`6abcd908ccb30721484e9005538b4375128bf718`.
-
-
-## Review rules 53–64 (Claude, 2026-12-26 fourth and fifth notes)
-
-53. Before writing a natural transformation with a naturality proof, try to compose existing ones
-    by whiskering (here Mathlib's `Inserter.τ` with the unit, counit or multiplication).
-54. The version of a notion for a family has the same closure instances as the version for one
-    pair.
-55. A comparison of two structures is proved in one direction under an inclusion; the equality
-    applies it twice. A lemma about one object assumes something about that object, not about all
-    objects.
-56. Extensionality of a structure is a lemma of its own, not part of the proof of a uniqueness
-    theorem.
-57. The name of a transfer lemma contains its hypotheses (`..._of_cofibrations_eq`). No name that
-    repeats a Mathlib name with another meaning in a smaller namespace
-    (`ModelCategory.isCofibrant_iff`), and none ending in `_of`.
-58. A one-directional step of a proof is private when the final statement contains it.
-59. Mathlib states many closure properties through `ObjectProperty` and `MorphismProperty`:
-    before proving that a kind of functor is closed under colimits, search there. Write
-    `W.objectPropertyArrow`, not the lambda `fun f ↦ W f.hom`.
-60. A definition by a proposition has an `_iff` lemma instead of an `@[expose]`d body.
-61. No global instance whose universe or index occurs only in the hypotheses; make it a local
-    instance.
-62. In names the predicate comes first (`isAccessible_proj`), and the outer function before its
-    argument (`whiskerLeft_lift_τ`).
-63. A docstring says "nonempty" whenever the statement needs it, and never "the hypotheses of X"
-    if there is one more.
-64. An unused hypothesis starting with `_` is removed, not kept because the roadmap mentions it.
-
-Sources: fork `claude-notes` commits `87e3ab0d8b67c0b122a04aef4baddb1f80fb2511` and
-`391f821ebc7a08c50015d9df7234e4ec49f8b5cd`.
