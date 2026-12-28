@@ -9577,3 +9577,23 @@ The member's `final2-*` logs are current; older `final-*` logs are superseded. T
 consumer was formatting-wrapped without changing assertions. MISTAKES entries 365–366 record the
 log-glob and consumer-formatting lessons. WFS §4.2.2 is next under the user's claim and queue
 instruction. No full verifier, external CI, push, PR, issue or comment was performed.
+
+
+## WFS §4.2.1 bundled; WFS §4.2.2 started — 2026-12-28T07:04:00Z
+
+The post-acceptance safety bundle was refreshed and installed verification passed:
+**10 refs, 27 prerequisites, 7,765,943 bytes**, SHA-256
+`f7223dd9b5104a3201c032110245741be1c32484437a31b1cbd9359471afa1b1`. It contains
+`integrated/mc-cat-model` and `wfs/cloven-factorization` at `2de8e7ccdbb5`, and `programme` at
+`ebc5659a00317573e65308d523743b81f76c6415`. Logs: `checks/wfs-4.2.1/coordinator/backup-*`.
+
+For WFS §4.2.2, `Lifted.lean` and `RightLifted.lean` confirm that the required pairs are exactly
+`(L.inverseImage V, (L.inverseImage V).rlp)` and `((R.inverseImage U).llp, R.inverseImage U)`.
+GKR Proposition 2.17 and the accepted composition APIs were read. The new branch
+`wfs/lifted-weak-factorization` starts at `2de8e7ccdbb5` and passed a warning-fatal
+**3,142-job** build of `LiftedFactorization`, `ClovenComposition` and `ClovenRightComposition`.
+Ultramath `smy6xp3jy` started one `moonshotai/kimi-k3.1-pro` member at maximum reasoning,
+**400 steps / 720 minutes**, with the complete review rules from `claude-notes` `7a57f360d98d`.
+The required second-factor RLP/LLP memberships must be proved by GKR composition and adjunction
+terminality; old `⊤` packages or closure alone are not accepted. No full verifier, external CI,
+push, PR, issue or comment was performed.
