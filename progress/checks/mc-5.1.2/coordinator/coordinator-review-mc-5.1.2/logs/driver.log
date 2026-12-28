@@ -1,0 +1,26 @@
+2026-12-28T20:52:56Z
+exact-head audit start: 38689020 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  209G   37G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+strict character count: 199 lines, maximum 99
+PASS exact head, one-file scope, source guards and strict character count
+PASS actual long_lines.py and declaration spans
+2026-12-28T20:52:56Z
+warning-fatal named build: 38689000 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  209G   37G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS warning-fatal named build
+2026-12-28T20:53:19Z
+warning-fatal source replay: 38628248 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  209G   37G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS warning-fatal source replay
+2026-12-28T20:53:21Z
+general ordinary-import consumer: 38628248 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  209G   37G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS general consumer
+2026-12-28T20:53:22Z
+Type 0 ordinary-import consumer: 38628244 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  209G   37G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

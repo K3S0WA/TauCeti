@@ -1,0 +1,9 @@
+2026-12-28T20:57:50Z
+## mc/accessible-induced
+074ca4f3348c5b9b68238b868109830d94e4485d
+199	0	TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean
+63cb07622b73b5aa1c1ba515dfaadb8625add1d0aed4c931c5750da47df29cdc  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean
+bcb5e17d90b111a9176154ec515eb7caf7f85e888d7c9a7b54d88ad92bdbbc16  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-5.1.2/GeneralConsumer.lean
+799ba3dbfa3b68f8c3c2e1447bf3a5c782e25007ca5dc44aaaafe4b32a2ffa36  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-5.1.2/TypeZeroConsumer.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  207G   39G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

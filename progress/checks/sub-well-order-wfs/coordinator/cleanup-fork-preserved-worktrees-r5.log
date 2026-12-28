@@ -1,0 +1,11 @@
+2026-12-28T19:10:29Z
+Fifth cleanup: only clean alternative worktree checkouts whose exact commit is present on the fork; local branches and commits remain.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  235G   12G  96% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+remove verify-cofibrant-span-gluing-alt 26738b252f28b2fed6ec8e1c37748b1a4566fabd
+remove verify-equifier-accessible-alt 58b8ddd4e657f0b9491c0cc44c45193a3bef48bf
+remove verify-excellent-triad-alt fa7de6dd90371dcb0b26cc6a5452951f24a5df99
+remove verify-functor-category-accessible-alt fd818d46043cbd945cec19daccdd0d26b8b1586d
+Post-cleanup:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   17G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

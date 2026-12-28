@@ -1,0 +1,10 @@
+'HomotopicalAlgebra.ModelCategory.isAccessibleModel_rightInduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.ModelCategory.isAccessibleModel_leftInduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.exists_accessible_rightInduced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.exists_accessible_leftInduced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.exists_accessible_rightInduced_type_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.exists_accessible_leftInduced_type_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

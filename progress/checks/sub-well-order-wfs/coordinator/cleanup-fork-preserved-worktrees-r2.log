@@ -1,0 +1,14 @@
+2026-12-28T16:37:15Z
+Second cleanup: only clean alternative worktree checkouts whose exact commit is present on the fork; local branches and commits remain.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   15G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+remove verify-model-category-two-variable-alt aca3ccfbfe19b4adc6c2cdc39f91a3f824626592
+remove verify-model-structure-independence-alt e5c78f6ffe7ca5c4d17b3bffde5dd2590a1ce33e
+remove verify-model-structure-uniqueness-alt 442e3632a45773c6011bfd58c2090936c35c3a31
+remove verify-path-object-criterion-alt 4eba10af6a2e9cedde183f0556890c3c82bd377e
+remove verify-properness-alt 6d5a6071a2182f24a61fed4d0e66108f7fa5608f
+remove verify-quillen-bifunctor-alt 54eef1be07f65b1b80f9f4a1b219a6f1c49ea3e0
+remove verify-quillen-equivalence-alt 0937047fd77ffff203e818bd0140fd0823f1a072
+Post-cleanup:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  222G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

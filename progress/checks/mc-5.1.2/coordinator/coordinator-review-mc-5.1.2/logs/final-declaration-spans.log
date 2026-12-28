@@ -1,0 +1,16 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean
+  isAccessibleModel_rightInduced: lines 55-81, span 27
+  isAccessibleModel_leftInduced: lines 82-105, span 24
+  exists_accessible_rightInduced_iff: lines 106-135, span 30
+  exists_accessible_leftInduced_iff: lines 136-166, span 31
+  exists_accessible_rightInduced_type_zero: lines 167-183, span 17
+  exists_accessible_leftInduced_type_zero: lines 184-199, span 16
+  declarations: 6; maximum span: 31
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-5.1.2/GeneralConsumer.lean
+  right_general: lines 12-22, span 11
+  left_general: lines 23-36, span 14
+  declarations: 2; maximum span: 14
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-5.1.2/TypeZeroConsumer.lean
+  right_type_zero: lines 11-20, span 10
+  left_type_zero: lines 21-33, span 13
+  declarations: 2; maximum span: 13

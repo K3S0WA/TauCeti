@@ -1,0 +1,4 @@
+'HomotopicalAlgebra.AccessibleInducedConsumer.right_type_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.AccessibleInducedConsumer.left_type_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+2026-12-28T15:41:22Z
+Submitted member is stopped and exact commit is bundled; removing only its rebuildable build output for the coordinator gate.
+60M	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-accessible-lifting/.lake/build
+/dev/vda4        259180080 242810192  14256352      95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

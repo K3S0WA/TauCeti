@@ -1,0 +1,123 @@
+2026-12-28T16:25:13Z
+Removing only clean worktree checkouts whose exact commit is present on the fork; local branches and commits remain.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  239G  6.8G  98% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+remove sub-cat-model b838936d0993d1e237a62dac3890405d3a1809a0
+remove verify-accessibility-completeness-r3 3d252467f8757d30159900c182f74ad340411520
+remove verify-algebra-accessible-alt 9b2e6e4fae9e5614035f52161fa8046f27de4202
+remove verify-bifibrant-derivability-alt 16a6b133b39377bd2e63f9dc2c5f7837c784a710
+remove verify-cocartesian-pasting-alt 1b0dd03b7b6bc0c6eea350330c95b23309a2318e
+remove verify-cocartesian-pushout-alt 707779ef6f8321db7948efac2c3178831618268f
+remove verify-cofibrant-pushout-alt d3cfec59308937e842b5de4722e1e7fdd34841cb
+Post-cleanup:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  230G   16G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo                                        24b78d35cd4 [programme]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/integrated-cofibrant-pushout                b7337f924e5 (detached HEAD)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/integrated-homotopy-cartesian               dd374a593e3 (detached HEAD)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-ball-exterior-r3                        b215155384b [pr/sub-ball-exterior-r3]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-morse-triad-r3                          4c2bfdc499d [pr/sub-morse-triad-r3]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-well-order-wfs                          f4fd4c2fcca [pr/sub-well-order-wfs]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessible-completeness-r2           bfba93d627e [pr/sub-inserter-accessible-r1]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessible-lifting                   074ca4f3348 [mc/accessible-induced]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-al-isofibrations                     994ccd7a6b7 [wfs/cloven-right-accessible]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-algebra-accessible                   6ddbcac98cc [pr/algebra-accessible]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-boundary-sum           8ef3d31a5b2 [pr/sub-ball-exterior-boundary-sum-r3]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-boundary-sum-alt       adee61b2a3c [al/ball-exterior-boundary-sum]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-compact                004d5f59e63 [pr/ball-exterior-compact]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-compact-alt            0b8f3c07ee5 [al/ball-exterior-compact]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-compact-full           23d6fe21e84 [pr/sub-ball-exterior-r2]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-connected              607ce430a89 [pr/ball-exterior-connected]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-connected-alt          6318452f3cb [al/ball-exterior-connected]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-connected-full         607ce430a89 (detached HEAD)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-embedding              3d0ab34219f [pr/ball-exterior-embedding]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-embedding-alt          9aff98b9791 [al/ball-exterior-embedding]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-embedding-full         9aff98b9791 (detached HEAD)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-sphere                 686b7c13e20 [pr/ball-exterior-sphere]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-sphere-alt             882681f7977 [al/ball-exterior-sphere]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-sphere-full            882681f7977 (detached HEAD)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-bifibrant-derivability               8c05f9264c9 [pr/bifibrant-derivability]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-bifibrant-derivability-r2            092c800f3e8 [pr/bifibrant-derivability-r2]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability                   97470e1b997 [wfs/lifted-weak-factorization]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability-alt               6126d8b4e2a [al/cat-presentability]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability-full              487f2b5d75a (detached HEAD)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cat-presentability-full-r2           801daea8a9e (detached HEAD)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cell-filtered-presentation-r2        093ba25b53b [pr/cell-filtered-presentation-r2]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cell-filtered-presentation-r2-alt    894afb00b3c [al/cell-filtered-presentation-r2]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-coalgebra-accessible                 e165e644411 [pr/coalgebra-accessible]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-coalgebra-accessible-alt             3bcee3aeeb8 [al/coalgebra-accessible]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cocartesian-pasting                  68cf8e4f24d [pr/cocartesian-pasting]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cocartesian-pushout                  dd7af077b2f [pr/cocartesian-pushout]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cofibrant-pushout                    40ee42054fb [pr/cofibrant-pushout]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cofibrant-span-gluing                9ecad2a1e60 [pr/cofibrant-span-gluing]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-cofibrant-span-gluing-alt            26738b252f2 [al/cofibrant-span-gluing]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-coproduct-saturation                 9b18476b158 [pr/coproduct-saturation]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-derived-adjunction                   5b0e6711357 [pr/derived-adjunction]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-derived-adjunction-alt               e6437120d77 [al/derived-adjunction]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-equifier-accessible                  3622f4bbb65 [pr/equifier-accessible]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-equifier-accessible-alt              58b8ddd4e65 [al/equifier-accessible]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-excellent-triad                      30676893acb [pr/excellent-triad]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-excellent-triad-alt                  fa7de6dd903 [al/excellent-triad]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-excellent-triad-full                 fa7de6dd903 (detached HEAD)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-filtered-generation-r1               914c58e6163 [pr/sub-filtered-generation-r1]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-functor-category-accessible          052b9640188 [pr/functor-category-accessible]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-functor-category-accessible-alt      fd818d46043 [al/functor-category-accessible]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-gt-bounded-bicollar                  ac9ec349327 [gt/bounded-ball-bicollar]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-cartesian                   60eeb5267c0 [pr/homotopy-cartesian]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-cartesian-alt               7d2007d3303 [al/homotopy-cartesian]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-cocartesian                 5e849e60253 [pr/homotopy-cocartesian]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-cocartesian-alt             7e7bd5e20d8 [al/homotopy-cocartesian]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-colimit                     ed78985d5ff [pr/sub-homotopy-colimits-r1]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-colimit-cofibrant           666e4536ac1 [pr/homotopy-colimit-cofibrant]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-colimit-invariance          aecb9573c0e [pr/homotopy-colimit-invariance]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-colimit-invariance-alt      49be752aae8 [al/homotopy-colimit-invariance]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-colimit-quillen             23f866cf48a [pr/homotopy-colimit-quillen]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-derived-colimit             b4de37ec9cd [pr/homotopy-derived-colimit]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-extension                   6ce10111f39 [pr/homotopy-extension]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-homotopy-extension-alt               0910607eb45 [al/homotopy-extension]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-cofinality                  5ccdc13335c [al/inserter-cofinality]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-finality                    f551c70c98b [pr/inserter-finality]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal                   2762dcd8dad [pr/inserter-universal-property]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-inserter-universal-cones             b11d14698e2 [al/inserter-universal-cones]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-joint-equifier-accessible            433f7c1b7c5 [pr/joint-equifier-accessible]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-joint-equifier-accessible-alt        a1401f1aa0f [al/joint-equifier-accessible]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-left-proper-pushout                  9b76bcb1883 [pr/span-cospan-gluing]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-left-proper-pushout-alt              f8da6463706 [al/span-cospan-gluing]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-mc-4.2.3-accessible                  fea8042498a [mc/pseudo-generating-smith-accessible]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-mc-5.1.3-integrated                  96e01e121d6 (detached HEAD)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-mc-5.2.2-integrated                  bf9df6d0ea6 [repair/path-object-stronger]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-model-category-two-variable          80eceed8085 [pr/model-category-two-variable]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-model-category-two-variable-alt      aca3ccfbfe1 [al/model-category-two-variable]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-model-structure-independence         e0b94bd1132 [pr/model-structure-independence]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-model-structure-independence-alt     e5c78f6ffe7 [al/model-structure-independence]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-model-structure-uniqueness           695c573d828 [pr/model-structure-uniqueness]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-model-structure-uniqueness-alt       442e3632a45 [al/model-structure-uniqueness]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-path-object-criterion                7b16efa66f7 [pr/path-object-criterion]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-path-object-criterion-alt            4eba10af6a2 [al/path-object-criterion]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-pointed-isofibrations                0737f86e391 [integrated/wfs-cloven-suppliers]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-programme-rc2                        5413e5e8957 (detached HEAD)
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-projective-arrows                    ad482deaad2 [pr/projective-arrows-spans]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-projective-arrows-alt                c2a72713d06 [al/projective-arrows-spans]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-properness                           aa83aa3175c [pr/properness-over-under]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-properness-alt                       6d5a6071a21 [al/properness-over-under]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-bifunctor                    a456081cd8b [pr/quillen-bifunctor]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-bifunctor-alt                54eef1be07f [al/quillen-bifunctor]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-equivalence                  8518031aac1 [pr/quillen-equivalence]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-equivalence-alt              0937047fd77 [al/quillen-equivalence]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-equivalence-closure          049018f55ef [pr/quillen-equivalence-closure]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-equivalence-closure-alt      6f61efbe089 [al/quillen-equivalence-closure]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-fibrant-characterization     ab40326eca3 [pr/quillen-fibrant-characterization]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-fibrant-characterization-alt a07c08d1b2b [al/quillen-fibrant-characterization]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-quillen-r1-4.38                      23325fdaa1d [pr/quillen-adjunctions-r1]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-sub-morse-triad-r1                   0b0c7c29f51 [pr/sub-morse-triad-r2]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-sub-projective-spans-r1              908d6428e52 [pr/sub-projective-spans-r1]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective               c984344e865 [pr/cell-filtered-presentation]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-transfinite-projective-alt           cbf925d77ff [al/cell-filtered-presentation]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-tubular-uniqueness                   abe436b3697 [pr/tubular-uniqueness]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-tubular-uniqueness-alt               5adaf92572f [al/tubular-uniqueness]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-tubular-uniqueness-linear            aa202082906 [pr/tubular-uniqueness-linear]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-tubular-uniqueness-linear-alt        40cddb13bcd [al/tubular-uniqueness-linear]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-wfs-op-slices-products               b1f7a4e774c [pr/wfs-op-slices-products]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-wfs-op-slices-products-alt           fbd52a5b1a6 [al/wfs-op-slices-products]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-wfs-two-variable                     60875b2b462 [pr/wfs-two-variable-calculus]
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-wfs-two-variable-alt                 aeaa61d3e54 [al/wfs-two-variable-calculus]

@@ -1,0 +1,11 @@
+2026-12-28T18:19:03Z
+Fourth cleanup: only clean alternative worktree checkouts whose exact commit is present on the fork; local branches and commits remain.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  231G   15G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+remove verify-homotopy-cartesian-alt 7d2007d330310d350db499a73a5600d475545fb3
+remove verify-homotopy-cocartesian-alt 7e7bd5e20d80f7594d52142c1744fc03675a58f9
+remove verify-homotopy-extension-alt 0910607eb45c448fae590210113773b34a584aeb
+remove verify-homotopy-colimit-invariance-alt 49be752aae83a2f7b12a001496ba6c22d8bcd3b5
+Post-cleanup:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  226G   20G  92% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

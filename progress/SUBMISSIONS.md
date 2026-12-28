@@ -1324,3 +1324,24 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
   standard-only reports, native LocalAxioms **238/0**, focused module-system, and exact-base scoped
   lint **236 declarations/zero new findings**. No full verifier, external CI, push, PR, issue or
   comment was performed. The safety bundle was refreshed after acceptance and integration.
+
+
+### `mc/accessible-induced` — accessible induced model structures 2026-12-28
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; ModelCategories §5.1.2 (GKR Corollary 2.7;
+  HKRS Corollary 3.3.4).
+- **Upstream base:** accepted WFS §4.2.3 head `fe09e95b0e6614f277850b7e4b8793f1facc74e0`.
+- **Exact head:** `074ca4f3348c5b9b68238b868109830d94e4485d`; `integrated/mc-cat-model` is at the
+  same head after a fast-forward integration.
+- **Files / additions:** new `TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean`;
+  **+199/−0**.
+- **Description.** Proves both exact accessible acyclicity equivalences with explicit
+  `IsAccessibleModel` packages and inverse-image class equations. Uses `rightInduced`/`leftInduced`,
+  accessible lifted WFS and `IsAccessibleModel.of_isAccessibleWFS`; MC5.1.1 is unchanged.
+- **Quality pass:** Q1–Q5 covers all six declarations with per-hypothesis dispositions. Spans are at
+  most 31 and lines at most 100 characters. See `checks/mc-5.1.2/{REVIEW,QUALITY}.md`.
+- **Verification status:** accepted locally and integrated. Independent exact-head **3,156-job**
+  build, source replay, general and concrete `Type 0` consumers, six standard-only reports, native
+  LocalAxioms **6/0**, focused module-system, and exact-base scoped lint **6 declarations/zero new
+  findings**. No full-library build, full verifier, external CI, push, PR, issue or comment was
+  performed. The safety bundle was refreshed after acceptance and integration.

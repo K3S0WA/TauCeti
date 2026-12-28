@@ -2217,3 +2217,30 @@ Updated: 2026-12-22T09:10:00Z
     replay after verifying exact fork-ref preservation and no added/modified source, then a new run
     resumed the same proof. Kind: tooling/process. Rule 16/19: distinguish resource exhaustion from
     proof failure and preserve unverified work explicitly.
+
+
+381. **The written empty/empty Q3 counterexample did not satisfy every retained hypothesis.**
+    `L = R = ∅` violates `L.ContainsIdentities` in `hasFactorization_reedyLeft`. The coordinator's
+    replacement uses isomorphisms for `L` and an explicitly empty right class; its warning-fatal
+    replay also synthesizes all structural hypotheses. Kind: quality/process. Rule 25/26: test each
+    counterexample against every other instance, not only the conclusion.
+
+382. **Untracked scratch consumers changed scoped lint into full lint.** The eight-module lint had
+    zero new findings but the harness rejected `scope: full` from `Consumers/WellOrderWFS.lean`.
+    A lint-only Git excludes file now hides only the scratch `Consumers/` and `Verification/`
+    directories, yielding the intended exact-base scoped inventory without moving sources. Kind:
+    tooling/process. Rule 16: check the scope line itself, not merely the lint findings or a job
+    completion notification.
+
+383. **The concrete MC consumer initially lacked an existing dependency's `.olean`.** The changed
+    module and general consumer built, but `TypeZeroConsumer` imports the existing
+    `AccessibleConsumer` module. That one module was added to the warning-fatal build and the full
+    gate passed; no full-library build was needed. Kind: tooling/process. Rule 16/17: build all
+    consumer prerequisites explicitly.
+
+384. **Repeated full-library builds delayed acceptance and exhausted disk.** Job totals grew from
+    about 35,000 to more than 84,000, and a coordinator continuation accidentally duplicated a
+    member's build one minute later. The duplicate coordinator job was stopped, subsequent member
+    full builds were stopped at the user's request, and only IR was reclaimed. Notes 17–18 now make
+    changed-module builds mandatory. Kind: tooling/process. Rule 16/17: do not launch a second build
+    while a member is active, and never require a full-library build for acceptance.

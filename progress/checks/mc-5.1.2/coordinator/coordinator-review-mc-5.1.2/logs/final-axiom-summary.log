@@ -1,0 +1,13 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-5.1.2/logs/final-signature-axioms.log: 6 axiom reports
+  HomotopicalAlgebra.ModelCategory.isAccessibleModel_rightInduced: ['Classical.choice', 'Quot.sound', 'propext']
+  HomotopicalAlgebra.ModelCategory.isAccessibleModel_leftInduced: ['Classical.choice', 'Quot.sound', 'propext']
+  HomotopicalAlgebra.exists_accessible_rightInduced_iff: ['Classical.choice', 'Quot.sound', 'propext']
+  HomotopicalAlgebra.exists_accessible_leftInduced_iff: ['Classical.choice', 'Quot.sound', 'propext']
+  HomotopicalAlgebra.exists_accessible_rightInduced_type_zero: ['Classical.choice', 'Quot.sound', 'propext']
+  HomotopicalAlgebra.exists_accessible_leftInduced_type_zero: ['Classical.choice', 'Quot.sound', 'propext']
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-5.1.2/logs/final-general-consumer.log: 2 axiom reports
+  HomotopicalAlgebra.AccessibleInducedConsumer.right_general: ['Classical.choice', 'Quot.sound', 'propext']
+  HomotopicalAlgebra.AccessibleInducedConsumer.left_general: ['Classical.choice', 'Quot.sound', 'propext']
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-5.1.2/logs/final-type-zero-consumer.log: 2 axiom reports
+  HomotopicalAlgebra.AccessibleInducedConsumer.right_type_zero: ['Classical.choice', 'Quot.sound', 'propext']
+  HomotopicalAlgebra.AccessibleInducedConsumer.left_type_zero: ['Classical.choice', 'Quot.sound', 'propext']

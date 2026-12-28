@@ -1,0 +1,11 @@
+2026-12-28T19:36:37Z
+Sixth cleanup: only clean alternative worktree checkouts whose exact commit is present on the fork; local branches and commits remain.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  233G   13G  95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+remove verify-joint-equifier-accessible-alt a1401f1aa0ffd0a2d13b577db81e2cdb58244a26
+remove verify-left-proper-pushout-alt f8da6463706fcfd1505ce30600cad908cb5b5702
+remove verify-quillen-equivalence-closure-alt 6f61efbe089ceaec2ffb810425577f5d6033e5a1
+remove verify-quillen-fibrant-characterization-alt a07c08d1b2bd47b48993064fa664957e1df52c3b
+Post-cleanup:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   18G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

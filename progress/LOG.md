@@ -9801,3 +9801,42 @@ Ultramath `smy7f2l7l` now resumes the same target with one `moonshotai/kimi-k3.1
 maximum reasoning, **400 steps / 720 minutes**, starting from the preserved draft. This is a
 resource-limited restart, not a new proof direction. No full verifier, external CI, push, PR, issue
 or comment was performed.
+
+
+## Notes 17–18 read; full-library build stopped — 2026-12-28T20:31:00Z
+
+Fetched `claude-notes` at `5ff0ac435432bcfb534d9d384d9d4b348e3a77f3`. The seventeenth note makes
+changed-module warning-fatal builds, exact-base lint and axiom checks the acceptance gate; a full
+build of TauCeti is not required. At the user's explicit request, all full-library build processes
+for `pr/sub-well-order-wfs` were stopped and only rebuildable IR was removed (25.9 GB), preserving
+`.olean`, `.olean.private`, `.olean.server` and `.ilean`. The scoped well-order coordinator gate
+then passed completely, including native LocalAxioms **454/0** and exact-base lint
+**453 declarations/zero new findings**. A lint-only excludes file was used for the untracked scratch
+`Consumers/` and `Verification/` directories so scope remained the eight library modules.
+
+The eighteenth note assigns `pr/sub-cat-model-r1` from PR head `3bade6f933…` merged with newest
+upstream main. Upstream main was fetched at `14737300615988e4a23e528695ecfb9b40c5c189`; a merge
+dry run is clean. That repair follows beside MC §5.2.1. MC §6.1.4 and §6.2.1–§6.2.6 remain claimed
+in dependency order after MC §6.1.2.
+
+
+## MC §5.1.2 accepted and integrated — 2026-12-28T20:58:00Z
+
+Accepted exact head `074ca4f3348c5b9b68238b868109830d94e4485d` on `mc/accessible-induced`, based
+on `fe09e95b0e6614f277850b7e4b8793f1facc74e0`. Ultramath `smy7f2l7l` ended solved. Independent
+coordinator gate: **3,156-job** warning-fatal build, exact-source replay, general and concrete
+`Type 0` consumers, six standard-only reports, native LocalAxioms **6/0**, focused module-system,
+and exact-base scoped lint **6 declarations/zero new findings**. `integrated/mc-cat-model`
+fast-forwarded to the same head. Evidence: `checks/mc-5.1.2/{REVIEW,QUALITY}.md` and `coordinator/`.
+No full-library build, full verifier, external CI, push, PR, issue or comment was performed.
+
+
+## MC §5.2.1 started — 2026-12-28T20:59:00Z
+
+Created `mc/cylinder-induced` at the accepted MC §5.1.2 head in `../verify-accessible-lifting`.
+Ultramath `smy7rhby9` started one `moonshotai/kimi-k3.1-pro` member at maximum reasoning,
+**400 steps / 720 minutes**, with the complete current review rules and recurring mistake rules.
+It reuses `cylinder_acyclicity` and `exists_accessible_leftInduced_iff`, retaining every cylinder
+hypothesis and the exact accessible left-induced class equations. Only changed-module builds are
+allowed. The coordinator is doing the #73735 repair beside it. No full verifier, external CI, push,
+PR, issue or comment was performed.

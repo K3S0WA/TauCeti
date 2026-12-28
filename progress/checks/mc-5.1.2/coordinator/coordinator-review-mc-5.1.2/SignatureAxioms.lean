@@ -1,0 +1,8 @@
+import TauCeti.AlgebraicTopology.ModelCategory.AccessibleInduced
+
+#print axioms HomotopicalAlgebra.ModelCategory.isAccessibleModel_rightInduced
+#print axioms HomotopicalAlgebra.ModelCategory.isAccessibleModel_leftInduced
+#print axioms HomotopicalAlgebra.exists_accessible_rightInduced_iff
+#print axioms HomotopicalAlgebra.exists_accessible_leftInduced_iff
+#print axioms HomotopicalAlgebra.exists_accessible_rightInduced_type_zero
+#print axioms HomotopicalAlgebra.exists_accessible_leftInduced_type_zero

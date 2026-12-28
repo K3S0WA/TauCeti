@@ -1,0 +1,8 @@
+2026-12-28T20:31:28Z
+Full-library build stopped at explicit user request; removing only rebuildable IR output.
+25927916	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-well-order-wfs/.lake/build/ir
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  232G   14G  95% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Preserved .lake/build/lib/lean including .olean, .olean.private, .olean.server and .ilean.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  207G   39G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
