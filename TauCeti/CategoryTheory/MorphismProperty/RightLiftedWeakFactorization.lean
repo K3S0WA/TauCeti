@@ -96,7 +96,7 @@ private def rightNormalized
     (A : StrictCategoricalPullback U.mapArrow (ClovR.forget F)) :
     (rightNormalized U F A).snd = rightNormalize U F A := rfl
 
-@[simp] private lemma rightNormalized_eq
+private lemma rightNormalized_eq
     (A : StrictCategoricalPullback U.mapArrow (ClovR.forget F)) :
     (rightNormalized U F A).eq = rightNormalizeTargetEq U F A := rfl
 
@@ -149,36 +149,36 @@ private noncomputable def rightCompositeClov [IsWeakFactorizationSystem L R]
     {Y : C} (j : Y ⟶ A.fst.left) (hj : R (U.map j)) : ClovR F :=
   ClovR.comp F (rightNormalize U F A) (rightNormalizeMap U F A j) hj
 
-private lemma rightCompositeIso_eq [IsWeakFactorizationSystem L R]
+private lemma rightCompositeIso_eq
     (A : StrictCategoricalPullback U.mapArrow (ClovR.forget F))
     {Y : C} (j : Y ⟶ A.fst.left) (_hj : R (U.map j)) :
     CategoryTheory.Arrow.mk (rightNormalizeMap U F A j ≫ (rightNormalize U F A).obj.hom) =
       U.mapArrow.obj (CategoryTheory.Arrow.mk (j ≫ A.fst.hom)) := by
-  dsimp [rightCompositeClov, rightNormalizeMap, rightNormalize, rightTransport]
+  dsimp [rightNormalizeMap, rightNormalize, rightTransport]
   rw [U.map_comp]
 
-@[simp] private lemma rightCompositeIso_eq_left [IsWeakFactorizationSystem L R]
+@[simp] private lemma rightCompositeIso_eq_left
     (A : StrictCategoricalPullback U.mapArrow (ClovR.forget F))
     {Y : C} (j : Y ⟶ A.fst.left) (hj : R (U.map j)) :
     (eqToHom (rightCompositeIso_eq U F A j hj)).left = 𝟙 (U.obj Y) := by
   apply (CategoryTheory.Arrow.eqToHom_left _).trans
   exact eqToHom_refl _ _
 
-@[simp] private lemma rightCompositeIso_eq_right [IsWeakFactorizationSystem L R]
+@[simp] private lemma rightCompositeIso_eq_right
     (A : StrictCategoricalPullback U.mapArrow (ClovR.forget F))
     {Y : C} (j : Y ⟶ A.fst.left) (hj : R (U.map j)) :
     (eqToHom (rightCompositeIso_eq U F A j hj)).right = 𝟙 (U.obj A.fst.right) := by
   apply (CategoryTheory.Arrow.eqToHom_right _).trans
   exact eqToHom_refl _ _
 
-@[simp] private lemma rightCompositeIso_eq_symm_left [IsWeakFactorizationSystem L R]
+@[simp] private lemma rightCompositeIso_eq_symm_left
     (A : StrictCategoricalPullback U.mapArrow (ClovR.forget F))
     {Y : C} (j : Y ⟶ A.fst.left) (hj : R (U.map j)) :
     (eqToHom (rightCompositeIso_eq U F A j hj).symm).left = 𝟙 (U.obj Y) := by
   apply (CategoryTheory.Arrow.eqToHom_left _).trans
   exact eqToHom_refl _ _
 
-@[simp] private lemma rightCompositeIso_eq_symm_right [IsWeakFactorizationSystem L R]
+@[simp] private lemma rightCompositeIso_eq_symm_right
     (A : StrictCategoricalPullback U.mapArrow (ClovR.forget F))
     {Y : C} (j : Y ⟶ A.fst.left) (hj : R (U.map j)) :
     (eqToHom (rightCompositeIso_eq U F A j hj).symm).right = 𝟙 (U.obj A.fst.right) := by
@@ -256,7 +256,7 @@ private lemma rightCompositeTarget_source_inv [IsWeakFactorizationSystem L R]
     {Y : C} (j : Y ⟶ A.fst.left) (hj : R (U.map j)) :
     (rightComposite U F A j hj).snd = rightCompositeTransport U F A j hj := rfl
 
-@[simp] private lemma rightComposite_eq [IsWeakFactorizationSystem L R]
+private lemma rightComposite_eq [IsWeakFactorizationSystem L R]
     (A : StrictCategoricalPullback U.mapArrow (ClovR.forget F))
     {Y : C} (j : Y ⟶ A.fst.left) (hj : R (U.map j)) :
     (rightComposite U F A j hj).eq = rightCompositeTargetEq U F A j hj := rfl

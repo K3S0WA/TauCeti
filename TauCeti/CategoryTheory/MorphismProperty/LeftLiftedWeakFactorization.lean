@@ -134,7 +134,7 @@ private def leftNormalized
     (A : StrictCategoricalPullback V.mapArrow (ClovL.forget F)) :
     (leftNormalized V F A).snd = leftNormalize V F A := rfl
 
-@[simp] private lemma leftNormalized_eq
+private lemma leftNormalized_eq
     (A : StrictCategoricalPullback V.mapArrow (ClovL.forget F)) :
     (leftNormalized V F A).eq =
       leftNormalizeTargetEq V F A := rfl
@@ -167,23 +167,23 @@ private noncomputable def leftCompositeClovL [IsWeakFactorizationSystem L R]
     {Y : K} (j : A.fst.right ⟶ Y) (hj : L (V.map j)) : ClovL F :=
   ClovL.compClovL F (leftNormalize V F A) (leftNormalizeMap V F A j) hj
 
-private lemma leftCompositeIso_eq [IsWeakFactorizationSystem L R]
+private lemma leftCompositeIso_eq
     (A : StrictCategoricalPullback V.mapArrow (ClovL.forget F))
     {Y : K} (j : A.fst.right ⟶ Y) (_hj : L (V.map j)) :
     CategoryTheory.Arrow.mk
         ((leftNormalize V F A).obj.hom ≫ leftNormalizeMap V F A j) =
       V.mapArrow.obj (CategoryTheory.Arrow.mk (A.fst.hom ≫ j)) := by
-  dsimp [leftCompositeClovL, leftNormalizeMap, leftNormalize, leftTransport]
+  dsimp [leftNormalizeMap, leftNormalize, leftTransport]
   rw [V.map_comp]
 
-@[simp] private lemma leftCompositeIso_eq_left [IsWeakFactorizationSystem L R]
+@[simp] private lemma leftCompositeIso_eq_left
     (A : StrictCategoricalPullback V.mapArrow (ClovL.forget F))
     {Y : K} (j : A.fst.right ⟶ Y) (hj : L (V.map j)) :
     (eqToHom (leftCompositeIso_eq V F A j hj)).left = 𝟙 (V.obj A.fst.left) := by
   apply (CategoryTheory.Arrow.eqToHom_left _).trans
   exact eqToHom_refl _ _
 
-@[simp] private lemma leftCompositeIso_eq_right [IsWeakFactorizationSystem L R]
+@[simp] private lemma leftCompositeIso_eq_right
     (A : StrictCategoricalPullback V.mapArrow (ClovL.forget F))
     {Y : K} (j : A.fst.right ⟶ Y) (hj : L (V.map j)) :
     (eqToHom (leftCompositeIso_eq V F A j hj)).right = 𝟙 (V.obj Y) := by
@@ -281,7 +281,7 @@ private lemma leftCompositeTransportSourceEq_eq [IsWeakFactorizationSystem L R]
     {Y : K} (j : A.fst.right ⟶ Y) (hj : L (V.map j)) :
     (leftComposite V F A j hj).snd = leftCompositeTransport V F A j hj := rfl
 
-@[simp] private lemma leftComposite_eq [IsWeakFactorizationSystem L R]
+private lemma leftComposite_eq [IsWeakFactorizationSystem L R]
     (A : StrictCategoricalPullback V.mapArrow (ClovL.forget F))
     {Y : K} (j : A.fst.right ⟶ Y) (hj : L (V.map j)) :
     (leftComposite V F A j hj).eq =
