@@ -2244,3 +2244,12 @@ Updated: 2026-12-22T09:10:00Z
     full builds were stopped at the user's request, and only IR was reclaimed. Notes 17–18 now make
     changed-module builds mandatory. Kind: tooling/process. Rule 16/17: do not launch a second build
     while a member is active, and never require a full-library build for acceptance.
+
+
+385. **A manual bundle refresh omitted the upstream negative boundary and packed complete history.**
+    The coordinator's two direct `git bundle create` calls used the old positive refs but omitted
+    `--not tauceti/main`, replacing the 8,242,816-byte backup with a 1,116,786,211-byte file at
+    21:59:40 UTC. The generator itself already had the correct boundary. The backup was rebuilt by
+    that generator, and it now refuses any candidate above 50 MiB before replacing either output.
+    Kind: tooling/process. Rule 16: use the maintained generator rather than retyping its revision
+    arguments, and check installed byte size as well as `git bundle verify` and SHA-256.

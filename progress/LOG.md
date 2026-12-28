@@ -9865,3 +9865,22 @@ Kimi member at maximum reasoning, **400 steps / 720 minutes**, with the current 
 and recurring mistake rules. Upstream main remains `14737300615988e4a23e528695ecfb9b40c5c189` and
 `claude-notes` remains `5ff0ac435432bcfb534d9d384d9d4b348e3a77f3` after milestone fetches.
 No full-library build, full verifier, external CI, push, PR, issue or comment was performed.
+
+
+## Backup bundles repaired and capped — 2026-12-28T23:38:10Z
+
+Traced the oversized `progress/backup/tauceti-unpushed.bundle` to the coordinator's manual refresh:
+it omitted `--not tauceti/main`, so `git bundle verify` reported a complete history and the file grew
+to **1,116,786,211 bytes** at 21:59:40 UTC. Rebuilt through
+`.scratch/backup-20261222/refresh_backup.py` with upstream `14737300615988e4a23e528695ecfb9b40c5c189`
+excluded. The generator now rejects candidates above **50 MiB** before replacing the old bundle or
+manifest; a test-only one-byte threshold confirmed refusal without changing the installed bundle.
+Its singular/plural prerequisite parsing was also fixed, and active `mc/bialgebra-induced` and
+`pr/sub-cat-model-r1` are deferred until acceptance. The installed main bundle is again a few MB and
+its `.txt` size/SHA-256 match the file exactly.
+
+Created `progress/backup/well-order.bundle` with only `pr/sub-well-order-wfs` at
+`f4fd4c2fcca1639ab41ec0c18491f0d92fe50fc4` minus upstream main: **31,757 bytes**, one emitted ref,
+and prerequisite `889d196cf3a0de6adc10f4af973ade7627be7052`, verified by `git bundle verify`.
+`pr/sub-cat-model-r1` will be included when its active repair is accepted. Both proof members kept
+running unchanged. No build, push, PR, issue or comment was performed.
