@@ -1,0 +1,28 @@
+'CatModelConsumer.strict_surj_of_essSurj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatModelConsumer.large_cylinder_obj_surjective' depends on axioms: [propext]
+'CatModelConsumer.large_path_inclusion_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatModelConsumer.large_pathProjection_isIsofibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatModelConsumer.injectiveOnObjects_inverseImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatModelConsumer.injectiveOnObjects_retracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatModelConsumer.model_weakEquivalences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatModelConsumer.model_cofibrations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatModelConsumer.model_fibrations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatModelConsumer.every_object_bifibrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.modelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.trivialCofibrations_modelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.trivialFibrations_modelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.cylinderFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.pathFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.isCofibrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Cat.CanonicalModel.isFibrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Functor.IsIsofibration.obj_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Functor.isIsofibration_and_isEquivalence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Functor.faithful_of_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Functor.full_of_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Functor.essSurj_of_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Functor.IsIsofibration.of_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.MorphismProperty.injective_isStableUnderRetracts' depends on axioms: [propext, Quot.sound]

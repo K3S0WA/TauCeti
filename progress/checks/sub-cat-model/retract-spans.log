@@ -1,0 +1,7 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-cat-model/TauCeti/CategoryTheory/Functor/Retract.lean
+  injective_isStableUnderRetracts: lines 41-59, span 19
+  faithful_of_retract: lines 60-79, span 20
+  essSurj_of_retract: lines 80-92, span 13
+  full_of_retract: lines 93-135, span 43
+  IsIsofibration.of_retract: lines 136-174, span 39
+  declarations: 5; maximum span: 43

@@ -1,0 +1,27 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-cat-model/TauCeti/CategoryTheory/FiberedCategory/Isofibration.lean
+  IsIsofibration: lines 71-77, span 7
+  exists_iso_lift: lines 78-84, span 7
+  iff_exists_iso_lift: lines 85-90, span 6
+  exists_iso_lift_dom: lines 91-96, span 6
+  of_exists_iso_lift_dom: lines 97-105, span 9
+  iff_exists_iso_lift_dom: lines 106-112, span 7
+  iff_exists_isStronglyCartesian_iso: lines 113-129, span 17
+  isClosedUnderIsomorphisms_ofObj: lines 130-138, span 9
+  iff_isClosedUnderIsomorphisms_ofObj: lines 139-149, span 11
+  of_obj_surjective: lines 150-155, span 6
+  op: lines 156-162, span 7
+  of_op: lines 163-170, span 8
+  op_iff: lines 171-175, span 5
+  iff_exists_isStronglyCocartesian_iso: lines 176-194, span 19
+  of_isFibered: lines 195-199, span 5
+  of_isFibered_op: lines 200-203, span 4
+  id: lines 204-207, span 4
+  comp: lines 208-221, span 14
+  prod: lines 222-235, span 14
+  prod_fst: lines 236-242, span 7
+  prod_snd: lines 243-249, span 7
+  obj_surjective: lines 250-261, span 12
+  isIsofibration_and_isEquivalence_iff: lines 262-283, span 22
+  isIsofibration_ι_iff: lines 284-287, span 4
+  isIsofibration_ι: lines 288-291, span 4
+  declarations: 25; maximum span: 22

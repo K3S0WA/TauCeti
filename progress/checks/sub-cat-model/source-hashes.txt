@@ -1,0 +1,4 @@
+380f57c4a97356c6e83aa220d5105634171a3d69eef21f1d2b1155fd165e25e3  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-cat-model/TauCeti/AlgebraicTopology/ModelCategory/Cat.lean
+71497f94e0d58dae56d492cfd916df503b2d36c22fbbf6e166de154897481ac9  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-cat-model/TauCeti/CategoryTheory/Functor/Retract.lean
+99de5fc9b8cf60f682ec2fe19a2a468a6a664e5f2c67e0ebe61b136cc756e0a5  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-cat-model/TauCeti/CategoryTheory/FiberedCategory/Isofibration.lean
+cb9661017e784ffcd35c3369257096aa7ad53a58089ca272b00f7322865e6e55  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-cat-model/Consumer.lean

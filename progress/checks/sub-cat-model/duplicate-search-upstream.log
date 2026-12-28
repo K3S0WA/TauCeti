@@ -1,0 +1,23 @@
+--- exact new names on upstream main ---
+CanonicalModel: FOUND
+tauceti/main:TauCeti/Geometry/Lie/Tangent/LieEquiv.lean:175:section CanonicalModelBridges
+tauceti/main:TauCeti/Geometry/Lie/Tangent/LieEquiv.lean:193:end CanonicalModelBridges
+tauceti/main:TauCeti/Logic/Modal/Canonicity.lean:8:public import TauCeti.Logic.Modal.CanonicalModel
+--- exact declarations/namespaces on upstream main ---
+CategoryTheory.Cat.CanonicalModel: absent
+cylinderFactorization: absent
+pathFactorization: absent
+IsIsofibration.obj_surjective: absent
+isIsofibration_and_isEquivalence_iff: absent
+faithful_of_retract: absent
+full_of_retract: absent
+essSurj_of_retract: absent
+IsIsofibration.of_retract: absent
+injective_isStableUnderRetracts: absent
+--- construction/statement searches on upstream main ---
+tauceti/main:TauCeti/CategoryTheory/EffectiveEpi/Retract.lean:27:noncomputable def effectiveEpiStruct (h : RetractArrow f g) [EffectiveEpi g] :
+tauceti/main:TauCeti/CategoryTheory/EffectiveEpi/Retract.lean:46:theorem effectiveEpi (h : RetractArrow f g) [EffectiveEpi g] : EffectiveEpi f :=
+tauceti/main:TauCeti/CategoryTheory/FiberedCategory/Isofibration.lean:146:    (hp : Function.Surjective p.obj) : p.IsIsofibration :=
+--- related existing constructions in namespace TauCeti ---
+tauceti/main:TauCeti/CategoryTheory/FiberedCategory/Isofibration/Examples.lean:29:  objects is an isofibration (`CategoryTheory.Functor.IsIsofibration.of_obj_surjective`). Every
+tauceti/main:TauCeti/CategoryTheory/FiberedCategory/Isofibration/Examples.lean:67:  of_obj_surjective p p.bijective_obj.surjective

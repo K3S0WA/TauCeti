@@ -9431,3 +9431,33 @@ note requires general-universe cylinder/path constructions and `IsIsofibration.o
 only `[EssSurj]`. The accepted AL §6.2 surjections run `smy6jkdzf` predates this rule update and
 continues; its review will use the current 27-point list. No further proof member starts before the
 submission work. No push, PR, issue or comment is authorized by this record.
+
+
+## `pr/sub-cat-model` prepared and bundled — 2026-12-28T01:20:24Z
+
+`pr/sub-cat-model` is committed at exact clean head `b838936d0993d1e237a62dac3890405d3a1809a0`,
+directly over newest upstream main `4deea3d41f597524d7b6cdd6b61674423567a762`. It adds the
+canonical model structure on `Cat` and bifibrancy in three files, **+1063/−0**: `ModelCategory/Cat.lean`
+(859 lines), `CategoryTheory/Functor/Retract.lean` (174), and
+`FiberedCategory/Isofibration.lean` (+30). Properness, `Cat/Generating.lean`,
+`Cat/Generators.lean`, and combinatoriality are explicitly excluded pending their prerequisites.
+
+The tenth-note changes are present: general-universe cylinder/path constructions with capital type
+names and computation lemmas, `IsIsofibration.obj_surjective` using only `[EssSurj]`,
+`injectiveOnObjects` as the concrete-injective inverse image along `Cat.objects`, public general
+retract lemmas, and no `@[expose]` on `modelCategory` with all five class equations `(rfl)`. The
+ordinary consumer instantiates at `Type 0`, checks all model classes and bifibrancy, and has **24
+standard-only axiom reports**.
+
+The exact-head submission gate passed: **2,762-job warning-fatal build**, scoped lint **204
+declarations/zero new findings**, and native LocalAxioms **205/0**. All three direct source replays
+passed; long lines and spans pass (Cat 95/max 39, retracts 5/max 43, isofibration 25/max 22,
+consumer 10/max 29). Q1–Q5 is complete in `checks/sub-cat-model/QUALITY.md`, and the branch is listed
+in `progress/SUBMISSIONS.md`. No full verifier, external CI, push, PR, issue or comment was
+performed.
+
+The safety bundle now includes `pr/sub-cat-model`: **10 refs**, **28 prerequisites**, **7,645,130
+bytes**, SHA-256 `58f0cbff60939a8f18823088b543245baf6bc1e3e8b99fa46cd0f95825b7e313`.
+Before lint, only the accepted and bundled boundary-sum r3 `.lake/build` output was removed to
+restore the 15-GiB start gate; no active member package, source, ref or receipt was deleted. The
+surjections run continues; no further proof member was started during this submission work.

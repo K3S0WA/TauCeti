@@ -1,0 +1,442 @@
+2026-12-28T00:44:29Z
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246088249344 17147891712  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+✔ [1243/1814] Unpacked TauCeti.CategoryTheory.FiberedCategory.HomLift
+✔ [1358/1814] Unpacked TauCeti.CategoryTheory.FiberedCategory.Fibered.Basic
+✔ [2745/2760] Built TauCeti.CategoryTheory.Functor.Basic (420ms)
+✔ [2747/2760] Built TauCeti.CategoryTheory.ObjectProperty.FullSubcategory (735ms)
+✔ [2749/2760] Built TauCeti.CategoryTheory.FiberedCategory.Fiber (820ms)
+✔ [2751/2760] Built TauCeti.CategoryTheory.FiberedCategory.Cartesian.Basic (644ms)
+✔ [2753/2760] Built TauCeti.CategoryTheory.FiberedCategory.Opposite (923ms)
+✔ [2755/2760] Built TauCeti.CategoryTheory.FiberedCategory.Isofibration (875ms)
+✖ [2757/2760] Building TauCeti.CategoryTheory.Functor.Retract (655ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/TauCeti/CategoryTheory/Functor/Retract.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/CategoryTheory/Functor/Retract.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/CategoryTheory/Functor/Retract.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/CategoryTheory/Functor/Retract.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/CategoryTheory/Functor/Retract.setup.json --json
+error: TauCeti/CategoryTheory/Functor/Retract.lean:29:5: unknown namespace `HomotopicalAlgebra`
+Some required targets logged failures:
+- TauCeti.CategoryTheory.Functor.Retract
+error: build failed
+✔ [2757/2760] Built TauCeti.CategoryTheory.Functor.Retract (499ms)
+✖ [2759/2760] Building TauCeti.AlgebraicTopology.ModelCategory.Cat (856ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/TauCeti/AlgebraicTopology/ModelCategory/Cat.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Cat.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Cat.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Cat.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Cat.setup.json --json
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:169:2: Unknown identifier `IsIsofibration.obj_surjective`
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:313:59: failed to synthesize instance of type class
+  injectiveOnObjects.IsStableUnderRetracts
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:411:17: Unknown identifier `IsIsofibration.obj_surjective`
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:407:30: unsolved goals
+A B X Y : Cat
+i : A ⟶ B
+p : X ⟶ Y
+hi : injectiveOnObjects i
+hp : (isofibrations ⊓ equivalences) p
+hi' : Function.Injective i.toFunctor.obj := (mem_injectiveOnObjects_iff i).mp hi
+x✝¹ : p.toFunctor.IsIsofibration := (mem_isofibrations_iff p).mp hp.left
+x✝ : p.toFunctor.IsEquivalence := (mem_equivalences_iff p).mp hp.right
+⊢ HasLiftingProperty i p
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:438:10: Unknown identifier `IsIsofibration.of_retract`
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:786:47: Function expected at
+  IsCofibrant
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  C
+
+Hint: The identifier `IsCofibrant` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:787:6: Unknown identifier `HomotopicalAlgebra.isCofibrant_iff`
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:786:64: unsolved goals
+x✝ : Sort ?u.1
+IsCofibrant : x✝
+C : Cat
+⊢ sorry
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:811:45: Function expected at
+  IsFibrant
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  C
+
+Hint: The identifier `IsFibrant` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:812:6: Unknown identifier `isFibrant_iff_of_isTerminal`
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:811:60: unsolved goals
+x✝ : Sort ?u.1
+IsFibrant : x✝
+C : Cat
+⊢ sorry
+Some required targets logged failures:
+- TauCeti.AlgebraicTopology.ModelCategory.Cat
+error: build failed
+✖ [2759/2762] Building TauCeti.CategoryTheory.Functor.Retract (554ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/TauCeti/CategoryTheory/Functor/Retract.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/CategoryTheory/Functor/Retract.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/CategoryTheory/Functor/Retract.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/CategoryTheory/Functor/Retract.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/CategoryTheory/Functor/Retract.setup.json --json
+error: TauCeti/CategoryTheory/Functor/Retract.lean:33:11: a universe level named `v` has already been declared
+error: TauCeti/CategoryTheory/Functor/Retract.lean:40:5: Unknown constant `CategoryTheory.MorphismProperty.injective`
+Some required targets logged failures:
+- TauCeti.CategoryTheory.Functor.Retract
+error: build failed
+✖ [2759/2762] Building TauCeti.CategoryTheory.Functor.Retract (495ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/TauCeti/CategoryTheory/Functor/Retract.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/CategoryTheory/Functor/Retract.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/CategoryTheory/Functor/Retract.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/CategoryTheory/Functor/Retract.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/CategoryTheory/Functor/Retract.setup.json --json
+error: TauCeti/CategoryTheory/Functor/Retract.lean:41:35: Invalid field `IsStableUnderRetracts`: The environment does not contain `Function.IsStableUnderRetracts`, so it is not possible to project the field `IsStableUnderRetracts` from an expression
+  MorphismProperty.injective C
+of type `⦃X Y : C⦄ → (X ⟶ Y) → Prop`
+Some required targets logged failures:
+- TauCeti.CategoryTheory.Functor.Retract
+error: build failed
+✖ [2759/2762] Building TauCeti.CategoryTheory.Functor.Retract (544ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/TauCeti/CategoryTheory/Functor/Retract.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/CategoryTheory/Functor/Retract.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/CategoryTheory/Functor/Retract.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/CategoryTheory/Functor/Retract.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/CategoryTheory/Functor/Retract.setup.json --json
+error: TauCeti/CategoryTheory/Functor/Retract.lean:41:4: Function expected at
+  IsStableUnderRetracts
+but this term has type
+  ?m.6
+
+Note: Expected a function because this term is being applied to the argument
+  (MorphismProperty.injective C)
+
+Hint: The identifier `IsStableUnderRetracts` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Some required targets logged failures:
+- TauCeti.CategoryTheory.Functor.Retract
+error: build failed
+✖ [2759/2762] Building TauCeti.CategoryTheory.Functor.Retract (535ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/TauCeti/CategoryTheory/Functor/Retract.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/CategoryTheory/Functor/Retract.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/CategoryTheory/Functor/Retract.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/CategoryTheory/Functor/Retract.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/CategoryTheory/Functor/Retract.setup.json --json
+error: TauCeti/CategoryTheory/Functor/Retract.lean:44:20: type expected, got
+  (A : C)
+error: TauCeti/CategoryTheory/Functor/Retract.lean:44:61: Case tag `body` not found.
+
+Note: There are no cases to select.
+Some required targets logged failures:
+- TauCeti.CategoryTheory.Functor.Retract
+error: build failed
+✖ [2759/2762] Building TauCeti.CategoryTheory.Functor.Retract (559ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/TauCeti/CategoryTheory/Functor/Retract.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/CategoryTheory/Functor/Retract.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/CategoryTheory/Functor/Retract.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/CategoryTheory/Functor/Retract.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/CategoryTheory/Functor/Retract.setup.json --json
+error: TauCeti/CategoryTheory/Functor/Retract.lean:45:6: Type mismatch: After simplification, term
+  congrArg (fun k => (ConcreteCategory.hom k) a) (RetractArrow.i_w h)
+ has type
+  @Eq (CC Y) ((⇑(ConcreteCategory.hom g) ∘ ⇑(ConcreteCategory.hom (Arrow.Hom.left h.i))) a)
+    ((⇑(ConcreteCategory.hom (Arrow.Hom.right h.i)) ∘ ⇑(ConcreteCategory.hom f)) a)
+but is expected to have type
+  @Eq (CC Y) ((ConcreteCategory.hom g) ((ConcreteCategory.hom (Arrow.Hom.left h.i)) a))
+    ((ConcreteCategory.hom (Arrow.Hom.right h.i)) ((ConcreteCategory.hom f) a))
+error: TauCeti/CategoryTheory/Functor/Retract.lean:47:6: Type mismatch: After simplification, term
+  congrArg (fun k => (ConcreteCategory.hom k) a) (RetractArrow.retract_left h)
+ has type
+  @Eq (CC A) ((⇑(ConcreteCategory.hom (Arrow.Hom.left h.r)) ∘ ⇑(ConcreteCategory.hom (Arrow.Hom.left h.i))) a) a
+but is expected to have type
+  @Eq (CC (Arrow.mk f).left)
+    ((ConcreteCategory.hom (Arrow.Hom.left h.r)) ((ConcreteCategory.hom (Arrow.Hom.left h.i)) a)) a
+error: TauCeti/CategoryTheory/Functor/Retract.lean:106:23: Unknown identifier `CC`
+Some required targets logged failures:
+- TauCeti.CategoryTheory.Functor.Retract
+error: build failed
+✔ [2759/2762] Built TauCeti.CategoryTheory.Functor.Retract (557ms)
+✖ [2761/2762] Building TauCeti.AlgebraicTopology.ModelCategory.Cat (856ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/TauCeti/AlgebraicTopology/ModelCategory/Cat.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Cat.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Cat.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Cat.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Cat.setup.json --json
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:170:2: Type mismatch
+  Functor.IsIsofibration.obj_surjective ?m.15 ?m.22
+has type
+  ∃ a, Functor.obj ?m.15 a = ?m.22
+but is expected to have type
+  (cylinderProjection F).IsIsofibration
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:170:42: Application type mismatch: The argument
+  cylinderProjection_obj_surjective F
+has type
+  Function.Surjective (cylinderProjection F).obj
+of sort `Prop` but is expected to have type
+  ?m.11
+of sort `Type ?u.23` in the application
+  Functor.IsIsofibration.obj_surjective ?m.15 (cylinderProjection_obj_surjective F)
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:314:59: failed to synthesize instance of type class
+  injectiveOnObjects.IsStableUnderRetracts
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Some required targets logged failures:
+- TauCeti.AlgebraicTopology.ModelCategory.Cat
+error: build failed
+✔ [2761/2762] Built TauCeti.AlgebraicTopology.ModelCategory.Cat (873ms)
+Build completed successfully (2762 jobs).
+✖ [2761/2762] Building TauCeti.AlgebraicTopology.ModelCategory.Cat (896ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/TauCeti/AlgebraicTopology/ModelCategory/Cat.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Cat.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Cat.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Cat.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Cat.setup.json --json
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:110:14: unsolved goals
+C : Type u₁
+D : Type u₂
+inst✝¹ : Category.{v₁, u₁} C
+inst✝ : Category.{v₂, u₂} D
+F : C ⥤ D
+X : C
+⊢ id (𝟙 (F.obj X)) = 𝟙 (cylinderObjectMap F (Sum.inl X))
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:113:18: unsolved goals
+C : Type u₁
+D : Type u₂
+inst✝¹ : Category.{v₁, u₁} C
+inst✝ : Category.{v₂, u₂} D
+F : C ⥤ D
+X✝ Y✝ Z✝ : C
+f : X✝ ⟶ Y✝
+g : Y✝ ⟶ Z✝
+⊢ id (F.map f ≫ F.map g) = id (F.map f) ≫ id (F.map g)
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:117:0: Not a definitional equality: the left-hand side
+  (cylinderInclusion F).obj c
+is not definitionally equal to the right-hand side
+  Sum.inl c
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:123:34: Type mismatch
+  InducedCategory.homMk (F.map f)
+has type
+  Quiver.Hom.{v₂, u₁} X Y
+but is expected to have type
+  Quiver.Hom.{v₂, max u₁ u₂} ((cylinderInclusion F).obj X) ((cylinderInclusion F).obj Y)
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  cylinderInclusion ↦ 3
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:121:2: Cannot add `simp` attribute to `cylinderInclusion_map`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:127:0: Not a definitional equality: the left-hand side
+  Functor.obj.{v₂, v₂, max u₁ u₂, u₂} (cylinderProjection F) (Sum.inl c)
+is not definitionally equal to the right-hand side
+  Functor.obj.{v₁, v₂, u₁, u₂} F c
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:131:0: Not a definitional equality: the left-hand side
+  (cylinderProjection F).obj (Sum.inr d)
+is not definitionally equal to the right-hand side
+  d
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:137:35: Type mismatch
+  f.hom
+has type
+  cylinderObjectMap F X ⟶ cylinderObjectMap F Y
+but is expected to have type
+  (cylinderProjection F).obj X ⟶ (cylinderProjection F).obj Y
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  cylinderProjection ↦ 6
+  cylinderObjectMap ↦ 5
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:135:2: Cannot add `simp` attribute to `cylinderProjection_map_hom`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:140:8: declaration uses `sorry`
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:234:0: Not a definitional equality: the left-hand side
+  (pathProjection F).obj X
+is not definitionally equal to the right-hand side
+  X.target
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:240:31: Type mismatch
+  X.iso.inv ≫ F.map f.hom ≫ Y.iso.hom
+has type
+  X.target ⟶ Y.target
+but is expected to have type
+  (pathProjection F).obj X ⟶ (pathProjection F).obj Y
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  pathProjection ↦ 3
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:238:2: Cannot add `simp` attribute to `pathProjection_map`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:250:0: Not a definitional equality: the left-hand side
+  (pathInclusion F).obj c
+is not definitionally equal to the right-hand side
+  { source := c, target := F.obj c, iso := Iso.refl (F.obj c) }
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:256:52: Application type mismatch: The argument
+  f
+has type
+  X ⟶ Y
+but is expected to have type
+  ((pathInclusion F).obj X).source ⟶ ((pathInclusion F).obj Y).source
+in the application
+  InducedCategory.homMk f
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  pathInclusion ↦ 4
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:261:46: unsolved goals
+C : Type u₁
+D : Type u₂
+inst✝¹ : Category.{v₁, u₁} C
+inst✝ : Category.{v₂, u₂} D
+F : C ⥤ D
+X Y : C
+f : X ⟶ Y
+⊢ (pathProjection F).map ((pathInclusion F).map f) = F.map f
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:300:41: unsolved goals
+C : Type u₁
+D : Type u₂
+inst✝¹ : Category.{v₁, u₁} C
+inst✝ : Category.{v₂, u₂} D
+F : C ⥤ D
+X : Path F
+S : D
+e : (pathProjection F).obj X ≅ S
+Y : PathObject F := { source := X.source, target := S, iso := X.iso ≪≫ e }
+φ : X ≅ Y := InducedCategory.isoMk (Iso.refl X.source)
+⊢ (pathProjection F).map (InducedCategory.homMk (𝟙 X.source)) = e.hom
+Some required targets logged failures:
+- TauCeti.AlgebraicTopology.ModelCategory.Cat
+error: build failed
+✖ [2761/2762] Building TauCeti.AlgebraicTopology.ModelCategory.Cat (865ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/TauCeti/AlgebraicTopology/ModelCategory/Cat.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Cat.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Cat.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Cat.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Cat.setup.json --json
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:118:14: unsolved goals
+C : Type u₁
+D : Type u₂
+inst✝¹ : Category.{v₁, u₁} C
+inst✝ : Category.{v₂, u₂} D
+F : C ⥤ D
+X : C
+⊢ id (𝟙 (F.obj X)) = 𝟙 (cylinderObjectMap F (Sum.inl X))
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:121:18: unsolved goals
+C : Type u₁
+D : Type u₂
+inst✝¹ : Category.{v₁, u₁} C
+inst✝ : Category.{v₂, u₂} D
+F : C ⥤ D
+X✝ Y✝ Z✝ : C
+f : X✝ ⟶ Y✝
+g : Y✝ ⟶ Z✝
+⊢ id (F.map f ≫ F.map g) = id (F.map f) ≫ id (F.map g)
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:131:34: Type mismatch
+  InducedCategory.homMk (F.map f)
+has type
+  Quiver.Hom.{v₂, u₁} X Y
+but is expected to have type
+  Quiver.Hom.{v₂, max u₁ u₂} ((cylinderInclusion F).obj X) ((cylinderInclusion F).obj Y)
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:129:2: Cannot add `simp` attribute to `cylinderInclusion_map`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:148:8: declaration uses `sorry`
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:269:46: unsolved goals
+C : Type u₁
+D : Type u₂
+inst✝¹ : Category.{v₁, u₁} C
+inst✝ : Category.{v₂, u₂} D
+F : C ⥤ D
+X Y : C
+f : X ⟶ Y
+⊢ ((pathInclusion F).obj X).iso.inv ≫ F.map (InducedCategory.homMk f).hom ≫ ((pathInclusion F).obj Y).iso.hom = F.map f
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:308:41: unsolved goals
+C : Type u₁
+D : Type u₂
+inst✝¹ : Category.{v₁, u₁} C
+inst✝ : Category.{v₂, u₂} D
+F : C ⥤ D
+X : Path F
+S : D
+e : (pathProjection F).obj X ≅ S
+Y : PathObject F := { source := X.source, target := S, iso := X.iso ≪≫ e }
+φ : X ≅ Y := InducedCategory.isoMk (Iso.refl X.source)
+⊢ X.iso.inv ≫ Y.iso.hom = e.hom
+Some required targets logged failures:
+- TauCeti.AlgebraicTopology.ModelCategory.Cat
+error: build failed
+✖ [2761/2762] Building TauCeti.AlgebraicTopology.ModelCategory.Cat (857ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/TauCeti/AlgebraicTopology/ModelCategory/Cat.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Cat.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Cat.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Cat.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Cat.setup.json --json
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:315:41: unsolved goals
+C : Type u₁
+D : Type u₂
+inst✝¹ : Category.{v₁, u₁} C
+inst✝ : Category.{v₂, u₂} D
+F : C ⥤ D
+X : Path F
+S : D
+e : (pathProjection F).obj X ≅ S
+Y : PathObject F := { source := X.source, target := S, iso := X.iso ≪≫ e }
+φ : X ≅ Y := InducedCategory.isoMk (Iso.refl X.source)
+⊢ X.iso.inv ≫ (X.iso ≪≫ e).hom = e.hom
+Some required targets logged failures:
+- TauCeti.AlgebraicTopology.ModelCategory.Cat
+error: build failed
+✖ [2761/2762] Building TauCeti.AlgebraicTopology.ModelCategory.Cat (883ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/TauCeti/AlgebraicTopology/ModelCategory/Cat.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Cat.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Cat.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Cat.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Cat.setup.json --json
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:315:41: unsolved goals
+C : Type u₁
+D : Type u₂
+inst✝¹ : Category.{v₁, u₁} C
+inst✝ : Category.{v₂, u₂} D
+F : C ⥤ D
+X : Path F
+S : D
+e : (pathProjection F).obj X ≅ S
+Y : PathObject F := { source := X.source, target := S, iso := X.iso ≪≫ e }
+φ : X ≅ Y := InducedCategory.isoMk (Iso.refl X.source)
+⊢ X.iso.inv ≫ (X.iso ≪≫ e).hom = e.hom
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:321:14: This simp argument is unused:
+  Iso.trans_hom
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [φ, Y]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Some required targets logged failures:
+- TauCeti.AlgebraicTopology.ModelCategory.Cat
+error: build failed
+✖ [2761/2762] Building TauCeti.AlgebraicTopology.ModelCategory.Cat (1.2s)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/TauCeti/AlgebraicTopology/ModelCategory/Cat.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Cat.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Cat.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Cat.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Cat.setup.json --json
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:321:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?α ≪≫ ?β).hom
+in the target expression
+  (pathProjection F).map φ.hom = e.hom
+
+C : Type u₁
+D : Type u₂
+inst✝¹ : Category.{v₁, u₁} C
+inst✝ : Category.{v₂, u₂} D
+F : C ⥤ D
+X : Path F
+S : D
+e : (pathProjection F).obj X ≅ S
+Y : PathObject F := { source := X.source, target := S, iso := X.iso ≪≫ e }
+φ : X ≅ Y := InducedCategory.isoMk (Iso.refl X.source)
+⊢ (pathProjection F).map φ.hom = e.hom
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    e.hom
+  has type
+    (pathProjection F).obj X ⟶ S
+  but is expected to have type
+    (pathProjection F).obj X ⟶ (pathProjection F).obj Y
+  in the application
+    (pathProjection F).map φ.hom = e.hom
+Some required targets logged failures:
+- TauCeti.AlgebraicTopology.ModelCategory.Cat
+error: build failed
+✖ [2761/2762] Building TauCeti.AlgebraicTopology.ModelCategory.Cat (861ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/.cache/open-math-skills/tauceti/elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/lean /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/TauCeti/AlgebraicTopology/ModelCategory/Cat.lean -o /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Cat.olean -i /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/lib/lean/TauCeti/AlgebraicTopology/ModelCategory/Cat.ilean -c /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Cat.c --setup /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/sub-cat-model/.lake/build/ir/TauCeti/AlgebraicTopology/ModelCategory/Cat.setup.json --json
+error: TauCeti/AlgebraicTopology/ModelCategory/Cat.lean:323:16: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?α ≪≫ ?β).hom
+in the target expression
+  X.iso.inv ≫ 𝟙 (F.obj X.source) ≫ (X.iso ≪≫ e).hom = e.hom
+
+C : Type u₁
+D : Type u₂
+inst✝¹ : Category.{v₁, u₁} C
+inst✝ : Category.{v₂, u₂} D
+F : C ⥤ D
+X : Path F
+S : D
+e : (pathProjection F).obj X ≅ S
+Y : PathObject F := { source := X.source, target := S, iso := X.iso ≪≫ e }
+φ : X ≅ Y := InducedCategory.isoMk (Iso.refl X.source)
+⊢ X.iso.inv ≫ 𝟙 (F.obj X.source) ≫ (X.iso ≪≫ e).hom = e.hom
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    e
+  has type
+    (pathProjection F).obj X ≅ S
+  but is expected to have type
+    X.target ≅ S
+  in the application
+    X.iso ≪≫ e
+Some required targets logged failures:
+- TauCeti.AlgebraicTopology.ModelCategory.Cat
+error: build failed
+✔ [2761/2762] Built TauCeti.AlgebraicTopology.ModelCategory.Cat (872ms)
+Build completed successfully (2762 jobs).
+✔ [2759/2762] Built TauCeti.CategoryTheory.Functor.Retract (606ms)
+Build completed successfully (2762 jobs).

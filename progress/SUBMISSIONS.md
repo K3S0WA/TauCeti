@@ -1182,3 +1182,38 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
   No full verifier, external CI, PR, issue or comment was performed. Publication via `github_push`
   returned `service_error: github_unavailable: the platform's git did not finish in time`; the
   public r3 ref is absent, so no push is claimed. The safety bundle was refreshed after the result.
+
+
+### `pr/sub-cat-model` — canonical model structure on categories 2026-12-28
+
+- **Roadmap labels:** `Roadmap: ModelCategoryTheory`; MC §4.3.2 restricted to the model structure
+  and bifibrancy.
+- **Exact upstream base:** `4deea3d41f597524d7b6cdd6b61674423567a762`.
+- **Exact head:** `b838936d0993d1e237a62dac3890405d3a1809a0`.
+- **Files / additions:** new `TauCeti/AlgebraicTopology/ModelCategory/Cat.lean` (859 lines), new
+  `TauCeti/CategoryTheory/Functor/Retract.lean` (174), and
+  `TauCeti/CategoryTheory/FiberedCategory/Isofibration.lean` (+30); **+1063/−0 total**.
+- **Description.** Rezk's canonical model structure on `Cat`: weak equivalences are equivalences,
+  cofibrations are injective on objects, fibrations are isofibrations, and every object is cofibrant
+  and fibrant. The cylinder/path constructions work for arbitrary categories and universes;
+  `IsIsofibration.obj_surjective` assumes only essential surjectivity, `injectiveOnObjects` is the
+  inverse image along `Cat.objects`, and the four retract properties have public general lemmas.
+- **Explicit exclusions.** Properness, `Cat/Generating.lean`, `Cat/Generators.lean`, and
+  combinatoriality are left out until their prerequisites are merged. No properness instance,
+  generator theorem, small-object input, or combinatorial package is included.
+- **Exact-head three-check submission gate:** warning-fatal three-module build **2,762 jobs**;
+  exact-base scoped lint **204 declarations/23 documentation checks/13 environment linters/zero new
+  findings**; native LocalAxioms **205 declarations/zero violations**. All three changed-source
+  warning-fatal replays also pass. The ordinary-import consumer passes with **24 standard-only axiom
+  reports**, covering general-universe cylinder/path constructions, class equations and bifibrancy.
+  Long lines pass; declaration spans are Cat 95/max 39, retracts 5/max 43, isofibration 25/max 22,
+  consumer 10/max 29.
+- **Quality pass:** Q1/Q2 exact-name and statement searches on upstream main, pinned Mathlib and open
+  PRs found no competing implementation. Q3 is `checked` and covers every declaration and instance,
+  including private lifting helpers, with `declined` entries for unconstructed minimality examples.
+  Q4 is `checked`: independent general universes, a `Type 0` instantiation, `Cat.objects` inverse
+  image and no `@[expose]` on `modelCategory`. Q5 is `checked`: all spans at most 43 and all lines at
+  most 100 characters. See `checks/sub-cat-model/{REVIEW,QUALITY}.md` and the final logs.
+- **Verification status:** accepted for submission locally. No full verifier, external CI, push, PR,
+  issue or comment was performed. The public branch is not claimed. The safety bundle is refreshed
+  with this exact branch and head.

@@ -1,0 +1,12 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-cat-model/Consumer.lean
+  strict_surj_of_essSurj: lines 16-21, span 6
+  large_cylinder_obj_surjective: lines 22-26, span 5
+  large_path_inclusion_injective: lines 27-31, span 5
+  large_pathProjection_isIsofibration: lines 32-35, span 4
+  injectiveOnObjects_inverseImage: lines 36-40, span 5
+  injectiveOnObjects_retracts: lines 41-44, span 4
+  model_weakEquivalences: lines 45-49, span 5
+  model_cofibrations: lines 50-54, span 5
+  model_fibrations: lines 55-59, span 5
+  every_object_bifibrant: lines 60-88, span 29
+  declarations: 10; maximum span: 29

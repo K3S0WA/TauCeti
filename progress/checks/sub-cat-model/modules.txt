@@ -1,0 +1,3 @@
+TauCeti.AlgebraicTopology.ModelCategory.Cat
+TauCeti.CategoryTheory.Functor.Retract
+TauCeti.CategoryTheory.FiberedCategory.Isofibration
