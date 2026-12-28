@@ -26,7 +26,7 @@ From the reviews of 27 of our pull requests between 18 and 27 December 2026. Alm
 
 ### Proofs
 15. Nothing proved twice: a step used in two proofs, or two proofs that differ in one map, become one lemma with a parameter. After generalizing, delete the special case and update its users.
-16. No silent definitional unfolding (`change`, `show`, `rfl` across a wrapper): use a lemma, or add a comment. No existential or `Exists.choose` in a statement about a value: take the witness as an argument.
+16. No silent definitional unfolding (`change`, `show`, `rfl` across a wrapper): use a lemma, or add a comment. Before the first push look at every `rfl`, `.trans rfl`, `exact` and `.symm` that closes a goal stated with other terms; approval by an earlier panel does not settle it (#69363, 28 December, after six rounds). No existential or `Exists.choose` in a statement about a value: take the witness as an argument.
 17. At most 50 lines per proof, 100 characters per line, comments included (count characters, not bytes: use Python, not awk).
 18. Compose existing natural transformations by whiskering instead of proving naturality by hand; look at `ObjectProperty`, `MorphismProperty`, `LocalizerMorphism`, `CorepresentableBy`, `TwoSquare`, `NatIso.isIso_map_iff` first. Pass a morphism of a comma category as one argument, not as its underlying map with a hypothesis that the triangle commutes; callers then do not take it apart and rebuild it, private lemmas included (#71118).
 
