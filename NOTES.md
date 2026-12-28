@@ -2,6 +2,31 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-29 (twentieth note): repair of TauCeti#70405 (exterior of a bounded ball), review round 4
+
+Order: first the two running members, then this one (it is short), then `pr/sub-well-order-wfs-r1` (nineteenth note).
+
+New branch `pr/sub-ball-exterior-r4` from the PR head 4b6caa48e3 (public branch `pr/sub-ball-exterior`), with the newest upstream main
+merged in. Four rubrics, all findings checked and right, none about correctness:
+
+1. `openBall c r` in Ball/Opens.lean duplicates `ballOpens E r` of main, and every use has centre 0. Delete `openBall` with its lemmas and
+   state everything with `ballOpens 𝔼 R` (`univBallToOpenBall`, the sources of the embeddings, LocalDiffeomorph/Ball.lean). Do not
+   replace `ballOpens`: many files on main use it. `univBallToOpenBall` then has no argument for the centre.
+2. `isOpenEmbedding_bounded`: replace it by a general `SmoothEmbedding.isOpenEmbedding` for a `C^n` embedding between manifolds modelled on
+   spaces of the same finite dimension, `1 ≤ n`, next to `SmoothEmbedding.isLocalDiffeomorph`, with the same hypotheses as that one.
+3. `time_nonneg_iff_one_le_norm_univBallToOpenBall` and `norm_univBallToOpenBall_exp_unitBallParameter_smul`: replace both by one private or
+   public lemma that says `‖univBallToOpenBall _ ((unitBallParameter R * exp t) • u)‖ < 1 ↔ t < 0` for `u` in the unit sphere; it follows
+   from `norm_univBallToOpenBall_lt_one_iff` and `norm_smul`. Put it in BoundedBallExterior.lean, its only user.
+4. `isOpen_ballExterior_sdiff_range` in BallExterior.lean is private on main and used only there: `private` again.
+5. `boundedBallExterior_ofOpens_openBall`: for every dimension `n` and every smoothness `k`; only the lemma on nonemptiness needs `m + 1`.
+6. No file here uses a logarithm: remove `Mathlib.Analysis.SpecialFunctions.Log.Basic` from BoundedBallExterior.lean and Homeomorph.lean. If
+   Homeomorph.lean still needs `Real.exp` after 3, import `Mathlib.Analysis.Complex.Exponential`.
+7. Docstring of `unitBallParameter`: it is zero when `|R| ≤ 1`, not when `R ≤ 1` (`R = -2` gives `(√3)⁻¹`).
+8. The module docstring of Homeomorph.lean mentions the radial parametrization with values in the open ball, the parameter `(√(R² - 1))⁻¹`,
+   whose sphere goes to the unit sphere, and lists the main new declarations.
+
+Update Q2, Q3 and Q5 for the changed declarations, as text for the pull request. Build the changed modules and their direct importers only.
+
 ## 2026-12-29 (nineteenth note): clean-up of `pr/sub-well-order-wfs` before it is submitted; names changed in TauCeti#70398; new TauCeti#74446
 
 Order: the two running members (MC §5.3.1 and the repair of TauCeti#73735) first; A next, before MC §6.1.2.
