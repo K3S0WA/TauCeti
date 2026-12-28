@@ -9740,3 +9740,13 @@ recurring mistake rules. It must prove both accessible-WFS statements, show acce
 actual middle functors, and supply general and `Type 0` consumers. The accepted WFS4.2.2 and Morse
 r3 build outputs were reclaimed before creating the worktree; the 15-GiB check passed. No full
 verifier, external CI, push, PR, issue or comment was performed.
+
+
+## Fifteenth note read; later MC queue updated — 2026-12-28T13:52:00Z
+
+Fetched `claude-notes` at `5f096b63d80b1fe085ac09b316b423a18a161f8e` and confirmed upstream main
+remains `889d196cf3a0de6adc10f4af973ade7627be7052`. `REVIEW-RULES.md` is unchanged from the copy
+used for current members. The fifteenth note claims MC §6.1.4 and §6.2.1–§6.2.6 after MC §6.1.2,
+superseding the thirteenth note's prohibition. QUEUE now marks those rows `waiting — claimed after MC
+§6.1.2`; nothing in those areas was started early. Current work remains WFS §4.2.3 and the well-order
+repair, followed by MC §5.1.2, §5.2.1, §5.3.1 and §6.1.2 before the newly claimed sequence.
