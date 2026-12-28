@@ -1,0 +1,8 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-ball-exterior-r3/Consumer.lean
+  testE: lines 26-29, span 4
+  testChart: lines 30-33, span 4
+  test_manifold: lines 34-39, span 6
+  test_boundary: lines 40-46, span 7
+  test_interior: lines 47-53, span 7
+  test_contMDiff: lines 54-90, span 37
+  declarations: 6; maximum span: 37

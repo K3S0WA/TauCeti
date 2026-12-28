@@ -9597,3 +9597,31 @@ Ultramath `smy6xp3jy` started one `moonshotai/kimi-k3.1-pro` member at maximum r
 The required second-factor RLP/LLP memberships must be proved by GKR composition and adjunction
 terminality; old `⊤` packages or closure alone are not accepted. No full verifier, external CI,
 push, PR, issue or comment was performed.
+
+
+## TauCeti#70405 third-review repair accepted; `pr/sub-ball-exterior-r3` — 2026-12-28T09:26:00Z
+
+Read `claude-notes` `ba08a60036922b8c0763f726366118c34ae65479`, the thirteenth note and the
+current review rules. The running WFS §4.2.2 member `smy6xp3jy` was left unchanged.
+
+Created `pr/sub-ball-exterior-r3` from public #70405 head `06095834422c…`, merged upstream main
+`889d196cf3a0…` as `dd26dc683651…`, and committed the repair at
+`b215155384b0bac8d1bb5a0cd0a0779138739fe6`. Scope is exactly five existing files, **+230/−286**;
+`BoundarySum.lean` and #70406 are untouched. The image API is now dimension-general, the radial
+construction remains in `m + 1`, the public charted interface uses `[NeZero n]` and `1 < R`, and
+successor implementations are private with an `rfl` bridge. The radial norm/time lemmas moved to
+`Homeomorph.lean`; `openBall` gained the requested lemmas; annulus and `import all` remnants were
+removed; instances and docstrings were repaired.
+
+Fresh exact-head checks passed: **12,078-job build**, five source replays, ordinary-import consumer
+with **27 standard-only reports**, negative consumer for **11 private/deleted names**, native
+LocalAxioms **241/0**, focused module-system check, and exact-base scoped lint **234
+declarations/zero new findings**. Every changed declaration has span at most 28; the inherited
+`ballExteriorBoundaryDiffeomorph` span 51 is unchanged. Q1–Q5 covers all 51 declarations in
+`checks/sub-ball-exterior-r3/QUALITY.md`; review evidence is in `REVIEW.md` and `coordinator/`.
+
+Before the gate, only rebuildable outputs were removed: the finished bundled MC4.2.3 replay
+package's `.lake/build` directories and isolated `.lake/build`/dot-notation caches of clean,
+publicly preserved finished worktrees. No sources, refs, receipts, shared `.lake` links, running-
+member packages, or either active worktree's build folders were deleted. The public #70405 ref is
+unchanged. No full verifier, external CI, push, PR, issue or comment was performed.

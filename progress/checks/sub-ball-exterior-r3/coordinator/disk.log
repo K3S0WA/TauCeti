@@ -1,0 +1,30 @@
+2026-12-28T09:11:32Z named-build
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246863593472 16372547584  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T09:11:36Z open-replay
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246863597568 16372543488  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T09:11:38Z radial-replay
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246863597568 16372543488  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T09:11:40Z ball-replay
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246863597568 16372543488  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T09:11:43Z bounded-replay
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246863597568 16372543488  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T09:11:46Z local-replay
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246863597568 16372543488  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T09:11:47Z ordinary-consumer
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246863601664 16372539392  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T09:12:17Z native-local-axioms
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246863659008 16372482048  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T09:12:18Z focused-module-system
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246863663104 16372477952  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-28T09:12:21Z exact-base-lint
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246863675392 16372465664  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

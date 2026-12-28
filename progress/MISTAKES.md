@@ -2130,3 +2130,36 @@ Updated: 2026-12-22T09:10:00Z
     and the actual long-line checker passes. Kind: style/process. Rule 16/17: run the character-
     counted line checker on consumers as well as library sources rather than inferring their
     formatting from the source result.
+
+
+367. **The first `openBall_zero_one` proof used `rfl` and was placed before its eliminator.** The
+    exported definitions are not definitionally equal, and `coe_unitBallOpens` was not yet in scope.
+    The final theorem uses `Opens.ext` after `coe_unitBallOpens` and builds. Kind: Lean formulation/
+    module system. Rule 3/8/16: prove exported equalities through their public extensionality API
+    and check declaration order.
+
+368. **The shared radial setup initially lost required imports and a positivity premise.** The
+    moved exponential lemmas needed `Mathlib.Analysis.SpecialFunctions.Log.Basic`, the common setup
+    needed a use of `univBallToOpenBall` to retain `NormedSpace`, and the equality proof still used
+    the removed `hsum`. The final common lemma returns the norm formula and both norm characterizations
+    use it. Kind: Lean formulation/hypotheses. Rule 4/16: include the common result that justifies
+    the shared typeclass, and replay after deleting duplicated setup.
+
+369. **The `[NeZero n]` wrapper had dependent-instance and shadowing failures.** A term match did not
+    eliminate the charted-space instance correctly, and the private equality theorem shadowed `m`.
+    The definition now uses tactic-form `cases n`, and the `rfl` successor lemma has its own successor-
+    dimension section. Kind: Lean formulation/dependent types. Rule 3/16: generalize dependent
+    instances during case splits and avoid shadowed dimension binders; verify the bridge by `rfl`.
+
+370. **The concrete chart consumer initially had underdetermined model types.** `testE` and
+    `testChart` needed explicit `SmoothEmbedding` and `ChartedSpace` type ascriptions, after which
+    the ordinary-import consumer and 27 standard-only reports passed. Kind: consumer testing/Lean
+    formulation. Rule 12/16: pin every universe and model type in polymorphic test data instead of
+    treating inference failures as proof failures.
+
+371. **Review scripts distinguished inherited spans and Lean's actual error wording.** The span
+    script exits nonzero for the unchanged `ballExteriorBoundaryDiffeomorph` span 51, while every
+    new/changed declaration is at most 28; this inherited exception is checked explicitly rather than
+    hidden. The negative consumer reports `Unknown identifier`, not `Unknown constant`, so its
+    assertion uses the actual text. Kind: process/tooling. Rule 16: read checker exit codes and
+    diagnostics, and distinguish inherited baseline issues from candidate defects.

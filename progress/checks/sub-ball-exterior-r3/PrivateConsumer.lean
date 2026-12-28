@@ -1,0 +1,13 @@
+import TauCeti.Geometry.Manifold.Boundary.BoundedBallExterior
+
+#check SmoothEmbedding.boundedBallExteriorSuccChartedSpace
+#check SmoothEmbedding.boundary_boundedBallExteriorSuccChartedSpace
+#check SmoothEmbedding.interior_boundedBallExteriorSuccChartedSpace
+#check SmoothEmbedding.isManifold_boundedBallExteriorSuccChartedSpace
+#check SmoothEmbedding.contMDiff_subtypeVal_boundedBallExteriorSuccChartedSpace
+#check SmoothEmbedding.boundedBallExteriorChartedSpace_succ
+#check SmoothEmbedding.imageRadialAnnulus
+#check SmoothEmbedding.boundedRadialAnnulus
+#check SmoothEmbedding.boundedRadialAnnulus_eq
+#check TauCeti.norm_boundedRadialBicollar_source
+#check TauCeti.radial_time_iff_one_le_radius

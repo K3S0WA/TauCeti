@@ -1217,3 +1217,35 @@ Existing cloven/algebraic/accessible-WFS and reserved Claude branches are not re
 - **Verification status:** accepted for submission locally. No full verifier, external CI, push, PR,
   issue or comment was performed. The public branch is not claimed. The safety bundle is refreshed
   with this exact branch and head.
+
+
+### `pr/sub-ball-exterior-r3` — third-review bounded ball exterior repair 2026-12-28
+
+- **Roadmap labels:** `Roadmap: GeometricTopology`; GT1.2.01–1.2.04, repairing TauCeti#70405.
+- **Original PR head:** `06095834422c706533715fe2dfa49f190d2639e1`.
+- **Upstream base and merge:** upstream main `889d196cf3a0de6adc10f4af973ade7627be7052`, merged as
+  `dd26dc68365111eccbb57cb23c9f3a6e95bd9d29`.
+- **Exact head:** `b215155384b0bac8d1bb5a0cd0a0779138739fe6`.
+- **Files / additions:** `Analysis/Normed/Module/Ball/Opens.lean`, `Ball/Homeomorph.lean`,
+  `Geometry/Manifold/Boundary/BallExterior.lean`, `Boundary/BoundedBallExterior.lean`, and
+  `Geometry/Manifold/LocalDiffeomorph/Ball.lean`; **+230/−286 across five existing files**.
+  `BoundarySum.lean` and all #70406 content are untouched.
+- **Description.** Generalizes the embedded-image API to arbitrary dimensions while retaining the
+  radial construction in dimension `m + 1`. The public charted space uses `[NeZero n]` and `1 < R`;
+  successor implementations are private and joined by an `rfl` lemma. Removes unused manifold
+  instances and the annulus API, moves the radial norm/time lemmas to their canonical home, adds
+  the `openBall` membership/unit-ball lemmas, removes the unnecessary local-diffeomorphism
+  `import all`, and completes the requested documentation changes.
+- **Quality pass:** Q1–Q5 covers all **51** added or changed declarations, including private
+  helpers. Q1–Q2 checked against current upstream, pinned Mathlib, the accepted r2 source, and the
+  public PR head. Q3 supplies explicit counterexamples for the numerical hypotheses and specific
+  `declined` reasons for structural hypotheses. Q4 checks arbitrary dimensions/universes and the
+  ordinary-import one-dimensional consumer, plus the private-name negative consumer. Q5 passes:
+  every new or changed declaration has span at most 28; the inherited
+  `ballExteriorBoundaryDiffeomorph` span 51 is unchanged. See
+  `checks/sub-ball-exterior-r3/{REVIEW,QUALITY}.md`.
+- **Verification status:** accepted locally. Exact-head **12,078-job build**, five source replays,
+  **27 standard-only reports**, native LocalAxioms **241/0**, focused module-system check, and
+  exact-base scoped lint **234 declarations/zero new findings**. No full verifier, external CI,
+  push, PR, issue or comment was performed. The public #70405 ref remains `06095834422…`. The
+  safety bundle is refreshed after this result.

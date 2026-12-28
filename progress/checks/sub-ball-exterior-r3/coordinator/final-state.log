@@ -1,0 +1,17 @@
+2026-12-28T09:18:41Z
+## pr/sub-ball-exterior-r3...omm/pr/sub-ball-exterior [ahead 2299]
+b215155384b0bac8d1bb5a0cd0a0779138739fe6
+1aae28c0653bd8300bbe8efe4663fbf93d3d04da154b7f3b6c971cf79105db83  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-ball-exterior-r3/TauCeti/Analysis/Normed/Module/Ball/Opens.lean
+fca4fa84a7cadccd89321fa969638d8a96cac905ec710c15adb73e427f5be1cc  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-ball-exterior-r3/TauCeti/Analysis/Normed/Module/Ball/Homeomorph.lean
+9225559a028466a753362a72c78902476a7c58e20a0cc9305d3568f5fabf3768  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-ball-exterior-r3/TauCeti/Geometry/Manifold/Boundary/BallExterior.lean
+9dc083af87ffc7d7807b4cdf4d2558d39cfe7f9cad07b4b4c5393d2925f25230  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-ball-exterior-r3/TauCeti/Geometry/Manifold/Boundary/BoundedBallExterior.lean
+cda11915c3af0aebb3a0112462e4c2cb20f58fabb1ea754a5ecb5aed10754b2f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../sub-ball-exterior-r3/TauCeti/Geometry/Manifold/LocalDiffeomorph/Ball.lean
+fed76af9d3d57a6dd87db55061aeac60101b7ee28d71d16880e3e06288d55195  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-ball-exterior-r3/Consumer.lean
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-ball-exterior-r3/coordinator/bounded-spans.log:  declarations: 31; maximum span: 28
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-ball-exterior-r3/coordinator/local-spans.log:  declarations: 1; maximum span: 22
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-ball-exterior-r3/coordinator/ball-spans.log:  declarations: 26; maximum span: 51
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-ball-exterior-r3/coordinator/consumer-spans.log:  declarations: 6; maximum span: 37
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-ball-exterior-r3/coordinator/radial-spans.log:  declarations: 48; maximum span: 27
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/progress/checks/sub-ball-exterior-r3/coordinator/open-spans.log:  declarations: 34; maximum span: 10
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/vda4      265400401920 246877958144 16358182912  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
