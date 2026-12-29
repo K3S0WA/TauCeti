@@ -99,6 +99,7 @@ lemma rlp_evaluationRightAdjoint [HasLimitsOfSize.{w, w} M]
 lemma llp_evaluationLeftAdjoint
     (T : MorphismProperty M) (d : D) {X Y : M} (p : X ⟶ Y) (hp : T.llp p) (e : D) :
     T.llp (((evaluationLeftAdjoint M d).map p).app e) := by
+  -- Mathlib computes this component of evaluation's left adjoint as a coproduct.
   change T.llp (Limits.Sigma.map (fun _ : d ⟶ e => p))
   let α : Discrete.functor (fun _ : d ⟶ e => X) ⟶
       Discrete.functor (fun _ : d ⟶ e => Y) := Discrete.natTrans (fun _ => p)

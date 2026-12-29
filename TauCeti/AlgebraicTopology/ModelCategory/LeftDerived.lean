@@ -59,7 +59,7 @@ localize the weak equivalences of `D`. Then `F ⋙ L` has a left derived functor
 the weak equivalences of `C`.
 
 Brown's cofibrant inclusion derives `F ⋙ L`: on a cofibration which is a weak equivalence,
-`IsLeftQuillen.map_trivialCofibration` supplies the required weak equivalence in `D`. The
+`IsLeftQuillen.map_weakEquivalence_of_cofibration` gives the required weak equivalence in `D`. The
 resulting pointwise existence theorem and the standard derived-functor existence construction
 give the conclusion. -/
 theorem hasLeftDerivedFunctor_of_isLeftQuillen (F : C ⥤ D) [IsLeftQuillen F]
@@ -116,7 +116,7 @@ and `D`, and let `(LF, α)` be a left derived functor of `F ⋙ LD`, where
 
 The hypothesis `h` supplied to `LocalizerMorphism.Derives.isLeftDerivedFunctor_comp` is Brown's
 cofibrant-inclusion derives witness for `F ⋙ LD`; its restricted trivial-cofibration input comes
-from `IsLeftQuillen.map_trivialCofibration`. -/
+from `IsLeftQuillen.map_weakEquivalence_of_cofibration`. -/
 theorem isLeftDerivedFunctor_comp_of_isLeftQuillen
     (F : C ⥤ D) [IsLeftQuillen F]
     {HC : Type u''} [Category.{v''} HC] {HD : Type u'''} [Category.{v'''} HD]

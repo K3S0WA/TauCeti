@@ -19,8 +19,8 @@ it remains right derived after arbitrary postcomposition. Brown's lemma for fibr
 supplies the derivability input in each case; the general derivability-structure API supplies the
 existence, characterization, and postcomposition arguments. For `G : D ⥤ C` and `LC : C ⥤ HC`,
 the common Brown input is `h : (FibrantObject.localizerMorphism D).Derives (G ⋙ LC)`, obtained
-from `IsRightQuillen.map_trivialFibration`. In the latter two results, the second localization
-enters through the unit `β : G ⋙ LC ⟶ LD ⋙ RG`.
+from `IsRightQuillen.map_weakEquivalence_of_fibration`. In the last two results, the second
+localization enters via the unit `β : G ⋙ LC ⟶ LD ⋙ RG`.
 
 ## References
 
