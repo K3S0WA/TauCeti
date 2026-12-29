@@ -8,6 +8,7 @@ module
 public import TauCeti.AlgebraicTopology.ModelCategory.Projective.Diagram
 public import TauCeti.AlgebraicTopology.ModelCategory.DerivedColimits
 public import TauCeti.AlgebraicTopology.ModelCategory.DerivedLimits
+public import TauCeti.AlgebraicTopology.ModelCategory.DerivedKan
 public import TauCeti.AlgebraicTopology.ModelCategory.AccessibleInduced
 public import TauCeti.AlgebraicTopology.ModelCategory.Pi
 public import TauCeti.AlgebraicTopology.ModelCategory.Proper
@@ -33,7 +34,9 @@ The colimit-constant adjunction is Quillen for the projective structure, and the
 constant-limit adjunction is Quillen for the injective structure. Their derived adjunctions compute
 homotopy colimits and limits. Ordinary (co)limit (co)cones of projectively cofibrant and injectively
 fibrant diagrams exhibit these homotopy (co)limits, and the standard cofibrant and fibrant
-resolutions are levelwise trivial in the required classes.
+resolutions are levelwise trivial in the required classes. The Kan adjunctions likewise detect
+homotopy left and right Kan extensions by projectively cofibrant and injectively fibrant
+replacement, in one-resolution, every-resolution, and some-resolution forms.
 
 Restriction to the objects of `D` is expressed through the product/discrete-functor equivalence.
 Its left and right Kan extensions supply the two adjoints used by the induced-model-structure
@@ -82,7 +85,7 @@ namespace HomotopicalAlgebra
 
 open CategoryTheory Limits MorphismProperty CategoryTheory.Localization
 
-universe w w' v v' u u' vH uH vHJ uHJ
+universe w w' v v' u u' vH uH vHJ uHJ vHD' uHD'
 
 variable (D : Type w) [SmallCategory D] (M : Type u) [Category.{v} M]
   [ModelCategory M] [hM : IsAccessibleModel.{w} M]
@@ -572,6 +575,303 @@ theorem isQuillen_ranAdjunction_accessibleInjectiveModelCategory
     simpa only [Functor.whiskeringLeft_obj_map, Functor.whiskerLeft_app] using hp (f.obj d)
 
 end KanRestriction
+
+noncomputable section
+
+section AccessibleDerivedKan
+
+variable (D' : Type w') [SmallCategory D'] [hM' : IsAccessibleModel.{w'} M] (f : D ⥤ D')
+  {H : Type uH} [Category.{vH} H] {HJ : Type uHJ} [Category.{vHJ} HJ]
+  {HD' : Type uHD'} [Category.{vHD'} HD']
+  (L : M ⥤ H) [L.IsLocalization (weakEquivalences M)]
+  (LD : (D ⥤ M) ⥤ HJ) [LD.IsLocalization ((weakEquivalences M).functorCategory D)]
+  (LD' : (D' ⥤ M) ⥤ HD') [LD'.IsLocalization ((weakEquivalences M).functorCategory D')]
+
+section Projective
+
+variable [∀ X : D ⥤ M, f.HasLeftKanExtension X]
+
+include hM hM'
+
+local instance projectiveSourceModelCategory : ModelCategory (D ⥤ M) :=
+  @accessibleProjectiveModelCategory D _ M _ _ hM
+local instance projectiveTargetModelCategory : ModelCategory (D' ⥤ M) :=
+  @accessibleProjectiveModelCategory D' _ M _ _ hM'
+local instance projectiveSourceLocalization : LD.IsLocalization (weakEquivalences (D ⥤ M)) :=
+  Quillen.isLocalization_diagram_of_levelwise LD
+    (@weakEquivalences_accessibleProjectiveModelCategory D _ M _ _ hM)
+local instance projectiveTargetLocalization : LD'.IsLocalization (weakEquivalences (D' ⥤ M)) :=
+  Quillen.isLocalization_diagram_of_levelwise LD'
+    (@weakEquivalences_accessibleProjectiveModelCategory D' _ M _ _ hM')
+/-- A candidate is a homotopy left Kan extension for the projective structures exactly when one
+projectively cofibrant replacement has weak-equivalent induced map. -/
+theorem isHomotopyLeftKanExtension_iff_weakEquivalence_projective
+    {F : D ⥤ M} {G : D' ⥤ M} (η : F ⟶
+      (restrictionLocalizerMorphism (weakEquivalences M) f).functor.obj G)
+    {F' : D ⥤ M} (τ : F' ⟶ F)
+    (hτ : @WeakEquivalence (D ⥤ M) _ _ _ τ
+        (@accessibleProjectiveModelCategory D _ M _ _ hM).categoryWithWeakEquivalences)
+    (hF' : @IsCofibrant (D ⥤ M) _
+      (@accessibleProjectiveModelCategory D _ M _ _ hM).categoryWithCofibrations _ F') :
+    IsHomotopyLeftKanExtension (restrictionLocalizerMorphism (weakEquivalences M) f) LD' LD η ↔
+      @WeakEquivalence (D' ⥤ M) _ _ _ (f.lan.map τ ≫ ((f.lanAdjunction M).homEquiv F G).symm η)
+        (@accessibleProjectiveModelCategory D' _ M _ _ hM').categoryWithWeakEquivalences := by
+  exact @Quillen.isHomotopyLeftKanExtension_iff_weakEquivalence
+    _ _ _ _ _ _ _ _ _ _ LD _ LD' _ (restrictionLocalizerMorphism (weakEquivalences M) f) _
+    (f.lanAdjunction M)
+    (@isQuillen_lanAdjunction_accessibleProjectiveModelCategory D _ M _ _ hM D' _ hM' f
+      inferInstance) _ _ η _ τ hτ hF'
+
+/-- The standard projectively cofibrant resolution computes an exhibited homotopy left Kan
+extension. -/
+theorem weakEquivalence_leftKan_cofibrant_resolution_projective
+    {F : D ⥤ M} {G : D' ⥤ M} (η : F ⟶
+      (restrictionLocalizerMorphism (weakEquivalences M) f).functor.obj G)
+    (h : IsHomotopyLeftKanExtension (restrictionLocalizerMorphism (weakEquivalences M) f)
+      LD' LD η) :
+    @WeakEquivalence (D' ⥤ M) _ _ _ (f.lan.map (@CofibrantObject.HoCat.pResolutionObj (D ⥤ M) _
+        (@accessibleProjectiveModelCategory D _ M _ _ hM) F) ≫
+        ((f.lanAdjunction M).homEquiv F G).symm η)
+        (@accessibleProjectiveModelCategory D' _ M _ _ hM').categoryWithWeakEquivalences := by
+  exact (isHomotopyLeftKanExtension_iff_weakEquivalence_projective
+      (hM := hM) (hM' := hM') D M D' f LD LD' η
+    (@CofibrantObject.HoCat.pResolutionObj (D ⥤ M) _
+      (@accessibleProjectiveModelCategory D _ M _ _ hM) F) inferInstance inferInstance).1 h
+
+/-- Every projectively cofibrant resolution detects a homotopy left Kan extension. -/
+theorem isHomotopyLeftKanExtension_iff_forall_cofibrant_resolution_projective
+    {F : D ⥤ M} {G : D' ⥤ M} (η : F ⟶
+      (restrictionLocalizerMorphism (weakEquivalences M) f).functor.obj G) :
+    IsHomotopyLeftKanExtension (restrictionLocalizerMorphism (weakEquivalences M) f) LD' LD η ↔
+      ∀ {F' : D ⥤ M} (τ : F' ⟶ F),
+        @IsCofibrant (D ⥤ M) _
+          (@accessibleProjectiveModelCategory D _ M _ _ hM).categoryWithCofibrations _ F' →
+        @WeakEquivalence (D ⥤ M) _ _ _ τ
+        (@accessibleProjectiveModelCategory D _ M _ _ hM).categoryWithWeakEquivalences →
+        @WeakEquivalence (D' ⥤ M) _ _ _ (f.lan.map τ ≫ ((f.lanAdjunction M).homEquiv F G).symm η)
+        (@accessibleProjectiveModelCategory D' _ M _ _ hM').categoryWithWeakEquivalences := by
+  constructor
+  · intro h F' τ hF' hτ
+    exact (isHomotopyLeftKanExtension_iff_weakEquivalence_projective
+      (hM := hM) (hM' := hM') D M D' f LD LD' η τ hτ hF').1 h
+  · intro h
+    apply (isHomotopyLeftKanExtension_iff_weakEquivalence_projective
+      (hM := hM) (hM' := hM') D M D' f LD LD' η
+      (@CofibrantObject.HoCat.pResolutionObj (D ⥤ M) _
+        (@accessibleProjectiveModelCategory D _ M _ _ hM) F) inferInstance inferInstance).2
+    exact h _ inferInstance inferInstance
+
+/-- Some projectively cofibrant resolution detects a homotopy left Kan extension. -/
+theorem isHomotopyLeftKanExtension_iff_exists_cofibrant_resolution_projective
+    {F : D ⥤ M} {G : D' ⥤ M} (η : F ⟶
+      (restrictionLocalizerMorphism (weakEquivalences M) f).functor.obj G) :
+    IsHomotopyLeftKanExtension (restrictionLocalizerMorphism (weakEquivalences M) f) LD' LD η ↔
+      ∃ (F' : D ⥤ M) (τ : F' ⟶ F),
+        @IsCofibrant (D ⥤ M) _
+          (@accessibleProjectiveModelCategory D _ M _ _ hM).categoryWithCofibrations _ F' ∧
+        @WeakEquivalence (D ⥤ M) _ _ _ τ
+        (@accessibleProjectiveModelCategory D _ M _ _ hM).categoryWithWeakEquivalences ∧
+        @WeakEquivalence (D' ⥤ M) _ _ _ (f.lan.map τ ≫ ((f.lanAdjunction M).homEquiv F G).symm η)
+        (@accessibleProjectiveModelCategory D' _ M _ _ hM').categoryWithWeakEquivalences := by
+  constructor
+  · intro h
+    exact ⟨CofibrantObject.HoCat.resolutionObj F, CofibrantObject.HoCat.pResolutionObj F,
+      inferInstance, inferInstance, (isHomotopyLeftKanExtension_iff_weakEquivalence_projective
+      (hM := hM) (hM' := hM') D M D' f LD LD' η
+        (@CofibrantObject.HoCat.pResolutionObj (D ⥤ M) _
+          (@accessibleProjectiveModelCategory D _ M _ _ hM) F) inferInstance inferInstance).1 h⟩
+  · rintro ⟨F', τ, hF', hτ, hq⟩
+    exact (isHomotopyLeftKanExtension_iff_weakEquivalence_projective
+      (hM := hM) (hM' := hM') D M D' f LD LD' η τ hτ hF').2 hq
+
+include LD LD' in
+/-- The some-resolution and every-resolution projective left Kan criteria are equivalent. -/
+theorem exists_leftKan_cofibrant_resolution_iff_forall_projective
+    {F : D ⥤ M} {G : D' ⥤ M} (η : F ⟶
+      (restrictionLocalizerMorphism (weakEquivalences M) f).functor.obj G) :
+    (∃ (F' : D ⥤ M) (τ : F' ⟶ F),
+      @IsCofibrant (D ⥤ M) _
+        (@accessibleProjectiveModelCategory D _ M _ _ hM).categoryWithCofibrations _ F' ∧
+      @WeakEquivalence (D ⥤ M) _ _ _ τ
+        (@accessibleProjectiveModelCategory D _ M _ _ hM).categoryWithWeakEquivalences ∧
+      @WeakEquivalence (D' ⥤ M) _ _ _ (f.lan.map τ ≫ ((f.lanAdjunction M).homEquiv F G).symm η)
+        (@accessibleProjectiveModelCategory D' _ M _ _ hM').categoryWithWeakEquivalences) ↔
+    ∀ {F' : D ⥤ M} (τ : F' ⟶ F),
+      @IsCofibrant (D ⥤ M) _
+        (@accessibleProjectiveModelCategory D _ M _ _ hM).categoryWithCofibrations _ F' →
+      @WeakEquivalence (D ⥤ M) _ _ _ τ
+        (@accessibleProjectiveModelCategory D _ M _ _ hM).categoryWithWeakEquivalences →
+      @WeakEquivalence (D' ⥤ M) _ _ _ (f.lan.map τ ≫ ((f.lanAdjunction M).homEquiv F G).symm η)
+        (@accessibleProjectiveModelCategory D' _ M _ _ hM').categoryWithWeakEquivalences := by
+  exact (isHomotopyLeftKanExtension_iff_exists_cofibrant_resolution_projective
+    (hM := hM) (hM' := hM') D M D' f LD LD' η).symm.trans
+    (isHomotopyLeftKanExtension_iff_forall_cofibrant_resolution_projective
+      (hM := hM) (hM' := hM') D M D' f LD LD' η)
+
+/-- The left Kan unit of a projectively cofibrant diagram exhibits a homotopy left Kan extension. -/
+theorem isHomotopyLeftKanExtension_unit_of_isCofibrant_projective
+    {F : D ⥤ M}
+    (hF : @IsCofibrant (D ⥤ M) _
+      (@accessibleProjectiveModelCategory D _ M _ _ hM).categoryWithCofibrations _ F) :
+    IsHomotopyLeftKanExtension (restrictionLocalizerMorphism (weakEquivalences M) f) LD' LD
+      ((f.lanAdjunction M).unit.app F) := by
+  apply (isHomotopyLeftKanExtension_iff_weakEquivalence_projective
+      (hM := hM) (hM' := hM') D M D' f LD LD'
+    ((f.lanAdjunction M).unit.app F) (𝟙 F)
+    ((weakEquivalence_iff _).2 (MorphismProperty.id_mem _ _)) hF).2
+  have hq : ((f.lanAdjunction M).homEquiv F (f.lan.obj F)).symm
+      ((f.lanAdjunction M).unit.app F) = 𝟙 (f.lan.obj F) :=
+    (f.lanAdjunction M).homEquiv_symm_unit F
+  simp only [Functor.id_obj, hq, CategoryTheory.Functor.map_id, Category.comp_id]
+  infer_instance
+
+end Projective
+
+section Injective
+
+variable [∀ X : D ⥤ M, f.HasRightKanExtension X]
+
+include hM hM'
+
+local instance injectiveSourceModelCategory : ModelCategory (D ⥤ M) :=
+  @accessibleInjectiveModelCategory D _ M _ _ hM
+local instance injectiveTargetModelCategory : ModelCategory (D' ⥤ M) :=
+  @accessibleInjectiveModelCategory D' _ M _ _ hM'
+local instance injectiveSourceLocalization : LD.IsLocalization (weakEquivalences (D ⥤ M)) :=
+  Quillen.isLocalization_diagram_of_levelwise LD
+    (@weakEquivalences_accessibleInjectiveModelCategory D _ M _ _ hM)
+local instance injectiveTargetLocalization : LD'.IsLocalization (weakEquivalences (D' ⥤ M)) :=
+  Quillen.isLocalization_diagram_of_levelwise LD'
+    (@weakEquivalences_accessibleInjectiveModelCategory D' _ M _ _ hM')
+/-- A candidate is a homotopy right Kan extension for the injective structures exactly when one
+injectively fibrant replacement has weak-equivalent induced map. -/
+theorem isHomotopyRightKanExtension_iff_weakEquivalence_injective
+    {G : D' ⥤ M} {F : D ⥤ M} (η :
+      (restrictionLocalizerMorphism (weakEquivalences M) f).functor.obj G ⟶ F)
+    {F' : D ⥤ M} (τ : F ⟶ F')
+    (hτ : @WeakEquivalence (D ⥤ M) _ _ _ τ
+        (@accessibleInjectiveModelCategory D _ M _ _ hM).categoryWithWeakEquivalences)
+    (hF' : @IsFibrant (D ⥤ M) _
+      (@accessibleInjectiveModelCategory D _ M _ _ hM).categoryWithFibrations _ F') :
+    IsHomotopyRightKanExtension (restrictionLocalizerMorphism (weakEquivalences M) f) LD' LD η ↔
+      @WeakEquivalence (D' ⥤ M) _ _ _ ((f.ranAdjunction M).homEquiv G F η ≫ f.ran.map τ)
+        (@accessibleInjectiveModelCategory D' _ M _ _ hM').categoryWithWeakEquivalences := by
+  exact @Quillen.isHomotopyRightKanExtension_iff_weakEquivalence
+    _ _ _ _ _ _ _ _ _ _ LD' _ LD _ (restrictionLocalizerMorphism (weakEquivalences M) f) _
+    (f.ranAdjunction M)
+    (@isQuillen_ranAdjunction_accessibleInjectiveModelCategory D _ M _ _ hM D' _ hM' f
+      inferInstance) _ _ η _ τ hτ hF'
+
+/-- The standard injectively fibrant resolution computes an exhibited homotopy right Kan
+extension. -/
+theorem weakEquivalence_rightKan_fibrant_resolution_injective
+    {G : D' ⥤ M} {F : D ⥤ M} (η :
+      (restrictionLocalizerMorphism (weakEquivalences M) f).functor.obj G ⟶ F)
+    (h : IsHomotopyRightKanExtension (restrictionLocalizerMorphism (weakEquivalences M) f)
+      LD' LD η) :
+    @WeakEquivalence (D' ⥤ M) _ _ _ ((f.ranAdjunction M).homEquiv G F η ≫
+        f.ran.map (@FibrantObject.HoCat.iResolutionObj (D ⥤ M) _
+          (@accessibleInjectiveModelCategory D _ M _ _ hM) F))
+        (@accessibleInjectiveModelCategory D' _ M _ _ hM').categoryWithWeakEquivalences := by
+  exact (isHomotopyRightKanExtension_iff_weakEquivalence_injective
+      (hM := hM) (hM' := hM') D M D' f LD LD' η
+    (@FibrantObject.HoCat.iResolutionObj (D ⥤ M) _
+      (@accessibleInjectiveModelCategory D _ M _ _ hM) F) inferInstance inferInstance).1 h
+
+/-- Every injectively fibrant resolution detects a homotopy right Kan extension. -/
+theorem isHomotopyRightKanExtension_iff_forall_fibrant_resolution_injective
+    {G : D' ⥤ M} {F : D ⥤ M} (η :
+      (restrictionLocalizerMorphism (weakEquivalences M) f).functor.obj G ⟶ F) :
+    IsHomotopyRightKanExtension (restrictionLocalizerMorphism (weakEquivalences M) f) LD' LD η ↔
+      ∀ {F' : D ⥤ M} (τ : F ⟶ F'),
+        @IsFibrant (D ⥤ M) _
+          (@accessibleInjectiveModelCategory D _ M _ _ hM).categoryWithFibrations _ F' →
+        @WeakEquivalence (D ⥤ M) _ _ _ τ
+        (@accessibleInjectiveModelCategory D _ M _ _ hM).categoryWithWeakEquivalences →
+        @WeakEquivalence (D' ⥤ M) _ _ _ ((f.ranAdjunction M).homEquiv G F η ≫ f.ran.map τ)
+        (@accessibleInjectiveModelCategory D' _ M _ _ hM').categoryWithWeakEquivalences := by
+  constructor
+  · intro h F' τ hF' hτ
+    exact (isHomotopyRightKanExtension_iff_weakEquivalence_injective
+      (hM := hM) (hM' := hM') D M D' f LD LD' η τ hτ hF').1 h
+  · intro h
+    apply (isHomotopyRightKanExtension_iff_weakEquivalence_injective
+      (hM := hM) (hM' := hM') D M D' f LD LD' η
+      (@FibrantObject.HoCat.iResolutionObj (D ⥤ M) _
+        (@accessibleInjectiveModelCategory D _ M _ _ hM) F) inferInstance inferInstance).2
+    exact h _ inferInstance inferInstance
+
+/-- Some injectively fibrant resolution detects a homotopy right Kan extension. -/
+theorem isHomotopyRightKanExtension_iff_exists_fibrant_resolution_injective
+    {G : D' ⥤ M} {F : D ⥤ M} (η :
+      (restrictionLocalizerMorphism (weakEquivalences M) f).functor.obj G ⟶ F) :
+    IsHomotopyRightKanExtension (restrictionLocalizerMorphism (weakEquivalences M) f) LD' LD η ↔
+      ∃ (F' : D ⥤ M) (τ : F ⟶ F'),
+        @IsFibrant (D ⥤ M) _
+          (@accessibleInjectiveModelCategory D _ M _ _ hM).categoryWithFibrations _ F' ∧
+        @WeakEquivalence (D ⥤ M) _ _ _ τ
+        (@accessibleInjectiveModelCategory D _ M _ _ hM).categoryWithWeakEquivalences ∧
+        @WeakEquivalence (D' ⥤ M) _ _ _ ((f.ranAdjunction M).homEquiv G F η ≫ f.ran.map τ)
+        (@accessibleInjectiveModelCategory D' _ M _ _ hM').categoryWithWeakEquivalences := by
+  constructor
+  · intro h
+    exact ⟨FibrantObject.HoCat.resolutionObj F, FibrantObject.HoCat.iResolutionObj F,
+      inferInstance, inferInstance, (isHomotopyRightKanExtension_iff_weakEquivalence_injective
+      (hM := hM) (hM' := hM') D M D' f LD LD' η
+        (@FibrantObject.HoCat.iResolutionObj (D ⥤ M) _
+          (@accessibleInjectiveModelCategory D _ M _ _ hM) F) inferInstance inferInstance).1 h⟩
+  · rintro ⟨F', τ, hF', hτ, hq⟩
+    exact (isHomotopyRightKanExtension_iff_weakEquivalence_injective
+      (hM := hM) (hM' := hM') D M D' f LD LD' η τ hτ hF').2 hq
+
+include LD LD' in
+/-- The some-resolution and every-resolution injective right Kan criteria are equivalent. -/
+theorem exists_rightKan_fibrant_resolution_iff_forall_injective
+    {G : D' ⥤ M} {F : D ⥤ M} (η :
+      (restrictionLocalizerMorphism (weakEquivalences M) f).functor.obj G ⟶ F) :
+    (∃ (F' : D ⥤ M) (τ : F ⟶ F'),
+      @IsFibrant (D ⥤ M) _
+        (@accessibleInjectiveModelCategory D _ M _ _ hM).categoryWithFibrations _ F' ∧
+      @WeakEquivalence (D ⥤ M) _ _ _ τ
+        (@accessibleInjectiveModelCategory D _ M _ _ hM).categoryWithWeakEquivalences ∧
+      @WeakEquivalence (D' ⥤ M) _ _ _ ((f.ranAdjunction M).homEquiv G F η ≫ f.ran.map τ)
+        (@accessibleInjectiveModelCategory D' _ M _ _ hM').categoryWithWeakEquivalences) ↔
+    ∀ {F' : D ⥤ M} (τ : F ⟶ F'),
+      @IsFibrant (D ⥤ M) _
+        (@accessibleInjectiveModelCategory D _ M _ _ hM).categoryWithFibrations _ F' →
+      @WeakEquivalence (D ⥤ M) _ _ _ τ
+        (@accessibleInjectiveModelCategory D _ M _ _ hM).categoryWithWeakEquivalences →
+      @WeakEquivalence (D' ⥤ M) _ _ _ ((f.ranAdjunction M).homEquiv G F η ≫ f.ran.map τ)
+        (@accessibleInjectiveModelCategory D' _ M _ _ hM').categoryWithWeakEquivalences := by
+  exact (isHomotopyRightKanExtension_iff_exists_fibrant_resolution_injective
+    (hM := hM) (hM' := hM') D M D' f LD LD' η).symm.trans
+    (isHomotopyRightKanExtension_iff_forall_fibrant_resolution_injective
+      (hM := hM) (hM' := hM') D M D' f LD LD' η)
+
+/-- The right Kan counit of an injectively fibrant diagram exhibits a homotopy right Kan
+extension. -/
+theorem isHomotopyRightKanExtension_counit_of_isFibrant_injective
+    {F : D ⥤ M}
+    (hF : @IsFibrant (D ⥤ M) _
+      (@accessibleInjectiveModelCategory D _ M _ _ hM).categoryWithFibrations _ F) :
+    IsHomotopyRightKanExtension (restrictionLocalizerMorphism (weakEquivalences M) f) LD' LD
+      ((f.ranAdjunction M).counit.app F) := by
+  apply (isHomotopyRightKanExtension_iff_weakEquivalence_injective
+      (hM := hM) (hM' := hM') D M D' f LD LD'
+    ((f.ranAdjunction M).counit.app F) (𝟙 F)
+    ((weakEquivalence_iff _).2 (MorphismProperty.id_mem _ _)) hF).2
+  have hq : (f.ranAdjunction M).homEquiv (f.ran.obj F) F
+      ((f.ranAdjunction M).counit.app F) = 𝟙 (f.ran.obj F) := by
+    apply ((f.ranAdjunction M).homEquiv _ _).symm.injective
+    exact (Equiv.symm_apply_apply _ _).trans ((f.ranAdjunction M).homEquiv_symm_id F).symm
+  simp only [Functor.id_obj, hq, CategoryTheory.Functor.map_id, Category.id_comp]
+  infer_instance
+
+end Injective
+
+end AccessibleDerivedKan
+
+end
 
 section BasePostcomposition
 
