@@ -393,6 +393,7 @@ theorem fibrations_accessibleInjectiveModelCategory_le :
 
 section AccessibleDerivedColimits
 
+/-- The projective diagram model structure used by the derived-colimit statements. -/
 noncomputable local instance projectiveModelCategoryForDerived : ModelCategory (D ⥤ M) :=
   accessibleProjectiveModelCategory D M
 
@@ -444,6 +445,7 @@ end AccessibleDerivedColimits
 
 section AccessibleDerivedLimits
 
+/-- The injective diagram model structure used by the derived-limit statements. -/
 noncomputable local instance injectiveModelCategoryForDerived : ModelCategory (D ⥤ M) :=
   accessibleInjectiveModelCategory D M
 
