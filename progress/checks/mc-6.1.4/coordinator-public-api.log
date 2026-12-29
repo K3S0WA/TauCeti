@@ -1,0 +1,71 @@
+Projective.llp_evaluationLeftAdjoint : ∀ (D : Type u_1) [inst : SmallCategory D] (M : Type u_3)
+  [inst_1 : Category.{u_2, u_3} M] [inst_2 : HasColimitsOfSize.{u_1, u_1, u_2, u_3} M] (T : MorphismProperty M) (d : D)
+  {X Y : M} (p : X ⟶ Y), T.llp p → ∀ (e : D), T.llp (((evaluationLeftAdjoint M d).map p).app e)
+cofibrations_accessibleProjectiveModelCategory_le : ∀ (D : Type u_1) [inst : SmallCategory D] (M : Type u_3)
+  [inst_1 : Category.{u_2, u_3} M] [inst_2 : ModelCategory M] [inst_3 : IsAccessibleModel M],
+  cofibrations (D ⥤ M) ≤ (cofibrations M).functorCategory D
+fibrations_accessibleInjectiveModelCategory_le : ∀ (D : Type u_1) [inst : SmallCategory D] (M : Type u_3)
+  [inst_1 : Category.{u_2, u_3} M] [inst_2 : ModelCategory M] [inst_3 : IsAccessibleModel M],
+  fibrations (D ⥤ M) ≤ (fibrations M).functorCategory D
+isLeftQuillen_id_accessibleProjectiveModelCategory_accessibleInjectiveModelCategory : ∀ (D : Type u_1)
+  [inst : SmallCategory D] (M : Type u_3) [inst_1 : Category.{u_2, u_3} M] [inst_2 : ModelCategory M]
+  [inst_3 : IsAccessibleModel M], (𝟭 (D ⥤ M)).IsLeftQuillen
+isQuillenEquivalence_id_accessibleProjectiveModelCategory_accessibleInjectiveModelCategory : ∀ (D : Type u_1)
+  [inst : SmallCategory D] (M : Type u_3) [inst_1 : Category.{u_2, u_3} M] [inst_2 : ModelCategory M]
+  [inst_3 : IsAccessibleModel M], Adjunction.id.IsQuillenEquivalence
+isLeftProper_accessibleProjectiveModelCategory : ∀ (D : Type u_1) [inst : SmallCategory D] (M : Type u_3)
+  [inst_1 : Category.{u_2, u_3} M] [inst_2 : ModelCategory M] [inst_3 : IsAccessibleModel M] [IsLeftProper M],
+  IsLeftProper (D ⥤ M)
+isLeftProper_accessibleInjectiveModelCategory : ∀ (D : Type u_1) [inst : SmallCategory D] (M : Type u_3)
+  [inst_1 : Category.{u_2, u_3} M] [inst_2 : ModelCategory M] [inst_3 : IsAccessibleModel M] [IsLeftProper M],
+  IsLeftProper (D ⥤ M)
+isRightProper_accessibleProjectiveModelCategory : ∀ (D : Type u_1) [inst : SmallCategory D] (M : Type u_3)
+  [inst_1 : Category.{u_2, u_3} M] [inst_2 : ModelCategory M] [inst_3 : IsAccessibleModel M] [IsRightProper M],
+  IsRightProper (D ⥤ M)
+isRightProper_accessibleInjectiveModelCategory : ∀ (D : Type u_1) [inst : SmallCategory D] (M : Type u_3)
+  [inst_1 : Category.{u_2, u_3} M] [inst_2 : ModelCategory M] [inst_3 : IsAccessibleModel M] [IsRightProper M],
+  IsRightProper (D ⥤ M)
+'HomotopicalAlgebra.Projective.llp_evaluationLeftAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.cofibrations_accessibleProjectiveModelCategory_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.fibrations_accessibleInjectiveModelCategory_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isLeftQuillen_id_accessibleProjectiveModelCategory_accessibleInjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isQuillenEquivalence_id_accessibleProjectiveModelCategory_accessibleInjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isLeftProper_accessibleProjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isLeftProper_accessibleInjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isRightProper_accessibleProjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isRightProper_accessibleInjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.isQuillenEquivalence_id_of_weakEquivalences_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.IsLeftQuillen.map_weakEquivalence_of_isCofibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Adjunction.cofibrantLocalizerMorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuillenEquivalenceClosureConsumer.explicit_two_model_structure_identity : Adjunction.id.IsQuillenEquivalence
+'HomotopicalAlgebra.QuillenEquivalenceClosureConsumer.explicit_two_model_structure_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Under.isLeftQuillen_pushout : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] [inst_1 : ModelCategory C] {X X' : C}
+  (x : X ⟶ X'), (Under.pushout x).IsLeftQuillen
+@Adjunction.IsQuillenEquivalence.ofNatIsoLeft : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C]
+  [inst_1 : ModelCategory C] {D : Type u_4} [inst_2 : Category.{u_3, u_4} D] [inst_3 : ModelCategory D] {F F' : C ⥤ D}
+  {G : D ⥤ C} (adj : F ⊣ G) [inst_4 : F.IsLeftQuillen],
+  adj.IsQuillenEquivalence → ∀ (e : F ≅ F') [inst_5 : F'.IsLeftQuillen], (adj.ofNatIsoLeft e).IsQuillenEquivalence
+'CategoryTheory.Under.isLeftQuillen_pushout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Adjunction.IsQuillenEquivalence.ofNatIsoLeft' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -10056,3 +10056,24 @@ build failed on stale Quillen API in `QuillenFibrant`, `DerivedColimits`, and
 `mc/diagram-proper`, preserving the eight statements and repeating the complete actual-head review.
 No full-library build, full verifier, external CI, push, PR, issue, comment or publication was
 performed; TauCetiRoadmap#285 stays on hold.
+
+
+## MC §6.1.4 accepted — 2026-12-29T14:26:29Z
+
+Accepted `192d32d83f4f4f8f277da7689f77b3594f26e603` on `mc/diagram-proper` after the bounded
+continuation repaired the complete direct-importer closure. The combined +245/−48 nineteen-file
+diff supplies both levelwise class inclusions, identity left-Quillen and Quillen-equivalence,
+all four properness results, the public evaluation-left-adjoint dual, and required current-Quillen
+API/direct-consumer repairs. All eight target statements are preserved and no declaration was
+added by the continuation. Ultramath `smy8q20ru` ended solved.
+
+Exact source computation confirms 19 changed modules plus all direct importers = 30 modules.
+Independent replay passed the 5,018-job warning-fatal thirty-module build, all eleven
+continuation/principal replays, finite/empty Type w consumer, fifteen standard-only public axiom
+reports, native LocalAxioms 475/0, 19/19 module-system flags, exact-base lint (472 declarations/no
+findings), long lines and 33 changed spans (maximum 49). The final actual-head review reproduced;
+the short-lived private helper was removed and every remaining lead has a concrete disposition.
+Evidence: `checks/mc-6.1.4/{REPORT,QUALITY,SELF-REVIEW,REVIEW-DISPOSITIONS,INTERFACE}.md` and
+coordinator logs there. MC §6.2.1 follows after its prerequisite check. No full-library build,
+full verifier, external CI, push, PR, issue, comment or publication was performed;
+TauCetiRoadmap#285 stays on hold.

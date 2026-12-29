@@ -1,0 +1,64 @@
+
+## Files
+M AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 481 lines; 8 new public, 2 private
+M AlgebraicTopology/ModelCategory/Brown.lean 161 lines; 0 new public, 0 private
+M AlgebraicTopology/ModelCategory/CofibrantChangeOfBase.lean 178 lines; 0 new public, 0 private
+M AlgebraicTopology/ModelCategory/DerivedAdjunction.lean 189 lines; 0 new public, 0 private
+M AlgebraicTopology/ModelCategory/DerivedColimits.lean 376 lines; 0 new public, 0 private
+M AlgebraicTopology/ModelCategory/DerivedColimitsConsumer.lean 204 lines; 0 new public, 0 private
+M AlgebraicTopology/ModelCategory/HomotopyCocartesianPasting.lean 647 lines; 0 new public, 0 private
+M AlgebraicTopology/ModelCategory/HomotopyCocartesianPastingConsumer.lean 156 lines; 0 new public, 0 private
+M AlgebraicTopology/ModelCategory/HomotopyCocartesianPushout.lean 437 lines; 0 new public, 0 private
+M AlgebraicTopology/ModelCategory/HomotopySquareConsumer.lean 133 lines; 0 new public, 0 private
+M AlgebraicTopology/ModelCategory/LeftDerived.lean 144 lines; 0 new public, 0 private
+M AlgebraicTopology/ModelCategory/Projective/Diagram.lean 428 lines; 1 new public, 0 private
+M AlgebraicTopology/ModelCategory/Projective/WellOrder/Model.lean 154 lines; 0 new public, 0 private
+M AlgebraicTopology/ModelCategory/QuillenEquivalence.lean 494 lines; 0 new public, 0 private
+M AlgebraicTopology/ModelCategory/QuillenEquivalenceClosure.lean 230 lines; 0 new public, 0 private
+M AlgebraicTopology/ModelCategory/QuillenEquivalenceClosureConsumer.lean 89 lines; 0 new public, 0 private
+M AlgebraicTopology/ModelCategory/QuillenFibrant.lean 107 lines; 0 new public, 0 private
+M AlgebraicTopology/ModelCategory/QuillenFibrantConsumer.lean 91 lines; 0 new public, 0 private
+M AlgebraicTopology/ModelCategory/RightDerived.lean 112 lines; 0 new public, 0 private
+
+## Imports: no name declared in the module occurs in the file (unused, or needed only for instances, notation, what it re-exports)
+AlgebraicTopology/ModelCategory/HomotopySquareConsumer.lean -> TauCeti.AlgebraicTopology.ModelCategory.DerivedColimitsConsumer (re-exports)
+AlgebraicTopology/ModelCategory/HomotopySquareConsumer.lean -> Mathlib.AlgebraicTopology.ModelCategory.Opposite (re-exports)
+AlgebraicTopology/ModelCategory/LeftDerived.lean -> Mathlib.AlgebraicTopology.ModelCategory.DerivabilityStructureCofibrant (re-exports)
+AlgebraicTopology/ModelCategory/Projective/Diagram.lean -> TauCeti.CategoryTheory.Presentable.LocallyPresentable (re-exports)
+AlgebraicTopology/ModelCategory/Projective/Diagram.lean -> Mathlib.CategoryTheory.Presentable.Presheaf (re-exports)
+AlgebraicTopology/ModelCategory/Projective/WellOrder/Model.lean -> TauCeti.AlgebraicTopology.ModelCategory.Projective.WellOrder.FactorizationAssembly (re-exports)
+AlgebraicTopology/ModelCategory/QuillenFibrant.lean -> TauCeti.AlgebraicTopology.ModelCategory.Brown (re-exports)
+AlgebraicTopology/ModelCategory/QuillenFibrantConsumer.lean -> Mathlib.Algebra.Homology.ModelCategory.Injective (re-exports)
+AlgebraicTopology/ModelCategory/QuillenFibrantConsumer.lean -> Mathlib.Algebra.Category.ModuleCat.EnoughInjectives (re-exports)
+AlgebraicTopology/ModelCategory/RightDerived.lean -> Mathlib.AlgebraicTopology.ModelCategory.DerivabilityStructureFibrant (re-exports)
+
+## Names: the last component is declared elsewhere (duplicate? or the same fact for another object?)
+
+## Public declarations without docstring
+
+## Public declarations that nothing else on the branch uses (main result? or should it be private or go?)
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 399 theorem isQuillenEquivalence_id_accessibleProjectiveModelCategory_accessibleInjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 449 theorem isLeftProper_accessibleProjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 457 theorem isLeftProper_accessibleInjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 465 theorem isRightProper_accessibleProjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 473 theorem isRightProper_accessibleInjectiveModelCategory
+
+## Public declarations used in their own file only
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 343 theorem cofibrations_accessibleProjectiveModelCategory_le
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 357 theorem fibrations_accessibleInjectiveModelCategory_le
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 372 theorem isLeftQuillen_id_accessibleProjectiveModelCategory_accessibleInjectiveModelCategory
+
+## Private declarations: does the statement mention anything of this file? If not, it is general: public, in its own place
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 411 lemma isLeftProper_of_levelwise
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 430 lemma isRightProper_of_levelwise
+
+## Possible silent unfolding, without a comment on the line before
+
+## Exposed bodies
+
+## Long proofs (over 50) and long steps (a have or let over 10 lines: a lemma of its own?)
+
+## Repeated blocks of 4 lines or more
+AlgebraicTopology/ModelCategory/HomotopyCocartesianPasting.lean:36 = AlgebraicTopology/ModelCategory/HomotopyCocartesianPushout.lean:76 = AlgebraicTopology/ModelCategory/HomotopySquareConsumer.lean:78 | refine { fibrations_le := ?_, trivialFibrations_le := ?_ }
+
+## Words in comments
