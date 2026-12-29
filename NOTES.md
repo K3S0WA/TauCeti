@@ -2,6 +2,44 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-29 (twenty-fourth note): after MC §6.2.6, the free rows of GeometricTopology §3.1 and §3.2; TauCeti#70401 and #74545 changed
+
+### A. Order
+
+1. Finish MC §6.2.3, §6.2.4, §6.2.5, §6.2.6 first. MC §6.2.6 needs only finished rows (§2.4.1, §6.1.2), so a free member can start it next to §6.2.3.
+2. Then the rows of B, in the order given. They are in our claim TauCetiRoadmap#8011 since today; pull requests for them say
+   `Refs TauCetiProject/TauCetiRoadmap#8011`. If a row of model categories becomes startable again, it goes first.
+3. Not claimed, so not to be started: GT3.2.14 (smoothing a family up to homotopy; TauCeti#74006 is close to it) and the rows of §3.3.
+   Everything under TauCetiRoadmap#285 stays off limits.
+
+### B. Three bundles, each one future pull request on newest upstream main, none depends on our open pull requests
+
+Read upstream main again before stating anything: files in Geometry/Diffeomorphism/ have changed since the queue was written.
+
+1. GT3.1.06 to 3.1.11 together: the forgetful map from `Diff(M)` with the weak Whitney topology to `C(M, M)` with the compact-open topology.
+   Continuity and injectivity are near `ContMDiffMap.continuous_toContinuousMap` and `Diffeomorph.toContMDiffMap_injective`, which exist: no
+   one-line wrappers as separate results. State them for `M ≃ₘ^n⟮I, J⟯ N` if the proof allows it. Main result: for nonempty compact `M` the map
+   is a topological embedding exactly in dimension zero (state the two directions separately, with the weakest hypotheses of each).
+   Counterexample in positive dimension: in a chart, with a cutoff `b` equal to 1 near the centre and a small constant `c > 0`, take
+   `x ↦ x + c ε b(x) sin(x₁/ε) e₁`. For `c` small it is a diffeomorphism for all `ε ≤ 1`, it tends uniformly to the identity as `ε → 0`,
+   and its first derivative at the centre stays `1 + c` in the direction `e₁`. So the topology differs already for `n = 1`.
+2. GT3.2.03 to 3.2.06 together: `Diffeomorph.ofSmoothFamily` as a bijection onto the continuous families with smooth adjoint; a continuous
+   family that is not one, `F(t, z) = e^{i|t|} z` on the circle; the comparison of the two topologies on smooth families, and its strictness by
+   `F_k(θ, z) = exp(i sin(kθ)/k) z`, which tends to the identity in `C(S¹, Diff(S¹))` while its derivative in `θ` at `θ = 0` is `i z` for all `k`.
+3. GT3.1.28, 3.1.38, 3.2.13: the signed count that depends on the point (`S¹ ⊔ S¹`), `Diff⁺(M)` as the union of the components of degree one, and
+   `O(n+1) ∩ Diff⁺(Sⁿ) = SO(n+1)` for `n ≥ 1`. If 3.1.38 is only the statement that a clopen subgroup is a union of components, look for the general
+   lemma first, and say so in QUALITY.md instead of adding a wrapper.
+
+For each bundle: file, names, generality and public interface first, by REVIEW-RULES.md, points 28 to 31.
+
+### C. Changed names and statements in open pull requests (use them in later branches)
+
+- TauCeti#74545: `isIso_app_of_isLeftDerivedFunctor_of_isCofibrant` and its dual take one model structure and any class `W` such that `L` is a
+  localization for `W` and for the weak equivalences; no second model structure and no equality of classes.
+- TauCeti#70401: no statement changed.
+
+MC §6.2.2 (42bc9abaeb) is read and agrees with the roadmap.
+
 ## 2026-12-29 (twenty-third note): work by Tau Ceti's own review criteria from the start; first case TauCeti#74748
 
 Why: a round of review now costs about 15 hours, of which 13 are the wait for a build. Our pull requests need 4 to 6 rounds. Nearly every finding is
