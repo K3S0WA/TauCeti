@@ -316,27 +316,6 @@ lemma weakEquivalence_whiskerRight_of_isCofibrant (Φ : C ⥤ E) [IsLeftQuillen 
   let _ : WeakEquivalence (τ.app j) := (weakEquivalence_iff _).2 (hτ' j)
   exact (weakEquivalence_iff _).1 (IsLeftQuillen.map_weakEquivalence_of_isCofibrant Φ (τ.app j))
 
-omit [ModelCategory E] [HasColimitsOfShape J C] [HasColimitsOfShape J E] in
-/-- Postcomposition preserves cofibrant diagrams when it preserves the initial diagram and is left
-Quillen on the diagram model structures. -/
-private lemma isCofibrant_whiskeringRight (Φ : C ⥤ E)
-    [PreservesColimit (Functor.empty.{0} C) Φ]
-    [IsLeftQuillen ((Functor.whiskeringRight J C E).obj Φ)]
-    {F' : J ⥤ C} (hF' : IsCofibrant F') : IsCofibrant (F' ⋙ Φ) := by
-  let _ : PreservesColimitsOfShape (Discrete PEmpty.{1}) Φ :=
-    preservesColimitsOfShape_pempty_of_preservesInitial Φ
-  let _ : PreservesColimitsOfShape (Discrete PEmpty.{1})
-      ((Functor.whiskeringRight J C E).obj Φ) :=
-    whiskeringRight_preservesColimitsOfShape Φ
-  -- Postcomposition on functor categories is definitionally postcomposition of each diagram.
-  change IsCofibrant (((Functor.whiskeringRight J C E).obj Φ).obj F')
-  rw [isCofibrant_iff] at hF'
-  let _ : Cofibration (initial.to F') := hF'
-  rw [isCofibrant_iff_of_isInitial
-    (((Functor.whiskeringRight J C E).obj Φ).map (initial.to F'))
-    (initialIsInitial.isInitialObj ((Functor.whiskeringRight J C E).obj Φ) (⊥_ (J ⥤ C)))]
-  infer_instance
-
 /-- **ModelCategories §3.1.5.** A left Quillen functor `Φ` preserving the initial object and
 colimits of shape `J` preserves homotopy-colimit cocones. Postcomposition is left Quillen on the
 diagram model structures, whose weak equivalences are levelwise and whose colimit-constant
@@ -361,30 +340,30 @@ theorem isHomotopyColimitCocone_mapCocone
     IsHomotopyColimitCocone (weakEquivalences E) L' LJ' (Φ.mapCocone c) := by
   let F' := CofibrantObject.HoCat.resolutionObj F
   let τ := CofibrantObject.HoCat.pResolutionObj F
-  have hF' : IsCofibrant F' := inferInstance
-  have hτ : WeakEquivalence τ := inferInstance
-  have hF'Φ : IsCofibrant (F' ⋙ Φ) := isCofibrant_whiskeringRight Φ hF'
+  have hF'Φ : IsCofibrant (F' ⋙ Φ) := by
+    let _ := preservesColimitsOfShape_pempty_of_preservesInitial Φ
+    let _ := whiskeringRight_preservesColimitsOfShape (C := J) (J := Discrete PEmpty.{1}) Φ
+    let _ : Cofibration (initial.to F') :=
+      (isCofibrant_iff _).1 (inferInstance : IsCofibrant F')
+    exact (isCofibrant_iff_of_isInitial (((Functor.whiskeringRight J C E).obj Φ).map
+      (initial.to F')) (initialIsInitial.isInitialObj _ _)).2 (by infer_instance)
   have hτΦ : WeakEquivalence (Functor.whiskerRight τ Φ) :=
-    weakEquivalence_whiskerRight_of_isCofibrant Φ hW hW' hCof τ hτ hF' hF
+    weakEquivalence_whiskerRight_of_isCofibrant Φ hW hW' hCof τ inferInstance inferInstance hF
   have _ : ∀ j, IsCofibrant ((F' ⋙ Φ).obj j) := hCof' hF'Φ
   apply (isHomotopyColimitCocone_iff_weakEquivalence_colimit_desc_precompose
     L' LJ' hW' (Functor.whiskerRight τ Φ) hτΦ hF'Φ (Φ.mapCocone c)).2
-  have hq : WeakEquivalence (colimit.desc F' ((Cocone.precompose τ).obj c)) :=
+  let _ : WeakEquivalence (colimit.desc F' ((Cocone.precompose τ).obj c)) :=
     (isHomotopyColimitCocone_iff_weakEquivalence_colimit_desc_precompose
-      L LJ hW τ hτ hF' c).1 h
-  let _ : IsCofibrant (colimit F') := isCofibrant_colimit hF'
+      L LJ hW τ inferInstance inferInstance c).1 h
+  let _ : IsCofibrant (colimit F') := isCofibrant_colimit inferInstance
   let _ : IsCofibrant ((Cocone.precompose τ).obj c).pt := hc
-  let _ : WeakEquivalence (colimit.desc F' ((Cocone.precompose τ).obj c)) := hq
   have hΦq := IsLeftQuillen.map_weakEquivalence_of_isCofibrant Φ
     (colimit.desc F' ((Cocone.precompose τ).obj c))
   have comparison :
       (preservesColimitIso Φ F').inv ≫ Φ.map (colimit.desc F' ((Cocone.precompose τ).obj c)) =
         colimit.desc (F' ⋙ Φ)
           ((Cocone.precompose (Functor.whiskerRight τ Φ)).obj (Φ.mapCocone c)) := by
-    rw [preservesColimitIso_inv_comp_desc]
-    apply colimit.hom_ext
-    intro j
-    simp
+    rw [preservesColimitIso_inv_comp_desc]; ext j; simp
   rw [← comparison]
   let _ : WeakEquivalence (Φ.map (colimit.desc F' ((Cocone.precompose τ).obj c))) := hΦq
   infer_instance
