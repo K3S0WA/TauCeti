@@ -2,6 +2,43 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-30 (twenty-fifth note): repair of TauCeti#70405 (ball exterior), and new names from TauCeti#73735
+
+### A. TauCeti#70405, new branch pr/sub-ball-exterior-r5 on 560981e9a5, with upstream main merged in
+
+For the first free member; MC §6.2.4 to §6.2.6 go on. The review of 2026-12-29 22:33 UTC (threads 5091910690, 5091910700, 5091910709, 5091910722)
+has four findings. All are right, none is on correctness. Read them on GitHub, then:
+
+1. Reuse. Next to `doubleBallDiffeomorph` (Instances/OpenBall/Diffeomorph.lean) define the diffeomorphism of `E` onto `ballOpens E r` for `0 < r`,
+   as `(unitBallDiffeomorph E).symm` followed by the restriction of `Diffeomorph.smulAdd` with factor `r`, and a lemma that its value is
+   `univBall 0 r x`. Take surjectivity, the open embedding and the local diffeomorphism from it. Delete `univBallToOpenBall`, its four
+   hand-proved lemmas and LocalDiffeomorph/Ball.lean. The norm and sphere lemmas then speak of the diffeomorphism and can no longer stay in
+   Analysis/Normed/Module/Ball/Homeomorph.lean if that would import manifolds there: put them where the diffeomorphism is, or state them for
+   `univBall 0 r` itself (no inner product needed) in Homeomorph.lean. The second is better if the proofs allow it. Delete the private lemma
+   `norm_univBallToOpenBall_common`, which only joins named facts by `∧`. Look also whether `doubleBallDiffeomorph` is now a special case up to a
+   scaling of the source; if its proofs become shorter that way, derive it.
+2. Public interface. `mem_imageUnitSphere_iff`, `mem_imageClosedUnitBall_iff`, `mem_boundedBallExterior_iff` next to `mem_imageOpenUnitBall_iff`.
+   `unitBallParameter_def`, by `(rfl)`, and `unitBallParameter_sq_mul` public.
+3. Generality. In BicollarSide.lean the diffeomorphism from the boundary of a side of a bicollar to `N`, for any `IsBicollar` that is a local
+   diffeomorphism, with its two computation rules. `ballExteriorBoundaryDiffeomorph` is derived from it, the two sphere-specific private lemmas go.
+   Give the bounded exterior its boundary diffeomorphism too, if it is now a few lines. `imageClosedUnitBall_eq_range` and
+   `isCompact_imageClosedUnitBall` hold in every dimension `n`.
+   Check against TauCetiRoadmap#285: only this statement on the boundary of a side, no collar neighbourhood theorem, nothing on gluing.
+4. Documentation. `apply_ballExteriorBoundaryDiffeomorph`: the radial embedding undoes the forward map, not the other way round.
+   `boundedBallExteriorChartedSpace`: say what the object is (half-space charts on the complement of the embedded open ball, collar charts at the
+   sphere, charts of `M` elsewhere). Module docstring of BoundedBallExterior.lean: what it is for, how it differs from `ballExterior`, main results.
+
+Then points 28 to 31 on the whole branch, not only on these places. Q1 to Q5 again, with counterexamples for the new hypotheses.
+Changed modules and direct importers only, no full build.
+
+### B. Changed names in TauCeti#73735 (canonical model structure on Cat); use them in the second half of MC §4.3.2
+
+- `Functor.MappingPath` and `MappingPathObject` are gone. The mapping path category is `CategoricalPullback F (𝟭 D)`; the inclusion is
+  `Functor.mappingPathInclusion`, the projection `CategoricalPullback.π₂ F (𝟭 D)`.
+- `Functor.comp_strictInverse_map_heq` is replaced by the equation `Functor.strictInverse_map_map`.
+- Every piece of that file existed already: `CategoricalPullback.isEquivalence_π₁`, `isIsofibration_π₂`, `Functor.liftOfFaithful`,
+  `IsHomLift.map_of_comp_eq`, `Types.hasLiftingProperty_of_mono_of_epi`. Search main for the statement of each step (point 30), not for the name of the construction.
+
 ## 2026-12-29 (twenty-fourth note): after MC §6.2.6, the free rows of GeometricTopology §3.1 and §3.2; TauCeti#70401 and #74545 changed
 
 ### A. Order
