@@ -2,6 +2,67 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-29 (twenty-first note): repairs of TauCeti#70404 (Morse triads) and TauCeti#70406 (boundary of the ball exterior); new names
+
+Your repairs of #73735 and #70405 are pushed. Order: the running member (`pr/sub-well-order-wfs-r1`) goes on. Start A and B now as well, one
+after the other, next to it; both are short. MC §6.1.2 comes after them. All findings are checked and right, none is about correctness.
+Build the changed modules and their direct importers only.
+
+### A. TauCeti#70404: new branch `pr/sub-morse-triad-r4`
+
+From the PR head 54797140b5 (public branch `pr/sub-morse-triad`), with the newest upstream main merged in.
+
+1. Triad/Existence.lean, interior approximation: main has the global theorem `ContMDiffMap.exists_isMorse_mem_ball_sub_compl`
+   (Morse/Generic/Strong.lean). Apply it to `F₀` on `I.interior M` with `C = Subtype.val ⁻¹' closure U`, `ε x = min (f₀ x) (1 - f₀ x)` and any
+   strong control. `ε` is positive by `hf.mem_Ioo_of_mem_interior hV`, and `|g x - f₀ x| < ε x` gives `g x ∈ Ioo 0 1`. It needs
+   `SigmaCompactSpace (I.interior M)`: derive it from the compactness of `M`, as an instance inside the proof. The argument `hfKC`
+   gives `IsMorseOn F₀ C`. Delete `K`, `hcover`, `hgK`, `hgval`, `hgc` and the lemmas `mem_Ioo_of_approximation`, `isMorse_of_approximation`.
+   In `exists_extended_of_approximation`, `tsupport δ ⊆ Uᶜ` follows from `closure_minimal`, since `Uᶜ` is closed and `δ` vanishes on `U`.
+2. `ContMDiff.triadInterpolation`: prove it by `ContMDiff.lineMap` (`(ContMDiff.boundaryHeight hρ).lineMap (contMDiff_const.sub …) hχ`). This
+   uses the import of ContMDiff/LineMap.lean, which is unused now.
+3. Algebra/Order/Ring/Basic.lean: prove one criterion with an independent second endpoint,
+   `0 ≤ a → a ≤ 1 → 0 ≤ r → 0 < s → ((1 - a) * r + a * s = 0 ↔ a = 0 ∧ r = 0)`. The zero case has `s = 1 - r`; the one case is the
+   criterion for `1 - a` with the same `s`. Keep the two special forms only if Existence.lean becomes shorter with them, and then private there.
+4. Triad/Basic.lean: `IsTriadFunction.mem_Ioo_iff : f x ∈ Ioo 0 1 ↔ x ∉ V₀ ∪ V₁`, without hypotheses on the ends; `mem_Ioo_of_mem_interior`
+   follows from it.
+5. Boundary/Interior.lean, `ContMDiff.extend_zero_of_tsupport_subset_interior` and the module docstring there: say that `g` is `C^n` on the
+   interior and that the extension is `C^n`, not "smooth".
+6. Docstring of `mem_first_end_of_chi_eq_and_rho_eq_zero`: `ρ` is a boundary defining function and the boundary is `V₀ ∪ V₁`; if `χ = b` on `V₁`
+   and `a ≠ b`, a point with `χ = a` and `ρ = 0` lies in `V₀`. Nothing is assumed on `V₀`.
+
+### B. TauCeti#70406: new branch `pr/sub-ball-exterior-boundary-sum-r5`
+
+From the PR head a8ae86568f (public branch `pr/sub-ball-exterior-boundary-sum`), with the newest upstream main merged in. No content of #70405.
+
+1. BoundarySum.lean: delete `disjoint_boundary_range_smul_sphere` and `notMem_boundary_of_mem_range`; use Mathlib's
+   `ModelWithCorners.disjoint_interior_boundary`. Delete `preimage_bicollar`; use `TauCeti.preimage_sphereBicollar_ballExterior hφ.injective hr`.
+2. Define `boundarySumHomeomorph` as `((hia.sumElim hir hinj).isEmbedding.toHomeomorphOfSurjective hsurj).symm`, with `hinj` from
+   `Sum.elim_injective` and `hsurj` from `boundary_ballExteriorChartedSpaceOfHalfSpace`; the forward values follow from
+   `Homeomorph.symm_apply_eq`. Then `boundarySplit`, `boundaryEquiv` and the lemmas `boundarySplit_…` go.
+3. BicollarSide.lean: `IsBicollar.contMDiffAt_collarChart_symm_coe` is private again; keep its general target model.
+4. Names. `offCollarChart` avoids the hypersurface `range f`, not the collar: `offRangeChart`, with `mem_offRangeChart_source_iff` and so on. The
+   atlas `offCollarChartedSpace` contains the collar charts too: `sideChartedSpaceOfCharts`. Rename all derived lemmas, the private ones too,
+   and write "off the image of `f`" in the docstrings. `boundaryBallExteriorDiffeomorphSum_apply_of_mem_range` becomes `…_apply_of_eq`.
+5. Module docstring of BoundarySum.lean: the atlas exists for every open embedding `φ` and `r > 0`, with boundary the union of the sphere and
+   `∂X`; the union is disjoint if `range φ ⊆ interior X`, which holds when `φ` is a `C^k` local diffeomorphism, `k ≠ 0`. List the main
+   definitions and results, `boundaryBallExteriorDiffeomorphSum` first. Purpose: removing balls from manifolds with boundary, for connected
+   sums. Instead of the list of lemmas used: a pointer to the case without boundary.
+6. Docstring of `boundaryBallExteriorDiffeomorphSum`: for a `C^k` manifold with boundary `X` and an open embedding `φ` that is a `C^k` local
+   diffeomorphism (`k ≠ 0`, `k ≤ ∞`), the `C^k` diffeomorphism from the boundary of `ballExterior φ r` to `∂X ⊕ sphere 0 1`; its inverse is
+   the inclusion on `∂X` and `u ↦ φ (r • u)` on the sphere.
+
+For A and B: Q1 to Q5 again for the changed declarations, as text for the pull request.
+
+### C. New names, not merged yet
+
+- #73735 (head 8faa93a7b0): your public `Functor.inverse` is `Functor.strictInverse`, since Mathlib's `Functor.inv` is another functor. Likewise
+  `strictInverseObj`, `strictInverseObjIso`, `strictInverseObj_obj`, `strictInverseObjIso_obj`, `map_strictInverse_map`, `comp_strictInverse_map_heq`,
+  `comp_strictInverse`.
+- #73321 (head 30658fe763): `isQuillen_iff_cofibrations_le_and_fibration_map_of_isFibrant` and
+  `isQuillen_iff_cofibration_map_of_isCofibrant_and_fibrations_le`; the detection of weak equivalences by lifting is in
+  `ModelCategory/LiftingProperty.lean`.
+- #70405 (head 560981e9a5): as in your branch.
+
 ## 2026-12-29 (twentieth note): repair of TauCeti#70405 (exterior of a bounded ball), review round 4
 
 Order: first the two running members, then this one (it is short), then `pr/sub-well-order-wfs-r1` (nineteenth note).
