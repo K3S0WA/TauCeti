@@ -10285,3 +10285,8 @@ passed. Exact-base replay also confirmed the five-line repair of pre-existing
 MC §6.2.4 `smy97hzbx` and TauCeti#70405 round five `smy9cd48d` remain active; no new row was
 started. No full-library build, full verifier, push, PR, issue, comment, external CI or
 publication was performed.
+
+Backup refresh `checks/mc-6.2.6/backup-refresh.log` passed with SHA-256
+`2ed65377cc4e20d2df6303eb66a2c286d23fc5356547a79ebba86dfefe3c837d`: the bundle contains the
+accepted `mc/functor-tensor` head `7a2d5384fa` and programme `bad5a5dd5ec0…`; only active
+`mc/diagram-pointwise-kan` and `pr/sub-ball-exterior-r5` remain deferred until acceptance.
