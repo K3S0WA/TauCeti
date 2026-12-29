@@ -10131,3 +10131,24 @@ wrappers. Focused changed/direct-importer checks, actual-head iterative review a
 included in the previous refresh at `f3080f0e6e…`. §6.2.3–§6.2.6 remain queued in dependency
 order. No full-library build, full verifier, external CI, push, PR, issue, comment or publication
 was performed; TauCetiRoadmap#285 stays on hold.
+
+
+## MC §6.2.2 accepted — 2026-12-29T17:27:08Z
+
+Accepted `42bc9abaeb9a58d7a92ad2c1a71b0890caed0832` on `mc/diagram-derived-colimits`:
+six TauCeti files (+661/−14) provide the existing left derived colimit and canonical right derived
+limit, both adjunctions/unit-counit compatibility, both standard replacement comparison
+isomorphisms and hom formulas, accessible Quillen inputs, ordinary exhibited-(co)cone theorems,
+exact levelwise replacement classes and all specified/standard/some/every resolution criteria.
+The external consumer exercises every public result and compiles the fully proved empty-diagram
+ordinary-cocone counterexample. Ultramath `smy8vgo23` ended solved.
+
+Exact computation confirms 6 changed + all direct importers = 15 modules. Independent replay
+passed the 4,972-job build, all six warning-fatal source replays, full consumer/counterexample,
+33 standard-only public axiom reports, native LocalAxioms 206/0, six module-system flags,
+exact-base lint (204 declarations/no findings), long lines and 39 declaration spans (maximum 35).
+The final actual-head review reproduced and every lead has a disposition. Evidence:
+`checks/mc-6.2.2/{REPORT,QUALITY,SELF-REVIEW,REVIEW-DISPOSITIONS,INTERFACE}.md` and coordinator
+logs there. The accepted commit was added to the backup after the records commit. MC §6.2.3
+follows after its prerequisite check. No full-library build, full verifier, external CI, push,
+PR, issue, comment or publication was performed; TauCetiRoadmap#285 stays on hold.

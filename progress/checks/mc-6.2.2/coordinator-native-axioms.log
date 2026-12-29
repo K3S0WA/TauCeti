@@ -1,0 +1,7 @@
+local-axioms: TauCeti.CategoryTheory.Localization.HomotopyColimits: checked 70 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.DerivedLimits: checked 23 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.AccessibleDiagram: checked 64 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.DerivedColimits: checked 27 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.DerivedAdjunction: checked 14 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Localization.HomotopyDerivedLimits: checked 8 compiled declaration(s)
+local-axioms: checked 6 changed module(s), 206 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

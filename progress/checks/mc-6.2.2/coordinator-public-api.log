@@ -1,0 +1,71 @@
+'CategoryTheory.Localization.homotopyLimitConeπ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyLimitMap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.IsHomotopyLimitCone.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.IsHomotopyLimitCone.of_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.derivedLimitComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.derivedLimitComparison_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.constLimAdj_const_map_lift_comp_counit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homEquiv_derivedLimitComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homEquiv_homotopyLimitMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.bijective_comp_derivedLimitComparison_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.isHomotopyLimitCone_iff_isIso_derivedLimitComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.isLocalization_diagram_of_levelwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedColimitResolutionIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedColimitResolutionIso_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedLimitUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedLimit_isRightDerivedFunctor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedLimitAdjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedLimitAdjunction_counit_compatibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedLimitResolutionIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedLimitResolutionIso_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedLimitComparison_postcompose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.isHomotopyLimitCone_iff_weakEquivalence_limit_lift_comp_limMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.weakEquivalence_limit_lift_comp_limMap_fibrant_resolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.isHomotopyLimitCone_iff_forall_fibrant_resolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.isHomotopyLimitCone_iff_exists_fibrant_resolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.exists_fibrant_resolution_iff_forall_fibrant_resolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isQuillen_colimConstAdj_accessibleProjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.pResolutionObj_trivialFibration_accessibleProjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isHomotopyColimitCocone_colimitCocone_of_isCofibrant_accessibleProjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isQuillen_constLimAdj_accessibleInjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.iResolutionObj_trivialCofibration_accessibleInjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isHomotopyLimitCone_limitCone_of_isFibrant_accessibleInjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

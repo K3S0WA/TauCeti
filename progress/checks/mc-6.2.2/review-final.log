@@ -1,0 +1,64 @@
+
+## Files
+M AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 752 lines; 6 new public, 0 private
+M AlgebraicTopology/ModelCategory/DerivedAdjunction.lean 207 lines; 1 new public, 0 private
+M AlgebraicTopology/ModelCategory/DerivedColimits.lean 409 lines; 3 new public, 0 private
+A AlgebraicTopology/ModelCategory/DerivedLimits.lean 316 lines; 18 new public, 0 private
+M CategoryTheory/Localization/HomotopyColimits.lean 554 lines; 4 new public, 0 private
+A CategoryTheory/Localization/HomotopyDerivedLimits.lean 129 lines; 7 new public, 0 private
+
+## Imports: no name declared in the module occurs in the file (unused, or needed only for instances, notation, what it re-exports)
+
+## Names: the last component is declared elsewhere (duplicate? or the same fact for another object?)
+
+## Public declarations without docstring
+AlgebraicTopology/ModelCategory/DerivedColimits.lean 171 instance isIso_derivedColimitCounit_resolution
+AlgebraicTopology/ModelCategory/DerivedLimits.lean 55 instance isRightQuillenLim
+AlgebraicTopology/ModelCategory/DerivedLimits.lean 59 instance isLeftQuillenConst
+AlgebraicTopology/ModelCategory/DerivedLimits.lean 90 instance homotopyConstLeftDerived
+AlgebraicTopology/ModelCategory/DerivedLimits.lean 96 instance homotopyConstCompLeftDerived
+AlgebraicTopology/ModelCategory/DerivedLimits.lean 169 instance isIso_derivedLimitUnit_resolution
+
+## Public declarations that nothing else on the branch uses (main result? or should it be private or go?)
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 420 theorem pResolutionObj_trivialFibration_accessibleProjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 433 theorem isHomotopyColimitCocone_colimitCocone_of_isCofibrant_accessibleProjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 479 theorem iResolutionObj_trivialCofibration_accessibleInjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 492 theorem isHomotopyLimitCone_limitCone_of_isFibrant_accessibleInjectiveModelCategory
+AlgebraicTopology/ModelCategory/DerivedColimits.lean 197 lemma derivedColimitResolutionIso_hom
+AlgebraicTopology/ModelCategory/DerivedLimits.lean 196 lemma derivedLimitResolutionIso_hom
+AlgebraicTopology/ModelCategory/DerivedLimits.lean 302 theorem exists_fibrant_resolution_iff_forall_fibrant_resolution
+
+## Public declarations used in their own file only
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 398 theorem isQuillen_colimConstAdj_accessibleProjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 457 theorem isQuillen_constLimAdj_accessibleInjectiveModelCategory
+AlgebraicTopology/ModelCategory/DerivedColimits.lean 182 def derivedColimitResolutionIso
+AlgebraicTopology/ModelCategory/DerivedLimits.lean 64 def derivedLimit
+AlgebraicTopology/ModelCategory/DerivedLimits.lean 71 def derivedLimitUnit
+AlgebraicTopology/ModelCategory/DerivedLimits.lean 79 theorem derivedLimit_isRightDerivedFunctor
+AlgebraicTopology/ModelCategory/DerivedLimits.lean 110 def derivedLimitAdjunction
+AlgebraicTopology/ModelCategory/DerivedLimits.lean 139 theorem derivedLimitAdjunction_counit_compatibility
+AlgebraicTopology/ModelCategory/DerivedLimits.lean 181 def derivedLimitResolutionIso
+AlgebraicTopology/ModelCategory/DerivedLimits.lean 206 lemma derivedLimitComparison_postcompose
+AlgebraicTopology/ModelCategory/DerivedLimits.lean 255 theorem weakEquivalence_limit_lift_comp_limMap_fibrant_resolution
+AlgebraicTopology/ModelCategory/DerivedLimits.lean 266 theorem isHomotopyLimitCone_iff_forall_fibrant_resolution
+AlgebraicTopology/ModelCategory/DerivedLimits.lean 284 theorem isHomotopyLimitCone_iff_exists_fibrant_resolution
+CategoryTheory/Localization/HomotopyDerivedLimits.lean 61 lemma constLimAdj_const_map_lift_comp_counit
+CategoryTheory/Localization/HomotopyDerivedLimits.lean 78 lemma homEquiv_derivedLimitComparison
+CategoryTheory/Localization/HomotopyDerivedLimits.lean 92 lemma homEquiv_homotopyLimitMap
+CategoryTheory/Localization/HomotopyDerivedLimits.lean 101 lemma bijective_comp_derivedLimitComparison_iff
+
+## Private declarations: does the statement mention anything of this file? If not, it is general: public, in its own place
+
+## Possible silent unfolding, without a comment on the line before
+
+## Exposed bodies
+
+## Long proofs (over 50) and long steps (a have or let over 10 lines: a lemma of its own?)
+
+## Repeated blocks of 4 lines or more
+AlgebraicTopology/ModelCategory/DerivedColimits.lean:54 = AlgebraicTopology/ModelCategory/DerivedLimits.lean:50 | [ModelCategory (J ⥤ C)]
+AlgebraicTopology/ModelCategory/DerivedColimits.lean:234 = AlgebraicTopology/ModelCategory/DerivedLimits.lean:227 | let _ := isLocalization_diagram_of_levelwise LJ hW
+AlgebraicTopology/ModelCategory/DerivedLimits.lean:115 = AlgebraicTopology/ModelCategory/DerivedLimits.lean:147 | let _ : (derivedLimit L LJ hW).IsRightDerivedFunctor
+AlgebraicTopology/ModelCategory/DerivedLimits.lean:267 = AlgebraicTopology/ModelCategory/DerivedLimits.lean:285 | (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
+
+## Words in comments

@@ -1,0 +1,63 @@
+2026-12-29T17:23:49Z
+exact-head audit start: 43756420 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  204G   42G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact head, six-file scope and added-line guards
+PASS exact 6 changed + all direct importers = 15 modules
+PASS actual-head review reproduced
+PASS line lengths and changed-declaration span evidence
+2026-12-29T17:23:50Z
+warning-fatal changed/direct-importer build: 43756392 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  204G   42G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS warning-fatal fifteen-module build
+2026-12-29T17:23:52Z
+warning-fatal source replay AccessibleDiagram: 43756384 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  204G   42G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T17:23:53Z
+warning-fatal source replay DerivedAdjunction: 43756384 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  204G   42G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T17:23:54Z
+warning-fatal source replay DerivedColimits: 43756384 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  204G   42G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T17:23:55Z
+warning-fatal source replay DerivedLimits: 43756384 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  204G   42G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T17:23:56Z
+warning-fatal source replay HomotopyColimits: 43756384 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  204G   42G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T17:23:58Z
+warning-fatal source replay HomotopyDerivedLimits: 43756384 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  204G   42G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS all six warning-fatal source replays
+2026-12-29T17:23:58Z
+ordinary consumers and counterexample: 43756384 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  204G   42G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T17:24:00Z
+public signatures and axiom reports: 43756384 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  204G   42G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+33 public standard-only axiom reports
+PASS full external consumer/counterexample and 33 axiom reports
+2026-12-29T17:24:06Z
+native LocalAxioms: 43756372 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  204G   42G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T17:24:06Z
+focused module-system checker: 43756368 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  204G   42G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS native axioms and module-system checks
+2026-12-29T17:24:06Z
+exact-base scoped lint: 43756364 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  204G   42G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact-base scoped lint
+MC 6.2.2 EXACT-HEAD COORDINATOR AUDIT PASS
