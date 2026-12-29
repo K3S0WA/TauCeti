@@ -24,6 +24,7 @@ absolute-composition instances are supplied by the Quillen postcomposition theor
 public section
 
 open CategoryTheory MorphismProperty
+open CategoryTheory.Functor
 
 namespace HomotopicalAlgebra
 

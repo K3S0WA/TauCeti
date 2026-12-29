@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.ModelCategory.Projective.Diagram
 public import TauCeti.AlgebraicTopology.ModelCategory.AccessibleInduced
 public import TauCeti.AlgebraicTopology.ModelCategory.Pi
+public import TauCeti.AlgebraicTopology.ModelCategory.Proper
+public import TauCeti.AlgebraicTopology.ModelCategory.QuillenEquivalenceClosure
 
 /-!
 # Accessible projective and injective diagram model structures
@@ -16,6 +18,9 @@ For an accessible model category `M` and a small category `D`, this file constru
 projective and injective model structures on `D ⥤ M`. The projective weak equivalences and
 fibrations are levelwise; the injective weak equivalences and cofibrations are levelwise. Both
 structures are accessible, and all five morphism classes of each structure are computed.
+Projective cofibrations are levelwise cofibrations and injective fibrations are levelwise
+fibrations. The identity adjunction from the projective to the injective structure is a Quillen
+equivalence, and both structures inherit left and right properness from the base.
 
 Restriction to the objects of `D` is expressed through the product/discrete-functor equivalence.
 Its left and right Kan extensions supply the two adjoints used by the induced-model-structure
@@ -30,12 +35,19 @@ coproducts.
 * `HomotopicalAlgebra.isAccessibleModel_accessibleProjectiveModelCategory` and
   `HomotopicalAlgebra.isAccessibleModel_accessibleInjectiveModelCategory`: their accessibility.
 * The ten corresponding class equations identify the levelwise classes and the lifting classes.
+* `isQuillenEquivalence_id_accessibleProjectiveModelCategory_accessibleInjectiveModelCategory`:
+  the identity Quillen equivalence between the two structures.
+* `HomotopicalAlgebra.isLeftProper_accessibleProjectiveModelCategory`,
+  `HomotopicalAlgebra.isLeftProper_accessibleInjectiveModelCategory`,
+  `HomotopicalAlgebra.isRightProper_accessibleProjectiveModelCategory` and
+  `HomotopicalAlgebra.isRightProper_accessibleInjectiveModelCategory`: properness inherited from
+  the base model category.
 
 ## References
 
 * K. Hess, M. Kędziorek, E. Riehl and B. Shipley, *A necessary and sufficient condition for
   induced model structures*, Theorem 3.4.1.
-* J. Lurie, *Higher topos theory*, Proposition A.2.8.2.
+* J. Lurie, *Higher topos theory*, Proposition A.2.8.2 and Remarks A.2.8.4–A.2.8.5.
 * The componentwise Kan/lifting argument is modelled on
   `TauCeti/AlgebraicTopology/ModelCategory/Projective/Diagram.lean`.
 -/
@@ -133,13 +145,8 @@ private lemma functorCategory_fibrations_evaluationRightAdjoint (d : D)
 private lemma functorCategory_cofibrations_evaluationLeftAdjoint (d : D)
     {X Y : M} (p : X ⟶ Y) (hp : cofibrations M p) :
     (cofibrations M).functorCategory D ((evaluationLeftAdjoint M d).map p) := by
-  intro e
-  -- Mathlib computes this component of evaluation's left adjoint as a coproduct.
-  change cofibrations M (Limits.Sigma.map (fun _ : d ⟶ e => p))
-  let α : Discrete.functor (fun _ : d ⟶ e => X) ⟶
-      Discrete.functor (fun _ : d ⟶ e => Y) := Discrete.natTrans (fun _ => p)
-  have hα : (cofibrations M).functorCategory (Discrete (d ⟶ e)) α := fun _ => hp
-  exact MorphismProperty.colimMap α hα
+  rw [← trivialFibrations_llp M] at hp ⊢
+  exact fun e => Projective.llp_evaluationLeftAdjoint D M (trivialFibrations M) d p hp e
 
 private lemma projective_acyclicity :
     ((fibrations (∀ _ : D, M)).inverseImage (objectRestriction D M)).llp ≤
@@ -331,5 +338,143 @@ theorem trivialFibrations_accessibleInjectiveModelCategory :
         ((cofibrations M).functorCategory D).rlp := by
   let _ : ModelCategory (D ⥤ M) := accessibleInjectiveModelCategory D M
   rw [← cofibrations_rlp (D ⥤ M), cofibrations_accessibleInjectiveModelCategory]
+
+/-- Projective cofibrations are levelwise cofibrations. -/
+theorem cofibrations_accessibleProjectiveModelCategory_le :
+    @cofibrations _ _ (accessibleProjectiveModelCategory D M).categoryWithCofibrations ≤
+      (cofibrations M).functorCategory D := by
+  rw [cofibrations_accessibleProjectiveModelCategory]
+  intro X Y f hf d
+  rw [← trivialFibrations_llp M]
+  intro A B p hp
+  apply ((evaluationAdjunctionLeft M d).hasLiftingProperty_iff f p).2
+  apply hf
+  intro e
+  rw [← cofibrations_rlp M] at hp ⊢
+  exact Projective.rlp_evaluationRightAdjoint D M (cofibrations M) d p hp e
+
+/-- Injective fibrations are levelwise fibrations. -/
+theorem fibrations_accessibleInjectiveModelCategory_le :
+    @fibrations _ _ (accessibleInjectiveModelCategory D M).categoryWithFibrations ≤
+      (fibrations M).functorCategory D := by
+  rw [fibrations_accessibleInjectiveModelCategory]
+  intro X Y f hf d
+  rw [← trivialCofibrations_rlp M]
+  intro A B i hi
+  apply ((evaluationAdjunctionRight M d).hasLiftingProperty_iff i f).1
+  apply hf
+  intro e
+  rw [← fibrations_llp M] at hi ⊢
+  exact Projective.llp_evaluationLeftAdjoint D M (fibrations M) d i hi e
+
+/-- The identity functor from the projective to the injective diagram model structure is left
+Quillen. -/
+theorem isLeftQuillen_id_accessibleProjectiveModelCategory_accessibleInjectiveModelCategory :
+    @Functor.IsLeftQuillen (D ⥤ M) _ (D ⥤ M) _
+      (accessibleProjectiveModelCategory D M).categoryWithCofibrations
+      (accessibleProjectiveModelCategory D M).categoryWithWeakEquivalences
+      (accessibleInjectiveModelCategory D M).categoryWithCofibrations
+      (accessibleInjectiveModelCategory D M).categoryWithWeakEquivalences (𝟭 _) := by
+  apply (@Adjunction.isLeftQuillen_iff_cofibrations_le_and_fibrations_le
+    (D ⥤ M) _ (D ⥤ M) _ (𝟭 _) (𝟭 _) Adjunction.id
+    (accessibleProjectiveModelCategory D M).categoryWithCofibrations
+    (accessibleProjectiveModelCategory D M).categoryWithFibrations
+    (accessibleProjectiveModelCategory D M).categoryWithWeakEquivalences
+    (accessibleInjectiveModelCategory D M).categoryWithCofibrations
+    (accessibleInjectiveModelCategory D M).categoryWithFibrations
+    (accessibleInjectiveModelCategory D M).categoryWithWeakEquivalences
+    (by infer_instance) (by infer_instance)).2
+  constructor
+  · intro X Y f hf
+    rw [MorphismProperty.inverseImage_iff, cofibrations_accessibleInjectiveModelCategory]
+    simpa only [Functor.id_map] using
+      (cofibrations_accessibleProjectiveModelCategory_le D M _ hf)
+  · intro X Y f hf
+    rw [MorphismProperty.inverseImage_iff, fibrations_accessibleProjectiveModelCategory]
+    simpa only [Functor.id_map] using
+      (fibrations_accessibleInjectiveModelCategory_le D M _ hf)
+
+/-- The identity adjunction from the projective to the injective diagram model structure is a
+Quillen equivalence. -/
+theorem isQuillenEquivalence_id_accessibleProjectiveModelCategory_accessibleInjectiveModelCategory :
+    @Adjunction.IsQuillenEquivalence (D ⥤ M) _
+      (accessibleProjectiveModelCategory D M) (D ⥤ M) _
+      (accessibleInjectiveModelCategory D M) (𝟭 _) (𝟭 _) Adjunction.id
+      (isLeftQuillen_id_accessibleProjectiveModelCategory_accessibleInjectiveModelCategory D M) :=
+  Adjunction.isQuillenEquivalence_id_of_weakEquivalences_eq
+    (accessibleProjectiveModelCategory D M) (accessibleInjectiveModelCategory D M)
+    ((weakEquivalences_accessibleProjectiveModelCategory D M).trans
+      (weakEquivalences_accessibleInjectiveModelCategory D M).symm)
+    (hQ := isLeftQuillen_id_accessibleProjectiveModelCategory_accessibleInjectiveModelCategory D M)
+
+omit [IsAccessibleModel M] in
+private lemma isLeftProper_of_levelwise (MC : ModelCategory (D ⥤ M))
+    (hW : @weakEquivalences _ _ MC.categoryWithWeakEquivalences =
+      (weakEquivalences M).functorCategory D)
+    (hC : @cofibrations _ _ MC.categoryWithCofibrations ≤
+      (cofibrations M).functorCategory D) [IsLeftProper M] :
+    @IsLeftProper _ _ MC.categoryWithWeakEquivalences MC.categoryWithCofibrations := by
+  rw [isLeftProper_iff]
+  intro A B X Y t l r b h hl ht
+  rw [cofibration_iff] at hl
+  rw [weakEquivalence_iff, hW] at ht ⊢
+  intro d
+  rw [← weakEquivalence_iff]
+  apply (isLeftProper_iff M).1 inferInstance (h.app d)
+  · rw [cofibration_iff]
+    exact hC _ hl d
+  · rw [weakEquivalence_iff]
+    exact ht d
+
+omit [IsAccessibleModel M] in
+private lemma isRightProper_of_levelwise (MC : ModelCategory (D ⥤ M))
+    (hW : @weakEquivalences _ _ MC.categoryWithWeakEquivalences =
+      (weakEquivalences M).functorCategory D)
+    (hF : @fibrations _ _ MC.categoryWithFibrations ≤
+      (fibrations M).functorCategory D) [IsRightProper M] :
+    @IsRightProper _ _ MC.categoryWithWeakEquivalences MC.categoryWithFibrations := by
+  rw [isRightProper_iff]
+  intro A B X Y t l r b h hr hb
+  rw [fibration_iff] at hr
+  rw [weakEquivalence_iff, hW] at hb ⊢
+  intro d
+  rw [← weakEquivalence_iff]
+  apply (isRightProper_iff M).1 inferInstance (h.app d)
+  · rw [fibration_iff]
+    exact hF _ hr d
+  · rw [weakEquivalence_iff]
+    exact hb d
+
+/-- The projective diagram model structure is left proper when the base is left proper. -/
+theorem isLeftProper_accessibleProjectiveModelCategory [IsLeftProper M] :
+    @IsLeftProper (D ⥤ M) _ (accessibleProjectiveModelCategory D M).categoryWithWeakEquivalences
+      (accessibleProjectiveModelCategory D M).categoryWithCofibrations :=
+  isLeftProper_of_levelwise D M (accessibleProjectiveModelCategory D M)
+    (weakEquivalences_accessibleProjectiveModelCategory D M)
+    (cofibrations_accessibleProjectiveModelCategory_le D M)
+
+/-- The injective diagram model structure is left proper when the base is left proper. -/
+theorem isLeftProper_accessibleInjectiveModelCategory [IsLeftProper M] :
+    @IsLeftProper (D ⥤ M) _ (accessibleInjectiveModelCategory D M).categoryWithWeakEquivalences
+      (accessibleInjectiveModelCategory D M).categoryWithCofibrations :=
+  isLeftProper_of_levelwise D M (accessibleInjectiveModelCategory D M)
+    (weakEquivalences_accessibleInjectiveModelCategory D M)
+    (cofibrations_accessibleInjectiveModelCategory D M).le
+
+/-- The projective diagram model structure is right proper when the base is right proper. -/
+theorem isRightProper_accessibleProjectiveModelCategory [IsRightProper M] :
+    @IsRightProper (D ⥤ M) _ (accessibleProjectiveModelCategory D M).categoryWithWeakEquivalences
+      (accessibleProjectiveModelCategory D M).categoryWithFibrations :=
+  isRightProper_of_levelwise D M (accessibleProjectiveModelCategory D M)
+    (weakEquivalences_accessibleProjectiveModelCategory D M)
+    (fibrations_accessibleProjectiveModelCategory D M).le
+
+/-- The injective diagram model structure is right proper when the base is right proper. -/
+theorem isRightProper_accessibleInjectiveModelCategory [IsRightProper M] :
+    @IsRightProper (D ⥤ M) _ (accessibleInjectiveModelCategory D M).categoryWithWeakEquivalences
+      (accessibleInjectiveModelCategory D M).categoryWithFibrations :=
+  isRightProper_of_levelwise D M (accessibleInjectiveModelCategory D M)
+    (weakEquivalences_accessibleInjectiveModelCategory D M)
+    (fibrations_accessibleInjectiveModelCategory_le D M)
 
 end HomotopicalAlgebra

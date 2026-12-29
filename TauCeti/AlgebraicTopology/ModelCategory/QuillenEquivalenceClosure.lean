@@ -23,6 +23,7 @@ Quillen equivalence whenever it is Quillen, by the direct adjunct criterion.
 @[expose] public section
 
 open CategoryTheory Limits MorphismProperty
+open CategoryTheory.Functor
 
 namespace CategoryTheory.LocalizerMorphism
 
@@ -206,7 +207,9 @@ theorem isQuillenEquivalence_id_of_weakEquivalences_eq {C : Type u} [Category.{v
     (M₁ M₂ : ModelCategory C)
     (hW : @weakEquivalences C _ (@ModelCategory.categoryWithWeakEquivalences C _ M₁) =
       @weakEquivalences C _ (@ModelCategory.categoryWithWeakEquivalences C _ M₂))
-    [hQ : @IsLeftQuillen C _ M₁ C _ M₂ (𝟭 C)] :
+    [hQ : @IsLeftQuillen C _ C _
+      M₁.categoryWithCofibrations M₁.categoryWithWeakEquivalences
+      M₂.categoryWithCofibrations M₂.categoryWithWeakEquivalences (𝟭 C)] :
     @Adjunction.IsQuillenEquivalence C _ M₁ C _ M₂ (𝟭 C) (𝟭 C)
       Adjunction.id hQ := by
   apply (@Adjunction.isQuillenEquivalence_iff_weakEquivalence_homEquiv

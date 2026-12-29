@@ -31,6 +31,7 @@ Quillen functor.
 public section
 
 open CategoryTheory MorphismProperty
+open CategoryTheory.Functor
 
 namespace HomotopicalAlgebra
 
@@ -47,9 +48,11 @@ private lemma derives_comp_of_isLeftQuillen (F : C ⥤ D) [IsLeftQuillen F]
     [L.IsLocalization (weakEquivalences D)] :
     (CofibrantObject.localizerMorphism C).Derives (F ⋙ L) :=
   CofibrantObject.localizerMorphism_derives_comp F (weakEquivalences D) L
-    (fun {_ _} f _ _ hf hwe ↦
-      (IsLeftQuillen.map_trivialCofibration F f
-        ((mem_trivialCofibrations_iff f).2 ⟨hf, hwe⟩)).2)
+    (fun {_ _} f _ _ hf hwe ↦ by
+      let _ : Cofibration f := hf
+      let _ : WeakEquivalence f := hwe
+      exact (weakEquivalence_iff _).1
+        (IsLeftQuillen.map_weakEquivalence_of_cofibration F f))
 
 /-- Let `F : C ⥤ D` be a left Quillen functor between model categories and let `L : D ⥤ H`
 localize the weak equivalences of `D`. Then `F ⋙ L` has a left derived functor with respect to

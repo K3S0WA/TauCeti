@@ -21,6 +21,7 @@ by the derived adjunction, by weak equivalences of adjuncts, and by the derived 
 @[expose] public section
 
 open CategoryTheory MorphismProperty
+open CategoryTheory.Functor
 
 namespace CategoryTheory.Adjunction
 
@@ -52,7 +53,7 @@ def cofibrantLocalizerMorphism (_adj : F ⊣ G) [IsLeftQuillen F] :
     let _ : IsCofibrant Y := hY
     let _ : Cofibration g := hcof
     let _ : WeakEquivalence g := hwe
-    exact (IsLeftQuillen.map_weakEquivalence F g).mem
+    exact (IsLeftQuillen.map_weakEquivalence_of_cofibration F g).mem
 
 /-- The restricted localizer is literally the composite of the cofibrant-object inclusion with
 the left adjoint. -/

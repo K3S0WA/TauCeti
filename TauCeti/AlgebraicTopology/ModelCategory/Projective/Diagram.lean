@@ -95,6 +95,16 @@ lemma rlp_evaluationRightAdjoint [HasLimitsOfSize.{w, w} M]
   have hα : T.rlp.functorCategory (Discrete (e ⟶ d)) α := fun _ ↦ hp
   exact MorphismProperty.limMap α hα
 
+/-- Components of evaluation's left adjoint preserve every left lifting class. -/
+lemma llp_evaluationLeftAdjoint
+    (T : MorphismProperty M) (d : D) {X Y : M} (p : X ⟶ Y) (hp : T.llp p) (e : D) :
+    T.llp (((evaluationLeftAdjoint M d).map p).app e) := by
+  change T.llp (Limits.Sigma.map (fun _ : d ⟶ e => p))
+  let α : Discrete.functor (fun _ : d ⟶ e => X) ⟶
+      Discrete.functor (fun _ : d ⟶ e => Y) := Discrete.natTrans (fun _ => p)
+  have hα : T.llp.functorCategory (Discrete (d ⟶ e)) α := fun _ => hp
+  exact MorphismProperty.colimMap α hα
+
 /-- Generating cofibrations detect levelwise trivial fibrations. -/
 lemma rlp_projectiveGenerators_eq_trivialFibrations
     {ιI ιJ : Type w} {AI BI : ιI → M} {AJ BJ : ιJ → M}

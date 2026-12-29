@@ -31,6 +31,7 @@ enters through the unit `β : G ⋙ LC ⟶ LD ⋙ RG`.
 public section
 
 open CategoryTheory
+open CategoryTheory.Functor
 
 namespace HomotopicalAlgebra
 
@@ -50,9 +51,11 @@ private lemma fibrantObject_derives_comp_of_isRightQuillen
     [LC.IsLocalization (weakEquivalences C)] :
     (FibrantObject.localizerMorphism D).Derives (G ⋙ LC) :=
   FibrantObject.localizerMorphism_derives_comp G (weakEquivalences C) LC
-    (fun {_ _} f _ _ hf hw ↦
-      (IsRightQuillen.map_trivialFibration G f
-        ((mem_trivialFibrations_iff f).2 ⟨hf, hw⟩)).2)
+    (fun {_ _} f _ _ hf hw ↦ by
+      let _ : Fibration f := hf
+      let _ : WeakEquivalence f := hw
+      exact (weakEquivalence_iff _).1
+        (IsRightQuillen.map_weakEquivalence_of_fibration G f))
 
 /-- A right Quillen functor composed with a localization of its target has a right derived
 functor with respect to the weak equivalences of its source. Brown's lemma derives the composite

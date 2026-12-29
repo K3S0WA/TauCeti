@@ -29,6 +29,7 @@ preservation results say that the functor is derived on cofibrant or fibrant obj
 public section
 
 open CategoryTheory MorphismProperty
+open CategoryTheory.Functor
 
 namespace HomotopicalAlgebra
 
@@ -73,7 +74,7 @@ lemma IsLeftQuillen.map_weakEquivalence_of_isCofibrant
   intro A B g _ _ hg hWE
   let _ : Cofibration g := hg
   let _ : WeakEquivalence g := hWE
-  exact (weakEquivalence_iff _).1 (IsLeftQuillen.map_weakEquivalence F g)
+  exact (weakEquivalence_iff _).1 (IsLeftQuillen.map_weakEquivalence_of_cofibration F g)
 
 /-- **K. Brown's lemma**, fibrant form. Let `C` be a model category and `D` a category.
 Let `W` be a class of morphisms on `D` containing identities and satisfying two out of three.
