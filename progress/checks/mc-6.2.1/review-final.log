@@ -1,0 +1,29 @@
+
+## Files
+M AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 622 lines; 4 new public, 0 private
+
+## Imports: no name declared in the module occurs in the file (unused, or needed only for instances, notation, what it re-exports)
+
+## Names: the last component is declared elsewhere (duplicate? or the same fact for another object?)
+
+## Public declarations without docstring
+
+## Public declarations that nothing else on the branch uses (main result? or should it be private or go?)
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 389 theorem isQuillen_lanAdjunction_accessibleProjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 418 theorem isQuillen_ranAdjunction_accessibleInjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 454 theorem isQuillen_whiskerRight_accessibleProjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 483 theorem isQuillen_whiskerRight_accessibleInjectiveModelCategory
+
+## Public declarations used in their own file only
+
+## Private declarations: does the statement mention anything of this file? If not, it is general: public, in its own place
+
+## Possible silent unfolding, without a comment on the line before
+
+## Exposed bodies
+
+## Long proofs (over 50) and long steps (a have or let over 10 lines: a lemma of its own?)
+
+## Repeated blocks of 4 lines or more
+
+## Words in comments

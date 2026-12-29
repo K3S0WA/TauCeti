@@ -1,0 +1,41 @@
+2026-12-29T15:31:54Z
+exact-head audit start: 45443920 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  202G   44G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact head, one-file scope, guards and no direct importer
+PASS actual-head review reproduced
+PASS line lengths and declaration spans
+2026-12-29T15:31:55Z
+warning-fatal focused build: 45443896 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  202G   44G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS changed module and external-witness dependency build
+2026-12-29T15:31:56Z
+warning-fatal source replay: 45443884 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  202G   44G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T15:31:57Z
+ordinary finite/empty consumer: 45443884 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  202G   44G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T15:31:58Z
+public signatures and axiom reports: 45443880 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  202G   44G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+4 public standard-only axiom reports
+PASS all external audits and four axiom reports
+2026-12-29T15:32:00Z
+native LocalAxioms: 45443872 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  202G   44G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T15:32:01Z
+focused module-system checker: 45443868 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  202G   44G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS native axioms and module-system checks
+2026-12-29T15:32:01Z
+exact-base scoped lint: 45443864 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  202G   44G  83% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact-base scoped lint
+MC 6.2.1 EXACT-HEAD COORDINATOR AUDIT PASS

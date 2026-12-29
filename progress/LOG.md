@@ -10095,3 +10095,21 @@ The refreshed backup at `0b6e164f0770…` includes accepted MC §6.1.4 and the r
 depend on them and no unrelated merge was made. §6.2.2–§6.2.6 remain queued in dependency order.
 No full-library build, full verifier, external CI, push, PR, issue, comment or publication was
 performed; TauCetiRoadmap#285 stays on hold.
+
+
+## MC §6.2.1 accepted — 2026-12-29T15:35:02Z
+
+Accepted `1d7cd117db2f7731a20c5413e55cf60f9ee78f0a` on `mc/diagram-kan`: one +144/−3 module
+proves projective `f.lanAdjunction`, injective `f.ranAdjunction`, and both base
+`adj.whiskerRight` Quillen adjunctions with independent Kan index universes and explicit named
+model structures. Ordinary consumers exercise nonidentity Boolean negation, empty-source Kan
+extension, identity base postcomposition and mixed universes. Ultramath `smy8t27jo` ended solved.
+
+Independent replay passed the 3,370-job focused/witness build, source and consumer replays, four
+standard-only public axiom reports, native LocalAxioms 58/0, module-system, exact-base lint (58
+declarations/no findings), line/span checks (maximum 36) and diff checks. The actual-head review
+reproduced; the documentation omission was repaired and every public-use lead has an external
+consumer. Evidence: `checks/mc-6.2.1/{REPORT,QUALITY,SELF-REVIEW,REVIEW-DISPOSITIONS,INTERFACE}.md`
+and coordinator logs there. The accepted commit was added to the backup after the records commit.
+MC §6.2.2 follows after its prerequisite check. No full-library build, full verifier, external CI,
+push, PR, issue, comment or publication was performed; TauCetiRoadmap#285 stays on hold.

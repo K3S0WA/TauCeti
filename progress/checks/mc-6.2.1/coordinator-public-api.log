@@ -1,0 +1,28 @@
+isQuillen_lanAdjunction_accessibleProjectiveModelCategory : ∀ (D : Type u_1) [inst : SmallCategory D] (M : Type u_4)
+  [inst_1 : Category.{u_3, u_4} M] [inst_2 : ModelCategory M] [hM : IsAccessibleModel M] (D' : Type u_2)
+  [inst_3 : SmallCategory D'] [hM' : IsAccessibleModel M] (f : D ⥤ D')
+  [inst_4 : ∀ (X : D ⥤ M), f.HasLeftKanExtension X], (f.lanAdjunction M).IsQuillen
+isQuillen_ranAdjunction_accessibleInjectiveModelCategory : ∀ (D : Type u_1) [inst : SmallCategory D] (M : Type u_4)
+  [inst_1 : Category.{u_3, u_4} M] [inst_2 : ModelCategory M] [hM : IsAccessibleModel M] (D' : Type u_2)
+  [inst_3 : SmallCategory D'] [hM' : IsAccessibleModel M] (f : D ⥤ D')
+  [inst_4 : ∀ (X : D ⥤ M), f.HasRightKanExtension X], (f.ranAdjunction M).IsQuillen
+isQuillen_whiskerRight_accessibleProjectiveModelCategory : ∀ (D : Type u_1) [inst : SmallCategory D] (M : Type u_4)
+  [inst_1 : Category.{u_2, u_4} M] [inst_2 : ModelCategory M] [hM : IsAccessibleModel M] (M' : Type u_5)
+  [inst_3 : Category.{u_3, u_5} M'] [inst_4 : ModelCategory M'] [inst_5 : IsAccessibleModel M'] {F : M ⥤ M'}
+  {G : M' ⥤ M} (adj : F ⊣ G) [adj.IsQuillen], (Adjunction.whiskerRight D adj).IsQuillen
+isQuillen_whiskerRight_accessibleInjectiveModelCategory : ∀ (D : Type u_1) [inst : SmallCategory D] (M : Type u_4)
+  [inst_1 : Category.{u_2, u_4} M] [inst_2 : ModelCategory M] [hM : IsAccessibleModel M] (M' : Type u_5)
+  [inst_3 : Category.{u_3, u_5} M'] [inst_4 : ModelCategory M'] [inst_5 : IsAccessibleModel M'] {F : M ⥤ M'}
+  {G : M' ⥤ M} (adj : F ⊣ G) [adj.IsQuillen], (Adjunction.whiskerRight D adj).IsQuillen
+'HomotopicalAlgebra.isQuillen_lanAdjunction_accessibleProjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isQuillen_ranAdjunction_accessibleInjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isQuillen_whiskerRight_accessibleProjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isQuillen_whiskerRight_accessibleInjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
