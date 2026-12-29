@@ -237,17 +237,17 @@ noncomputable def forgetCoalgebraAdj : forgetCoalgebra χ ⊣ cofree χ := by
 /-- Forgetting a free bialgebra's coalgebra is the free-algebra morphism. -/
 @[simp]
 lemma free_forgetCoalgebra_map {X Y : P.Coalgebra} (f : X ⟶ Y) :
-    (free χ ⋙ forgetCoalgebra χ).map f = (P.forget ⋙ T.free).map f := rfl
+    (forgetCoalgebra χ).map ((free χ).map f) = (P.forget ⋙ T.free).map f := rfl
 
 /-- Forgetting a cofree bialgebra's algebra is the cofree-coalgebra morphism. -/
 @[simp]
 lemma cofree_forgetAlgebra_map {X Y : T.Algebra} (f : X ⟶ Y) :
-    (cofree χ ⋙ forgetAlgebra χ).map f = (T.forget ⋙ P.cofree).map f := rfl
+    (forgetAlgebra χ).map ((cofree χ).map f) = (T.forget ⋙ P.cofree).map f := rfl
 
 /-- Forgetting a free bialgebra's coalgebra is the free-algebra map on the carrier. -/
 @[simp]
 lemma free_forgetCoalgebra_map_f {X Y : P.Coalgebra} (f : X ⟶ Y) :
-    ((forgetCoalgebra χ).map ((free χ).map f)).f = T.map f.f := rfl
+    ((forgetAlgebra χ).map ((free χ).map f)).f = T.map f.f := rfl
 
 /-- Forgetting a cofree bialgebra's algebra is the cofree-coalgebra map on the carrier. -/
 @[simp]
