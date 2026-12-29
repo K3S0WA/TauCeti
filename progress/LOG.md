@@ -10255,3 +10255,9 @@ the later second half of MC §4.3.2. The note-24 GT bundle order remains after t
 GT3.2.14, all §3.3 rows and TauCetiRoadmap#285 remain off limits. Preparation used the shared
 matching Lean 4.38.0-rc2/Mathlib 3b556f815b package cache with 36 GiB free; no Lean build, full
 verifier, push, PR, issue, comment, external CI or publication was performed.
+
+Backup refresh `checks/sub-ball-exterior-r5/backup-refresh.log` passed: bundle SHA-256
+`2842b166e57eac1fbdb65d1a18f446c4a4ac3b8eeac6a3d487c27dff6f75afbd`, 9 refs and 27 upstream
+prerequisites, with programme `03d02d20a830646839d625644d8b22f3c905d179` included. Active
+`mc/diagram-pointwise-kan`, `mc/functor-tensor` and `pr/sub-ball-exterior-r5` are explicitly
+listed as deferred until acceptance; no candidate or acceptance claim is attached to them.
