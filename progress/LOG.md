@@ -10169,3 +10169,23 @@ importer checks, actual-head iterative review and `SELF-REVIEW.md` are mandatory
 deferred in the backup; accepted MC §6.2.2 was included in the previous refresh at `2ee0af7b0c…`.
 §6.2.4–§6.2.6 remain queued in dependency order. No full-library build, full verifier, external
 CI, push, PR, issue, comment or publication was performed; TauCetiRoadmap#285 stays on hold.
+
+
+## Note 24: MC §6.2.6 started in parallel; GT queue retained — 2026-12-29T20:25:52Z
+
+Fetched `claude-notes` at `71bb5753df365917853c11b5e2f642048ae1d81e` and read the
+twenty-fourth note and the current review rules. MC §6.2.3 continues unchanged. Started
+Ultramath `smy95nqpv` on `mc/functor-tensor` from accepted MC §6.2.2 at
+`42bc9abaeb9a58d7a92ad2c1a71b0890caed0832`: one Kimi member at maximum reasoning,
+**400 steps / 720 minutes**. Only finished prerequisites §2.4.1 and §6.1.2 are used; no
+unfinished §6.2.3 content is shared. The complete coend bifunctor and its left-Quillen property
+for projective/injective inputs, universal property, characteristic equations and consumers are
+required, with the current review rules and `SELF-REVIEW.md`.
+
+After all six MC rows are accepted, work continues without stopping with the three GT bundles in
+this order: GT3.1.06–3.1.11 together; GT3.2.03–3.2.06 together; then GT3.1.28, 3.1.38 and
+3.2.13. Each future PR cites `Refs TauCetiProject/TauCetiRoadmap#8011`. Re-read newest upstream
+main before stating Geometry/Diffeomorphism results. GT3.2.14 and all §3.3 rows are not claimed
+and must not start; everything under TauCetiRoadmap#285 remains off limits. A recurring reminder
+retains this sequence and the backup-on-every-acceptance rule. No full-library build, full
+verifier, external CI, push, PR, issue, comment or publication was performed.
