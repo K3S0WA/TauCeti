@@ -10077,3 +10077,21 @@ Evidence: `checks/mc-6.1.4/{REPORT,QUALITY,SELF-REVIEW,REVIEW-DISPOSITIONS,INTER
 coordinator logs there. MC §6.2.1 follows after its prerequisite check. No full-library build,
 full verifier, external CI, push, PR, issue, comment or publication was performed;
 TauCetiRoadmap#285 stays on hold.
+
+
+## MC §6.2.1 started — 2026-12-29T14:31:00Z
+
+Started Ultramath `smy8t27jo` on `mc/diagram-kan` from accepted MC §6.1.4 at
+`192d32d83f4f4f8f277da7689f77b3594f26e603`: one Kimi member at maximum reasoning,
+**400 steps / 720 minutes**. The complete target covers both Kan-restriction Quillen adjunctions
+and both base-postcomposition adjunctions on accessible projective/injective diagram models.
+The task fixes universe levels, names, generality and public interface before proving, includes
+all official TauCetiReview criteria, and requires finite/empty consumers, focused changed/direct-
+importer checks, actual-head iterative review and `SELF-REVIEW.md`.
+
+The refreshed backup at `0b6e164f0770…` includes accepted MC §6.1.4 and the record commit
+`8b3ba67909a…`; `mc/diagram-kan` is deferred until acceptance. Upstream main was fetched to
+`6eb5ff9da9d…`; the #71118 inserter accessibility files are available, but this target does not
+depend on them and no unrelated merge was made. §6.2.2–§6.2.6 remain queued in dependency order.
+No full-library build, full verifier, external CI, push, PR, issue, comment or publication was
+performed; TauCetiRoadmap#285 stays on hold.
