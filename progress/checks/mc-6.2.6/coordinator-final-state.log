@@ -1,0 +1,14 @@
+2026-12-29T23:54:15Z
+## mc/functor-tensor
+7a2d5384fad2206cd77eb8a66eee2391487411ab
+99	0	TauCeti/AlgebraicTopology/ModelCategory/FunctorTensor.lean
+73	5	TauCeti/AlgebraicTopology/ModelCategory/QuillenBifunctor.lean
+677	0	TauCeti/CategoryTheory/Limits/Shapes/Coend/Tensor.lean
+c5036cc289c27f392856771d864cf5f64336df797af4ab994b5cf60bbbff34e7  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-functor-tensor/TauCeti/AlgebraicTopology/ModelCategory/FunctorTensor.lean
+5456570de1bb83334041fe2e95f2b8101c413ce187624cd2fafe65d911ff4fb1  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-functor-tensor/TauCeti/AlgebraicTopology/ModelCategory/QuillenBifunctor.lean
+e4938e95fdef2ed8c0fcde3294c23a28fa58f06a725efa476e37c9f330b9cd0e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-functor-tensor/TauCeti/CategoryTheory/Limits/Shapes/Coend/Tensor.lean
+33377d3dfb579321f7e985a052c3fac0620bc9dc70c01cc4d78561e1a950872d  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-6.2.6-7a2d5384/FiniteConsumer.lean
+d8cb0b556d6a1cd206b919d621ca156e302037bc3c5484cf70900564b3f1aef9  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-6.2.6-7a2d5384/EmptyConsumer.lean
+5e839ee3568bee50fd3456d0f44d3a2070436e29c58b9e398acebfba1d03a663  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-6.2.6-7a2d5384/PublicAudit.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  211G   35G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

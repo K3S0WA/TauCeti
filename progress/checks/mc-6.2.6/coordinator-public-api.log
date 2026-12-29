@@ -1,0 +1,557 @@
+CategoryTheory.Functor.coendTensorDiagram.{w, v₁, v₂, v₃, u₁, u₂, u₃} {C₁ : Type u₁}
+  [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃}
+  [CategoryTheory.Category.{v₃, u₃} C₃] (D : Type w) [CategoryTheory.Category.{w, w} D]
+  (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)) :
+  CategoryTheory.Functor (CategoryTheory.Functor Dᵒᵖ C₁ × CategoryTheory.Functor D C₂)
+    (CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃))
+'CategoryTheory.Functor.coendTensorDiagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensorDiagram_obj_obj.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)} (X : CategoryTheory.Functor Dᵒᵖ C₁)
+  (Y : CategoryTheory.Functor D C₂) (i : Dᵒᵖ) (j : D) :
+  (((CategoryTheory.Functor.coendTensorDiagram D F).obj (X, Y)).obj i).obj j = (F.obj (X.obj i)).obj (Y.obj j)
+'CategoryTheory.Functor.coendTensorDiagram_obj_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensorDiagram_map_app_app.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)} {X X' : CategoryTheory.Functor Dᵒᵖ C₁} (α : X ⟶ X')
+  {Y Y' : CategoryTheory.Functor D C₂} (β : Y ⟶ Y') (i : Dᵒᵖ) (j : D) :
+  (((CategoryTheory.Functor.coendTensorDiagram D F).map (α, β)).app i).app j =
+    CategoryTheory.CategoryStruct.comp ((F.map (α.app i)).app (Y.obj j)) ((F.obj (X'.obj i)).map (β.app j))
+'CategoryTheory.Functor.coendTensorDiagram_map_app_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensorDiagram_obj_map_app.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)} (X : CategoryTheory.Functor Dᵒᵖ C₁)
+  (Y : CategoryTheory.Functor D C₂) {i i' : Dᵒᵖ} (f : i ⟶ i') (j : D) :
+  (((CategoryTheory.Functor.coendTensorDiagram D F).obj (X, Y)).map f).app j =
+    CategoryTheory.CategoryStruct.comp ((F.map (X.map f)).app (Y.obj j))
+      ((F.obj (X.obj i')).map (CategoryTheory.CategoryStruct.id (Y.obj j)))
+'CategoryTheory.Functor.coendTensorDiagram_obj_map_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensorDiagram_obj_obj_map.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)} (X : CategoryTheory.Functor Dᵒᵖ C₁)
+  (Y : CategoryTheory.Functor D C₂) (i : Dᵒᵖ) {j j' : D} (f : j ⟶ j') :
+  (((CategoryTheory.Functor.coendTensorDiagram D F).obj (X, Y)).obj i).map f =
+    CategoryTheory.CategoryStruct.comp ((F.map (CategoryTheory.CategoryStruct.id (X.obj i))).app (Y.obj j))
+      ((F.obj (X.obj i)).map (Y.map f))
+'CategoryTheory.Functor.coendTensorDiagram_obj_obj_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensor.{w, v₁, v₂, v₃, u₁, u₂, u₃} {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁]
+  {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] (D : Type w)
+  [CategoryTheory.Category.{w, w} D] (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃))
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K] :
+  CategoryTheory.Functor (CategoryTheory.Functor Dᵒᵖ C₁) (CategoryTheory.Functor (CategoryTheory.Functor D C₂) C₃)
+'CategoryTheory.Functor.coendTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensor_obj_obj.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] {F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)}
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  (X : CategoryTheory.Functor Dᵒᵖ C₁) (Y : CategoryTheory.Functor D C₂) :
+  ((CategoryTheory.Functor.coendTensor D F).obj X).obj Y =
+    CategoryTheory.Limits.coend ((CategoryTheory.Functor.coendTensorDiagram D F).obj (X, Y))
+'CategoryTheory.Functor.coendTensor_obj_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensorCowedge.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃))
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  (X : CategoryTheory.Functor Dᵒᵖ C₁) (Y : CategoryTheory.Functor D C₂) :
+  CategoryTheory.Limits.Cowedge ((CategoryTheory.Functor.coendTensorDiagram D F).obj (X, Y))
+'CategoryTheory.Functor.coendTensorCowedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensorIsCoend.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃))
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  (X : CategoryTheory.Functor Dᵒᵖ C₁) (Y : CategoryTheory.Functor D C₂) :
+  CategoryTheory.Limits.IsColimit (F.coendTensorCowedge X Y)
+'CategoryTheory.Functor.coendTensorIsCoend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensor.ι.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃))
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  (X : CategoryTheory.Functor Dᵒᵖ C₁) (Y : CategoryTheory.Functor D C₂) (d : D) :
+  (F.obj (X.obj (Opposite.op d))).obj (Y.obj d) ⟶ ((CategoryTheory.Functor.coendTensor D F).obj X).obj Y
+'CategoryTheory.Functor.coendTensor.ι' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensor.ι_def.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃))
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  (X : CategoryTheory.Functor Dᵒᵖ C₁) (Y : CategoryTheory.Functor D C₂) (d : D) :
+  CategoryTheory.Functor.coendTensor.ι F X Y d =
+    CategoryTheory.Limits.coend.ι ((CategoryTheory.Functor.coendTensorDiagram D F).obj (X, Y)) d
+'CategoryTheory.Functor.coendTensor.ι_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensor.condition.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃))
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  {X : CategoryTheory.Functor Dᵒᵖ C₁} {Y : CategoryTheory.Functor D C₂} {i j : D} (f : i ⟶ j) :
+  CategoryTheory.CategoryStruct.comp ((F.map (X.map f.op)).app (Y.obj i))
+      (CategoryTheory.Functor.coendTensor.ι F X Y i) =
+    CategoryTheory.CategoryStruct.comp ((F.obj (X.obj (Opposite.op j))).map (Y.map f))
+      (CategoryTheory.Functor.coendTensor.ι F X Y j)
+'CategoryTheory.Functor.coendTensor.condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensor.hom_ext.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃))
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  {X : CategoryTheory.Functor Dᵒᵖ C₁} {Y : CategoryTheory.Functor D C₂} {Z : C₃}
+  {f g : ((CategoryTheory.Functor.coendTensor D F).obj X).obj Y ⟶ Z}
+  (h :
+    ∀ (d : D),
+      CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.coendTensor.ι F X Y d) f =
+        CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.coendTensor.ι F X Y d) g) :
+  f = g
+'CategoryTheory.Functor.coendTensor.hom_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensor.desc.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃))
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  {X : CategoryTheory.Functor Dᵒᵖ C₁} {Y : CategoryTheory.Functor D C₂} {Z : C₃}
+  (f : (d : D) → (F.obj (X.obj (Opposite.op d))).obj (Y.obj d) ⟶ Z)
+  (hf :
+    ∀ ⦃i j : D⦄ (g : i ⟶ j),
+      CategoryTheory.CategoryStruct.comp ((F.map (X.map g.op)).app (Y.obj i)) (f i) =
+        CategoryTheory.CategoryStruct.comp ((F.obj (X.obj (Opposite.op j))).map (Y.map g)) (f j)) :
+  ((CategoryTheory.Functor.coendTensor D F).obj X).obj Y ⟶ Z
+'CategoryTheory.Functor.coendTensor.desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensor.ι_desc.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃))
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  {X : CategoryTheory.Functor Dᵒᵖ C₁} {Y : CategoryTheory.Functor D C₂} {Z : C₃}
+  (f : (d : D) → (F.obj (X.obj (Opposite.op d))).obj (Y.obj d) ⟶ Z)
+  (hf :
+    ∀ ⦃i j : D⦄ (g : i ⟶ j),
+      CategoryTheory.CategoryStruct.comp ((F.map (X.map g.op)).app (Y.obj i)) (f i) =
+        CategoryTheory.CategoryStruct.comp ((F.obj (X.obj (Opposite.op j))).map (Y.map g)) (f j))
+  (d : D) :
+  CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.coendTensor.ι F X Y d)
+      (CategoryTheory.Functor.coendTensor.desc F f hf) =
+    f d
+'CategoryTheory.Functor.coendTensor.ι_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensor.map.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃))
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  {X X' : CategoryTheory.Functor Dᵒᵖ C₁} (α : X ⟶ X') {Y Y' : CategoryTheory.Functor D C₂} (β : Y ⟶ Y') :
+  ((CategoryTheory.Functor.coendTensor D F).obj X).obj Y ⟶ ((CategoryTheory.Functor.coendTensor D F).obj X').obj Y'
+'CategoryTheory.Functor.coendTensor.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensor.ι_map.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃))
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  {X X' : CategoryTheory.Functor Dᵒᵖ C₁} (α : X ⟶ X') {Y Y' : CategoryTheory.Functor D C₂} (β : Y ⟶ Y') (d : D) :
+  CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.coendTensor.ι F X Y d)
+      (CategoryTheory.Functor.coendTensor.map F α β) =
+    CategoryTheory.CategoryStruct.comp ((F.map (α.app (Opposite.op d))).app (Y.obj d))
+      (CategoryTheory.CategoryStruct.comp ((F.obj (X'.obj (Opposite.op d))).map (β.app d))
+        (CategoryTheory.Functor.coendTensor.ι F X' Y' d))
+'CategoryTheory.Functor.coendTensor.ι_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensor.map_left.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃))
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  {X X' : CategoryTheory.Functor Dᵒᵖ C₁} (α : X ⟶ X') (Y : CategoryTheory.Functor D C₂) :
+  ((CategoryTheory.Functor.coendTensor D F).map α).app Y =
+    CategoryTheory.Functor.coendTensor.map F α (CategoryTheory.CategoryStruct.id Y)
+'CategoryTheory.Functor.coendTensor.map_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensor.map_right.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃))
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  (X : CategoryTheory.Functor Dᵒᵖ C₁) {Y Y' : CategoryTheory.Functor D C₂} (β : Y ⟶ Y') :
+  ((CategoryTheory.Functor.coendTensor D F).obj X).map β =
+    CategoryTheory.Functor.coendTensor.map F (CategoryTheory.CategoryStruct.id X) β
+'CategoryTheory.Functor.coendTensor.map_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.isInitialCoend.{w, v₃, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D] {C₃ : Type u₃}
+  [CategoryTheory.Category.{v₃, u₃} C₃] {K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)}
+  [CategoryTheory.Limits.HasCoend K] (h : (i : Dᵒᵖ) → (j : D) → CategoryTheory.Limits.IsInitial ((K.obj i).obj j)) :
+  CategoryTheory.Limits.IsInitial (CategoryTheory.Limits.coend K)
+'CategoryTheory.Functor.isInitialCoend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendHom.{w, v₁, v₂, v₃, u₁, u₂, u₃} {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁]
+  {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] (D : Type w)
+  [CategoryTheory.Category.{w, w} D] (G : CategoryTheory.Functor C₁ᵒᵖ (CategoryTheory.Functor C₃ C₂)) :
+  CategoryTheory.Functor (CategoryTheory.Functor Dᵒᵖ C₁)ᵒᵖ (CategoryTheory.Functor C₃ (CategoryTheory.Functor D C₂))
+'CategoryTheory.Functor.coendHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendFlipHom.{w, v₁, v₂, v₃, u₁, u₂, u₃} {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁]
+  {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] (D : Type w)
+  [CategoryTheory.Category.{w, w} D] (H : CategoryTheory.Functor C₂ᵒᵖ (CategoryTheory.Functor C₃ C₁)) :
+  CategoryTheory.Functor (CategoryTheory.Functor D C₂)ᵒᵖ (CategoryTheory.Functor C₃ (CategoryTheory.Functor Dᵒᵖ C₁))
+'CategoryTheory.Functor.coendFlipHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendHom_obj_obj_obj.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] {G : CategoryTheory.Functor C₁ᵒᵖ (CategoryTheory.Functor C₃ C₂)}
+  (X : (CategoryTheory.Functor Dᵒᵖ C₁)ᵒᵖ) (Z : C₃) (d : D) :
+  (((CategoryTheory.Functor.coendHom D G).obj X).obj Z).obj d =
+    (G.obj (Opposite.op ((Opposite.unop X).obj (Opposite.op d)))).obj Z
+'CategoryTheory.Functor.coendHom_obj_obj_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendHom_obj_obj_map.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] {G : CategoryTheory.Functor C₁ᵒᵖ (CategoryTheory.Functor C₃ C₂)}
+  (X : (CategoryTheory.Functor Dᵒᵖ C₁)ᵒᵖ) (Z : C₃) {i j : D} (f : i ⟶ j) :
+  (((CategoryTheory.Functor.coendHom D G).obj X).obj Z).map f = (G.map ((Opposite.unop X).map f.op).op).app Z
+'CategoryTheory.Functor.coendHom_obj_obj_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendFlipHom_obj_obj_obj.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {H : CategoryTheory.Functor C₂ᵒᵖ (CategoryTheory.Functor C₃ C₁)} (Y : (CategoryTheory.Functor D C₂)ᵒᵖ) (Z : C₃)
+  (d : Dᵒᵖ) :
+  (((CategoryTheory.Functor.coendFlipHom D H).obj Y).obj Z).obj d =
+    (H.obj (Opposite.op ((Opposite.unop Y).obj (Opposite.unop d)))).obj Z
+'CategoryTheory.Functor.coendFlipHom_obj_obj_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendFlipHom_obj_obj_map.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {H : CategoryTheory.Functor C₂ᵒᵖ (CategoryTheory.Functor C₃ C₁)} (Y : (CategoryTheory.Functor D C₂)ᵒᵖ) (Z : C₃)
+  {i j : Dᵒᵖ} (f : i ⟶ j) :
+  (((CategoryTheory.Functor.coendFlipHom D H).obj Y).obj Z).map f = (H.map ((Opposite.unop Y).map f.unop).op).app Z
+'CategoryTheory.Functor.coendFlipHom_obj_obj_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendHom_obj_map_app.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] {G : CategoryTheory.Functor C₁ᵒᵖ (CategoryTheory.Functor C₃ C₂)}
+  (X : (CategoryTheory.Functor Dᵒᵖ C₁)ᵒᵖ) {Z Z' : C₃} (g : Z ⟶ Z') (d : D) :
+  (((CategoryTheory.Functor.coendHom D G).obj X).map g).app d =
+    (G.obj (Opposite.op ((Opposite.unop X).obj (Opposite.op d)))).map g
+'CategoryTheory.Functor.coendHom_obj_map_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendHom_map_app_app.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] {G : CategoryTheory.Functor C₁ᵒᵖ (CategoryTheory.Functor C₃ C₂)}
+  {X X' : (CategoryTheory.Functor Dᵒᵖ C₁)ᵒᵖ} (α : X ⟶ X') (Z : C₃) (d : D) :
+  (((CategoryTheory.Functor.coendHom D G).map α).app Z).app d = (G.map (α.unop.app (Opposite.op d)).op).app Z
+'CategoryTheory.Functor.coendHom_map_app_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendFlipHom_obj_map_app.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {H : CategoryTheory.Functor C₂ᵒᵖ (CategoryTheory.Functor C₃ C₁)} (Y : (CategoryTheory.Functor D C₂)ᵒᵖ) {Z Z' : C₃}
+  (g : Z ⟶ Z') (d : Dᵒᵖ) :
+  (((CategoryTheory.Functor.coendFlipHom D H).obj Y).map g).app d =
+    (H.obj (Opposite.op ((Opposite.unop Y).obj (Opposite.unop d)))).map g
+'CategoryTheory.Functor.coendFlipHom_obj_map_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendFlipHom_map_app_app.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {H : CategoryTheory.Functor C₂ᵒᵖ (CategoryTheory.Functor C₃ C₁)} {Y Y' : (CategoryTheory.Functor D C₂)ᵒᵖ} (α : Y ⟶ Y')
+  (Z : C₃) (d : Dᵒᵖ) :
+  (((CategoryTheory.Functor.coendFlipHom D H).map α).app Z).app d = (H.map (α.unop.app (Opposite.unop d)).op).app Z
+'CategoryTheory.Functor.coendFlipHom_map_app_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendNatTransEquiv.{w, v₂, v₃, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)} [CategoryTheory.Limits.HasCoend K]
+  (P Q : CategoryTheory.Functor D C₂) (Z : C₃)
+  (e : (i : Dᵒᵖ) → (j : D) → ((K.obj i).obj j ⟶ Z) ≃ (P.obj j ⟶ Q.obj (Opposite.unop i)))
+  (he₁ :
+    ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (Opposite.op i)).obj i ⟶ Z),
+      (e (Opposite.op j) i) (CategoryTheory.CategoryStruct.comp ((K.map f.op).app i) h) =
+        CategoryTheory.CategoryStruct.comp ((e (Opposite.op i) i) h) (Q.map f))
+  (he₂ :
+    ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (Opposite.op j)).obj j ⟶ Z),
+      (e (Opposite.op j) i) (CategoryTheory.CategoryStruct.comp ((K.obj (Opposite.op j)).map f) h) =
+        CategoryTheory.CategoryStruct.comp (P.map f) ((e (Opposite.op j) j) h)) :
+  (CategoryTheory.Limits.coend K ⟶ Z) ≃ (P ⟶ Q)
+'CategoryTheory.Functor.coendNatTransEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendNatTransEquiv_apply_app.{w, v₂, v₃, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)} [CategoryTheory.Limits.HasCoend K]
+  (P Q : CategoryTheory.Functor D C₂) (Z : C₃)
+  (e : (i : Dᵒᵖ) → (j : D) → ((K.obj i).obj j ⟶ Z) ≃ (P.obj j ⟶ Q.obj (Opposite.unop i)))
+  (he₁ :
+    ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (Opposite.op i)).obj i ⟶ Z),
+      (e (Opposite.op j) i) (CategoryTheory.CategoryStruct.comp ((K.map f.op).app i) h) =
+        CategoryTheory.CategoryStruct.comp ((e (Opposite.op i) i) h) (Q.map f))
+  (he₂ :
+    ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (Opposite.op j)).obj j ⟶ Z),
+      (e (Opposite.op j) i) (CategoryTheory.CategoryStruct.comp ((K.obj (Opposite.op j)).map f) h) =
+        CategoryTheory.CategoryStruct.comp (P.map f) ((e (Opposite.op j) j) h))
+  (h : CategoryTheory.Limits.coend K ⟶ Z) (d : D) :
+  ((CategoryTheory.Functor.coendNatTransEquiv P Q Z e ⋯ ⋯) h).app d =
+    (e (Opposite.op d) d) (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.coend.ι K d) h)
+'CategoryTheory.Functor.coendNatTransEquiv_apply_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendNatTransEquiv_symm_ι.{w, v₂, v₃, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)} [CategoryTheory.Limits.HasCoend K]
+  (P Q : CategoryTheory.Functor D C₂) (Z : C₃)
+  (e : (i : Dᵒᵖ) → (j : D) → ((K.obj i).obj j ⟶ Z) ≃ (P.obj j ⟶ Q.obj (Opposite.unop i)))
+  (he₁ :
+    ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (Opposite.op i)).obj i ⟶ Z),
+      (e (Opposite.op j) i) (CategoryTheory.CategoryStruct.comp ((K.map f.op).app i) h) =
+        CategoryTheory.CategoryStruct.comp ((e (Opposite.op i) i) h) (Q.map f))
+  (he₂ :
+    ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (Opposite.op j)).obj j ⟶ Z),
+      (e (Opposite.op j) i) (CategoryTheory.CategoryStruct.comp ((K.obj (Opposite.op j)).map f) h) =
+        CategoryTheory.CategoryStruct.comp (P.map f) ((e (Opposite.op j) j) h))
+  (k : P ⟶ Q) (d : D) :
+  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.coend.ι K d)
+      ((CategoryTheory.Functor.coendNatTransEquiv P Q Z e ⋯ ⋯).symm k) =
+    (e (Opposite.op d) d).symm (k.app d)
+'CategoryTheory.Functor.coendNatTransEquiv_symm_ι' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendNatTransEquivOp.{w, v₂, v₃, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)} [CategoryTheory.Limits.HasCoend K]
+  (P Q : CategoryTheory.Functor Dᵒᵖ C₂) (Z : C₃)
+  (e : (i : Dᵒᵖ) → (j : D) → ((K.obj i).obj j ⟶ Z) ≃ (P.obj i ⟶ Q.obj (Opposite.op j)))
+  (he₁ :
+    ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (Opposite.op i)).obj i ⟶ Z),
+      (e (Opposite.op j) i) (CategoryTheory.CategoryStruct.comp ((K.map f.op).app i) h) =
+        CategoryTheory.CategoryStruct.comp (P.map f.op) ((e (Opposite.op i) i) h))
+  (he₂ :
+    ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (Opposite.op j)).obj j ⟶ Z),
+      (e (Opposite.op j) i) (CategoryTheory.CategoryStruct.comp ((K.obj (Opposite.op j)).map f) h) =
+        CategoryTheory.CategoryStruct.comp ((e (Opposite.op j) j) h) (Q.map f.op)) :
+  (CategoryTheory.Limits.coend K ⟶ Z) ≃ (P ⟶ Q)
+'CategoryTheory.Functor.coendNatTransEquivOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendNatTransEquivOp_apply_app.{w, v₂, v₃, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃}
+  [CategoryTheory.Category.{v₃, u₃} C₃] {K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)}
+  [CategoryTheory.Limits.HasCoend K] (P Q : CategoryTheory.Functor Dᵒᵖ C₂) (Z : C₃)
+  (e : (i : Dᵒᵖ) → (j : D) → ((K.obj i).obj j ⟶ Z) ≃ (P.obj i ⟶ Q.obj (Opposite.op j)))
+  (he₁ :
+    ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (Opposite.op i)).obj i ⟶ Z),
+      (e (Opposite.op j) i) (CategoryTheory.CategoryStruct.comp ((K.map f.op).app i) h) =
+        CategoryTheory.CategoryStruct.comp (P.map f.op) ((e (Opposite.op i) i) h))
+  (he₂ :
+    ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (Opposite.op j)).obj j ⟶ Z),
+      (e (Opposite.op j) i) (CategoryTheory.CategoryStruct.comp ((K.obj (Opposite.op j)).map f) h) =
+        CategoryTheory.CategoryStruct.comp ((e (Opposite.op j) j) h) (Q.map f.op))
+  (h : CategoryTheory.Limits.coend K ⟶ Z) (d : Dᵒᵖ) :
+  ((CategoryTheory.Functor.coendNatTransEquivOp P Q Z e ⋯ ⋯) h).app d =
+    (e d (Opposite.unop d)) (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.coend.ι K (Opposite.unop d)) h)
+'CategoryTheory.Functor.coendNatTransEquivOp_apply_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendNatTransEquivOp_symm_ι.{w, v₂, v₃, u₂, u₃} {D : Type w} [CategoryTheory.Category.{w, w} D]
+  {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)} [CategoryTheory.Limits.HasCoend K]
+  (P Q : CategoryTheory.Functor Dᵒᵖ C₂) (Z : C₃)
+  (e : (i : Dᵒᵖ) → (j : D) → ((K.obj i).obj j ⟶ Z) ≃ (P.obj i ⟶ Q.obj (Opposite.op j)))
+  (he₁ :
+    ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (Opposite.op i)).obj i ⟶ Z),
+      (e (Opposite.op j) i) (CategoryTheory.CategoryStruct.comp ((K.map f.op).app i) h) =
+        CategoryTheory.CategoryStruct.comp (P.map f.op) ((e (Opposite.op i) i) h))
+  (he₂ :
+    ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (Opposite.op j)).obj j ⟶ Z),
+      (e (Opposite.op j) i) (CategoryTheory.CategoryStruct.comp ((K.obj (Opposite.op j)).map f) h) =
+        CategoryTheory.CategoryStruct.comp ((e (Opposite.op j) j) h) (Q.map f.op))
+  (k : P ⟶ Q) (d : D) :
+  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.coend.ι K d)
+      ((CategoryTheory.Functor.coendNatTransEquivOp P Q Z e ⋯ ⋯).symm k) =
+    (e (Opposite.op d) d).symm (k.app (Opposite.op d))
+'CategoryTheory.Functor.coendNatTransEquivOp_symm_ι' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensorHomAdjunction.{w, v₁, v₂, v₃, u₁, u₂, u₃} {C₁ : Type u₁}
+  [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃}
+  [CategoryTheory.Category.{v₃, u₃} C₃] (D : Type w) [CategoryTheory.Category.{w, w} D]
+  {F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)}
+  {G : CategoryTheory.Functor C₁ᵒᵖ (CategoryTheory.Functor C₃ C₂)} (adjG : F ⊣₂ G)
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K] :
+  CategoryTheory.Functor.coendTensor D F ⊣₂ CategoryTheory.Functor.coendHom D G
+'CategoryTheory.Functor.coendTensorHomAdjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensorHomAdjunction_homEquiv_app.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)}
+  {G : CategoryTheory.Functor C₁ᵒᵖ (CategoryTheory.Functor C₃ C₂)} (adjG : F ⊣₂ G)
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  {X : CategoryTheory.Functor Dᵒᵖ C₁} {Y : CategoryTheory.Functor D C₂} {Z : C₃}
+  (h : ((CategoryTheory.Functor.coendTensor D F).obj X).obj Y ⟶ Z) (d : D) :
+  ((CategoryTheory.Functor.coendTensorHomAdjunction D adjG).homEquiv h).app d =
+    adjG.homEquiv (CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.coendTensor.ι F X Y d) h)
+'CategoryTheory.Functor.coendTensorHomAdjunction_homEquiv_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CategoryTheory.Functor.coendTensorHomAdjunction_homEquiv_symm_ι.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)}
+  {G : CategoryTheory.Functor C₁ᵒᵖ (CategoryTheory.Functor C₃ C₂)} (adjG : F ⊣₂ G)
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  {X : CategoryTheory.Functor Dᵒᵖ C₁} {Y : CategoryTheory.Functor D C₂} {Z : C₃}
+  (k : Y ⟶ ((CategoryTheory.Functor.coendHom D G).obj (Opposite.op X)).obj Z) (d : D) :
+  CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.coendTensor.ι F X Y d)
+      ((CategoryTheory.Functor.coendTensorHomAdjunction D adjG).homEquiv.symm k) =
+    adjG.homEquiv.symm (k.app d)
+'CategoryTheory.Functor.coendTensorHomAdjunction_homEquiv_symm_ι' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CategoryTheory.Functor.coendTensor_isLeftAdjoint_obj.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)}
+  {G : CategoryTheory.Functor C₁ᵒᵖ (CategoryTheory.Functor C₃ C₂)} (adjG : F ⊣₂ G)
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  (X : CategoryTheory.Functor Dᵒᵖ C₁) : ((CategoryTheory.Functor.coendTensor D F).obj X).IsLeftAdjoint
+'CategoryTheory.Functor.coendTensor_isLeftAdjoint_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensorFlipHomAdjunction.{w, v₁, v₂, v₃, u₁, u₂, u₃} {C₁ : Type u₁}
+  [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃}
+  [CategoryTheory.Category.{v₃, u₃} C₃] (D : Type w) [CategoryTheory.Category.{w, w} D]
+  {F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)}
+  {H : CategoryTheory.Functor C₂ᵒᵖ (CategoryTheory.Functor C₃ C₁)} (adjH : F.flip ⊣₂ H)
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K] :
+  (CategoryTheory.Functor.coendTensor D F).flip ⊣₂ CategoryTheory.Functor.coendFlipHom D H
+'CategoryTheory.Functor.coendTensorFlipHomAdjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendTensorFlipHomAdjunction_homEquiv_app.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)}
+  {H : CategoryTheory.Functor C₂ᵒᵖ (CategoryTheory.Functor C₃ C₁)} (adjH : F.flip ⊣₂ H)
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  {Y : CategoryTheory.Functor D C₂} {X : CategoryTheory.Functor Dᵒᵖ C₁} {Z : C₃}
+  (h : ((CategoryTheory.Functor.coendTensor D F).obj X).obj Y ⟶ Z) (d : D) :
+  ((CategoryTheory.Functor.coendTensorFlipHomAdjunction D adjH).homEquiv h).app (Opposite.op d) =
+    adjH.homEquiv (CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.coendTensor.ι F X Y d) h)
+'CategoryTheory.Functor.coendTensorFlipHomAdjunction_homEquiv_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CategoryTheory.Functor.coendTensorFlipHomAdjunction_homEquiv_symm_ι.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)}
+  {H : CategoryTheory.Functor C₂ᵒᵖ (CategoryTheory.Functor C₃ C₁)} (adjH : F.flip ⊣₂ H)
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  {Y : CategoryTheory.Functor D C₂} {X : CategoryTheory.Functor Dᵒᵖ C₁} {Z : C₃}
+  (k : X ⟶ ((CategoryTheory.Functor.coendFlipHom D H).obj (Opposite.op Y)).obj Z) (d : D) :
+  CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.coendTensor.ι F X Y d)
+      ((CategoryTheory.Functor.coendTensorFlipHomAdjunction D adjH).homEquiv.symm k) =
+    adjH.homEquiv.symm (k.app (Opposite.op d))
+'CategoryTheory.Functor.coendTensorFlipHomAdjunction_homEquiv_symm_ι' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CategoryTheory.Functor.coendTensor_isLeftAdjoint_flip_obj.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  {F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)}
+  {H : CategoryTheory.Functor C₂ᵒᵖ (CategoryTheory.Functor C₃ C₁)} (adjH : F.flip ⊣₂ H)
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  (Y : CategoryTheory.Functor D C₂) : ((CategoryTheory.Functor.coendTensor D F).flip.obj Y).IsLeftAdjoint
+'CategoryTheory.Functor.coendTensor_isLeftAdjoint_flip_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendFlipHomPullbackObjObj.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  [CategoryTheory.Limits.HasPullbacks C₁] {H : CategoryTheory.Functor C₂ᵒᵖ (CategoryTheory.Functor C₃ C₁)}
+  {Y Y' : CategoryTheory.Functor D C₂} (g : Y ⟶ Y') {Z Z' : C₃} (p : Z ⟶ Z')
+  (P : (CategoryTheory.Functor.coendFlipHom D H).PullbackObjObj g p) (d : Dᵒᵖ) :
+  H.PullbackObjObj (g.app (Opposite.unop d)) p
+'CategoryTheory.Functor.coendFlipHomPullbackObjObj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.coendFlipHomPullbackObjObj_π.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  [CategoryTheory.Limits.HasPullbacks C₁] {H : CategoryTheory.Functor C₂ᵒᵖ (CategoryTheory.Functor C₃ C₁)}
+  {Y Y' : CategoryTheory.Functor D C₂} (g : Y ⟶ Y') {Z Z' : C₃} (p : Z ⟶ Z')
+  (P : (CategoryTheory.Functor.coendFlipHom D H).PullbackObjObj g p) (d : Dᵒᵖ) :
+  (CategoryTheory.Functor.coendFlipHomPullbackObjObj g p P d).π = P.π.app d
+'CategoryTheory.Functor.coendFlipHomPullbackObjObj_π' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Functor.hasLiftingProperty_coendFlipHomPullbackObjObjπ.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  [CategoryTheory.Limits.HasPullbacks C₁] {A : CategoryTheory.MorphismProperty C₁}
+  {H : CategoryTheory.Functor C₂ᵒᵖ (CategoryTheory.Functor C₃ C₁)} {X X' : CategoryTheory.Functor Dᵒᵖ C₁} (f : X ⟶ X')
+  {Y Y' : CategoryTheory.Functor D C₂} (g : Y ⟶ Y') {Z Z' : C₃} (p : Z ⟶ Z')
+  (P : (CategoryTheory.Functor.coendFlipHom D H).PullbackObjObj g p) (hf : (A.functorCategory Dᵒᵖ).llp f)
+  (h : ∀ (d : Dᵒᵖ), A (CategoryTheory.Functor.coendFlipHomPullbackObjObj g p P d).π) :
+  CategoryTheory.HasLiftingProperty f P.π
+'CategoryTheory.Functor.hasLiftingProperty_coendFlipHomPullbackObjObjπ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CategoryTheory.Functor.hasLiftingProperty_coendTensor_of_levelwise.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.Category.{w, w} D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃]
+  [CategoryTheory.Limits.HasPullbacks C₁] {A : CategoryTheory.MorphismProperty C₁}
+  {F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)}
+  {H : CategoryTheory.Functor C₂ᵒᵖ (CategoryTheory.Functor C₃ C₁)} (adjH : F.flip ⊣₂ H)
+  [∀ (K : CategoryTheory.Functor Dᵒᵖ (CategoryTheory.Functor D C₃)), CategoryTheory.Limits.HasCoend K]
+  {X X' : CategoryTheory.Functor Dᵒᵖ C₁} (f : X ⟶ X') {Y Y' : CategoryTheory.Functor D C₂} (g : Y ⟶ Y')
+  (sq : (CategoryTheory.Functor.coendTensor D F).PushoutObjObj f g) {Z Z' : C₃} (p : Z ⟶ Z')
+  (P : (CategoryTheory.Functor.coendFlipHom D H).PullbackObjObj g p) (hf : (A.functorCategory Dᵒᵖ).llp f)
+  (h : ∀ (d : Dᵒᵖ), A (CategoryTheory.Functor.coendFlipHomPullbackObjObj g p P d).π) :
+  CategoryTheory.HasLiftingProperty sq.ι p
+'CategoryTheory.Functor.hasLiftingProperty_coendTensor_of_levelwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.IsLeftQuillenBifunctor.flip.{v₁, v₂, v₃, u₁, u₂, u₃} {C₁ : Type u₁}
+  [CategoryTheory.Category.{v₁, u₁} C₁] [HomotopicalAlgebra.ModelCategory C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] [HomotopicalAlgebra.ModelCategory C₂] {C₃ : Type u₃}
+  [CategoryTheory.Category.{v₃, u₃} C₃] [HomotopicalAlgebra.ModelCategory C₃]
+  (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)) [HomotopicalAlgebra.IsLeftQuillenBifunctor F] :
+  HomotopicalAlgebra.IsLeftQuillenBifunctor F.flip
+'HomotopicalAlgebra.IsLeftQuillenBifunctor.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+HomotopicalAlgebra.IsLeftQuillenBifunctor.fibrations_pullbackObjObjπ.{v₁, v₂, v₃, u₁, u₂, u₃} {C₁ : Type u₁}
+  [CategoryTheory.Category.{v₁, u₁} C₁] [HomotopicalAlgebra.ModelCategory C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] [HomotopicalAlgebra.ModelCategory C₂] {C₃ : Type u₃}
+  [CategoryTheory.Category.{v₃, u₃} C₃] [HomotopicalAlgebra.ModelCategory C₃]
+  {F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)} [HomotopicalAlgebra.IsLeftQuillenBifunctor F]
+  {G : CategoryTheory.Functor C₁ᵒᵖ (CategoryTheory.Functor C₃ C₂)} (adj₂ : F ⊣₂ G) {X₁ Y₁ : C₁} (f₁ : X₁ ⟶ Y₁)
+  {X₃ Y₃ : C₃} (f₃ : X₃ ⟶ Y₃) (hf₁ : HomotopicalAlgebra.cofibrations C₁ f₁) (hf₃ : HomotopicalAlgebra.fibrations C₃ f₃)
+  (sq : G.PullbackObjObj f₁ f₃) : HomotopicalAlgebra.fibrations C₂ sq.π
+'HomotopicalAlgebra.IsLeftQuillenBifunctor.fibrations_pullbackObjObjπ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.IsLeftQuillenBifunctor.trivialFibrations_pullbackObjObjπ_of_trivialFibrations.{v₁, v₂, v₃, u₁, u₂,
+    u₃}
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] [HomotopicalAlgebra.ModelCategory C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] [HomotopicalAlgebra.ModelCategory C₂] {C₃ : Type u₃}
+  [CategoryTheory.Category.{v₃, u₃} C₃] [HomotopicalAlgebra.ModelCategory C₃]
+  {F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)} [HomotopicalAlgebra.IsLeftQuillenBifunctor F]
+  {G : CategoryTheory.Functor C₁ᵒᵖ (CategoryTheory.Functor C₃ C₂)} (adj₂ : F ⊣₂ G) {X₁ Y₁ : C₁} (f₁ : X₁ ⟶ Y₁)
+  {X₃ Y₃ : C₃} (f₃ : X₃ ⟶ Y₃) (hf₁ : HomotopicalAlgebra.cofibrations C₁ f₁)
+  (hf₃ : HomotopicalAlgebra.trivialFibrations C₃ f₃) (sq : G.PullbackObjObj f₁ f₃) :
+  HomotopicalAlgebra.trivialFibrations C₂ sq.π
+'HomotopicalAlgebra.IsLeftQuillenBifunctor.trivialFibrations_pullbackObjObjπ_of_trivialFibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.IsLeftQuillenBifunctor.trivialFibrations_pullbackObjObjπ_of_trivialCofibrations.{v₁, v₂, v₃, u₁, u₂,
+    u₃}
+  {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁] [HomotopicalAlgebra.ModelCategory C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] [HomotopicalAlgebra.ModelCategory C₂] {C₃ : Type u₃}
+  [CategoryTheory.Category.{v₃, u₃} C₃] [HomotopicalAlgebra.ModelCategory C₃]
+  {F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)} [HomotopicalAlgebra.IsLeftQuillenBifunctor F]
+  {G : CategoryTheory.Functor C₁ᵒᵖ (CategoryTheory.Functor C₃ C₂)} (adj₂ : F ⊣₂ G) {X₁ Y₁ : C₁} (f₁ : X₁ ⟶ Y₁)
+  {X₃ Y₃ : C₃} (f₃ : X₃ ⟶ Y₃) (hf₁ : HomotopicalAlgebra.trivialCofibrations C₁ f₁)
+  (hf₃ : HomotopicalAlgebra.fibrations C₃ f₃) (sq : G.PullbackObjObj f₁ f₃) :
+  HomotopicalAlgebra.trivialFibrations C₂ sq.π
+'HomotopicalAlgebra.IsLeftQuillenBifunctor.trivialFibrations_pullbackObjObjπ_of_trivialCofibrations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.IsLeftQuillenBifunctor.isLeftQuillen_obj.{v₁, v₂, v₃, u₁, u₂, u₃} {C₁ : Type u₁}
+  [CategoryTheory.Category.{v₁, u₁} C₁] [HomotopicalAlgebra.ModelCategory C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] [HomotopicalAlgebra.ModelCategory C₂] {C₃ : Type u₃}
+  [CategoryTheory.Category.{v₃, u₃} C₃] [HomotopicalAlgebra.ModelCategory C₃]
+  (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)) [HomotopicalAlgebra.IsLeftQuillenBifunctor F] (X : C₁)
+  [HomotopicalAlgebra.IsCofibrant X] : (F.obj X).IsLeftQuillen
+'HomotopicalAlgebra.IsLeftQuillenBifunctor.isLeftQuillen_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+HomotopicalAlgebra.IsLeftQuillenBifunctor.isLeftQuillen_flip_obj.{v₁, v₂, v₃, u₁, u₂, u₃} {C₁ : Type u₁}
+  [CategoryTheory.Category.{v₁, u₁} C₁] [HomotopicalAlgebra.ModelCategory C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] [HomotopicalAlgebra.ModelCategory C₂] {C₃ : Type u₃}
+  [CategoryTheory.Category.{v₃, u₃} C₃] [HomotopicalAlgebra.ModelCategory C₃]
+  (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)) [HomotopicalAlgebra.IsLeftQuillenBifunctor F] (Y : C₂)
+  [HomotopicalAlgebra.IsCofibrant Y] : (F.flip.obj Y).IsLeftQuillen
+'HomotopicalAlgebra.IsLeftQuillenBifunctor.isLeftQuillen_flip_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HomotopicalAlgebra.IsLeftQuillenBifunctor.brown_hypotheses.{v₁, v₂, v₃, u₁, u₂, u₃} {C₁ : Type u₁}
+  [CategoryTheory.Category.{v₁, u₁} C₁] [HomotopicalAlgebra.ModelCategory C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] [HomotopicalAlgebra.ModelCategory C₂] {C₃ : Type u₃}
+  [CategoryTheory.Category.{v₃, u₃} C₃] [HomotopicalAlgebra.ModelCategory C₃]
+  (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)) [HomotopicalAlgebra.IsLeftQuillenBifunctor F] :
+  (∀ (X : C₁),
+      HomotopicalAlgebra.IsCofibrant X →
+        ∀ ⦃K L : C₂⦄ (j : K ⟶ L),
+          HomotopicalAlgebra.IsCofibrant K →
+            HomotopicalAlgebra.IsCofibrant L →
+              HomotopicalAlgebra.Cofibration j →
+                HomotopicalAlgebra.WeakEquivalence j → HomotopicalAlgebra.weakEquivalences C₃ ((F.obj X).map j)) ∧
+    ∀ (Y : C₂),
+      HomotopicalAlgebra.IsCofibrant Y →
+        ∀ ⦃K L : C₁⦄ (i : K ⟶ L),
+          HomotopicalAlgebra.IsCofibrant K →
+            HomotopicalAlgebra.IsCofibrant L →
+              HomotopicalAlgebra.Cofibration i →
+                HomotopicalAlgebra.WeakEquivalence i → HomotopicalAlgebra.weakEquivalences C₃ ((F.flip.obj Y).map i)
+'HomotopicalAlgebra.IsLeftQuillenBifunctor.brown_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+HomotopicalAlgebra.isLeftQuillenBifunctor_coendTensor.{w, v₁, v₂, v₃, u₁, u₂, u₃} {D : Type w}
+  [CategoryTheory.SmallCategory D] {C₁ : Type u₁} [CategoryTheory.Category.{v₁, u₁} C₁]
+  [HomotopicalAlgebra.ModelCategory C₁] [HomotopicalAlgebra.IsAccessibleModel C₁] {C₂ : Type u₂}
+  [CategoryTheory.Category.{v₂, u₂} C₂] [HomotopicalAlgebra.ModelCategory C₂] [HomotopicalAlgebra.IsAccessibleModel C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃, u₃} C₃] [HomotopicalAlgebra.ModelCategory C₃]
+  [CategoryTheory.Limits.HasColimitsOfSize.{w, w, v₃, u₃} C₃]
+  (F : CategoryTheory.Functor C₁ (CategoryTheory.Functor C₂ C₃)) [HomotopicalAlgebra.IsLeftQuillenBifunctor F]
+  {G : CategoryTheory.Functor C₁ᵒᵖ (CategoryTheory.Functor C₃ C₂)} (adjG : F ⊣₂ G)
+  {H : CategoryTheory.Functor C₂ᵒᵖ (CategoryTheory.Functor C₃ C₁)} (adjH : F.flip ⊣₂ H) :
+  HomotopicalAlgebra.IsLeftQuillenBifunctor (CategoryTheory.Functor.coendTensor D F)
+'HomotopicalAlgebra.isLeftQuillenBifunctor_coendTensor' depends on axioms: [propext, Classical.choice, Quot.sound]

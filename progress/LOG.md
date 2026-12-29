@@ -10261,3 +10261,27 @@ Backup refresh `checks/sub-ball-exterior-r5/backup-refresh.log` passed: bundle S
 prerequisites, with programme `03d02d20a830646839d625644d8b22f3c905d179` included. Active
 `mc/diagram-pointwise-kan`, `mc/functor-tensor` and `pr/sub-ball-exterior-r5` are explicitly
 listed as deferred until acceptance; no candidate or acceptance claim is attached to them.
+
+
+## MC §6.2.6 accepted — 2026-12-29T23:56:21Z
+
+Accepted `7a2d5384fad2206cd77eb8a66eee2391487411ab` on `mc/functor-tensor`, based on accepted
+MC §6.2.2 `42bc9abaeb9a58d7a92ad2c1a71b0890caed0832`. Ultramath `smy95nqpv` ended solved.
+The three-file +849/−5 change supplies the named coend tensor and universal/map API, both
+parametrized adjoints and hom formulas, initial coends, evaluated corners, generic lifting and
+right-transpose lemmas, and the projective–injective `isLeftQuillenBifunctor_coendTensor`.
+Finite `Fin 2` and empty `PEmpty` consumers on `Type 0` exercise the main theorem.
+
+Coordinator audit `jmy9cwwfh` independently passed the 3,406-job changed/direct-importer build,
+all three exact-byte warning-fatal source replays, both ordinary consumers, 56 standard-only
+public axiom reports, native **151 declarations / 0 violations**, main/private/server artifacts,
+focused module-system and long-line checks, exact-base scoped lint (150 declarations/13 linters/
+no findings), and the final clean-state guard. The initial harness stopped before verification on
+an unsorted expected-file inventory; that harness-only order was corrected and the complete rerun
+passed. Exact-base replay also confirmed the five-line repair of pre-existing
+`IsLeftQuillen.of`/`map_trivialCofibration` failures. Reports and logs are in
+`progress/checks/mc-6.2.6/`.
+
+MC §6.2.4 `smy97hzbx` and TauCeti#70405 round five `smy9cd48d` remain active; no new row was
+started. No full-library build, full verifier, push, PR, issue, comment, external CI or
+publication was performed.

@@ -1,0 +1,83 @@
+
+## Files
+A AlgebraicTopology/ModelCategory/FunctorTensor.lean 100 lines; 3 new public, 0 private
+M AlgebraicTopology/ModelCategory/QuillenBifunctor.lean 266 lines; 4 new public, 0 private
+A CategoryTheory/Limits/Shapes/Coend/Tensor.lean 678 lines; 48 new public, 4 private
+
+## Imports: no name declared in the module occurs in the file (unused, or needed only for instances, notation, what it re-exports)
+AlgebraicTopology/ModelCategory/QuillenBifunctor.lean -> Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal (re-exports)
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean -> TauCeti.CategoryTheory.Limits.Shapes.Coend.EssentiallySmall (re-exports)
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean -> Mathlib.CategoryTheory.Limits.FunctorCategory.Basic (re-exports)
+
+## Names: the last component is declared elsewhere (duplicate? or the same fact for another object?)
+
+## Public declarations without docstring
+AlgebraicTopology/ModelCategory/FunctorTensor.lean 48 structure on
+
+## Public declarations that nothing else on the branch uses (main result? or should it be private or go?)
+AlgebraicTopology/ModelCategory/FunctorTensor.lean 50 theorem isLeftQuillenBifunctor_coendTensor
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 104 def coendTensorIsCoend
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 183 lemma map_left
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 190 lemma map_right
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 199 def isInitialCoend
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 266 lemma coendHom_obj_obj_obj
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 278 lemma coendFlipHom_obj_obj_obj
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 290 lemma coendHom_obj_map_app
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 296 lemma coendHom_map_app_app
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 302 lemma coendFlipHom_obj_map_app
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 308 lemma coendFlipHom_map_app_app
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 341 lemma coendNatTransEquiv_apply_app
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 347 lemma coendNatTransEquiv_symm_ι
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 390 lemma coendNatTransEquivOp_apply_app
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 396 lemma coendNatTransEquivOp_symm_ι
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 501 lemma coendTensorHomAdjunction_homEquiv_symm_ι
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 612 lemma coendTensorFlipHomAdjunction_homEquiv_symm_ι
+
+## Public declarations used in their own file only
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 52 def coendTensorDiagram
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 58 lemma coendTensorDiagram_obj_obj
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 64 lemma coendTensorDiagram_map_app_app
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 72 lemma coendTensorDiagram_obj_map_app
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 79 lemma coendTensorDiagram_obj_obj_map
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 93 lemma coendTensor_obj_obj
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 99 def coendTensorCowedge
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 118 lemma ι_def
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 124 lemma condition
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 134 lemma hom_ext
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 141 def desc
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 153 lemma ι_desc
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 168 lemma ι_map
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 210 def coendHom
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 272 lemma coendHom_obj_obj_map
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 284 lemma coendFlipHom_obj_obj_map
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 325 def coendNatTransEquiv
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 368 def coendNatTransEquivOp
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 465 def coendTensorHomAdjunction
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 487 lemma coendTensorHomAdjunction_homEquiv_app
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 576 def coendTensorFlipHomAdjunction
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 598 lemma coendTensorFlipHomAdjunction_homEquiv_app
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 645 lemma coendFlipHomPullbackObjObj_π
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 653 lemma hasLiftingProperty_coendFlipHomPullbackObjObjπ
+
+## Private declarations: does the statement mention anything of this file? If not, it is general: public, in its own place
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 407 def coendTensorHomEquiv
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 425 def coendTensorHomCore
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 519 def coendTensorFlipHomEquiv
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean 536 def coendTensorFlipHomCore
+
+## Possible silent unfolding, without a comment on the line before
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean:22: users do not need to unfold the construction.
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean:130: coendTensorDiagram_obj_obj_map, coendTensor_obj_obj, ι_def] <;> rfl
+
+## Exposed bodies
+
+## Long proofs (over 50) and long steps (a have or let over 10 lines: a lemma of its own?)
+
+## Repeated blocks of 4 lines or more
+AlgebraicTopology/ModelCategory/FunctorTensor.lean:77 = AlgebraicTopology/ModelCategory/FunctorTensor.lean:87 | (g.app d.unop) p (hg d.unop) hp (Functor.coendFlipHomPullbackObjObj g p P d)
+AlgebraicTopology/ModelCategory/QuillenBifunctor.lean:185 = AlgebraicTopology/ModelCategory/QuillenBifunctor.lean:198 | (sq : G.PullbackObjObj f₁ f₃) : trivialFibrations C₂ sq.π := by
+
+## Words in comments
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean:50: -- The public map equations need the object values in their source and target types.
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean:289: /-- The target map of `coendHom` acts through the right adjoint at each index. -/
+CategoryTheory/Limits/Shapes/Coend/Tensor.lean:301: /-- The target map of `coendFlipHom` acts through the right adjoint at each index. -/

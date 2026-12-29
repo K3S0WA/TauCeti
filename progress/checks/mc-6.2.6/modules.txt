@@ -1,0 +1,3 @@
+TauCeti.CategoryTheory.Limits.Shapes.Coend.Tensor
+TauCeti.AlgebraicTopology.ModelCategory.QuillenBifunctor
+TauCeti.AlgebraicTopology.ModelCategory.FunctorTensor

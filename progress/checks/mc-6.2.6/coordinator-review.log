@@ -1,0 +1,60 @@
+2026-12-29T23:48:15Z
+exact-head audit start: 37048936 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  210G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact clean head, three-file +849/-5 scope, hashes and guards
+PASS actual-head review inventory reproduced
+PASS actual long-line checker
+Direct importers (tensor):
+TauCeti/AlgebraicTopology/ModelCategory/FunctorTensor.lean
+Direct importers (QuillenBifunctor):
+TauCeti/AlgebraicTopology/ModelCategory/FunctorTensor.lean
+TauCeti/AlgebraicTopology/ModelCategory/QuillenBifunctorConsumer.lean
+Confirmed exact base fails on the pre-existing identifiers repaired by the candidate
+2026-12-29T23:48:24Z
+warning-fatal changed/direct-importer build: 37028348 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  210G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS warning-fatal changed/direct-importer build
+2026-12-29T23:48:27Z
+independent warning-fatal source replay FunctorTensor: 37024116 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  210G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T23:48:31Z
+independent warning-fatal source replay QuillenBifunctor: 37017772 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  210G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T23:48:35Z
+independent warning-fatal source replay Tensor: 37006924 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  210G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS all three independent exact-byte source replays
+2026-12-29T23:48:45Z
+ordinary FiniteConsumer: 36978264 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  210G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T23:48:51Z
+ordinary EmptyConsumer: 36956896 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  210G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS finite and empty ordinary consumers
+2026-12-29T23:48:55Z
+ordinary public signatures and axiom reports: 36952160 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  210G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS 56 public reports; standard axioms only
+2026-12-29T23:49:01Z
+native LocalAxioms: 36934256 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  210G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T23:49:02Z
+focused module-system checker: 36934252 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  210G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS artifacts, native 151/0 and focused module-system
+2026-12-29T23:49:06Z
+exact-base scoped lint: 36929672 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  210G   36G  86% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact-base scoped lint
+MC 6.2.6 EXACT-HEAD COORDINATOR AUDIT PASS
