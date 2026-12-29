@@ -124,6 +124,7 @@ lemma ι_def (X : Dᵒᵖ ⥤ C₁) (Y : D ⥤ C₂) (d : D) :
 lemma condition {X : Dᵒᵖ ⥤ C₁} {Y : D ⥤ C₂} {i j : D} (f : i ⟶ j) :
     (F.map (X.map f.op)).app (Y.obj i) ≫ ι F X Y i =
       (F.obj (X.obj (op j))).map (Y.map f) ≫ ι F X Y j := by
+  -- The object and map equations reduce the general coend cowedge condition.
   convert coend.condition ((coendTensorDiagram D F).obj (X, Y)) f using 1 <;>
     simp [coendTensorDiagram_obj_obj, coendTensorDiagram_obj_map_app,
       coendTensorDiagram_obj_obj_map, coendTensor_obj_obj, ι_def] <;> rfl
@@ -309,16 +310,19 @@ lemma coendFlipHom_map_app_app {H : C₂ᵒᵖ ⥤ C₃ ⥤ C₁}
     (((coendFlipHom D H).map α).app Z).app d = (H.map (α.unop.app d.unop).op).app Z :=
   (rfl)
 
+section CoendNatTransEquiv
+
+variable {K : Dᵒᵖ ⥤ D ⥤ C₃} [HasCoend K]
+  (P Q : D ⥤ C₂) (Z : C₃)
+  (e : ∀ (i : Dᵒᵖ) (j : D), ((K.obj i).obj j ⟶ Z) ≃ (P.obj j ⟶ Q.obj i.unop))
+  (he₁ : ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (op i)).obj i ⟶ Z),
+    e (op j) i ((K.map f.op).app i ≫ h) = e (op i) i h ≫ Q.map f)
+  (he₂ : ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (op j)).obj j ⟶ Z),
+    e (op j) i (((K.obj (op j)).map f) ≫ h) = P.map f ≫ e (op j) j h)
+
 /-- Maps out of a coend correspond to natural transformations when each objectwise hom set has a
 compatible equivalence. This is the covariant form. -/
-noncomputable def coendNatTransEquiv {K : Dᵒᵖ ⥤ D ⥤ C₃} [HasCoend K]
-    (P Q : D ⥤ C₂) (Z : C₃)
-    (e : ∀ (i : Dᵒᵖ) (j : D), ((K.obj i).obj j ⟶ Z) ≃ (P.obj j ⟶ Q.obj i.unop))
-    (he₁ : ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (op i)).obj i ⟶ Z),
-      e (op j) i ((K.map f.op).app i ≫ h) = e (op i) i h ≫ Q.map f)
-    (he₂ : ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (op j)).obj j ⟶ Z),
-      e (op j) i (((K.obj (op j)).map f) ≫ h) = P.map f ≫ e (op j) j h) :
-    (coend K ⟶ Z) ≃ (P ⟶ Q) where
+noncomputable def coendNatTransEquiv : (coend K ⟶ Z) ≃ (P ⟶ Q) where
   toFun h :=
     { app := fun d ↦ e (op d) d (coend.ι K d ≫ h)
       naturality := by
@@ -334,27 +338,13 @@ noncomputable def coendNatTransEquiv {K : Dᵒᵖ ⥤ D ⥤ C₃} [HasCoend K]
 
 /-- The covariant coend equivalence computes on each coend leg. -/
 @[simp]
-lemma coendNatTransEquiv_apply_app {K : Dᵒᵖ ⥤ D ⥤ C₃} [HasCoend K]
-    (P Q : D ⥤ C₂) (Z : C₃)
-    (e : ∀ (i : Dᵒᵖ) (j : D), ((K.obj i).obj j ⟶ Z) ≃ (P.obj j ⟶ Q.obj i.unop))
-    (he₁ : ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (op i)).obj i ⟶ Z),
-      e (op j) i ((K.map f.op).app i ≫ h) = e (op i) i h ≫ Q.map f)
-    (he₂ : ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (op j)).obj j ⟶ Z),
-      e (op j) i (((K.obj (op j)).map f) ≫ h) = P.map f ≫ e (op j) j h)
-    (h : coend K ⟶ Z) (d : D) :
+lemma coendNatTransEquiv_apply_app (h : coend K ⟶ Z) (d : D) :
     ((coendNatTransEquiv P Q Z e he₁ he₂) h).app d =
       e (op d) d (coend.ι K d ≫ h) :=
   (rfl)
 
 /-- The inverse covariant coend equivalence computes on each coend leg. -/
-lemma coendNatTransEquiv_symm_ι {K : Dᵒᵖ ⥤ D ⥤ C₃} [HasCoend K]
-    (P Q : D ⥤ C₂) (Z : C₃)
-    (e : ∀ (i : Dᵒᵖ) (j : D), ((K.obj i).obj j ⟶ Z) ≃ (P.obj j ⟶ Q.obj i.unop))
-    (he₁ : ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (op i)).obj i ⟶ Z),
-      e (op j) i ((K.map f.op).app i ≫ h) = e (op i) i h ≫ Q.map f)
-    (he₂ : ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (op j)).obj j ⟶ Z),
-      e (op j) i (((K.obj (op j)).map f) ≫ h) = P.map f ≫ e (op j) j h)
-    (k : P ⟶ Q) (d : D) :
+lemma coendNatTransEquiv_symm_ι (k : P ⟶ Q) (d : D) :
     coend.ι K d ≫ (coendNatTransEquiv P Q Z e he₁ he₂).symm k =
       (e (op d) d).symm (k.app d) := by
   exact coend.ι_desc (fun d ↦ (e (op d) d).symm (k.app d)) (by
@@ -362,15 +352,20 @@ lemma coendNatTransEquiv_symm_ι {K : Dᵒᵖ ⥤ D ⥤ C₃} [HasCoend K]
     apply (e (op j) i).injective
     simpa only [Equiv.apply_symm_apply, he₁, he₂] using (k.naturality f).symm) d
 
+end CoendNatTransEquiv
+
+section CoendNatTransEquivOp
+
+variable {K : Dᵒᵖ ⥤ D ⥤ C₃} [HasCoend K]
+  (P Q : Dᵒᵖ ⥤ C₂) (Z : C₃)
+  (e : ∀ (i : Dᵒᵖ) (j : D), ((K.obj i).obj j ⟶ Z) ≃ (P.obj i ⟶ Q.obj (op j)))
+  (he₁ : ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (op i)).obj i ⟶ Z),
+    e (op j) i ((K.map f.op).app i ≫ h) = P.map f.op ≫ e (op i) i h)
+  (he₂ : ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (op j)).obj j ⟶ Z),
+    e (op j) i (((K.obj (op j)).map f) ≫ h) = e (op j) j h ≫ Q.map f.op)
+
 /-- The contravariant parallel of `coendNatTransEquiv`. -/
-noncomputable def coendNatTransEquivOp {K : Dᵒᵖ ⥤ D ⥤ C₃} [HasCoend K]
-    (P Q : Dᵒᵖ ⥤ C₂) (Z : C₃)
-    (e : ∀ (i : Dᵒᵖ) (j : D), ((K.obj i).obj j ⟶ Z) ≃ (P.obj i ⟶ Q.obj (op j)))
-    (he₁ : ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (op i)).obj i ⟶ Z),
-      e (op j) i ((K.map f.op).app i ≫ h) = P.map f.op ≫ e (op i) i h)
-    (he₂ : ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (op j)).obj j ⟶ Z),
-      e (op j) i (((K.obj (op j)).map f) ≫ h) = e (op j) j h ≫ Q.map f.op) :
-    (coend K ⟶ Z) ≃ (P ⟶ Q) where
+noncomputable def coendNatTransEquivOp : (coend K ⟶ Z) ≃ (P ⟶ Q) where
   toFun h :=
     { app := fun d ↦ e d d.unop (coend.ι K d.unop ≫ h)
       naturality := by
@@ -392,27 +387,13 @@ noncomputable def coendNatTransEquivOp {K : Dᵒᵖ ⥤ D ⥤ C₃} [HasCoend K]
 
 /-- The contravariant coend equivalence computes on each coend leg. -/
 @[simp]
-lemma coendNatTransEquivOp_apply_app {K : Dᵒᵖ ⥤ D ⥤ C₃} [HasCoend K]
-    (P Q : Dᵒᵖ ⥤ C₂) (Z : C₃)
-    (e : ∀ (i : Dᵒᵖ) (j : D), ((K.obj i).obj j ⟶ Z) ≃ (P.obj i ⟶ Q.obj (op j)))
-    (he₁ : ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (op i)).obj i ⟶ Z),
-      e (op j) i ((K.map f.op).app i ≫ h) = P.map f.op ≫ e (op i) i h)
-    (he₂ : ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (op j)).obj j ⟶ Z),
-      e (op j) i (((K.obj (op j)).map f) ≫ h) = e (op j) j h ≫ Q.map f.op)
-    (h : coend K ⟶ Z) (d : Dᵒᵖ) :
+lemma coendNatTransEquivOp_apply_app (h : coend K ⟶ Z) (d : Dᵒᵖ) :
     ((coendNatTransEquivOp P Q Z e he₁ he₂) h).app d =
       e d d.unop (coend.ι K d.unop ≫ h) :=
   (rfl)
 
 /-- The inverse contravariant coend equivalence computes on each coend leg. -/
-lemma coendNatTransEquivOp_symm_ι {K : Dᵒᵖ ⥤ D ⥤ C₃} [HasCoend K]
-    (P Q : Dᵒᵖ ⥤ C₂) (Z : C₃)
-    (e : ∀ (i : Dᵒᵖ) (j : D), ((K.obj i).obj j ⟶ Z) ≃ (P.obj i ⟶ Q.obj (op j)))
-    (he₁ : ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (op i)).obj i ⟶ Z),
-      e (op j) i ((K.map f.op).app i ≫ h) = P.map f.op ≫ e (op i) i h)
-    (he₂ : ∀ {i j : D} (f : i ⟶ j) (h : (K.obj (op j)).obj j ⟶ Z),
-      e (op j) i (((K.obj (op j)).map f) ≫ h) = e (op j) j h ≫ Q.map f.op)
-    (k : P ⟶ Q) (d : D) :
+lemma coendNatTransEquivOp_symm_ι (k : P ⟶ Q) (d : D) :
     coend.ι K d ≫ (coendNatTransEquivOp P Q Z e he₁ he₂).symm k =
       (e (op d) d).symm (k.app (op d)) := by
   exact coend.ι_desc (fun d ↦ (e (op d) d).symm (k.app (op d))) (by
@@ -420,31 +401,39 @@ lemma coendNatTransEquivOp_symm_ι {K : Dᵒᵖ ⥤ D ⥤ C₃} [HasCoend K]
     apply (e (op j) i).injective
     simpa only [Equiv.apply_symm_apply, he₁, he₂] using k.naturality f.op) d
 
+end CoendNatTransEquivOp
+
+/-- The objectwise hom equivalence used by the coend tensor-hom adjunction. -/
+private noncomputable def coendTensorHomEquiv (D : Type w) [Category.{w} D]
+    {F : C₁ ⥤ C₂ ⥤ C₃} {G : C₁ᵒᵖ ⥤ C₃ ⥤ C₂} (adjG : F ⊣₂ G)
+    [∀ K : Dᵒᵖ ⥤ D ⥤ C₃, HasCoend K] (X : Dᵒᵖ ⥤ C₁) (Y : D ⥤ C₂) (Z : C₃) :
+    (((coendTensor D F).obj X).obj Y ⟶ Z) ≃
+      (Y ⟶ ((coendHom D G).obj (op X)).obj Z) :=
+  coendNatTransEquiv (K := (coendTensorDiagram D F).obj (X, Y)) Y
+    (((coendHom D G).obj (op X)).obj Z) Z
+    (fun i j ↦ adjG.homEquiv (X₁ := X.obj i) (X₂ := Y.obj j) (X₃ := Z))
+    (fun {i j} f h ↦ by
+      simp only [coendTensorDiagram_obj_map_app, coendHom_obj_obj_map,
+        Functor.map_id, Category.comp_id]
+      exact adjG.homEquiv_naturality_one (X.map (f : i ⟶ j).op) h)
+    (fun {i j} f h ↦ by
+      simp only [coendTensorDiagram_obj_obj_map, Functor.map_id, NatTrans.id_app,
+        Category.id_comp]
+      exact adjG.homEquiv_naturality_two (Y.map (f : i ⟶ j)) h)
 
 /-- The core hom equivalence of the coend tensor-hom adjunction. -/
 private noncomputable def coendTensorHomCore (D : Type w) [Category.{w} D] {F : C₁ ⥤ C₂ ⥤ C₃}
     {G : C₁ᵒᵖ ⥤ C₃ ⥤ C₂} (adjG : F ⊣₂ G) [∀ K : Dᵒᵖ ⥤ D ⥤ C₃, HasCoend K]
     (X : Dᵒᵖ ⥤ C₁) : Adjunction.CoreHomEquiv ((coendTensor D F).obj X)
       ((coendHom D G).obj (op X)) :=
-  let E : ∀ (Y : D ⥤ C₂) (Z : C₃),
-      (((coendTensor D F).obj X).obj Y ⟶ Z) ≃ (Y ⟶ ((coendHom D G).obj (op X)).obj Z) :=
-    fun Y Z ↦ coendNatTransEquiv (K := (coendTensorDiagram D F).obj (X, Y)) Y
-      (((coendHom D G).obj (op X)).obj Z) Z
-      (fun i j ↦ adjG.homEquiv (X₁ := X.obj i) (X₂ := Y.obj j) (X₃ := Z))
-      (fun {i j} f h ↦ by
-        simp only [coendTensorDiagram_obj_map_app, coendHom_obj_obj_map,
-          Functor.map_id, Category.comp_id]
-        exact adjG.homEquiv_naturality_one (X.map (f : i ⟶ j).op) h)
-      (fun {i j} f h ↦ by
-        simp only [coendTensorDiagram_obj_obj_map, Functor.map_id, NatTrans.id_app,
-          Category.id_comp]
-        exact adjG.homEquiv_naturality_two (Y.map (f : i ⟶ j)) h)
+  let E := coendTensorHomEquiv D adjG X
   { homEquiv := E
     homEquiv_naturality_left_symm {Y' Y Z} f h := by
       apply (E Y' Z).injective
       ext d
       simp only [Equiv.apply_symm_apply, NatTrans.comp_app]
       let k : coend ((coendTensorDiagram D F).obj (X, Y)) ⟶ Z := (E Y Z).symm h
+      -- Evaluate the forward equivalence; its leg formula is definitional.
       change f.app d ≫ h.app d = adjG.homEquiv
         (coend.ι ((coendTensorDiagram D F).obj (X, Y')) d ≫
           (coend.map ((coendTensorDiagram D F).map
@@ -462,12 +451,14 @@ private noncomputable def coendTensorHomCore (D : Type w) [Category.{w} D] {F : 
     homEquiv_naturality_right {Y Z Z'} f g := by
       ext d
       dsimp only [E]
+      -- Evaluate the equivalence on the leg, retaining the coend type of `f`.
       change adjG.homEquiv (coend.ι ((coendTensorDiagram D F).obj (X, Y)) d ≫
         ((show coend ((coendTensorDiagram D F).obj (X, Y)) ⟶ Z from f) ≫ g)) =
         adjG.homEquiv (coend.ι ((coendTensorDiagram D F).obj (X, Y)) d ≫
           (show coend ((coendTensorDiagram D F).obj (X, Y)) ⟶ Z from f)) ≫
             (G.obj (op (X.obj (op d)))).map g
       rw [← Category.assoc, adjG.homEquiv_naturality_three]
+      -- The tensor diagram's object values close the definitional equality.
       rfl }
 
 /-- The coend tensor product is left adjoint to the pointwise hom in its covariant variable. -/
@@ -479,6 +470,7 @@ noncomputable def coendTensorHomAdjunction (D : Type w) [Category.{w} D]
       simp only [Adjunction.mkOfHomEquiv_homEquiv]
       ext d
       let k : coend ((coendTensorDiagram D F).obj (X', Y)) ⟶ Z := h
+      -- Evaluate the core hom equivalence before using objectwise naturality.
       change adjG.homEquiv (coend.ι ((coendTensorDiagram D F).obj (X, Y)) d ≫
         (coend.map ((coendTensorDiagram D F).map
           (X := (X, Y)) (Y := (X', Y)) (no_index (f, 𝟙 Y))) ≫ k)) = adjG.homEquiv
@@ -501,6 +493,7 @@ lemma coendTensorHomAdjunction_homEquiv_app {F : C₁ ⥤ C₂ ⥤ C₃}
   simp only [ParametrizedAdjunction.homEquiv_eq, coendTensorHomAdjunction,
     coendTensorHomCore, ParametrizedAdjunction.mk'_adj,
     Adjunction.mkOfHomEquiv_homEquiv, coendTensor.ι_def]
+  -- The forward coend equivalence has this component by definition.
   rfl
 
 /-- Uncurrying the tensor-hom adjunction is computed on a coend leg. -/
@@ -522,30 +515,36 @@ theorem coendTensor_isLeftAdjoint_obj {F : C₁ ⥤ C₂ ⥤ C₃}
     (X : Dᵒᵖ ⥤ C₁) : ((coendTensor D F).obj X).IsLeftAdjoint :=
   (coendTensorHomAdjunction D adjG).adj X |>.isLeftAdjoint
 
+/-- The objectwise hom equivalence used by the flipped tensor-hom adjunction. -/
+private noncomputable def coendTensorFlipHomEquiv (D : Type w) [Category.{w} D]
+    {F : C₁ ⥤ C₂ ⥤ C₃} {H : C₂ᵒᵖ ⥤ C₃ ⥤ C₁} (adjH : F.flip ⊣₂ H)
+    [∀ K : Dᵒᵖ ⥤ D ⥤ C₃, HasCoend K] (Y : D ⥤ C₂) (X : Dᵒᵖ ⥤ C₁) (Z : C₃) :
+    (((coendTensor D F).flip.obj Y).obj X ⟶ Z) ≃
+      (X ⟶ ((coendFlipHom D H).obj (op Y)).obj Z) :=
+  coendNatTransEquivOp (K := (coendTensorDiagram D F).obj (X, Y)) X
+    (((coendFlipHom D H).obj (op Y)).obj Z) Z
+    (fun i j ↦ adjH.homEquiv (X₁ := Y.obj j) (X₂ := X.obj i) (X₃ := Z))
+    (fun {i j} f h ↦ by
+      simp only [coendTensorDiagram_obj_map_app, Functor.map_id, Category.comp_id]
+      exact adjH.homEquiv_naturality_two (X.map (f : i ⟶ j).op) h)
+    (fun {i j} f h ↦ by
+      simp only [coendTensorDiagram_obj_obj_map, coendFlipHom_obj_obj_map,
+        Functor.map_id, NatTrans.id_app, Category.id_comp]
+      exact adjH.homEquiv_naturality_one (Y.map (f : i ⟶ j)) h)
+
 /-- The core hom equivalence of the flipped coend tensor-hom adjunction. -/
 private noncomputable def coendTensorFlipHomCore (D : Type w) [Category.{w} D] {F : C₁ ⥤ C₂ ⥤ C₃}
     {H : C₂ᵒᵖ ⥤ C₃ ⥤ C₁} (adjH : F.flip ⊣₂ H) [∀ K : Dᵒᵖ ⥤ D ⥤ C₃, HasCoend K]
     (Y : D ⥤ C₂) : Adjunction.CoreHomEquiv ((coendTensor D F).flip.obj Y)
       ((coendFlipHom D H).obj (op Y)) :=
-  let E : ∀ (X : Dᵒᵖ ⥤ C₁) (Z : C₃),
-      (((coendTensor D F).flip.obj Y).obj X ⟶ Z) ≃
-        (X ⟶ ((coendFlipHom D H).obj (op Y)).obj Z) :=
-    fun X Z ↦ coendNatTransEquivOp (K := (coendTensorDiagram D F).obj (X, Y)) X
-      (((coendFlipHom D H).obj (op Y)).obj Z) Z
-      (fun i j ↦ adjH.homEquiv (X₁ := Y.obj j) (X₂ := X.obj i) (X₃ := Z))
-      (fun {i j} f h ↦ by
-        simp only [coendTensorDiagram_obj_map_app, Functor.map_id, Category.comp_id]
-        exact adjH.homEquiv_naturality_two (X.map (f : i ⟶ j).op) h)
-      (fun {i j} f h ↦ by
-        simp only [coendTensorDiagram_obj_obj_map, coendFlipHom_obj_obj_map,
-          Functor.map_id, NatTrans.id_app, Category.id_comp]
-        exact adjH.homEquiv_naturality_one (Y.map (f : i ⟶ j)) h)
+  let E := coendTensorFlipHomEquiv D adjH Y
   { homEquiv := E
     homEquiv_naturality_left_symm {X' X Z} f h := by
       apply (E X' Z).injective
       ext d
       simp only [Equiv.apply_symm_apply, NatTrans.comp_app]
       let k : coend ((coendTensorDiagram D F).obj (X, Y)) ⟶ Z := (E X Z).symm h
+      -- Evaluate the forward equivalence; its leg formula is definitional.
       change f.app d ≫ h.app d = adjH.homEquiv
         (coend.ι ((coendTensorDiagram D F).obj (X', Y)) d.unop ≫
           (coend.map ((coendTensorDiagram D F).map
@@ -563,12 +562,14 @@ private noncomputable def coendTensorFlipHomCore (D : Type w) [Category.{w} D] {
     homEquiv_naturality_right {X Z Z'} f g := by
       ext d
       dsimp only [E]
+      -- Evaluate the equivalence on the leg, retaining the coend type of `f`.
       change adjH.homEquiv (coend.ι ((coendTensorDiagram D F).obj (X, Y)) d.unop ≫
         ((show coend ((coendTensorDiagram D F).obj (X, Y)) ⟶ Z from f) ≫ g)) =
         adjH.homEquiv (coend.ι ((coendTensorDiagram D F).obj (X, Y)) d.unop ≫
           (show coend ((coendTensorDiagram D F).obj (X, Y)) ⟶ Z from f)) ≫
             (H.obj (op (Y.obj d.unop))).map g
       rw [← Category.assoc, adjH.homEquiv_naturality_three]
+      -- The tensor diagram's object values close the definitional equality.
       rfl }
 
 /-- The flipped coend tensor product is left adjoint to the pointwise hom in its other variable. -/
@@ -580,6 +581,7 @@ noncomputable def coendTensorFlipHomAdjunction (D : Type w) [Category.{w} D]
       simp only [Adjunction.mkOfHomEquiv_homEquiv]
       ext d
       let k : coend ((coendTensorDiagram D F).obj (X, Y')) ⟶ Z := h
+      -- Evaluate the core hom equivalence before using objectwise naturality.
       change adjH.homEquiv (coend.ι ((coendTensorDiagram D F).obj (X, Y)) d.unop ≫
         (coend.map ((coendTensorDiagram D F).map
           (X := (X, Y)) (Y := (X, Y')) (no_index (𝟙 X, f))) ≫ k)) = adjH.homEquiv
@@ -602,6 +604,7 @@ lemma coendTensorFlipHomAdjunction_homEquiv_app {F : C₁ ⥤ C₂ ⥤ C₃}
   simp only [ParametrizedAdjunction.homEquiv_eq, coendTensorFlipHomAdjunction,
     coendTensorFlipHomCore, ParametrizedAdjunction.mk'_adj,
     Adjunction.mkOfHomEquiv_homEquiv, coendTensor.ι_def]
+  -- The forward coend equivalence has this component by definition.
   rfl
 
 /-- Uncurrying the flipped tensor-hom adjunction is computed on a coend leg. -/

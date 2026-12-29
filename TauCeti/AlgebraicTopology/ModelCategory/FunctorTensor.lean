@@ -40,6 +40,7 @@ variable {D : Type w} [SmallCategory D]
   {C₂ : Type u₂} [Category.{v₂} C₂] [ModelCategory C₂] [IsAccessibleModel.{w} C₂]
   {C₃ : Type u₃} [Category.{v₃} C₃] [ModelCategory C₃] [HasColimitsOfSize.{w, w} C₃]
 
+/-- Every objectwise bifunctor over the small index category has a coend. -/
 local instance hasCoend_for_functorTensor (K : Dᵒᵖ ⥤ D ⥤ C₃) : HasCoend K :=
   hasCoend_of_essentiallySmall K
 
