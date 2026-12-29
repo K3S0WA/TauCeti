@@ -23,9 +23,9 @@ Projective cofibrations are levelwise cofibrations and injective fibrations are 
 fibrations. The identity adjunction from the projective to the injective structure is a Quillen
 equivalence, and both structures inherit left and right properness from the base.
 
-Left and right Kan extension along any index functor give Quillen adjunctions for the projective
-and injective structures respectively. A base Quillen adjunction also gives Quillen adjunctions
-by postcomposition for both structures.
+When the relevant Kan extensions exist, left and right Kan extension along an index functor give
+Quillen adjunctions for the projective and injective structures respectively. A base Quillen
+adjunction also gives Quillen adjunctions by postcomposition for both structures.
 
 Restriction to the objects of `D` is expressed through the product/discrete-functor equivalence.
 Its left and right Kan extensions supply the two adjoints used by the induced-model-structure
@@ -383,8 +383,9 @@ section KanRestriction
 
 variable (D' : Type w') [SmallCategory D'] [hM' : IsAccessibleModel.{w'} M] (f : D ⥤ D')
 
-/-- Left Kan extension and restriction form a Quillen adjunction between accessible projective
-diagram model structures. -/
+/-- If every diagram in an accessible model category `M` has a left Kan extension along a
+functor `f` between small categories, then `f.lanAdjunction M` is a Quillen adjunction between
+the accessible projective diagram model structures. -/
 theorem isQuillen_lanAdjunction_accessibleProjectiveModelCategory
     [∀ X : D ⥤ M, f.HasLeftKanExtension X] :
     @Adjunction.IsQuillen (D ⥤ M) _
@@ -411,8 +412,9 @@ theorem isQuillen_lanAdjunction_accessibleProjectiveModelCategory
     intro d
     simpa only [Functor.whiskeringLeft_obj_map, Functor.whiskerLeft_app] using hp (f.obj d)
 
-/-- Restriction and right Kan extension form a Quillen adjunction between accessible injective
-diagram model structures. -/
+/-- If every diagram in an accessible model category `M` has a right Kan extension along a
+functor `f` between small categories, then `f.ranAdjunction M` is a Quillen adjunction between
+the accessible injective diagram model structures. -/
 theorem isQuillen_ranAdjunction_accessibleInjectiveModelCategory
     [∀ X : D ⥤ M, f.HasRightKanExtension X] :
     @Adjunction.IsQuillen (D' ⥤ M) _
@@ -446,8 +448,9 @@ section BasePostcomposition
 variable (M' : Type u') [Category.{v'} M'] [ModelCategory M'] [IsAccessibleModel.{w} M']
   {F : M ⥤ M'} {G : M' ⥤ M} (adj : F ⊣ G) [adj.IsQuillen]
 
-/-- Postcomposition with a base Quillen adjunction gives a Quillen adjunction between accessible
-projective diagram model structures. -/
+/-- For a small category `D` and a Quillen adjunction between accessible model categories,
+postcomposition gives a Quillen adjunction between the accessible projective diagram model
+structures on `D`. -/
 theorem isQuillen_whiskerRight_accessibleProjectiveModelCategory :
     @Adjunction.IsQuillen (D ⥤ M) _
       (accessibleProjectiveModelCategory D M).categoryWithCofibrations
@@ -474,8 +477,9 @@ theorem isQuillen_whiskerRight_accessibleProjectiveModelCategory :
     simpa only [Functor.whiskeringRight_obj_map, Functor.whiskerRight_app,
       MorphismProperty.inverseImage_iff] using hG.trivialFibrations_le _ (hp d)
 
-/-- Postcomposition with a base Quillen adjunction gives a Quillen adjunction between accessible
-injective diagram model structures. -/
+/-- For a small category `D` and a Quillen adjunction between accessible model categories,
+postcomposition gives a Quillen adjunction between the accessible injective diagram model
+structures on `D`. -/
 theorem isQuillen_whiskerRight_accessibleInjectiveModelCategory :
     @Adjunction.IsQuillen (D ⥤ M) _
       (accessibleInjectiveModelCategory D M).categoryWithCofibrations
