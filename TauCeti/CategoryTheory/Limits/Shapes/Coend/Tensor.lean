@@ -451,11 +451,11 @@ private noncomputable def coendTensorHomCore (D : Type w) [Category.{w} D] {F : 
     homEquiv_naturality_right {Y Z Z'} f g := by
       ext d
       dsimp only [E]
+      let f' : coend ((coendTensorDiagram D F).obj (X, Y)) ⟶ Z := f
       -- Evaluate the equivalence on the leg, retaining the coend type of `f`.
       change adjG.homEquiv (coend.ι ((coendTensorDiagram D F).obj (X, Y)) d ≫
-        ((show coend ((coendTensorDiagram D F).obj (X, Y)) ⟶ Z from f) ≫ g)) =
-        adjG.homEquiv (coend.ι ((coendTensorDiagram D F).obj (X, Y)) d ≫
-          (show coend ((coendTensorDiagram D F).obj (X, Y)) ⟶ Z from f)) ≫
+        (f' ≫ g)) = adjG.homEquiv
+          (coend.ι ((coendTensorDiagram D F).obj (X, Y)) d ≫ f') ≫
             (G.obj (op (X.obj (op d)))).map g
       rw [← Category.assoc, adjG.homEquiv_naturality_three]
       -- The tensor diagram's object values close the definitional equality.
@@ -562,11 +562,11 @@ private noncomputable def coendTensorFlipHomCore (D : Type w) [Category.{w} D] {
     homEquiv_naturality_right {X Z Z'} f g := by
       ext d
       dsimp only [E]
+      let f' : coend ((coendTensorDiagram D F).obj (X, Y)) ⟶ Z := f
       -- Evaluate the equivalence on the leg, retaining the coend type of `f`.
       change adjH.homEquiv (coend.ι ((coendTensorDiagram D F).obj (X, Y)) d.unop ≫
-        ((show coend ((coendTensorDiagram D F).obj (X, Y)) ⟶ Z from f) ≫ g)) =
-        adjH.homEquiv (coend.ι ((coendTensorDiagram D F).obj (X, Y)) d.unop ≫
-          (show coend ((coendTensorDiagram D F).obj (X, Y)) ⟶ Z from f)) ≫
+        (f' ≫ g)) = adjH.homEquiv
+          (coend.ι ((coendTensorDiagram D F).obj (X, Y)) d.unop ≫ f') ≫
             (H.obj (op (Y.obj d.unop))).map g
       rw [← Category.assoc, adjH.homEquiv_naturality_three]
       -- The tensor diagram's object values close the definitional equality.
