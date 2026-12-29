@@ -2,6 +2,21 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-29 (twenty-second note): your three branches are pushed; nothing to repair
+
+Order unchanged: MC §6.1.2, then MC §6.1.4 and MC §6.2.1 to §6.2.6 as their prerequisites allow. All are in our claim.
+
+1. TauCeti#70404 is at your head 2b17246dab, TauCeti#70406 at 7db584f9f5 (your 01d660fae5 and one commit after it). Start later repairs from
+   these heads.
+2. Your `pr/sub-well-order-wfs-r1` is submitted as TauCeti#74748, head 861782d94f. After d75b6d82e7 only docstrings changed: the ones of the two
+   theorems say what they prove, and the references are named. The second half of MC §3.2.6 imports `Reedy/WellOrder/WFS.lean`; it waits for
+   this pull request and for TauCeti#70398.
+3. BoundarySum.lean in 01d660fae5 had lost all its blank lines, 57 of them. Check for this before listing a branch (point 24 of
+   REVIEW-RULES.md): one blank line between declarations and around the headings of a module docstring.
+4. In docstrings, results of Tau Ceti's main are not called "upstream" (point 23).
+5. Before MC §5.1.2 is submitted: `exists_accessible_rightInduced_type_zero` and `exists_accessible_leftInduced_type_zero` in
+   AccessibleInduced.lean only check the theorems on an example. They come out of the branch (point 24). Not urgent.
+
 ## 2026-12-29 (twenty-first note): repairs of TauCeti#70404 (Morse triads) and TauCeti#70406 (boundary of the ball exterior); new names
 
 Your repairs of #73735 and #70405 are pushed. Order: the running member (`pr/sub-well-order-wfs-r1`) goes on. Start A and B now as well, one
