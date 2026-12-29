@@ -9966,3 +9966,19 @@ its exact head in the backup; sources and refs were untouched. Free space was re
 Removed `pr/sub-well-order-wfs-r1` from the backup deferral list after acceptance. Repair A continues;
 repair B follows A, and MC §6.1.2 follows both. No full-library build, full verifier, external CI,
 push, PR, issue or comment was performed.
+
+
+## Repair A accepted; repair B started — 2026-12-29T06:42:20Z
+
+Accepted `2b17246dab9c14de2e45b1b9cffdaf66db78a8d9` on `pr/sub-morse-triad-r4` after checking all
+six note-21 A findings. Independent coordinator gate passed the 62-target build (19,526 jobs), all
+four source replays, four public signatures/principal standard-only reports, native LocalAxioms 339/0,
+focused module-system, exact-base lint 331 declarations/zero findings and line/span checks. The scalar
+counterexamples were also evaluated with exact rational arithmetic. Evidence:
+`checks/sub-morse-triad-r4/{REVIEW,QUALITY}.md`. Removed the branch from the backup deferral list.
+
+Created `pr/sub-ball-exterior-boundary-sum-r5` from PR `a8ae86568f` and current main `58c8fb57844`,
+yielding merged head `458f88c37913c2456d70412553d3f993b7781985`; the #70405 commit is not an
+ancestor. Ultramath `smy8c986t` now performs all six note-21 B findings with one Kimi member at
+maximum reasoning, **300 steps / 360 minutes**. MC §6.1.2 follows B. No full-library build, full
+verifier, external CI, push, PR, issue or comment was performed.
