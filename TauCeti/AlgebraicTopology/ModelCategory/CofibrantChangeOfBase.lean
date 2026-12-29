@@ -21,6 +21,7 @@ No derived adjunction or later gluing theorem is used.
 noncomputable section
 
 open CategoryTheory Limits MorphismProperty
+open CategoryTheory.Functor
 open HomotopicalAlgebra
 
 universe v u
@@ -65,7 +66,7 @@ def pushoutCongr {X Y : C} (f g : X ⟶ Y) (h : f = g) :
 /-- Pushout along a morphism in a model category is left Quillen on under-categories. -/
 instance isLeftQuillen_pushout {X X' : C} (x : X ⟶ X') :
     IsLeftQuillen (Under.pushout x) :=
-  (Under.mapPushoutAdj x).isLeftQuillen
+  Adjunction.IsQuillen.isLeftQuillen (Under.mapPushoutAdj x)
 
 end CategoryTheory.Under
 
