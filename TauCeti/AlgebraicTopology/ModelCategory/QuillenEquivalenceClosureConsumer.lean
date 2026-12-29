@@ -21,6 +21,7 @@ equality supplied explicitly.
 public section
 
 open CategoryTheory Limits MorphismProperty
+open CategoryTheory.Functor
 
 namespace HomotopicalAlgebra.QuillenEquivalenceClosureConsumer
 
@@ -75,7 +76,9 @@ theorem explicit_two_model_structure_identity :
       DerivedAdjunctionConsumer.canonicalModelCategory ConsumerC _
       DerivedAdjunctionConsumer.canonicalModelCategory (𝟭 ConsumerC) (𝟭 ConsumerC)
       Adjunction.id
-      (@IsLeftQuillen.id ConsumerC _ DerivedAdjunctionConsumer.canonicalModelCategory) :=
+      (@IsLeftQuillen.id ConsumerC _
+        DerivedAdjunctionConsumer.canonicalModelCategory.categoryWithCofibrations
+        DerivedAdjunctionConsumer.canonicalModelCategory.categoryWithWeakEquivalences) :=
   Adjunction.isQuillenEquivalence_id_of_weakEquivalences_eq
     DerivedAdjunctionConsumer.canonicalModelCategory
     DerivedAdjunctionConsumer.canonicalModelCategory rfl
