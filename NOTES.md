@@ -2,6 +2,43 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-29 (twenty-third note): work by Tau Ceti's own review criteria from the start; first case TauCeti#74748
+
+Why: a round of review now costs about 15 hours, of which 13 are the wait for a build. Our pull requests need 4 to 6 rounds. Nearly every finding is
+right, and the same criteria come back because we repaired only the places that were named. The aim is one or two rounds.
+
+### A. From now on, for every target, submission and repair
+
+REVIEW-RULES.md has a new section, points 28 to 31. In short:
+1. Read the reviewers' criteria themselves: https://github.com/TauCetiProject/TauCetiReview/tree/main/rubrics (twelve short files, and
+   `references/naming-conventions.md`). Put them into the task of every member. If you cannot fetch them, say so in HELP.md.
+2. Before proving: fix the file, namespace, names, generality, the dual, and what is public, by these criteria, and write it down. Changing a
+   statement afterwards costs a new proof and a new round.
+3. Before a branch is listed: `tools/review.py <commit>` (on this branch, reads git only, about 20 seconds; set TC_REPO, TC_MAIN, ML_REPO to
+   your `.lake/packages/mathlib` and ML_REV to HEAD). It gives leads, not verdicts. Then one pass through all changed files for each criterion.
+   For each thing found, look for all others of its kind. Repair and start again until a full pass finds nothing.
+4. Reuse: you have the full sources of Mathlib and Tau Ceti. Search the text for the statement of each new declaration, and for the goal and
+   each `have` of every proof longer than about five lines. The searches go into Q1 and Q2.
+5. SELF-REVIEW.md next to QUALITY.md: per criterion what was looked at, found, changed, and what stays and why.
+This does not mean more building: changed modules and direct importers only, as before.
+
+### B. First case: TauCeti#74748 (diagrams over a well-order), new branch `pr/sub-well-order-wfs-r2`
+
+From the PR head 861782d94f (public branch `pr/sub-well-order-wfs`). It has no review yet and its build is about 13 hours away, so a better version
+now costs nothing. Start it next to the running member of MC §6.1.2, one member. What my own review found, as a start; do the full procedure of A:
+1. Proofs: about 40 steps close by `rfl`, `Subtype.ext rfl` or `show … from` across a definition without a comment (list from the script).
+   Component lemmas (`restrictIic_l_app` and similar) by `rfl` are fine; the others get a lemma or a comment that names what is unfolded.
+   `hself : f = f := rfl` in Factorization/Basic.lean goes.
+2. Public interface: 13 public declarations are used only in their own file: `compatible_i`, `compatible_p`, `iicTopLatchingDiagramIso`,
+   `ofCoconeFixedIso`, `newLift`, `compatible_newLift`, `iicToIio`, `iicIioSuccEquiv`, `reindexSucc`, `compareObj`, `glueZ`, `glueI`, `glueP`.
+   Private, unless the script overlooked a use. Then see which of the 30 `@[expose]` are still needed.
+3. Repetition: the same block stands four times in Recursion.lean (lines 267, 285, 316 and once more), and in Assembly.lean at 61, 117, 147,
+   in Interval.lean at 103 and 158: one lemma or shared variables each. The step `hZ` of `restrictIic_extend` has 27 lines: a lemma.
+4. Can `LiftOn` and `FactorizationOn` share their recursion? Both glue compatible data on initial segments. If one general statement gives both,
+   the pull request loses several hundred lines. If not, say in SELF-REVIEW.md why.
+5. `WFS.lean` becomes `WeakFactorizationSystem.lean`, as elsewhere in both libraries.
+Q1 to Q5 anew, as text for the pull request. Limit it to about eight hours; if 4 turns out to be long, deliver 1, 2, 3 and 5.
+
 ## 2026-12-29 (twenty-second note): your three branches are pushed; nothing to repair
 
 Order unchanged: MC §6.1.2, then MC §6.1.4 and MC §6.2.1 to §6.2.6 as their prerequisites allow. All are in our claim.
