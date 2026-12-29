@@ -316,6 +316,27 @@ lemma weakEquivalence_whiskerRight_of_isCofibrant (Φ : C ⥤ E) [IsLeftQuillen 
   let _ : WeakEquivalence (τ.app j) := (weakEquivalence_iff _).2 (hτ' j)
   exact (weakEquivalence_iff _).1 (IsLeftQuillen.map_weakEquivalence_of_isCofibrant Φ (τ.app j))
 
+omit [ModelCategory E] [HasColimitsOfShape J C] [HasColimitsOfShape J E] in
+/-- Postcomposition preserves cofibrant diagrams when it preserves the initial diagram and is left
+Quillen on the diagram model structures. -/
+private lemma isCofibrant_whiskeringRight (Φ : C ⥤ E)
+    [PreservesColimit (Functor.empty.{0} C) Φ]
+    [IsLeftQuillen ((Functor.whiskeringRight J C E).obj Φ)]
+    {F' : J ⥤ C} (hF' : IsCofibrant F') : IsCofibrant (F' ⋙ Φ) := by
+  let _ : PreservesColimitsOfShape (Discrete PEmpty.{1}) Φ :=
+    preservesColimitsOfShape_pempty_of_preservesInitial Φ
+  let _ : PreservesColimitsOfShape (Discrete PEmpty.{1})
+      ((Functor.whiskeringRight J C E).obj Φ) :=
+    whiskeringRight_preservesColimitsOfShape Φ
+  -- Postcomposition on functor categories is definitionally postcomposition of each diagram.
+  change IsCofibrant (((Functor.whiskeringRight J C E).obj Φ).obj F')
+  rw [isCofibrant_iff] at hF'
+  let _ : Cofibration (initial.to F') := hF'
+  rw [isCofibrant_iff_of_isInitial
+    (((Functor.whiskeringRight J C E).obj Φ).map (initial.to F'))
+    (initialIsInitial.isInitialObj ((Functor.whiskeringRight J C E).obj Φ) (⊥_ (J ⥤ C)))]
+  infer_instance
+
 /-- **ModelCategories §3.1.5.** A left Quillen functor `Φ` preserving the initial object and
 colimits of shape `J` preserves homotopy-colimit cocones. Postcomposition is left Quillen on the
 diagram model structures, whose weak equivalences are levelwise and whose colimit-constant
@@ -342,20 +363,7 @@ theorem isHomotopyColimitCocone_mapCocone
   let τ := CofibrantObject.HoCat.pResolutionObj F
   have hF' : IsCofibrant F' := inferInstance
   have hτ : WeakEquivalence τ := inferInstance
-  have hF'Φ : IsCofibrant (F' ⋙ Φ) := by
-    let _ : PreservesColimitsOfShape (Discrete PEmpty.{1}) Φ :=
-      preservesColimitsOfShape_pempty_of_preservesInitial Φ
-    let _ : PreservesColimitsOfShape (Discrete PEmpty.{1})
-        ((Functor.whiskeringRight J C E).obj Φ) :=
-      whiskeringRight_preservesColimitsOfShape Φ
-    -- Postcomposition on functor categories is definitionally postcomposition of each diagram.
-    change IsCofibrant (((Functor.whiskeringRight J C E).obj Φ).obj F')
-    rw [isCofibrant_iff] at hF'
-    let _ : Cofibration (initial.to F') := hF'
-    rw [isCofibrant_iff_of_isInitial
-      (((Functor.whiskeringRight J C E).obj Φ).map (initial.to F'))
-      (initialIsInitial.isInitialObj ((Functor.whiskeringRight J C E).obj Φ) (⊥_ (J ⥤ C)))]
-    infer_instance
+  have hF'Φ : IsCofibrant (F' ⋙ Φ) := isCofibrant_whiskeringRight Φ hF'
   have hτΦ : WeakEquivalence (Functor.whiskerRight τ Φ) :=
     weakEquivalence_whiskerRight_of_isCofibrant Φ hW hW' hCof τ hτ hF' hF
   have _ : ∀ j, IsCofibrant ((F' ⋙ Φ).obj j) := hCof' hF'Φ
