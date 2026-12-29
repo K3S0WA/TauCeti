@@ -9928,3 +9928,21 @@ Removed `pr/sub-cat-model-r1` from the backup deferral list immediately after ac
 `progress/backup/tauceti-unpushed.bundle`: the accepted head is present, `git bundle verify` passes,
 and manifest size/SHA-256 match. No full verifier, external CI, push, PR, issue or comment was
 performed. The ball round-4 member continues; `pr/sub-well-order-wfs-r1` follows it.
+
+
+## Ball round-4 accepted; well-order submission cleanup started — 2026-12-29T04:32:00Z
+
+Accepted `560981e9a53ad98869f21aa9364673ce2fdfa49c` on `pr/sub-ball-exterior-r4` after checking all
+eight round-4 findings. Independent replay passed the scoped build, all six source replays, external
+API and numerical consumers, nine principal standard-only reports, native LocalAxioms 294/0, focused
+module-system and exact-base lint. Q2/Q3/Q5 covers 46 touched declarations with maximum span 22.
+The member's separate 97-module build passed 24,724 jobs and scoped module-system passed 97/97.
+Evidence: `checks/sub-ball-exterior-r4/{REVIEW,QUALITY}.md`. Ultramath `smy826cd1` ended solved.
+
+Created `pr/sub-well-order-wfs-r1` from accepted `f4fd4c2fcc` and merged newest upstream
+`b6b2d08d64`, yielding `60209bb35756cf5cf0e80dd8511528e475a9ebf8`. Ultramath `smy87nuhn` now
+performs nineteenth-note A: canonical `Reedy/WellOrder` placement, two-theorem public interface,
+private/selectively exposed scaffolding, sound deduplication, section-variable and `change` cleanup,
+file moves, removal of the empty-order-only `ContainsIdentities`, and fresh Q3. One Kimi member at
+maximum reasoning, **400 steps / 720 minutes**, with current complete review rules and recurring
+rules. No full-library build, full verifier, external CI, push, PR, issue or comment was performed.
