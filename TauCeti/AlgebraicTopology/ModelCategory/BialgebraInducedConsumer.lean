@@ -6,6 +6,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.ModelCategory.BialgebraInduced
+public import TauCeti.AlgebraicTopology.ModelCategory.AccessibleConsumer
 
 /-!
 # Ordinary-import checks for induced bialgebra models
@@ -20,10 +21,9 @@ public section
 namespace HomotopicalAlgebra.BialgebraInducedConsumer
 
 open CategoryTheory Limits MorphismProperty CategoryTheory.DistributiveLaw.Bialgebra
+open HomotopicalAlgebra.AccessibleModelConsumer
 
 universe w
-
-variable [ModelCategory (Type w)] [IsAccessibleModel.{w} (Type w)]
 
 -- The identity monad and comonad both have the identity endofunctor.
 local instance : ((Monad.id (Type w) : Monad (Type w)) :
@@ -35,6 +35,10 @@ local instance : ((Comonad.id (Type w) : Comonad (Type w)) :
     (Type w) ⥤ (Type w)).IsAccessible.{w} := by
   change (𝟭 (Type w)).IsAccessible.{w}
   infer_instance
+
+section General
+
+variable [ModelCategory (Type w)] [IsAccessibleModel.{w} (Type w)]
 
 variable (hT : ((fibrations (Type w)).inverseImage (Monad.id (Type w)).forget).llp ≤
   (weakEquivalences (Type w)).inverseImage (Monad.id (Type w)).forget)
@@ -78,6 +82,8 @@ theorem type_leftInducedBialgebra_trivialFibrations :
         (forgetCoalgebra (DistributiveLaw.id (C := Type w)))).rlp :=
   ModelCategory.trivialFibrations_leftInducedBialgebra
     (DistributiveLaw.id (C := Type w)) hT hP
+
+end General
 
 #check @type_rightInducedBialgebra_accessible
 #check @type_leftInducedBialgebra_accessible
