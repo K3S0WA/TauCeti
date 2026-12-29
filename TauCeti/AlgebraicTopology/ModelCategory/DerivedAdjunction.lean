@@ -18,7 +18,9 @@ right adjoint. The derived unit and counit satisfy the usual compatibility equat
 original unit and counit.
 
 The construction uses Mathlib's derived-adjunction universal properties. The two required
-absolute-composition instances are supplied by the Quillen postcomposition theorems.
+absolute-composition instances are supplied by the Quillen postcomposition theorems. A shared
+transport theorem also identifies a levelwise diagram localization with the localization at the
+weak equivalences of a diagram model structure, for use in both derived directions.
 -/
 
 public section
@@ -28,7 +30,7 @@ open CategoryTheory.Functor
 
 namespace HomotopicalAlgebra
 
-universe v v' v'' v''' u u' u'' u'''
+universe v v' v'' v''' vJ uJ vDJ uDJ u u' u'' u'''
 
 variable {C : Type u} [Category.{v} C] [ModelCategory C]
   {D : Type u'} [Category.{v'} D] [ModelCategory D]
@@ -158,6 +160,22 @@ theorem derived_map_counit (adj : F ⊣ G) [IsLeftQuillen F] (Y : D) :
     isRightDerivedFunctor_comp_of_isRightQuillen G LD LC _ _ _
   exact adj.derivedε_fac_app (weakEquivalences D)
     (totalLeftDerivedCounit LC LD F) (totalRightDerivedUnit LC LD adj) Y
+
+section DiagramLocalization
+
+variable {J : Type uJ} [SmallCategory J] [ModelCategory (J ⥤ C)]
+  {DJ : Type uDJ} [Category.{vDJ} DJ]
+  (LJ : (J ⥤ C) ⥤ DJ) [LJ.IsLocalization ((weakEquivalences C).functorCategory J)]
+
+/-- Transport a levelwise localization to the weak equivalences of the diagram model structure.
+This is not a global instance because `hW` is not inferable from the conclusion. -/
+lemma isLocalization_diagram_of_levelwise
+    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J) :
+    LJ.IsLocalization (weakEquivalences (J ⥤ C)) := by
+  rw [hW]
+  infer_instance
+
+end DiagramLocalization
 
 end Quillen
 

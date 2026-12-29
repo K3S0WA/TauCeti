@@ -24,7 +24,9 @@ specified resolution and in the equivalent some-resolution and every-resolution 
 
 This is ModelCategories §3.1.4. The comparison with a fixed resolution is obtained from the
 naturality square for the derived-colimit counit, §3.1.3, and saturation of weak equivalences.
-The some-resolution implication uses the standard cofibrant resolution from Mathlib.
+The some-resolution implication uses the standard cofibrant resolution from Mathlib. The same
+resolution gives a named isomorphism from the left derived colimit to the localized ordinary
+colimit, with an explicit forward comparison formula.
 
 This is also ModelCategories §3.1.5: a left Quillen functor preserving the initial object and
 colimits of the indexing shape preserves homotopy-colimit cocones, under the stated diagram and
@@ -61,15 +63,6 @@ local instance isLeftQuillenColim [(colimConstAdj (J := J) (C := C)).IsQuillen] 
 local instance isRightQuillenConst [(colimConstAdj (J := J) (C := C)).IsQuillen] :
     IsRightQuillen (Functor.const J : C ⥤ (J ⥤ C)) :=
   (colimConstAdj (J := J) (C := C)).isRightQuillen
-
-omit [HasColimitsOfShape J C] in
-/-- Transport a levelwise localization to the weak equivalences of the diagram model structure.
-This is not a global instance because `hW` is not inferable from the conclusion. -/
-lemma isLocalization_diagram_of_levelwise
-    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J) :
-    LJ.IsLocalization (weakEquivalences (J ⥤ C)) := by
-  rw [hW]
-  infer_instance
 
 /-- The colimit of a cofibrant diagram is cofibrant for a Quillen colimit-constant adjunction. -/
 lemma isCofibrant_colimit [(colimConstAdj (J := J) (C := C)).IsQuillen]
@@ -174,6 +167,46 @@ theorem derivedColimitAdjunction_unit_compatibility
       (homotopyConst (weakEquivalences C) L LJ)
   exact (colimConstAdj (J := J) (C := C)).derivedη_fac_app (weakEquivalences (J ⥤ C))
     (derivedColimitCounit L LJ hW) (homotopyConstFac (weakEquivalences C) L LJ).inv F
+
+local instance isIso_derivedColimitCounit_resolution
+    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
+    [(colimConstAdj (J := J) (C := C)).IsQuillen] (F : J ⥤ C) :
+    IsIso ((derivedColimitCounit L LJ hW).app (CofibrantObject.HoCat.resolutionObj F)) := by
+  let _ := isLocalization_diagram_of_levelwise LJ hW
+  exact (isLeftDerivedFunctor_iff_isIso_app_of_isCofibrant (colim : (J ⥤ C) ⥤ C)
+    LJ L (derivedColimit L LJ hW) (derivedColimitCounit L LJ hW)).1
+    (Quillen.isLeftDerivedFunctor_totalLeftDerived LJ L (colim : (J ⥤ C) ⥤ C)) _ inferInstance
+
+/-- The standard cofibrant resolution computes the left derived colimit as a localized ordinary
+colimit. -/
+noncomputable def derivedColimitResolutionIso
+    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
+    [(colimConstAdj (J := J) (C := C)).IsQuillen] (F : J ⥤ C) :
+    (derivedColimit L LJ hW).obj (LJ.obj F) ≅
+      L.obj (colimit (CofibrantObject.HoCat.resolutionObj F)) :=
+  (derivedColimit L LJ hW).mapIso
+      (Localization.isoOfHom LJ ((weakEquivalences C).functorCategory J)
+        (CofibrantObject.HoCat.pResolutionObj F) (fun j => by
+          have hp := mem_weakEquivalences (CofibrantObject.HoCat.pResolutionObj F)
+          rw [hW] at hp
+          exact hp j)).symm ≪≫
+    asIso ((derivedColimitCounit L LJ hW).app (CofibrantObject.HoCat.resolutionObj F))
+
+/-- The forward standard-resolution comparison is the inverse derived image of the resolution
+followed by the derived-colimit counit. -/
+lemma derivedColimitResolutionIso_hom
+    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
+    [(colimConstAdj (J := J) (C := C)).IsQuillen] (F : J ⥤ C) :
+    (derivedColimitResolutionIso L LJ hW F).hom =
+      (derivedColimit L LJ hW).map ((Localization.isoOfHom LJ
+        ((weakEquivalences C).functorCategory J) (CofibrantObject.HoCat.pResolutionObj F)
+        (fun j => by
+          have hp := mem_weakEquivalences (CofibrantObject.HoCat.pResolutionObj F)
+          rw [hW] at hp
+          exact hp j)).inv) ≫
+        (derivedColimitCounit L LJ hW).app (CofibrantObject.HoCat.resolutionObj F) := by
+  simp only [derivedColimitResolutionIso, Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom,
+    asIso_hom]
 
 /-- Naturality of the derived-colimit comparison under precomposition by a diagram map. -/
 lemma derivedColimitComparison_precompose

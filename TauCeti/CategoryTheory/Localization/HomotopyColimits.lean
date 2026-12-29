@@ -96,15 +96,38 @@ def homotopyLimitConeπ {F : J ⥤ C} (c : Cone F) :
     (homotopyConst W L LJ).obj (L.obj c.pt) ⟶ LJ.obj F :=
   (homotopyConstFac W L LJ).hom.app c.pt ≫ LJ.map c.π
 
+/-- The defining equation for the localized legs of a cone. -/
+lemma homotopyLimitConeπ_eq {F : J ⥤ C} (c : Cone F) :
+    homotopyLimitConeπ W L LJ c =
+      (homotopyConstFac W L LJ).hom.app c.pt ≫ LJ.map c.π := (rfl)
+
 /-- Precomposition with the image of a cone in the localized diagram category. -/
 def homotopyLimitMap {F : J ⥤ C} (c : Cone F) {Y : D}
     (f : Y ⟶ L.obj c.pt) : (homotopyConst W L LJ).obj Y ⟶ LJ.obj F :=
   (homotopyConst W L LJ).map f ≫ homotopyLimitConeπ W L LJ c
 
+/-- The defining equation for precomposition with a localized cone. -/
+lemma homotopyLimitMap_eq {F : J ⥤ C} (c : Cone F) {Y : D}
+    (f : Y ⟶ L.obj c.pt) :
+    homotopyLimitMap W L LJ c f =
+      (homotopyConst W L LJ).map f ≫ homotopyLimitConeπ W L LJ c := (rfl)
+
 /-- A cone exhibits a homotopy limit when precomposition with its localized legs induces all of
 the stated bijections on morphism types. -/
 def IsHomotopyLimitCone {F : J ⥤ C} (c : Cone F) : Prop :=
   ∀ Y : D, Function.Bijective (homotopyLimitMap W L LJ c (Y := Y))
+
+/-- Eliminate a homotopy-limit universal property into its Hom bijections. -/
+lemma IsHomotopyLimitCone.bijective {F : J ⥤ C} {c : Cone F}
+    (h : IsHomotopyLimitCone W L LJ c) (Y : D) :
+    Function.Bijective (homotopyLimitMap W L LJ c (Y := Y)) :=
+  h Y
+
+/-- Construct a homotopy-limit universal property from its Hom bijections. -/
+lemma IsHomotopyLimitCone.of_bijective {F : J ⥤ C} {c : Cone F}
+    (h : ∀ Y : D, Function.Bijective (homotopyLimitMap W L LJ c (Y := Y))) :
+    IsHomotopyLimitCone W L LJ c :=
+  h
 
 /-- The map induced by a diagram morphism using the homotopy-colimit universal property. -/
 def IsHomotopyColimitCocone.desc {F : J ⥤ C} {c : Cocone F}
