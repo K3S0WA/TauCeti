@@ -23,6 +23,7 @@ between cofibrant diagrams.
 noncomputable section
 
 open CategoryTheory Limits MorphismProperty
+open CategoryTheory.Functor
 
 universe w v u
 
@@ -124,7 +125,7 @@ lemma cofibration_wellOrder_iff {S T : J ⥤ C} (φ : S ⟶ T) :
 lemma colimConstAdj_wellOrder_isQuillen :
     (colimConstAdj (J := J) (C := C)).IsQuillen := by
   let _ : IsRightQuillen (Functor.const J : C ⥤ (J ⥤ C)) := by
-    apply IsRightQuillen.of
+    refine { fibrations_le := ?_, trivialFibrations_le := ?_ }
     · intro X Y f hf
       change fibrations (J ⥤ C) _
       rw [fibrations_wellOrder_def]
@@ -143,7 +144,7 @@ theorem weakEquivalence_colimMap_of_isCofibrant {S T : J ⥤ C} (φ : S ⟶ T)
     (hφ : ∀ j, WeakEquivalence (φ.app j)) : WeakEquivalence (colim.map φ) := by
   let _ := colimConstAdj_wellOrder_isQuillen (J := J) (C := C)
   let _ : IsLeftQuillen (colim : (J ⥤ C) ⥤ C) :=
-    (colimConstAdj (J := J) (C := C)).isLeftQuillen
+    Adjunction.IsQuillen.isLeftQuillen (colimConstAdj (J := J) (C := C))
   let _ : IsCofibrant S := hS
   let _ : IsCofibrant T := hT
   let _ : WeakEquivalence φ := (weakEquivalence_wellOrder_iff φ).2 hφ

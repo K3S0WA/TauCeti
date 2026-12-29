@@ -26,6 +26,7 @@ noncomputable section
 
 open CategoryTheory Limits MorphismProperty
 open CategoryTheory.Localization
+open CategoryTheory.Functor
 
 universe v u vD uD vDJ uDJ vJ uJ
 
@@ -74,7 +75,7 @@ theorem id_isHomotopyCocartesian [ModelCategory C]
     (X : C) [IsCofibrant X] :
     IsHomotopyCocartesian (weakEquivalences C) L LJ (id X) := by
   let _ : IsRightQuillen (Functor.const WalkingSpan : C ⥤ (WalkingSpan ⥤ C)) := by
-    apply IsRightQuillen.of
+    refine { fibrations_le := ?_, trivialFibrations_le := ?_ }
     · intro X Y f hf
       change fibrations (WalkingSpan ⥤ C) _
       rw [Projective.fibrations_span_def]

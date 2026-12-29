@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicTopology.ModelCategory.Localization
 public import TauCeti.CategoryTheory.Localization.HomotopyDerivedColimits
 public import Mathlib.AlgebraicTopology.ModelCategory.CofibrantObjectHomotopy
 
+import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
+
 /-!
 # Derived colimits and cofibrant resolutions
 
@@ -35,6 +37,7 @@ public section
 noncomputable section
 
 open CategoryTheory MorphismProperty
+open CategoryTheory.Functor
 
 namespace HomotopicalAlgebra
 
@@ -53,7 +56,7 @@ variable {J : Type uJ} [SmallCategory J]
 
 local instance isLeftQuillenColim [(colimConstAdj (J := J) (C := C)).IsQuillen] :
     IsLeftQuillen (colim : (J ⥤ C) ⥤ C) :=
-  (colimConstAdj (J := J) (C := C)).isLeftQuillen
+  Adjunction.IsQuillen.isLeftQuillen (colimConstAdj (J := J) (C := C))
 
 local instance isRightQuillenConst [(colimConstAdj (J := J) (C := C)).IsQuillen] :
     IsRightQuillen (Functor.const J : C ⥤ (J ⥤ C)) :=
@@ -73,9 +76,13 @@ lemma isCofibrant_colimit [(colimConstAdj (J := J) (C := C)).IsQuillen]
     {F : J ⥤ C} (hF : IsCofibrant F) : IsCofibrant (colimit F) := by
   let _ : PreservesColimitsOfShape (Discrete PEmpty.{1}) (colim : (J ⥤ C) ⥤ C) :=
     (colimConstAdj (J := J) (C := C)).leftAdjoint_preservesColimits.preservesColimitsOfShape
+  rw [isCofibrant_iff] at hF
+  let _ : Cofibration (initial.to F) := hF
   -- The object of the colimit functor is definitionally the chosen colimit.
   change IsCofibrant ((colim : (J ⥤ C) ⥤ C).obj F)
-  exact IsLeftQuillen.isCofibrant_obj _ hF
+  rw [isCofibrant_iff_of_isInitial ((colim : (J ⥤ C) ⥤ C).map (initial.to F))
+    (initialIsInitial.isInitialObj (colim : (J ⥤ C) ⥤ C) (⊥_ (J ⥤ C)))]
+  infer_instance
 
 /-- The canonical left derived colimit induced by a Quillen colimit-constant adjunction. -/
 @[expose] noncomputable def derivedColimit
@@ -335,7 +342,20 @@ theorem isHomotopyColimitCocone_mapCocone
   let τ := CofibrantObject.HoCat.pResolutionObj F
   have hF' : IsCofibrant F' := inferInstance
   have hτ : WeakEquivalence τ := inferInstance
-  have hF'Φ : IsCofibrant (F' ⋙ Φ) := IsLeftQuillen.isCofibrant_whiskeringRight_obj Φ hF'
+  have hF'Φ : IsCofibrant (F' ⋙ Φ) := by
+    let _ : PreservesColimitsOfShape (Discrete PEmpty.{1}) Φ :=
+      preservesColimitsOfShape_pempty_of_preservesInitial Φ
+    let _ : PreservesColimitsOfShape (Discrete PEmpty.{1})
+        ((Functor.whiskeringRight J C E).obj Φ) :=
+      whiskeringRight_preservesColimitsOfShape Φ
+    -- Postcomposition on functor categories is definitionally postcomposition of each diagram.
+    change IsCofibrant (((Functor.whiskeringRight J C E).obj Φ).obj F')
+    rw [isCofibrant_iff] at hF'
+    let _ : Cofibration (initial.to F') := hF'
+    rw [isCofibrant_iff_of_isInitial
+      (((Functor.whiskeringRight J C E).obj Φ).map (initial.to F'))
+      (initialIsInitial.isInitialObj ((Functor.whiskeringRight J C E).obj Φ) (⊥_ (J ⥤ C)))]
+    infer_instance
   have hτΦ : WeakEquivalence (Functor.whiskerRight τ Φ) :=
     weakEquivalence_whiskerRight_of_isCofibrant Φ hW hW' hCof τ hτ hF' hF
   have _ : ∀ j, IsCofibrant ((F' ⋙ Φ).obj j) := hCof' hF'Φ

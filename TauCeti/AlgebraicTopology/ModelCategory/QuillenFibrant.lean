@@ -25,6 +25,7 @@ argument to detect weak equivalences by lifting against fibrations between fibra
 public section
 
 open CategoryTheory MorphismProperty
+open CategoryTheory.Functor
 
 universe v v' u u'
 
@@ -82,9 +83,9 @@ lemma isRightQuillen_of_cofibrations_le_and_fibrations_le_of_isFibrant
     have hCi : cofibrations D (F.map i) :=
       (MorphismProperty.inverseImage_iff _ _ _).1 (hF _ hi.1)
     exact ⟨hCi, (weakEquivalence_iff _).1 hWi⟩
-  exact IsRightQuillen.of G
-    ((adj.trivialCofibrations_le_inverseImage_iff_fibrations_le_inverseImage).1 hTC)
-    ((adj.cofibrations_le_inverseImage_iff_trivialFibrations_le_inverseImage).1 hF)
+  exact ⟨
+    (adj.trivialCofibrations_le_inverseImage_iff_fibrations_le_inverseImage).1 hTC,
+    (adj.cofibrations_le_inverseImage_iff_trivialFibrations_le_inverseImage).1 hF⟩
 
 /-- An adjunction between model categories is Quillen exactly when its left adjoint preserves
 cofibrations and its right adjoint preserves fibrations between fibrant objects. -/

@@ -31,6 +31,7 @@ namespace HomotopicalAlgebra.DerivedColimitsConsumer
 
 open CategoryTheory Category Limits MorphismProperty
 open CategoryTheory.Localization
+open CategoryTheory.Functor
 
 universe vJ uJ vC uC vD uD vDJ uDJ
 
@@ -149,7 +150,7 @@ theorem isCofibrant_levelwise {F : Discrete PUnit ⥤ ConsumerC} (hF : IsCofibra
 local instance constIsRightQuillen :
     IsRightQuillen
       (Functor.const (Discrete PUnit) : ConsumerC ⥤ (Discrete PUnit ⥤ ConsumerC)) := by
-  apply IsRightQuillen.of
+  refine { fibrations_le := ?_, trivialFibrations_le := ?_ }
   · intro X Y f hf
     change fibrations ConsumerC f
     exact hf

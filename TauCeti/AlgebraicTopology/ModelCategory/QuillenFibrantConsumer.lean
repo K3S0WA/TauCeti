@@ -83,7 +83,7 @@ theorem identity_restricted_of_quillen :
       ∀ ⦃X Y : ConsumerC⦄ (p : X ⟶ Y), IsFibrant X → IsFibrant Y →
         fibrations ConsumerC p → fibrations ConsumerC ((𝟭 ConsumerC).map p) :=
   ((adj).isQuillen_iff_cofibrations_le_and_fibrations_le_of_isFibrant).1
-    (Adjunction.isQuillen_id ConsumerC)
+    identity_quillen_of_restricted
 
 end
 

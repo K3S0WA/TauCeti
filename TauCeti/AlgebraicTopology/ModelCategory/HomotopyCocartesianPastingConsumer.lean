@@ -108,7 +108,19 @@ theorem id_rectangle_roundTrip (X : C) :
       compositeSquare (id X) = CommutativeSquare.id X ∧
       (leftSquare (id X)).hom.right = (rightSquare (id X)).hom.left :=
   ⟨rfl, rfl, by
-    simp [id, compositeSquare, CommutativeSquare.id, Square.toArrowArrowFunctor'], rfl⟩
+    simp only [compositeSquare, Square.toArrowArrowFunctor', CategoryTheory.Arrow.mk_left,
+      Arrow.mk_right, id, CommutativeSquare.id]
+    apply CategoryTheory.Arrow.ext
+    case h₁ =>
+      apply (CategoryTheory.Arrow.mk_inj _ _).2
+      simp
+    case h₂ =>
+      apply (CategoryTheory.Arrow.mk_inj _ _).2
+      simp
+    case h₃ =>
+      apply CategoryTheory.Arrow.hom_ext <;>
+        simp [CategoryTheory.Arrow.eqToHom_left, CategoryTheory.Arrow.eqToHom_right],
+    rfl⟩
 
 variable {D : Type uD} [Category.{vD} D] {DJ : Type uDJ} [Category.{vDJ} DJ]
 
