@@ -22,6 +22,12 @@ an explicit isomorphism from the right derived limit to the localized ordinary l
 
 This is the dual of `TauCeti/AlgebraicTopology/ModelCategory/DerivedColimits.lean`, using the
 same derived-adjunction and resolution arguments in their right-derived forms.
+
+## References
+
+* D.-C. Cisinski, *Higher Categories and Homotopical Algebra*, Proposition 2.3.14,
+  Definition 2.3.20 and Example 2.3.21.
+* J. Lurie, *Higher topos theory*, text after Proposition A.2.8.7 and Remark A.2.8.8.
 -/
 
 public section

@@ -20,6 +20,12 @@ the Hom equivalence of the derived adjunction and uses compatibility of its coun
 ordinary constant-limit counit.
 
 This is the dual of `TauCeti/CategoryTheory/Localization/HomotopyDerivedColimits.lean`.
+
+## References
+
+* D.-C. Cisinski, *Higher Categories and Homotopical Algebra*, Proposition 2.3.14 and
+  Definition 2.3.20.
+* J. Lurie, *Higher topos theory*, text after Proposition A.2.8.7 and Remark A.2.8.8.
 -/
 
 public section
