@@ -9884,3 +9884,31 @@ Created `progress/backup/well-order.bundle` with only `pr/sub-well-order-wfs` at
 and prerequisite `889d196cf3a0de6adc10f4af973ade7627be7052`, verified by `git bundle verify`.
 `pr/sub-cat-model-r1` will be included when its active repair is accepted. Both proof members kept
 running unchanged. No build, push, PR, issue or comment was performed.
+
+
+## MC §5.3.1 accepted; notes 19–20 reorder the queue — 2026-12-29T02:00:05Z
+
+Accepted `b12ac514e249324253afc08fef1a8a457b76510f` on `mc/bialgebra-induced` after the consumer,
+docstring and declaration-specific quality repairs. The five-library-file construction proves the full
+HKRS Corollary 2.3.5 target: generic distributive law, lifted structures, bialgebra equivalence and
+adjunctions, local presentability, and both accessible induced models with all five class equations.
+Both acyclicity proofs use only the original `hT`/`hP`. Independent job `jmy81o0x3` passed the 3,224-job
+changed-module build, all five source replays, external general/concrete consumers, 91 signatures,
+20 standard-only axiom reports, native LocalAxioms 273/0, module-system and exact-base lint
+270 declarations/zero findings. `integrated/mc-cat-model` fast-forwarded to the accepted head and
+Ultramath `smy7te4ew` ended solved. Evidence: `checks/mc-5.3.1/{REVIEW,QUALITY}.md`.
+
+Before the replay, removed only `../sub-well-order-wfs/.lake/build` (22,289,684 KiB of generated
+outputs) after verifying accepted head `f4fd4c2fcca…` in both bundles and confirming the swarm had
+ended. Sources, refs, receipts and both then-active worktrees were not touched. Free space rose from
+12,388,956 to 34,655,172 KiB. Cleanup receipts:
+`.scratch/cleanup-well-order-accepted-build-{before,after}.log`.
+
+Milestone fetches advanced upstream main to `b6b2d08d64b6f2d9b41875c56f4695859492ee98` and
+`claude-notes` to `8a8f33fbc2a0e1d1ddfb202e0a572088e45237a4`. Notes 19–20 assign the short
+`pr/sub-ball-exterior-r4` repair next, then `pr/sub-well-order-wfs-r1`, before MC §6.1.2. Created the
+ball worktree at merge head `30634b9e6b4e80daad594075a38d2149f9b7f730` from PR `4b6caa48e3` and
+newest main. Ultramath `smy826cd1` now performs all eight round-4 findings with one Kimi member at
+maximum reasoning, **300 steps / 360 minutes**. The #73735 member continues unchanged. Branch
+`mc/diagram-induced` is only reserved at `b12ac514e…`; no MC §6.1.2 run has started. No full-library
+build, full verifier, external CI, push, PR, issue or comment was performed.
