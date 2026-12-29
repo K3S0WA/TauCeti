@@ -9946,3 +9946,23 @@ private/selectively exposed scaffolding, sound deduplication, section-variable a
 file moves, removal of the empty-order-only `ContainsIdentities`, and fresh Q3. One Kimi member at
 maximum reasoning, **400 steps / 720 minutes**, with current complete review rules and recurring
 rules. No full-library build, full verifier, external CI, push, PR, issue or comment was performed.
+
+
+## Well-order submission cleanup accepted — 2026-12-29T06:16:00Z
+
+Accepted `d75b6d82e77193e576795b5f9a2feb6043da021f` on `pr/sub-well-order-wfs-r1` after checking
+all eight cleanup findings. Both public WFS instances and the latching equivalence retain their
+mathematical API, including empty orders; `L.ContainsIdentities` is removed by vacuity. Independent
+replay passed the 2,234-job build, all eight source replays and 158 declaration-signature files,
+Fin 2/Fin 0 consumer, four principal standard-only reports, native ownership/axioms (464 declarations,
+no duplicates), focused module-system and style checks. Exact-base lint was rerun with only the old
+untracked `Consumers/` and `Verification/` excluded, yielding `scope: scoped` and 464 declarations/
+zero findings. Evidence: `checks/sub-well-order-wfs-r1/{REVIEW,QUALITY}.md` and
+`.scratch/coordinator-review-well-order-r1-d75b6d82/`.
+
+Before replay, removed only the accepted ball-r4 worktree's generated `.lake/build` after verifying
+its exact head in the backup; sources and refs were untouched. Free space was restored above the
+15-GiB gate. Cleanup receipts: `.scratch/cleanup-ball-r4-accepted-build-{before,after}.log`.
+Removed `pr/sub-well-order-wfs-r1` from the backup deferral list after acceptance. Repair A continues;
+repair B follows A, and MC §6.1.2 follows both. No full-library build, full verifier, external CI,
+push, PR, issue or comment was performed.
