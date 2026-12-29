@@ -58,6 +58,21 @@ collar/gluing results may be used, and finished GT1.2.01–04, 07, 08 and GT1.3.
 result must stop and receive a `progress/HELP.md` entry before moving to the next target.
 
 
+2026-12-30 steering (fork `claude-notes` `5d359d2f2da843b023bf018dc424420f1978bd50`, note 25):
+TauCeti#70405 round-five repair is active as Ultramath `smy9cd48d` on `pr/sub-ball-exterior-r5`,
+whose clean merge head `b931051502c0` has public PR head `560981e9a5` and upstream
+`3b8e3a1a5e2` as parents. The four findings require the scaled `unitBallDiffeomorph` reuse and
+deleted radial duplicate, complete membership/parameter API, a general `IsBicollar` side-boundary
+diffeomorphism with derived ball-exterior cases and arbitrary-dimension bounded-ball lemmas, and
+three documentation corrections; points 28–31 and Q1–Q5 apply to the whole branch. MC §6.2.4 and
+§6.2.6 continue as `smy97hzbx` and `smy95nqpv`; §6.2.5 still waits for §6.2.4. For the later
+second half of MC §4.3.2, note 25B retires `Functor.MappingPath`/`MappingPathObject` in favour of
+`CategoricalPullback F (𝟭 D)`, with `Functor.mappingPathInclusion`, `CategoricalPullback.π₂`,
+and `Functor.strictInverse_map_map`; search main for the existing step statements before proving.
+The note-24 GT bundle order remains queued after the MC rows. GT3.2.14, all §3.3 rows and
+TauCetiRoadmap#285 stay off limits.
+
+
 ## Roadmap A: AccessibleLimits
 
 | Canonical target | Planning state | Exact statement, dependencies, and assessment |

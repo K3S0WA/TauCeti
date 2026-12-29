@@ -10226,3 +10226,32 @@ The branch is deferred in the backup alongside `mc/functor-tensor`. Accepted MC 
 included in the previous refresh at `0447ac405d97…`. §6.2.5 follows only after acceptance.
 GT3.2.14, all §3.3 rows and TauCetiRoadmap#285 remain off limits. No full-library build, full
 verifier, external CI, push, PR, issue, comment or publication was performed.
+
+
+## Note 25 read; TauCeti#70405 round five started — 2026-12-29T23:34:24Z
+
+Read fork `claude-notes` `5d359d2f2da843b023bf018dc424420f1978bd50` and the four primary
+GitHub findings (threads 5091910690, 5091910700, 5091910709 and 5091910722). Created the new
+`pr/sub-ball-exterior-r5` worktree from public PR head `560981e9a53ad98869f21aa9364673ce2fdfa49c`
+and merged fetched upstream `3b8e3a1a5e2eba91c26ce3194549ead045dc29af` without conflicts;
+clean merged head is `b931051502c0622d9d229f77b08b4f1c898ba408`. The previous PR branch and
+worktree were not modified.
+
+Started Ultramath `smy9cd48d`: one Kimi member at maximum reasoning, **400 steps / 720 minutes**.
+Its task covers all four findings: replace the hand-built radial layer by the scaled
+`unitBallDiffeomorph` construction and delete its duplicate/local-diffeomorphism module; complete
+membership and `unitBallParameter` API; prove the general `IsBicollar` side-boundary
+diffeomorphism, derive the ball-exterior cases and generalize the two bounded-ball lemmas to
+arbitrary dimension; and repair the three documentation defects. It also requires concrete
+consumers, changed-module/direct-importer checks only, fresh Q1–Q5 with counterexamples for new
+hypotheses, and iterative whole-branch review under points 28–31 and official criteria
+`93a3595fe024ef8c21183a0e747f82c3f61d221a`. Full task and current note-25 rules are in
+`.scratch/ball-exterior-r5/task.md`.
+
+Existing MC §6.2.4 `smy97hzbx` and §6.2.6 `smy95nqpv` remain active and untouched. Note 25B's
+current `CategoricalPullback F (𝟭 D)`, `Functor.mappingPathInclusion`,
+`CategoricalPullback.π₂` and `Functor.strictInverse_map_map` names are recorded in QUEUE for
+the later second half of MC §4.3.2. The note-24 GT bundle order remains after the MC rows.
+GT3.2.14, all §3.3 rows and TauCetiRoadmap#285 remain off limits. Preparation used the shared
+matching Lean 4.38.0-rc2/Mathlib 3b556f815b package cache with 36 GiB free; no Lean build, full
+verifier, push, PR, issue, comment, external CI or publication was performed.
