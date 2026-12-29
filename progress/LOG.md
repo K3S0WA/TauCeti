@@ -9982,3 +9982,21 @@ yielding merged head `458f88c37913c2456d70412553d3f993b7781985`; the #70405 comm
 ancestor. Ultramath `smy8c986t` now performs all six note-21 B findings with one Kimi member at
 maximum reasoning, **300 steps / 360 minutes**. MC §6.1.2 follows B. No full-library build, full
 verifier, external CI, push, PR, issue or comment was performed.
+
+
+## Repair B accepted; MC §6.1.2 started — 2026-12-29T07:45:00Z
+
+Accepted `01d660fae5e34173887aac5a2a06ebdb413a2d18` on `pr/sub-ball-exterior-boundary-sum-r5`
+after checking all six findings. Independent gate passed the 12,598-job changed/direct-importer
+build, both source replays, external 29 signatures and 24 principal standard-only reports, native
+LocalAxioms 233/0, focused five-module module-system and exact-base lint 226 declarations/zero
+findings. The #70405 commit is not in its history. Evidence:
+`checks/sub-ball-exterior-boundary-sum-r5/{REVIEW,QUALITY}.md`. Removed the branch from the backup
+deferral list.
+
+Ultramath `smy8eh3pk` now proves the complete MC §6.1.2 statement on `mc/diagram-induced` at
+accepted `b12ac514e249…`: named accessible projective and injective diagram model constructions
+with exact levelwise class equations. The route uses `piModelCategory`/`isAccessibleModel_pi`,
+accessible induction and Kan restriction/evaluation adjunctions, not merely a cofibrantly generated
+special case. One Kimi member at maximum reasoning, **400 steps / 720 minutes**. No full-library
+build, full verifier, external CI, push, PR, issue or comment was performed.
