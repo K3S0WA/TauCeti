@@ -440,6 +440,7 @@ theorem exists_rightKan_fibrant_resolution_iff_forall
   (isHomotopyRightKanExtension_iff_exists_fibrant_resolution LA LB Φ adj η).symm.trans
     (isHomotopyRightKanExtension_iff_forall_fibrant_resolution LA LB Φ adj η)
 
+/-- The derived unit is invertible at the standard fibrant resolution. -/
 local instance isIso_totalRightDerivedUnit_resolution [IsLeftQuillen Φ.functor]
     [IsRightQuillen K] (F : B) :
     IsIso ((totalRightDerivedUnit LA LB adj).app

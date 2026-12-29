@@ -593,13 +593,17 @@ variable [∀ X : D ⥤ M, f.HasLeftKanExtension X]
 
 include hM hM'
 
+/-- The projective model structure on the source diagram category. -/
 local instance projectiveSourceModelCategory : ModelCategory (D ⥤ M) :=
   @accessibleProjectiveModelCategory D _ M _ _ hM
+/-- The projective model structure on the target diagram category. -/
 local instance projectiveTargetModelCategory : ModelCategory (D' ⥤ M) :=
   @accessibleProjectiveModelCategory D' _ M _ _ hM'
+/-- The source diagram localization, regarded at projective weak equivalences. -/
 local instance projectiveSourceLocalization : LD.IsLocalization (weakEquivalences (D ⥤ M)) :=
   Quillen.isLocalization_diagram_of_levelwise LD
     (@weakEquivalences_accessibleProjectiveModelCategory D _ M _ _ hM)
+/-- The target diagram localization, regarded at projective weak equivalences. -/
 local instance projectiveTargetLocalization : LD'.IsLocalization (weakEquivalences (D' ⥤ M)) :=
   Quillen.isLocalization_diagram_of_levelwise LD'
     (@weakEquivalences_accessibleProjectiveModelCategory D' _ M _ _ hM')
@@ -733,13 +737,17 @@ variable [∀ X : D ⥤ M, f.HasRightKanExtension X]
 
 include hM hM'
 
+/-- The injective model structure on the source diagram category. -/
 local instance injectiveSourceModelCategory : ModelCategory (D ⥤ M) :=
   @accessibleInjectiveModelCategory D _ M _ _ hM
+/-- The injective model structure on the target diagram category. -/
 local instance injectiveTargetModelCategory : ModelCategory (D' ⥤ M) :=
   @accessibleInjectiveModelCategory D' _ M _ _ hM'
+/-- The source diagram localization, regarded at injective weak equivalences. -/
 local instance injectiveSourceLocalization : LD.IsLocalization (weakEquivalences (D ⥤ M)) :=
   Quillen.isLocalization_diagram_of_levelwise LD
     (@weakEquivalences_accessibleInjectiveModelCategory D _ M _ _ hM)
+/-- The target diagram localization, regarded at injective weak equivalences. -/
 local instance injectiveTargetLocalization : LD'.IsLocalization (weakEquivalences (D' ⥤ M)) :=
   Quillen.isLocalization_diagram_of_levelwise LD'
     (@weakEquivalences_accessibleInjectiveModelCategory D' _ M _ _ hM')

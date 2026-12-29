@@ -209,21 +209,14 @@ theorem isHomotopyLeftKanExtension_postcompose_iff {F : A} {G G' : B}
     IsHomotopyLeftKanExtension Φ LB LA (η ≫ Φ.functor.map w) ↔
       IsHomotopyLeftKanExtension Φ LB LA η := by
   let e := Localization.isoOfHom LB WB w hw
-  have he : (StructuredArrow.mk (LA.map η ≫
-      (CatCommSq.iso Φ.functor LB LA (Φ.localizedFunctor LB LA)).hom.app G) :
-      StructuredArrow (LA.obj F) (Φ.localizedFunctor LB LA)) ≅
-      (StructuredArrow.mk (LA.map (η ≫ Φ.functor.map w) ≫
-        (CatCommSq.iso Φ.functor LB LA (Φ.localizedFunctor LB LA)).hom.app G') :
-        StructuredArrow (LA.obj F) (Φ.localizedFunctor LB LA)) := by
-    refine StructuredArrow.isoMk e ?_
-    rw [Localization.isoOfHom_hom]
-    have hw := (CatCommSq.iso Φ.functor LB LA
-      (Φ.localizedFunctor LB LA)).hom.naturality w
-    simp only [Functor.comp_map] at hw
-    simp only [StructuredArrow.mk_hom_eq_self, LA.map_comp, Category.assoc]
-    rw [hw]
   rw [isHomotopyLeftKanExtension_def, isHomotopyLeftKanExtension_def]
-  exact Equiv.nonempty_congr (IsInitial.equivOfIso he).symm
+  apply Equiv.nonempty_congr (IsInitial.equivOfIso (StructuredArrow.isoMk e ?_)).symm
+  rw [Localization.isoOfHom_hom]
+  have hw := (CatCommSq.iso Φ.functor LB LA
+    (Φ.localizedFunctor LB LA)).hom.naturality w
+  simp only [Functor.comp_map] at hw
+  simp only [StructuredArrow.mk_hom_eq_self, LA.map_comp, Category.assoc]
+  rw [hw]
 
 namespace IsHomotopyLeftKanExtension
 
@@ -419,22 +412,14 @@ theorem isHomotopyRightKanExtension_precompose_iff {G G' : A} {F : B}
     IsHomotopyRightKanExtension Φ LA LB (Φ.functor.map w ≫ η) ↔
       IsHomotopyRightKanExtension Φ LA LB η := by
   let e := Localization.isoOfHom LA WA w hw
-  have he : (CostructuredArrow.mk
-      ((CatCommSq.iso Φ.functor LA LB (Φ.localizedFunctor LA LB)).inv.app G' ≫
-        LB.map (Φ.functor.map w ≫ η)) : CostructuredArrow
-        (Φ.localizedFunctor LA LB) (LB.obj F)) ≅
-      (CostructuredArrow.mk
-        ((CatCommSq.iso Φ.functor LA LB (Φ.localizedFunctor LA LB)).inv.app G ≫ LB.map η) :
-        CostructuredArrow (Φ.localizedFunctor LA LB) (LB.obj F)) := by
-    refine CostructuredArrow.isoMk e ?_
-    rw [Localization.isoOfHom_hom]
-    have hw := (CatCommSq.iso Φ.functor LA LB
-      (Φ.localizedFunctor LA LB)).inv.naturality w
-    simp only [Functor.comp_map] at hw
-    simp only [CostructuredArrow.mk_hom_eq_self, LB.map_comp]
-    rw [reassoc_of% hw]
   rw [isHomotopyRightKanExtension_def, isHomotopyRightKanExtension_def]
-  exact Equiv.nonempty_congr (IsTerminal.equivOfIso he)
+  apply Equiv.nonempty_congr (IsTerminal.equivOfIso (CostructuredArrow.isoMk e ?_))
+  rw [Localization.isoOfHom_hom]
+  have hw := (CatCommSq.iso Φ.functor LA LB
+    (Φ.localizedFunctor LA LB)).inv.naturality w
+  simp only [Functor.comp_map] at hw
+  simp only [CostructuredArrow.mk_hom_eq_self, LB.map_comp]
+  rw [reassoc_of% hw]
 
 namespace IsHomotopyRightKanExtension
 
