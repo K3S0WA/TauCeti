@@ -1,0 +1,501 @@
+# Full-text reuse searches for MC 6.1.2
+
+## Existing product/class APIs
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Pi.lean:51:theorem trivialFibrations_pi [∀ i, ModelCategory (C i)] :
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Pi.lean:58:theorem trivialCofibrations_pi [∀ i, ModelCategory (C i)] :
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Pi.lean:99:    rw [trivialCofibrations_pi]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Pi.lean:102:    rw [trivialFibrations_pi]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Pi.lean:106:theorem fibrations_piModelCategory [∀ i, ModelCategory (C i)] :
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Pi.lean:112:theorem cofibrations_piModelCategory [∀ i, ModelCategory (C i)] :
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Pi.lean:118:theorem weakEquivalences_piModelCategory [∀ i, ModelCategory (C i)] :
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Pi.lean:192:        rw [cofibrations_piModelCategory, trivialFibrations_pi]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Pi.lean:196:        rw [trivialCofibrations_pi, fibrations_piModelCategory]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/PiConsumer.lean:53:  fibrations_piModelCategory
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/PiConsumer.lean:59:  cofibrations_piModelCategory
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/PiConsumer.lean:65:  weakEquivalences_piModelCategory
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/PiConsumer.lean:113:#check @HomotopicalAlgebra.fibrations_piModelCategory
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/PiConsumer.lean:114:#check @HomotopicalAlgebra.cofibrations_piModelCategory
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/PiConsumer.lean:115:#check @HomotopicalAlgebra.weakEquivalences_piModelCategory
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/PiConsumer.lean:125:#print axioms HomotopicalAlgebra.fibrations_piModelCategory
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/PiConsumer.lean:126:#print axioms HomotopicalAlgebra.cofibrations_piModelCategory
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/PiConsumer.lean:127:#print axioms HomotopicalAlgebra.weakEquivalences_piModelCategory
+
+## Levelwise/intersection APIs
+.lake/packages/mathlib/Mathlib/CategoryTheory/MorphismProperty/Basic.lean:232:lemma inverseImage_inf (F : C ⥤ D) (P P' : MorphismProperty D) :
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:192:  (inverseImage_inf T.forget (fibrations M) (weakEquivalences M)).symm
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Induced.lean:88:    (inverseImage_inf U (fibrations M) (weakEquivalences M)).symm
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Induced.lean:127:    · exact (inverseImage_inf U (fibrations M) (weakEquivalences M)).symm
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:73:    (inverseImage_inf U (fibrations M) (weakEquivalences M)).symm
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Projective/Span.lean:230:    MapFactorizationData ((spanRelative I) ⊓ I.functorCategory WalkingSpan)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Projective/Diagram.lean:202:  have hcompat : (weakEquivalences M).functorCategory D ⊓
+
+## Kan restriction and adjoints
+.lake/packages/mathlib/Mathlib/Topology/Sheaves/Presheaf.lean:277:  Functor.lanAdjunction _ _
+.lake/packages/mathlib/Mathlib/Topology/Sheaves/Stalks.lean:265:  simpa [pullbackPushforwardAdjunction, Functor.lanAdjunction_unit]
+../verify-accessible-lifting/TauCeti/Topology/Sheaves/Presheaf.lean:63:  rw [pullbackPushforwardAdjunction, Functor.lanAdjunction_unit,
+../verify-accessible-lifting/TauCeti/Topology/Sheaves/Stalks/Pullback.lean:104:    (((Opens.map f).op.lanAdjunction A).comp
+../verify-accessible-lifting/TauCeti/Topology/Sheaves/Stalks/Pullback.lean:109:  simp only [ObjectProperty.ι_map, Adjunction.comp_unit_app, Functor.lanAdjunction_unit,
+../verify-accessible-lifting/TauCeti/Topology/Sheaves/Stalks/Pullback.lean:119:  rw [Presheaf.pullbackPushforwardAdjunction, Functor.lanAdjunction_unit]
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/SimplicialObject/Basic.lean:318:  lanAdjunction _ _
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/SimplicialObject/Basic.lean:322:  ranAdjunction _ _
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/SimplicialObject/Basic.lean:326:  rw [lanAdjunction_unit]
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/SimplicialObject/Basic.lean:331:  rw [ranAdjunction_counit]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialObject/Matching.lean:70:  rw [ranAdjunction_counit]
+.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/Pi.lean:83:  let E := piEquivalenceFunctorDiscrete J C
+.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/Pi.lean:84:  let E' := piEquivalenceFunctorDiscrete J D
+.lake/packages/mathlib/Mathlib/CategoryTheory/Discrete/Basic.lean:344:def piEquivalenceFunctorDiscrete (J : Type u₂) (C : Type u₁) [Category.{v₁} C] :
+.lake/packages/mathlib/Mathlib/CategoryTheory/Discrete/Basic.lean:360:/-- `piEquivalenceFunctorDiscrete` is compatible with `evaluation`. -/
+.lake/packages/mathlib/Mathlib/CategoryTheory/Discrete/Basic.lean:362:def piEquivalenceFunctorDiscreteCompEvaluationIso (C : Type*) [Category* C] {J : Type*} (j : J) :
+.lake/packages/mathlib/Mathlib/CategoryTheory/Discrete/Basic.lean:363:    (piEquivalenceFunctorDiscrete J C).functor ⋙ (evaluation _ _).obj ⟨j⟩ ≅ Pi.eval _ j :=
+.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Presheaf.lean:377:  (F.op.lanAdjunction _).homEquiv _ _ ((natTrans.{w} φ).app P)
+.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Shapes/Products.lean:689:def piEquivalenceFunctorDiscreteCompLim [HasProductsOfShape α C] :
+.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Shapes/Products.lean:690:    (piEquivalenceFunctorDiscrete α C).functor ⋙ lim ≅ Pi.functor _ :=
+.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Shapes/Products.lean:694:lemma piEquivalenceFunctorDiscreteCompLim_comp_functorπ [HasProductsOfShape α C] (a : α) :
+.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Shapes/Products.lean:695:    (piEquivalenceFunctorDiscreteCompLim (C := C) α).hom ≫ Pi.functorπ a =
+.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Shapes/Products.lean:697:        (piEquivalenceFunctorDiscreteCompEvaluationIso _ _).hom := by
+.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Shapes/Products.lean:701:lemma piEquivalenceFunctorDiscrete_functor_comp_lim [HasProductsOfShape α C] :
+.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Shapes/Products.lean:702:    (piEquivalenceFunctorDiscrete α C).functor ⋙ lim = Pi.functor _ :=
+.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/Continuous.lean:216:  let adj : H ⊣ (Functor.whiskeringLeft _ _ _).obj F.op := F.op.lanAdjunction _
+.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/Continuous.lean:218:  let adj' : H' ⊣ (Functor.whiskeringLeft _ _ _).obj F.op := F.op.lanAdjunction _
+.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/CoverLifting.lean:319:  (G.op.ranAdjunction A).restrictFullyFaithful
+.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/CoverLifting.lean:326:      (G.op.ranAdjunction A).unit.app F.obj := by
+.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/CoverLifting.lean:327:  apply ((G.op.ranAdjunction A).map_restrictFullyFaithful_unit_app
+.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/CoverLifting.lean:340:      (G.op.ranAdjunction A).counit.app F.obj :=
+.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/CoverLifting.lean:341:  ((G.op.ranAdjunction A).map_restrictFullyFaithful_counit_app
+.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/CoverLifting.lean:351:      (G.op.ranAdjunction A).homEquiv F.obj H.obj f.hom :=
+.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/CoverLifting.lean:353:    (((G.op.ranAdjunction A).restrictFullyFaithful_homEquiv_apply
+.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/CoverLifting.lean:367:  ((G.op.ranAdjunction A).comp (sheafificationAdjunction J A)).leftAdjointUniq
+.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/CoverLifting.lean:377:  let adj₁ := G.op.ranAdjunction A
+.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/Pullback.lean:75:  ((G.op.lanAdjunction A).comp (sheafificationAdjunction K A)).restrictFullyFaithful
+.lake/packages/mathlib/Mathlib/CategoryTheory/Monoidal/Closed/FunctorCategory/Complete.lean:61:    ((incl I).ranAdjunction C)
+.lake/packages/mathlib/Mathlib/CategoryTheory/GuitartExact/KanExtension.lean:264:    ((L.lanAdjunction D).homEquiv _ _).symm
+.lake/packages/mathlib/Mathlib/CategoryTheory/GuitartExact/KanExtension.lean:277:  rw [lanBaseChange_app, isIso_lanAdjunction_homEquiv_symm_iff]
+.lake/packages/mathlib/Mathlib/CategoryTheory/GuitartExact/KanExtension.lean:305:    ((T.ranAdjunction _).homEquiv _ _)
+.lake/packages/mathlib/Mathlib/CategoryTheory/GuitartExact/KanExtension.lean:317:  rw [ranBaseChange_app, isIso_ranAdjunction_homEquiv_iff]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:65:private noncomputable def objectRestriction : (D ⥤ M) ⥤ (∀ _ : D, M) :=
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:67:    (piEquivalenceFunctorDiscrete D M).inverse
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:69:private noncomputable def objectRestrictionRightAdjunction :
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:70:    objectRestriction D M ⊣
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:71:      (piEquivalenceFunctorDiscrete D M).functor ⋙ (Discrete.functor fun d : D => d).ran :=
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:72:  ((Discrete.functor fun d : D => d).ranAdjunction M).comp
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:73:    (piEquivalenceFunctorDiscrete D M).symm.toAdjunction
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:75:private noncomputable def objectRestrictionLeftAdjunction :
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:76:    (piEquivalenceFunctorDiscrete D M).functor ⋙ (Discrete.functor fun d : D => d).lan ⊣
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:77:      objectRestriction D M :=
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:78:  (piEquivalenceFunctorDiscrete D M).toAdjunction.comp
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:79:    ((Discrete.functor fun d : D => d).lanAdjunction M)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:88:private lemma inverseImage_fibrations_objectRestriction :
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:89:    (fibrations (∀ _ : D, M)).inverseImage (objectRestriction D M) =
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:96:private lemma inverseImage_weakEquivalences_objectRestriction :
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:97:    (weakEquivalences (∀ _ : D, M)).inverseImage (objectRestriction D M) =
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:104:private lemma inverseImage_cofibrations_objectRestriction :
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:105:    (cofibrations (∀ _ : D, M)).inverseImage (objectRestriction D M) =
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:112:private lemma inverseImage_trivialFibrations_objectRestriction :
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:113:    (trivialFibrations (∀ _ : D, M)).inverseImage (objectRestriction D M) =
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:119:private lemma inverseImage_trivialCofibrations_objectRestriction :
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:120:    (trivialCofibrations (∀ _ : D, M)).inverseImage (objectRestriction D M) =
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:131:  exact Projective.rlp_evaluationRightAdjoint D M (trivialCofibrations M) d p hp e
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:145:    ((fibrations (∀ _ : D, M)).inverseImage (objectRestriction D M)).llp ≤
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:146:      (weakEquivalences (∀ _ : D, M)).inverseImage (objectRestriction D M) := by
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:147:  rw [inverseImage_fibrations_objectRestriction, inverseImage_weakEquivalences_objectRestriction]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:158:    ((cofibrations (∀ _ : D, M)).inverseImage (objectRestriction D M)).rlp ≤
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:159:      (weakEquivalences (∀ _ : D, M)).inverseImage (objectRestriction D M) := by
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:160:  rw [inverseImage_cofibrations_objectRestriction, inverseImage_weakEquivalences_objectRestriction]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:171:private instance : (objectRestriction D M).IsRightAdjoint :=
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:172:  (objectRestrictionLeftAdjunction D M).isRightAdjoint
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:174:private instance : (objectRestriction D M).IsLeftAdjoint :=
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:175:  (objectRestrictionRightAdjunction D M).isLeftAdjoint
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:178:    ((trivialFibrations (∀ _ : D, M)).inverseImage (objectRestriction D M)).llp
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:179:    ((trivialFibrations (∀ _ : D, M)).inverseImage (objectRestriction D M)) :=
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:183:    (objectRestriction D M)).isWeakFactorizationSystem.hasFactorization
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:186:    ((fibrations (∀ _ : D, M)).inverseImage (objectRestriction D M)).llp
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:187:    ((fibrations (∀ _ : D, M)).inverseImage (objectRestriction D M)) :=
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:191:    (objectRestriction D M)).isWeakFactorizationSystem.hasFactorization
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:194:    ((cofibrations (∀ _ : D, M)).inverseImage (objectRestriction D M))
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:195:    ((cofibrations (∀ _ : D, M)).inverseImage (objectRestriction D M)).rlp :=
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:199:    (objectRestriction D M)).isWeakFactorizationSystem.hasFactorization
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:202:    ((trivialCofibrations (∀ _ : D, M)).inverseImage (objectRestriction D M))
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:203:    ((trivialCofibrations (∀ _ : D, M)).inverseImage (objectRestriction D M)).rlp :=
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:207:    (objectRestriction D M)).isWeakFactorizationSystem.hasFactorization
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:213:  ModelCategory.rightInduced (objectRestriction D M) (projective_acyclicity D M)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:217:      ModelCategory.rightInduced (objectRestriction D M) (projective_acyclicity D M) := (rfl)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:223:  ModelCategory.leftInduced (objectRestriction D M) (injective_acyclicity D M)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:227:      ModelCategory.leftInduced (objectRestriction D M) (injective_acyclicity D M) := (rfl)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:233:  exact ModelCategory.isAccessibleModel_rightInduced (objectRestriction D M)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:240:  exact ModelCategory.isAccessibleModel_leftInduced (objectRestriction D M)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:249:  exact inverseImage_weakEquivalences_objectRestriction D M
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:257:  exact inverseImage_fibrations_objectRestriction D M
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:265:  change ((trivialFibrations (∀ _ : D, M)).inverseImage (objectRestriction D M)).llp = _
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:266:  rw [inverseImage_trivialFibrations_objectRestriction]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:295:  exact inverseImage_weakEquivalences_objectRestriction D M
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:303:  exact inverseImage_cofibrations_objectRestriction D M
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:311:  change ((trivialCofibrations (∀ _ : D, M)).inverseImage (objectRestriction D M)).rlp = _
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:312:  rw [inverseImage_trivialCofibrations_objectRestriction]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Projective/Diagram.lean:89:lemma rlp_evaluationRightAdjoint [HasLimitsOfSize.{w, w} M]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Projective/Diagram.lean:132:    exact rlp_evaluationRightAdjoint D M (ofHoms j) d p hp e
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:19:with `L` (see `Functor.lanAdjunction`).
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:140:noncomputable def lanAdjunction : L.lan ⊣ (whiskeringLeft C D H).obj L :=
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:155:instance : (L.lan (H := H)).IsLeftAdjoint := (L.lanAdjunction H).isLeftAdjoint
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:159:lemma lanAdjunction_unit : (L.lanAdjunction H).unit = L.lanUnit := by
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:161:  dsimp [lanAdjunction, homEquivOfIsLeftKanExtension]
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:164:lemma lanAdjunction_counit_app (G : D ⥤ H) :
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:165:    (L.lanAdjunction H).counit.app G =
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:170:lemma lanUnit_app_whiskerLeft_lanAdjunction_counit_app (G : D ⥤ H) :
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:171:    L.lanUnit.app (L ⋙ G) ≫ whiskerLeft L ((L.lanAdjunction H).counit.app G) = 𝟙 (L ⋙ G) := by
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:172:  simp [lanAdjunction_counit_app]
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:175:lemma lanUnit_app_app_lanAdjunction_counit_app_app (G : D ⥤ H) (X : C) :
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:176:    (L.lanUnit.app (L ⋙ G)).app X ≫ ((L.lanAdjunction H).counit.app G).app (L.obj X) = 𝟙 _ :=
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:177:  congr_app (L.lanUnit_app_whiskerLeft_lanAdjunction_counit_app G) X
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:179:lemma isIso_lanAdjunction_counit_app_iff (G : D ⥤ H) :
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:180:    IsIso ((L.lanAdjunction H).counit.app G) ↔ G.IsLeftKanExtension (𝟙 (L ⋙ G)) :=
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:183:lemma isIso_lanAdjunction_homEquiv_symm_iff {F : C ⥤ H} {G : D ⥤ H} (α : F ⟶ L ⋙ G) :
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:184:    IsIso (((L.lanAdjunction H).homEquiv _ _).symm α) ↔ G.IsLeftKanExtension α :=
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:185:  (isLeftKanExtension_iff_isIso ((((L.lanAdjunction H).homEquiv _ _).symm α))
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:186:    (L.lanUnit.app F) α (by simp [lanAdjunction])).symm
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:266:    IsIso ((L.lanAdjunction H).unit.app F) := by
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:267:  rw [lanAdjunction_unit]
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:271:    IsIso (L.lanAdjunction H).unit := by
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:332:noncomputable def ranAdjunction : (whiskeringLeft C D H).obj L ⊣ L.ran :=
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:348:instance : (L.ran (H := H)).IsRightAdjoint := (L.ranAdjunction H).isRightAdjoint
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:352:lemma ranAdjunction_counit : (L.ranAdjunction H).counit = L.ranCounit := by
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:354:  dsimp [ranAdjunction, homEquivOfIsRightKanExtension]
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:357:lemma ranAdjunction_unit_app (G : D ⥤ H) :
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:358:    (L.ranAdjunction H).unit.app G =
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:363:lemma ranCounit_app_whiskerLeft_ranAdjunction_unit_app (G : D ⥤ H) :
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:364:    whiskerLeft L ((L.ranAdjunction H).unit.app G) ≫ L.ranCounit.app (L ⋙ G) = 𝟙 (L ⋙ G) := by
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:365:  simp [ranAdjunction_unit_app]
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:368:lemma ranCounit_app_app_ranAdjunction_unit_app_app (G : D ⥤ H) (X : C) :
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:369:    ((L.ranAdjunction H).unit.app G).app (L.obj X) ≫ (L.ranCounit.app (L ⋙ G)).app X = 𝟙 _ :=
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:370:  congr_app (L.ranCounit_app_whiskerLeft_ranAdjunction_unit_app G) X
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:372:lemma isIso_ranAdjunction_unit_app_iff (G : D ⥤ H) :
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:373:    IsIso ((L.ranAdjunction H).unit.app G) ↔ G.IsRightKanExtension (𝟙 (L ⋙ G)) :=
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:376:lemma isIso_ranAdjunction_homEquiv_iff {F : C ⥤ H} {G : D ⥤ H} (α : L ⋙ G ⟶ F) :
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:377:    IsIso (((L.ranAdjunction H).homEquiv _ _) α) ↔ G.IsRightKanExtension α :=
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:378:  (isRightKanExtension_iff_isIso ((((L.ranAdjunction H).homEquiv _ _) α))
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:379:    (L.ranCounit.app F) α (by simp [ranAdjunction])).symm
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:417:    IsIso ((L.ranAdjunction H).counit.app F) := by
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:418:  rw [ranAdjunction_counit]
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean:422:    IsIso (L.ranAdjunction H).counit := by
+../verify-accessible-lifting/TauCeti/AlgebraicGeometry/Cohomology/Pairing.lean:91:      ((piEquivalenceFunctorDiscrete J X.Modules).fullyFaithfulFunctor.homEquiv
+../verify-accessible-lifting/TauCeti/AlgebraicGeometry/Cohomology/Pairing.lean:104:      (biproduct.isColimit F).piEquivalenceFunctorDiscrete_homEquiv_apply φ j
+../verify-accessible-lifting/TauCeti/Algebra/Category/GradedVectorSpace/Basic.lean:177:    let _ : Epi ((piEquivalenceFunctorDiscrete ℤ (ModuleCat.{u} k)).functor.map e) :=
+../verify-accessible-lifting/TauCeti/Algebra/Category/GradedVectorSpace/Basic.lean:181:      -- transformation corresponding to `e` under `piEquivalenceFunctorDiscrete`.
+../verify-accessible-lifting/TauCeti/Algebra/Category/GradedVectorSpace/Basic.lean:182:      change Epi (((piEquivalenceFunctorDiscrete ℤ (ModuleCat.{u} k)).functor.map e).app ⟨0⟩)
+../verify-accessible-lifting/TauCeti/Algebra/Category/ModuleCat/Presheaf/ExtensionByZero.lean:157:  Functor.pi' (summandFunctor φ V) ⋙ (piEquivalenceFunctorDiscrete _ _).functor
+../verify-accessible-lifting/TauCeti/Algebra/Category/ModuleCat/Presheaf/ExtensionByZero.lean:165:        Functor.isoWhiskerLeft _ (piEquivalenceFunctorDiscreteCompEvaluationIso _ h.as) ≪≫
+../verify-accessible-lifting/TauCeti/Algebra/Category/ModuleCat/Presheaf/ExtensionByZero.lean:381:    (piEquivalenceFunctorDiscreteCompColim _).symm ≪≫ (Functor.associator _ _ _).symm
+../verify-accessible-lifting/TauCeti/AlgebraicGeometry/Modules/Clopen.lean:101:      ((piEquivalenceFunctorDiscrete J X.Modules).fullyFaithfulFunctor.homEquiv
+../verify-accessible-lifting/TauCeti/AlgebraicGeometry/Modules/Clopen.lean:115:  have hcomponent := hc.piEquivalenceFunctorDiscrete_homEquiv_apply
+../verify-accessible-lifting/TauCeti/CategoryTheory/Presentable/FunctorCategory.lean:469:characterization under `piEquivalenceFunctorDiscrete`. -/
+../verify-accessible-lifting/TauCeti/CategoryTheory/Presentable/FunctorCategory.lean:474:    IsCardinalPresentable ((piEquivalenceFunctorDiscrete I K).functor.obj X) κ ↔
+../verify-accessible-lifting/TauCeti/CategoryTheory/Functor/KanExtension/Adjunction.lean:147:  preservesFiniteLimits_of_natIso ((adj.whiskerLeft H).leftAdjointUniq (L.lanAdjunction H))
+../verify-accessible-lifting/TauCeti/CategoryTheory/GradedObject.lean:157:  ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence (piEquivalenceFunctorDiscrete β C).functor⟩
+../verify-accessible-lifting/TauCeti/CategoryTheory/GradedObject.lean:162:  Adjunction.hasColimitsOfShape_of_equivalence (piEquivalenceFunctorDiscrete β C).functor
+../verify-accessible-lifting/TauCeti/CategoryTheory/GradedObject.lean:174:  preservesFiniteLimits_of_natIso (piEquivalenceFunctorDiscreteCompEvaluationIso C b)
+../verify-accessible-lifting/TauCeti/CategoryTheory/GradedObject.lean:179:  preservesFiniteColimits_of_natIso (piEquivalenceFunctorDiscreteCompEvaluationIso C b)
+../verify-accessible-lifting/TauCeti/CategoryTheory/GradedObject.lean:184:  abelianOfEquivalence (piEquivalenceFunctorDiscrete β C).functor
+../verify-accessible-lifting/TauCeti/CategoryTheory/GradedObject.lean:192:  change (piEquivalenceFunctorDiscrete β C).functor ⋙ colim ⊣ _
+../verify-accessible-lifting/TauCeti/CategoryTheory/GradedObject.lean:193:  exact ((piEquivalenceFunctorDiscrete β C).toAdjunction.comp colimConstAdj).ofNatIsoRight
+../verify-accessible-lifting/TauCeti/CategoryTheory/GradedObject.lean:200:    (piEquivalenceFunctorDiscrete β C).functor ⋙ colim ≅ GradedObject.total β C :=
+../verify-accessible-lifting/TauCeti/CategoryTheory/Discrete/Basic.lean:34:* `CategoryTheory.piEquivalenceFunctorDiscrete_homEquiv_symm_apply`: the inverse of
+../verify-accessible-lifting/TauCeti/CategoryTheory/Discrete/Basic.lean:36:* `CategoryTheory.Limits.IsLimit.piEquivalenceFunctorDiscrete_homEquiv_apply`: the limit
+../verify-accessible-lifting/TauCeti/CategoryTheory/Discrete/Basic.lean:38:* `CategoryTheory.Limits.IsColimit.piEquivalenceFunctorDiscrete_homEquiv_apply`: the colimit
+../verify-accessible-lifting/TauCeti/CategoryTheory/Discrete/Basic.lean:52:lemma piEquivalenceFunctorDiscrete_homEquiv_symm_apply {J C : Type*} [Category* C]
+../verify-accessible-lifting/TauCeti/CategoryTheory/Discrete/Basic.lean:54:    (η : (piEquivalenceFunctorDiscrete J C).functor.obj F ⟶
+../verify-accessible-lifting/TauCeti/CategoryTheory/Discrete/Basic.lean:55:      (piEquivalenceFunctorDiscrete J C).functor.obj G) (j : J) :
+../verify-accessible-lifting/TauCeti/CategoryTheory/Discrete/Basic.lean:56:    (piEquivalenceFunctorDiscrete J C).fullyFaithfulFunctor.homEquiv.symm η j = η.app ⟨j⟩ := by
+../verify-accessible-lifting/TauCeti/CategoryTheory/Discrete/Basic.lean:60:    ((piEquivalenceFunctorDiscrete J C).fullyFaithfulFunctor.homEquiv.apply_symm_apply η) ⟨j⟩
+../verify-accessible-lifting/TauCeti/CategoryTheory/Discrete/Basic.lean:63:lemma Limits.IsLimit.piEquivalenceFunctorDiscrete_homEquiv_apply {J C : Type*} [Category* C]
+../verify-accessible-lifting/TauCeti/CategoryTheory/Discrete/Basic.lean:66:    (hc.homEquiv.trans ((piEquivalenceFunctorDiscrete J C).fullyFaithfulFunctor.homEquiv
+../verify-accessible-lifting/TauCeti/CategoryTheory/Discrete/Basic.lean:68:  exact (piEquivalenceFunctorDiscrete_homEquiv_symm_apply (F := fun _ ↦ X) (G := F)
+../verify-accessible-lifting/TauCeti/CategoryTheory/Discrete/Basic.lean:73:lemma Limits.IsColimit.piEquivalenceFunctorDiscrete_homEquiv_apply {J C : Type*} [Category* C]
+../verify-accessible-lifting/TauCeti/CategoryTheory/Discrete/Basic.lean:76:    (hc.homEquiv.trans ((piEquivalenceFunctorDiscrete J C).fullyFaithfulFunctor.homEquiv
+
+## Colimit/product closure and lifting transfer
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Instances.lean:109:lemma fibrations_llp :
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Instances.lean:113:lemma trivialCofibrations_rlp :
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Instances.lean:118:  rw [← fibrations_llp]
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Instances.lean:122:  rw [← trivialCofibrations_rlp]
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Instances.lean:126:  rw [← fibrations_llp]
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Instances.lean:130:  rw [← trivialCofibrations_rlp]
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Instances.lean:137:  rw [← fibrations_llp]
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Instances.lean:142:  rw [← trivialCofibrations_rlp]
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Instances.lean:155:lemma cofibrations_rlp :
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Instances.lean:164:  rw [← cofibrations_rlp]
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Instances.lean:172:  rw [← cofibrations_rlp]
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Instances.lean:184:  rw [← cofibrations_rlp]
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Instances.lean:318:  rw [fibrations_llp] at this
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Instances.lean:324:  rw [cofibrations_rlp] at this
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Basic.lean:103:    rw [← cofibrations_rlp]
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Transport.lean:64:      rw [← e.functor.hasLiftingProperty_iff_of_isEquivalence]
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/ModelCategory/Transport.lean:67:      rw [← e.functor.hasLiftingProperty_iff_of_isEquivalence]
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/PushoutProduct.lean:82:  rw [← internalHomAdjunction₂.hasLiftingProperty_iff sq₁₂]
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/PushoutProduct.lean:90:  rw [internalHomAdjunction₂.hasLiftingProperty_iff _ sq₁₃']
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/PushoutProduct.lean:94:  rw [← internalHomAdjunction₂.hasLiftingProperty_iff
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/PushoutProduct.lean:104:  rw [internalHomAdjunction₂.hasLiftingProperty_iff _ sq₁₃]
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean:79:  rw [← internalHomAdjunction₂.hasLiftingProperty_iff sq₁₂]
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean:87:  rw [internalHomAdjunction₂.hasLiftingProperty_iff _ sq₁₃']
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean:91:  rw [← internalHomAdjunction₂.hasLiftingProperty_iff
+.lake/packages/mathlib/Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean:101:  rw [internalHomAdjunction₂.hasLiftingProperty_iff _ sq₁₃]
+.lake/packages/mathlib/Mathlib/CategoryTheory/MorphismProperty/Limits.lean:678:protected lemma colimMap [W.IsStableUnderColimitsOfShape J] {X Y : J ⥤ C}
+.lake/packages/mathlib/Mathlib/CategoryTheory/MorphismProperty/LiftingProperty.lean:182:lemma Functor.hasLiftingProperty_iff_of_isEquivalence
+.lake/packages/mathlib/Mathlib/CategoryTheory/MorphismProperty/LiftingProperty.lean:189:  simp only [dsimp% G.asEquivalence.toAdjunction.hasLiftingProperty_iff,
+.lake/packages/mathlib/Mathlib/CategoryTheory/MorphismProperty/LiftingProperty.lean:196:  rw [G.asEquivalence.toAdjunction.hasLiftingProperty_iff]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Accessible.lean:111:    rw [← cofibrations_rlp C, hgen.cofibrations_eq, rlp_llp_rlp]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Accessible.lean:122:    rw [← trivialCofibrations_rlp C, hgen.trivialCofibrations_eq, rlp_llp_rlp]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:255:  apply (forgetCoalgebraAdj χ).hasLiftingProperty_iff hi q |>.2
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:264:  apply (P.adj.hasLiftingProperty_iff j (T.forget.map q)).1
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:266:    rw [trivialCofibrations_rlp M]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:289:  apply (freeAdj χ).hasLiftingProperty_iff j hq |>.1
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:298:  apply (T.adj.hasLiftingProperty_iff (P.forget.map j) p).2
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:300:    rw [cofibrations_rlp M]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/QuillenFibrant.lean:80:        apply (adj.hasLiftingProperty_iff i p).2
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Cat/Generators.lean:67:      (fibrations_llp Cat.{v, v}).symm
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Smith.lean:90:  rw [CategoryTheory.Arrow.hasLiftingProperty_iff]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Smith.lean:94:  obtain ⟨l⟩ := (CategoryTheory.Arrow.hasLiftingProperty_iff j p).1 hjp b
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:130:  rw [← trivialCofibrations_rlp M] at hp ⊢
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:151:    apply ((evaluationAdjunctionLeft M d).hasLiftingProperty_iff f p).2
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:154:    rwa [← fibrations_llp M]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:164:    apply ((evaluationAdjunctionRight M d).hasLiftingProperty_iff i f).1
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:167:    rwa [← cofibrations_rlp M]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:274:  rw [← fibrations_llp (D ⥤ M), fibrations_accessibleProjectiveModelCategory]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:333:  rw [← cofibrations_rlp (D ⥤ M), cofibrations_accessibleInjectiveModelCategory]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleClasses.lean:338:  rw [← trivialCofibrations_rlp C, h.isCofibrantlyGenerated.trivialCofibrations_eq, rlp_llp_rlp]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleClasses.lean:343:  rw [← cofibrations_rlp C, h.isCofibrantlyGenerated.cofibrations_eq, rlp_llp_rlp]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/ModelStructureUniqueness.lean:124:      exact (cofibrations_rlp C).symm
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/ModelStructureUniqueness.lean:128:      exact cofibrations_rlp C
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/ModelStructureUniqueness.lean:342:      exact (trivialCofibrations_rlp C).symm
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/ModelStructureUniqueness.lean:346:      exact trivialCofibrations_rlp C
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Recognition.lean:148:  ⟨M, rfl, rfl, rfl, (fibrations_llp C).symm, (cofibrations_rlp C).symm.trans (rlp_llp_rlp I)⟩
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/InducedGenerators.lean:54:    rw [← cofibrations_rlp M, h.cofibrations_eq, rlp_llp_rlp]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/InducedGenerators.lean:62:    rw [← trivialCofibrations_rlp M, h.trivialCofibrations_eq, rlp_llp_rlp]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:130:    rw [← hW, ← hF, fibrations_llp]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:160:    rw [← hW, ← hC, cofibrations_rlp]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:205:  simpa only [inverseImage_id, fibrations_llp] using
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:222:  simpa only [inverseImage_id, cofibrations_rlp] using
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Projective/WellOrder/Latching.lean:114:lemma colimMap_restriction_id (X : J ⥤ C) (t : J) [HasColimit (restriction X t)] :
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Projective/WellOrder/Latching.lean:120:lemma colimMap_restriction_comp {X Y Z : J ⥤ C} (φ : X ⟶ Y) (ψ : Y ⟶ Z) (t : J)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Projective/WellOrder/Reindex.lean:118:lemma colimMap_mem_of_relative [WellFoundedLT K]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Projective/WellOrder/Reindex.lean:129:  rw [colimMap_eq, (colimConstAdj (J := K) (C := C)).hasLiftingProperty_iff]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Projective/WellOrder/Lifting.lean:30:lemma colimMap_comp_of_hasColimit {K : Type*} [Category* K]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Projective/Diagram.lean:105:    rw [← cofibrations_rlp M, hgen.cofibrations_eq, rlp_llp_rlp]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/Projective/Diagram.lean:115:    rw [← trivialCofibrations_rlp M, hgen.trivialCofibrations_eq, rlp_llp_rlp]
+.lake/packages/mathlib/Mathlib/CategoryTheory/LiftingProperties/Adjunction.lean:92:theorem hasLiftingProperty_iff (adj : G ⊣ F) {A B : C} {X Y : D} (i : A ⟶ B) (p : X ⟶ Y) :
+.lake/packages/mathlib/Mathlib/CategoryTheory/LiftingProperties/PushoutProduct.lean:41:lemma hasLiftingProperty_iff [HasPushouts C] [HasPullbacks C]
+.lake/packages/mathlib/Mathlib/CategoryTheory/LiftingProperties/PushoutProduct.lean:44:  ParametrizedAdjunction.hasLiftingProperty_iff MonoidalClosed.internalHomAdjunction₂
+.lake/packages/mathlib/Mathlib/CategoryTheory/LiftingProperties/PushoutProduct.lean:48:lemma hasLiftingProperty_iff' [HasPushouts C] [HasPullbacks C]
+.lake/packages/mathlib/Mathlib/CategoryTheory/LiftingProperties/PushoutProduct.lean:51:  rw [← hasLiftingProperty_iff]
+.lake/packages/mathlib/Mathlib/CategoryTheory/LiftingProperties/PushoutProduct.lean:59:  ParametrizedAdjunction.hasLiftingProperty_iff MonoidalClosed.internalHomAdjunction₂
+.lake/packages/mathlib/Mathlib/CategoryTheory/LiftingProperties/PushoutProduct.lean:81:  exact Adjunction.hasLiftingProperty_iff (ihom.adjunction B) g h
+.lake/packages/mathlib/Mathlib/CategoryTheory/LiftingProperties/Basic.lean:140:lemma hasLiftingProperty_iff {A B X Y : C} (i : A ⟶ B) (p : X ⟶ Y) :
+.lake/packages/mathlib/Mathlib/CategoryTheory/LiftingProperties/ParametrizedAdjunction.lean:17:to `sq₁₃.π`: this is the lemma `ParametrizedAdjunction.hasLiftingProperty_iff`.
+.lake/packages/mathlib/Mathlib/CategoryTheory/LiftingProperties/ParametrizedAdjunction.lean:158:lemma hasLiftingProperty_iff :
+.lake/packages/mathlib/Mathlib/CategoryTheory/LiftingProperties/ParametrizedAdjunction.lean:160:  simp only [Arrow.hasLiftingProperty_iff]
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/EpiMono.lean:234:    rw [adj.hasLiftingProperty_iff]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/Spectra/LevelFactorization.lean:393:  rw [(freeEvaluationAdjunction n).hasLiftingProperty_iff]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/Spectra/LevelFactorization.lean:404:  rw [(freeEvaluationAdjunction n).hasLiftingProperty_iff]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/Spectra/PullbackHom.lean:48:Joël Riou and Jack McKoen and `ParametrizedAdjunction.hasLiftingProperty_iff` by Joël Riou.
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/Spectra/PullbackHom.lean:292:  exact (levelSmashCotensorAdjunction₂.hasLiftingProperty_iff Q.flip P).2
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/Spectra/PullbackHom.lean:305:  exact (levelSmashCotensorAdjunction₂.hasLiftingProperty_iff Q.flip P).2
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/Spectra/PullbackHom.lean:318:  exact (levelSmashCotensorAdjunction₂.hasLiftingProperty_iff Q.flip P).2
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/Spectra/PullbackHom.lean:416:  rw [← simplicialTensorMappingSpaceAdjunction₂.hasLiftingProperty_iff Q.flip P]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/Spectra/PullbackHom.lean:428:  rw [← simplicialTensorMappingSpaceAdjunction₂.hasLiftingProperty_iff Q.flip P]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/Spectra/PullbackHom.lean:441:  rw [← simplicialTensorMappingSpaceAdjunction₂.hasLiftingProperty_iff Q.flip P]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/InternalHom/Basic.lean:538:  exact (internalHomAdjunction₂.hasLiftingProperty_iff t sq).mp (h t)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/Coslice.lean:639:    (opEquivalence.toAdjunction.hasLiftingProperty_iff i _).symm
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/Coslice.lean:669:    opFunctor.hasLiftingProperty_iff_of_isEquivalence] at hu
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/TrivialFibration.lean:452:  (opEquivalence.toAdjunction.hasLiftingProperty_iff ∂Δ[n].ι p).symm.trans
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/AnodyneExtensions/LeftRight/PushoutProduct.lean:126:  rw [← internalHomAdjunction₂.hasLiftingProperty_iff sq₁₂,
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/AnodyneExtensions/LeftRight/PushoutProduct.lean:129:  rw [internalHomAdjunction₂.hasLiftingProperty_iff _ sq₁₃']
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/AnodyneExtensions/LeftRight/PushoutProduct.lean:133:  rw [← internalHomAdjunction₂.hasLiftingProperty_iff
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/AnodyneExtensions/LeftRight/PushoutProduct.lean:165:  rw [internalHomAdjunction₂.hasLiftingProperty_iff _ sq₁₃]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/AnodyneExtensions/LeftRight/PushoutProduct.lean:177:  rw [internalHomAdjunction₂.hasLiftingProperty_iff _ sq₁₃]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/AnodyneExtensions/LeftRight/PushoutProduct.lean:206:  rw [← internalHomAdjunction₂.hasLiftingProperty_iff Q P]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/AnodyneExtensions/LeftRight/PushoutProduct.lean:216:  rw [← internalHomAdjunction₂.hasLiftingProperty_iff Q P]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/AnodyneExtensions/LeftRight/Basic.lean:320:    exact (opFunctor.hasLiftingProperty_iff_of_isEquivalence i p).1 (hi.hasLiftingProperty _)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/AnodyneExtensions/LeftRight/Basic.lean:324:    exact (opEquivalence.toAdjunction.hasLiftingProperty_iff i p).2 (hi.hasLiftingProperty _)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/AnodyneExtensions/WeakHomotopyEquivalence.lean:60:  rw [← internalHomAdjunction₂.hasLiftingProperty_iff sq₁₂]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner.lean:109:  rw [← internalHomAdjunction₂.hasLiftingProperty_iff sq₁₂]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/Horn.lean:361:  (opEquivalence.toAdjunction.hasLiftingProperty_iff Λ[n, i].ι p).symm.trans
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/Marked/Cofibrations.lean:87:  refine (hasLiftingProperty_iff_of_hom_eq_id _ (flatToSharp_app_hom _) p).trans ?_
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/Marked/Cofibrations.lean:118:    exact (flatForgetAdj.hasLiftingProperty_iff _ _).1 (hp _ (.boundary n))
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/Marked/Cofibrations.lean:122:      exact (flatForgetAdj.hasLiftingProperty_iff _ _).2
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/Marked/Cofibrations.lean:150:  refine (forgetSharpAdj.hasLiftingProperty_iff i p).2 (hi _ ?_)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/Marked/Anodyne.lean:62:* `TauCeti.MarkedSSet.hasLiftingProperty_iff_of_hom_eq_id`: lifting against a morphism `A ⟶ A♯`
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/Marked/Anodyne.lean:166:  rw [flatForgetAdj.hasLiftingProperty_iff]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/Marked/Anodyne.lean:169:  exact (flatForgetAdj.hasLiftingProperty_iff _ _).1 (hp _ (.innerHorn i h0 hn))
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/Marked/Anodyne.lean:180:lemma hasLiftingProperty_iff_of_hom_eq_id {A : MarkedSSet.{u}} (i : A ⟶ sharp.obj A.toSSet)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/Marked/Anodyne.lean:208:  rw [← forgetSharpAdj.hasLiftingProperty_iff]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/Marked/Anodyne.lean:256:  exact (flatForgetAdj.hasLiftingProperty_iff _ p).1
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/Marked/Anodyne.lean:278:  have h := (hasLiftingProperty_iff_of_hom_eq_id (flatToSharp.app K) (flatToSharp_app_hom K)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/SimplicialSet/Marked/Anodyne.lean:290:  have key := (hasLiftingProperty_iff_of_hom_eq_id spineMarkedToSharp spineMarkedToSharp_hom
+../verify-accessible-lifting/TauCeti/CategoryTheory/Presentable/TypeSurjections.lean:78:    obtain ⟨d⟩ := (Arrow.hasLiftingProperty_iff _ _).1 hf sq
+../verify-accessible-lifting/TauCeti/CategoryTheory/Presentable/TypeSurjections.lean:83:    rw [Arrow.hasLiftingProperty_iff]
+../verify-accessible-lifting/TauCeti/CategoryTheory/Presentable/TypeSurjections.lean:147:  rw [Arrow.hasLiftingProperty_iff]
+../verify-accessible-lifting/TauCeti/CategoryTheory/Presentable/TypeSurjections.lean:152:  obtain ⟨d⟩ := (Arrow.hasLiftingProperty_iff _ _).1 (hf j i hi) sqj
+../verify-accessible-lifting/TauCeti/CategoryTheory/MorphismProperty/CoproductSaturation.lean:35:lemma colimMap_mem_of_isIso_of_ne (K : MorphismProperty C) [K.IsStableUnderCobaseChange]
+../verify-accessible-lifting/TauCeti/CategoryTheory/MorphismProperty/Realization.lean:223:  rw [Arrow.hasLiftingProperty_iff]
+../verify-accessible-lifting/TauCeti/CategoryTheory/MorphismProperty/Lifted.lean:45:    exact (adj.hasLiftingProperty_iff f p).2 (hf _ (T.map_mem_map G p hp))
+../verify-accessible-lifting/TauCeti/CategoryTheory/MorphismProperty/Lifted.lean:50:      ((adj.hasLiftingProperty_iff f p').1 (hf _ hp'))
+../verify-accessible-lifting/TauCeti/CategoryTheory/MorphismProperty/LiftingProperty.lean:157:    exact (adj.hasLiftingProperty_iff i p).1 (hp _ ⟨hi⟩)
+../verify-accessible-lifting/TauCeti/CategoryTheory/MorphismProperty/LiftingProperty.lean:159:    exact (adj.hasLiftingProperty_iff _ p).2 (hp _ hi)
+../verify-accessible-lifting/TauCeti/CategoryTheory/MorphismProperty/LiftingProperty.lean:172:  exact (adj.hasLiftingProperty_iff _ p).2 (hi _ (h _ hp))
+../verify-accessible-lifting/TauCeti/CategoryTheory/MorphismProperty/FilteredLifting.lean:173:  obtain ⟨l⟩ := (Arrow.hasLiftingProperty_iff _ _).1 (hf _ s.generator_mem)
+../verify-accessible-lifting/TauCeti/CategoryTheory/MorphismProperty/FilteredLifting.lean:261:  rw [Arrow.hasLiftingProperty_iff]
+../verify-accessible-lifting/TauCeti/CategoryTheory/Adhesive/PullbackHom.lean:44:  rw [← internalHomAdjunction₂.hasLiftingProperty_iff Q]
+../verify-accessible-lifting/TauCeti/CategoryTheory/Comma/Over/LiftingProperty.lean:63:    have := (adj.hasLiftingProperty_iff j' p).1 (hI j _ _ _ _ _ hj
+../verify-accessible-lifting/TauCeti/CategoryTheory/Comma/Over/LiftingProperty.lean:68:  refine (adj.hasLiftingProperty_iff i₀ p).2 ⟨fun {a b} sq' ↦ ?_⟩
+../verify-accessible-lifting/TauCeti/CategoryTheory/Monoidal/Mod/Free/Lifting.lean:39:    exact ((freeModAdjunction G).hasLiftingProperty_iff i f).mp (h f hp)
+../verify-accessible-lifting/TauCeti/CategoryTheory/LiftingProperties/PushoutProduct.lean:71:    exact (adj₂.hasLiftingProperty_iff sq₁₂ sq₁₃).1 (h sq₁₂)
+../verify-accessible-lifting/TauCeti/CategoryTheory/LiftingProperties/PushoutProduct.lean:74:    exact (adj₂.hasLiftingProperty_iff sq₁₂ sq₁₃).2 (h sq₁₃)
+../verify-accessible-lifting/TauCeti/CategoryTheory/LiftingProperties/PushoutProduct.lean:196:  apply (adj₂.hasLiftingProperty_iff sq₁₂'.flip sq₂₃).1
+../verify-accessible-lifting/TauCeti/CategoryTheory/LiftingProperties/ParametrizedAdjunction.lean:62:  refine (adj₂.hasLiftingProperty_iff sq sq₁₃).2 (hf₂ _ fun A B i hi ↦ ?_)
+../verify-accessible-lifting/TauCeti/CategoryTheory/LiftingProperties/ParametrizedAdjunction.lean:63:  exact (adj₂.hasLiftingProperty_iff (.ofHasPushout F f₁ i) sq₁₃).1 (h i _ hi p hp)
+../verify-accessible-lifting/TauCeti/Algebra/Homology/DG/Twisted/DirectLimit/Comparison.lean:616:theorem colimMap_indexAbutmentFiltrationNatTrans_comp_colimMap_indexAbutmentFiltrationι
+../verify-accessible-lifting/TauCeti/Algebra/Homology/DG/Twisted/DirectLimit/Hom.lean:459:theorem colimMap_homologyMap_toComap_comp_colimitPreComap (hM : IsDGRightModule h ℳ dM)
+../verify-accessible-lifting/TauCeti/Algebra/Homology/DG/Twisted/DirectLimit/Naturality.lean:230:theorem colimMap_homologyι_comp_colimMap_homologyMap (n : ℤ) :
+../verify-accessible-lifting/TauCeti/Algebra/Homology/DG/Twisted/DirectLimit/Naturality.lean:237:theorem colimMap_homologyMap_comp_colimMap_homologyπ (n : ℤ) :
+../verify-accessible-lifting/TauCeti/Algebra/Homology/DG/Twisted/DirectLimit/Naturality.lean:244:theorem colimMap_homologyδ_comp_colimMap_homologyMap (n m : ℤ) (hnm : n + 1 = m) :
+../verify-accessible-lifting/TauCeti/Algebra/Homology/DG/Twisted/SpectralSequence/Convergence.lean:547:theorem colimMap_indexAbutmentFiltrationMap_comp_colimMap_indexAbutmentFiltrationι (q n : ℤ) :
+
+## Accessible induction and presentability
+../verify-accessible-lifting/TauCeti/CategoryTheory/Inserter/Limits.lean:36:    have := preservesLimitsOfShape_of_equiv (opOpEquivalence J).symm (Inserter.proj F G ⋙ F)
+../verify-accessible-lifting/TauCeti/CategoryTheory/Inserter/Limits.lean:37:    have := preservesLimitsOfShape_of_equiv (opOpEquivalence J).symm (Inserter.proj F G ⋙ G)
+.lake/packages/mathlib/Mathlib/Topology/Category/LightProfinite/Extend.lean:91:    inferInstanceAs ((opOpEquivalence ℕ).inverse ⋙ (functor c).op).Final
+.lake/packages/mathlib/Mathlib/Topology/Category/LightProfinite/Extend.lean:149:    ((opOpEquivalence ℕ).functor ⋙ functorOp c) := rfl
+.lake/packages/mathlib/Mathlib/Topology/Category/LightProfinite/Extend.lean:159:  (Functor.final_comp (opOpEquivalence ℕ).functor (functorOp c)).isColimitWhiskerEquiv _ _ hc'
+../verify-accessible-lifting/TauCeti/CategoryTheory/Preadditive/ModCat/Opposite.lean:31:  (opOpEquivalence Cᵒᵖ).symm.additiveCongrLeft
+../verify-accessible-lifting/TauCeti/CategoryTheory/Preadditive/Opposite.lean:18:`CategoryTheory.opOpEquivalence` are additive as well, using
+../verify-accessible-lifting/TauCeti/CategoryTheory/Preadditive/Opposite.lean:19:`CategoryTheory.opOpEquivalence_functor` and `CategoryTheory.Equivalence.inverse_additive`.
+../verify-accessible-lifting/TauCeti/CategoryTheory/Preadditive/Opposite.lean:48:instance opOpEquivalence_functor_additive : (opOpEquivalence C).functor.Additive := by
+../verify-accessible-lifting/TauCeti/CategoryTheory/Preadditive/Opposite.lean:49:  rw [opOpEquivalence_functor]
+../verify-accessible-lifting/TauCeti/CategoryTheory/Preadditive/Opposite.lean:53:instance opOpEquivalence_symm_functor_additive : (opOpEquivalence C).symm.functor.Additive :=
+../verify-accessible-lifting/TauCeti/CategoryTheory/Preadditive/Opposite.lean:54:  Equivalence.inverse_additive (opOpEquivalence C)
+../verify-accessible-lifting/TauCeti/CategoryTheory/Localization/HomotopyColimitsOpposite.lean:95:    (opOpEquivalence C)
+../verify-accessible-lifting/TauCeti/CategoryTheory/MorphismProperty/LeftLiftedWeakFactorization.lean:988:theorem isAccessibleWFS_leftLifted [IsLocallyPresentable.{w} K]
+../verify-accessible-lifting/TauCeti/CategoryTheory/MorphismProperty/RightLiftedWeakFactorization.lean:933:theorem isAccessibleWFS_rightLifted [IsLocallyPresentable.{w} K]
+../verify-accessible-lifting/TauCeti/CategoryTheory/Exact/Duality.lean:14:`TauCeti.ExactStructure.transport_opOpEquivalence` identifies the double opposite with the
+../verify-accessible-lifting/TauCeti/CategoryTheory/Exact/Duality.lean:15:original exact structure along Mathlib's `CategoryTheory.opOpEquivalence`.
+../verify-accessible-lifting/TauCeti/CategoryTheory/Exact/Duality.lean:16:`TauCeti.ExactStructure.transport_opOpEquivalence_symm` gives the inverse comparison.
+../verify-accessible-lifting/TauCeti/CategoryTheory/Exact/Duality.lean:36:theorem transport_opOpEquivalence (E : ExactStructure C) :
+../verify-accessible-lifting/TauCeti/CategoryTheory/Exact/Duality.lean:37:    E.op.op.transport (opOpEquivalence C) = E := by
+../verify-accessible-lifting/TauCeti/CategoryTheory/Exact/Duality.lean:47:theorem transport_opOpEquivalence_symm (E : ExactStructure C) :
+../verify-accessible-lifting/TauCeti/CategoryTheory/Exact/Duality.lean:48:    E.transport (opOpEquivalence C).symm = E.op.op := by
+../verify-accessible-lifting/TauCeti/CategoryTheory/Exact/Duality.lean:49:  have h := E.op.op.transport_symm (opOpEquivalence C)
+../verify-accessible-lifting/TauCeti/CategoryTheory/Exact/Duality.lean:50:  rwa [transport_opOpEquivalence] at h
+.lake/packages/mathlib/Mathlib/Condensed/Discrete/Colimit.lean:368:  (Functor.Final.isColimitWhiskerEquiv (opOpEquivalence ℕ).inverse _).symm
+.lake/packages/mathlib/Mathlib/CategoryTheory/Idempotents/Basic.lean:185:    rw [isIdempotentComplete_iff_of_equivalence (opOpEquivalence C)]
+.lake/packages/mathlib/Mathlib/CategoryTheory/Presentable/Presheaf.lean:94:  ((opOpEquivalence ..).trans
+.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/Opposite.lean:61:  have : CatCommSq (opOpEquivalence C).functor L.op L.unop
+.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/Opposite.lean:62:    (opOpEquivalence D).functor := ⟨Iso.refl _⟩
+.lake/packages/mathlib/Mathlib/CategoryTheory/Localization/Opposite.lean:64:    (opOpEquivalence C) (opOpEquivalence D)
+.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Final.lean:941:  inferInstanceAs (F.op ⋙ (opOpEquivalence D).functor).Final
+.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Final.lean:944:  inferInstanceAs (F.op ⋙ (opOpEquivalence D).functor).Initial
+.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Final.lean:947:  inferInstanceAs ((opOpEquivalence C).inverse ⋙ F.op).Final
+.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Final.lean:950:  inferInstanceAs ((opOpEquivalence C).inverse ⋙ F.op).Initial
+.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Opposites.lean:334:  have : HasLimitsOfShape Jᵒᵖᵒᵖ Cᵒᵖ := hasLimitsOfShape_of_equivalence (opOpEquivalence J).symm
+.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Opposites.lean:341:  have : HasColimitsOfShape Jᵒᵖᵒᵖ C := hasColimitsOfShape_of_equivalence (opOpEquivalence J).symm
+.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Weighted/PreservesLimit.lean:89:      (opOpEquivalence K).symm)
+.lake/packages/mathlib/Mathlib/CategoryTheory/ObjectProperty/ColimitsOfShape.lean:308:    P.op.limitsOfShape_congr (opOpEquivalence J)]
+.lake/packages/mathlib/Mathlib/CategoryTheory/ObjectProperty/ColimitsOfShape.lean:313:    P.op.colimitsOfShape_congr (opOpEquivalence J)]
+.lake/packages/mathlib/Mathlib/CategoryTheory/Monoidal/Opposite.lean:438:instance : (opOpEquivalence C).functor.Monoidal := monoidalUnopUnop
+.lake/packages/mathlib/Mathlib/CategoryTheory/Monoidal/Opposite.lean:439:instance : (opOpEquivalence C).inverse.Monoidal := monoidalOpOp
+.lake/packages/mathlib/Mathlib/CategoryTheory/Monoidal/Opposite.lean:441:instance : (opOpEquivalence C).IsMonoidal where
+.lake/packages/mathlib/Mathlib/CategoryTheory/Monoidal/Opposite.lean:442:  leftAdjoint_ε := by simp [opOpEquivalence]
+.lake/packages/mathlib/Mathlib/CategoryTheory/Monoidal/Opposite.lean:443:  leftAdjoint_μ := by simp [opOpEquivalence]
+../verify-accessible-lifting/TauCeti/CategoryTheory/VonNeumannRegular.lean:55:  ⟨fun _ ↦ (opOpEquivalence C).inverse.isVonNeumannRegularCategory_of_fullyFaithful,
+.lake/packages/mathlib/Mathlib/CategoryTheory/Filtered/Basic.lean:740:  IsCofilteredOrEmpty.of_equivalence (opOpEquivalence _)
+.lake/packages/mathlib/Mathlib/CategoryTheory/Filtered/Basic.lean:745:  IsCofiltered.of_equivalence (opOpEquivalence _)
+.lake/packages/mathlib/Mathlib/CategoryTheory/Opposites.lean:151:def opOpEquivalence : Cᵒᵖᵒᵖ ≌ C where
+.lake/packages/mathlib/Mathlib/CategoryTheory/Opposites.lean:158:  (opOpEquivalence C).isEquivalence_inverse
+.lake/packages/mathlib/Mathlib/CategoryTheory/Opposites.lean:161:  (opOpEquivalence C).isEquivalence_functor
+.lake/packages/mathlib/Mathlib/CategoryTheory/Opposites.lean:804:  e.op.trans (opOpEquivalence D)
+.lake/packages/mathlib/Mathlib/CategoryTheory/Opposites.lean:808:  (opOpEquivalence C).symm.trans e.op
+.lake/packages/mathlib/Mathlib/CategoryTheory/Triangulated/Opposite/OpOp.lean:16:`opOpEquivalence C : Cᵒᵖᵒᵖ ≌ C` are compatible with shifts, which is summarized
+.lake/packages/mathlib/Mathlib/CategoryTheory/Triangulated/Opposite/OpOp.lean:17:by the property `(opOpEquivalence C).IsTriangulated`.
+.lake/packages/mathlib/Mathlib/CategoryTheory/Triangulated/Opposite/OpOp.lean:164:instance : (opOpEquivalence C).functor.CommShift ℤ :=
+.lake/packages/mathlib/Mathlib/CategoryTheory/Triangulated/Opposite/OpOp.lean:167:instance : (opOpEquivalence C).inverse.CommShift ℤ :=
+.lake/packages/mathlib/Mathlib/CategoryTheory/Triangulated/Opposite/OpOp.lean:170:instance : (opOpEquivalence C).CommShift ℤ :=
+.lake/packages/mathlib/Mathlib/CategoryTheory/Triangulated/Opposite/OpOp.lean:197:instance : (opOpEquivalence C).IsTriangulated :=
+.lake/packages/mathlib/Mathlib/CategoryTheory/Triangulated/Opposite/OpOp.lean:201:  inferInstanceAs ((opOpEquivalence C).functor.IsTriangulated)
+.lake/packages/mathlib/Mathlib/CategoryTheory/Adjunction/Opposites.lean:75:    a.leftOp = (opOpEquivalence D).symm.toAdjunction.comp a.op := by
+.lake/packages/mathlib/Mathlib/CategoryTheory/Adjunction/Opposites.lean:79:    a.rightOp = (opOpEquivalence D).symm.toAdjunction.comp a.op := by
+.lake/packages/mathlib/Mathlib/CategoryTheory/Adjunction/Opposites.lean:97:  inferInstanceAs (F.op ⋙ (opOpEquivalence D).functor).IsLeftAdjoint
+.lake/packages/mathlib/Mathlib/CategoryTheory/Adjunction/Opposites.lean:101:  inferInstanceAs ((opOpEquivalence C).inverse ⋙ F.op).IsRightAdjoint
+../verify-accessible-lifting/TauCeti/CategoryTheory/Abelian/GrothendieckCategory/FunctorCategory.lean:60:    hasSeparator := .of_equivalence (opOpEquivalence C).congrLeft }
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/DenseAtCoyoneda.lean:65:      (isColimitShrinkYonedaCoconeObj ((opOpEquivalence C).functor ⋙ P) (op (op X)))
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/DenseAtCoyoneda.lean:66:      ((opOpEquivalence C).congrElements P).op)
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/RestrictedYoneda.lean:251:      (shrinkYoneda.{w} ⋙ (opOpEquivalence C).congrLeft.functor.comp L)] :
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/RestrictedYoneda.lean:253:  let L' := (opOpEquivalence C).congrLeft.functor ⋙ L
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension/RestrictedYoneda.lean:258:  exact Functor.isLeftAdjoint_of_iso ((opOpEquivalence C).congrLeft.invFunIdAssoc L)
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/Flat.lean:130:    apply IsCofiltered.of_equivalence (opOpEquivalence _)
+.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/Flat.lean:139:    apply IsFiltered.of_equivalence (opOpEquivalence _)
+.lake/packages/mathlib/Mathlib/CategoryTheory/IsConnected.lean:292:  isPreconnected_of_equivalent (opOpEquivalence J)
+.lake/packages/mathlib/Mathlib/CategoryTheory/IsConnected.lean:295:  isConnected_of_equivalent (opOpEquivalence J)
+../verify-accessible-lifting/TauCeti/CategoryTheory/Functor/MapBijective.lean:251:      preservesColimitsOfShape_of_equiv (opOpEquivalence J).symm F
+.lake/packages/mathlib/Mathlib/AlgebraicGeometry/AffineScheme.lean:222:  inferInstanceAs (Γ.{u}.rightOp.op ⋙ (opOpEquivalence _).functor).IsEquivalence
+.lake/packages/mathlib/Mathlib/AlgebraicGeometry/AffineScheme.lean:226:  Adjunction.has_colimits_of_equivalence.{u} (opOpEquivalence AffineScheme.{u}).inverse
+.lake/packages/mathlib/Mathlib/AlgebraicGeometry/AffineScheme.lean:231:  exact Adjunction.has_limits_of_equivalence (opOpEquivalence AffineScheme.{u}).inverse
+../verify-accessible-lifting/TauCeti/Algebra/AlgebraicGroup/CommHopfAlgCat/Yoneda.lean:312:      (opOpEquivalence (CommAlgCat.{u} R)).congrLeft.functor
+../verify-accessible-lifting/TauCeti/Algebra/AlgebraicGroup/CommHopfAlgCat/Yoneda.lean:714:      ((opOpEquivalence (CommAlgCat.{u} R)).congrLeft (E := GrpCat.{u})).functor).essImage =
+../verify-accessible-lifting/TauCeti/Algebra/AlgebraicGroup/CommHopfAlgCat/Yoneda.lean:716:  let D := (opOpEquivalence (CommAlgCat.{u} R)).congrLeft (E := GrpCat.{u})
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:61:    (MorphismProperty.isAccessibleWFS_rightLifted hI T.forget)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:65:    (MorphismProperty.isAccessibleWFS_rightLifted hJ T.forget)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:79:    (MorphismProperty.isAccessibleWFS_leftLifted hI P.forget)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:85:    (MorphismProperty.isAccessibleWFS_leftLifted hJ P.forget)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:101:    (MorphismProperty.isAccessibleWFS_rightLifted hI T.forget)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:105:    (MorphismProperty.isAccessibleWFS_rightLifted hJ T.forget)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:107:  exact ModelCategory.isAccessibleModel_rightInduced T.forget hT
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:119:    (MorphismProperty.isAccessibleWFS_leftLifted hI P.forget)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:125:    (MorphismProperty.isAccessibleWFS_leftLifted hJ P.forget)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:127:  exact ModelCategory.isAccessibleModel_leftInduced P.forget hP
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:182:    (MorphismProperty.isAccessibleWFS_rightLifted hJ T.forget)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:205:    (MorphismProperty.isAccessibleWFS_leftLifted hI P.forget)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:211:    (MorphismProperty.isAccessibleWFS_leftLifted hJ P.forget)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:226:    (MorphismProperty.isAccessibleWFS_leftLifted hI P.forget)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:232:    (MorphismProperty.isAccessibleWFS_leftLifted hJ P.forget)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:323:    (MorphismProperty.isAccessibleWFS_rightLifted hI (forgetAlgebra χ))
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:327:    (MorphismProperty.isAccessibleWFS_rightLifted hJ (forgetAlgebra χ))
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:350:    (MorphismProperty.isAccessibleWFS_leftLifted hI (forgetCoalgebra χ))
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:354:    (MorphismProperty.isAccessibleWFS_leftLifted hJ (forgetCoalgebra χ))
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:359:theorem isAccessibleModel_rightInducedBialgebra {T : Monad M} [(T : M ⥤ M).IsAccessible.{w}]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:376:    (MorphismProperty.isAccessibleWFS_rightLifted hI (forgetAlgebra χ))
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:380:    (MorphismProperty.isAccessibleWFS_rightLifted hJ (forgetAlgebra χ))
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:382:  exact ModelCategory.isAccessibleModel_rightInduced (forgetAlgebra χ)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:386:theorem isAccessibleModel_leftInducedBialgebra {T : Monad M} [(T : M ⥤ M).IsAccessible.{w}]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:403:    (MorphismProperty.isAccessibleWFS_leftLifted hI (forgetCoalgebra χ))
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:407:    (MorphismProperty.isAccessibleWFS_leftLifted hJ (forgetCoalgebra χ))
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:409:  exact ModelCategory.isAccessibleModel_leftInduced (forgetCoalgebra χ)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:468:    (MorphismProperty.isAccessibleWFS_rightLifted hJ (forgetAlgebra χ))
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:546:    (MorphismProperty.isAccessibleWFS_leftLifted hI (forgetCoalgebra χ))
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:550:    (MorphismProperty.isAccessibleWFS_leftLifted hJ (forgetCoalgebra χ))
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:576:    (MorphismProperty.isAccessibleWFS_leftLifted hI (forgetCoalgebra χ))
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/BialgebraInduced.lean:580:    (MorphismProperty.isAccessibleWFS_leftLifted hJ (forgetCoalgebra χ))
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:82:local instance isLocallyPresentableDiagram : IsLocallyPresentable.{w} (D ⥤ M) := by
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:84:    (opOpEquivalence D).inverse).asEquivalence
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:180:  (MorphismProperty.isAccessibleWFS_rightLifted
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:188:  (MorphismProperty.isAccessibleWFS_rightLifted
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:196:  (MorphismProperty.isAccessibleWFS_leftLifted
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:204:  (MorphismProperty.isAccessibleWFS_leftLifted
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:233:  exact ModelCategory.isAccessibleModel_rightInduced (objectRestriction D M)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:240:  exact ModelCategory.isAccessibleModel_leftInduced (objectRestriction D M)
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:28:* `HomotopicalAlgebra.ModelCategory.isAccessibleModel_rightInduced`: accessibility of the
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:30:* `HomotopicalAlgebra.ModelCategory.isAccessibleModel_leftInduced`: accessibility of the named
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:58:theorem isAccessibleModel_rightInduced [IsAccessibleModel.{w} M]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:79:    exact MorphismProperty.isAccessibleWFS_rightLifted hI U
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:81:    exact MorphismProperty.isAccessibleWFS_rightLifted hJ U
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:85:theorem isAccessibleModel_leftInduced [IsAccessibleModel.{w} M]
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:101:    exact MorphismProperty.isAccessibleWFS_leftLifted hI V
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:103:    exact MorphismProperty.isAccessibleWFS_leftLifted hJ V
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:123:    (MorphismProperty.isAccessibleWFS_rightLifted hI U).isWeakFactorizationSystem.hasFactorization
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:126:    (MorphismProperty.isAccessibleWFS_rightLifted hJ U).isWeakFactorizationSystem.hasFactorization
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:135:      ModelCategory.isAccessibleModel_rightInduced U h, rfl, rfl⟩
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:153:    (MorphismProperty.isAccessibleWFS_leftLifted hI V).isWeakFactorizationSystem.hasFactorization
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:156:    (MorphismProperty.isAccessibleWFS_leftLifted hJ V).isWeakFactorizationSystem.hasFactorization
+../verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleInduced.lean:164:      ModelCategory.isAccessibleModel_leftInduced V h,
+../verify-accessible-lifting/TauCeti/AlgebraicGeometry/Sites/Etale/PointedAffine/Basic.lean:203:  (opOpEquivalence (Neighbourhood R Ω)).inverse ⋙ (neighbourhoodSpec R Ω).op
+../verify-accessible-lifting/TauCeti/AlgebraicGeometry/LineBundle/Limit/Basic.lean:497:  let D : (Over i)ᵒᵖᵒᵖ ⥤ Over (F.obj i) := (opOpEquivalence (Over i)).functor ⋙ Over.post F
+../verify-accessible-lifting/TauCeti/AlgebraicGeometry/LineBundle/Limit/Basic.lean:500:  let cD : Cone D := ((Over.conePost F i).obj c).whisker (opOpEquivalence (Over i)).functor
+../verify-accessible-lifting/TauCeti/AlgebraicGeometry/LineBundle/Limit/Basic.lean:504:      (opOpEquivalence (Over i))).ofIsoLimit (Functor.mapConeWhisker _).symm
+../verify-accessible-lifting/TauCeti/AlgebraicGeometry/FunctorOfPoints/Moduli/WeilRestriction/Basic.lean:197:      (opOpEquivalence (CommAlgCat.{u} A)).functor ⋙ WeilRestriction.functor A B C :=
+../verify-accessible-lifting/TauCeti/AlgebraicGeometry/FunctorOfPoints/Moduli/WeilRestriction/Basic.lean:216:types in their left-hand sides contain `(opOpEquivalence _).functor ⋙ _` objects that `simp`

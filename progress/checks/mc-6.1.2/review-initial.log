@@ -1,0 +1,59 @@
+
+## Files
+A AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 336 lines; 18 new public, 20 private
+
+## Imports: no name declared in the module occurs in the file (unused, or needed only for instances, notation, what it re-exports)
+
+## Names: the last component is declared elsewhere (duplicate? or the same fact for another object?)
+
+## Public declarations without docstring
+
+## Public declarations that nothing else on the branch uses (main result? or should it be private or go?)
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 230 theorem isAccessibleModel_accessibleProjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 237 theorem isAccessibleModel_accessibleInjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 260 theorem cofibrations_accessibleProjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 269 theorem trivialCofibrations_accessibleProjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 277 theorem trivialFibrations_accessibleProjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 306 theorem fibrations_accessibleInjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 315 theorem trivialCofibrations_accessibleInjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 328 theorem trivialFibrations_accessibleInjectiveModelCategory
+
+## Public declarations used in their own file only
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 212 def accessibleProjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 222 def accessibleInjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 244 theorem weakEquivalences_accessibleProjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 252 theorem fibrations_accessibleProjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 290 theorem weakEquivalences_accessibleInjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 298 theorem cofibrations_accessibleInjectiveModelCategory
+
+## Private declarations: does the statement mention anything of this file? If not, it is general: public, in its own place
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 65 def objectRestriction
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 69 def objectRestrictionRightAdjunction
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 75 def objectRestrictionLeftAdjunction
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 88 lemma inverseImage_fibrations_objectRestriction
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 96 lemma inverseImage_weakEquivalences_objectRestriction
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 104 lemma inverseImage_cofibrations_objectRestriction
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 112 lemma inverseImage_trivialFibrations_objectRestriction
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 119 lemma inverseImage_trivialCofibrations_objectRestriction
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 126 lemma functorCategory_fibrations_evaluationRightAdjoint
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 133 lemma functorCategory_cofibrations_evaluationLeftAdjoint
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 144 lemma projective_acyclicity
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 157 lemma injective_acyclicity
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 171 instance
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 174 instance
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 177 instance
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 185 instance
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 193 instance
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 201 instance
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 215 lemma accessibleProjectiveModelCategory_def
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 225 lemma accessibleInjectiveModelCategory_def
+
+## Possible silent unfolding, without a comment on the line before
+
+## Exposed bodies
+
+## Long proofs (over 50) and long steps (a have or let over 10 lines: a lemma of its own?)
+
+## Repeated blocks of 4 lines or more
+
+## Words in comments

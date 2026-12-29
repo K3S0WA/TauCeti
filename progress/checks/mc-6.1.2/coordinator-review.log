@@ -1,0 +1,40 @@
+2026-12-29T08:46:32Z
+exact-head audit start: 50714876 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  197G   49G  81% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-accessible-lifting/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean: 335 lines, maximum 99
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-6.1.2-20203270/DiagramConsumer.lean: 130 lines, maximum 99
+PASS exact head, one-file scope, source guards and strict character counts
+PASS actual long_lines.py and declaration spans
+2026-12-29T08:46:32Z
+warning-fatal named build: 50714856 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  197G   49G  81% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS warning-fatal named build
+2026-12-29T08:46:33Z
+warning-fatal source replay: 50714852 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  197G   49G  81% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS warning-fatal source replay
+2026-12-29T08:46:34Z
+ordinary-import finite and empty consumer: 50714852 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  197G   49G  81% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+14 public standard-only axiom reports
+PASS ordinary consumer and standard-only axiom reports
+2026-12-29T08:47:03Z
+native LocalAxioms: 50714840 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  197G   49G  81% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS native LocalAxioms
+2026-12-29T08:47:03Z
+focused module-system checker: 50714836 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  197G   49G  81% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS focused module-system check
+2026-12-29T08:47:04Z
+exact-base scoped lint: 50714832 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  197G   49G  81% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact-base scoped lint
+MC 6.1.2 EXACT-HEAD COORDINATOR AUDIT PASS

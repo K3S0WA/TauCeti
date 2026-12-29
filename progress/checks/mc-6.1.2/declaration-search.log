@@ -1,0 +1,14 @@
+## accessibleProjectiveModelCategory
+## accessibleInjectiveModelCategory
+## isAccessibleModel_accessibleProjectiveModelCategory
+## isAccessibleModel_accessibleInjectiveModelCategory
+## weakEquivalences_accessibleProjectiveModelCategory
+## fibrations_accessibleProjectiveModelCategory
+## cofibrations_accessibleProjectiveModelCategory
+## trivialCofibrations_accessibleProjectiveModelCategory
+## trivialFibrations_accessibleProjectiveModelCategory
+## weakEquivalences_accessibleInjectiveModelCategory
+## cofibrations_accessibleInjectiveModelCategory
+## fibrations_accessibleInjectiveModelCategory
+## trivialCofibrations_accessibleInjectiveModelCategory
+## trivialFibrations_accessibleInjectiveModelCategory

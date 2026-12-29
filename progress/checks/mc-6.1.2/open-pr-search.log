@@ -1,0 +1,13 @@
+Fresh public GitHub Search API checks, 2026-12-29, repository TauCetiProject/TauCeti, open PRs only:
+
+Query: repo:TauCetiProject/TauCeti is:pr is:open accessibleProjectiveModelCategory
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+accessibleProjectiveModelCategory
+Result: HTTP 200, total_count=0, incomplete_results=false.
+
+Query: repo:TauCetiProject/TauCeti is:pr is:open accessibleInjectiveModelCategory
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+accessibleInjectiveModelCategory
+Result: HTTP 200, total_count=0, incomplete_results=false.
+
+Query: repo:TauCetiProject/TauCeti is:pr is:open AccessibleDiagram
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+AccessibleDiagram
+Result: HTTP 200, total_count=0, incomplete_results=false.

@@ -10000,3 +10000,34 @@ with exact levelwise class equations. The route uses `piModelCategory`/`isAccess
 accessible induction and Kan restriction/evaluation adjunctions, not merely a cofibrantly generated
 special case. One Kimi member at maximum reasoning, **400 steps / 720 minutes**. No full-library
 build, full verifier, external CI, push, PR, issue or comment was performed.
+
+
+## MC §6.1.2 accepted and self-reviewed; note-23 queue started — 2026-12-29T11:34:31Z
+
+Accepted `20203270b5bd81abf6627a5193914a2763ce8ed4` on `mc/diagram-induced`: one 335-line
+module supplies named accessible projective and injective diagram model structures, both
+accessibility proofs, and all ten exact class equations. Independent replay passed the 3,234-job
+warning-fatal build, source and finite/empty external consumer, fourteen standard-only public
+axiom reports, native LocalAxioms 42/0, focused module-system and exact-base lint with 42
+declarations/no findings. Ultramath `smy8eh3pk` ended solved.
+
+Fetched `claude-notes` at `f83d74ab6ed6790f54a86e0766477b9959d5c9ef`, read the twenty-third
+note and rules 28–31, and fetched public TauCetiReview at `e6c4b0296319fe0e4d8a4ee01b7d415f978fd41a`.
+Read `_common.md`, all eleven angle rubrics and the naming guide; both new member tasks contain
+those criteria verbatim and require the interface decision before proving, `review.py` and a
+whole-file pass per criterion, repeated until clean, with `SELF-REVIEW.md` beside `QUALITY.md`.
+
+Applied the procedure to MC §6.1.2 before considering submission listing. Initial/final
+`review.py` outputs match; fresh GitHub searches for both construction names and `AccessibleDiagram`
+returned zero open-PR hits; full-text statement/proof-step reuse searches and a whole-file pass
+per official criterion found no unresolved defect. Source and commit are unchanged. Evidence:
+`checks/mc-6.1.2/{SELF-REVIEW,QUALITY}.md` and the accompanying search/review logs.
+
+Started two one-member Kimi runs at maximum reasoning. `smy8mce8k` (**400 steps / 480 minutes**)
+improves `pr/sub-well-order-wfs-r2` from confirmed TauCeti#74748 head
+`861782d94ffb87328fde8662ff82b2ebc88824f8`, exact base `b6b2d08d64…`, covering all note-23B
+repairs with bounded shared-recursion investigation. `smy8mceaf` (**400 steps / 720 minutes**)
+proves the complete MC §6.1.4 statement on `mc/diagram-proper` from accepted MC §6.1.2.
+MC §6.2.1–§6.2.6 follow only after acceptance and prerequisite checks. No full-library build,
+full verifier, external CI, push, PR, issue, comment or publication was performed; the hold on
+TauCetiRoadmap#285 stays.
