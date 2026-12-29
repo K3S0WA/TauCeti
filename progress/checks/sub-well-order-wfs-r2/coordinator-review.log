@@ -1,0 +1,74 @@
+2026-12-29T13:39:57Z
+exact-head audit start: 47113484 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  201G   45G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact head, nine-file scope, guards and no stale module path
+PASS actual-head review reproduced
+PASS line lengths and all nine declaration-span scans
+2026-12-29T13:39:58Z
+warning-fatal changed/direct-importer build: 47113440 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  201G   45G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS warning-fatal eleven-module build
+2026-12-29T13:39:59Z
+warning-fatal source replay Assembly: 47113436 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  201G   45G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T13:40:01Z
+warning-fatal source replay Basic: 47113436 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  201G   45G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T13:40:03Z
+warning-fatal source replay Recursion: 47113428 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  201G   45G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T13:40:04Z
+warning-fatal source replay Interval: 47113428 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  201G   45G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T13:40:05Z
+warning-fatal source replay Latching: 47113428 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  201G   45G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T13:40:07Z
+warning-fatal source replay Lifting: 47113428 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  201G   45G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T13:40:08Z
+warning-fatal source replay Recursion: 47113428 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  201G   45G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T13:40:10Z
+warning-fatal source replay WeakFactorizationSystem: 47113428 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  201G   45G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T13:40:11Z
+warning-fatal source replay NatTrans: 47113428 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  201G   45G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS all nine warning-fatal source replays
+2026-12-29T13:40:12Z
+ordinary Fin 2 and Fin 0 consumer: 47113428 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  201G   45G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T13:40:13Z
+principal public axiom reports: 47113428 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  201G   45G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+4 principal standard-only axiom reports
+PASS external consumer and principal axiom reports
+2026-12-29T13:40:14Z
+native LocalAxioms: 47113412 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  201G   45G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T13:40:14Z
+focused module-system checker: 47113408 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  201G   45G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS native axioms and module-system checks
+2026-12-29T13:40:15Z
+exact-base scoped lint: 47113404 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  201G   45G  82% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact-base scoped lint
+WELL-ORDER R2 EXACT-HEAD COORDINATOR AUDIT PASS

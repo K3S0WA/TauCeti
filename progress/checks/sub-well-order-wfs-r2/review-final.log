@@ -1,0 +1,168 @@
+
+## Files
+A AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 634 lines; 1 new public, 36 private
+A AlgebraicTopology/Reedy/WellOrder/Factorization/Basic.lean 357 lines; 18 new public, 6 private
+A AlgebraicTopology/Reedy/WellOrder/Factorization/Recursion.lean 159 lines; 5 new public, 2 private
+A AlgebraicTopology/Reedy/WellOrder/Interval.lean 383 lines; 25 new public, 8 private
+A AlgebraicTopology/Reedy/WellOrder/Latching.lean 152 lines; 9 new public, 0 private
+A AlgebraicTopology/Reedy/WellOrder/Lifting.lean 206 lines; 3 new public, 10 private
+A AlgebraicTopology/Reedy/WellOrder/Recursion.lean 651 lines; 20 new public, 26 private
+A AlgebraicTopology/Reedy/WellOrder/WeakFactorizationSystem.lean 90 lines; 2 new public, 0 private
+M CategoryTheory/NatTrans.lean 131 lines; 1 new public, 0 private
+
+## Imports: no name declared in the module occurs in the file (unused, or needed only for instances, notation, what it re-exports)
+AlgebraicTopology/Reedy/WellOrder/Interval.lean -> Mathlib.Order.Interval.Set.SuccPred (re-exports)
+AlgebraicTopology/Reedy/WellOrder/Latching.lean -> TauCeti.AlgebraicTopology.Reedy.Pair (re-exports)
+AlgebraicTopology/Reedy/WellOrder/Latching.lean -> Mathlib.CategoryTheory.Limits.Shapes.Preorder.PrincipalSeg (re-exports)
+AlgebraicTopology/Reedy/WellOrder/WeakFactorizationSystem.lean -> TauCeti.AlgebraicTopology.Reedy.WellOrder.Factorization.Assembly (re-exports)
+
+## Names: the last component is declared elsewhere (duplicate? or the same fact for another object?)
+
+## Public declarations without docstring
+
+## Public declarations that nothing else on the branch uses (main result? or should it be private or go?)
+AlgebraicTopology/Reedy/WellOrder/Interval.lean 56 lemma iicToIio_apply
+AlgebraicTopology/Reedy/WellOrder/Interval.lean 89 lemma iicIioSuccEquiv_symm_apply
+AlgebraicTopology/Reedy/WellOrder/Interval.lean 106 lemma iicTopLatchingDiagramIso_hom_app
+AlgebraicTopology/Reedy/WellOrder/Interval.lean 113 lemma iicTopLatchingDiagramIso_inv_app
+AlgebraicTopology/Reedy/WellOrder/Latching.lean 38 abbrev restrictionMap
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 354 lemma restrictIic_Z_obj
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 359 lemma restrictIic_i_app
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 365 lemma restrictIic_p_app
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 556 lemma glue_Z_obj
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 562 lemma glue_i_app
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 568 lemma glue_p_app
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 589 lemma restrictIicOfLT_Z_obj
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 594 lemma restrictIicOfLT_i_app
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 599 lemma restrictIicOfLT_p_app
+
+## Public declarations used in their own file only
+AlgebraicTopology/Reedy/WellOrder/Factorization/Basic.lean 103 lemma topI_app_top
+AlgebraicTopology/Reedy/WellOrder/Interval.lean 95 def iicTopLatchingDiagramIso
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 435 lemma compareObj
+
+## Private declarations: does the statement mention anything of this file? If not, it is general: public, in its own place
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 38 def prefixSection
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 46 abbrev prefixFactorization
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 53 lemma prefixFactorization_restrictIicOfLT
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 57 abbrev ExtendsPrefix
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 67 lemma prefixFactorization_bot
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 84 lemma transfiniteSection_eq_prefixFactorization_extend_isMin
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 97 lemma transfiniteSection_eq_prefixFactorization_extend_succ
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 121 lemma transfiniteSection_eq_prefixFactorization_extend_isSuccLimit
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 151 lemma transfiniteSection_eq_prefixFactorization_extend
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 163 lemma totalCompareObj
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 171 lemma total_stage_Z_map_to_top
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 185 lemma total_stage_i_app
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 199 lemma total_stage_p_app
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 213 abbrev totalZ
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 232 abbrev totalI
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 251 abbrev totalP
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 270 lemma totalI_comp_totalP
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 278 def totalTargetLatchingDiagramIso
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 294 def totalTargetLatchingObjIso
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 304 lemma ι_totalTargetLatchingObjIso_hom
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 321 lemma iicTopLatchingObjIso_hom_latchingMap
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 339 lemma totalI_app_iicTop
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 372 lemma iicTopLatchingObjIso_hom_latchingObjMap_totalI
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 409 lemma totalStageIsPushout
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 426 def totalRelativeObjIso
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 433 lemma inl_totalRelativeObjIso_hom
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 444 lemma inr_totalRelativeObjIso_hom
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 457 abbrev totalStageIso
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 465 def totalCorner
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 475 lemma inl_totalCorner
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 492 lemma inv_ι_totalTargetLatchingObjIso_hom_latchingMap
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 511 lemma inr_totalCorner
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 560 lemma totalCorner_eq_relativeLatchingMap
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 574 lemma totalI_reedyLeft
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 596 lemma totalP_mem
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean 615 def recursiveFactorization
+AlgebraicTopology/Reedy/WellOrder/Factorization/Basic.lean 37 lemma subsetDiagram_map
+AlgebraicTopology/Reedy/WellOrder/Factorization/Basic.lean 121 lemma pushout_inl_corner
+AlgebraicTopology/Reedy/WellOrder/Factorization/Basic.lean 129 lemma pushout_inr_corner
+AlgebraicTopology/Reedy/WellOrder/Factorization/Basic.lean 199 lemma compatible_i
+AlgebraicTopology/Reedy/WellOrder/Factorization/Basic.lean 222 lemma inr_corner_comp
+AlgebraicTopology/Reedy/WellOrder/Factorization/Basic.lean 243 lemma compatible_p
+AlgebraicTopology/Reedy/WellOrder/Factorization/Recursion.lean 35 lemma restrictIic_extend_Z
+AlgebraicTopology/Reedy/WellOrder/Factorization/Recursion.lean 67 lemma restrictIic_extend
+AlgebraicTopology/Reedy/WellOrder/Interval.lean 144 lemma lt_or_eq_and_lt_or_eq_of_le_of_le
+AlgebraicTopology/Reedy/WellOrder/Interval.lean 157 def app
+AlgebraicTopology/Reedy/WellOrder/Interval.lean 177 lemma naturality
+AlgebraicTopology/Reedy/WellOrder/Interval.lean 210 def app
+AlgebraicTopology/Reedy/WellOrder/Interval.lean 227 lemma naturality
+AlgebraicTopology/Reedy/WellOrder/Interval.lean 314 def ofCoconeFixedIso
+AlgebraicTopology/Reedy/WellOrder/Interval.lean 341 lemma ofCoconeFixedIso_hom_app_of_lt
+AlgebraicTopology/Reedy/WellOrder/Interval.lean 349 lemma ofCoconeFixedIso_hom_app_top
+AlgebraicTopology/Reedy/WellOrder/Lifting.lean 48 def reindex
+AlgebraicTopology/Reedy/WellOrder/Lifting.lean 61 def upper
+AlgebraicTopology/Reedy/WellOrder/Lifting.lean 79 lemma inl_upper
+AlgebraicTopology/Reedy/WellOrder/Lifting.lean 86 lemma inr_upper
+AlgebraicTopology/Reedy/WellOrder/Lifting.lean 93 lemma cornerSquare
+AlgebraicTopology/Reedy/WellOrder/Lifting.lean 116 def newLift
+AlgebraicTopology/Reedy/WellOrder/Lifting.lean 122 lemma corner_newLift
+AlgebraicTopology/Reedy/WellOrder/Lifting.lean 129 lemma newLift_fac_right
+AlgebraicTopology/Reedy/WellOrder/Lifting.lean 136 lemma compatible_newLift
+AlgebraicTopology/Reedy/WellOrder/Lifting.lean 187 lemma extend_l_app
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 41 def restrictIic
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 58 lemma restrictIic_l_app
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 63 def empty
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 78 def liftPresheaf
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 101 def sectionLift
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 116 lemma sectionLift_app
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 121 lemma sectionLift_fac_left
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 128 lemma sectionLift_fac_right
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 136 def restrictIicOfLT
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 153 lemma restrictIicOfLT_l_app
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 158 lemma restrictIicOfLT_extend
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 173 def glueL
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 188 def glue
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 201 lemma glue_l_app
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 206 lemma restrictIicOfLT_glue
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 226 def reindexSucc
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 251 lemma hasLiftingProperty_relativeLatchingMap
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 256 def initial
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 260 def inductionData
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 286 lemma hasLiftingProperty_of_reedyLeft_nonempty
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 443 lemma stage_Z_map_to_top
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 457 lemma stage_i_app
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 470 lemma stage_p_app
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 482 lemma glue_i_naturality
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 496 lemma glue_p_naturality
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean 603 lemma restrictIicOfLT_glue_Z
+
+## Possible silent unfolding, without a comment on the line before
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean:60: (d.restrictIic h).l.app k = d.l.app ⟨k.val, k.property.trans h⟩ := rfl
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean:155: (d.restrictIicOfLT h).l.app k = d.l.app (iicToIio h k) := rfl
+
+## Exposed bodies
+AlgebraicTopology/Reedy/WellOrder/Factorization/Basic.lean:70: @[expose] def targetCocone (d : FactorizationOn φ (Set.Iio j)) : Cocone d.Z where
+AlgebraicTopology/Reedy/WellOrder/Factorization/Recursion.lean:118: @[expose] noncomputable def initial [OrderBot J] [HasColimitsOfSize.{w, w} C] [HasPushouts C]
+AlgebraicTopology/Reedy/WellOrder/Factorization/Recursion.lean:125: @[expose] noncomputable def inductionData [SuccOrder J]
+AlgebraicTopology/Reedy/WellOrder/Factorization/Recursion.lean:151: @[expose] noncomputable def transfiniteSection [OrderBot J] [SuccOrder J] [WellFoundedLT J]
+AlgebraicTopology/Reedy/WellOrder/Interval.lean:49: @[expose] def iicToIio {i j : J} (h : i < j) : Set.Iic i →o Set.Iio j where
+AlgebraicTopology/Reedy/WellOrder/Interval.lean:65: @[expose] def topIio (s : J) (hs : s < j) : Set.Iio (⟨j, le_rfl⟩ : Set.Iic j) :=
+AlgebraicTopology/Reedy/WellOrder/Interval.lean:71: @[expose] def iicIioSuccEquiv [SuccOrder J] {j : J} (hj : ¬IsMax j) :
+AlgebraicTopology/Reedy/WellOrder/Latching.lean:44: @[expose] def latchingIndexIioFunctor (j : J) :
+AlgebraicTopology/Reedy/WellOrder/Latching.lean:59: @[expose] def latchingIndexIioInverse (j : J) :
+AlgebraicTopology/Reedy/WellOrder/Latching.lean:81: @[expose] def latchingIndexIioEquivalence (j : J) :
+AlgebraicTopology/Reedy/WellOrder/Latching.lean:127: @[expose] def iicTopIioEquiv (j : J) : Set.Iio j ≃o Set.Iio (⟨j, le_rfl⟩ : Set.Iic j) where
+AlgebraicTopology/Reedy/WellOrder/Latching.lean:143: @[expose] def iicTopLatchingEquivalence (j : J) :
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean:338: @[expose] def restrictIic (d : FactorizationOn φ (Set.Iic j)) {i : J} (h : i ≤ j) :
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean:513: @[expose] noncomputable def glue (x : ((Set.Iio j).subtypeVal_monotone.functor.op ⋙
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean:574: @[expose] def restrictIicOfLT (d : FactorizationOn φ (Set.Iio j)) {i : J} (h : i < j) :
+
+## Long proofs (over 50) and long steps (a have or let over 10 lines: a lemma of its own?)
+
+## Repeated blocks of 4 lines or more
+AlgebraicTopology/Reedy/WellOrder/Factorization/Basic.lean:225 = AlgebraicTopology/Reedy/WellOrder/Factorization/Basic.lean:250 | colimit.ι (latchingDiagram (⊤ : MorphismProperty (Set.Iic j)) ⟨j, le_rfl⟩ ⋙
+AlgebraicTopology/Reedy/WellOrder/Interval.lean:181 = AlgebraicTopology/Reedy/WellOrder/Interval.lean:230 | rcases lt_or_eq_and_lt_or_eq_of_le_of_le f hi₂ with h₂ | ⟨rfl, h₁ | h₁'⟩
+AlgebraicTopology/Reedy/WellOrder/Lifting.lean:166 = AlgebraicTopology/Reedy/WellOrder/Lifting.lean:178 | apply NatTrans.ext
+
+## Words in comments
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean:79: -- The empty target diagram is definitionally unchanged.
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean:277: /-- The target latching diagrams agree under the closed-interval index comparison. -/
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean:338: /-- The global first factor agrees with `topI` followed by the target comparison. -/
+AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean:491: /-- The target comparison reduces a global latching leg to the global transition map. -/
+AlgebraicTopology/Reedy/WellOrder/Factorization/Recursion.lean:83: -- The target functor of the second component is definitionally unchanged.
+AlgebraicTopology/Reedy/WellOrder/Recursion.lean:638: -- The target functor of the second component is definitionally unchanged.

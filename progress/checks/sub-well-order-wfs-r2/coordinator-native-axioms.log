@@ -1,0 +1,10 @@
+local-axioms: TauCeti.AlgebraicTopology.Reedy.WellOrder.Interval: checked 71 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.Reedy.WellOrder.WeakFactorizationSystem: checked 2 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.Reedy.WellOrder.Factorization.Recursion: checked 36 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.Reedy.WellOrder.Recursion: checked 112 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.NatTrans: checked 9 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.Reedy.WellOrder.Lifting: checked 45 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.Reedy.WellOrder.Factorization.Assembly: checked 102 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.Reedy.WellOrder.Latching: checked 38 compiled declaration(s)
+local-axioms: TauCeti.AlgebraicTopology.Reedy.WellOrder.Factorization.Basic: checked 72 compiled declaration(s)
+local-axioms: checked 9 changed module(s), 487 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

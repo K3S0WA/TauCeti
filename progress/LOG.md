@@ -10031,3 +10031,28 @@ proves the complete MC §6.1.4 statement on `mc/diagram-proper` from accepted MC
 MC §6.2.1–§6.2.6 follow only after acceptance and prerequisite checks. No full-library build,
 full verifier, external CI, push, PR, issue, comment or publication was performed; the hold on
 TauCetiRoadmap#285 stays.
+
+
+## Well-order r2 accepted; MC §6.1.4 importer continuation active — 2026-12-29T13:43:12Z
+
+Accepted `4bd98570ee98e0956e2e7b08841fe3c7a626991f` on `pr/sub-well-order-wfs-r2` after one
+placement rejection and repair. Nine TauCeti files (+2635/−0) now implement every note-23B
+repair: documented/component definitional steps, the thirteen visibility decisions, twenty
+justified exposures, local deduplication, the bounded shared-recursion conclusion and the
+`WeakFactorizationSystem.lean` rename without a shim. Generic `NatTrans.heq_of_heq_app` moved to
+canonical `CategoryTheory/NatTrans.lean` with proof-only imports. Independent replay passed the
+3,050-job eleven-module changed/direct-importer build, all nine source replays, Fin 2/Fin 0
+consumer, four standard-only principal reports, native nine-module zero violations, focused
+module-system, exact-base lint (483 declarations/no findings), and all nine span scans (max 49).
+The actual-head review was reproduced and the member's complete nine-file criterion pass found no
+unresolved defect. Evidence: `checks/sub-well-order-wfs-r2/{REPORT,QUALITY,SELF-REVIEW,INTERFACE}.md`
+and coordinator logs in that directory. Ultramath `smy8mce8k` ended solved; no push or publication.
+
+For MC §6.1.4, the first candidate `b9fcd214ce…` preserved all eight target statements and corrected
+its candidate-review procedure, but was not accepted: the exact twenty-module changed/direct-importer
+build failed on stale Quillen API in `QuillenFibrant`, `DerivedColimits`, and
+`Projective.WellOrder.Model`, and `smy8mceaf` ended exhausted. Bounded continuation `smy8q20ru`
+(one Kimi member, 300 steps/360 minutes) is repairing every affected importer on
+`mc/diagram-proper`, preserving the eight statements and repeating the complete actual-head review.
+No full-library build, full verifier, external CI, push, PR, issue, comment or publication was
+performed; TauCetiRoadmap#285 stays on hold.
