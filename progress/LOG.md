@@ -10210,3 +10210,19 @@ and coordinator logs there. The accepted commit was added to the backup after th
 MC §6.2.4 follows after its prerequisite check, beside independent §6.2.6. No full-library build,
 full verifier, external CI, push, PR, issue, comment or publication was performed;
 TauCetiRoadmap#285 stays on hold.
+
+
+## MC §6.2.4 started — 2026-12-29T21:17:20Z
+
+Started Ultramath `smy97hzbx` on `mc/diagram-pointwise-kan` from accepted MC §6.2.3 at
+`cfdf2e72630b81767138552d4b9a661333267a6d`: one Kimi member at maximum reasoning,
+**400 steps / 720 minutes**. The complete target includes both pointwise equivalences with the
+induced comma-category (co)cone criteria, explicit Guitart-exact and comma-projection cofibrancy
+arguments, and ordinary finite/nonidentity consumers. The task requires the file/namespace/
+universe/interface decision before proving and includes the current note-24 rules and official
+criteria, focused checks and iterative review with `SELF-REVIEW.md`.
+
+The branch is deferred in the backup alongside `mc/functor-tensor`. Accepted MC §6.2.3 was
+included in the previous refresh at `0447ac405d97…`. §6.2.5 follows only after acceptance.
+GT3.2.14, all §3.3 rows and TauCetiRoadmap#285 remain off limits. No full-library build, full
+verifier, external CI, push, PR, issue, comment or publication was performed.
