@@ -1,0 +1,130 @@
+
+## Files
+M AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 1060 lines; 20 new public, 0 private
+A AlgebraicTopology/ModelCategory/DerivedKan.lean 494 lines; 21 new public, 6 private
+A CategoryTheory/Localization/HomotopyKanExtensions.lean 872 lines; 65 new public, 0 private
+
+## Imports: no name declared in the module occurs in the file (unused, or needed only for instances, notation, what it re-exports)
+
+## Names: the last component is declared elsewhere (duplicate? or the same fact for another object?)
+
+## Public declarations without docstring
+
+## Public declarations that nothing else on the branch uses (main result? or should it be private or go?)
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 631 theorem weakEquivalence_leftKan_cofibrant_resolution_projective
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 693 theorem exists_leftKan_cofibrant_resolution_iff_forall_projective
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 716 theorem isHomotopyLeftKanExtension_unit_of_isCofibrant_projective
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 775 theorem weakEquivalence_rightKan_fibrant_resolution_injective
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 837 theorem exists_rightKan_fibrant_resolution_iff_forall_injective
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 861 theorem isHomotopyRightKanExtension_counit_of_isFibrant_injective
+AlgebraicTopology/ModelCategory/DerivedKan.lean 218 theorem exists_leftKan_cofibrant_resolution_iff_forall
+AlgebraicTopology/ModelCategory/DerivedKan.lean 242 lemma derivedLeftKanResolutionIso_hom
+AlgebraicTopology/ModelCategory/DerivedKan.lean 252 theorem isHomotopyLeftKanExtension_unit_of_isCofibrant
+AlgebraicTopology/ModelCategory/DerivedKan.lean 434 theorem exists_rightKan_fibrant_resolution_iff_forall
+AlgebraicTopology/ModelCategory/DerivedKan.lean 466 lemma derivedRightKanResolutionIso_hom
+AlgebraicTopology/ModelCategory/DerivedKan.lean 477 theorem isHomotopyRightKanExtension_counit_of_isFibrant
+CategoryTheory/Localization/HomotopyKanExtensions.lean 62 lemma restrictionLocalizerMorphism_functor
+CategoryTheory/Localization/HomotopyKanExtensions.lean 166 theorem isHomotopyLeftKanExtension_precompose_iff
+CategoryTheory/Localization/HomotopyKanExtensions.lean 197 lemma homotopyLeftKanMap_postcompose
+CategoryTheory/Localization/HomotopyKanExtensions.lean 207 theorem isHomotopyLeftKanExtension_postcompose_iff
+CategoryTheory/Localization/HomotopyKanExtensions.lean 367 theorem isHomotopyRightKanExtension_postcompose_iff
+CategoryTheory/Localization/HomotopyKanExtensions.lean 400 lemma homotopyRightKanMap_precompose
+CategoryTheory/Localization/HomotopyKanExtensions.lean 410 theorem isHomotopyRightKanExtension_precompose_iff
+CategoryTheory/Localization/HomotopyKanExtensions.lean 653 theorem isHomotopyLeftKanExtension_iff
+CategoryTheory/Localization/HomotopyKanExtensions.lean 676 theorem isHomotopyRightKanExtension_iff
+
+## Public declarations used in their own file only
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 612 theorem isHomotopyLeftKanExtension_iff_weakEquivalence_projective
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 646 theorem isHomotopyLeftKanExtension_iff_forall_cofibrant_resolution_projective
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 669 theorem isHomotopyLeftKanExtension_iff_exists_cofibrant_resolution_projective
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 756 theorem isHomotopyRightKanExtension_iff_weakEquivalence_injective
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 790 theorem isHomotopyRightKanExtension_iff_forall_fibrant_resolution_injective
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 813 theorem isHomotopyRightKanExtension_iff_exists_fibrant_resolution_injective
+AlgebraicTopology/ModelCategory/DerivedKan.lean 93 def derivedLeftAdjunction
+AlgebraicTopology/ModelCategory/DerivedKan.lean 119 theorem derivedLeftAdjunction_unit_compatibility
+AlgebraicTopology/ModelCategory/DerivedKan.lean 182 theorem weakEquivalence_leftKan_cofibrant_resolution
+AlgebraicTopology/ModelCategory/DerivedKan.lean 190 theorem isHomotopyLeftKanExtension_iff_forall_cofibrant_resolution
+AlgebraicTopology/ModelCategory/DerivedKan.lean 204 theorem isHomotopyLeftKanExtension_iff_exists_cofibrant_resolution
+AlgebraicTopology/ModelCategory/DerivedKan.lean 228 def derivedLeftKanResolutionIso
+AlgebraicTopology/ModelCategory/DerivedKan.lean 307 def derivedRightAdjunction
+AlgebraicTopology/ModelCategory/DerivedKan.lean 334 theorem derivedRightAdjunction_counit_compatibility
+AlgebraicTopology/ModelCategory/DerivedKan.lean 398 theorem weakEquivalence_rightKan_fibrant_resolution
+AlgebraicTopology/ModelCategory/DerivedKan.lean 406 theorem isHomotopyRightKanExtension_iff_forall_fibrant_resolution
+AlgebraicTopology/ModelCategory/DerivedKan.lean 420 theorem isHomotopyRightKanExtension_iff_exists_fibrant_resolution
+AlgebraicTopology/ModelCategory/DerivedKan.lean 453 def derivedRightKanResolutionIso
+CategoryTheory/Localization/HomotopyKanExtensions.lean 73 def homotopyLeftKanMap
+CategoryTheory/Localization/HomotopyKanExtensions.lean 79 lemma homotopyLeftKanMap_eq
+CategoryTheory/Localization/HomotopyKanExtensions.lean 92 lemma isHomotopyLeftKanExtension_def
+CategoryTheory/Localization/HomotopyKanExtensions.lean 109 lemma desc_spec
+CategoryTheory/Localization/HomotopyKanExtensions.lean 117 lemma bijective
+CategoryTheory/Localization/HomotopyKanExtensions.lean 127 lemma of_bijective
+CategoryTheory/Localization/HomotopyKanExtensions.lean 146 lemma homotopyLeftKanMap_id
+CategoryTheory/Localization/HomotopyKanExtensions.lean 152 lemma homotopyLeftKanMap_comp
+CategoryTheory/Localization/HomotopyKanExtensions.lean 159 lemma homotopyLeftKanMap_precompose
+CategoryTheory/Localization/HomotopyKanExtensions.lean 226 def comparisonIso
+CategoryTheory/Localization/HomotopyKanExtensions.lean 242 lemma comparisonIso_hom_comp
+CategoryTheory/Localization/HomotopyKanExtensions.lean 249 lemma comparisonIso_inv_comp
+CategoryTheory/Localization/HomotopyKanExtensions.lean 256 lemma comparisonIso_unique
+CategoryTheory/Localization/HomotopyKanExtensions.lean 275 def homotopyRightKanMap
+CategoryTheory/Localization/HomotopyKanExtensions.lean 281 lemma homotopyRightKanMap_eq
+CategoryTheory/Localization/HomotopyKanExtensions.lean 293 lemma isHomotopyRightKanExtension_def
+CategoryTheory/Localization/HomotopyKanExtensions.lean 311 lemma lift_spec
+CategoryTheory/Localization/HomotopyKanExtensions.lean 319 lemma bijective
+CategoryTheory/Localization/HomotopyKanExtensions.lean 329 lemma of_bijective
+CategoryTheory/Localization/HomotopyKanExtensions.lean 348 lemma homotopyRightKanMap_id
+CategoryTheory/Localization/HomotopyKanExtensions.lean 354 lemma homotopyRightKanMap_comp
+CategoryTheory/Localization/HomotopyKanExtensions.lean 361 lemma homotopyRightKanMap_postcompose
+CategoryTheory/Localization/HomotopyKanExtensions.lean 429 def comparisonIso
+CategoryTheory/Localization/HomotopyKanExtensions.lean 445 lemma comparisonIso_hom_comp
+CategoryTheory/Localization/HomotopyKanExtensions.lean 453 lemma comparisonIso_inv_comp
+CategoryTheory/Localization/HomotopyKanExtensions.lean 461 lemma comparisonIso_unique
+CategoryTheory/Localization/HomotopyKanExtensions.lean 488 def localizedFunctorTransportIso
+CategoryTheory/Localization/HomotopyKanExtensions.lean 512 lemma localizedFunctorTransportIso_hom_app
+CategoryTheory/Localization/HomotopyKanExtensions.lean 524 lemma localizedFunctorTransportIso_inv_app
+CategoryTheory/Localization/HomotopyKanExtensions.lean 537 def homotopyLeftKanObjHomEquiv
+CategoryTheory/Localization/HomotopyKanExtensions.lean 545 def homotopyLeftKanDiagramHomEquiv
+CategoryTheory/Localization/HomotopyKanExtensions.lean 558 lemma homotopyLeftKanMap_transport
+CategoryTheory/Localization/HomotopyKanExtensions.lean 585 def homotopyRightKanObjHomEquiv
+CategoryTheory/Localization/HomotopyKanExtensions.lean 593 def homotopyRightKanDiagramHomEquiv
+CategoryTheory/Localization/HomotopyKanExtensions.lean 607 lemma homotopyRightKanMap_transport
+CategoryTheory/Localization/HomotopyKanExtensions.lean 636 theorem IsHomotopyLeftKanExtension.transport
+CategoryTheory/Localization/HomotopyKanExtensions.lean 659 theorem IsHomotopyRightKanExtension.transport
+CategoryTheory/Localization/HomotopyKanExtensions.lean 722 lemma homEquiv_derivedLeftKanComparison
+CategoryTheory/Localization/HomotopyKanExtensions.lean 739 lemma homEquiv_derivedLeftKanComparison_comp
+CategoryTheory/Localization/HomotopyKanExtensions.lean 747 lemma bijective_comp_derivedLeftKanComparison_iff
+CategoryTheory/Localization/HomotopyKanExtensions.lean 813 lemma homEquiv_derivedRightKanComparison
+CategoryTheory/Localization/HomotopyKanExtensions.lean 831 lemma homEquiv_homotopyRightKanMap
+CategoryTheory/Localization/HomotopyKanExtensions.lean 839 lemma bijective_comp_derivedRightKanComparison_iff
+
+## Private declarations: does the statement mention anything of this file? If not, it is general: public, in its own place
+AlgebraicTopology/ModelCategory/DerivedKan.lean 58 lemma localizedRightDerived
+AlgebraicTopology/ModelCategory/DerivedKan.lean 64 lemma localizedRightDerivedComp
+AlgebraicTopology/ModelCategory/DerivedKan.lean 79 lemma totalLeftDerivedCompLocalizedRight
+AlgebraicTopology/ModelCategory/DerivedKan.lean 270 lemma localizedLeftDerived
+AlgebraicTopology/ModelCategory/DerivedKan.lean 277 lemma localizedLeftDerivedComp
+AlgebraicTopology/ModelCategory/DerivedKan.lean 292 lemma totalRightDerivedCompLocalizedLeft
+
+## Possible silent unfolding, without a comment on the line before
+
+## Exposed bodies
+CategoryTheory/Localization/HomotopyKanExtensions.lean:56: @[expose] def restrictionLocalizerMorphism :     LocalizerMorphism (W.functorCategory D') (W.functorCategory D) where
+
+## Long proofs (over 50) and long steps (a have or let over 10 lines: a lemma of its own?)
+
+## Repeated blocks of 4 lines or more
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:650 = AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:703 | ∀ {F' : D ⥤ M} (τ : F' ⟶ F),
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:674 = AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:697 | @IsCofibrant (D ⥤ M) _
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:794 = AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:847 | ∀ {F' : D ⥤ M} (τ : F ⟶ F'),
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:818 = AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:841 | @IsFibrant (D ⥤ M) _
+AlgebraicTopology/ModelCategory/DerivedKan.lean:66 = AlgebraicTopology/ModelCategory/DerivedKan.lean:103 = AlgebraicTopology/ModelCategory/DerivedKan.lean:132 | (Functor.whiskerRight
+AlgebraicTopology/ModelCategory/DerivedKan.lean:96 = AlgebraicTopology/ModelCategory/DerivedKan.lean:125 | let _ : (totalLeftDerived LA LB K).IsLeftDerivedFunctor
+AlgebraicTopology/ModelCategory/DerivedKan.lean:104 = AlgebraicTopology/ModelCategory/DerivedKan.lean:133 | (CatCommSq.iso Φ.functor LB LA (Φ.localizedFunctor LB LA)).hom
+AlgebraicTopology/ModelCategory/DerivedKan.lean:310 = AlgebraicTopology/ModelCategory/DerivedKan.lean:340 | let _ : (totalRightDerived LA LB adj).IsRightDerivedFunctor
+
+## Words in comments
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:599: /-- The projective model structure on the target diagram category. -/
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:606: /-- The target diagram localization, regarded at projective weak equivalences. -/
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:743: /-- The injective model structure on the target diagram category. -/
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:750: /-- The target diagram localization, regarded at injective weak equivalences. -/
+CategoryTheory/Localization/HomotopyKanExtensions.lean:544: /-- Transport the target of a left Kan Hom map along localization equivalences. -/
+CategoryTheory/Localization/HomotopyKanExtensions.lean:592: /-- Transport the target of a right Kan Hom map along localization equivalences. -/

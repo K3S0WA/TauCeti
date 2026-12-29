@@ -1,0 +1,50 @@
+2026-12-29T21:10:46Z
+exact-head audit start: 40519612 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  207G   39G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact head, three-file scope and added-line guards
+PASS actual-head review reproduced
+PASS line lengths and changed-declaration span evidence
+2026-12-29T21:10:47Z
+warning-fatal changed/direct-importer build: 40519584 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  207G   39G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS warning-fatal three-module build
+2026-12-29T21:10:48Z
+warning-fatal source replay AccessibleDiagram: 40519580 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  207G   39G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T21:10:50Z
+warning-fatal source replay DerivedKan: 40519580 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  207G   39G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T21:10:51Z
+warning-fatal source replay HomotopyKanExtensions: 40519580 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  207G   39G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS all three warning-fatal source replays
+2026-12-29T21:10:52Z
+ordinary finite/empty consumer: 40519576 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  207G   39G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T21:10:54Z
+public signatures and axiom reports: 40519576 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  207G   39G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+106 public standard-only axiom reports
+PASS full external consumer and 106 axiom reports
+2026-12-29T21:11:08Z
+native LocalAxioms: 40519548 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  207G   39G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-29T21:11:08Z
+focused module-system checker: 40519544 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  207G   39G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS native axioms and module-system checks
+2026-12-29T21:11:08Z
+exact-base scoped lint: 40519540 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  207G   39G  85% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact-base scoped lint
+MC 6.2.3 EXACT-HEAD COORDINATOR AUDIT PASS

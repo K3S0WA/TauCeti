@@ -10189,3 +10189,24 @@ main before stating Geometry/Diffeomorphism results. GT3.2.14 and all §3.3 rows
 and must not start; everything under TauCetiRoadmap#285 remains off limits. A recurring reminder
 retains this sequence and the backup-on-every-acceptance rule. No full-library build, full
 verifier, external CI, push, PR, issue, comment or publication was performed.
+
+
+## MC §6.2.3 accepted — 2026-12-29T21:13:58Z
+
+Accepted `cfdf2e72630b81767138552d4b9a661333267a6d` on `mc/diagram-derived-kan`:
+three TauCeti files (+1674/−2) supply both Prop-valued structured/costructured universal-arrow
+predicates and characteristic APIs, source/candidate invariance, comparison isomorphisms and
+uniqueness, localization transport/independence, both derived-adjunction comparison criteria,
+generic and accessible replacement criteria, standard consequences and resolution formulas.
+External consumers cover both predicates, alternative localizations, derived criteria, all
+replacement forms, finite nonidentity and empty-source cases. Ultramath `smy8zg8hc` ended solved.
+
+Independent replay passed the 3,382-job three-module/direct-importer build, all three source
+replays, full consumer, 106 standard-only public axiom reports, native LocalAxioms 199/0,
+three module-system flags, exact-base lint (197 declarations/no findings), long lines and 112
+changed declaration spans (maximum 34). The actual-head review reproduced and every remaining
+lead has a disposition. Evidence: `checks/mc-6.2.3/{REPORT,QUALITY,SELF-REVIEW,REVIEW-DISPOSITIONS,INTERFACE}.md`
+and coordinator logs there. The accepted commit was added to the backup after the records commit.
+MC §6.2.4 follows after its prerequisite check, beside independent §6.2.6. No full-library build,
+full verifier, external CI, push, PR, issue, comment or publication was performed;
+TauCetiRoadmap#285 stays on hold.

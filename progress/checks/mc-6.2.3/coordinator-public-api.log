@@ -1,0 +1,226 @@
+'CategoryTheory.Localization.restrictionLocalizerMorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.restrictionLocalizerMorphism_functor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homotopyLeftKanMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyLeftKanMap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.IsHomotopyLeftKanExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.isHomotopyLeftKanExtension_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.IsHomotopyLeftKanExtension.desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.IsHomotopyLeftKanExtension.desc_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyLeftKanExtension.bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyLeftKanExtension.of_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homotopyLeftKanMap_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyLeftKanMap_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyLeftKanMap_precompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.isHomotopyLeftKanExtension_precompose_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homotopyLeftKanMap_postcompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.isHomotopyLeftKanExtension_postcompose_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyLeftKanExtension.comparisonIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyLeftKanExtension.comparisonIso_hom_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyLeftKanExtension.comparisonIso_inv_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyLeftKanExtension.comparisonIso_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homotopyRightKanMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyRightKanMap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.IsHomotopyRightKanExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.isHomotopyRightKanExtension_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.IsHomotopyRightKanExtension.lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyRightKanExtension.lift_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyRightKanExtension.bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyRightKanExtension.of_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homotopyRightKanMap_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyRightKanMap_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyRightKanMap_postcompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.isHomotopyRightKanExtension_postcompose_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homotopyRightKanMap_precompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.isHomotopyRightKanExtension_precompose_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyRightKanExtension.comparisonIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyRightKanExtension.comparisonIso_hom_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyRightKanExtension.comparisonIso_inv_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.IsHomotopyRightKanExtension.comparisonIso_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.localizedFunctorTransportIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.localizedFunctorTransportIso_hom_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.localizedFunctorTransportIso_inv_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homotopyLeftKanObjHomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyLeftKanDiagramHomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyLeftKanMap_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyRightKanObjHomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyRightKanDiagramHomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyRightKanMap_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.IsHomotopyLeftKanExtension.transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.isHomotopyLeftKanExtension_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.IsHomotopyRightKanExtension.transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.isHomotopyRightKanExtension_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.derivedLeftKanComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.derivedLeftKanComparison_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.derivedLeftKanComparison_precompose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homEquiv_derivedLeftKanComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homEquiv_derivedLeftKanComparison_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.bijective_comp_derivedLeftKanComparison_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.isHomotopyLeftKanExtension_iff_isIso_derivedLeftKanComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.derivedRightKanComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.derivedRightKanComparison_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.derivedRightKanComparison_postcompose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homEquiv_derivedRightKanComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homEquiv_homotopyRightKanMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.bijective_comp_derivedRightKanComparison_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.isHomotopyRightKanExtension_iff_isIso_derivedRightKanComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedLeftAdjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedLeftAdjunction_unit_compatibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.isHomotopyLeftKanExtension_iff_weakEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.weakEquivalence_leftKan_cofibrant_resolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.isHomotopyLeftKanExtension_iff_forall_cofibrant_resolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.isHomotopyLeftKanExtension_iff_exists_cofibrant_resolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.exists_leftKan_cofibrant_resolution_iff_forall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedLeftKanResolutionIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedLeftKanResolutionIso_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Quillen.isHomotopyLeftKanExtension_unit_of_isCofibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedRightAdjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedRightAdjunction_counit_compatibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.isHomotopyRightKanExtension_iff_weakEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.weakEquivalence_rightKan_fibrant_resolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.isHomotopyRightKanExtension_iff_forall_fibrant_resolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.isHomotopyRightKanExtension_iff_exists_fibrant_resolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.exists_rightKan_fibrant_resolution_iff_forall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.isIso_totalRightDerivedUnit_resolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedRightKanResolutionIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Quillen.derivedRightKanResolutionIso_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Quillen.isHomotopyRightKanExtension_counit_of_isFibrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.projectiveSourceModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.projectiveTargetModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.projectiveSourceLocalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.projectiveTargetLocalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.isHomotopyLeftKanExtension_iff_weakEquivalence_projective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.weakEquivalence_leftKan_cofibrant_resolution_projective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isHomotopyLeftKanExtension_iff_forall_cofibrant_resolution_projective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isHomotopyLeftKanExtension_iff_exists_cofibrant_resolution_projective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.exists_leftKan_cofibrant_resolution_iff_forall_projective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isHomotopyLeftKanExtension_unit_of_isCofibrant_projective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.injectiveSourceModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.injectiveTargetModelCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.injectiveSourceLocalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.injectiveTargetLocalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.isHomotopyRightKanExtension_iff_weakEquivalence_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.weakEquivalence_rightKan_fibrant_resolution_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isHomotopyRightKanExtension_iff_forall_fibrant_resolution_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isHomotopyRightKanExtension_iff_exists_fibrant_resolution_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.exists_rightKan_fibrant_resolution_iff_forall_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isHomotopyRightKanExtension_counit_of_isFibrant_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
