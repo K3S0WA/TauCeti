@@ -10113,3 +10113,21 @@ consumer. Evidence: `checks/mc-6.2.1/{REPORT,QUALITY,SELF-REVIEW,REVIEW-DISPOSIT
 and coordinator logs there. The accepted commit was added to the backup after the records commit.
 MC §6.2.2 follows after its prerequisite check. No full-library build, full verifier, external CI,
 push, PR, issue, comment or publication was performed; TauCetiRoadmap#285 stays on hold.
+
+
+## MC §6.2.2 started — 2026-12-29T15:40:18Z
+
+Started Ultramath `smy8vgo23` on `mc/diagram-derived-colimits` from accepted MC §6.2.1 at
+`1d7cd117db2f7731a20c5413e55cf60f9ee78f0a`: one Kimi member at maximum reasoning,
+**400 steps / 720 minutes**. The full target includes left and right derived adjoints and their
+adjunction/unit compatibility, both cocone/cone criteria, projectively cofibrant and injectively
+fibrant replacements with exact levelwise class proofs, both derived-object comparison
+isomorphisms, concrete consumers and the ordinary-cocone counterexample.
+
+The task requires the file/namespace/interface decision before proving and reuse of the existing
+`Quillen.derivedColimit`, derived-adjunction, comparison and resolution APIs rather than renaming
+wrappers. Focused changed/direct-importer checks, actual-head iterative review and
+`SELF-REVIEW.md` are mandatory. The branch is deferred in the backup. Accepted MC §6.2.1 was
+included in the previous refresh at `f3080f0e6e…`. §6.2.3–§6.2.6 remain queued in dependency
+order. No full-library build, full verifier, external CI, push, PR, issue, comment or publication
+was performed; TauCetiRoadmap#285 stays on hold.
