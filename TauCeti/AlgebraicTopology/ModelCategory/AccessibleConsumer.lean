@@ -6,7 +6,6 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.ModelCategory.Accessible
-public import TauCeti.AlgebraicTopology.ModelCategory.BialgebraInduced
 
 /-!
 # Empty-generator witness for accessible model categories
@@ -206,68 +205,5 @@ theorem type_isAccessibleWFS_trivialCofibrations :
 #print axioms type_isAccessibleModel
 #print axioms type_exists_cofibrations
 #print axioms type_exists_trivialCofibrations
-
-
-section BialgebraInducedConcrete
-
-open CategoryTheory.DistributiveLaw.Bialgebra
-
-attribute [-instance] typeFibrations typeCofibrations typeWeakEquivalences
-
-local instance : IsAccessibleModel.{w} (Type w) := type_isAccessibleModel
-
-local instance : ((Monad.id (Type w) : Monad (Type w)) :
-    (Type w) ⥤ (Type w)).IsAccessible.{w} := by
-  change (𝟭 (Type w)).IsAccessible.{w}
-  infer_instance
-
-local instance : ((Comonad.id (Type w) : Comonad (Type w)) :
-    (Type w) ⥤ (Type w)).IsAccessible.{w} := by
-  change (𝟭 (Type w)).IsAccessible.{w}
-  infer_instance
-
-/-- The concrete model has all maps as weak equivalences. -/
-theorem concrete_weakEquivalences : weakEquivalences (Type w) = ⊤ := by
-  have h := trivialFibrations_type
-  exact (inf_eq_top_iff.mp h).2
-
-/-- The all-weak model structure satisfies right acyclicity for the identity monad. -/
-theorem concrete_right_acyclicity :
-    ((fibrations (Type w)).inverseImage (Monad.id (Type w)).forget).llp ≤
-      (weakEquivalences (Type w)).inverseImage (Monad.id (Type w)).forget := by
-  intro X Y f _hf
-  rw [concrete_weakEquivalences]
-  exact top_apply f
-
-/-- The all-weak model structure satisfies left acyclicity for the identity comonad. -/
-theorem concrete_left_acyclicity :
-    ((cofibrations (Type w)).inverseImage (Comonad.id (Type w)).forget).rlp ≤
-      (weakEquivalences (Type w)).inverseImage (Comonad.id (Type w)).forget := by
-  intro X Y f _hf
-  rw [concrete_weakEquivalences]
-  exact top_apply f
-
-/-- The concrete all-weak model gives a right-induced identity bialgebra model. -/
-theorem concrete_rightInducedBialgebra_accessible :
-    @IsAccessibleModel.{w}
-      (DistributiveLaw.Bialgebra (DistributiveLaw.id (C := Type w))) _
-      (ModelCategory.rightInducedBialgebra (DistributiveLaw.id (C := Type w))
-        concrete_right_acyclicity concrete_left_acyclicity) :=
-  ModelCategory.isAccessibleModel_rightInducedBialgebra
-    (DistributiveLaw.id (C := Type w)) concrete_right_acyclicity concrete_left_acyclicity
-
-/-- The concrete all-weak model gives a left-induced identity bialgebra model. -/
-theorem concrete_leftInducedBialgebra_accessible :
-    @IsAccessibleModel.{w}
-      (DistributiveLaw.Bialgebra (DistributiveLaw.id (C := Type w))) _
-      (ModelCategory.leftInducedBialgebra (DistributiveLaw.id (C := Type w))
-        concrete_right_acyclicity concrete_left_acyclicity) :=
-  ModelCategory.isAccessibleModel_leftInducedBialgebra
-    (DistributiveLaw.id (C := Type w)) concrete_right_acyclicity concrete_left_acyclicity
-
-#print axioms concrete_rightInducedBialgebra_accessible
-#print axioms concrete_leftInducedBialgebra_accessible
-
-end BialgebraInducedConcrete
 
 end HomotopicalAlgebra.AccessibleModelConsumer

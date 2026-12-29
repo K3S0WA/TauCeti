@@ -546,8 +546,7 @@ namespace Comonad
 
 variable (T : Comonad K)
 
-/-- The forgetful functor from Eilenberg–Moore coalgebras for an accessible comonad is
-accessible. -/
+/-- Eilenberg–Moore coalgebras for an accessible comonad form a locally presentable category. -/
 theorem isLocallyPresentable [IsLocallyPresentable.{w} K]
     [(T : K ⥤ K).IsAccessible.{w}] : IsLocallyPresentable.{w} T.Coalgebra := by
   let _ : IsAccessibleCategory.{w} T.Coalgebra := T.isAccessibleCategory
