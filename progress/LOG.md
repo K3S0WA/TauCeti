@@ -10152,3 +10152,20 @@ The final actual-head review reproduced and every lead has a disposition. Eviden
 logs there. The accepted commit was added to the backup after the records commit. MC §6.2.3
 follows after its prerequisite check. No full-library build, full verifier, external CI, push,
 PR, issue, comment or publication was performed; TauCetiRoadmap#285 stays on hold.
+
+
+## MC §6.2.3 started — 2026-12-29T17:31:52Z
+
+Started Ultramath `smy8zg8hc` on `mc/diagram-derived-kan` from accepted MC §6.2.2 at
+`42bc9abaeb9a58d7a92ad2c1a71b0890caed0832`: one Kimi member at maximum reasoning,
+**400 steps / 720 minutes**. The complete target includes homotopy left/right Kan definitions and
+characteristic APIs, localization independence, invariance/comparison, derived-adjunction
+criteria for both directions, projective/injective replacement criteria, and ordinary consumers.
+Definition-only or Kan-adjunction-only work is not sufficient.
+
+The task requires the file/namespace/universe/interface decision before proving and reuse of the
+existing homotopy-colimit, derived-adjunction and replacement APIs. Focused changed/direct-
+importer checks, actual-head iterative review and `SELF-REVIEW.md` are mandatory. The branch is
+deferred in the backup; accepted MC §6.2.2 was included in the previous refresh at `2ee0af7b0c…`.
+§6.2.4–§6.2.6 remain queued in dependency order. No full-library build, full verifier, external
+CI, push, PR, issue, comment or publication was performed; TauCetiRoadmap#285 stays on hold.
