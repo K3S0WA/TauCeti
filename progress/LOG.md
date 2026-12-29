@@ -9912,3 +9912,19 @@ newest main. Ultramath `smy826cd1` now performs all eight round-4 findings with 
 maximum reasoning, **300 steps / 360 minutes**. The #73735 member continues unchanged. Branch
 `mc/diagram-induced` is only reserved at `b12ac514e…`; no MC §6.1.2 run has started. No full-library
 build, full verifier, external CI, push, PR, issue or comment was performed.
+
+
+## TauCeti#73735 repair accepted and bundled — 2026-12-29T04:00:41Z
+
+Accepted `89ce2f3b929d98abe5f092f7f1bf4629b3f54019` on `pr/sub-cat-model-r1` after checking all
+nine eighteenth-note findings and the explicit Q3 counterexamples. Independent coordinator replay
+passed the eight-module warning-fatal build, all eight source replays, public/private signatures and
+`Cat.{0,1}` consumers, 58 standard-only axiom reports, native LocalAxioms 229/0, focused module-system
+and exact-base scoped lint 229 declarations/zero findings. The member's separate 46 changed/direct-
+importer build passed 19,302 jobs. Evidence: `checks/sub-cat-model-r1/{REVIEW,QUALITY}.md` and
+`.scratch/coordinator-review-cat-model-r1-89ce2f3/`. Ultramath `smy7te4h8` ended solved.
+
+Removed `pr/sub-cat-model-r1` from the backup deferral list immediately after acceptance and rebuilt
+`progress/backup/tauceti-unpushed.bundle`: the accepted head is present, `git bundle verify` passes,
+and manifest size/SHA-256 match. No full verifier, external CI, push, PR, issue or comment was
+performed. The ball round-4 member continues; `pr/sub-well-order-wfs-r1` follows it.
