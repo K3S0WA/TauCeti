@@ -393,14 +393,15 @@ theorem fibrations_accessibleInjectiveModelCategory_le :
 
 section AccessibleDerivedColimits
 
-/-- The projective diagram model structure used by the derived-colimit statements. -/
-noncomputable local instance projectiveModelCategoryForDerived : ModelCategory (D ⥤ M) :=
-  accessibleProjectiveModelCategory D M
-
 /-- For an accessible model category `M` and small `D`, the colimit-constant adjunction is Quillen
 for the accessible projective diagram model structure. -/
 theorem isQuillen_colimConstAdj_accessibleProjectiveModelCategory :
-    (colimConstAdj (J := D) (C := M)).IsQuillen := by
+    @Adjunction.IsQuillen (D ⥤ M) _
+      (accessibleProjectiveModelCategory D M).categoryWithCofibrations
+      (accessibleProjectiveModelCategory D M).categoryWithWeakEquivalences
+      M _ _ _ (colim : (D ⥤ M) ⥤ M) (Functor.const D : M ⥤ (D ⥤ M))
+      (colimConstAdj (J := D) (C := M)) := by
+  let _ : ModelCategory (D ⥤ M) := accessibleProjectiveModelCategory D M
   rw [Adjunction.isQuillen_iff_isRightQuillen]
   constructor
   · intro X Y p hp
@@ -417,7 +418,10 @@ theorem isQuillen_colimConstAdj_accessibleProjectiveModelCategory :
 /-- The standard cofibrant resolution of a diagram is a levelwise trivial fibration in the
 accessible projective structure. -/
 theorem pResolutionObj_trivialFibration_accessibleProjectiveModelCategory (F : D ⥤ M) :
-    (trivialFibrations M).functorCategory D (CofibrantObject.HoCat.pResolutionObj F) := by
+    (trivialFibrations M).functorCategory D
+      (@CofibrantObject.HoCat.pResolutionObj (D ⥤ M) _
+        (accessibleProjectiveModelCategory D M) F) := by
+  let _ : ModelCategory (D ⥤ M) := accessibleProjectiveModelCategory D M
   rw [← trivialFibrations_accessibleProjectiveModelCategory]
   exact ⟨(fibration_iff _).1 inferInstance, (weakEquivalence_iff _).1 inferInstance⟩
 
@@ -427,8 +431,11 @@ variable {H : Type uH} [Category.{vH} H] {HJ : Type uHJ} [Category.{vHJ} HJ]
 
 /-- The ordinary colimit cocone of a projectively cofibrant diagram exhibits a homotopy colimit. -/
 theorem isHomotopyColimitCocone_colimitCocone_of_isCofibrant_accessibleProjectiveModelCategory
-    {F : D ⥤ M} (hF : IsCofibrant F) :
+    {F : D ⥤ M}
+    (hF : @IsCofibrant (D ⥤ M) _
+      (accessibleProjectiveModelCategory D M).categoryWithCofibrations _ F) :
     IsHomotopyColimitCocone (weakEquivalences M) L LJ (colimit.cocone F) := by
+  let _ : ModelCategory (D ⥤ M) := accessibleProjectiveModelCategory D M
   let _ := isQuillen_colimConstAdj_accessibleProjectiveModelCategory D M
   apply (Quillen.isHomotopyColimitCocone_iff_weakEquivalence_colimit_desc_precompose
     L LJ (weakEquivalences_accessibleProjectiveModelCategory D M)
@@ -445,14 +452,15 @@ end AccessibleDerivedColimits
 
 section AccessibleDerivedLimits
 
-/-- The injective diagram model structure used by the derived-limit statements. -/
-noncomputable local instance injectiveModelCategoryForDerived : ModelCategory (D ⥤ M) :=
-  accessibleInjectiveModelCategory D M
-
 /-- For an accessible model category `M` and small `D`, the constant-limit adjunction is Quillen
 for the accessible injective diagram model structure. -/
 theorem isQuillen_constLimAdj_accessibleInjectiveModelCategory :
-    (constLimAdj (J := D) (C := M)).IsQuillen := by
+    @Adjunction.IsQuillen M _ _ _ (D ⥤ M) _
+      (accessibleInjectiveModelCategory D M).categoryWithCofibrations
+      (accessibleInjectiveModelCategory D M).categoryWithWeakEquivalences
+      (Functor.const D : M ⥤ (D ⥤ M)) (lim : (D ⥤ M) ⥤ M)
+      (constLimAdj (J := D) (C := M)) := by
+  let _ : ModelCategory (D ⥤ M) := accessibleInjectiveModelCategory D M
   rw [Adjunction.isQuillen_iff_isLeftQuillen]
   constructor
   · intro X Y p hp
@@ -469,7 +477,10 @@ theorem isQuillen_constLimAdj_accessibleInjectiveModelCategory :
 /-- The standard fibrant resolution of a diagram is a levelwise trivial cofibration in the
 accessible injective structure. -/
 theorem iResolutionObj_trivialCofibration_accessibleInjectiveModelCategory (F : D ⥤ M) :
-    (trivialCofibrations M).functorCategory D (FibrantObject.HoCat.iResolutionObj F) := by
+    (trivialCofibrations M).functorCategory D
+      (@FibrantObject.HoCat.iResolutionObj (D ⥤ M) _
+        (accessibleInjectiveModelCategory D M) F) := by
+  let _ : ModelCategory (D ⥤ M) := accessibleInjectiveModelCategory D M
   rw [← trivialCofibrations_accessibleInjectiveModelCategory]
   exact ⟨(cofibration_iff _).1 inferInstance, (weakEquivalence_iff _).1 inferInstance⟩
 
@@ -479,8 +490,11 @@ variable {H : Type uH} [Category.{vH} H] {HJ : Type uHJ} [Category.{vHJ} HJ]
 
 /-- The ordinary limit cone of an injectively fibrant diagram exhibits a homotopy limit. -/
 theorem isHomotopyLimitCone_limitCone_of_isFibrant_accessibleInjectiveModelCategory
-    {F : D ⥤ M} (hF : IsFibrant F) :
+    {F : D ⥤ M}
+    (hF : @IsFibrant (D ⥤ M) _
+      (accessibleInjectiveModelCategory D M).categoryWithFibrations _ F) :
     IsHomotopyLimitCone (weakEquivalences M) L LJ (limit.cone F) := by
+  let _ : ModelCategory (D ⥤ M) := accessibleInjectiveModelCategory D M
   let _ := isQuillen_constLimAdj_accessibleInjectiveModelCategory D M
   apply (Quillen.isHomotopyLimitCone_iff_weakEquivalence_limit_lift_comp_limMap
     L LJ (weakEquivalences_accessibleInjectiveModelCategory D M)
