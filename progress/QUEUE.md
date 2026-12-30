@@ -58,6 +58,17 @@ collar/gluing results may be used, and finished GT1.2.01–04, 07, 08 and GT1.3.
 result must stop and receive a `progress/HELP.md` entry before moving to the next target.
 
 
+2026-12-30 steering (fork `claude-notes` `7a4c899095197b9a7254c1e71962280ee90e0d8b`, note 26):
+the accepted round-five ball repair `94ef67eda34c` is in the verified backup for the user to push.
+MC §6.2.5 is active as `smy9iqzf0` and MC §6.2.6 is already accepted at `7a2d5384fa`. The three
+review repairs run **one member at a time**: TauCeti#70404 `pr/sub-morse-triad-r5` active as
+`smy9iy24u`, then TauCeti#70406 `pr/sub-ball-exterior-boundary-sum-r6` from `7db584f9f5`, then
+TauCeti#74748 `pr/sub-well-order-wfs-r3` from `4bd98570ee`. The GeometricTopology bundles follow
+only after the third repair. Do not prepare branches for AL §1.2.3–§1.2.5, whose equifiers are
+being submitted in a new form by Claude. GT3.2.14, all §3.3 rows and TauCetiRoadmap#285 stay off
+limits, including within repairs. Changed modules and actual direct importers only.
+
+
 2026-12-30 steering (fork `claude-notes` `5d359d2f2da843b023bf018dc424420f1978bd50`, note 25):
 TauCeti#70405 round-five repair is accepted at `94ef67eda34c` on `pr/sub-ball-exterior-r5`,
 after all four findings and the whole-branch Q1–Q5 review. Its independent gate passed 74

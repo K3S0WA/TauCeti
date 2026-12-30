@@ -10394,3 +10394,27 @@ MC §6.2.5 launch backup refresh `checks/mc-6.2.5/backup-refresh.log` passed wit
 `88606740f6472cbee60018749e55e295c09037e8594e31f0bf08752a8c809da4`; programme
 `3506182871cf42bd09a9e7ab9df63f55cb3fad0b` is included and the new branch remains deferred
 until acceptance.
+
+
+## Note 26 read; TauCeti#70404 round five started — 2026-12-30T02:37:57Z
+
+Read fork `claude-notes` `7a4c899095197b9a7254c1e71962280ee90e0d8b` and the three primary
+Morse review threads (5072255325, 5081376806, 5093091543). The accepted
+`pr/sub-ball-exterior-r5` is already in the verified backup for the user to push. Created
+`pr/sub-morse-triad-r5` from public PR head `2b17246dab9c14de2e45b1b9cffdaf66db78a8d9` and
+merged current upstream `e2c8ac2987a2e87e2003d6742532d36824f7ad20` without conflicts;
+clean merged HEAD is `b548a8ea5471ac34ab7bef027f082cf3ed46ca9a`.
+
+Started Ultramath `smy9iy24u`: one Kimi member at maximum reasoning, **400 steps / 720 minutes**.
+The complete task moves the self-contained splice API to a light `Geometry/Manifold/ContMDiff/`
+module and uses it instead of `triadInterpolation`; replaces compactness by sigma-compactness in
+the interior approximation; generalizes the ordered-semiring zero-sum criterion and multiplicative
+extension with `to_additive`; deletes the unused support wrapper; and adds the missing simp rule.
+It requires external consumers, fresh Q1–Q5 and iterative whole-branch review under note-26 rules
+and official criteria. MC §6.2.5 `smy9iqzf0` continues beside it.
+
+Next, sequentially: TauCeti#70406 boundary-sum r6 from `7db584f9f5`, then TauCeti#74748
+well-order r3 from `4bd98570ee`. GT bundles follow only after the third repair. No AL
+§1.2.3–1.2.5 branch will be prepared. GT3.2.14, §3.3 and TauCetiRoadmap#285 remain off limits.
+No full-library build, full verifier, push, PR, issue, comment, external CI or publication was
+performed.
