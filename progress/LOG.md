@@ -10454,3 +10454,8 @@ TauCeti#70397, the already used §3.1.1 prerequisite. Reports and logs are in
 
 Morse r5 continues; boundary-sum r6 follows only after its acceptance. No full-library build, full
 verifier, push, PR, issue, comment, external CI or publication was performed.
+
+MC §6.2.5 backup refresh `checks/mc-6.2.5/backup-acceptance.log` passed with SHA-256
+`8ee212ed1681e35c1ff6cb4554b043cd70b7f629dcff31c3a155b9f9710b81ad`: the verified bundle
+contains accepted `mc/diagram-homotopy-colimits` head `4c65f6b562f` and programme
+`aace2680c321b0d03adb619ef47fe3d0e1898e33`; only active Morse r5 remains deferred until acceptance.
