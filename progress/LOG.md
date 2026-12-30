@@ -10588,3 +10588,33 @@ comment, external CI or publication was performed.
 Well-order r3 launch backup refresh `checks/sub-well-order-wfs-r3/backup-refresh.log` passed with
 SHA-256 `d23ad9cc7f334a4cf938e33656aade69019740d1a372003a194128c7bf138714`; programme
 `e788c6e1d2f…` is included and only active r3 is deferred until acceptance.
+
+
+## TauCeti#74748 round three accepted — 2026-12-30T14:42:00Z
+
+Accepted `d809336bac9afbdbd87106fc86d6a53694952354` on `pr/sub-well-order-wfs-r3`; Ultramath
+`smy9zrot1` ended solved. The exact-base diff is nine `TauCeti/` files (+2337/−0), SHA-256
+`90d3556763673c1a65251efa651b1b0626c5af6cedfbc521f4a4dc04db6393a6`. All fifteen primary reuse
+findings have checked dispositions: eleven adopted in full, two partly adopted, and two rejected
+with actual errors. Canonical `Factorisation`/`CommSq.LiftStruct`, general restriction, and generalized
+gluing replace the duplicate structures.
+
+Independent coordinator job `jmya71ccq` passed the 12-target warning-fatal build, all nine source
+and 15 external-file checks, 85 public/69 private/82 changed-public signatures, 82 changed-public
+and four principal permitted-axiom outcomes, native 398/0, external 394/0 with no duplicates across
+3,124 dependencies, both module-system checks, exact-base scoped lint (394 declarations/13 linters),
+and final clean state. No Lean-file defect was found.
+
+Under the current Lean-only acceptance instruction, the eight incomplete Q3/Q4 entries
+(D002/D004/D039/D041/D050/D072/D083/D084) are recorded as open report-only items in
+`checks/sub-well-order-wfs-r3/SELF-REVIEW.md`; they were not grounds for rejection. The quality
+pass will be completed in the PR text. Independent elaborated-signature parsing gives 1,646 argument
+and 521 instance groups, rather than the report's 1,628/517. Open-PR coverage is explicitly declined:
+50 of 2,904 enumerated PR diffs were searched before HTTP 429 without `Retry-After`.
+
+Accepted-build cleanup removed only clean bundled worktree `.lake/build` outputs, preserving every
+r3 artifact and leaving 32 GB free. The refreshed safety bundle restores the accepted head and
+contains 15 refs and 34 prerequisites, size 10,650,581 bytes and SHA-256
+`6134ed1f52bfbc1001f0265d9be49e07980a45e5f0f4f0450af708165a637b8c`; it also contains the
+acceptance/self-review commit `0561afd3d3c7`. No full-library build, full verifier, external CI,
+push, PR, issue, comment or publication was performed. The note-24 GT bundles follow.
