@@ -362,8 +362,7 @@ variable {J' : Type uJ'} [SmallCategory J'] [HasColimitsOfShape J' C]
   (LJ' : (J' ⥤ C) ⥤ DJ') [LJ'.IsLocalization ((weakEquivalences C).functorCategory J')]
 
 omit [HasColimitsOfShape J C] [HasColimitsOfShape J' C] in
-/-- Restriction is left Quillen on the diagram model structures exactly when it preserves
-cofibrant diagrams. -/
+/-- A left-Quillen restriction functor preserves cofibrant diagrams. -/
 lemma isCofibrant_whiskerLeft (u : J' ⥤ J)
     [IsLeftQuillen ((Functor.whiskeringLeft J' J C).obj u)]
     (F' : J ⥤ C) [IsCofibrant F'] : IsCofibrant (u ⋙ F') := by
