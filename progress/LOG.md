@@ -10389,3 +10389,8 @@ and iterative review under note-25 rules and official criteria.
 The accepted ball repair is recorded and backed up. No other row was started; all GT bundles wait
 for completion of the current MC row. No full-library build, full verifier, push, PR, issue,
 comment, external CI or publication was performed.
+
+MC §6.2.5 launch backup refresh `checks/mc-6.2.5/backup-refresh.log` passed with SHA-256
+`88606740f6472cbee60018749e55e295c09037e8594e31f0bf08752a8c809da4`; programme
+`3506182871cf42bd09a9e7ab9df63f55cb3fad0b` is included and the new branch remains deferred
+until acceptance.
