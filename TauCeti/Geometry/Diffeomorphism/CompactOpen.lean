@@ -632,4 +632,96 @@ theorem isEmbedding_toContinuousMap_unitSphere_zero :
       f.toContMDiffMap.toContinuousMap) :=
   isEmbedding_toContinuousMap_of_subsingleton
 
+private noncomputable def unitSphereZeroPoint (b : Bool) : TauCeti.unitSphere 0 :=
+  ⟨EuclideanSpace.single 0 (cond b 1 (-1 : ℝ)), by
+    rw [EuclideanSpace.sphere_zero_eq 1 zero_le_one]
+    cases b <;> simp⟩
+
+private theorem unitSphereZeroPoint_false_ne_true :
+    unitSphereZeroPoint false ≠ unitSphereZeroPoint true := by
+  intro h
+  have h' := congrArg (fun x : TauCeti.unitSphere 0 ↦ x.val 0) h
+  norm_num [unitSphereZeroPoint] at h'
+
+private theorem exists_eq_unitSphereZeroPoint (x : TauCeti.unitSphere 0) :
+    ∃ b, x = unitSphereZeroPoint b := by
+  have hx : (x.val 0) ^ 2 = 1 := by
+    simpa [EuclideanSpace.sphere_zero_eq 1 zero_le_one] using x.property
+  rcases sq_eq_one_iff.mp hx with hx | hx
+  · refine ⟨true, ?_⟩
+    apply Subtype.ext
+    ext i
+    fin_cases i
+    simpa [unitSphereZeroPoint] using hx
+  · refine ⟨false, ?_⟩
+    apply Subtype.ext
+    ext i
+    fin_cases i
+    simpa [unitSphereZeroPoint] using hx
+
+private theorem unitSphereZeroPoint_injective : Function.Injective unitSphereZeroPoint := by
+  intro a b h
+  cases a <;> cases b
+  · rfl
+  · exact (unitSphereZeroPoint_false_ne_true h).elim
+  · exact (unitSphereZeroPoint_false_ne_true h.symm).elim
+  · rfl
+
+private theorem unitSphereZeroPoint_surjective : Function.Surjective unitSphereZeroPoint := by
+  intro x
+  obtain ⟨b, hb⟩ := exists_eq_unitSphereZeroPoint x
+  exact ⟨b, hb.symm⟩
+
+/-- An explicit two-point model of the zero sphere. -/
+noncomputable def unitSphereZeroEquiv : Bool ≃ TauCeti.unitSphere 0 :=
+  Equiv.ofBijective unitSphereZeroPoint
+    ⟨unitSphereZeroPoint_injective, unitSphereZeroPoint_surjective⟩
+
+/-- The zero sphere has two points. -/
+theorem natCard_unitSphere_zero : Nat.card (TauCeti.unitSphere 0) = 2 := by
+  simpa using (Nat.card_congr unitSphereZeroEquiv).symm
+
+private noncomputable def unitSphereZeroContinuousMapsEquiv :
+    C(TauCeti.unitSphere 0, TauCeti.unitSphere 0) ≃
+      (TauCeti.unitSphere 0 → TauCeti.unitSphere 0) where
+  toFun f := f
+  invFun f :=
+    let _ : DiscreteTopology (TauCeti.unitSphere 0) := (𝓡 0).discreteTopology _
+    ⟨f, continuous_of_discreteTopology⟩
+  left_inv _f := rfl
+  right_inv _f := rfl
+
+/-- The zero sphere has exactly four continuous self-maps. -/
+theorem natCard_continuousMap_unitSphere_zero :
+    Nat.card C(TauCeti.unitSphere 0, TauCeti.unitSphere 0) = 4 := by
+  let _ : DiscreteTopology (TauCeti.unitSphere 0) := (𝓡 0).discreteTopology _
+  let _ : Finite (TauCeti.unitSphere 0) := finite_of_compact_of_discrete
+  rw [Nat.card_congr unitSphereZeroContinuousMapsEquiv, Nat.card_fun, natCard_unitSphere_zero]
+  norm_num
+
+/-- The zero sphere has exactly two smooth self-diffeomorphisms. -/
+theorem natCard_diffeomorph_unitSphere_zero :
+    Nat.card (TauCeti.unitSphere 0 ≃ₘ^∞⟮𝓡 0, 𝓡 0⟯ TauCeti.unitSphere 0) = 2 := by
+  let _ : DiscreteTopology (TauCeti.unitSphere 0) := (𝓡 0).discreteTopology _
+  let _ : Finite (TauCeti.unitSphere 0) := finite_of_compact_of_discrete
+  rw [Nat.card_congr (mulEquivPermOfDiscreteTopology (𝓡 0) ∞
+    (TauCeti.unitSphere 0)).toEquiv, Nat.card_perm, natCard_unitSphere_zero]
+  norm_num
+
+/-- The constant map to the positive point of the zero sphere. -/
+noncomputable def unitSphereZeroConstant : C(TauCeti.unitSphere 0, TauCeti.unitSphere 0) :=
+  ⟨fun _ ↦ unitSphereZeroPoint true, continuous_const⟩
+
+/-- The constant zero-sphere map is not the image of a diffeomorphism. -/
+theorem unitSphereZeroConstant_notMem_range : unitSphereZeroConstant ∉ Set.range
+    (fun f : TauCeti.unitSphere 0 ≃ₘ^∞⟮𝓡 0, 𝓡 0⟯ TauCeti.unitSphere 0 ↦
+      f.toContMDiffMap.toContinuousMap) := by
+  rintro ⟨f, hf⟩
+  have hfalse : f (unitSphereZeroPoint false) = unitSphereZeroPoint true := by
+    simpa [unitSphereZeroConstant] using DFunLike.congr_fun hf (unitSphereZeroPoint false)
+  have htrue : f (unitSphereZeroPoint true) = unitSphereZeroPoint true := by
+    simpa [unitSphereZeroConstant] using DFunLike.congr_fun hf (unitSphereZeroPoint true)
+  exact unitSphereZeroPoint_false_ne_true
+    (f.toEquiv.injective (hfalse.trans htrue.symm))
+
 end Diffeomorph
