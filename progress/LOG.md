@@ -10518,3 +10518,7 @@ Well-order r3 follows acceptance; the note-24 GT bundles follow that third repai
 §1.2.3–1.2.5 branch is prepared. GT3.2.14, §3.3 and TauCetiRoadmap#285 remain off limits. No
 full-library build, full verifier, push, PR, issue, comment, external CI or publication was
 performed.
+
+Boundary-sum launch backup refresh `checks/sub-ball-exterior-boundary-sum-r6/backup-refresh.log`
+passed with SHA-256 `5070ec3ddad4f98e47612d1c9aa1bd45f363cacafc4acd515bac7a4213640cf5`;
+programme `6b8fbf79945…` is included and only active r6 is deferred until acceptance.
