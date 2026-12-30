@@ -10318,3 +10318,26 @@ Continuation backup refresh `checks/mc-6.2.4/backup-refresh.log` passed with SHA
 `98471b6450edaa4c54cedf36e738f45e2112c72acf56e9812de4ec7837061c19`; programme
 `1a0cb2e44797dac0908438243ef29b4e1a9aa9b4` is included. The pointwise-Kan and ball-exterior
 branches remain explicitly deferred until acceptance.
+
+
+## MC §6.2.4 accepted — 2026-12-30T02:22:36Z
+
+Accepted `a9bd1025b3d11cf379d0083f94408e05590bc306` on `mc/diagram-pointwise-kan`, based on
+accepted MC §6.2.3 `cfdf2e72630b81767138552d4b9a661333267a6d`. Continuation `smy9eafqe`
+ended solved; initial run `smy97hzbx` had exhausted its 400-call budget without a submission.
+The four-file +969/−4 change supplies both pointwise equivalences and arbitrary-localization
+forms, generic Kan comparison/reindexing equations, Guitart-exact comma squares and strict-fiber
+API, equivalence-reindexed lifting consequences, comma-projection cofibrancy/fibrancy, and factored
+replacement criteria. Independent index universes use canonical `ULiftHom` comma shapes and
+whiskered original (co)cones; both arbitrary-localization calcs pass without heartbeat overrides.
+
+Coordinator audit `jmy9i5mpv` independently passed the 5,478-job changed/direct-importer build,
+all four exact-byte source replays, finite/nonidentity/empty/terminal and localized consumers,
+32 standard-only public axiom reports, native **154 declarations / 0 violations**, main/private/
+server artifacts, four module flags, actual long-line/span checks (maximum 50), exact-base scoped
+lint (153 declarations/13 linters/no findings), and the final clean-state guard. The first harness
+stopped only on declaration-span inventory order; the corrected full rerun passed unchanged.
+Reports and logs are in `progress/checks/mc-6.2.4/`.
+
+MC §6.2.5 is now ready and starts after the current TauCeti#70405 verdict. No full-library build,
+full verifier, push, PR, issue, comment, external CI or publication was performed.

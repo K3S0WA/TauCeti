@@ -1,0 +1,5 @@
+local-axioms: TauCeti.AlgebraicTopology.ModelCategory.AccessibleDiagram: checked 93 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Functor.KanExtension.MorphismProperty: checked 10 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.Comma.StructuredArrow.KanExtension: checked 41 compiled declaration(s)
+local-axioms: TauCeti.CategoryTheory.MorphismProperty.Colimits: checked 10 compiled declaration(s)
+local-axioms: checked 4 changed module(s), 154 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

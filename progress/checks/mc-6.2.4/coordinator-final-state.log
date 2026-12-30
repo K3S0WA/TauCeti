@@ -1,0 +1,16 @@
+2026-12-30T02:17:32Z
+## mc/diagram-pointwise-kan
+a9bd1025b3d11cf379d0083f94408e05590bc306
+359	4	TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean
+337	0	TauCeti/CategoryTheory/Comma/StructuredArrow/KanExtension.lean
+248	0	TauCeti/CategoryTheory/Functor/KanExtension/MorphismProperty.lean
+25	0	TauCeti/CategoryTheory/MorphismProperty/Colimits.lean
+44934d233d5b7935b4d05b45212aca1baa2cb5697c140317800cf83a362e44c4  TauCeti/CategoryTheory/MorphismProperty/Colimits.lean
+2576373d73bab8de105d37aff2e6d64c2565d162e712696c9ad1bfa1722bb746  TauCeti/CategoryTheory/Functor/KanExtension/MorphismProperty.lean
+e86999eed332bd504c693e25e14c71df7a1aa86005b6f7c0a45d52c0cdb4849f  TauCeti/CategoryTheory/Comma/StructuredArrow/KanExtension.lean
+57e0a7eca41a06107e0180bc9b8b59090054d2742e3af417c125a6db9cd7ecdc  TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean
+e3ae9363345e4ed133f61b77ad83c9451e5bfc01ce26e1386be00675c1b9f9b8  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-6.2.4-a9bd1025/Consumers.lean
+318089888783d4940bafdd7a31b43e056abe18755e8e55bce7f7643abc978665  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-6.2.4-a9bd1025/LocalizationConsumers.lean
+8b61291f2e56e686d794a4217cdc05786923803b1beccbe6356011d7b500590e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-6.2.4-a9bd1025/PublicAudit.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

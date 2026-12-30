@@ -1,0 +1,4 @@
+TauCeti.CategoryTheory.MorphismProperty.Colimits
+TauCeti.CategoryTheory.Functor.KanExtension.MorphismProperty
+TauCeti.CategoryTheory.Comma.StructuredArrow.KanExtension
+TauCeti.AlgebraicTopology.ModelCategory.AccessibleDiagram

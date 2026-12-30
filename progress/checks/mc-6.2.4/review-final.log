@@ -1,0 +1,62 @@
+
+## Files
+M AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 1415 lines; 8 new public, 0 private
+A CategoryTheory/Comma/StructuredArrow/KanExtension.lean 338 lines; 18 new public, 6 private
+A CategoryTheory/Functor/KanExtension/MorphismProperty.lean 249 lines; 8 new public, 0 private
+M CategoryTheory/MorphismProperty/Colimits.lean 132 lines; 2 new public, 0 private
+
+## Imports: no name declared in the module occurs in the file (unused, or needed only for instances, notation, what it re-exports)
+
+## Names: the last component is declared elsewhere (duplicate? or the same fact for another object?)
+
+## Public declarations without docstring
+
+## Public declarations that nothing else on the branch uses (main result? or should it be private or go?)
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 1184 theorem isHomotopyLeftKanExtension_iff_isHomotopyColimitCocone_of_localization
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 1210 theorem isHomotopyRightKanExtension_iff_isHomotopyLimitCone_of_localization
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean 51 lemma costructuredArrowProj_app
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean 82 lemma structuredArrowProj_app
+
+## Public declarations used in their own file only
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 600 theorem isCofibrant_restrict_costructuredArrowProj_accessibleProjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 645 theorem isFibrant_restrict_structuredArrowProj_accessibleInjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 996 theorem weakEquivalence_leftKan_app_iff_isHomotopyColimitCocone
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 1046 theorem weakEquivalence_rightKan_app_iff_isHomotopyLimitCone
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 1094 theorem isHomotopyLeftKanExtension_iff_isHomotopyColimitCocone
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 1141 theorem isHomotopyRightKanExtension_iff_isHomotopyLimitCone
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean 45 def costructuredArrowProj
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean 76 def structuredArrowProj
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean 144 def projFiber
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean 157 lemma projFiber_obj
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean 178 lemma projFiber_map_right_left
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean 220 def projFiber
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean 233 lemma projFiber_obj
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean 256 lemma projFiber_map_left_right
+CategoryTheory/Functor/KanExtension/MorphismProperty.lean 92 lemma colimit_desc_precompose_coconeAt
+CategoryTheory/Functor/KanExtension/MorphismProperty.lean 124 lemma limit_lift_comp_limMap_coneAt
+CategoryTheory/Functor/KanExtension/MorphismProperty.lean 165 lemma colimit_desc_precompose_whisker_coconeAt
+CategoryTheory/Functor/KanExtension/MorphismProperty.lean 188 lemma limit_lift_comp_limMap_whisker_coneAt
+
+## Private declarations: does the statement mention anything of this file? If not, it is general: public, in its own place
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean 54 def terminalPUnit
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean 85 def initialPUnit
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean 161 def projFiberInitialObject
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean 171 lemma projFiberInitialObject_hom_right_left
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean 237 def projFiberTerminalObject
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean 249 lemma projFiberTerminalObject_hom_left_right
+
+## Possible silent unfolding, without a comment on the line before
+
+## Exposed bodies
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean:143: @[expose] def projFiber : Discrete (f.obj d ⟶ d') ⥤ StructuredArrow d (CostructuredArrow.proj f d') :=
+CategoryTheory/Comma/StructuredArrow/KanExtension.lean:219: @[expose] def projFiber : Discrete (d' ⟶ f.obj d) ⥤ CostructuredArrow (StructuredArrow.proj d' f) d :=
+
+## Long proofs (over 50) and long steps (a have or let over 10 lines: a lemma of its own?)
+
+## Repeated blocks of 4 lines or more
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:1123 = AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:1169 | (hM := hM) (hM' := hM') D M D' f
+CategoryTheory/Functor/KanExtension/MorphismProperty.lean:166 = CategoryTheory/Functor/KanExtension/MorphismProperty.lean:212 | {F F' : C ⥤ M} {G : D ⥤ M} (τ : F' ⟶ F)
+CategoryTheory/Functor/KanExtension/MorphismProperty.lean:190 = CategoryTheory/Functor/KanExtension/MorphismProperty.lean:233 | (η : ((Functor.whiskeringLeft C D M).obj f).obj G ⟶ F)
+
+## Words in comments
+CategoryTheory/Functor/KanExtension/MorphismProperty.lean:122: /-- The limit map induced by replacing the target of a right Kan candidate is the ordinary Kan

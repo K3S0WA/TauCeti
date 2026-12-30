@@ -1,0 +1,68 @@
+'CategoryTheory.MorphismProperty.IsStableUnderColimitsOfShape.of_final' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.MorphismProperty.IsStableUnderLimitsOfShape.of_initial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Functor.lan_map_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Functor.ran_map_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Functor.colimit_desc_precompose_coconeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Functor.limit_lift_comp_limMap_coneAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Functor.colimit_desc_precompose_whisker_coconeAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Functor.limit_lift_comp_limMap_whisker_coneAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Functor.colimit_desc_precompose_whisker_coconeAt_mem_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Functor.limit_lift_comp_limMap_whisker_coneAt_mem_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.TwoSquare.costructuredArrowProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.TwoSquare.costructuredArrowProj_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.TwoSquare.structuredArrowProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.TwoSquare.structuredArrowProj_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.hasPointwiseLeftKanExtensionAt_costructuredArrowProj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.hasPointwiseRightKanExtensionAt_structuredArrowProj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.CostructuredArrow.projFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.StructuredArrow.projFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.trivialFibrations_ran_comp_costructuredArrowProj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.trivialCofibrations_lan_comp_structuredArrowProj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isCofibrant_restrict_costructuredArrowProj_accessibleProjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isFibrant_restrict_structuredArrowProj_accessibleInjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.weakEquivalence_leftKan_app_iff_isHomotopyColimitCocone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.weakEquivalence_rightKan_app_iff_isHomotopyLimitCone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isHomotopyLeftKanExtension_iff_isHomotopyColimitCocone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isHomotopyRightKanExtension_iff_isHomotopyLimitCone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isHomotopyLeftKanExtension_iff_isHomotopyColimitCocone_of_localization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isHomotopyRightKanExtension_iff_isHomotopyLimitCone_of_localization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.CostructuredArrow.projFiber_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.CostructuredArrow.projFiber_map_right_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.StructuredArrow.projFiber_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.StructuredArrow.projFiber_map_left_right' depends on axioms: [propext, Classical.choice, Quot.sound]
