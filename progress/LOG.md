@@ -10693,3 +10693,25 @@ the process error. The next assignments are the note's three part-B bundles clai
 GT3.1.06–3.1.11 together, GT3.2.03–3.2.06 together, then GT3.1.28, 3.1.38 and 3.2.13. Nothing of
 TauCetiRoadmap#285. Only changed modules and actual direct importers are built; the safety bundle
 is refreshed after every accepted commit.
+
+
+## Note-24 part B launched — 2026-12-30T17:31:00Z
+
+Completed the new mandatory assignment/exclusion check against `claude-notes` `71bb5753df36` and
+#8011. Note 24 A.3 excludes GT3.2.14 and all §3.3 rows, which remain untouched. Part B.1/B.2 are
+assigned and outside every exclusion; B.3 has not started. Upstream main is
+`addc90d241877d5c6b91cbe09b4d502bc85bd91c`, with unchanged Lean/Mathlib pins and shared packages.
+
+Started Ultramath `smyaeq5ig` with two Kimi members at maximum reasoning, **800 calls / 720 minutes**:
+
+1. `gt/compact-open-comparison` in `verify-gt-compact-open`: **GT3.1.06–GT3.1.11 together**,
+   including continuity/injectivity, the chart-cutoff positive-dimensional non-embedding
+   counterexample, both zero-dimensional discreteness results and the zero-dimensional embedding.
+2. `gt/smooth-family-topology` in `verify-gt-smooth-family-topology`: **GT3.2.03–GT3.2.06 together**,
+   including the smooth-adjoint bijection, the `exp(i |t|) z` counterexample, compact-open
+   coarseness and strictness via `exp(i sin(kθ)/k) z` with derivative `i z`.
+
+Public checks found no exact competing PR; #73220 and #67560 are unrelated. No GT3.2.14, §3.3,
+#285, other roadmap row, full-library build, full verifier, push, PR, issue, comment or external CI
+action was started. Only changed modules and actual direct importers are built. The safety bundle is
+refreshed after every accepted commit.

@@ -1,0 +1,8 @@
+swarm=smyaeq5ig (two Kimi members, max reasoning, 800 calls, 720 minutes)
+upstream=addc90d241877d5c6b91cbe09b4d502bc85bd91c
+lean=leanprover/lean4:v4.38.0-rc2
+mathlib=3b556f815b813d7d43e156c4ffc2c07abb413ce0
+direction_A=GT3.1.06–GT3.1.11 compact-open comparison, verify-gt-compact-open/gt/compact-open-comparison
+direction_B=GT3.2.03–GT3.2.06 smooth-family characterization/topology, verify-gt-smooth-family-topology/gt/smooth-family-topology
+excluded=GT3.2.14 parked, every §3.3 row, TauCetiRoadmap#285
+bundle_3=not started; follows acceptance of bundles 1 and 2
