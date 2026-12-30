@@ -79,6 +79,16 @@ namespace TauCeti
 
 variable {B : Type*} {𝕜 : Type*} {E₁ E₂ : B → Type*}
 
+/-- The fibre norm of the direct sum `E₁ ×ᵇ E₂`, the maximum of the norms of the components, is
+continuous when those of `E₁` and `E₂` are. -/
+instance [∀ x, NormedAddCommGroup (E₁ x)] [∀ x, NormedAddCommGroup (E₂ x)] {V₁ V₂ : Type*}
+    [TopologicalSpace (TotalSpace V₁ E₁)] [TopologicalSpace (TotalSpace V₂ E₂)]
+    [ContinuousFiberNorm V₁ E₁] [ContinuousFiberNorm V₂ E₂] :
+    ContinuousFiberNorm (V₁ × V₂) (E₁ ×ᵇ E₂) :=
+  have h := (FiberBundle.Prod.isInducing_diag V₁ E₁ V₂ E₂).continuous
+  ⟨((ContinuousFiberNorm.continuous_norm (F := V₁) (E := E₁)).comp h.fst).max
+    ((ContinuousFiberNorm.continuous_norm (F := V₂) (E := E₂)).comp h.snd)⟩
+
 -- The copy must unfold to `E₁ ×ᵇ E₂` and its instances to those of the product, so that the
 -- bundle structure and the smooth sections of the product are those of the copy. The field `𝕜`
 -- does not enter the type, only the norm and inner product of its fibres.

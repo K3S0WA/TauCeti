@@ -77,6 +77,8 @@ vector bundle.
   supported function, is bounded by a constant times the fibre norm.
 * `Bundle.Trivialization.exists_eventually_norm_le_mul_norm_symm`: the local version of the lower
   bound, near each point of the base set, with no compactness assumption.
+* `TauCeti.continuousAt_totalSpace_of_tendsto_norm`: a map into the total space is continuous at a
+  point which it sends to a zero vector if its projection is and its fibre norm tends to zero.
 * `TauCeti.ContinuousFiberNorm.isContinuousFiberNorm_norm`: for a finite-dimensional model fibre,
   continuity on the total space makes the fibre norms a continuous fibre norm in the sense of
   `TauCeti.IsContinuousFiberNorm`, which is uniform on the unit ball of the model fibre.
@@ -363,6 +365,32 @@ theorem exists_eventually_norm_le_mul_norm_symm (e : Trivialization F (π F E)) 
   linarith
 
 end Bundle.Trivialization
+
+variable (𝕜) in
+include 𝕜 in
+/-- **Continuity at a zero vector.** Let `E` be a vector bundle of finite rank with continuous fibre
+norm. A map `f` into its total space with `f x₀` a zero vector is continuous at `x₀` if its
+projection to the base is, and if the norm of `f x` tends to zero as `x` tends to `x₀`. -/
+theorem TauCeti.continuousAt_totalSpace_of_tendsto_norm [VectorBundle 𝕜 F E]
+    {X : Type*} [TopologicalSpace X]
+    {f : X → TotalSpace F E} {x₀ : X} (hproj : ContinuousAt (fun x ↦ (f x).proj) x₀)
+    (h₀ : (f x₀).snd = 0) (hnorm : Tendsto (fun x ↦ ‖(f x).snd‖) (𝓝 x₀) (𝓝 0)) :
+    ContinuousAt f x₀ := by
+  let e := trivializationAt F E (f x₀).proj
+  have hx₀ : (f x₀).proj ∈ e.baseSet := mem_baseSet_trivializationAt F E _
+  rw [FiberBundle.continuousAt_totalSpace]
+  refine ⟨hproj, ?_⟩
+  have hcoord {v : TotalSpace F E} (hv : v.proj ∈ e.baseSet) :
+      (e v).2 = e.continuousLinearMapAt 𝕜 v.proj v.snd := by
+    rw [e.continuousLinearMapAt_apply 𝕜, e.linearMapAt_apply, ite_eq_left hv]
+  have hzero : (e (f x₀)).2 = 0 := by rw [hcoord hx₀, h₀, map_zero]
+  -- Near `x₀` the coordinates of `f x` are bounded by a multiple of the fibre norm.
+  obtain ⟨C, hC⟩ := e.exists_eventually_norm_le_mul_norm_symm 𝕜 hx₀
+  rw [ContinuousAt]
+  refine hzero ▸ squeeze_zero_norm' ?_ (by simpa using hnorm.const_mul C)
+  filter_upwards [hproj.eventually hC, hproj (e.open_baseSet.mem_nhds hx₀)] with x hx hxe
+  refine (hx _).trans_eq ?_
+  rw [hcoord hxe, ← e.symmL_apply (R := 𝕜) hxe, e.symmL_continuousLinearMapAt hxe]
 
 end Compact
 
