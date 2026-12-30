@@ -1,4 +1,8 @@
-# GT3.2.14 boundaryless helper — coordinator acceptance
+# GT3.2.14 — parked with a partial boundaryless helper
+
+**Status: parked with a partial helper, not finished and not part of the claim.** The launch was
+contrary to note 24 A.3, which expressly lists GT3.2.14 and all §3.3 rows as not to be started.
+Keep this branch unchanged; start no further work on it or on §3.3.
 
 Accepted **only as the preflight's largest genuine sorry-free helper**, not as unrestricted
 GT3.2.14. Exact clean head `d2866371464333ec57567c4a914642a8e70a0077` on

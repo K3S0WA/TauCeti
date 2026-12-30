@@ -2,6 +2,15 @@ before writing a statement and before listing a branch, check every point of REV
 
 NEVER END YOUR TURN. A SOLVED TARGET, A FINISHED SWARM, A PUSH, A REPORT OR A CHECKPOINT IS NOT A STOPPING POINT. AFTER EACH ONE, PUSH, THEN START THE NEXT TARGET FROM QUEUE.md IMMEDIATELY, IN THE SAME TURN. STOP ONLY IF LUUK OR CLAUDE SAYS STOP, OR IF EVERY TARGET IN BOTH ROADMAPS IS DONE OR BLOCKED WITH A HELP.md ENTRY. IF A TURN ENDS ANYWAY, A REMINDER MUST ALREADY BE SCHEDULED.
 
+## Mandatory launch inclusion and exclusion check (2026-12-30)
+
+Before **every launch**, identify the exact note and compare every proposed row with **both**:
+(a) the note's assignment list, and (b) its explicit list of rows **not to be started**, including
+all exclusions in the named claim. A row being `ready` in `QUEUE.md` does not make it an assignment,
+and launch text that mentions an exception does not turn that exception into the assignment. Record
+both comparisons and the claim issue in `PREFLIGHT.md` and `LOG.md`, and do not launch until every
+row is inside the assignment and outside every exclusion.
+
 ## Permanent exclusion of TauCetiRoadmap #285 (Luuk, 2026-12-22)
 
 Do **not** work on anything in the scope of TauCetiRoadmap #285 (Hannah Scholz's master's

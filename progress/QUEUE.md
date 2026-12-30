@@ -64,9 +64,11 @@ MC §6.2.5 is accepted at `4c65f6b562f` and MC §6.2.6 at `7a2d5384fa`. The thre
 review repairs run **one member at a time**: TauCeti#70404 `pr/sub-morse-triad-r5` accepted at
 `e72fecff80c`, TauCeti#70406 `pr/sub-ball-exterior-boundary-sum-r6` accepted at `0a42e562c6f`,
 then TauCeti#74748 `pr/sub-well-order-wfs-r3` accepted at `d809336bac9a`; `smy9zrot1` ended solved.
-GT3.3.01 is accepted at `558e0263c3e7`. GT3.2.14 has an accepted boundaryless helper at
-`d28663714643`; its unrestricted boundary/corner form remains open. `smya92o16` ended with two
-accepted solutions. Do not prepare branches for AL §1.2.3–§1.2.5, whose equifiers are
+Correction: note 24 A.3 expressly excludes GT3.2.14 and all §3.3 rows. GT3.2.14 is **parked**
+with partial helper `d28663714643`, not finished; GT3.3.01's local `558e0263c3e7` is outside the
+claim. Start nothing further on either or on §3.3. Next are part B bundles GT3.1.06–3.1.11 and
+GT3.2.03–3.2.06 together, followed by GT3.1.28, 3.1.38 and 3.2.13, all claimed in #8011. Do not
+prepare branches for AL §1.2.3–§1.2.5, whose equifiers are
 being submitted in a new form by Claude. GT3.2.14, all §3.3 rows and TauCetiRoadmap#285 stay off
 limits, including within repairs. Changed modules and actual direct importers only.
 

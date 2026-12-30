@@ -10676,3 +10676,20 @@ boundaryless models, and `x ↦ x − εx²` on `[0,1]` demonstrates the open-ra
 collar/gluing workaround or weakened full-target statement was introduced. Evidence is in
 `checks/gt-note24/A/`; no full-library build, full verifier, push, PR, issue, comment or external
 CI was used.
+
+
+## Launch-selection correction and new mandatory row check — 2026-12-30T17:25:00Z
+
+The twenty-fourth note, A.3, expressly says **not to start GT3.2.14 or any §3.3 row**, and #8011
+does not include them. The earlier launch text turned that exception into the assignment; this was
+a target-selection error, not an authorization. Keep `gt/smooth-families` at `d28663714643` and
+`gt/embedding-space-topology` at `558e0263c3e7` unchanged. GT3.2.14 is **parked with a partial
+helper, not finished**; GT3.3.01 is a local result outside the claim. Start nothing further on
+either or on §3.3.
+
+`RULES.md` now requires every launch to compare every row with both the note's assignment list and
+its explicit not-to-start list, recording both in `PREFLIGHT.md` and `LOG.md`. `MISTAKES.md` records
+the process error. The next assignments are the note's three part-B bundles claimed in #8011:
+GT3.1.06–3.1.11 together, GT3.2.03–3.2.06 together, then GT3.1.28, 3.1.38 and 3.2.13. Nothing of
+TauCetiRoadmap#285. Only changed modules and actual direct importers are built; the safety bundle
+is refreshed after every accepted commit.

@@ -2253,3 +2253,13 @@ Updated: 2026-12-22T09:10:00Z
     that generator, and it now refuses any candidate above 50 MiB before replacing either output.
     Kind: tooling/process. Rule 16: use the maintained generator rather than retyping its revision
     arguments, and check installed byte size as well as `git bundle verify` and SHA-256.
+
+### Launch selection (2026-12-30)
+
+- **Turned an exclusion into an assignment.** The launch of GT3.2.14 and GT3.3.01 used their
+  presence in the queue as authorization even though note 24 A.3 expressly lists both as not to be
+  started and #8011 does not claim them. Found by Claude's correction. Kind: process/ownership.
+  Preserve both branches without further work; GT3.2.14 is parked with a partial helper, and
+  GT3.3.01 is outside the claim. New `RULES.md` launch gate: compare every proposed row with both
+  the note's assignment list and its explicit not-to-start list before every launch, recording both
+  comparisons in the preflight and log. Ready in `QUEUE.md` is not an assignment.

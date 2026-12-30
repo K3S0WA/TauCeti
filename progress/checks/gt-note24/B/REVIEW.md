@@ -1,5 +1,9 @@
 # GT3.3.01 — coordinator acceptance
 
+**Assignment correction:** note 24 A.3 lists every §3.3 row as not to be started, and #8011 does
+not include this row. This local result is outside the claim. Keep the branch unchanged and start
+no further §3.3 work.
+
 Accepted exact clean head `558e0263c3e747f515a50b18d3d1e89055f30889` on
 `gt/embedding-space-topology`, with exact parent `2e8097d2d16d530eb1a2fa9bb49bb23b7007f055`.
 The only change is the new 168-line `TauCeti/Geometry/Manifold/SmoothEmbedding/Topology.lean`,
