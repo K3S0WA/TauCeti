@@ -994,12 +994,10 @@ omit hM' in
 /-- A projectively cofibrant replacement detects the homotopy-colimit universal property of
 the induced cocone at one object, on the small `ULiftHom` comma category. -/
 theorem weakEquivalence_leftKan_app_iff_isHomotopyColimitCocone
-    [∀ X : D ⥤ M, f.HasLeftKanExtension X]
-    {F : D ⥤ M} {G : D' ⥤ M}
+    [∀ X : D ⥤ M, f.HasLeftKanExtension X] {F : D ⥤ M} {G : D' ⥤ M}
     (η : F ⟶ (restrictionLocalizerMorphism (weakEquivalences M) f).functor.obj G)
     {F' : D ⥤ M} (τ : F' ⟶ F)
-    (hτ : (weakEquivalences M).functorCategory D τ)
-    (hF' : @IsCofibrant (D ⥤ M) _
+    (hτ : (weakEquivalences M).functorCategory D τ) (hF' : @IsCofibrant (D ⥤ M) _
       (@accessibleProjectiveModelCategory D _ M _ _ hM).categoryWithCofibrations _ F')
     (d' : D') :
     (weakEquivalences M)
@@ -1013,6 +1011,8 @@ theorem weakEquivalence_leftKan_app_iff_isHomotopyColimitCocone
   let _ : IsLocallyPresentable.{max w w'} M := hMmax.isLocallyPresentable
   let _ (d'' : D') : HasColimitsOfShape (CostructuredArrow f d'') M :=
     HasColimitsOfShape.of_small M _
+  let _ : f.HasPointwiseLeftKanExtension F' := fun d'' =>
+    hasPointwiseLeftKanExtensionAt_costructuredArrowProj f d'' F'
   let _ := HasColimitsOfShape.of_small M (ULiftHom.{w'} (CostructuredArrow f d'))
   let commaMC : ModelCategory (ULiftHom.{w'} (CostructuredArrow f d') ⥤ M) :=
     @accessibleProjectiveModelCategory _ _ M _ _ hMmax
@@ -1044,12 +1044,10 @@ omit hM' in
 /-- An injectively fibrant replacement detects the homotopy-limit universal property of the
 induced cone at one object, on the small `ULiftHom` comma category. -/
 theorem weakEquivalence_rightKan_app_iff_isHomotopyLimitCone
-    [∀ X : D ⥤ M, f.HasRightKanExtension X]
-    {G : D' ⥤ M} {F : D ⥤ M}
+    [∀ X : D ⥤ M, f.HasRightKanExtension X] {G : D' ⥤ M} {F : D ⥤ M}
     (η : (restrictionLocalizerMorphism (weakEquivalences M) f).functor.obj G ⟶ F)
     {F' : D ⥤ M} (τ : F ⟶ F')
-    (hτ : (weakEquivalences M).functorCategory D τ)
-    (hF' : @IsFibrant (D ⥤ M) _
+    (hτ : (weakEquivalences M).functorCategory D τ) (hF' : @IsFibrant (D ⥤ M) _
       (@accessibleInjectiveModelCategory D _ M _ _ hM).categoryWithFibrations _ F')
     (d' : D') :
     (weakEquivalences M)
@@ -1062,6 +1060,8 @@ theorem weakEquivalence_rightKan_app_iff_isHomotopyLimitCone
   let _ : IsLocallyPresentable.{max w w'} M := hMmax.isLocallyPresentable
   let _ (d'' : D') : HasLimitsOfShape (StructuredArrow d'' f) M :=
     HasLimitsOfShape.of_small M _
+  let _ : f.HasPointwiseRightKanExtension F' := fun d'' =>
+    hasPointwiseRightKanExtensionAt_structuredArrowProj f d'' F'
   let _ := HasLimitsOfShape.of_small M (ULiftHom.{w'} (StructuredArrow d' f))
   let commaMC : ModelCategory (ULiftHom.{w'} (StructuredArrow d' f) ⥤ M) :=
     @accessibleInjectiveModelCategory _ _ M _ _ hMmax

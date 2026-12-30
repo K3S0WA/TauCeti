@@ -9,7 +9,6 @@ public import TauCeti.CategoryTheory.Comma.Projection
 public import TauCeti.CategoryTheory.Functor.KanExtension.MorphismProperty
 public import TauCeti.CategoryTheory.MorphismProperty.Colimits
 public import Mathlib.CategoryTheory.GuitartExact.KanExtension
-public import Mathlib.CategoryTheory.MorphismProperty.LiftingProperty
 public import Mathlib.AlgebraicTopology.ModelCategory.Basic
 public import Mathlib.CategoryTheory.Limits.IsConnected
 
@@ -47,6 +46,7 @@ def costructuredArrowProj : TwoSquare (CostructuredArrow.proj f d')
     ((Functor.const _).obj (Discrete.mk PUnit.unit)) f (Functor.fromPUnit d') :=
   CostructuredArrow.ι d' f
 
+/-- The transformation of the costructured-arrow projection square is the canonical arrow. -/
 @[simp]
 lemma costructuredArrowProj_app (X : CostructuredArrow f d') :
     (costructuredArrowProj f d').app X = X.hom := (rfl)
@@ -77,6 +77,7 @@ def structuredArrowProj : TwoSquare ((Functor.const _).obj (Discrete.mk PUnit.un
     (StructuredArrow.proj d' f) (Functor.fromPUnit d') f :=
   StructuredArrow.ι d' f
 
+/-- The transformation of the structured-arrow projection square is the canonical arrow. -/
 @[simp]
 lemma structuredArrowProj_app (X : StructuredArrow d' f) :
     (structuredArrowProj f d').app X = X.hom := (rfl)
@@ -137,7 +138,8 @@ lemma hasPointwiseRightKanExtensionAt_structuredArrowProj {M : Type*} [Category*
 
 namespace CostructuredArrow
 
-/-- The inclusion of the strict fiber of `CostructuredArrow.proj f d'` at `d`. -/
+/-- The inclusion of the strict fiber of `CostructuredArrow.proj f d'` at `d`.
+The object and map statements below need the included object and arrow to be visible. -/
 @[expose]
 def projFiber : Discrete (f.obj d ⟶ d') ⥤ StructuredArrow d (CostructuredArrow.proj f d') :=
   (Discrete.functor fun g => CostructuredArrow.mk g).toStructuredArrow d
@@ -148,6 +150,13 @@ def projFiber : Discrete (f.obj d ⟶ d') ⥤ StructuredArrow d (CostructuredArr
       obtain rfl := Discrete.eq_of_hom g
       simp)
 
+
+/-- An object of the strict costructured-arrow fiber is the identity structured arrow on the
+corresponding costructured arrow. -/
+@[simp]
+lemma projFiber_obj (X : Discrete (f.obj d ⟶ d')) :
+    (projFiber f d' d).obj X =
+      StructuredArrow.mk (Y := CostructuredArrow.mk X.as) (𝟙 d) := (rfl)
 
 private def projFiberInitialObject (X : StructuredArrow d (CostructuredArrow.proj f d')) :
     CostructuredArrow (projFiber f d' d) X where
@@ -162,12 +171,15 @@ private def projFiberInitialObject (X : StructuredArrow d (CostructuredArrow.pro
 private lemma projFiberInitialObject_hom_right_left
     (X : StructuredArrow d (CostructuredArrow.proj f d')) :
     (projFiberInitialObject f d' d X).hom.right.left = X.hom :=
-  rfl
+  (rfl)
 
-private lemma projFiber_map_eqToHom_right_left {X Y : Discrete (f.obj d ⟶ d')}
-    (h : X.as = Y.as) :
-    ((projFiber f d' d).map (Discrete.eqToHom h)).right.left = 𝟙 d := by
-  cases h
+/-- The underlying source map of a strict-fiber morphism is the identity. -/
+@[simp]
+lemma projFiber_map_right_left {X Y : Discrete (f.obj d ⟶ d')} (g : X ⟶ Y) :
+    ((projFiber f d' d).map g).right.left = 𝟙 d := by
+  cases X
+  cases Y
+  obtain rfl := Discrete.eq_of_hom g
   rfl
 
 instance : (projFiber f d' d).Initial where
@@ -188,12 +200,11 @@ instance : (projFiber f d' d).Initial where
           apply StructuredArrow.hom_ext
           apply CostructuredArrow.hom_ext
           rw [StructuredArrow.comp_right, CostructuredArrow.comp_left,
-            projFiber_map_eqToHom_right_left, projFiberInitialObject_hom_right_left,
+            projFiber_map_right_left, projFiberInitialObject_hom_right_left,
             hright Y]
           · dsimp only [projFiber, Functor.toStructuredArrow, Discrete.functor, z,
               projFiberInitialObject]
-            simp
-          · exact (hz Y).symm))
+            simp))
       (fun Y m => by
         apply CostructuredArrow.hom_ext
         exact Subsingleton.elim _ _))
@@ -202,7 +213,8 @@ end CostructuredArrow
 
 namespace StructuredArrow
 
-/-- The inclusion of the strict fiber of `StructuredArrow.proj d' f` at `d`. -/
+/-- The inclusion of the strict fiber of `StructuredArrow.proj d' f` at `d`.
+The object and map statements below need the included object and arrow to be visible. -/
 @[expose]
 def projFiber : Discrete (d' ⟶ f.obj d) ⥤ CostructuredArrow (StructuredArrow.proj d' f) d :=
   (Discrete.functor fun g => StructuredArrow.mk g).toCostructuredArrow (StructuredArrow.proj d' f) d
@@ -213,6 +225,13 @@ def projFiber : Discrete (d' ⟶ f.obj d) ⥤ CostructuredArrow (StructuredArrow
       obtain rfl := Discrete.eq_of_hom g
       simp)
 
+
+/-- An object of the strict structured-arrow fiber is the identity costructured arrow on the
+corresponding structured arrow. -/
+@[simp]
+lemma projFiber_obj (X : Discrete (d' ⟶ f.obj d)) :
+    (projFiber f d' d).obj X =
+      CostructuredArrow.mk (Y := StructuredArrow.mk X.as) (𝟙 d) := (rfl)
 
 private def projFiberTerminalObject (X : CostructuredArrow (StructuredArrow.proj d' f) d) :
     StructuredArrow X (StructuredArrow.projFiber f d' d) where
@@ -229,12 +248,15 @@ private def projFiberTerminalObject (X : CostructuredArrow (StructuredArrow.proj
 private lemma projFiberTerminalObject_hom_left_right
     (X : CostructuredArrow (StructuredArrow.proj d' f) d) :
     (projFiberTerminalObject f d' d X).hom.left.right = X.hom :=
-  rfl
+  (rfl)
 
-private lemma projFiber_map_eqToHom_left_right {X Y : Discrete (d' ⟶ f.obj d)}
-    (h : X.as = Y.as) :
-    ((StructuredArrow.projFiber f d' d).map (Discrete.eqToHom h)).left.right = 𝟙 d := by
-  cases h
+/-- The underlying source map of a strict-fiber morphism is the identity. -/
+@[simp]
+lemma projFiber_map_left_right {X Y : Discrete (d' ⟶ f.obj d)} (g : X ⟶ Y) :
+    ((StructuredArrow.projFiber f d' d).map g).left.right = 𝟙 d := by
+  cases X
+  cases Y
+  obtain rfl := Discrete.eq_of_hom g
   rfl
 
 instance : (projFiber f d' d).Final where
@@ -255,12 +277,11 @@ instance : (projFiber f d' d).Final where
           apply CostructuredArrow.hom_ext
           apply StructuredArrow.hom_ext
           rw [CostructuredArrow.comp_left, StructuredArrow.comp_right,
-            projFiber_map_eqToHom_left_right, projFiberTerminalObject_hom_left_right,
+            projFiber_map_left_right, projFiberTerminalObject_hom_left_right,
             hleft Y]
           · dsimp only [projFiber, Functor.toCostructuredArrow, Discrete.functor, z,
               projFiberTerminalObject]
-            simp
-          · exact hz Y))
+            simp))
       (fun Y m => by
         apply StructuredArrow.hom_ext
         exact Subsingleton.elim _ _))

@@ -179,6 +179,7 @@ lemma colimit_desc_precompose_whisker_coconeAt
   apply colimit.hom_ext
   intro j
   rw [colimit.ι_desc, Functor.Final.ι_colimitIso_hom_assoc, colimit.ι_desc]
+  -- Both sides are now the same leg of the induced cocone.
   rfl
 
 omit [∀ X : C ⥤ M, f.HasLeftKanExtension X] in
