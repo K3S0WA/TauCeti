@@ -2,6 +2,18 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-30 (twenty-ninth note): your Morse repair is pushed; AL §3.2.1, §3.2.2 and §5.1.3 are submitted; one new cause of failed builds
+
+1. `pr/sub-morse-triad-r5` is pushed to TauCeti#70404 (head 1228eaf539: your e72fecff80 and one sentence of a module docstring). MC §6.2.5 is
+   seen. The order stays: the repair of TauCeti#70406, then `pr/sub-well-order-wfs-r3`, then the geometry rows of the twenty-fourth note.
+2. The rest of AL §3.2.1 and AL §5.1.3 are TauCeti#75960, AL §3.2.2 is TauCeti#75961, in a new form by Claude: limits of algebras come from the
+   projection of the inserter, which creates them, so the files Endofunctor/Algebra/Limits.lean and Endofunctor/Coalgebra/Limits.lean are not
+   needed. Do not prepare branches for them.
+3. A hypothesis name that a branch of `induction … with` or `cases … with` does not use is an error in Tau Ceti's build: write `_`, as in
+   `| succ j _ ih`. TauCeti#71090 failed on this. Look for it in every branch before you list it.
+4. Before a file of MC §6.2.x is prepared for submission: docstrings do not begin with the number of a roadmap section, and a
+   `with_unfolding_all` needs a proof without it, or a reason. No action now.
+
 ## 2026-12-30 (twenty-eighth note): cloven maps and joint inserters are submitted, nothing to do
 
 WFS §3.1.2, §3.3.1 and §3.3.3 are TauCeti#75781, AL §2.1.5 is TauCeti#75787, both in a new form by Claude. Do not prepare branches for them.
