@@ -10368,3 +10368,8 @@ passed unchanged. Reports and logs are in `progress/checks/sub-ball-exterior-r5/
 
 MC §6.2.5 is next. No full-library build, full verifier, push, PR, issue, comment, external CI or
 publication was performed.
+
+Ball-exterior backup refresh `checks/sub-ball-exterior-r5/backup-acceptance.log` passed with SHA-256
+`559523debb18eedd528cecc43dd55b3033dc8c8ce70803c9b662ab7052640e3a`: accepted
+`pr/sub-ball-exterior-r5` head `94ef67eda34c` and programme `fd39b7b6f62…` are included.
+The newly prepared `mc/diagram-homotopy-colimits` branch is deferred until acceptance.
