@@ -361,6 +361,22 @@ variable {J' : Type uJ'} [SmallCategory J'] [HasColimitsOfShape J' C]
   [ModelCategory (J' ⥤ C)] {DJ' : Type uDJ'} [Category.{vDJ'} DJ']
   (LJ' : (J' ⥤ C) ⥤ DJ') [LJ'.IsLocalization ((weakEquivalences C).functorCategory J')]
 
+omit [HasColimitsOfShape J C] [HasColimitsOfShape J' C] in
+/-- Restriction is left Quillen on the diagram model structures exactly when it preserves
+cofibrant diagrams. -/
+lemma isCofibrant_whiskerLeft (u : J' ⥤ J)
+    [IsLeftQuillen ((Functor.whiskeringLeft J' J C).obj u)]
+    (F' : J ⥤ C) [IsCofibrant F'] : IsCofibrant (u ⋙ F') := by
+  let U := (Functor.whiskeringLeft J' J C).obj u
+  let _ : PreservesColimitsOfShape (Discrete PEmpty.{1}) U :=
+    whiskeringLeft_preservesColimitsOfShape _ _
+  let _ : Cofibration (initial.to F') := (isCofibrant_iff _).1 inferInstance
+  -- The restriction functor is definitionally precomposition by `u`.
+  change IsCofibrant (U.obj F')
+  rw [isCofibrant_iff_of_isInitial (U.map (initial.to F'))
+    (initialIsInitial.isInitialObj U (⊥_ (J ⥤ C)))]
+  infer_instance
+
 /-- **ModelCategories §6.2.5.** Restriction along a right adjoint preserves homotopy-colimit
 cocones when restriction is left Quillen on the two diagram model structures. -/
 theorem isHomotopyColimitCocone_whisker_of_isRightAdjoint
@@ -375,22 +391,13 @@ theorem isHomotopyColimitCocone_whisker_of_isRightAdjoint
     IsHomotopyColimitCocone (weakEquivalences C) L LJ' (c.whisker u) := by
   let F' := CofibrantObject.HoCat.resolutionObj F
   let τ := CofibrantObject.HoCat.pResolutionObj F
-  let U := (Functor.whiskeringLeft J' J C).obj u
-  let _ : PreservesColimitsOfShape (Discrete PEmpty.{1}) U :=
-    whiskeringLeft_preservesColimitsOfShape _ _
   have hτ0 : (weakEquivalences C).functorCategory J τ := by
     rw [← hW, ← weakEquivalence_iff]
     infer_instance
   have hτu : WeakEquivalence (Functor.whiskerLeft u τ) := by
     rw [weakEquivalence_iff, hW']
     exact fun j => hτ0 (u.obj j)
-  have hF'u : IsCofibrant (u ⋙ F') := by
-    let _ : Cofibration (initial.to F') := (isCofibrant_iff _).1 inferInstance
-    -- The restriction functor is definitionally precomposition by `u`.
-    change IsCofibrant (U.obj F')
-    rw [isCofibrant_iff_of_isInitial (U.map (initial.to F'))
-      (initialIsInitial.isInitialObj U (⊥_ (J ⥤ C)))]
-    infer_instance
+  have hF'u : IsCofibrant (u ⋙ F') := isCofibrant_whiskerLeft u F'
   apply (isHomotopyColimitCocone_iff_weakEquivalence_colimit_desc_precompose
     L LJ' hW' (Functor.whiskerLeft u τ) hτu hF'u (c.whisker u)).2
   let _ : WeakEquivalence (colimit.desc F' ((Cocone.precompose τ).obj c)) :=
