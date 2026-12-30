@@ -128,6 +128,13 @@ lemma isCWPair_ofInclusion {A B : CWComplex.Subcomplex (univ : Set X)}
 
 end Subcomplex
 
+/-- The pair `(X, X)` of a CW complex is a CW pair. -/
+lemma isCWPair_diag {X : TopCat.{u}} (h : isCWPair (TopPair.ofTopCat X)) :
+    isCWPair (TopPair.diag.obj X) := by
+  obtain ⟨(_ : T2Space X), (_ : CWComplex (univ : Set X)), -⟩ := (isCWPair_iff _).1 h
+  exact (isCWPair_iff _).2 ⟨‹_›, ‹_›, (⊤ : CWComplex.Subcomplex (univ : Set X)),
+    (RelCWComplex.Subcomplex.coe_top (X := X)).trans range_id.symm⟩
+
 lemma isCWPair_ofTopCat_fst {P : TopPair.{u}} (h : isCWPair P) :
     isCWPair (TopPair.ofTopCat P.fst) := by
   obtain ⟨_, _, _, -⟩ := h
