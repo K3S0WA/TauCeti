@@ -1,0 +1,10 @@
+## pr/sub-well-order-wfs-r3
+
+HEAD=b9346797534075b955d8c4702af692c12af0c763
+parents=4bd98570ee98e0956e2e7b08841fe3c7a626991f 454fb9bf9e66b47ee768e8cc4761c5f3cf6741db
+upstream_base=454fb9bf9e66b47ee768e8cc4761c5f3cf6741db
+starting_pr_diff=9 files, 2635 insertions(+), 0 deletions(-)
+lean=leanprover/lean4:v4.38.0-rc2
+mathlib=3b556f815b813d7d43e156c4ffc2c07abb413ce0
+packages_symlink=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages
+ultramath=smy9zrot1 (one Kimi member, max reasoning, 800 calls, 720 minutes)

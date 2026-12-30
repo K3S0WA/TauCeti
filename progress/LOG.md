@@ -10562,3 +10562,25 @@ Boundary-sum r6 backup refresh `checks/sub-ball-exterior-boundary-sum-r6/backup-
 passed with SHA-256 `131874b25f89467087be1eea8d59a9dc507e076876204ec3d3090459f6c99507`:
 the verified bundle contains accepted `pr/sub-ball-exterior-boundary-sum-r6` head `0a42e562c6f`
 and programme `5c1f7175a6ecc2c31e9bde98feb16872e62f59f9`; no active branch remains deferred.
+
+
+## TauCeti#74748 round three started — 2026-12-30T10:29:18Z
+
+Fetched current upstream main `454fb9bf9e66b47ee768e8cc4761c5f3cf6741db` and confirmed the
+pins are unchanged. Created `pr/sub-well-order-wfs-r3` from accepted r2
+`4bd98570ee98e0956e2e7b08841fe3c7a626991f` and merged upstream cleanly; starting HEAD is
+`b9346797534075b955d8c4702af692c12af0c763`. The starting PR delta is nine files (+2635/−0).
+The shared package symlink is preserved.
+
+Started Ultramath `smy9zrot1`: one Kimi member at maximum reasoning, **800 model calls / 720
+minutes**. Primary thread `5093124863` has fifteen reuse findings. The task does the two structural
+replacements first: `CategoryTheory.Factorisation (subsetMap φ s)` and `CommSq.LiftStruct` via
+`Functor.map_commSq`. It then uses one restriction operation along any monotone inclusion,
+`congrArg (Functor.whiskerLeft _)` triangles, and one gluing statement for sections of
+`F.op ⋙ presheaf` evaluated at `F.obj k`, instantiated to identity and segment inclusion. All named
+reuse leads and every official criterion are required, including long-proof goal/`have` searches
+and final reports in the mandated S directory.
+
+The note-24 GT bundles follow acceptance. No AL §1.2.3–1.2.5 branch is prepared. GT3.2.14, §3.3
+and TauCetiRoadmap#285 remain off limits. No full-library build, full verifier, push, PR, issue,
+comment, external CI or publication was performed.
