@@ -180,6 +180,7 @@ lemma projFiber_map_right_left {X Y : Discrete (f.obj d ⟶ d')} (g : X ⟶ Y) :
   cases X
   cases Y
   obtain rfl := Discrete.eq_of_hom g
+  -- The strict-fiber inclusion sends the discrete identity to the identity in the source.
   rfl
 
 instance : (projFiber f d' d).Initial where
@@ -257,6 +258,7 @@ lemma projFiber_map_left_right {X Y : Discrete (d' ⟶ f.obj d)} (g : X ⟶ Y) :
   cases X
   cases Y
   obtain rfl := Discrete.eq_of_hom g
+  -- The strict-fiber inclusion sends the discrete identity to the identity in the source.
   rfl
 
 instance : (projFiber f d' d).Final where
