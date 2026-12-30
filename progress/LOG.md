@@ -10423,3 +10423,8 @@ Morse launch backup refresh `checks/sub-morse-triad-r5/backup-refresh.log` passe
 `e3da29b5295aff134f1f2263ff49c6a5032cab1174f25c4adb68228203885614`; programme
 `de27c732fc20e72510b2b61a76ea40f116fc9da0` is included. The active MC §6.2.5 and Morse r5
 branches are deferred until acceptance.
+
+Removed only the accepted/public ball-exterior worktree's rebuildable `.lake/build` directory after
+confirming `pr/sub-ball-exterior` publicly at `94ef67eda34c`; sources, branch, receipts and shared
+package link were retained. Free space increased from 17 GiB to 26 GiB. Active builds were not
+touched (`checks/sub-ball-exterior-r5/cleanup-accepted-build.log`).

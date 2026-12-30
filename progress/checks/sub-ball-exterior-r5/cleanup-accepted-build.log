@@ -1,0 +1,10 @@
+2026-12-30T03:40:48Z
+Public ref confirmed: pr/sub-ball-exterior at 94ef67eda34c23721c97b46e1e01e23f9c8a1119
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  229G   17G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+9.0G	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-ball-exterior-r5/.lake/build
+## pr/sub-ball-exterior-r5
+Removed only rebuildable .lake/build; sources, branch, receipts and package link retained.
+9.8M	/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-ball-exterior-r5/.lake
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  220G   26G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
