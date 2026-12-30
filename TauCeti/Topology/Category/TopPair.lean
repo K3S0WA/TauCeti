@@ -116,6 +116,11 @@ ambient components. -/
 lemma Hom.fst_comp {P Q S : TopPair.{u}} (f : P ⟶ Q) (g : Q ⟶ S) :
     Hom.fst (f ≫ g) = Hom.fst f ≫ Hom.fst g := (rfl)
 
+/-- Homotopic maps of spaces are homotopic as maps of the pairs `(X, ∅)`. -/
+lemma homotopic_incl_map {X Y : TopCat.{u}} {f g : X ⟶ Y} (h : f.hom.Homotopic g.hom) :
+    Homotopic (incl.map f) (incl.map g) :=
+  ⟨{ fst := h.some, snd := .refl _, w := by ext ⟨x, -⟩; exact x.elim }⟩
+
 /-- The topological pair `(t, s)` determined by nested subsets `s ⊆ t` of a topological space,
 with the inclusion of `s` into `t` as its embedding. -/
 abbrev ofInclusion {X : TopCat.{u}} {s t : Set X} (h : s ⊆ t) : TopPair.{u} :=
