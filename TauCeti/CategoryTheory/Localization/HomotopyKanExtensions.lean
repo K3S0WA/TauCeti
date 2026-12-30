@@ -5,6 +5,7 @@ Authors: The Tau Ceti contributors
 -/
 module
 
+public import TauCeti.CategoryTheory.Localization.HomotopyColimits
 public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 public import Mathlib.CategoryTheory.Localization.HomEquiv
@@ -22,7 +23,9 @@ diagrams.
 
 The universal properties are independent of the chosen localizations, invariant under weak
 equivalent replacements, and detected by comparisons through compatible derived adjunctions.
-Structured and costructured arrows provide the canonical comparison isomorphisms.
+Structured and costructured arrows provide the canonical comparison isomorphisms. Restriction
+also preserves localized constant diagrams, and composing a homotopy left Kan extension with a
+cocone detects homotopy colimits of the source and target diagrams equivalently.
 
 ## References
 
@@ -265,6 +268,127 @@ lemma comparisonIso_unique (h : IsHomotopyLeftKanExtension Φ LB LA η)
 end IsHomotopyLeftKanExtension
 
 end Left
+
+section DiagramColimit
+
+universe vH uH vHD uHD vHD' uHD'
+
+variable {D : Type uD} [SmallCategory D] {D' : Type uD'} [SmallCategory D']
+  {M : Type uM} [Category.{vM} M] [HasColimitsOfShape D M] [HasColimitsOfShape D' M]
+  (W : MorphismProperty M) (f : D ⥤ D')
+  {H : Type uH} [Category.{vH} H] {HD : Type uHD} [Category.{vHD} HD]
+  {HD' : Type uHD'} [Category.{vHD'} HD']
+  (L : M ⥤ H) [L.IsLocalization W]
+  (LD : (D ⥤ M) ⥤ HD) [LD.IsLocalization (W.functorCategory D)]
+  (LD' : (D' ⥤ M) ⥤ HD') [LD'.IsLocalization (W.functorCategory D')]
+
+/-- Localized constant-diagram functors are compatible with restriction along an index functor. -/
+def homotopyConstRestrictionIso :
+    homotopyConst W L LD' ⋙ (restrictionLocalizerMorphism W f).localizedFunctor LD' LD ≅
+      homotopyConst W L LD := by
+  let R := (restrictionLocalizerMorphism W f).localizedFunctor LD' LD
+  let H₀ := homotopyConst W L LD'
+  let H₁ := homotopyConst W L LD
+  let _ : CatCommSq ((Functor.whiskeringLeft D D' M).obj f) LD' LD R := by
+    change CatCommSq (restrictionLocalizerMorphism W f).functor LD' LD R
+    infer_instance
+  let a₁ : L ⋙ (H₀ ⋙ R) ≅ Functor.const D ⋙ LD :=
+    (Functor.associator L H₀ R).symm ≪≫
+      Functor.isoWhiskerRight (homotopyConstFac W L LD') R ≪≫
+      Functor.associator (Functor.const D') LD' R ≪≫
+      Functor.isoWhiskerLeft (Functor.const D')
+        (CatCommSq.iso ((Functor.whiskeringLeft D D' M).obj f) LD' LD R).symm ≪≫
+      (Functor.associator (Functor.const D')
+        ((Functor.whiskeringLeft D D' M).obj f) LD).symm ≪≫
+      eqToIso (by rfl)
+  letI : Localization.Lifting L W (Functor.const D ⋙ LD) (H₀ ⋙ R) := ⟨a₁⟩
+  letI : Localization.Lifting L W (Functor.const D ⋙ LD) H₁ :=
+    ⟨homotopyConstFac W L LD⟩
+  -- Expose the local abbreviations before applying the lifting API.
+  change H₀ ⋙ R ≅ H₁
+  exact Localization.liftNatIso L W (Functor.const D ⋙ LD) (Functor.const D ⋙ LD)
+    (H₀ ⋙ R) H₁ (Iso.refl _)
+
+omit [HasColimitsOfShape D M] [HasColimitsOfShape D' M] in
+/-- The homotopy-left-Kan Hom map is compatible with the composite cocone and the localized
+constant-diagram comparison. -/
+lemma homotopyLeftKanMap_homotopyColimitMap_comp {F : D ⥤ M} {G : D' ⥤ M}
+    (η : F ⟶ (restrictionLocalizerMorphism W f).functor.obj G)
+    (c : Cocone G) {Y : H} (g : L.obj c.pt ⟶ Y) :
+    homotopyLeftKanMap (restrictionLocalizerMorphism W f) LD' LD η
+        (homotopyColimitMap W L LD' c g) ≫
+      (homotopyConstRestrictionIso W f L LD LD').hom.app Y =
+    homotopyColimitMap W L LD ((Cocone.precompose η).obj (c.whisker f)) g := by
+  dsimp only [Cocone.precompose, Cocone.whisker]
+  rw [homotopyLeftKanMap_eq]
+  -- Use precomposition itself so that `η` and the composite cocone have the same diagram.
+  change F ⟶ f ⋙ G at η
+  let _ : CatCommSq ((Functor.whiskeringLeft D D' M).obj f) LD' LD
+      ((restrictionLocalizerMorphism W f).localizedFunctor LD' LD) := by
+    change CatCommSq (restrictionLocalizerMorphism W f).functor LD' LD
+      ((restrictionLocalizerMorphism W f).localizedFunctor LD' LD)
+    infer_instance
+  -- Normalize the commuting square and the localized constant comparison together.
+  with_unfolding_all change
+    (LD.map η ≫
+      (CatCommSq.iso ((Functor.whiskeringLeft D D' M).obj f) LD' LD
+        ((restrictionLocalizerMorphism W f).localizedFunctor LD' LD)).hom.app G ≫
+      ((restrictionLocalizerMorphism W f).localizedFunctor LD' LD).map
+        (homotopyColimitMap W L LD' c g)) ≫
+      (homotopyConstRestrictionIso W f L LD LD').hom.app Y =
+    homotopyColimitMap W L LD { pt := c.pt, ι := η ≫ Functor.whiskerLeft f c.ι } g
+  simp only [homotopyColimitMap_eq, homotopyColimitCoconeι_eq,
+    Functor.map_comp, Category.assoc]
+  have hn := (homotopyConstRestrictionIso W f L LD LD').hom.naturality g
+  simp only [Functor.comp_map] at hn
+  rw [hn]
+  simp [homotopyConstRestrictionIso, Localization.liftNatIso_hom,
+    Localization.liftNatTrans_app, Category.assoc]
+
+omit [HasColimitsOfShape D M] [HasColimitsOfShape D' M] in
+/-- A cocone on the target of a homotopy left Kan extension exhibits a homotopy colimit exactly
+when its composite with the extension exhibits one on the source. -/
+theorem isHomotopyColimitCocone_comp_isHomotopyLeftKanExtension_iff {F : D ⥤ M} {G : D' ⥤ M}
+    (η : F ⟶ (restrictionLocalizerMorphism W f).functor.obj G)
+    (h : IsHomotopyLeftKanExtension (restrictionLocalizerMorphism W f) LD' LD η)
+    (c : Cocone G) :
+    IsHomotopyColimitCocone W L LD' c ↔
+      IsHomotopyColimitCocone W L LD ((Cocone.precompose η).obj (c.whisker f)) := by
+  have point (Y : H) :
+      Function.Bijective (homotopyColimitMap W L LD' c (Y := Y)) ↔
+        Function.Bijective (homotopyColimitMap W L LD
+          ((Cocone.precompose η).obj (c.whisker f)) (Y := Y)) := by
+    let e := Iso.homCongr (Iso.refl (LD.obj F)) ((homotopyConstRestrictionIso W f L LD LD').app Y)
+    have heq : homotopyColimitMap W L LD ((Cocone.precompose η).obj (c.whisker f)) (Y := Y) =
+      e ∘ (homotopyLeftKanMap (restrictionLocalizerMorphism W f) LD' LD η ∘
+        homotopyColimitMap W L LD' c (Y := Y)) := by
+      funext g
+      simpa only [e, Function.comp_apply, Iso.homCongr_apply, Iso.refl_hom, Iso.refl_inv,
+      Iso.app_hom, Category.comp_id, Category.id_comp] using
+        (homotopyLeftKanMap_homotopyColimitMap_comp W f L LD LD' η c g).symm
+    have hB := IsHomotopyLeftKanExtension.bijective
+      (restrictionLocalizerMorphism W f) LD' LD h (homotopyConst W L LD' |>.obj Y)
+    calc
+      Function.Bijective (homotopyColimitMap W L LD' c (Y := Y)) ↔
+          Function.Bijective (homotopyLeftKanMap (restrictionLocalizerMorphism W f) LD' LD η ∘
+            homotopyColimitMap W L LD' c (Y := Y)) :=
+        (Function.Bijective.of_comp_iff' hB _).symm
+      _ ↔ Function.Bijective (e ∘ (homotopyLeftKanMap
+            (restrictionLocalizerMorphism W f) LD' LD η ∘ homotopyColimitMap W L LD' c (Y := Y))) :=
+        (Equiv.comp_bijective _ e).symm
+      _ ↔ Function.Bijective (homotopyColimitMap W L LD
+            ((Cocone.precompose η).obj (c.whisker f)) (Y := Y)) := by rw [heq]
+  constructor
+  · intro hc
+    apply IsHomotopyColimitCocone.of_bijective
+    intro Y
+    exact (point Y).1 (IsHomotopyColimitCocone.bijective W L LD' hc Y)
+  · intro hc
+    apply IsHomotopyColimitCocone.of_bijective
+    intro Y
+    exact (point Y).2 (IsHomotopyColimitCocone.bijective W L LD hc Y)
+
+end DiagramColimit
 
 section Right
 

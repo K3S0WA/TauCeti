@@ -70,6 +70,8 @@ coproducts.
   criteria for arbitrary localizations.
 * The ordinary-colimit and ordinary-limit exhibited-(co)cone theorems, and the exact levelwise
   trivial-fibration and trivial-cofibration statements for the standard replacements.
+* Final-restriction preservation and compatibility of homotopy colimits with homotopy left Kan
+  extensions along product projections.
 * `HomotopicalAlgebra.isLeftProper_accessibleProjectiveModelCategory`,
   `HomotopicalAlgebra.isLeftProper_accessibleInjectiveModelCategory`,
   `HomotopicalAlgebra.isRightProper_accessibleProjectiveModelCategory` and
@@ -585,10 +587,49 @@ theorem isQuillen_ranAdjunction_accessibleInjectiveModelCategory
     simpa only [Functor.whiskeringLeft_obj_map, Functor.whiskerLeft_app] using hp (f.obj d)
 
 end KanRestriction
+section FinalRestriction
 
+variable (D' : Type w') [SmallCategory D'] [hM' : IsAccessibleModel.{w'} M]
+  {H : Type uH} [Category.{vH} H] {HD : Type uHD} [Category.{vHD} HD]
+  {HD' : Type uHD'} [Category.{vHD'} HD']
+  (L : M ⥤ H) [L.IsLocalization (weakEquivalences M)]
+  (LD : (D ⥤ M) ⥤ HD) [LD.IsLocalization ((weakEquivalences M).functorCategory D)]
+  (LD' : (D' ⥤ M) ⥤ HD') [LD'.IsLocalization ((weakEquivalences M).functorCategory D')]
 
+include hM hM' in
+/-- **ModelCategories §6.2.5.** Restriction along a right adjoint preserves homotopy-colimit
+cocones in the accessible projective diagram model structures. -/
+theorem isHomotopyColimitCocone_whisker_of_isRightAdjoint_accessibleProjectiveModelCategory
+    (u : D' ⥤ D) [u.IsRightAdjoint] {F : D ⥤ M} (c : Cocone F)
+    (h : IsHomotopyColimitCocone (weakEquivalences M) L LD c) :
+    IsHomotopyColimitCocone (weakEquivalences M) L LD' (c.whisker u) := by
+  let _ : IsLocallyPresentable.{w'} M := hM'.isLocallyPresentable
+  let _ : ModelCategory (D ⥤ M) := @accessibleProjectiveModelCategory D _ M _ _ hM
+  let _ : ModelCategory (D' ⥤ M) := @accessibleProjectiveModelCategory D' _ M _ _ hM'
+  let _ := @isQuillen_colimConstAdj_accessibleProjectiveModelCategory D _ M _ _ hM
+  let _ := @isQuillen_colimConstAdj_accessibleProjectiveModelCategory D' _ M _ _ hM'
+  let adj := Adjunction.ofIsRightAdjoint u
+  let _ : (adj.whiskerLeft M).IsQuillen := by
+    rw [Adjunction.isQuillen_iff_isRightQuillen]
+    constructor
+    · intro X Y p hp
+      rw [MorphismProperty.inverseImage_iff]
+      rw [fibrations_accessibleProjectiveModelCategory] at hp ⊢
+      intro j; simpa only [Functor.whiskeringLeft_obj_map, Functor.whiskerLeft_app] using
+        hp (u.leftAdjoint.obj j)
+    · intro X Y p hp
+      rw [MorphismProperty.inverseImage_iff]
+      rw [trivialFibrations_accessibleProjectiveModelCategory] at hp ⊢
+      intro j; simpa only [Functor.whiskeringLeft_obj_map, Functor.whiskerLeft_app] using
+        hp (u.leftAdjoint.obj j)
+  let _ : Functor.IsLeftQuillen ((Functor.whiskeringLeft D' D M).obj u) :=
+    Adjunction.IsQuillen.isLeftQuillen (adj.whiskerLeft M)
+  exact Quillen.isHomotopyColimitCocone_whisker_of_isRightAdjoint L LD LD'
+    (@weakEquivalences_accessibleProjectiveModelCategory D _ M _ _ hM)
+    (@weakEquivalences_accessibleProjectiveModelCategory D' _ M _ _ hM') u c h
+
+end FinalRestriction
 noncomputable section
-
 
 section CommaRestriction
 
@@ -1233,9 +1274,52 @@ theorem isHomotopyRightKanExtension_iff_isHomotopyLimitCone_of_localization
 end Localization
 
 end PointwiseKan
+section ProjectionKan
+
+variable (D' : Type w') [SmallCategory D'] [hMmax : IsAccessibleModel.{max w w'} M]
+  {H : Type uH} [Category.{vH} H] {HD : Type uHD} [Category.{vHD} HD]
+  {HDP : Type uHD'} [Category.{vHD'} HDP]
+  (L : M ⥤ H) [L.IsLocalization (weakEquivalences M)]
+  (LD : (D ⥤ M) ⥤ HD) [LD.IsLocalization ((weakEquivalences M).functorCategory D)]
+  (LP : (D × D' ⥤ M) ⥤ HDP)
+  [LP.IsLocalization ((weakEquivalences M).functorCategory (D × D'))]
+
+include hM hMmax in
+/-- For the first projection from a product of small categories, a cocone on a homotopy left
+Kan extension exhibits a homotopy colimit exactly when its composite cocone on the source does. -/
+theorem isHomotopyColimitCocone_comp_isHomotopyLeftKanExtension_prodFst_iff
+    {F : D × D' ⥤ M} {G : D ⥤ M}
+    (η : F ⟶ (restrictionLocalizerMorphism (weakEquivalences M)
+      (CategoryTheory.Prod.fst D D')).functor.obj G)
+    (hη : IsHomotopyLeftKanExtension
+      (restrictionLocalizerMorphism (weakEquivalences M) (CategoryTheory.Prod.fst D D')) LD LP η)
+    (c : Cocone G) :
+    IsHomotopyColimitCocone (weakEquivalences M) L LD c ↔
+      IsHomotopyColimitCocone (weakEquivalences M) L LP
+        ((Cocone.precompose η).obj (c.whisker (CategoryTheory.Prod.fst D D'))) := by
+  let W := weakEquivalences M
+  let pr := CategoryTheory.Prod.fst D D'
+  let QD := (W.functorCategory D).Q
+  let QP := (W.functorCategory (D × D')).Q
+  have hηQ : IsHomotopyLeftKanExtension (restrictionLocalizerMorphism W pr) QD QP η := by
+    apply (isHomotopyLeftKanExtension_iff_isHomotopyColimitCocone
+      (hM := hMmax) (hM' := hM) (hMmax := hMmax) (D × D') M D pr η).2
+    have hp := (isHomotopyLeftKanExtension_iff_isHomotopyColimitCocone_of_localization
+      (hM := hMmax) (hM' := hM) (hMmax := hMmax) (D × D') M D pr L LP LD η).1 hη
+    intro d
+    exact (isHomotopyColimitCocone_iff W L W.Q _ _
+      (((Functor.LeftExtension.mk G η).coconeAt d).whisker ULiftHom.down)).1 (hp d)
+  calc
+    IsHomotopyColimitCocone W L LD c ↔ IsHomotopyColimitCocone W W.Q QD c :=
+      isHomotopyColimitCocone_iff W L W.Q LD QD c
+    _ ↔ IsHomotopyColimitCocone W W.Q QP ((Cocone.precompose η).obj (c.whisker pr)) :=
+      isHomotopyColimitCocone_comp_isHomotopyLeftKanExtension_iff W pr W.Q QP QD η hηQ c
+    _ ↔ IsHomotopyColimitCocone W L LP ((Cocone.precompose η).obj (c.whisker pr)) :=
+      isHomotopyColimitCocone_iff W W.Q L QP LP ((Cocone.precompose η).obj (c.whisker pr))
+
+end ProjectionKan
 
 end
-
 section BasePostcomposition
 
 variable (M' : Type u') [Category.{v'} M'] [ModelCategory M'] [IsAccessibleModel.{w} M']

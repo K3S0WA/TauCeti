@@ -11,6 +11,7 @@ public import TauCeti.AlgebraicTopology.ModelCategory.Localization
 public import TauCeti.CategoryTheory.Localization.HomotopyDerivedColimits
 public import Mathlib.AlgebraicTopology.ModelCategory.CofibrantObjectHomotopy
 
+import Mathlib.CategoryTheory.Limits.Final
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 
 /-!
@@ -32,6 +33,11 @@ This is also ModelCategories §3.1.5: a left Quillen functor preserving the init
 colimits of the indexing shape preserves homotopy-colimit cocones, under the stated diagram and
 point cofibrancy hypotheses. The proof maps a cofibrant resolution and applies Brown's lemma both
 levelwise and to its induced colimit comparison.
+
+The terminal-object criterion and preservation by restriction along a right adjoint are
+ModelCategories §6.2.5. Both use the same replacement criterion. In the restriction result,
+finality of a right adjoint identifies the ordinary-colimit comparisons, while the displayed
+left-Quillen hypothesis preserves cofibrant replacements.
 -/
 
 public section
@@ -48,6 +54,7 @@ open CategoryTheory.Limits CategoryTheory.Localization
 namespace Quillen
 
 universe vJ uJ vC uC vD uD vDJ uDJ vE uE vH uH vHJ uHJ
+universe vJ' uJ' vDJ' uDJ'
 
 variable {J : Type uJ} [SmallCategory J]
   {C : Type uC} [Category.{vC} C] [ModelCategory C] [HasColimitsOfShape J C]
@@ -319,6 +326,89 @@ theorem exists_cofibrant_resolution_iff_forall_cofibrant_resolution
           WeakEquivalence (colimit.desc F' ((Cocone.precompose τ).obj c)) :=
   (isHomotopyColimitCocone_iff_exists_cofibrant_resolution L LJ hW c).symm.trans
     (isHomotopyColimitCocone_iff_forall_cofibrant_resolution L LJ hW c)
+
+/-- **ModelCategories §6.2.5.** A cocone over a diagram indexed by a category with a terminal
+object exhibits a homotopy colimit exactly when its component at that terminal object is a weak
+equivalence. -/
+theorem isHomotopyColimitCocone_iff_weakEquivalence_app_of_isTerminal
+    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
+    [(colimConstAdj (J := J) (C := C)).IsQuillen]
+    {F : J ⥤ C} (c : Cocone F) {t : J} (ht : IsTerminal t) :
+    IsHomotopyColimitCocone (weakEquivalences C) L LJ c ↔
+      WeakEquivalence (c.ι.app t) := by
+  let F' := CofibrantObject.HoCat.resolutionObj F
+  let τ := CofibrantObject.HoCat.pResolutionObj F
+  have hτ0 : (weakEquivalences C).functorCategory J τ := by
+    rw [← hW, ← weakEquivalence_iff]
+    infer_instance
+  have hτt : WeakEquivalence (τ.app t) := (weakEquivalence_iff _).2 (hτ0 t)
+  let _ : WeakEquivalence (τ.app t) := hτt
+  let _ : IsIso (colimit.ι F' t) := isIso_ι_of_isTerminal ht F'
+  rw [isHomotopyColimitCocone_iff_weakEquivalence_colimit_desc_precompose
+    L LJ hW τ inferInstance inferInstance c]
+  calc
+    WeakEquivalence (colimit.desc F' ((Cocone.precompose τ).obj c)) ↔
+        WeakEquivalence (colimit.ι F' t ≫
+          colimit.desc F' ((Cocone.precompose τ).obj c)) :=
+      (weakEquivalence_precomp_iff _ _).symm
+    _ ↔ WeakEquivalence (τ.app t ≫ c.ι.app t) := by
+      simp only [colimit.ι_desc, Cocone.precompose_obj_ι, NatTrans.comp_app]
+    _ ↔ WeakEquivalence (c.ι.app t) := weakEquivalence_precomp_iff _ _
+
+section FinalRestriction
+
+variable {J' : Type uJ'} [SmallCategory J'] [HasColimitsOfShape J' C]
+  [ModelCategory (J' ⥤ C)] {DJ' : Type uDJ'} [Category.{vDJ'} DJ']
+  (LJ' : (J' ⥤ C) ⥤ DJ') [LJ'.IsLocalization ((weakEquivalences C).functorCategory J')]
+
+/-- **ModelCategories §6.2.5.** Restriction along a right adjoint preserves homotopy-colimit
+cocones when restriction is left Quillen on the two diagram model structures. -/
+theorem isHomotopyColimitCocone_whisker_of_isRightAdjoint
+    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
+    (hW' : weakEquivalences (J' ⥤ C) = (weakEquivalences C).functorCategory J')
+    [(colimConstAdj (J := J) (C := C)).IsQuillen]
+    [(colimConstAdj (J := J') (C := C)).IsQuillen]
+    (u : J' ⥤ J) [u.IsRightAdjoint]
+    [IsLeftQuillen ((Functor.whiskeringLeft J' J C).obj u)]
+    {F : J ⥤ C} (c : Cocone F)
+    (h : IsHomotopyColimitCocone (weakEquivalences C) L LJ c) :
+    IsHomotopyColimitCocone (weakEquivalences C) L LJ' (c.whisker u) := by
+  let F' := CofibrantObject.HoCat.resolutionObj F
+  let τ := CofibrantObject.HoCat.pResolutionObj F
+  let U := (Functor.whiskeringLeft J' J C).obj u
+  let _ : PreservesColimitsOfShape (Discrete PEmpty.{1}) U :=
+    whiskeringLeft_preservesColimitsOfShape _ _
+  have hτ0 : (weakEquivalences C).functorCategory J τ := by
+    rw [← hW, ← weakEquivalence_iff]
+    infer_instance
+  have hτu : WeakEquivalence (Functor.whiskerLeft u τ) := by
+    rw [weakEquivalence_iff, hW']
+    exact fun j => hτ0 (u.obj j)
+  have hF'u : IsCofibrant (u ⋙ F') := by
+    let _ : Cofibration (initial.to F') := (isCofibrant_iff _).1 inferInstance
+    -- The restriction functor is definitionally precomposition by `u`.
+    change IsCofibrant (U.obj F')
+    rw [isCofibrant_iff_of_isInitial (U.map (initial.to F'))
+      (initialIsInitial.isInitialObj U (⊥_ (J ⥤ C)))]
+    infer_instance
+  apply (isHomotopyColimitCocone_iff_weakEquivalence_colimit_desc_precompose
+    L LJ' hW' (Functor.whiskerLeft u τ) hτu hF'u (c.whisker u)).2
+  let _ : WeakEquivalence (colimit.desc F' ((Cocone.precompose τ).obj c)) :=
+    (isHomotopyColimitCocone_iff_weakEquivalence_colimit_desc_precompose
+      L LJ hW τ inferInstance inferInstance c).1 h
+  have comparison :
+      colimit.desc (u ⋙ F')
+          ((Cocone.precompose (Functor.whiskerLeft u τ)).obj (c.whisker u)) =
+        (Functor.Final.colimitIso u F').hom ≫
+          colimit.desc F' ((Cocone.precompose τ).obj c) := by
+    rw [Functor.Final.colimitIso, asIso_hom, colimit.pre_desc]
+    apply colimit.hom_ext
+    intro j
+    simp
+  rw [comparison]
+  infer_instance
+
+end FinalRestriction
 
 section LeftQuillenPreservation
 
