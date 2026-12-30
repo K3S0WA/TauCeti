@@ -289,6 +289,7 @@ def homotopyConstRestrictionIso :
   let R := (restrictionLocalizerMorphism W f).localizedFunctor LD' LD
   let H₀ := homotopyConst W L LD'
   let H₁ := homotopyConst W L LD
+  -- Normalize the commuting square to precomposition by `f`.
   let _ : CatCommSq ((Functor.whiskeringLeft D D' M).obj f) LD' LD R := by
     change CatCommSq (restrictionLocalizerMorphism W f).functor LD' LD R
     infer_instance
@@ -300,6 +301,7 @@ def homotopyConstRestrictionIso :
         (CatCommSq.iso ((Functor.whiskeringLeft D D' M).obj f) LD' LD R).symm ≪≫
       (Functor.associator (Functor.const D')
         ((Functor.whiskeringLeft D D' M).obj f) LD).symm ≪≫
+      -- Precomposition turns the constant diagram on `D'` into the one on `D`.
       eqToIso (by rfl)
   letI : Localization.Lifting L W (Functor.const D ⋙ LD) (H₀ ⋙ R) := ⟨a₁⟩
   letI : Localization.Lifting L W (Functor.const D ⋙ LD) H₁ :=
@@ -323,6 +325,7 @@ lemma homotopyLeftKanMap_homotopyColimitMap_comp {F : D ⥤ M} {G : D' ⥤ M}
   rw [homotopyLeftKanMap_eq]
   -- Use precomposition itself so that `η` and the composite cocone have the same diagram.
   change F ⟶ f ⋙ G at η
+  -- The commuting square uses that same restriction functor.
   let _ : CatCommSq ((Functor.whiskeringLeft D D' M).obj f) LD' LD
       ((restrictionLocalizerMorphism W f).localizedFunctor LD' LD) := by
     change CatCommSq (restrictionLocalizerMorphism W f).functor LD' LD
