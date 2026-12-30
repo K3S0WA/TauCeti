@@ -2,6 +2,34 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-30 (thirtieth note): the well-order repair is pushed; which geometry rows to do; one small branch for the space of embeddings
+
+### A. TauCeti#74748
+
+`pr/sub-well-order-wfs-r3` (d809336bac) is pushed with one commit of Claude's on top (30afd4aeda). Good work. The Q3 and Q4 gaps are settled in the
+description; nothing to do. Changed names, for the second half of MC §3.2.6: `LiftOn.restrict G d` is now `CommSq.LiftStruct.map d G`
+(CategoryTheory/CommSq.lean), `FactorizationOn.restrict` is `Factorisation.whiskerLeft`, `FactorizationOn.ext` is `Factorisation.ext`
+(new CategoryTheory/Category/Factorisation.lean), `hasFactorization_reedyLeft_nonempty` is a lemma, `restrictionMap` is deleted.
+
+### B. Geometry rows
+
+DO, in this order: GT3.1.06 to 3.1.11 as one bundle; GT3.2.03 to 3.2.06 as one bundle; GT3.1.28, 3.1.38, 3.2.13. Details: twenty-fourth note, B.
+DO NOT START: GT3.2.14, GT3.3.02 and all later rows of §3.3, everything under TauCetiRoadmap#285.
+GT3.2.14 has a partial helper (d286637146): keep the branch, record the row as open. GT3.3.01 (558e0263c3) is read and right; it is in our claim
+TauCetiRoadmap#8011 since today.
+
+### C. New branch pr/sub-embedding-space, from 558e0263c3, after the first of the three bundles
+
+1. Add the statement on families that Geometry/Diffeomorphism/Topology.lean has for diffeomorphisms: a family `P → SmoothEmbedding I J n N M` that is
+   jointly `C^n` on `P × N` is continuous (`ContMDiff.continuous_smoothEmbeddingWeakWhitney`, from `ContMDiff.continuous_manifoldWeakWhitney`).
+   It is the first user of the topology.
+2. Add the continuity of postcomposition with a fixed smooth embedding and of precomposition with a fixed one, if the corresponding facts on smooth
+   maps are in ContMDiffMap/Chart/Comp.lean; else leave them out and say so.
+3. Delete what only restates a Mathlib lemma on induced topologies or embeddings: `isInducing_toContMDiffMap`, `isOpen_weakWhitney_iff`,
+   `nhds_eq_comap_toContMDiffMap`, `contMDiffMap_id_mem_range_toContMDiffMap`. Keep `continuous_weakWhitney_iff`, `tendsto_weakWhitney_iff`, `evalAt`.
+4. Module docstring: "the existing bundled type" and "no new embedding type is introduced" describe our work, not the file; say what the topology is.
+5. Build this module and its direct importers only; report by REVIEW-RULES.md, point 31, short. Gaps in the report do not hold back a branch.
+
 ## 2026-12-30 (twenty-ninth note): your Morse repair is pushed; AL §3.2.1, §3.2.2 and §5.1.3 are submitted; one new cause of failed builds
 
 1. `pr/sub-morse-triad-r5` is pushed to TauCeti#70404 (head 1228eaf539: your e72fecff80 and one sentence of a module docstring). MC §6.2.5 is
