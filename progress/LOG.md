@@ -10418,3 +10418,8 @@ well-order r3 from `4bd98570ee`. GT bundles follow only after the third repair. 
 §1.2.3–1.2.5 branch will be prepared. GT3.2.14, §3.3 and TauCetiRoadmap#285 remain off limits.
 No full-library build, full verifier, push, PR, issue, comment, external CI or publication was
 performed.
+
+Morse launch backup refresh `checks/sub-morse-triad-r5/backup-refresh.log` passed with SHA-256
+`e3da29b5295aff134f1f2263ff49c6a5032cab1174f25c4adb68228203885614`; programme
+`de27c732fc20e72510b2b61a76ea40f116fc9da0` is included. The active MC §6.2.5 and Morse r5
+branches are deferred until acceptance.
