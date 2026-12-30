@@ -5,10 +5,10 @@ Authors: The Tau Ceti contributors
 -/
 module
 
+public import TauCeti.Algebra.Category.ModuleCat.RestrictScalars.Unit
 public import TauCeti.AlgebraicTopology.Cohomology.BaseChange
-import TauCeti.Algebra.Category.ModuleCat.RestrictScalars.Unit
+public import TauCeti.AlgebraicTopology.Cohomology.Bockstein
 import TauCeti.Algebra.Homology.Linear
-import TauCeti.AlgebraicTopology.Cohomology.Bockstein
 
 /-!
 # The Bockstein homomorphism of a quotient of the coefficient ring
@@ -35,6 +35,8 @@ If `f` is injective instead, as `ℤ → ℚ`, the long exact sequence of `0 →
 
 * `TopCat.singularCohomologyRingCoefficientMap_eq_zero_iff`: the kernel of `f_*` for
   surjective `f`.
+* `TopCat.singularCohomologyRingBockstein_eq_of_restrictScalarsCohomologyMap_eq`: comparison of the
+  Bockstein homomorphism with the connecting homomorphism `TopCat.singularCohomologyBockstein`.
 * `TopCat.singularCohomologyRingBockstein_naturality`: naturality of the Bockstein homomorphism.
 * `TopCat.singularCohomologyRingBockstein_eq_zero_iff`: its kernel is the image of `f_*`.
 * `TopCat.smul_eq_zero_iff_exists_singularCohomologyRingBockstein_eq`: its image is the
@@ -199,6 +201,31 @@ noncomputable def singularCohomologyRingBockstein (hf : Function.Surjective f)
 
 variable (hf : Function.Surjective f) (hr : r ∈ nonZeroDivisors R)
   (hker : RingHom.ker f = Ideal.span {r}) {n : ℕ}
+
+/-- **Characterization of the Bockstein homomorphism.** If `a ∈ Hⁿ(X; k)` and a class `z` of the
+chains over `R` with values in `k` agree in the cohomology of chains with coefficients in `ULift R`,
+then the Bockstein homomorphism on `a` is the connecting homomorphism
+`TopCat.singularCohomologyBockstein` of `0 → R → R → k → 0` on `z`. -/
+theorem singularCohomologyRingBockstein_eq_of_restrictScalarsCohomologyMap_eq
+    {a : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) n}
+    {z : X.singularCohomology (𝟙_ (ModuleCat.{w} R)) R
+      ((ModuleCat.restrictScalars f).obj (𝟙_ (ModuleCat.{w} k))) n}
+    (h : X.restrictScalarsCohomologyMap f (ModuleCat.uliftUnitToRestrictScalars f) n a =
+      X.singularCohomologyChainCoefficientMap R _
+        (ModuleCat.ofHom (ULift.moduleEquiv.{w, w} (R := R) (M := R)).toLinearMap) n z) :
+    X.singularCohomologyRingBockstein f hf hr hker n a =
+      X.singularCohomologyBockstein (𝟙_ (ModuleCat.{w} R)) R
+        (ModuleCat.shortExact_smul_id_unitToRestrictScalars hf hr hker) n (n + 1) rfl z := by
+  let e := X.singularCohomologyChainCoefficientIso (R := ModuleCat.of R R) R
+    ((ModuleCat.restrictScalars f).obj (𝟙_ (ModuleCat.{w} k)))
+    (ULift.moduleEquiv.{w, w} (R := R) (M := R)).toModuleIso n
+  have he : e.hom z =
+      X.restrictScalarsCohomologyMap f (ModuleCat.uliftUnitToRestrictScalars f) n a :=
+    (ConcreteCategory.congr_hom (X.singularCohomologyChainCoefficientIso_hom R _ _ n) z).trans
+      h.symm
+  have he' : (X.singularCohomologyRestrictScalarsIso f n).hom a = z :=
+    (congrArg e.inv he).symm.trans (e.hom_inv_id_apply z)
+  exact congrArg _ he'
 
 /-- The Bockstein homomorphism is `R`-linear, for the action of `R` on `Hⁿ(X; k)` through `f`. -/
 theorem singularCohomologyRingBockstein_smul (s : R)
