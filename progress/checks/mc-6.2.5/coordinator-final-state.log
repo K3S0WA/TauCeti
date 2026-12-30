@@ -1,0 +1,15 @@
+2026-12-30T05:30:48Z
+## mc/diagram-homotopy-colimits
+4c65f6b562f5237b39c30cb596b1f92db31c9ce6
+86	2	TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean
+96	0	TauCeti/AlgebraicTopology/ModelCategory/DerivedColimits.lean
+128	1	TauCeti/CategoryTheory/Localization/HomotopyKanExtensions.lean
+308c6dbd449916a99ff01697177015a88972f2442fff0217e51fc7487ec47ad4  TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean
+4ee43a63022b655adb7d0ccda0bb0fdedc3197e7d040a5a5917307706d82170f  TauCeti/AlgebraicTopology/ModelCategory/DerivedColimits.lean
+ad4710a705ea585c886c55a4658bcb75d9168273fd2bf26f6b0210eaddd972a5  TauCeti/CategoryTheory/Localization/HomotopyKanExtensions.lean
+c48a50edcb9b085418880840f7580d00a15662c85f61844abd4902c7d72e25c2  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-6.2.5-4c65f6b/Consumers.lean
+5c8585a601526ff0060a385ee0f2fcb95cda84b53c76222235e0f50fd2f66263  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-6.2.5-4c65f6b/LocalizationConsumers.lean
+e0be4709dfe101e17d206c9a2784ea7fea8d87f3f3e654623eda5fa4bcb1251e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-6.2.5-4c65f6b/PublicAudit.lean
+00ca5f5b47b68b312e297e54bea48d57f7cbb727d6c2083cb1d76fc604a0ee47  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-mc-6.2.5-4c65f6b/actual-final.diff
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

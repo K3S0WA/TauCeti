@@ -1,0 +1,9 @@
+'SpecialHomotopyColimitsLocalizationConsumer.terminal_localized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpecialHomotopyColimitsLocalizationConsumer.restriction_localized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpecialHomotopyColimitsLocalizationConsumer.projection_localized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

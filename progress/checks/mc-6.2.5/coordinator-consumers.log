@@ -1,0 +1,8 @@
+'SpecialHomotopyColimitsConsumer.selAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialHomotopyColimitsConsumer.terminal_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialHomotopyColimitsConsumer.terminal_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialHomotopyColimitsConsumer.terminal_backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialHomotopyColimitsConsumer.restriction_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialHomotopyColimitsConsumer.projection_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialHomotopyColimitsConsumer.composite_ι' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialHomotopyColimitsConsumer.composite_pt' depends on axioms: [propext, Classical.choice, Quot.sound]

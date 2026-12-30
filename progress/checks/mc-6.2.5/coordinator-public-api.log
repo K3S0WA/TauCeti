@@ -1,0 +1,20 @@
+'HomotopicalAlgebra.Quillen.isHomotopyColimitCocone_iff_weakEquivalence_app_of_isTerminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.Quillen.isCofibrant_whiskerLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomotopicalAlgebra.Quillen.isHomotopyColimitCocone_whisker_of_isRightAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.homotopyConstRestrictionIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.Localization.homotopyLeftKanMap_homotopyColimitMap_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CategoryTheory.Localization.isHomotopyColimitCocone_comp_isHomotopyLeftKanExtension_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isHomotopyColimitCocone_whisker_of_isRightAdjoint_accessibleProjectiveModelCategory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomotopicalAlgebra.isHomotopyColimitCocone_comp_isHomotopyLeftKanExtension_prodFst_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

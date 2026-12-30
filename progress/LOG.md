@@ -10428,3 +10428,29 @@ Removed only the accepted/public ball-exterior worktree's rebuildable `.lake/bui
 confirming `pr/sub-ball-exterior` publicly at `94ef67eda34c`; sources, branch, receipts and shared
 package link were retained. Free space increased from 17 GiB to 26 GiB. Active builds were not
 touched (`checks/sub-ball-exterior-r5/cleanup-accepted-build.log`).
+
+
+## MC §6.2.5 accepted — 2026-12-30T05:31:30Z
+
+Accepted `4c65f6b562f5237b39c30cb596b1f92db31c9ce6` on `mc/diagram-homotopy-colimits`, based on
+accepted MC §6.2.4 `a9bd1025b3d11cf379d0083f94408e05590bc306`. The interrupted Ultramath run
+`smy9iqzf0` was resumed and ended solved. Its first submission was rejected only for an unsupported
+“exactly when” in the restricted-cofibrancy docstring; the final commit makes that text one-directional
+without changing any statement or proof. The three-file +310/−3 change supplies the terminal
+weak-equivalence criterion, restricted cofibrancy and right-adjoint/final restriction, generic
+localized constant/Kan composition, and the accessible projection and final corollaries. The
+projection retains the literal precomposed/whiskered composite cocone and independent universes.
+
+Coordinator audit `jmy9p21eh` independently recomputed the six changed/direct-importer targets and
+passed exact head/scope/hash guards, the 4,980-job warning-fatal build, all three exact-byte source
+replays, Type-0/nonidentity and arbitrary-localization consumers, 19 standard-only public/consumer
+axiom reports, native **213 declarations / 0 violations**, main/private/server artifacts, three
+module-system flags, actual long-line/span checks (maximum 50), exact-base scoped lint (210
+declarations/13 linters/no findings), and the final clean-state guard. The exact target diff has
+SHA-256 `00ca5f5b47b68b312e297e54bea48d57f7cbb727d6c2083cb1d76fc604a0ee47`.
+Read-only open-PR reuse queries found no duplicate of the new declarations; the sole broad hit was
+TauCeti#70397, the already used §3.1.1 prerequisite. Reports and logs are in
+`progress/checks/mc-6.2.5/`.
+
+Morse r5 continues; boundary-sum r6 follows only after its acceptance. No full-library build, full
+verifier, push, PR, issue, comment, external CI or publication was performed.

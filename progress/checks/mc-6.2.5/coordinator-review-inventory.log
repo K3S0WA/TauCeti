@@ -1,0 +1,39 @@
+
+## Files
+M AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 1499 lines; 2 new public, 0 private
+M AlgebraicTopology/ModelCategory/DerivedColimits.lean 505 lines; 3 new public, 0 private
+M CategoryTheory/Localization/HomotopyKanExtensions.lean 999 lines; 3 new public, 0 private
+
+## Imports: no name declared in the module occurs in the file (unused, or needed only for instances, notation, what it re-exports)
+
+## Names: the last component is declared elsewhere (duplicate? or the same fact for another object?)
+
+## Public declarations without docstring
+
+## Public declarations that nothing else on the branch uses (main result? or should it be private or go?)
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 602 theorem isHomotopyColimitCocone_whisker_of_isRightAdjoint_accessibleProjectiveModelCategory
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean 1290 theorem isHomotopyColimitCocone_comp_isHomotopyLeftKanExtension_prodFst_iff
+AlgebraicTopology/ModelCategory/DerivedColimits.lean 333 theorem isHomotopyColimitCocone_iff_weakEquivalence_app_of_isTerminal
+
+## Public declarations used in their own file only
+AlgebraicTopology/ModelCategory/DerivedColimits.lean 366 lemma isCofibrant_whiskerLeft
+CategoryTheory/Localization/HomotopyKanExtensions.lean 286 def homotopyConstRestrictionIso
+CategoryTheory/Localization/HomotopyKanExtensions.lean 317 lemma homotopyLeftKanMap_homotopyColimitMap_comp
+
+## Private declarations: does the statement mention anything of this file? If not, it is general: public, in its own place
+
+## Possible silent unfolding, without a comment on the line before
+
+## Exposed bodies
+
+## Long proofs (over 50) and long steps (a have or let over 10 lines: a lemma of its own?)
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:612: let _ : (adj.whiskerLeft M).IsQuillen := by (13 lines)
+CategoryTheory/Localization/HomotopyKanExtensions.lean:360: have point (Y : H) : (24 lines)
+
+## Repeated blocks of 4 lines or more
+AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:594 = AlgebraicTopology/ModelCategory/AccessibleDiagram.lean:1028 | {HD' : Type uHD'} [Category.{vHD'} HD']
+AlgebraicTopology/ModelCategory/DerivedColimits.lean:339 = AlgebraicTopology/ModelCategory/DerivedColimits.lean:391 | let F' := CofibrantObject.HoCat.resolutionObj F
+
+## Words in comments
+CategoryTheory/Localization/HomotopyKanExtensions.lean:28: cocone detects homotopy colimits of the source and target diagrams equivalently.
+CategoryTheory/Localization/HomotopyKanExtensions.lean:352: /-- A cocone on the target of a homotopy left Kan extension exhibits a homotopy colimit exactly

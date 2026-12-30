@@ -1,0 +1,400 @@
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean b/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean
+index 7671ad1a576..36223cba7c9 100644
+--- a/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean
++++ b/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean
+@@ -70,6 +70,8 @@ coproducts.
+   criteria for arbitrary localizations.
+ * The ordinary-colimit and ordinary-limit exhibited-(co)cone theorems, and the exact levelwise
+   trivial-fibration and trivial-cofibration statements for the standard replacements.
++* Final-restriction preservation and compatibility of homotopy colimits with homotopy left Kan
++  extensions along product projections.
+ * `HomotopicalAlgebra.isLeftProper_accessibleProjectiveModelCategory`,
+   `HomotopicalAlgebra.isLeftProper_accessibleInjectiveModelCategory`,
+   `HomotopicalAlgebra.isRightProper_accessibleProjectiveModelCategory` and
+@@ -585,10 +587,49 @@ theorem isQuillen_ranAdjunction_accessibleInjectiveModelCategory
+     simpa only [Functor.whiskeringLeft_obj_map, Functor.whiskerLeft_app] using hp (f.obj d)
+ 
+ end KanRestriction
++section FinalRestriction
+ 
++variable (D' : Type w') [SmallCategory D'] [hM' : IsAccessibleModel.{w'} M]
++  {H : Type uH} [Category.{vH} H] {HD : Type uHD} [Category.{vHD} HD]
++  {HD' : Type uHD'} [Category.{vHD'} HD']
++  (L : M ⥤ H) [L.IsLocalization (weakEquivalences M)]
++  (LD : (D ⥤ M) ⥤ HD) [LD.IsLocalization ((weakEquivalences M).functorCategory D)]
++  (LD' : (D' ⥤ M) ⥤ HD') [LD'.IsLocalization ((weakEquivalences M).functorCategory D')]
+ 
+-noncomputable section
++include hM hM' in
++/-- **ModelCategories §6.2.5.** Restriction along a right adjoint preserves homotopy-colimit
++cocones in the accessible projective diagram model structures. -/
++theorem isHomotopyColimitCocone_whisker_of_isRightAdjoint_accessibleProjectiveModelCategory
++    (u : D' ⥤ D) [u.IsRightAdjoint] {F : D ⥤ M} (c : Cocone F)
++    (h : IsHomotopyColimitCocone (weakEquivalences M) L LD c) :
++    IsHomotopyColimitCocone (weakEquivalences M) L LD' (c.whisker u) := by
++  let _ : IsLocallyPresentable.{w'} M := hM'.isLocallyPresentable
++  let _ : ModelCategory (D ⥤ M) := @accessibleProjectiveModelCategory D _ M _ _ hM
++  let _ : ModelCategory (D' ⥤ M) := @accessibleProjectiveModelCategory D' _ M _ _ hM'
++  let _ := @isQuillen_colimConstAdj_accessibleProjectiveModelCategory D _ M _ _ hM
++  let _ := @isQuillen_colimConstAdj_accessibleProjectiveModelCategory D' _ M _ _ hM'
++  let adj := Adjunction.ofIsRightAdjoint u
++  let _ : (adj.whiskerLeft M).IsQuillen := by
++    rw [Adjunction.isQuillen_iff_isRightQuillen]
++    constructor
++    · intro X Y p hp
++      rw [MorphismProperty.inverseImage_iff]
++      rw [fibrations_accessibleProjectiveModelCategory] at hp ⊢
++      intro j; simpa only [Functor.whiskeringLeft_obj_map, Functor.whiskerLeft_app] using
++        hp (u.leftAdjoint.obj j)
++    · intro X Y p hp
++      rw [MorphismProperty.inverseImage_iff]
++      rw [trivialFibrations_accessibleProjectiveModelCategory] at hp ⊢
++      intro j; simpa only [Functor.whiskeringLeft_obj_map, Functor.whiskerLeft_app] using
++        hp (u.leftAdjoint.obj j)
++  let _ : Functor.IsLeftQuillen ((Functor.whiskeringLeft D' D M).obj u) :=
++    Adjunction.IsQuillen.isLeftQuillen (adj.whiskerLeft M)
++  exact Quillen.isHomotopyColimitCocone_whisker_of_isRightAdjoint L LD LD'
++    (@weakEquivalences_accessibleProjectiveModelCategory D _ M _ _ hM)
++    (@weakEquivalences_accessibleProjectiveModelCategory D' _ M _ _ hM') u c h
+ 
++end FinalRestriction
++noncomputable section
+ 
+ section CommaRestriction
+ 
+@@ -1233,9 +1274,52 @@ theorem isHomotopyRightKanExtension_iff_isHomotopyLimitCone_of_localization
+ end Localization
+ 
+ end PointwiseKan
++section ProjectionKan
+ 
+-end
++variable (D' : Type w') [SmallCategory D'] [hMmax : IsAccessibleModel.{max w w'} M]
++  {H : Type uH} [Category.{vH} H] {HD : Type uHD} [Category.{vHD} HD]
++  {HDP : Type uHD'} [Category.{vHD'} HDP]
++  (L : M ⥤ H) [L.IsLocalization (weakEquivalences M)]
++  (LD : (D ⥤ M) ⥤ HD) [LD.IsLocalization ((weakEquivalences M).functorCategory D)]
++  (LP : (D × D' ⥤ M) ⥤ HDP)
++  [LP.IsLocalization ((weakEquivalences M).functorCategory (D × D'))]
+ 
++include hM hMmax in
++/-- For the first projection from a product of small categories, a cocone on a homotopy left
++Kan extension exhibits a homotopy colimit exactly when its composite cocone on the source does. -/
++theorem isHomotopyColimitCocone_comp_isHomotopyLeftKanExtension_prodFst_iff
++    {F : D × D' ⥤ M} {G : D ⥤ M}
++    (η : F ⟶ (restrictionLocalizerMorphism (weakEquivalences M)
++      (CategoryTheory.Prod.fst D D')).functor.obj G)
++    (hη : IsHomotopyLeftKanExtension
++      (restrictionLocalizerMorphism (weakEquivalences M) (CategoryTheory.Prod.fst D D')) LD LP η)
++    (c : Cocone G) :
++    IsHomotopyColimitCocone (weakEquivalences M) L LD c ↔
++      IsHomotopyColimitCocone (weakEquivalences M) L LP
++        ((Cocone.precompose η).obj (c.whisker (CategoryTheory.Prod.fst D D'))) := by
++  let W := weakEquivalences M
++  let pr := CategoryTheory.Prod.fst D D'
++  let QD := (W.functorCategory D).Q
++  let QP := (W.functorCategory (D × D')).Q
++  have hηQ : IsHomotopyLeftKanExtension (restrictionLocalizerMorphism W pr) QD QP η := by
++    apply (isHomotopyLeftKanExtension_iff_isHomotopyColimitCocone
++      (hM := hMmax) (hM' := hM) (hMmax := hMmax) (D × D') M D pr η).2
++    have hp := (isHomotopyLeftKanExtension_iff_isHomotopyColimitCocone_of_localization
++      (hM := hMmax) (hM' := hM) (hMmax := hMmax) (D × D') M D pr L LP LD η).1 hη
++    intro d
++    exact (isHomotopyColimitCocone_iff W L W.Q _ _
++      (((Functor.LeftExtension.mk G η).coconeAt d).whisker ULiftHom.down)).1 (hp d)
++  calc
++    IsHomotopyColimitCocone W L LD c ↔ IsHomotopyColimitCocone W W.Q QD c :=
++      isHomotopyColimitCocone_iff W L W.Q LD QD c
++    _ ↔ IsHomotopyColimitCocone W W.Q QP ((Cocone.precompose η).obj (c.whisker pr)) :=
++      isHomotopyColimitCocone_comp_isHomotopyLeftKanExtension_iff W pr W.Q QP QD η hηQ c
++    _ ↔ IsHomotopyColimitCocone W L LP ((Cocone.precompose η).obj (c.whisker pr)) :=
++      isHomotopyColimitCocone_iff W W.Q L QP LP ((Cocone.precompose η).obj (c.whisker pr))
++
++end ProjectionKan
++
++end
+ section BasePostcomposition
+ 
+ variable (M' : Type u') [Category.{v'} M'] [ModelCategory M'] [IsAccessibleModel.{w} M']
+diff --git a/TauCeti/AlgebraicTopology/ModelCategory/DerivedColimits.lean b/TauCeti/AlgebraicTopology/ModelCategory/DerivedColimits.lean
+index e169f47a632..807c30210c7 100644
+--- a/TauCeti/AlgebraicTopology/ModelCategory/DerivedColimits.lean
++++ b/TauCeti/AlgebraicTopology/ModelCategory/DerivedColimits.lean
+@@ -11,6 +11,7 @@ public import TauCeti.AlgebraicTopology.ModelCategory.Localization
+ public import TauCeti.CategoryTheory.Localization.HomotopyDerivedColimits
+ public import Mathlib.AlgebraicTopology.ModelCategory.CofibrantObjectHomotopy
+ 
++import Mathlib.CategoryTheory.Limits.Final
+ import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
+ 
+ /-!
+@@ -32,6 +33,11 @@ This is also ModelCategories §3.1.5: a left Quillen functor preserving the init
+ colimits of the indexing shape preserves homotopy-colimit cocones, under the stated diagram and
+ point cofibrancy hypotheses. The proof maps a cofibrant resolution and applies Brown's lemma both
+ levelwise and to its induced colimit comparison.
++
++The terminal-object criterion and preservation by restriction along a right adjoint are
++ModelCategories §6.2.5. Both use the same replacement criterion. In the restriction result,
++finality of a right adjoint identifies the ordinary-colimit comparisons, while the displayed
++left-Quillen hypothesis preserves cofibrant replacements.
+ -/
+ 
+ public section
+@@ -48,6 +54,7 @@ open CategoryTheory.Limits CategoryTheory.Localization
+ namespace Quillen
+ 
+ universe vJ uJ vC uC vD uD vDJ uDJ vE uE vH uH vHJ uHJ
++universe vJ' uJ' vDJ' uDJ'
+ 
+ variable {J : Type uJ} [SmallCategory J]
+   {C : Type uC} [Category.{vC} C] [ModelCategory C] [HasColimitsOfShape J C]
+@@ -320,6 +327,95 @@ theorem exists_cofibrant_resolution_iff_forall_cofibrant_resolution
+   (isHomotopyColimitCocone_iff_exists_cofibrant_resolution L LJ hW c).symm.trans
+     (isHomotopyColimitCocone_iff_forall_cofibrant_resolution L LJ hW c)
+ 
++/-- **ModelCategories §6.2.5.** A cocone over a diagram indexed by a category with a terminal
++object exhibits a homotopy colimit exactly when its component at that terminal object is a weak
++equivalence. -/
++theorem isHomotopyColimitCocone_iff_weakEquivalence_app_of_isTerminal
++    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
++    [(colimConstAdj (J := J) (C := C)).IsQuillen]
++    {F : J ⥤ C} (c : Cocone F) {t : J} (ht : IsTerminal t) :
++    IsHomotopyColimitCocone (weakEquivalences C) L LJ c ↔
++      WeakEquivalence (c.ι.app t) := by
++  let F' := CofibrantObject.HoCat.resolutionObj F
++  let τ := CofibrantObject.HoCat.pResolutionObj F
++  have hτ0 : (weakEquivalences C).functorCategory J τ := by
++    rw [← hW, ← weakEquivalence_iff]
++    infer_instance
++  have hτt : WeakEquivalence (τ.app t) := (weakEquivalence_iff _).2 (hτ0 t)
++  let _ : WeakEquivalence (τ.app t) := hτt
++  let _ : IsIso (colimit.ι F' t) := isIso_ι_of_isTerminal ht F'
++  rw [isHomotopyColimitCocone_iff_weakEquivalence_colimit_desc_precompose
++    L LJ hW τ inferInstance inferInstance c]
++  calc
++    WeakEquivalence (colimit.desc F' ((Cocone.precompose τ).obj c)) ↔
++        WeakEquivalence (colimit.ι F' t ≫
++          colimit.desc F' ((Cocone.precompose τ).obj c)) :=
++      (weakEquivalence_precomp_iff _ _).symm
++    _ ↔ WeakEquivalence (τ.app t ≫ c.ι.app t) := by
++      simp only [colimit.ι_desc, Cocone.precompose_obj_ι, NatTrans.comp_app]
++    _ ↔ WeakEquivalence (c.ι.app t) := weakEquivalence_precomp_iff _ _
++
++section FinalRestriction
++
++variable {J' : Type uJ'} [SmallCategory J'] [HasColimitsOfShape J' C]
++  [ModelCategory (J' ⥤ C)] {DJ' : Type uDJ'} [Category.{vDJ'} DJ']
++  (LJ' : (J' ⥤ C) ⥤ DJ') [LJ'.IsLocalization ((weakEquivalences C).functorCategory J')]
++
++omit [HasColimitsOfShape J C] [HasColimitsOfShape J' C] in
++/-- A left-Quillen restriction functor preserves cofibrant diagrams. -/
++lemma isCofibrant_whiskerLeft (u : J' ⥤ J)
++    [IsLeftQuillen ((Functor.whiskeringLeft J' J C).obj u)]
++    (F' : J ⥤ C) [IsCofibrant F'] : IsCofibrant (u ⋙ F') := by
++  let U := (Functor.whiskeringLeft J' J C).obj u
++  let _ : PreservesColimitsOfShape (Discrete PEmpty.{1}) U :=
++    whiskeringLeft_preservesColimitsOfShape _ _
++  let _ : Cofibration (initial.to F') := (isCofibrant_iff _).1 inferInstance
++  -- The restriction functor is definitionally precomposition by `u`.
++  change IsCofibrant (U.obj F')
++  rw [isCofibrant_iff_of_isInitial (U.map (initial.to F'))
++    (initialIsInitial.isInitialObj U (⊥_ (J ⥤ C)))]
++  infer_instance
++
++/-- **ModelCategories §6.2.5.** Restriction along a right adjoint preserves homotopy-colimit
++cocones when restriction is left Quillen on the two diagram model structures. -/
++theorem isHomotopyColimitCocone_whisker_of_isRightAdjoint
++    (hW : weakEquivalences (J ⥤ C) = (weakEquivalences C).functorCategory J)
++    (hW' : weakEquivalences (J' ⥤ C) = (weakEquivalences C).functorCategory J')
++    [(colimConstAdj (J := J) (C := C)).IsQuillen]
++    [(colimConstAdj (J := J') (C := C)).IsQuillen]
++    (u : J' ⥤ J) [u.IsRightAdjoint]
++    [IsLeftQuillen ((Functor.whiskeringLeft J' J C).obj u)]
++    {F : J ⥤ C} (c : Cocone F)
++    (h : IsHomotopyColimitCocone (weakEquivalences C) L LJ c) :
++    IsHomotopyColimitCocone (weakEquivalences C) L LJ' (c.whisker u) := by
++  let F' := CofibrantObject.HoCat.resolutionObj F
++  let τ := CofibrantObject.HoCat.pResolutionObj F
++  have hτ0 : (weakEquivalences C).functorCategory J τ := by
++    rw [← hW, ← weakEquivalence_iff]
++    infer_instance
++  have hτu : WeakEquivalence (Functor.whiskerLeft u τ) := by
++    rw [weakEquivalence_iff, hW']
++    exact fun j => hτ0 (u.obj j)
++  have hF'u : IsCofibrant (u ⋙ F') := isCofibrant_whiskerLeft u F'
++  apply (isHomotopyColimitCocone_iff_weakEquivalence_colimit_desc_precompose
++    L LJ' hW' (Functor.whiskerLeft u τ) hτu hF'u (c.whisker u)).2
++  let _ : WeakEquivalence (colimit.desc F' ((Cocone.precompose τ).obj c)) :=
++    (isHomotopyColimitCocone_iff_weakEquivalence_colimit_desc_precompose
++      L LJ hW τ inferInstance inferInstance c).1 h
++  have comparison :
++      colimit.desc (u ⋙ F')
++          ((Cocone.precompose (Functor.whiskerLeft u τ)).obj (c.whisker u)) =
++        (Functor.Final.colimitIso u F').hom ≫
++          colimit.desc F' ((Cocone.precompose τ).obj c) := by
++    rw [Functor.Final.colimitIso, asIso_hom, colimit.pre_desc]
++    apply colimit.hom_ext
++    intro j
++    simp
++  rw [comparison]
++  infer_instance
++
++end FinalRestriction
++
+ section LeftQuillenPreservation
+ 
+ variable {E : Type uE} [Category.{vE} E] [ModelCategory E] [HasColimitsOfShape J E]
+diff --git a/TauCeti/CategoryTheory/Localization/HomotopyKanExtensions.lean b/TauCeti/CategoryTheory/Localization/HomotopyKanExtensions.lean
+index 66c30de0b5f..b4ac076b897 100644
+--- a/TauCeti/CategoryTheory/Localization/HomotopyKanExtensions.lean
++++ b/TauCeti/CategoryTheory/Localization/HomotopyKanExtensions.lean
+@@ -5,6 +5,7 @@ Authors: The Tau Ceti contributors
+ -/
+ module
+ 
++public import TauCeti.CategoryTheory.Localization.HomotopyColimits
+ public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
+ public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
+ public import Mathlib.CategoryTheory.Localization.HomEquiv
+@@ -22,7 +23,9 @@ diagrams.
+ 
+ The universal properties are independent of the chosen localizations, invariant under weak
+ equivalent replacements, and detected by comparisons through compatible derived adjunctions.
+-Structured and costructured arrows provide the canonical comparison isomorphisms.
++Structured and costructured arrows provide the canonical comparison isomorphisms. Restriction
++also preserves localized constant diagrams, and composing a homotopy left Kan extension with a
++cocone detects homotopy colimits of the source and target diagrams equivalently.
+ 
+ ## References
+ 
+@@ -266,6 +269,130 @@ end IsHomotopyLeftKanExtension
+ 
+ end Left
+ 
++section DiagramColimit
++
++universe vH uH vHD uHD vHD' uHD'
++
++variable {D : Type uD} [SmallCategory D] {D' : Type uD'} [SmallCategory D']
++  {M : Type uM} [Category.{vM} M] [HasColimitsOfShape D M] [HasColimitsOfShape D' M]
++  (W : MorphismProperty M) (f : D ⥤ D')
++  {H : Type uH} [Category.{vH} H] {HD : Type uHD} [Category.{vHD} HD]
++  {HD' : Type uHD'} [Category.{vHD'} HD']
++  (L : M ⥤ H) [L.IsLocalization W]
++  (LD : (D ⥤ M) ⥤ HD) [LD.IsLocalization (W.functorCategory D)]
++  (LD' : (D' ⥤ M) ⥤ HD') [LD'.IsLocalization (W.functorCategory D')]
++
++/-- Localized constant-diagram functors are compatible with restriction along an index functor. -/
++def homotopyConstRestrictionIso :
++    homotopyConst W L LD' ⋙ (restrictionLocalizerMorphism W f).localizedFunctor LD' LD ≅
++      homotopyConst W L LD := by
++  let R := (restrictionLocalizerMorphism W f).localizedFunctor LD' LD
++  let H₀ := homotopyConst W L LD'
++  let H₁ := homotopyConst W L LD
++  let _ : CatCommSq ((Functor.whiskeringLeft D D' M).obj f) LD' LD R := by
++    -- Normalize the commuting square to precomposition by `f`.
++    change CatCommSq (restrictionLocalizerMorphism W f).functor LD' LD R
++    infer_instance
++  let a₁ : L ⋙ (H₀ ⋙ R) ≅ Functor.const D ⋙ LD :=
++    (Functor.associator L H₀ R).symm ≪≫
++      Functor.isoWhiskerRight (homotopyConstFac W L LD') R ≪≫
++      Functor.associator (Functor.const D') LD' R ≪≫
++      Functor.isoWhiskerLeft (Functor.const D')
++        (CatCommSq.iso ((Functor.whiskeringLeft D D' M).obj f) LD' LD R).symm ≪≫
++      (Functor.associator (Functor.const D')
++        ((Functor.whiskeringLeft D D' M).obj f) LD).symm ≪≫
++      -- Precomposition turns the constant diagram on `D'` into the one on `D`.
++      eqToIso (by rfl)
++  letI : Localization.Lifting L W (Functor.const D ⋙ LD) (H₀ ⋙ R) := ⟨a₁⟩
++  letI : Localization.Lifting L W (Functor.const D ⋙ LD) H₁ :=
++    ⟨homotopyConstFac W L LD⟩
++  -- Expose the local abbreviations before applying the lifting API.
++  change H₀ ⋙ R ≅ H₁
++  exact Localization.liftNatIso L W (Functor.const D ⋙ LD) (Functor.const D ⋙ LD)
++    (H₀ ⋙ R) H₁ (Iso.refl _)
++
++omit [HasColimitsOfShape D M] [HasColimitsOfShape D' M] in
++/-- The homotopy-left-Kan Hom map is compatible with the composite cocone and the localized
++constant-diagram comparison. -/
++lemma homotopyLeftKanMap_homotopyColimitMap_comp {F : D ⥤ M} {G : D' ⥤ M}
++    (η : F ⟶ (restrictionLocalizerMorphism W f).functor.obj G)
++    (c : Cocone G) {Y : H} (g : L.obj c.pt ⟶ Y) :
++    homotopyLeftKanMap (restrictionLocalizerMorphism W f) LD' LD η
++        (homotopyColimitMap W L LD' c g) ≫
++      (homotopyConstRestrictionIso W f L LD LD').hom.app Y =
++    homotopyColimitMap W L LD ((Cocone.precompose η).obj (c.whisker f)) g := by
++  dsimp only [Cocone.precompose, Cocone.whisker]
++  rw [homotopyLeftKanMap_eq]
++  -- Use precomposition itself so that `η` and the composite cocone have the same diagram.
++  change F ⟶ f ⋙ G at η
++  let _ : CatCommSq ((Functor.whiskeringLeft D D' M).obj f) LD' LD
++      ((restrictionLocalizerMorphism W f).localizedFunctor LD' LD) := by
++    -- The commuting square uses that same restriction functor.
++    change CatCommSq (restrictionLocalizerMorphism W f).functor LD' LD
++      ((restrictionLocalizerMorphism W f).localizedFunctor LD' LD)
++    infer_instance
++  -- Normalize the commuting square and the localized constant comparison together.
++  with_unfolding_all change
++    (LD.map η ≫
++      (CatCommSq.iso ((Functor.whiskeringLeft D D' M).obj f) LD' LD
++        ((restrictionLocalizerMorphism W f).localizedFunctor LD' LD)).hom.app G ≫
++      ((restrictionLocalizerMorphism W f).localizedFunctor LD' LD).map
++        (homotopyColimitMap W L LD' c g)) ≫
++      (homotopyConstRestrictionIso W f L LD LD').hom.app Y =
++    homotopyColimitMap W L LD { pt := c.pt, ι := η ≫ Functor.whiskerLeft f c.ι } g
++  simp only [homotopyColimitMap_eq, homotopyColimitCoconeι_eq,
++    Functor.map_comp, Category.assoc]
++  have hn := (homotopyConstRestrictionIso W f L LD LD').hom.naturality g
++  simp only [Functor.comp_map] at hn
++  rw [hn]
++  simp [homotopyConstRestrictionIso, Localization.liftNatIso_hom,
++    Localization.liftNatTrans_app, Category.assoc]
++
++omit [HasColimitsOfShape D M] [HasColimitsOfShape D' M] in
++/-- A cocone on the target of a homotopy left Kan extension exhibits a homotopy colimit exactly
++when its composite with the extension exhibits one on the source. -/
++theorem isHomotopyColimitCocone_comp_isHomotopyLeftKanExtension_iff {F : D ⥤ M} {G : D' ⥤ M}
++    (η : F ⟶ (restrictionLocalizerMorphism W f).functor.obj G)
++    (h : IsHomotopyLeftKanExtension (restrictionLocalizerMorphism W f) LD' LD η)
++    (c : Cocone G) :
++    IsHomotopyColimitCocone W L LD' c ↔
++      IsHomotopyColimitCocone W L LD ((Cocone.precompose η).obj (c.whisker f)) := by
++  have point (Y : H) :
++      Function.Bijective (homotopyColimitMap W L LD' c (Y := Y)) ↔
++        Function.Bijective (homotopyColimitMap W L LD
++          ((Cocone.precompose η).obj (c.whisker f)) (Y := Y)) := by
++    let e := Iso.homCongr (Iso.refl (LD.obj F)) ((homotopyConstRestrictionIso W f L LD LD').app Y)
++    have heq : homotopyColimitMap W L LD ((Cocone.precompose η).obj (c.whisker f)) (Y := Y) =
++      e ∘ (homotopyLeftKanMap (restrictionLocalizerMorphism W f) LD' LD η ∘
++        homotopyColimitMap W L LD' c (Y := Y)) := by
++      funext g
++      simpa only [e, Function.comp_apply, Iso.homCongr_apply, Iso.refl_hom, Iso.refl_inv,
++      Iso.app_hom, Category.comp_id, Category.id_comp] using
++        (homotopyLeftKanMap_homotopyColimitMap_comp W f L LD LD' η c g).symm
++    have hB := IsHomotopyLeftKanExtension.bijective
++      (restrictionLocalizerMorphism W f) LD' LD h (homotopyConst W L LD' |>.obj Y)
++    calc
++      Function.Bijective (homotopyColimitMap W L LD' c (Y := Y)) ↔
++          Function.Bijective (homotopyLeftKanMap (restrictionLocalizerMorphism W f) LD' LD η ∘
++            homotopyColimitMap W L LD' c (Y := Y)) :=
++        (Function.Bijective.of_comp_iff' hB _).symm
++      _ ↔ Function.Bijective (e ∘ (homotopyLeftKanMap
++            (restrictionLocalizerMorphism W f) LD' LD η ∘ homotopyColimitMap W L LD' c (Y := Y))) :=
++        (Equiv.comp_bijective _ e).symm
++      _ ↔ Function.Bijective (homotopyColimitMap W L LD
++            ((Cocone.precompose η).obj (c.whisker f)) (Y := Y)) := by rw [heq]
++  constructor
++  · intro hc
++    apply IsHomotopyColimitCocone.of_bijective
++    intro Y
++    exact (point Y).1 (IsHomotopyColimitCocone.bijective W L LD' hc Y)
++  · intro hc
++    apply IsHomotopyColimitCocone.of_bijective
++    intro Y
++    exact (point Y).2 (IsHomotopyColimitCocone.bijective W L LD hc Y)
++
++end DiagramColimit
++
+ section Right
+ 
+ variable (Φ : LocalizerMorphism WA WB) (LA : A ⥤ HA) [LA.IsLocalization WA]
