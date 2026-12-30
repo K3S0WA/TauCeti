@@ -10715,3 +10715,20 @@ Public checks found no exact competing PR; #73220 and #67560 are unrelated. No G
 #285, other roadmap row, full-library build, full verifier, push, PR, issue, comment or external CI
 action was started. Only changed modules and actual direct importers are built. The safety bundle is
 refreshed after every accepted commit.
+
+
+## GT3.2.03–GT3.2.06 accepted — 2026-12-30T19:00:00Z
+
+Accepted `47b20af9761404d5ed9bde459c483d2190d635f0` on `gt/smooth-family-topology`; member `m2`
+of `smyaeq5ig` stopped with one accepted solution. The complete four-row bundle proves the
+smooth-adjoint equivalence, the `exp(i|t|)z` continuous non-image counterexample, compact-open
+coarseness and strictness with the prescribed oscillating family and derivative `iz`.
+
+Independent source and consumer replays passed, with all 29 public and 10 consumer axiom outcomes
+standard-only. The 10,336-job build, exact-base scoped lint (72 declarations/13 linters), native 72
+declarations/zero violations over 7,192 modules, and module-system checks pass. Evidence is in
+`checks/gt-note24-partB/B/`. Bundle 1 remains active; bundle 3 has not started.
+
+The member's backup script replaced the shared bundle with only five refs. Coordinator restoration
+re-includes every previous accepted result, not just the new head, and is verified before replacing
+the file. No full-library build, full verifier, push, PR, issue, comment or external CI was used.

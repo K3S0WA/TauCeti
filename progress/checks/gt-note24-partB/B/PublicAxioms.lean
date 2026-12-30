@@ -1,0 +1,31 @@
+import TauCeti.Geometry.Diffeomorphism.SmoothFamily
+
+#print axioms Diffeomorph.SmoothFamily
+#print axioms Diffeomorph.ContinuousSmoothFamily
+#print axioms Diffeomorph.SmoothFamily.adjoint
+#print axioms Diffeomorph.SmoothFamily.ofSmoothFamily
+#print axioms Diffeomorph.SmoothFamily.ofSmoothFamily_apply
+#print axioms Diffeomorph.ContinuousSmoothFamily.adjoint
+#print axioms Diffeomorph.ofSmoothFamilyMap
+#print axioms Diffeomorph.ofContinuousSmoothFamily
+#print axioms Diffeomorph.ofSmoothFamilyEquiv
+#print axioms Diffeomorph.continuous_adjoint
+#print axioms Diffeomorph.SmoothFamily.jointWeakWhitneyTopology
+#print axioms Diffeomorph.SmoothFamily.compactOpenTopology
+#print axioms Diffeomorph.SmoothFamily.continuous_ofSmoothFamily
+#print axioms Diffeomorph.SmoothFamily.jointWeakWhitney_le_compactOpen
+#print axioms TauCeti.continuousCircleRotationHom
+#print axioms TauCeti.continuousCircleRotationHom_apply
+#print axioms TauCeti.absRotationFamily
+#print axioms TauCeti.absRotationFamily_apply
+#print axioms TauCeti.absRotationFamily_notMem_range_ofSmoothFamily
+#print axioms TauCeti.oscillatingPhase
+#print axioms TauCeti.oscillatingPhase_exp
+#print axioms TauCeti.oscillatingRotationFamily
+#print axioms TauCeti.oscillatingRotationFamily_apply
+#print axioms TauCeti.circleIdentitySmoothFamily
+#print axioms TauCeti.tendsto_ofSmoothFamily_oscillating
+#print axioms TauCeti.hasDerivAt_oscillatingRotationFamily_zero
+#print axioms TauCeti.CircleSmoothFamily
+#print axioms TauCeti.not_continuous_adjoint_compactOpen_circle
+#print axioms TauCeti.jointWeakWhitney_lt_compactOpen_circle

@@ -1,0 +1,409 @@
+@Diffeomorph.SmoothFamily : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              {I : ModelWithCorners 𝕜 E H} →
+                {M : Type u_4} →
+                  [inst_4 : TopologicalSpace M] →
+                    [ChartedSpace H M] →
+                      {E' : Type u_5} →
+                        [inst_6 : NormedAddCommGroup E'] →
+                          [inst_7 : NormedSpace 𝕜 E'] →
+                            {H' : Type u_6} →
+                              [inst_8 : TopologicalSpace H'] →
+                                {I' : ModelWithCorners 𝕜 E' H'} →
+                                  {P : Type u_7} →
+                                    [inst_9 : TopologicalSpace P] →
+                                      [ChartedSpace H' P] →
+                                        {F : Type u_8} →
+                                          [inst_11 : NormedAddCommGroup F] →
+                                            [inst_12 : NormedSpace 𝕜 F] →
+                                              {G : Type u_9} →
+                                                [inst_13 : TopologicalSpace G] →
+                                                  {J : ModelWithCorners 𝕜 F G} →
+                                                    {N : Type u_10} →
+                                                      [inst : TopologicalSpace N] →
+                                                        [ChartedSpace G N] → {n : ℕ∞ω} → Type (max 0 (max u_10 u_4) u_7)
+@Diffeomorph.ContinuousSmoothFamily : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              {I : ModelWithCorners 𝕜 E H} →
+                {M : Type u_4} →
+                  [inst_4 : TopologicalSpace M] →
+                    [inst_5 : ChartedSpace H M] →
+                      {E' : Type u_5} →
+                        [inst_6 : NormedAddCommGroup E'] →
+                          [inst_7 : NormedSpace 𝕜 E'] →
+                            {H' : Type u_6} →
+                              [inst_8 : TopologicalSpace H'] →
+                                {I' : ModelWithCorners 𝕜 E' H'} →
+                                  {P : Type u_7} →
+                                    [inst_9 : TopologicalSpace P] →
+                                      [ChartedSpace H' P] →
+                                        {F : Type u_8} →
+                                          [inst_11 : NormedAddCommGroup F] →
+                                            [inst_12 : NormedSpace 𝕜 F] →
+                                              {G : Type u_9} →
+                                                [inst_13 : TopologicalSpace G] →
+                                                  {J : ModelWithCorners 𝕜 F G} →
+                                                    {N : Type u_10} →
+                                                      [inst_14 : TopologicalSpace N] →
+                                                        [inst_15 : ChartedSpace G N] →
+                                                          {n : ℕ∞ω} →
+                                                            [CompactSpace M] →
+                                                              [IsManifold I n M] →
+                                                                [IsManifold J n N] → Type (max 0 (max u_10 u_4) u_7)
+@Diffeomorph.SmoothFamily.adjoint : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              {I : ModelWithCorners 𝕜 E H} →
+                {M : Type u_4} →
+                  [inst_4 : TopologicalSpace M] →
+                    [inst_5 : ChartedSpace H M] →
+                      {E' : Type u_5} →
+                        [inst_6 : NormedAddCommGroup E'] →
+                          [inst_7 : NormedSpace 𝕜 E'] →
+                            {H' : Type u_6} →
+                              [inst_8 : TopologicalSpace H'] →
+                                {I' : ModelWithCorners 𝕜 E' H'} →
+                                  {P : Type u_7} →
+                                    [inst_9 : TopologicalSpace P] →
+                                      [inst_10 : ChartedSpace H' P] →
+                                        {F : Type u_8} →
+                                          [inst_11 : NormedAddCommGroup F] →
+                                            [inst_12 : NormedSpace 𝕜 F] →
+                                              {G : Type u_9} →
+                                                [inst_13 : TopologicalSpace G] →
+                                                  {J : ModelWithCorners 𝕜 F G} →
+                                                    {N : Type u_10} →
+                                                      [inst_14 : TopologicalSpace N] →
+                                                        [inst_15 : ChartedSpace G N] →
+                                                          {n : ℕ∞ω} →
+                                                            Diffeomorph.SmoothFamily → C^n⟮I'.prod I, P × M; J, N⟯
+@Diffeomorph.SmoothFamily.ofSmoothFamily : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              {I : ModelWithCorners 𝕜 E H} →
+                {M : Type u_4} →
+                  [inst_4 : TopologicalSpace M] →
+                    [inst_5 : ChartedSpace H M] →
+                      {E' : Type u_5} →
+                        [inst_6 : NormedAddCommGroup E'] →
+                          [inst_7 : NormedSpace 𝕜 E'] →
+                            {H' : Type u_6} →
+                              [inst_8 : TopologicalSpace H'] →
+                                {I' : ModelWithCorners 𝕜 E' H'} →
+                                  {P : Type u_7} →
+                                    [inst_9 : TopologicalSpace P] →
+                                      [inst_10 : ChartedSpace H' P] →
+                                        {F : Type u_8} →
+                                          [inst_11 : NormedAddCommGroup F] →
+                                            [inst_12 : NormedSpace 𝕜 F] →
+                                              {G : Type u_9} →
+                                                [inst_13 : TopologicalSpace G] →
+                                                  {J : ModelWithCorners 𝕜 F G} →
+                                                    {N : Type u_10} →
+                                                      [inst_14 : TopologicalSpace N] →
+                                                        [inst_15 : ChartedSpace G N] →
+                                                          {n : ℕ∞ω} →
+                                                            [inst_16 : CompactSpace M] →
+                                                              [inst_17 : IsManifold I n M] →
+                                                                [inst_18 : IsManifold J n N] →
+                                                                  [IsManifold I' n P] →
+                                                                    Diffeomorph.SmoothFamily → C(P, M ≃ₘ^n⟮I, J⟯ N)
+@Diffeomorph.SmoothFamily.ofSmoothFamily_apply : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {E' : Type u_5}
+  [inst_6 : NormedAddCommGroup E'] [inst_7 : NormedSpace 𝕜 E'] {H' : Type u_6} [inst_8 : TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {P : Type u_7} [inst_9 : TopologicalSpace P] [inst_10 : ChartedSpace H' P]
+  {F : Type u_8} [inst_11 : NormedAddCommGroup F] [inst_12 : NormedSpace 𝕜 F] {G : Type u_9}
+  [inst_13 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_10} [inst_14 : TopologicalSpace N]
+  [inst_15 : ChartedSpace G N] {n : ℕ∞ω} [inst_16 : CompactSpace M] [inst_17 : IsManifold I n M]
+  [inst_18 : IsManifold J n N] [inst_19 : IsManifold I' n P] (f : Diffeomorph.SmoothFamily) (p : P),
+  f.ofSmoothFamily p = ↑f p
+@Diffeomorph.ContinuousSmoothFamily.adjoint : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              {I : ModelWithCorners 𝕜 E H} →
+                {M : Type u_4} →
+                  [inst_4 : TopologicalSpace M] →
+                    [inst_5 : ChartedSpace H M] →
+                      {E' : Type u_5} →
+                        [inst_6 : NormedAddCommGroup E'] →
+                          [inst_7 : NormedSpace 𝕜 E'] →
+                            {H' : Type u_6} →
+                              [inst_8 : TopologicalSpace H'] →
+                                {I' : ModelWithCorners 𝕜 E' H'} →
+                                  {P : Type u_7} →
+                                    [inst_9 : TopologicalSpace P] →
+                                      [inst_10 : ChartedSpace H' P] →
+                                        {F : Type u_8} →
+                                          [inst_11 : NormedAddCommGroup F] →
+                                            [inst_12 : NormedSpace 𝕜 F] →
+                                              {G : Type u_9} →
+                                                [inst_13 : TopologicalSpace G] →
+                                                  {J : ModelWithCorners 𝕜 F G} →
+                                                    {N : Type u_10} →
+                                                      [inst_14 : TopologicalSpace N] →
+                                                        [inst_15 : ChartedSpace G N] →
+                                                          {n : ℕ∞ω} →
+                                                            [inst_16 : CompactSpace M] →
+                                                              [inst_17 : IsManifold I n M] →
+                                                                [inst_18 : IsManifold J n N] →
+                                                                  Diffeomorph.ContinuousSmoothFamily →
+                                                                    C^n⟮I'.prod I, P × M; J, N⟯
+@Diffeomorph.ofSmoothFamilyMap : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              {I : ModelWithCorners 𝕜 E H} →
+                {M : Type u_4} →
+                  [inst_4 : TopologicalSpace M] →
+                    [inst_5 : ChartedSpace H M] →
+                      {E' : Type u_5} →
+                        [inst_6 : NormedAddCommGroup E'] →
+                          [inst_7 : NormedSpace 𝕜 E'] →
+                            {H' : Type u_6} →
+                              [inst_8 : TopologicalSpace H'] →
+                                {I' : ModelWithCorners 𝕜 E' H'} →
+                                  {P : Type u_7} →
+                                    [inst_9 : TopologicalSpace P] →
+                                      [inst_10 : ChartedSpace H' P] →
+                                        {F : Type u_8} →
+                                          [inst_11 : NormedAddCommGroup F] →
+                                            [inst_12 : NormedSpace 𝕜 F] →
+                                              {G : Type u_9} →
+                                                [inst_13 : TopologicalSpace G] →
+                                                  {J : ModelWithCorners 𝕜 F G} →
+                                                    {N : Type u_10} →
+                                                      [inst_14 : TopologicalSpace N] →
+                                                        [inst_15 : ChartedSpace G N] →
+                                                          {n : ℕ∞ω} →
+                                                            [inst_16 : CompactSpace M] →
+                                                              [inst_17 : IsManifold I n M] →
+                                                                [inst_18 : IsManifold J n N] →
+                                                                  [IsManifold I' n P] →
+                                                                    Diffeomorph.SmoothFamily →
+                                                                      Diffeomorph.ContinuousSmoothFamily
+@Diffeomorph.ofContinuousSmoothFamily : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              {I : ModelWithCorners 𝕜 E H} →
+                {M : Type u_4} →
+                  [inst_4 : TopologicalSpace M] →
+                    [inst_5 : ChartedSpace H M] →
+                      {E' : Type u_5} →
+                        [inst_6 : NormedAddCommGroup E'] →
+                          [inst_7 : NormedSpace 𝕜 E'] →
+                            {H' : Type u_6} →
+                              [inst_8 : TopologicalSpace H'] →
+                                {I' : ModelWithCorners 𝕜 E' H'} →
+                                  {P : Type u_7} →
+                                    [inst_9 : TopologicalSpace P] →
+                                      [inst_10 : ChartedSpace H' P] →
+                                        {F : Type u_8} →
+                                          [inst_11 : NormedAddCommGroup F] →
+                                            [inst_12 : NormedSpace 𝕜 F] →
+                                              {G : Type u_9} →
+                                                [inst_13 : TopologicalSpace G] →
+                                                  {J : ModelWithCorners 𝕜 F G} →
+                                                    {N : Type u_10} →
+                                                      [inst_14 : TopologicalSpace N] →
+                                                        [inst_15 : ChartedSpace G N] →
+                                                          {n : ℕ∞ω} →
+                                                            [inst_16 : CompactSpace M] →
+                                                              [inst_17 : IsManifold I n M] →
+                                                                [inst_18 : IsManifold J n N] →
+                                                                  Diffeomorph.ContinuousSmoothFamily →
+                                                                    Diffeomorph.SmoothFamily
+@Diffeomorph.ofSmoothFamilyEquiv : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              {I : ModelWithCorners 𝕜 E H} →
+                {M : Type u_4} →
+                  [inst_4 : TopologicalSpace M] →
+                    [inst_5 : ChartedSpace H M] →
+                      {E' : Type u_5} →
+                        [inst_6 : NormedAddCommGroup E'] →
+                          [inst_7 : NormedSpace 𝕜 E'] →
+                            {H' : Type u_6} →
+                              [inst_8 : TopologicalSpace H'] →
+                                {I' : ModelWithCorners 𝕜 E' H'} →
+                                  {P : Type u_7} →
+                                    [inst_9 : TopologicalSpace P] →
+                                      [inst_10 : ChartedSpace H' P] →
+                                        {F : Type u_8} →
+                                          [inst_11 : NormedAddCommGroup F] →
+                                            [inst_12 : NormedSpace 𝕜 F] →
+                                              {G : Type u_9} →
+                                                [inst_13 : TopologicalSpace G] →
+                                                  {J : ModelWithCorners 𝕜 F G} →
+                                                    {N : Type u_10} →
+                                                      [inst_14 : TopologicalSpace N] →
+                                                        [inst_15 : ChartedSpace G N] →
+                                                          {n : ℕ∞ω} →
+                                                            [inst_16 : CompactSpace M] →
+                                                              [inst_17 : IsManifold I n M] →
+                                                                [inst_18 : IsManifold J n N] →
+                                                                  [IsManifold I' n P] →
+                                                                    Diffeomorph.SmoothFamily ≃
+                                                                      Diffeomorph.ContinuousSmoothFamily
+@Diffeomorph.continuous_adjoint : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {P : Type u_5}
+  [inst_6 : TopologicalSpace P] {F : Type u_6} [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace 𝕜 F] {G : Type u_7}
+  [inst_9 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_8} [inst_10 : TopologicalSpace N]
+  [inst_11 : ChartedSpace G N] {n : ℕ∞ω} [inst_12 : CompactSpace M] [inst_13 : IsManifold I n M]
+  [inst_14 : IsManifold J n N] [LocallyCompactSpace E] (f : C(P, M ≃ₘ^n⟮I, J⟯ N)), Continuous fun z => (f z.1) z.2
+@Diffeomorph.SmoothFamily.jointWeakWhitneyTopology : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              {I : ModelWithCorners 𝕜 E H} →
+                {M : Type u_4} →
+                  [inst_4 : TopologicalSpace M] →
+                    [inst_5 : ChartedSpace H M] →
+                      {E' : Type u_5} →
+                        [inst_6 : NormedAddCommGroup E'] →
+                          [inst_7 : NormedSpace 𝕜 E'] →
+                            {H' : Type u_6} →
+                              [inst_8 : TopologicalSpace H'] →
+                                {I' : ModelWithCorners 𝕜 E' H'} →
+                                  {P : Type u_7} →
+                                    [inst_9 : TopologicalSpace P] →
+                                      [inst_10 : ChartedSpace H' P] →
+                                        {F : Type u_8} →
+                                          [inst_11 : NormedAddCommGroup F] →
+                                            [inst_12 : NormedSpace 𝕜 F] →
+                                              {G : Type u_9} →
+                                                [inst_13 : TopologicalSpace G] →
+                                                  {J : ModelWithCorners 𝕜 F G} →
+                                                    {N : Type u_10} →
+                                                      [inst_14 : TopologicalSpace N] →
+                                                        [inst_15 : ChartedSpace G N] →
+                                                          {n : ℕ∞ω} →
+                                                            [IsManifold I n M] →
+                                                              [IsManifold J n N] →
+                                                                [IsManifold I' n P] →
+                                                                  TopologicalSpace Diffeomorph.SmoothFamily
+@Diffeomorph.SmoothFamily.compactOpenTopology : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              {I : ModelWithCorners 𝕜 E H} →
+                {M : Type u_4} →
+                  [inst_4 : TopologicalSpace M] →
+                    [inst_5 : ChartedSpace H M] →
+                      {E' : Type u_5} →
+                        [inst_6 : NormedAddCommGroup E'] →
+                          [inst_7 : NormedSpace 𝕜 E'] →
+                            {H' : Type u_6} →
+                              [inst_8 : TopologicalSpace H'] →
+                                {I' : ModelWithCorners 𝕜 E' H'} →
+                                  {P : Type u_7} →
+                                    [inst_9 : TopologicalSpace P] →
+                                      [inst_10 : ChartedSpace H' P] →
+                                        {F : Type u_8} →
+                                          [inst_11 : NormedAddCommGroup F] →
+                                            [inst_12 : NormedSpace 𝕜 F] →
+                                              {G : Type u_9} →
+                                                [inst_13 : TopologicalSpace G] →
+                                                  {J : ModelWithCorners 𝕜 F G} →
+                                                    {N : Type u_10} →
+                                                      [inst_14 : TopologicalSpace N] →
+                                                        [inst_15 : ChartedSpace G N] →
+                                                          {n : ℕ∞ω} →
+                                                            [CompactSpace M] →
+                                                              [IsManifold I n M] →
+                                                                [IsManifold J n N] →
+                                                                  [IsManifold I' n P] →
+                                                                    TopologicalSpace Diffeomorph.SmoothFamily
+@Diffeomorph.SmoothFamily.continuous_ofSmoothFamily : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {E' : Type u_5}
+  [inst_6 : NormedAddCommGroup E'] [inst_7 : NormedSpace 𝕜 E'] {H' : Type u_6} [inst_8 : TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {P : Type u_7} [inst_9 : TopologicalSpace P] [inst_10 : ChartedSpace H' P]
+  {F : Type u_8} [inst_11 : NormedAddCommGroup F] [inst_12 : NormedSpace 𝕜 F] {G : Type u_9}
+  [inst_13 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_10} [inst_14 : TopologicalSpace N]
+  [inst_15 : ChartedSpace G N] {n : ℕ∞ω} [inst_16 : CompactSpace M] [inst_17 : IsManifold I n M]
+  [inst_18 : IsManifold J n N] [inst_19 : IsManifold I' n P] [LocallyCompactSpace E] [LocallyCompactSpace E'],
+  Continuous[Diffeomorph.SmoothFamily.jointWeakWhitneyTopology, _] Diffeomorph.SmoothFamily.ofSmoothFamily
+@Diffeomorph.SmoothFamily.jointWeakWhitney_le_compactOpen : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {E : Type u_2} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {E' : Type u_5}
+  [inst_6 : NormedAddCommGroup E'] [inst_7 : NormedSpace 𝕜 E'] {H' : Type u_6} [inst_8 : TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {P : Type u_7} [inst_9 : TopologicalSpace P] [inst_10 : ChartedSpace H' P]
+  {F : Type u_8} [inst_11 : NormedAddCommGroup F] [inst_12 : NormedSpace 𝕜 F] {G : Type u_9}
+  [inst_13 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_10} [inst_14 : TopologicalSpace N]
+  [inst_15 : ChartedSpace G N] {n : ℕ∞ω} [inst_16 : CompactSpace M] [inst_17 : IsManifold I n M]
+  [inst_18 : IsManifold J n N] [inst_19 : IsManifold I' n P] [LocallyCompactSpace E] [LocallyCompactSpace E'],
+  Diffeomorph.SmoothFamily.jointWeakWhitneyTopology ≤ Diffeomorph.SmoothFamily.compactOpenTopology
+TauCeti.continuousCircleRotationHom : C(Circle, TauCeti.Diff (𝓡 1) Circle ∞)
+TauCeti.continuousCircleRotationHom_apply : ∀ (a z : Circle), (TauCeti.continuousCircleRotationHom a) z = a * z
+TauCeti.absRotationFamily : C(ℝ, TauCeti.Diff (𝓡 1) Circle ∞)
+TauCeti.absRotationFamily_apply : ∀ (t : ℝ) (z : Circle), (TauCeti.absRotationFamily t) z = Circle.exp |t| * z
+TauCeti.absRotationFamily_notMem_range_ofSmoothFamily : ¬∃ f,
+    ∃ (hf : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 1)) (𝓡 1) ∞ fun z => (f z.1) z.2),
+      Diffeomorph.ofSmoothFamily f hf = TauCeti.absRotationFamily
+TauCeti.oscillatingPhase : ℕ → Circle → ℝ
+TauCeti.oscillatingPhase_exp : ∀ (k : ℕ) (t : ℝ),
+  TauCeti.oscillatingPhase k (Circle.exp t) = Real.sin (↑(k + 1) * t) / ↑(k + 1)
+TauCeti.oscillatingRotationFamily : ℕ → Diffeomorph.SmoothFamily
+TauCeti.oscillatingRotationFamily_apply : ∀ (k : ℕ) (θ z : Circle),
+  (↑(TauCeti.oscillatingRotationFamily k) θ) z = Circle.exp (TauCeti.oscillatingPhase k θ) * z
+TauCeti.circleIdentitySmoothFamily : Diffeomorph.SmoothFamily
+TauCeti.tendsto_ofSmoothFamily_oscillating : Tendsto (fun k => (TauCeti.oscillatingRotationFamily k).ofSmoothFamily)
+  atTop (𝓝 TauCeti.circleIdentitySmoothFamily.ofSmoothFamily)
+TauCeti.hasDerivAt_oscillatingRotationFamily_zero : ∀ (k : ℕ) (z : Circle),
+  HasDerivAt (fun t => ↑((↑(TauCeti.oscillatingRotationFamily k) (Circle.exp t)) z)) (Complex.I * ↑z) 0
+TauCeti.CircleSmoothFamily : Type
+TauCeti.not_continuous_adjoint_compactOpen_circle : ¬Continuous[Diffeomorph.SmoothFamily.compactOpenTopology, _]
+    Diffeomorph.SmoothFamily.adjoint
+TauCeti.jointWeakWhitney_lt_compactOpen_circle : Diffeomorph.SmoothFamily.jointWeakWhitneyTopology <
+  Diffeomorph.SmoothFamily.compactOpenTopology
+'Diffeomorph.ofSmoothFamilyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diffeomorph.continuous_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diffeomorph.SmoothFamily.continuous_ofSmoothFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diffeomorph.SmoothFamily.jointWeakWhitney_le_compactOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.absRotationFamily_notMem_range_ofSmoothFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.tendsto_ofSmoothFamily_oscillating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.hasDerivAt_oscillatingRotationFamily_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.not_continuous_adjoint_compactOpen_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.jointWeakWhitney_lt_compactOpen_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.consumer_abs_adjoint_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -66,9 +66,9 @@ review repairs run **one member at a time**: TauCeti#70404 `pr/sub-morse-triad-r
 then TauCeti#74748 `pr/sub-well-order-wfs-r3` accepted at `d809336bac9a`; `smy9zrot1` ended solved.
 Correction: note 24 A.3 expressly excludes GT3.2.14 and all §3.3 rows. GT3.2.14 is **parked**
 with partial helper `d28663714643`, not finished; GT3.3.01's local `558e0263c3e7` is outside the
-claim. Start nothing further on either or on §3.3. Part B bundles GT3.1.06–3.1.11 and
-GT3.2.03–3.2.06 are active as `smyaeq5ig` at `addc90d24187`; GT3.1.28, 3.1.38 and 3.2.13 follow
-their acceptance, all claimed in #8011. Do not prepare branches for AL §1.2.3–§1.2.5, whose equifiers are
+claim. Start nothing further on either or on §3.3. GT3.2.03–3.2.06 is accepted at `47b20af97614`.
+GT3.1.06–3.1.11 remains active as `smyaeq5ig`; GT3.1.28, 3.1.38 and 3.2.13 follow its acceptance,
+all claimed in #8011. Do not prepare branches for AL §1.2.3–§1.2.5, whose equifiers are
 being submitted in a new form by Claude. GT3.2.14, all §3.3 rows and TauCetiRoadmap#285 stay off
 limits, including within repairs. Changed modules and actual direct importers only.
 
