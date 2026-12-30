@@ -116,12 +116,12 @@ lemma isPointedCW_pairQuotient (A : CWComplex.Subcomplex (univ : Set X.carrier))
       (univ : Set (TopPair.ofSubset (X := TopCat.of X.carrier) A).ordinaryPairQuotient)),
     A.instFactBasepointMemSkeletonLTOneOrdinaryPairQuotient.out⟩
 
-/-- A subcomplex `A` of a Hausdorff CW complex `X` based at a `0`-cell, containing the basepoint,
-is itself a pointed CW complex. -/
-lemma isPointedCW_ofSubset (hX : X.basepoint ∈ skeletonLT (univ : Set X.carrier) 1)
+/-- The basepoint of a subcomplex `A` of a CW complex `X` based at a `0`-cell is a `0`-cell of `A`
+as a space with the CW structure `TauCeti.cwComplexUniv`. -/
+lemma ofSubset_basepoint_mem_skeletonLT (hX : X.basepoint ∈ skeletonLT (univ : Set X.carrier) 1)
     (A : CWComplex.Subcomplex (univ : Set X.carrier)) (hA : X.basepoint ∈ A) :
-    isPointedCW (ofSubset X A hA) := by
-  refine ⟨inferInstanceAs (T2Space (A : Set X.carrier)), cwComplexUniv (A : Set X.carrier), ?_⟩
+    letI := cwComplexUniv (A : Set X.carrier)
+    (ofSubset X A hA).basepoint ∈ skeletonLT (univ : Set (A : Set X.carrier)) 1 := by
   -- The basepoint lies in a `0`-cell of `X`, which is a cell of `A` since its open cell meets `A`.
   obtain ⟨m, hm, j, hj⟩ := CWComplex.mem_skeletonLT_iff.1 hX
   have hA' : X.basepoint ∈ skeletonLT (A : Set X.carrier) 1 :=
@@ -135,6 +135,14 @@ lemma isPointedCW_ofSubset (hX : X.basepoint ∈ skeletonLT (univ : Set X.carrie
   obtain ⟨x, hx, hxA⟩ := hA'
   obtain rfl : x = ⟨X.basepoint, hA⟩ := Subtype.ext hxA
   exact hx
+
+/-- A subcomplex `A` of a Hausdorff CW complex `X` based at a `0`-cell, containing the basepoint,
+is itself a pointed CW complex. -/
+lemma isPointedCW_ofSubset (hX : X.basepoint ∈ skeletonLT (univ : Set X.carrier) 1)
+    (A : CWComplex.Subcomplex (univ : Set X.carrier)) (hA : X.basepoint ∈ A) :
+    isPointedCW (ofSubset X A hA) :=
+  ⟨inferInstanceAs (T2Space (A : Set X.carrier)), cwComplexUniv (A : Set X.carrier),
+    ofSubset_basepoint_mem_skeletonLT X hX A hA⟩
 
 end Pair
 

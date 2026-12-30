@@ -7,6 +7,7 @@ module
 
 public import TauCeti.Topology.Category.BasedTopologicalSpace
 public import TauCeti.Topology.Category.TopPair.Quotient
+import TauCeti.Topology.Category.TopPair
 
 /-!
 # The cofiber sequence of a based pair
@@ -21,7 +22,10 @@ two based maps of the cofiber sequence `A → X → X/A`:
   `TopPair.ordinaryPairQuotient` of the pair `(X, A)` based at the collapsed point, with the
   collapse map `X → X/A` (`TauCeti.BasedTopologicalSpace.pairQuotientπ`). A map `X → Z` which sends
   `A` to the basepoint induces a based map `X/A → Z`
-  (`TauCeti.BasedTopologicalSpace.pairQuotientDesc`).
+  (`TauCeti.BasedTopologicalSpace.pairQuotientDesc`), and a based map `X → Y` which sends `A` into
+  `B` induces a based map `X/A → Y/B` (`TauCeti.BasedTopologicalSpace.pairQuotientMap`), which is a
+  homeomorphism for a closed map that is bijective off `A` and `B`
+  (`TauCeti.BasedTopologicalSpace.isHomeomorph_pairQuotientMap`).
 
 The composite `A → X → X/A` is the basepoint-constant map
 (`TauCeti.BasedTopologicalSpace.ofSubsetι_comp_pairQuotientπ`). Reduced cohomology theories are
@@ -141,5 +145,41 @@ theorem pairQuotient_hom_ext {Z : BasedTopologicalSpace.{u}} {g h : pairQuotient
     obtain ⟨x, rfl⟩ | rfl := TopPair.exists_ordinaryPairQuotientπ_or_eq_basepoint _ z
     · exact w x
     · exact g.map_basepoint.trans h.map_basepoint.symm
+
+variable {X} {Y : BasedTopologicalSpace.{u}} {B : Set Y.carrier}
+
+/-- The based map `X/A ⟶ Y/B` induced by a based map `g : X ⟶ Y` which sends `A` into `B`. -/
+def pairQuotientMap (g : X ⟶ Y) (h : Set.MapsTo g.toContinuousMap A B) :
+    pairQuotient X A ⟶ pairQuotient Y B :=
+  ⟨(TopPair.ordinaryPairQuotientMap (TopPair.ofSubsetMap (X := TopCat.of X.carrier)
+    (Y := TopCat.of Y.carrier) (TopCat.ofHom g.toContinuousMap) h)).hom,
+    TopPair.ordinaryPairQuotientMap_basepoint _⟩
+
+/-- The collapse maps are natural. -/
+@[reassoc]
+theorem pairQuotientπ_comp_pairQuotientMap (g : X ⟶ Y) (h : Set.MapsTo g.toContinuousMap A B)
+    (hA : X.basepoint ∈ A) (hB : Y.basepoint ∈ B) :
+    pairQuotientπ X hA ≫ pairQuotientMap g h = g ≫ pairQuotientπ Y hB :=
+  Hom.ext <| ContinuousMap.ext fun x ↦ by
+    rw [comp_eq_hom_comp, comp_eq_hom_comp, Hom.toContinuousMap_comp, Hom.toContinuousMap_comp,
+      ContinuousMap.comp_apply, ContinuousMap.comp_apply]
+    exact (TopPair.ordinaryPairQuotientπ_naturality_apply (TopPair.ofSubsetMap
+      (X := TopCat.of X.carrier) (Y := TopCat.of Y.carrier) (TopCat.ofHom g.toContinuousMap) h)
+        x).trans <| congrArg _ <| TopPair.ofSubsetMap_fst_apply (X := TopCat.of X.carrier)
+          (Y := TopCat.of Y.carrier) (TopCat.ofHom g.toContinuousMap) h x
+
+/-- A closed based map `g : X ⟶ Y` which sends `A` into a closed set `B` and restricts to a
+bijection from `X \ A` to `Y \ B` induces a homeomorphism `X/A ⟶ Y/B`. -/
+theorem isHomeomorph_pairQuotientMap {g : X ⟶ Y} (h : Set.MapsTo g.toContinuousMap A B)
+    (hg : IsClosedMap g.toContinuousMap) (hB : IsClosed B)
+    (hb : Set.BijOn g.toContinuousMap Aᶜ Bᶜ) :
+    IsHomeomorph (pairQuotientMap g h).toContinuousMap := by
+  have hfst : ⇑(TopPair.Hom.fst (TopPair.ofSubsetMap (X := TopCat.of X.carrier)
+      (Y := TopCat.of Y.carrier) (TopCat.ofHom g.toContinuousMap) h)) = g.toContinuousMap :=
+    funext fun x ↦ TopPair.ofSubsetMap_fst_apply _ _ x
+  refine TopPair.isHomeomorph_ordinaryPairQuotientMap _ ?_ ?_ ?_
+  · rwa [hfst]
+  · rwa [TopPair.range_ofSubset_map]
+  · rwa [hfst, TopPair.range_ofSubset_map, TopPair.range_ofSubset_map]
 
 end TauCeti.BasedTopologicalSpace

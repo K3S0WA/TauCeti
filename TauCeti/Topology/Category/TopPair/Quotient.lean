@@ -34,6 +34,9 @@ When the ambient space is compact, so is the quotient
 exactly the subspace, is injective off it and reaches every point except possibly the image of the
 subspace induces a homeomorphism from the quotient (`TopPair.ordinaryPairQuotientHomeomorph`).
 This is how concrete quotients, such as spheres obtained by collapsing cubes, are recognized.
+A closed map of pairs `(X, A) ⟶ (Y, B)` which restricts to a bijection from `X ∖ A` onto `Y ∖ B`,
+with `B` closed, induces a homeomorphism `X/A ≃ Y/B`
+(`TopPair.isHomeomorph_ordinaryPairQuotientMap`).
 The quotient of a regular Hausdorff space by a closed subspace is Hausdorff
 (`TopPair.t2Space_ordinaryPairQuotient`, `IsClosed.t2Space_ordinaryPairQuotient`).
 
@@ -355,6 +358,49 @@ lemma bijOn_ordinaryPairQuotientπ_ofSubset {X : TopCat.{u}} (B : Set X) :
       {(ofSubset B).ordinaryPairQuotientBasepoint}ᶜ := by
   simpa only [range_ofSubset_map] using (ofSubset B).bijOn_ordinaryPairQuotientπ
 
+/-- **A relative homeomorphism induces a homeomorphism of the pointed quotients.** Let
+`f : (X, A) ⟶ (Y, B)` be a map of pairs which is closed and restricts to a bijection from `X ∖ A`
+onto `Y ∖ B`, with `B` closed. Then the induced map `X/A ⟶ Y/B` is a homeomorphism. -/
+theorem isHomeomorph_ordinaryPairQuotientMap {P Q : TopPair.{u}} (f : P ⟶ Q)
+    (hf : IsClosedMap (Hom.fst f)) (hQ : IsClosed (Set.range Q.map))
+    (hb : Set.BijOn (Hom.fst f) (Set.range P.map)ᶜ (Set.range Q.map)ᶜ) :
+    IsHomeomorph (ordinaryPairQuotientMap f) := by
+  have hπ (x : P.fst) : ordinaryPairQuotientMap f (P.ordinaryPairQuotientπ x) =
+      Q.ordinaryPairQuotientπ (Hom.fst f x) := ordinaryPairQuotientπ_naturality_apply f x
+  have key : Set.BijOn (ordinaryPairQuotientMap f) {P.ordinaryPairQuotientBasepoint}ᶜ
+      {Q.ordinaryPairQuotientBasepoint}ᶜ := by
+    rw [← P.bijOn_ordinaryPairQuotientπ.image_eq,
+      ← Set.bijOn_comp_iff P.bijOn_ordinaryPairQuotientπ.injOn]
+    exact (Q.bijOn_ordinaryPairQuotientπ.comp hb).congr fun x _ ↦ (hπ x).symm
+  have hbij : Function.Bijective (ordinaryPairQuotientMap f) := by
+    have := key.insert (a := P.ordinaryPairQuotientBasepoint) (by simp)
+    rwa [ordinaryPairQuotientMap_basepoint, Set.insert_eq, Set.insert_eq, Set.union_compl_self,
+      Set.union_compl_self,
+      Set.bijOn_univ] at this
+  refine isHomeomorph_iff_continuous_isClosedMap_bijective.2
+    ⟨(ordinaryPairQuotientMap f).hom.continuous, fun C hC ↦ ?_, hbij⟩
+  refine Q.isQuotientMap_ordinaryPairQuotient.isClosed_preimage.1
+    (isClosed_sum_iff.2 ⟨?_, isClosed_discrete _⟩)
+  -- The preimage in `Y` is the image of the preimage in `X`, with `B` added if `C` contains the
+  -- basepoint.
+  convert (hf _ (hC.preimage P.ordinaryPairQuotientπ.hom.continuous)).union
+    (hQ.inter (isClosed_const (p := P.ordinaryPairQuotientBasepoint ∈ C))) using 1
+  ext y
+  constructor
+  · rintro ⟨z, hz, hzy : _ = Q.ordinaryPairQuotientπ y⟩
+    obtain ⟨x, rfl⟩ | rfl := P.exists_ordinaryPairQuotientπ_or_eq_basepoint z
+    · rw [hπ, ordinaryPairQuotientπ_eq_iff] at hzy
+      obtain rfl | ⟨hx, hy⟩ := hzy
+      · exact .inl ⟨x, hz, rfl⟩
+      · refine .inr ⟨hy, ?_⟩
+        rwa [(P.ordinaryPairQuotientπ_eq_basepoint_iff x).2
+          (not_not.1 fun h ↦ hb.mapsTo h hx)] at hz
+    · refine .inr ⟨(Q.ordinaryPairQuotientπ_eq_basepoint_iff y).1 ?_, hz⟩
+      rw [← hzy, ordinaryPairQuotientMap_basepoint]
+  · rintro (⟨x, hx, rfl⟩ | ⟨hy, hC₀⟩)
+    · exact ⟨_, hx, hπ x⟩
+    · exact ⟨_, hC₀, (ordinaryPairQuotientMap_basepoint f).trans
+        ((Q.ordinaryPairQuotientπ_eq_basepoint_iff y).2 hy).symm⟩
 section Homeomorph
 
 variable (P : TopPair.{u})
