@@ -10584,3 +10584,7 @@ and final reports in the mandated S directory.
 The note-24 GT bundles follow acceptance. No AL §1.2.3–1.2.5 branch is prepared. GT3.2.14, §3.3
 and TauCetiRoadmap#285 remain off limits. No full-library build, full verifier, push, PR, issue,
 comment, external CI or publication was performed.
+
+Well-order r3 launch backup refresh `checks/sub-well-order-wfs-r3/backup-refresh.log` passed with
+SHA-256 `d23ad9cc7f334a4cf938e33656aade69019740d1a372003a194128c7bf138714`; programme
+`e788c6e1d2f…` is included and only active r3 is deferred until acceptance.
