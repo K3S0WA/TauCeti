@@ -1,0 +1,11 @@
+## pr/sub-ball-exterior-boundary-sum-r6
+
+HEAD=304a0c5673d5a0221fb2a39bc804dc1fb1bb8881
+parents=7db584f9f549941d7762270dfd069ab3942201d1 66a97bea044698a243b69e14ccddb6eb0f52fe4e
+upstream_base=66a97bea044698a243b69e14ccddb6eb0f52fe4e
+starting_pr_diff=4 files, 992 insertions(+), 278 deletions(-)
+lean=leanprover/lean4:v4.38.0-rc2
+mathlib=3b556f815b813d7d43e156c4ffc2c07abb413ce0
+packages_symlink=/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.lake/packages
+accepted_70405_94ef67ed_ancestor=no
+ultramath=smy9q6jca (one Kimi member, max reasoning, 800 calls, 720 minutes)

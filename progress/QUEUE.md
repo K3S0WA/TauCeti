@@ -62,7 +62,7 @@ result must stop and receive a `progress/HELP.md` entry before moving to the nex
 the accepted round-five ball repair `94ef67eda34c` is in the verified backup for the user to push.
 MC §6.2.5 is accepted at `4c65f6b562f` and MC §6.2.6 at `7a2d5384fa`. The three
 review repairs run **one member at a time**: TauCeti#70404 `pr/sub-morse-triad-r5` accepted at
-`e72fecff80c`, then TauCeti#70406 `pr/sub-ball-exterior-boundary-sum-r6` from `7db584f9f5`, then
+`e72fecff80c`, TauCeti#70406 `pr/sub-ball-exterior-boundary-sum-r6` active as `smy9q6jca`, then
 TauCeti#74748 `pr/sub-well-order-wfs-r3` from `4bd98570ee`. The GeometricTopology bundles follow
 only after the third repair. Do not prepare branches for AL §1.2.3–§1.2.5, whose equifiers are
 being submitted in a new form by Claude. GT3.2.14, all §3.3 rows and TauCetiRoadmap#285 stay off

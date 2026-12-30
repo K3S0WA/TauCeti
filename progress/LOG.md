@@ -10495,3 +10495,26 @@ Morse-r5 backup refresh `checks/sub-morse-triad-r5/backup-acceptance.log` passed
 `3618a6cea162d485c629bf8f310c42b0745179f05b8ad5efe8cb06c3bdf70a5d`: the verified bundle
 contains accepted `pr/sub-morse-triad-r5` head `e72fecff80c` and programme
 `b285766394f2bb61614ecac5e7851b0656b16b5e`; no active branch remains deferred.
+
+
+## TauCeti#70406 round six started — 2026-12-30T05:58:00Z
+
+Fetched current upstream main `66a97bea044698a243b69e14ccddb6eb0f52fe4e` and confirmed the Lean
+4.38.0-rc2/Mathlib 3b556f815b pins are unchanged. Created `pr/sub-ball-exterior-boundary-sum-r6`
+from public PR head `7db584f9f549941d7762270dfd069ab3942201d1` and merged upstream cleanly;
+starting HEAD is `304a0c5673d5a0221fb2a39bc804dc1fb1bb8881`. The starting PR delta against the
+merged upstream is four files (+992/−278). Accepted #70405 commit `94ef67eda34c…` is not an
+ancestor, and no content from that repair was copied. The shared package symlink is preserved.
+
+Started Ultramath `smy9q6jca`: one Kimi member at maximum reasoning, **800 model calls / 720
+minutes**. The task covers both primary threads `5092982163` and `5092982169`: the source/target
+membership iff rules, deletion of the superseded one-way target lemma and any unused existential
+source lemma, the public boundaryless `IsLocalDiffeomorph.range_subset_interior`, and all required
+documentation/collar-piece corrections. It requires local changes only, current-source and open-PR
+reuse searches, external consumers, focused checks, and whole-branch review with every proof-only
+changed declaration and every external Lean file included.
+
+Well-order r3 follows acceptance; the note-24 GT bundles follow that third repair. No AL
+§1.2.3–1.2.5 branch is prepared. GT3.2.14, §3.3 and TauCetiRoadmap#285 remain off limits. No
+full-library build, full verifier, push, PR, issue, comment, external CI or publication was
+performed.
