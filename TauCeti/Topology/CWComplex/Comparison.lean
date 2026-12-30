@@ -9,6 +9,7 @@ public import TauCeti.Topology.CWComplex.Abstract.Classical
 public import TauCeti.Topology.CWComplex.Abstract.ClosedEmbedding
 public import TauCeti.Topology.CWComplex.Classical.FiniteCWType
 public import TauCeti.Topology.CWComplex.Classical.RelativeCWComplex
+import TauCeti.Topology.CWComplex.Classical.Subcomplex
 
 /-!
 # Comparison of categorical and classical CW structures
@@ -28,7 +29,8 @@ Starting with a classical CW complex `C` in a Hausdorff space, the round trip is
 structure on the whole subspace `C` (`TauCeti.cwComplexUniv`), with the cells of `C`
 (`TauCeti.cwComplexUnivCellEquiv`), finite when `C` is
 (`TauCeti.finite_cwComplexUniv`), whose skeleta are those of `C`
-(`TauCeti.image_cwComplexUniv_skeletonLT`).
+(`TauCeti.image_cwComplexUniv_skeletonLT`). The subcomplexes of `C` are subcomplexes of this
+structure (`TauCeti.exists_subcomplex_univ_coe_eq_preimage_val`).
 Consequently the finite CW model of a space of finite CW type can be taken to be a whole space
 (`TauCeti.FiniteCWType.exists_homotopyEquiv_univ`), which is the form needed to lift the model
 along a covering map of it.
@@ -216,6 +218,14 @@ def cwComplexUnivCellEquiv (n : ℕ) :
     cell (univ : Set C) n ≃ cell C n :=
   (toRelativeCWComplex C).toRelCWComplexCellEquiv n
 
+/-- The characteristic maps of the CW structure `cwComplexUniv C` are those of `C`, after inclusion
+into the ambient space. -/
+lemma coe_map_cwComplexUniv (n : ℕ)
+    (i : letI := cwComplexUniv C; cell (univ : Set C) n) {x : Fin n → ℝ} (hx : x ∈ closedBall 0 1) :
+    letI := cwComplexUniv C
+    (map (C := (univ : Set C)) n i x : X) = map n (cwComplexUnivCellEquiv C n i) x :=
+  categoricalRoundTrip_map_apply C n i ⟨x, hx⟩
+
 /-- The CW structure `cwComplexUniv C` on the whole subspace `C` is finite when `C` is. -/
 theorem finite_cwComplexUniv [RelCWComplex.Finite C] :
     letI := cwComplexUniv C
@@ -241,6 +251,27 @@ lemma image_cwComplexUniv_skeletonLT (n : ℕ) :
   -- `cwComplexUniv C` is built from the cells and characteristic maps of the round trip, so the
   -- open cells of the two structures agree by definition; the base of the round trip is empty.
   rfl
+
+/-- A subcomplex `E` of a CW complex `C` is a subcomplex of `C` as a space with the CW structure
+`cwComplexUniv C`. -/
+theorem exists_subcomplex_univ_coe_eq_preimage_val (E : CWComplex.Subcomplex C) :
+    letI := cwComplexUniv C
+    ∃ E' : CWComplex.Subcomplex (univ : Set C), (E' : Set C) = Subtype.val ⁻¹' (E : Set X) := by
+  let _ := cwComplexUniv C
+  have key {n : ℕ} {i : cell (univ : Set C) n} {x : C} (hx : x ∈ openCell n i) :
+      cwComplexUnivCellEquiv C n i ∈ E.I n ↔ (x : X) ∈ E := by
+    obtain ⟨y, hy, rfl⟩ := hx
+    exact E.mem_I_iff_of_mem_openCell
+      ⟨y, hy, (coe_map_cwComplexUniv C n i (ball_subset_closedBall hy)).symm⟩
+  refine ⟨{ carrier := Subtype.val ⁻¹' (E : Set X)
+            I n := cwComplexUnivCellEquiv C n ⁻¹' E.I n
+            closed' := E.closed.preimage continuous_subtypeVal
+            union' := ?_ }, rfl⟩
+  rw [empty_union]
+  refine Subset.antisymm (iUnion₂_subset fun n i x hx ↦ (key hx).1 i.property) fun x hx ↦ ?_
+  obtain ⟨n, i, hi⟩ := mem_iUnion₂.1 <|
+    (CWComplex.iUnion_openCell_eq_complex (C := (univ : Set C))).superset (mem_univ x)
+  exact mem_iUnion₂.2 ⟨n, ⟨i, (key hi).2 hx⟩, hi⟩
 
 end Univ
 
