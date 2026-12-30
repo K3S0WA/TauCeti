@@ -10373,3 +10373,19 @@ Ball-exterior backup refresh `checks/sub-ball-exterior-r5/backup-acceptance.log`
 `559523debb18eedd528cecc43dd55b3033dc8c8ce70803c9b662ab7052640e3a`: accepted
 `pr/sub-ball-exterior-r5` head `94ef67eda34c` and programme `fd39b7b6f62…` are included.
 The newly prepared `mc/diagram-homotopy-colimits` branch is deferred until acceptance.
+
+
+## MC §6.2.5 started — 2026-12-30T02:32:08Z
+
+Started Ultramath `smy9iqzf0` on `mc/diagram-homotopy-colimits` from accepted MC §6.2.4
+`a9bd1025b3d11cf379d0083f94408e05590bc306`: one Kimi member at maximum reasoning,
+**400 steps / 720 minutes**. The complete target is (i) the terminal-object criterion for a cocone
+to exhibit a homotopy colimit, (ii) preservation of such cocones by restriction along right
+adjoints, and (iii) compatibility of projection Kan extensions with composite cocones. The task
+requires independent index universes and the actual localized universal properties, ordinary
+Type-0 consumers for all three statements, a pre-proof interface/reuse decision, focused checks,
+and iterative review under note-25 rules and official criteria.
+
+The accepted ball repair is recorded and backed up. No other row was started; all GT bundles wait
+for completion of the current MC row. No full-library build, full verifier, push, PR, issue,
+comment, external CI or publication was performed.
