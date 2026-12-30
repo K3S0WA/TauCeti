@@ -10557,3 +10557,8 @@ links, and S byte comparisons. Reports and logs are in
 
 Well-order r3 is next; the note-24 GT bundles follow its acceptance. No full-library build, full
 verifier, push, PR, issue, comment, external CI or publication was performed.
+
+Boundary-sum r6 backup refresh `checks/sub-ball-exterior-boundary-sum-r6/backup-acceptance.log`
+passed with SHA-256 `131874b25f89467087be1eea8d59a9dc507e076876204ec3d3090459f6c99507`:
+the verified bundle contains accepted `pr/sub-ball-exterior-boundary-sum-r6` head `0a42e562c6f`
+and programme `5c1f7175a6ecc2c31e9bde98feb16872e62f59f9`; no active branch remains deferred.
