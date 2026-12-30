@@ -1,0 +1,6 @@
+PASS: clean HEAD/diff, 154 declarations, 436 complete queries, zero self-misses
+PASS: D060/D143 and D148-D151 complete statement assertions
+PASS: 57 have statements and 57 proof terms; Q1-Q5 each 154
+PASS: exact-base 154+2 queries; hits D001,D003,D004,D014,D015
+PASS: open-PR coverage explicitly 50/2904, 2854 uncovered, all 50 hashes validated
+PASS: Q2 exhaustive open-PR status is declined; binder counts 1628/517 preserved

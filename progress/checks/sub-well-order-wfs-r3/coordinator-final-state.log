@@ -1,0 +1,41 @@
+2026-12-30T13:54:41Z
+## pr/sub-well-order-wfs-r3
+d809336bac9afbdbd87106fc86d6a53694952354
+473	0	TauCeti/AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean
+383	0	TauCeti/AlgebraicTopology/Reedy/WellOrder/Factorization/Basic.lean
+148	0	TauCeti/AlgebraicTopology/Reedy/WellOrder/Factorization/Recursion.lean
+362	0	TauCeti/AlgebraicTopology/Reedy/WellOrder/Interval.lean
+151	0	TauCeti/AlgebraicTopology/Reedy/WellOrder/Latching.lean
+223	0	TauCeti/AlgebraicTopology/Reedy/WellOrder/Lifting.lean
+497	0	TauCeti/AlgebraicTopology/Reedy/WellOrder/Recursion.lean
+89	0	TauCeti/AlgebraicTopology/Reedy/WellOrder/WeakFactorizationSystem.lean
+11	0	TauCeti/CategoryTheory/NatTrans.lean
+ce8410ec97ce7d05848758d53f9377813f3bf509a95992177bab40ceba2bf890  TauCeti/AlgebraicTopology/Reedy/WellOrder/Factorization/Assembly.lean
+906ecd32e92d820c7150bbc8cc279f7894893beb0aeefd51ea86fb2a7ff665a6  TauCeti/AlgebraicTopology/Reedy/WellOrder/Factorization/Basic.lean
+08cc19e06c31dde53b0eaa68bc33beb71281ccd1a43beec6172a1e3ebca13a18  TauCeti/AlgebraicTopology/Reedy/WellOrder/Factorization/Recursion.lean
+a5ce9f5840065a9a9a266514f6020534cd42c9c9b9ed09cdaa396e900a1da743  TauCeti/AlgebraicTopology/Reedy/WellOrder/Interval.lean
+963f232eb9bab7821bfe00e568efdbb0eebfe0844355d02a0138499026e5a1eb  TauCeti/AlgebraicTopology/Reedy/WellOrder/Latching.lean
+d5ac8969ebb2649199e47d2027144fd0a39df54a5e747eba876fd333821f796c  TauCeti/AlgebraicTopology/Reedy/WellOrder/Lifting.lean
+cecfc75afe1cf0dde3bd680fc9c54ecae0e5e0d15e01766fda165bd50164db43  TauCeti/AlgebraicTopology/Reedy/WellOrder/Recursion.lean
+9208bd6097e5305927d672195036d0b0ee18f9018bfcc8d3a5dac6f01a064c53  TauCeti/AlgebraicTopology/Reedy/WellOrder/WeakFactorizationSystem.lean
+5ad5cd8f995cff111d954753be4bcdc8b06ec37a7e4a09f5dfb72f25224df321  TauCeti/CategoryTheory/NatTrans.lean
+48963fc5fce00c0d4c70355f1b9d54e5bf3f2516aad8f0a309f1e357348a144f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/CheckCocone.lean
+6db44f218c2598ab64388c2ca6dfc79c4676db5d99931d0a884c92cea7229d72  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/CheckNatIso.lean
+484e4a0ac45b62cf17441f4f6e33dd821c89029a0e05303cfba7fa6aa0523786  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/ConsumerWellOrder.lean
+4167acfb9fec2eedeb492cbd49d89021fd3343916eeb6e7c1cddcfb01fe19544  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/CoreGlue.lean
+7f8021a6015a8a510cd84a63ac311228ed3980337b0f21eb026377b8efd7278e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/CoreStructures.lean
+af0201f8ff61dc8317f068429bcb2f19c3637584c17d3a08bf3b223a1d4179f2  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/PublicAxioms.lean
+01b773166142ad273afae022ec3ff97badd9845b146f772f01a08effc05c49e9  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/SignaturesPublic.lean
+f277d43d2fe2f1135dddcadfb702a6bb63cea2c57c7da3dd26a0bb80f1dfdb81  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/signatures/AlgebraicTopology-Reedy-WellOrder-Factorization-Assembly-Private.lean
+57b56d4142d1d9b963ca76d323e249c2a4971bd11012f77ce43e65a480dcd55f  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/signatures/AlgebraicTopology-Reedy-WellOrder-Factorization-Basic-Private.lean
+06f60539d2e6b28ad6cd3cfd1ac2fb760ca90b18502d61bfaedb6bf00c615489  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/signatures/AlgebraicTopology-Reedy-WellOrder-Factorization-Recursion-Private.lean
+920cadd65abe2a7d0edaab187b49e39ca2a5e4095d9277319be2f761f3abdfd9  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/signatures/AlgebraicTopology-Reedy-WellOrder-Interval-Private.lean
+365fe8f3c43ba3987902ac5a05b8b53771839e28805edd7b2c9667d676690395  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/signatures/AlgebraicTopology-Reedy-WellOrder-Lifting-Private.lean
+bef5a3165aaa2856ab0dde84e0018c87efe0f90a5cd5ee149d37c61e1fd1092c  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/signatures/AlgebraicTopology-Reedy-WellOrder-Recursion-Private.lean
+74af7facd30a2a6ac1cebf13f57480050315d486c02eec0026d3596eee524d77  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/AxiomsWellOrder.lean
+2248e8ed9b5d2571d23fa09841c02a64df60bd6c86791d09b48a91576590f9f5  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/ModuleSystemWellOrder.lean
+13097b7a694e4a5515844042f3915d962bf8bfdbe976395c1b6ccd1ee9c190ab  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/Signatures.lean
+9caa652027e37ce85398af2340cfa590066e5295debdc47f61df2d9f97619317  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/LocalAxioms.lean
+90d3556763673c1a65251efa651b1b0626c5af6cedfbc521f4a4dc04db6393a6  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-well-order-r3-d80933/actual-final.diff
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  229G   17G  94% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

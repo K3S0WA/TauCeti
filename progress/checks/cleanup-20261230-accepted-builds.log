@@ -1,0 +1,35 @@
+2026-12-30T14:20:14Z
+Authorized cleanup: accepted and bundled clean worktree .lake/build outputs only; no sources/refs/r3 artifacts.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  234G   12G  96% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+9137	../verify-morse-triad-r5/.lake/build
+remove accepted bundled output ../verify-morse-triad-r5 at e72fecff80c84c899f8d31ca58e86341e5c999a6
+5615	../sub-morse-triad-r3/.lake/build
+remove accepted bundled output ../sub-morse-triad-r3 at 2b17246dab9c14de2e45b1b9cffdaf66db78a8d9
+3314	../verify-ball-exterior-boundary-sum-r6/.lake/build
+remove accepted bundled output ../verify-ball-exterior-boundary-sum-r6 at 0a42e562c6f458c644c0e61842e3a7853f954bce
+1857	../verify-ball-exterior-boundary-sum/.lake/build
+remove accepted bundled output ../verify-ball-exterior-boundary-sum at 01d660fae5e34173887aac5a2a06ebdb413a2d18
+77	../verify-accessible-lifting/.lake/build
+remove accepted bundled output ../verify-accessible-lifting at 20203270b5bd81abf6627a5193914a2763ce8ed4
+105	../verify-diagram-derived-colimits/.lake/build
+remove accepted bundled output ../verify-diagram-derived-colimits at 42bc9abaeb9a58d7a92ad2c1a71b0890caed0832
+97	../verify-diagram-derived-kan/.lake/build
+remove accepted bundled output ../verify-diagram-derived-kan at cfdf2e72630b81767138552d4b9a661333267a6d
+112	../verify-diagram-homotopy-colimits/.lake/build
+remove accepted bundled output ../verify-diagram-homotopy-colimits at 4c65f6b562f5237b39c30cb596b1f92db31c9ce6
+90	../verify-diagram-kan/.lake/build
+remove accepted bundled output ../verify-diagram-kan at 1d7cd117db2f7731a20c5413e55cf60f9ee78f0a
+155	../verify-diagram-pointwise-kan/.lake/build
+remove accepted bundled output ../verify-diagram-pointwise-kan at a9bd1025b3d11cf379d0083f94408e05590bc306
+133	../verify-diagram-proper/.lake/build
+remove accepted bundled output ../verify-diagram-proper at 192d32d83f4f4f8f277da7689f77b3594f26e603
+107	../verify-functor-tensor/.lake/build
+remove accepted bundled output ../verify-functor-tensor at 7a2d5384fad2206cd77eb8a66eee2391487411ab
+Post-cleanup:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  214G   32G  88% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+Protected r3 source and build still present:
+../verify-well-order-wfs-r3/.lake/build preserved
+.scratch/well-order-wfs-r3 preserved
+.ultramath/smy9zrot1 preserved
