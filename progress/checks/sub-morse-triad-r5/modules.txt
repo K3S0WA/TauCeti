@@ -1,0 +1,8 @@
+TauCeti.Algebra.Order.Ring.Basic
+TauCeti.Geometry.Manifold.Boundary.Interior
+TauCeti.Geometry.Manifold.ContMDiff.Splice
+TauCeti.Geometry.Manifold.Morse.Cerf.Splice
+TauCeti.Geometry.Manifold.Morse.CriticalPoints
+TauCeti.Geometry.Manifold.Morse.Interior
+TauCeti.Geometry.Manifold.Morse.Triad.Basic
+TauCeti.Geometry.Manifold.Morse.Triad.Existence

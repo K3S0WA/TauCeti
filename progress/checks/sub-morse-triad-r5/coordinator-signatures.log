@@ -1,0 +1,117 @@
+@TauCeti.mul_add_mul_eq_zero_iff_of_pos : ∀ {R : Type u_1} [inst : Semiring R] [inst_1 : PartialOrder R]
+  [IsStrictOrderedRing R] {a b r s : R}, 0 ≤ a → 0 ≤ b → 0 < a + b → 0 ≤ r → 0 < s → (b * r + a * s = 0 ↔ a = 0 ∧ r = 0)
+@ModelWithCorners.contMDiffAt_comp_subtypeVal_interior_iff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {E : Type u_2} {H : Type u_3} {M : Type u_4} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E]
+  [inst_3 : FiniteDimensional 𝕜 E] [inst_4 : TopologicalSpace H] (I : ModelWithCorners 𝕜 E H)
+  [inst_5 : TopologicalSpace M] [inst_6 : ChartedSpace H M] {E' : Type u_5} {H' : Type u_6} {N : Type u_7}
+  [inst_7 : NormedAddCommGroup E'] [inst_8 : NormedSpace 𝕜 E'] [inst_9 : TopologicalSpace H']
+  {J : ModelWithCorners 𝕜 E' H'} [inst_10 : TopologicalSpace N] [inst_11 : ChartedSpace H' N] {n : WithTop ℕ∞}
+  {f : M → N} {x : ↑(ModelWithCorners.interior M)},
+  ContMDiffAt (modelWithCornersSelf 𝕜 E) J n (f ∘ Subtype.val) x ↔ ContMDiffAt I J n f ↑x
+@ModelWithCorners.contMDiff_comp_subtypeVal_interior_iff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {E : Type u_2} {H : Type u_3} {M : Type u_4} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E]
+  [inst_3 : FiniteDimensional 𝕜 E] [inst_4 : TopologicalSpace H] (I : ModelWithCorners 𝕜 E H)
+  [inst_5 : TopologicalSpace M] [inst_6 : ChartedSpace H M] {E' : Type u_5} {H' : Type u_6} {N : Type u_7}
+  [inst_7 : NormedAddCommGroup E'] [inst_8 : NormedSpace 𝕜 E'] [inst_9 : TopologicalSpace H']
+  {J : ModelWithCorners 𝕜 E' H'} [inst_10 : TopologicalSpace N] [inst_11 : ChartedSpace H' N] {n : WithTop ℕ∞}
+  {f : M → N},
+  ContMDiff (modelWithCornersSelf 𝕜 E) J n (f ∘ Subtype.val) ↔ ContMDiffOn I J n f (ModelWithCorners.interior M)
+@ContMDiff.extend_one_of_mulTSupport_subset_interior : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {E : Type u_2} {H : Type u_3} {M : Type u_4} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E]
+  [inst_3 : FiniteDimensional 𝕜 E] [inst_4 : TopologicalSpace H] (I : ModelWithCorners 𝕜 E H)
+  [inst_5 : TopologicalSpace M] [inst_6 : ChartedSpace H M] {E' : Type u_5} {H' : Type u_6} {N : Type u_7}
+  [inst_7 : NormedAddCommGroup E'] [inst_8 : NormedSpace 𝕜 E'] [inst_9 : TopologicalSpace H']
+  {J : ModelWithCorners 𝕜 E' H'} [inst_10 : TopologicalSpace N] [inst_11 : ChartedSpace H' N] {n : WithTop ℕ∞}
+  [inst_12 : One N] {g : ↑(ModelWithCorners.interior M) → N},
+  ContMDiff (modelWithCornersSelf 𝕜 E) J n g →
+    mulTSupport (Function.extend Subtype.val g 1) ⊆ ModelWithCorners.interior M →
+      ContMDiff I J n (Function.extend Subtype.val g 1)
+@TauCeti.cutoffSplice : {X : Type u_1} → (X → ℝ) → (X → ℝ) → (X → ℝ) → X → ℝ
+@TauCeti.cutoffSplice_apply : ∀ {X : Type u_1} (β g₀ g₁ : X → ℝ) (y : X),
+  TauCeti.cutoffSplice β g₀ g₁ y = (AffineMap.lineMap (g₀ y) (g₁ y)) (β y)
+@TauCeti.cutoffSplice_apply_eq : ∀ {X : Type u_1} (β g₀ g₁ : X → ℝ) (y : X),
+  TauCeti.cutoffSplice β g₀ g₁ y = (1 - β y) * g₀ y + β y * g₁ y
+@TauCeti.cutoffSplice_self : ∀ {X : Type u_1} (β g : X → ℝ), TauCeti.cutoffSplice β g g = g
+@TauCeti.cutoffSplice_of_eq_one : ∀ {X : Type u_1} {β g₀ g₁ : X → ℝ} {y : X},
+  β y = 1 → TauCeti.cutoffSplice β g₀ g₁ y = g₁ y
+@TauCeti.cutoffSplice_of_eq_zero : ∀ {X : Type u_1} {β g₀ g₁ : X → ℝ} {y : X},
+  β y = 0 → TauCeti.cutoffSplice β g₀ g₁ y = g₀ y
+@TauCeti.cutoffSplice_eventuallyEq_right : ∀ {X : Type u_1} {β g₀ g₁ : X → ℝ} {y : X} [inst : TopologicalSpace X],
+  (∀ᶠ (z : X) in nhds y, β z = 1) → TauCeti.cutoffSplice β g₀ g₁ =ᶠ[nhds y] g₁
+@TauCeti.cutoffSplice_eventuallyEq_left : ∀ {X : Type u_1} {β g₀ g₁ : X → ℝ} {y : X} [inst : TopologicalSpace X],
+  y ∉ tsupport β → TauCeti.cutoffSplice β g₀ g₁ =ᶠ[nhds y] g₀
+@ContMDiff.cutoffSplice : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] {β g₀ g₁ : M → ℝ} {n : WithTop ℕ∞},
+  ContMDiff I (modelWithCornersSelf ℝ ℝ) n β →
+    ContMDiff I (modelWithCornersSelf ℝ ℝ) n g₀ →
+      ContMDiff I (modelWithCornersSelf ℝ ℝ) n g₁ →
+        ContMDiff I (modelWithCornersSelf ℝ ℝ) n (TauCeti.cutoffSplice β g₀ g₁)
+@TauCeti.contMDiff_uncurry_cutoffSplice : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] {β : M → ℝ} {f : ℝ → M → ℝ} {n : WithTop ℕ∞},
+  ContMDiff I (modelWithCornersSelf ℝ ℝ) n β →
+    ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I) (modelWithCornersSelf ℝ ℝ) n (Function.uncurry f) →
+      ContMDiff ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod I) (modelWithCornersSelf ℝ ℝ) n fun z =>
+        TauCeti.cutoffSplice β (f z.1.1) (f z.1.2) z.2
+@TauCeti.criticalPoints_const_sub : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] (c : ℝ) (f : M → ℝ),
+  (TauCeti.criticalPoints I fun x => c - f x) = TauCeti.criticalPoints I f
+@TauCeti.isMorse_comp_subtypeVal_interior_iff : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M]
+  {f : M → ℝ},
+  TauCeti.IsMorse (modelWithCornersSelf ℝ E) (f ∘ Subtype.val) ↔ TauCeti.IsMorseOn I f (ModelWithCorners.interior M)
+@TauCeti.IsTriadFunction.mem_Ioo_iff : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M]
+  {I : ModelWithCorners ℝ E H} {f : M → ℝ} {x : M} {V₀ V₁ : Set M},
+  TauCeti.IsTriadFunction I V₀ V₁ f → (f x ∈ Set.Ioo 0 1 ↔ x ∉ V₀ ∪ V₁)
+@TauCeti.IsTriadFunction.mem_Ioo_of_mem_interior : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] {I : ModelWithCorners ℝ E H} {f : M → ℝ} {V₀ V₁ : Set M},
+  TauCeti.IsTriadFunction I V₀ V₁ f →
+    V₀ ∪ V₁ ⊆ ModelWithCorners.boundary M → ∀ {x : M}, x ∈ ModelWithCorners.interior M → f x ∈ Set.Ioo 0 1
+@TauCeti.IsTriadFunction.mapsTo_criticalPoints_Ioo : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] {I : ModelWithCorners ℝ E H} {f : M → ℝ} {V₀ V₁ : Set M},
+  TauCeti.IsTriadFunction I V₀ V₁ f →
+    V₀ ∪ V₁ ⊆ ModelWithCorners.boundary M → Set.MapsTo f (TauCeti.criticalPoints I f) (Set.Ioo 0 1)
+@TauCeti.IsTriadFunction.of_eventuallyEq_nhdsSet_boundary_of_mapsTo_interior_Ioo : ∀ {E : Type u_1} {H : Type u_2}
+  {M : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H]
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] {I : ModelWithCorners ℝ E H} {V₀ V₁ : Set M} {f₀ : M → ℝ},
+  TauCeti.IsTriadFunction I V₀ V₁ f₀ →
+    V₀ ∪ V₁ ⊆ ModelWithCorners.boundary M →
+      ∀ {f : M → ℝ},
+        ContMDiff I (modelWithCornersSelf ℝ ℝ) (↑⊤) f →
+          f =ᶠ[nhdsSet (ModelWithCorners.boundary M)] f₀ →
+            Set.MapsTo f (ModelWithCorners.interior M) (Set.Ioo 0 1) → TauCeti.IsTriadFunction I V₀ V₁ f
+@TauCeti.IsTriadFunction.exists_isTriadFunction_isMorseOn_interior : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] [IsManifold I (↑⊤) M]
+  [T2Space M] [SigmaCompactSpace M] {V₀ V₁ : Set M},
+  V₀ ∪ V₁ ⊆ ModelWithCorners.boundary M →
+    ∀ {f₀ : ContMDiffMap I (modelWithCornersSelf ℝ ℝ) M ℝ ↑⊤},
+      TauCeti.IsTriadFunction I V₀ V₁ ⇑f₀ →
+        ∃ f,
+          TauCeti.IsTriadFunction I V₀ V₁ ⇑f ∧
+            TauCeti.IsMorseOn I (⇑f) (ModelWithCorners.interior M) ∧
+              (tsupport fun y => f y - f₀ y) ⊆ ModelWithCorners.interior M
+@IsClosed.exists_isTriadFunction : ∀ {n : ℕ} {W : Type u_1} [inst : TopologicalSpace W]
+  [inst_1 : ChartedSpace (EuclideanHalfSpace (n + 1)) W]
+  [IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) (↑⊤) W] [T2Space W] [SigmaCompactSpace W] {V₀ V₁ : Set W},
+  IsClosed V₀ →
+    IsClosed V₁ →
+      Disjoint V₀ V₁ →
+        ModelWithCorners.boundary W = V₀ ∪ V₁ →
+          ∃ f, TauCeti.IsTriadFunction (modelWithCornersEuclideanHalfSpace (n + 1)) V₀ V₁ ⇑f
+@IsClosed.exists_isTriadFunction_isExcellent : ∀ {n : ℕ} {W : Type u_1} [inst : TopologicalSpace W]
+  [inst_1 : ChartedSpace (EuclideanHalfSpace (n + 1)) W]
+  [IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) (↑⊤) W] [T2Space W] [CompactSpace W] {V₀ V₁ : Set W},
+  IsClosed V₀ →
+    IsClosed V₁ →
+      Disjoint V₀ V₁ →
+        ModelWithCorners.boundary W = V₀ ∪ V₁ →
+          ∃ f,
+            TauCeti.IsTriadFunction (modelWithCornersEuclideanHalfSpace (n + 1)) V₀ V₁ ⇑f ∧
+              TauCeti.IsExcellent (modelWithCornersEuclideanHalfSpace (n + 1)) ⇑f

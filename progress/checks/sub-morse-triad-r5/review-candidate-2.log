@@ -1,0 +1,66 @@
+
+## Files
+M Algebra/Order/Ring/Basic.lean 404 lines; 1 new public, 0 private
+M Geometry/Manifold/Boundary/Interior.lean 502 lines; 3 new public, 0 private
+A Geometry/Manifold/ContMDiff/Splice.lean 92 lines; 9 new public, 0 private
+M Geometry/Manifold/Morse/Cerf/Splice.lean 434 lines; 0 new public, 0 private
+M Geometry/Manifold/Morse/CriticalPoints.lean 1034 lines; 1 new public, 0 private
+M Geometry/Manifold/Morse/Interior.lean 163 lines; 1 new public, 0 private
+M Geometry/Manifold/Morse/Triad/Basic.lean 413 lines; 3 new public, 0 private
+A Geometry/Manifold/Morse/Triad/Existence.lean 393 lines; 3 new public, 16 private
+
+## Imports: no name declared in the module occurs in the file (unused, or needed only for instances, notation, what it re-exports)
+Algebra/Order/Ring/Basic.lean -> Mathlib.Tactic.Linarith (re-exports)
+Algebra/Order/Ring/Basic.lean -> Mathlib.Tactic.NoncommRing (re-exports)
+Algebra/Order/Ring/Basic.lean -> Mathlib.Tactic.Ring (re-exports)
+Geometry/Manifold/Morse/CriticalPoints.lean -> TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic (re-exports)
+Geometry/Manifold/Morse/CriticalPoints.lean -> TauCeti.Geometry.Manifold.VectorBundle.Tangent.Dual (re-exports)
+
+## Names: the last component is declared elsewhere (duplicate? or the same fact for another object?)
+
+## Public declarations without docstring
+Geometry/Manifold/Boundary/Interior.lean 427 theorem _root_.ContMDiff.extend_one_of_mulTSupport_subset_interior
+Geometry/Manifold/ContMDiff/Splice.lean 46 theorem cutoffSplice_apply
+
+## Public declarations that nothing else on the branch uses (main result? or should it be private or go?)
+Geometry/Manifold/Boundary/Interior.lean 427 theorem _root_.ContMDiff.extend_one_of_mulTSupport_subset_interior
+
+## Public declarations used in their own file only
+Geometry/Manifold/Boundary/Interior.lean 339 theorem contMDiffAt_comp_subtypeVal_interior_iff
+Geometry/Manifold/ContMDiff/Splice.lean 61 theorem cutoffSplice_of_eq_one
+Geometry/Manifold/Morse/Triad/Basic.lean 158 theorem mem_Ioo_iff
+Geometry/Manifold/Morse/Triad/Existence.lean 339 theorem IsTriadFunction.exists_isTriadFunction_isMorseOn_interior
+Geometry/Manifold/Morse/Triad/Existence.lean 358 theorem _root_.IsClosed.exists_isTriadFunction
+Geometry/Manifold/Morse/Triad/Existence.lean 380 theorem _root_.IsClosed.exists_isTriadFunction_isExcellent
+
+## Private declarations: does the statement mention anything of this file? If not, it is general: public, in its own place
+Geometry/Manifold/Morse/Triad/Existence.lean 57 def boundaryHeight
+Geometry/Manifold/Morse/Triad/Existence.lean 61 theorem boundaryHeight_apply
+Geometry/Manifold/Morse/Triad/Existence.lean 66 theorem _root_.ContMDiff.boundaryHeight
+Geometry/Manifold/Morse/Triad/Existence.lean 75 theorem boundaryHeight_nonneg
+Geometry/Manifold/Morse/Triad/Existence.lean 82 theorem boundaryHeight_lt_one
+Geometry/Manifold/Morse/Triad/Existence.lean 88 theorem boundaryHeight_eq_zero_iff
+Geometry/Manifold/Morse/Triad/Existence.lean 100 theorem cutoffSplice_mem_Icc
+Geometry/Manifold/Morse/Triad/Existence.lean 111 theorem cutoffSplice_eq_zero_iff
+Geometry/Manifold/Morse/Triad/Existence.lean 122 theorem cutoffSplice_eq_one_iff
+Geometry/Manifold/Morse/Triad/Existence.lean 139 theorem notMem_criticalPoints_boundaryHeight
+Geometry/Manifold/Morse/Triad/Existence.lean 157 theorem mem_first_end_of_chi_eq_and_rho_eq_zero
+Geometry/Manifold/Morse/Triad/Existence.lean 171 theorem cutoffSplice_eq_zero_iff_mem
+Geometry/Manifold/Morse/Triad/Existence.lean 185 theorem cutoffSplice_eq_one_iff_mem
+Geometry/Manifold/Morse/Triad/Existence.lean 201 theorem isTriadFunction_cutoffSplice
+Geometry/Manifold/Morse/Triad/Existence.lean 247 theorem exists_relative_approximation
+Geometry/Manifold/Morse/Triad/Existence.lean 292 theorem exists_extended_of_approximation
+
+## Possible silent unfolding, without a comment on the line before
+Geometry/Manifold/Morse/Triad/Existence.lean:69: rw [show TauCeti.boundaryHeight ρ = fun x ↦ 1 - Real.exp (-ρ x) from
+Geometry/Manifold/Morse/Triad/Existence.lean:130: rw [show (1 - χ x) * boundaryHeight ρ x + χ x * (1 - boundaryHeight ρ x) = 1 ↔
+Geometry/Manifold/Morse/Triad/Existence.lean:279: refine ⟨U, C, g, hU, hbU, rfl, hgm, ?_, ?_⟩
+Geometry/Manifold/Morse/Triad/Existence.lean:321: rw [show f ∘ (Subtype.val : I.interior M → M) = g from funext hf_int]
+
+## Exposed bodies
+
+## Long proofs (over 50) and long steps (a have or let over 10 lines: a lemma of its own?)
+
+## Repeated blocks of 4 lines or more
+
+## Words in comments

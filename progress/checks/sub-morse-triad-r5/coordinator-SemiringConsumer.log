@@ -1,0 +1,2 @@
+@TauCeti.mul_add_mul_eq_zero_iff_of_pos : ∀ {R : Type u_1} [inst : Semiring R] [inst_1 : PartialOrder R]
+  [IsStrictOrderedRing R] {a b r s : R}, 0 ≤ a → 0 ≤ b → 0 < a + b → 0 ≤ r → 0 < s → (b * r + a * s = 0 ↔ a = 0 ∧ r = 0)

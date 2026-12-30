@@ -1,0 +1,20 @@
+@ContMDiff.extend_one_of_mulTSupport_subset_interior : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {E : Type u_2} {H : Type u_3} {M : Type u_4} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E]
+  [inst_3 : FiniteDimensional 𝕜 E] [inst_4 : TopologicalSpace H] (I : ModelWithCorners 𝕜 E H)
+  [inst_5 : TopologicalSpace M] [inst_6 : ChartedSpace H M] {E' : Type u_5} {H' : Type u_6} {N : Type u_7}
+  [inst_7 : NormedAddCommGroup E'] [inst_8 : NormedSpace 𝕜 E'] [inst_9 : TopologicalSpace H']
+  {J : ModelWithCorners 𝕜 E' H'} [inst_10 : TopologicalSpace N] [inst_11 : ChartedSpace H' N] {n : ℕ∞ω}
+  [inst_12 : One N] {g : ↑(ModelWithCorners.interior M) → N},
+  ContMDiff 𝓘(𝕜, E) J n g →
+    mulTSupport (Function.extend Subtype.val g 1) ⊆ ModelWithCorners.interior M →
+      ContMDiff I J n (Function.extend Subtype.val g 1)
+@ContMDiff.extend_zero_of_tsupport_subset_interior : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  {H : Type u_3} {M : Type u_4} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E]
+  [inst_3 : FiniteDimensional 𝕜 E] [inst_4 : TopologicalSpace H] (I : ModelWithCorners 𝕜 E H)
+  [inst_5 : TopologicalSpace M] [inst_6 : ChartedSpace H M] {E' : Type u_5} {H' : Type u_6} {N : Type u_7}
+  [inst_7 : NormedAddCommGroup E'] [inst_8 : NormedSpace 𝕜 E'] [inst_9 : TopologicalSpace H']
+  {J : ModelWithCorners 𝕜 E' H'} [inst_10 : TopologicalSpace N] [inst_11 : ChartedSpace H' N] {n : ℕ∞ω}
+  [inst_12 : Zero N] {g : ↑(ModelWithCorners.interior M) → N},
+  ContMDiff 𝓘(𝕜, E) J n g →
+    tsupport (Function.extend Subtype.val g 0) ⊆ ModelWithCorners.interior M →
+      ContMDiff I J n (Function.extend Subtype.val g 0)

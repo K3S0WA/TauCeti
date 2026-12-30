@@ -1,0 +1,50 @@
+Changed source declarations: every measured declaration span is at most 50 lines.
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-morse-triad-r5/TauCeti/Algebra/Order/Ring/Basic.lean
+  mul_add_mul_eq_zero_iff_of_pos: lines 332-354, span 23
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-morse-triad-r5/TauCeti/Geometry/Manifold/Boundary/Interior.lean
+  contMDiffAt_comp_subtypeVal_interior_iff: lines 339-355, span 17
+  contMDiff_comp_subtypeVal_interior_iff: lines 356-369, span 14
+  _root_.ContMDiff.extend_one_of_mulTSupport_subset_interior: lines 427-452, span 26
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-morse-triad-r5/TauCeti/Geometry/Manifold/ContMDiff/Splice.lean
+  cutoffSplice: lines 43-45, span 3
+  cutoffSplice_apply: lines 46-49, span 4
+  cutoffSplice_apply_eq: lines 50-55, span 6
+  cutoffSplice_self: lines 56-60, span 5
+  cutoffSplice_of_eq_one: lines 61-65, span 5
+  cutoffSplice_of_eq_zero: lines 66-71, span 6
+  cutoffSplice_eventuallyEq_right: lines 72-76, span 5
+  cutoffSplice_eventuallyEq_left: lines 77-86, span 10
+  _root_.ContMDiff.cutoffSplice: lines 87-91, span 5
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-morse-triad-r5/TauCeti/Geometry/Manifold/Morse/Cerf/Splice.lean
+  contMDiff_uncurry_cutoffSplice: lines 92-109, span 18
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-morse-triad-r5/TauCeti/Geometry/Manifold/Morse/CriticalPoints.lean
+  criticalPoints_const_sub: lines 265-281, span 17
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-morse-triad-r5/TauCeti/Geometry/Manifold/Morse/Interior.lean
+  isMorse_comp_subtypeVal_interior_iff: lines 93-120, span 28
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-morse-triad-r5/TauCeti/Geometry/Manifold/Morse/Triad/Basic.lean
+  mem_Ioo_iff: lines 158-170, span 13
+  mem_Ioo_of_mem_interior: lines 171-176, span 6
+  mapsTo_criticalPoints_Ioo: lines 177-183, span 7
+  IsTriadFunction.of_eventuallyEq_nhdsSet_boundary_of_mapsTo_interior_Ioo: lines 244-274, span 31
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-morse-triad-r5/TauCeti/Geometry/Manifold/Morse/Triad/Existence.lean
+  boundaryHeight: lines 57-60, span 4
+  boundaryHeight_apply: lines 61-65, span 5
+  _root_.ContMDiff.boundaryHeight: lines 66-74, span 9
+  boundaryHeight_nonneg: lines 75-81, span 7
+  boundaryHeight_lt_one: lines 82-87, span 6
+  boundaryHeight_eq_zero_iff: lines 88-99, span 12
+  cutoffSplice_mem_Icc: lines 100-110, span 11
+  cutoffSplice_eq_zero_iff: lines 111-121, span 11
+  cutoffSplice_eq_one_iff: lines 122-138, span 17
+  notMem_criticalPoints_boundaryHeight: lines 139-156, span 18
+  mem_first_end_of_chi_eq_and_rho_eq_zero: lines 157-170, span 14
+  cutoffSplice_eq_zero_iff_mem: lines 171-184, span 14
+  cutoffSplice_eq_one_iff_mem: lines 185-200, span 16
+  isTriadFunction_cutoffSplice: lines 201-246, span 46
+  exists_relative_approximation: lines 247-291, span 45
+  exists_extended_of_approximation: lines 292-338, span 47
+  IsTriadFunction.exists_isTriadFunction_isMorseOn_interior: lines 339-357, span 19
+  _root_.IsClosed.exists_isTriadFunction: lines 358-379, span 22
+  _root_.IsClosed.exists_isTriadFunction_isExcellent: lines 380-392, span 13
+_root_.ContMDiff.extend_zero_of_tsupport_subset_interior: generated at lines 427-452, span 26 (same source as multiplicative theorem)
+Changed source declarations: 39; generated additive declarations: 1; maximum span: 47

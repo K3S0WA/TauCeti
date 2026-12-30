@@ -1,0 +1,6 @@
+TauCeti.cutoffSplice.{u_1} {X : Type u_1} (β g₀ g₁ : X → ℝ) (y : X) : ℝ
+ContMDiff.cutoffSplice.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2} {M : Type u_3} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+  {β g₀ g₁ : M → ℝ} {n : WithTop ℕ∞} (hβ : ContMDiff I (modelWithCornersSelf ℝ ℝ) n β)
+  (h₀ : ContMDiff I (modelWithCornersSelf ℝ ℝ) n g₀) (h₁ : ContMDiff I (modelWithCornersSelf ℝ ℝ) n g₁) :
+  ContMDiff I (modelWithCornersSelf ℝ ℝ) n (TauCeti.cutoffSplice β g₀ g₁)

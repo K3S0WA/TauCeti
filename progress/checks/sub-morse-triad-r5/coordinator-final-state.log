@@ -1,0 +1,33 @@
+2026-12-30T05:51:20Z
+## pr/sub-morse-triad-r5
+e72fecff80c84c899f8d31ca58e86341e5c999a6
+25	0	TauCeti/Algebra/Order/Ring/Basic.lean
+53	0	TauCeti/Geometry/Manifold/Boundary/Interior.lean
+91	0	TauCeti/Geometry/Manifold/ContMDiff/Splice.lean
+11	57	TauCeti/Geometry/Manifold/Morse/Cerf/Splice.lean
+8	0	TauCeti/Geometry/Manifold/Morse/CriticalPoints.lean
+22	0	TauCeti/Geometry/Manifold/Morse/Interior.lean
+54	6	TauCeti/Geometry/Manifold/Morse/Triad/Basic.lean
+392	0	TauCeti/Geometry/Manifold/Morse/Triad/Existence.lean
+0c636d162a0c19fdf672828f9c431b124eda088ba5f1e29281742dfcd05c531a  TauCeti/Algebra/Order/Ring/Basic.lean
+aa6996562a82b8e4fde533e0fa01b9bb946bfe5e78d9644e360c6d9b366c7774  TauCeti/Geometry/Manifold/Boundary/Interior.lean
+65eec08be9c0a0fe0e503e9510d1f4e81f27b621bbdfa4be287930f52bea88f1  TauCeti/Geometry/Manifold/ContMDiff/Splice.lean
+d4675be46134ab7891f3a6d317dce070770b0ac9eda803d3a079b84415050afb  TauCeti/Geometry/Manifold/Morse/Cerf/Splice.lean
+4c5f9330b502313bc8bc6da6efba36c185724699c3a7f51a6498cccec52d75bd  TauCeti/Geometry/Manifold/Morse/CriticalPoints.lean
+659e670fc2b5b4d886a629dec26325428477d3bc08dd3e2d06b8a6bca007f12d  TauCeti/Geometry/Manifold/Morse/Interior.lean
+16162341cfa3ca34c1685309340d47fc2552412fc9c7c1ceb2bf242d9c3ba47e  TauCeti/Geometry/Manifold/Morse/Triad/Basic.lean
+39a87dcbb12161abaedaea9a735e9ad2d294e56e24fccd6799bcdec4ca2ab221  TauCeti/Geometry/Manifold/Morse/Triad/Existence.lean
+0fc2c2c932936130c8d6f450bc68f007b3518c6a51ab258f34f6b17b94e395ff  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-morse-r5-e72fecff/CoreSemiring.lean
+6fc0019298a62e448b11d098cdbebd71018cfed1121884d90c50bfe3d2f1889e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-morse-r5-e72fecff/SpliceConsumer.lean
+88049fda8b76295963953df3502f775f7d55a186a994000bec17d0452e84a0fc  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-morse-r5-e72fecff/CerfSpliceConsumer.lean
+455c756a57244ee7563dec54d271e9b424695a2d5c9edb4c0e280ed5b3276f94  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-morse-r5-e72fecff/SemiringConsumer.lean
+0e4903fe9527fb0e35818b4d5408e44c647d5ce91078358cca38523cadd2afe4  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-morse-r5-e72fecff/ExtensionConsumer.lean
+34f6ba6c075b4e3bea2343c265730b6f650c2d451d0aa557e62c9b684499a178  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-morse-r5-e72fecff/SigmaCompactConsumer.lean
+880910c3af07595e0397dcc25d9063803855031e901c391ecae2e77e4af546a4  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-morse-r5-e72fecff/SimpConsumer.lean
+1e8815714470d48add2a6ffd796798d257c49e3e9db3b88400efa69cc3c96479  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-morse-r5-e72fecff/Counterexamples.lean
+5a53898b244ce7571ade1bfcdb090f7451fa4dea40781a64ec849d4a254b9fde  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-morse-r5-e72fecff/PublicAxioms.lean
+ccb1a2c0985926ac0e90bbf938eb7c55b83af18cea9c7fc36565ca1f0510eced  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-morse-r5-e72fecff/Signatures.lean
+644efd5a11782b8881caf693f6353852fac5838c69ff342d6d890b9aac53fb7e  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-morse-r5-e72fecff/FocusedModuleSystem.lean
+ecc8a393fe3ae57089a2e4ecf07df84f38d06068ea7de94a5dfc554dd62cf006  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-morse-r5-e72fecff/actual-final.diff
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

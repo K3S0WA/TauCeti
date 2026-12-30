@@ -1,0 +1,15 @@
+FINAL AUDIT PASS (changed-declaration inventory and external evidence)
+HEAD: e72fecff80c84c899f8d31ca58e86341e5c999a6
+clean worktree: yes
+changed TauCeti files: 8
+focused target artifacts: 139/139
+source/consumer replays: 17/17 plus Signatures.lean (24 public signatures)
+scoped lint: 301 declarations, no findings
+native LocalAxioms: 307 declarations, 0 violations
+public axiom reports: 24 standard-only (including mapsTo_criticalPoints_Ioo)
+Q5: 39 source + 1 generated = 40 declarations, maximum 47 (mapsTo span 7)
+actual long_lines.py: 19 files (8 changed sources + 11 external), 0 violations
+source/base/open-PR searches: 40 complete, no other PR
+quality table: 40 declarations including mapsTo_criticalPoints_Ioo and the generated additive theorem
+authors preserved: K3S0WA on both commits
+required reports: INTERFACE.md, REPORT.md, QUALITY.md, SELF-REVIEW.md, REVIEW-DISPOSITIONS.md

@@ -10459,3 +10459,34 @@ MC §6.2.5 backup refresh `checks/mc-6.2.5/backup-acceptance.log` passed with SH
 `8ee212ed1681e35c1ff6cb4554b043cd70b7f629dcff31c3a155b9f9710b81ad`: the verified bundle
 contains accepted `mc/diagram-homotopy-colimits` head `4c65f6b562f` and programme
 `aace2680c321b0d03adb619ef47fe3d0e1898e33`; only active Morse r5 remains deferred until acceptance.
+
+
+## TauCeti#70404 round five accepted — 2026-12-30T05:52:00Z
+
+Accepted `e72fecff80c84c899f8d31ca58e86341e5c999a6` on `pr/sub-morse-triad-r5`; the resumed
+Ultramath run `smy9iy24u` ended solved. The eight-file +656/−63 exact-base change moves the public
+splice API to light `Geometry/Manifold/ContMDiff/Splice.lean`, deletes the duplicate triad
+interpolation and support wrapper, generalizes interior approximation to sigma-compact spaces and
+the ordered-semiring zero-sum criterion, generates the additive extension from the multiplicative
+`[One N]` theorem, and adds the required simp rules. Only `Excellent` retains compactness.
+
+Two evidence-only review rounds repaired a 101-character external counterexample line and the
+omission of the changed `IsTriadFunction.mapsTo_criticalPoints_Ioo` proof from the quality
+inventory. The final inventory is 39 changed source declarations plus one generated additive
+declaration, with 24 public declarations including the generated form. No TauCeti source change was
+needed for either evidence repair. One earlier coordinator span assertion was corrected to ignore
+unchanged base declarations rather than treated as a candidate failure.
+
+Coordinator audit `jmy9priab` independently recomputed 139 changed/direct-importer targets and 39
+changed source declarations, then passed exact head/scope/hash guards, the 24,058-job warning-fatal
+build, all eight exact-byte source replays, all eleven external consumer/signature/counterexample
+replays, 24 standard-only public axiom reports, native **307 declarations / 0 violations**, main/
+private/server artifacts, eight module-system flags, changed-only spans (maximum 43 by the
+coordinator inventory and 47 by the member inventory), actual long-line checks over all 19 source/
+external files, exact-base scoped lint (301 declarations/13 linters/no findings), and final clean
+state. The exact target diff has SHA-256
+`ecc8a393fe3ae57089a2e4ecf07df84f38d06068ea7de94a5dfc554dd62cf006`.
+Reports and logs are in `progress/checks/sub-morse-triad-r5/`.
+
+Boundary-sum r6 is next, followed by well-order r3 and then the note-24 GT bundles. No full-library
+build, full verifier, push, PR, issue, comment, external CI or publication was performed.

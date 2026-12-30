@@ -1,0 +1,883 @@
+diff --git a/TauCeti/Algebra/Order/Ring/Basic.lean b/TauCeti/Algebra/Order/Ring/Basic.lean
+index f991214dae9..3b914938f47 100644
+--- a/TauCeti/Algebra/Order/Ring/Basic.lean
++++ b/TauCeti/Algebra/Order/Ring/Basic.lean
+@@ -77,6 +77,8 @@ of two elements of the same sign is nonzero.
+ ## Main results
+ 
+ * `TauCeti.opposite_signs_of_convex_combination_eq_zero` gives the scalar sign criterion.
++* `TauCeti.mul_add_mul_eq_zero_iff_of_pos` characterizes when `b * r + a * s` is `0`,
++  for nonnegative `a`, `b`, `r` with `0 < a + b` and `0 < s`.
+ * `TauCeti.mul_add_mul_ne_zero_of_mul_pos`: a nonnegative combination, with weights not both
+   zero, of two elements of the same sign is nonzero.
+ 
+@@ -325,6 +327,29 @@ theorem mul_add_mul_le_mul {R : Type*} [CommRing R] [PartialOrder R] [IsOrderedR
+   rw [← sub_nonneg, e]
+   exact add_nonneg h₁ h₂
+ 
++/-- If `a`, `b` and `r` are nonnegative, `a + b` is positive and `s` is positive, then
++`b * r + a * s` vanishes exactly when `a` and `r` both vanish. -/
++theorem mul_add_mul_eq_zero_iff_of_pos {R : Type*} [Semiring R] [PartialOrder R]
++    [IsStrictOrderedRing R] {a b r s : R} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : 0 < a + b)
++    (hr : 0 ≤ r) (hs : 0 < s) : b * r + a * s = 0 ↔ a = 0 ∧ r = 0 := by
++  constructor
++  · intro h
++    have hbr : 0 ≤ b * r := mul_nonneg hb hr
++    have has : 0 ≤ a * s := mul_nonneg ha hs.le
++    rw [add_eq_zero_iff_of_nonneg_left hbr has] at h
++    have ha0 : a = 0 := by
++      by_contra hane
++      have ha' : 0 < a := lt_of_le_of_ne ha (Ne.symm hane)
++      exact (mul_pos ha' hs).ne' h.2
++    have hb' : 0 < b := by simpa [ha0] using hab
++    have hr0 : r = 0 := by
++      by_contra hrne
++      have hr' : 0 < r := lt_of_le_of_ne hr (Ne.symm hrne)
++      exact (mul_pos hb' hr').ne' h.1
++    exact ⟨ha0, hr0⟩
++  · rintro ⟨rfl, rfl⟩
++    simp
++
+ /-- If a strict convex combination of two scalars is zero and one endpoint is nonzero,
+ the endpoints have opposite signs. -/
+ theorem opposite_signs_of_convex_combination_eq_zero {K : Type*} [CommRing K] [LinearOrder K]
+diff --git a/TauCeti/Geometry/Manifold/Boundary/Interior.lean b/TauCeti/Geometry/Manifold/Boundary/Interior.lean
+index f70e5d49528..d4110617f9c 100644
+--- a/TauCeti/Geometry/Manifold/Boundary/Interior.lean
++++ b/TauCeti/Geometry/Manifold/Boundary/Interior.lean
+@@ -63,6 +63,9 @@ For a manifold `M` that is already boundaryless as a `C¹` manifold,
+ * `ModelWithCorners.instIsManifoldInterior`: the interior of a `C^n` manifold with corners is a
+   `C^n` manifold modelled on `E`.
+ * `ModelWithCorners.contMDiff_subtypeVal_interior`: its inclusion into `M` is `C^n`.
++* `ModelWithCorners.contMDiffAt_comp_subtypeVal_interior_iff` and
++  `ModelWithCorners.contMDiff_comp_subtypeVal_interior_iff`: a function has the same `C^n`
++  regularity at and on the interior as its restriction to the interior.
+ * `ModelWithCorners.range_subtypeVal_interior`, `ModelWithCorners.compl_range_subtypeVal_interior`:
+   the interior is the complement of the boundary.
+ * `ModelWithCorners.isPreconnected_interior_of_finiteDimensional`: the interior of a preconnected
+@@ -81,6 +84,9 @@ For a manifold `M` that is already boundaryless as a `C¹` manifold,
+ * `ContMDiffOn.isLocalDiffeomorph_comp_subtypeVal_interior`: a map that is `C^n` on the interior,
+   `1 ≤ n`, with invertible differential at every interior point is a local diffeomorphism on the
+   interior.
++* `ContMDiff.extend_one_of_mulTSupport_subset_interior`: extension by one of a map that is `C^n`
++  on the interior is `C^n` when its multiplicative topological support stays in the interior, with
++  additive version `ContMDiff.extend_zero_of_tsupport_subset_interior`.
+ 
+ ## References
+ 
+@@ -328,6 +334,37 @@ theorem comp_subtypeVal_comp_extChartAt_symm_eventuallyEq {α : Type*} (f : M 
+   simp only [Function.comp_apply, extChartAt_coe_symm, modelWithCornersSelf_coe_symm, id_eq]
+   rw [I.coe_chartAt_interior_symm_apply x hv]
+ 
++/-- A function on `M` is `C^n` at an interior point exactly when its restriction to the interior
++is `C^n` there. No manifold regularity is needed. -/
++theorem contMDiffAt_comp_subtypeVal_interior_iff {n : WithTop ℕ∞} {f : M → N}
++    {x : I.interior M} :
++    ContMDiffAt 𝓘(𝕜, E) J n (f ∘ Subtype.val) x ↔ ContMDiffAt I J n f x := by
++  rw [contMDiffAt_iff_source, contMDiffAt_iff_source, ModelWithCorners.range_eq_univ,
++    contMDiffWithinAt_univ, I.extChartAt_interior_apply]
++  have hr : range I ∈ 𝓝 (extChartAt I (x : M) x) :=
++    range_mem_nhds_isInteriorPoint x.property
++  have heq := I.comp_subtypeVal_comp_extChartAt_symm_eventuallyEq f x
++  rw [I.extChartAt_interior_apply] at heq
++  constructor
++  · intro h
++    exact (h.congr_of_eventuallyEq heq.symm).contMDiffWithinAt
++  · intro h
++    exact (h.contMDiffAt hr).congr_of_eventuallyEq heq
++
++/-- A function on `M` is `C^n` on the interior exactly when its restriction to the interior is
++`C^n`. No manifold regularity is needed. -/
++theorem contMDiff_comp_subtypeVal_interior_iff {n : WithTop ℕ∞} {f : M → N} :
++    ContMDiff 𝓘(𝕜, E) J n (f ∘ (Subtype.val : I.interior M → M)) ↔
++      ContMDiffOn I J n f (I.interior M) := by
++  constructor
++  · intro hf x hx
++    exact ((I.contMDiffAt_comp_subtypeVal_interior_iff (J := J) (n := n)
++      (f := f) (x := ⟨x, hx⟩)).1 (hf ⟨x, hx⟩)).contMDiffWithinAt
++  · intro hf x
++    apply (I.contMDiffAt_comp_subtypeVal_interior_iff (J := J) (n := n) (f := f)).2
++    exact (hf x x.property).contMDiffAt
++      ((I.isOpen_interior_of_finiteDimensional M).mem_nhds x.property)
++
+ /-- A map into the interior and its composite with the inclusion into `M` are written alike in
+ the extended preferred charts. -/
+ theorem writtenInExtChartAt_subtypeVal_comp (f : N → I.interior M) (x : N) :
+@@ -383,6 +420,22 @@ theorem isLocalDiffeomorph_subtypeVal_interior {n : WithTop ℕ∞} [IsManifold
+   filter_upwards [(isOpen_extChartAt_target (I := 𝓘(𝕜, E)) x).mem_nhds hx] with v hv
+   exact (extChartAt 𝓘(𝕜, E) x).right_inv hv
+ 
++/-- Extension by one of a function `g` that is `C^n` on the interior is `C^n` when its
++multiplicative topological support stays in the interior. -/
++@[to_additive /-- Extension by zero of a function `g` that is `C^n` on the interior is `C^n` when
++its topological support stays in the interior. -/]
++theorem _root_.ContMDiff.extend_one_of_mulTSupport_subset_interior {n : WithTop ℕ∞}
++    [One N] {g : I.interior M → N}
++    (hg : ContMDiff 𝓘(𝕜, E) J n g) (hs : mulTSupport (Subtype.val.extend g 1) ⊆ I.interior M) :
++    ContMDiff I J n (Subtype.val.extend g 1) := by
++  apply contMDiff_of_mulTSupport
++  intro x hxT
++  let xi : I.interior M := ⟨x, hs hxT⟩
++  apply (I.contMDiffAt_comp_subtypeVal_interior_iff (J := J) (n := n)
++    (f := Subtype.val.extend g 1) (x := xi)).1
++  rw [Function.extend_comp Subtype.val_injective]
++  exact hg.contMDiffAt
++
+ end Derivative
+ 
+ section InverseFunction
+diff --git a/TauCeti/Geometry/Manifold/ContMDiff/Splice.lean b/TauCeti/Geometry/Manifold/ContMDiff/Splice.lean
+new file mode 100644
+index 00000000000..aedffca2128
+--- /dev/null
++++ b/TauCeti/Geometry/Manifold/ContMDiff/Splice.lean
+@@ -0,0 +1,91 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.Geometry.Manifold.ContMDiff.LineMap
++
++/-!
++# Splicing two functions along a cutoff
++
++The splice `TauCeti.cutoffSplice β g₀ g₁` of two real functions along a cutoff `β` is the
++interpolation `(1 - β) g₀ + β g₁`. It agrees with `g₀` where `β = 0` and with `g₁` where `β = 1`,
++including at the level of germs. On a manifold, the splice of three `C^n` functions is again `C^n`
++(`ContMDiff.cutoffSplice`). This light API is independent of the critical-point and birth–death
++constructions which use it.
++
++## Main declarations
++
++* `TauCeti.cutoffSplice`: interpolation of two functions along a cutoff.
++* `TauCeti.cutoffSplice_apply`, `TauCeti.cutoffSplice_apply_eq`: evaluation of a splice.
++* `TauCeti.cutoffSplice_of_eq_zero`, `TauCeti.cutoffSplice_of_eq_one`: values at cutoff endpoints.
++* `TauCeti.cutoffSplice_eventuallyEq_left`, `TauCeti.cutoffSplice_eventuallyEq_right`: germ rules.
++* `ContMDiff.cutoffSplice`: preservation of `C^n` regularity.
++-/
++
++public section
++
++open Filter Function Set
++open scoped ContDiff Manifold Topology
++
++namespace TauCeti
++
++/-! ### Splicing two functions along a cutoff -/
++
++section Splice
++
++variable {X : Type*} {β g₀ g₁ : X → ℝ} {y : X}
++
++/-- The **splice** of `g₀` and `g₁` along `β`: the function `(1 - β) g₀ + β g₁`, which is `g₁` where
++`β = 1` and `g₀` where `β = 0`. -/
++def cutoffSplice (β g₀ g₁ : X → ℝ) (y : X) : ℝ :=
++  AffineMap.lineMap (g₀ y) (g₁ y) (β y)
++
++theorem cutoffSplice_apply (β g₀ g₁ : X → ℝ) (y : X) :
++    cutoffSplice β g₀ g₁ y = AffineMap.lineMap (g₀ y) (g₁ y) (β y) := (rfl)
++
++/-- The splice in terms of the ring operations of `ℝ`. -/
++theorem cutoffSplice_apply_eq (β g₀ g₁ : X → ℝ) (y : X) :
++    cutoffSplice β g₀ g₁ y = (1 - β y) * g₀ y + β y * g₁ y :=
++  AffineMap.lineMap_apply_ring _ _ _
++
++/-- Splicing a function with itself does not change it. -/
++@[simp]
++theorem cutoffSplice_self (β g : X → ℝ) : cutoffSplice β g g = g :=
++  funext fun y ↦ by simp [cutoffSplice_apply]
++
++/-- The splice is the second function where the cutoff is `1`. -/
++@[simp]
++theorem cutoffSplice_of_eq_one (h : β y = 1) : cutoffSplice β g₀ g₁ y = g₁ y := by
++  simp [cutoffSplice_apply, h]
++
++/-- The splice is the first function where the cutoff is `0`. -/
++@[simp]
++theorem cutoffSplice_of_eq_zero (h : β y = 0) : cutoffSplice β g₀ g₁ y = g₀ y := by
++  simp [cutoffSplice_apply, h]
++
++variable [TopologicalSpace X]
++
++/-- The splice has the germ of the second function where the cutoff is locally `1`. -/
++theorem cutoffSplice_eventuallyEq_right (h : ∀ᶠ z in 𝓝 y, β z = 1) :
++    cutoffSplice β g₀ g₁ =ᶠ[𝓝 y] g₁ :=
++  h.mono fun _ ↦ cutoffSplice_of_eq_one
++
++/-- The splice has the germ of the first function off the support of the cutoff. -/
++theorem cutoffSplice_eventuallyEq_left (h : y ∉ tsupport β) : cutoffSplice β g₀ g₁ =ᶠ[𝓝 y] g₀ :=
++  (notMem_tsupport_iff_eventuallyEq.1 h).mono fun _ ↦ cutoffSplice_of_eq_zero
++
++end Splice
++
++variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
++  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
++  {β g₀ g₁ : M → ℝ} {n : ℕ∞ω}
++
++/-- The splice of two `C^n` functions along a `C^n` function is `C^n`. -/
++theorem _root_.ContMDiff.cutoffSplice (hβ : ContMDiff I 𝓘(ℝ) n β) (h₀ : ContMDiff I 𝓘(ℝ) n g₀)
++    (h₁ : ContMDiff I 𝓘(ℝ) n g₁) : ContMDiff I 𝓘(ℝ) n (TauCeti.cutoffSplice β g₀ g₁) :=
++  h₀.lineMap h₁ hβ
++
++end TauCeti
+diff --git a/TauCeti/Geometry/Manifold/Morse/Cerf/Splice.lean b/TauCeti/Geometry/Manifold/Morse/Cerf/Splice.lean
+index ffb678cda0a..e7d628d16f1 100644
+--- a/TauCeti/Geometry/Manifold/Morse/Cerf/Splice.lean
++++ b/TauCeti/Geometry/Manifold/Morse/Cerf/Splice.lean
+@@ -5,10 +5,10 @@ Authors: The Tau Ceti contributors
+ -/
+ module
+ 
++public import TauCeti.Geometry.Manifold.ContMDiff.Splice
+ public import TauCeti.Geometry.Manifold.Morse.Cerf.BirthDeathPoint
+ public import TauCeti.Geometry.Manifold.Morse.Cerf.LocalBirth
+ -- Private: used only inside proofs.
+-import TauCeti.Geometry.Manifold.ContMDiff.LineMap
+ import TauCeti.Geometry.Manifold.Morse.Cerf.Fold
+ import TauCeti.Geometry.Manifold.Morse.Cerf.Isolated
+ import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Family
+@@ -24,8 +24,9 @@ at parameters on the two sides of `t` may differ on all of `M`, not only near `x
+ separates the change near `x` from the change elsewhere, by passing through a third function.
+ 
+ Let `β : M → [0, 1]` be a smooth function which is `1` near `x` and is supported near `x`. The
+-**splice** `TauCeti.cutoffSplice β (f s₀) (f s₁)` is the function `(1 - β) f s₀ + β f s₁`: it is
+-`f s₁` near `x` and `f s₀` away from `x`. For `s₀` and `s₁` close to `t`:
++**splice** `TauCeti.cutoffSplice β (f s₀) (f s₁)`, whose general API is in
++`TauCeti.Geometry.Manifold.ContMDiff.Splice`, is `(1 - β) f s₀ + β f s₁`: it is `f s₁` near `x` and
++`f s₀` away from `x`. For `s₀` and `s₁` close to `t`:
+ 
+ * `f s₀` and the splice form a local birth (`TauCeti.IsLocalBirth`), with `K` the support of `β`,
+   if the pair of critical points exists on the side of `s₁`. The pair has indices `k + 1` and `k`,
+@@ -53,7 +54,6 @@ splice is one of `f s₁` near `x` or one of `f s₀` off the support of `β`.
+ 
+ ## Main definitions
+ 
+-* `TauCeti.cutoffSplice`: the interpolation of two functions along a cutoff function.
+ * `TauCeti.IsCriticalPointCutoff`: a cutoff function around a critical point which is alone in a
+   band of values.
+ 
+@@ -83,69 +83,23 @@ open scoped ContDiff Manifold Topology
+ 
+ namespace TauCeti
+ 
+-/-! ### Splicing two functions along a cutoff -/
+-
+-section Splice
+-
+-variable {X : Type*} {β g₀ g₁ : X → ℝ} {y : X}
+-
+-/-- The **splice** of `g₀` and `g₁` along `β`: the function `(1 - β) g₀ + β g₁`, which is `g₁` where
+-`β = 1` and `g₀` where `β = 0`. -/
+-def cutoffSplice (β g₀ g₁ : X → ℝ) (y : X) : ℝ :=
+-  AffineMap.lineMap (g₀ y) (g₁ y) (β y)
+-
+-theorem cutoffSplice_apply (β g₀ g₁ : X → ℝ) (y : X) :
+-    cutoffSplice β g₀ g₁ y = AffineMap.lineMap (g₀ y) (g₁ y) (β y) := (rfl)
+-
+-/-- The splice in terms of the ring operations of `ℝ`. -/
+-theorem cutoffSplice_apply_eq (β g₀ g₁ : X → ℝ) (y : X) :
+-    cutoffSplice β g₀ g₁ y = (1 - β y) * g₀ y + β y * g₁ y :=
+-  AffineMap.lineMap_apply_ring _ _ _
+-
+-/-- Splicing a function with itself does not change it. -/
+-@[simp]
+-theorem cutoffSplice_self (β g : X → ℝ) : cutoffSplice β g g = g :=
+-  funext fun y ↦ by simp [cutoffSplice_apply]
+-
+-/-- The splice is the second function where the cutoff is `1`. -/
+-theorem cutoffSplice_of_eq_one (h : β y = 1) : cutoffSplice β g₀ g₁ y = g₁ y := by
+-  simp [cutoffSplice_apply, h]
+-
+-/-- The splice is the first function where the cutoff is `0`. -/
+-theorem cutoffSplice_of_eq_zero (h : β y = 0) : cutoffSplice β g₀ g₁ y = g₀ y := by
+-  simp [cutoffSplice_apply, h]
+-
+-variable [TopologicalSpace X]
+-
+-/-- The splice has the germ of the second function where the cutoff is locally `1`. -/
+-theorem cutoffSplice_eventuallyEq_right (h : ∀ᶠ z in 𝓝 y, β z = 1) :
+-    cutoffSplice β g₀ g₁ =ᶠ[𝓝 y] g₁ :=
+-  h.mono fun _ ↦ cutoffSplice_of_eq_one
+-
+-/-- The splice has the germ of the first function off the support of the cutoff. -/
+-theorem cutoffSplice_eventuallyEq_left (h : y ∉ tsupport β) : cutoffSplice β g₀ g₁ =ᶠ[𝓝 y] g₀ :=
+-  (notMem_tsupport_iff_eventuallyEq.1 h).mono fun _ ↦ cutoffSplice_of_eq_zero
+-
+-end Splice
+-
+ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+   {β g g₀ g₁ : M → ℝ} {f : ℝ → M → ℝ} {t a b : ℝ} {x : M} {n : ℕ∞ω}
+ 
+-/-- The splice of two `C^n` functions along a `C^n` function is `C^n`. -/
+-theorem _root_.ContMDiff.cutoffSplice (hβ : ContMDiff I 𝓘(ℝ) n β) (h₀ : ContMDiff I 𝓘(ℝ) n g₀)
+-    (h₁ : ContMDiff I 𝓘(ℝ) n g₁) : ContMDiff I 𝓘(ℝ) n (TauCeti.cutoffSplice β g₀ g₁) :=
+-  h₀.lineMap h₁ hβ
+-
+ /-- The splices `cutoffSplice β (f s₀) (f s₁)` of the members of a jointly `C^n` family along a
+ `C^n` function depend jointly `C^n`-smoothly on `s₀`, `s₁` and the point. -/
+ theorem contMDiff_uncurry_cutoffSplice (hβ : ContMDiff I 𝓘(ℝ) n β)
+     (hf : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) n (uncurry f)) :
+     ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) n
+-      (fun z : (ℝ × ℝ) × M ↦ cutoffSplice β (f z.1.1) (f z.1.2) z.2) :=
+-  (hf.comp ((contDiff_fst.contMDiff.comp contMDiff_fst).prodMk contMDiff_snd)).lineMap
++      (fun z : (ℝ × ℝ) × M ↦ cutoffSplice β (f z.1.1) (f z.1.2) z.2) := by
++  -- Rewrite the pointwise splice as a splice of functions through the public evaluation equation.
++  rw [show (fun z : (ℝ × ℝ) × M ↦ cutoffSplice β (f z.1.1) (f z.1.2) z.2) =
++      cutoffSplice (fun z ↦ β z.2) (fun z ↦ f z.1.1 z.2) (fun z ↦ f z.1.2 z.2) from
++    funext fun z ↦ by rw [cutoffSplice_apply, cutoffSplice_apply]]
++  exact (hβ.comp contMDiff_snd).cutoffSplice
++    (hf.comp ((contDiff_fst.contMDiff.comp contMDiff_fst).prodMk contMDiff_snd))
+     (hf.comp ((contDiff_snd.contMDiff.comp contMDiff_fst).prodMk contMDiff_snd))
+-    (hβ.comp contMDiff_snd)
+ 
+ /-! ### Cutoffs around a critical point alone in a band -/
+ 
+diff --git a/TauCeti/Geometry/Manifold/Morse/CriticalPoints.lean b/TauCeti/Geometry/Manifold/Morse/CriticalPoints.lean
+index 41029043762..d3098f165a7 100644
+--- a/TauCeti/Geometry/Manifold/Morse/CriticalPoints.lean
++++ b/TauCeti/Geometry/Manifold/Morse/CriticalPoints.lean
+@@ -260,6 +260,14 @@ theorem criticalPoints_neg : criticalPoints I (-f) = criticalPoints I f := by
+   ext x
+   rw [mem_criticalPoints, mem_criticalPoints, mvfderiv_neg, neg_eq_zero]
+ 
++/-- The functions `c - f` and `f` have the same critical points. -/
++@[simp]
++theorem criticalPoints_const_sub (c : ℝ) (f : M → ℝ) :
++    criticalPoints I (fun x ↦ c - f x) = criticalPoints I f := by
++  ext x
++  simp only [mem_criticalPoints, sub_eq_add_neg, TauCeti.mvfderiv_const_add,
++    mvfderiv_fun_neg, neg_eq_zero]
++
+ /-! ### Composition with a local diffeomorphism -/
+ 
+ section LocalDiffeomorph
+diff --git a/TauCeti/Geometry/Manifold/Morse/Interior.lean b/TauCeti/Geometry/Manifold/Morse/Interior.lean
+index 478bd61b3cd..7eaf11cca04 100644
+--- a/TauCeti/Geometry/Manifold/Morse/Interior.lean
++++ b/TauCeti/Geometry/Manifold/Morse/Interior.lean
+@@ -23,6 +23,8 @@ Hence restriction to the interior preserves critical points
+ (`TauCeti.criticalPoints_comp_subtypeVal_interior`), nondegenerate critical points
+ (`TauCeti.isManifoldNondegenerateCriticalPoint_comp_subtypeVal_interior_iff`) and Morse indices
+ (`TauCeti.manifoldMorseIndex_comp_subtypeVal_interior`). None of this needs any regularity of `f`.
++A function is Morse on the interior exactly when its restriction to the interior is a Morse
++function (`TauCeti.isMorse_comp_subtypeVal_interior_iff`).
+ 
+ This is how results about Morse functions on boundaryless manifolds are applied at the interior
+ points of a manifold with boundary or corners, such as a triad. The first instance is persistence
+@@ -85,6 +87,26 @@ theorem manifoldMorseIndex_comp_subtypeVal_interior (f : M → ℝ) (x : I.inter
+     morseIndex_congr_of_eventuallyEq (I.comp_subtypeVal_comp_extChartAt_symm_eventuallyEq f x),
+     I.extChartAt_interior_apply]
+ 
++/-- **Morse functions on the interior.** A function on `M` is Morse on the interior exactly when
++its restriction to the interior is a Morse function. -/
++@[simp]
++theorem isMorse_comp_subtypeVal_interior_iff {f : M → ℝ} :
++    IsMorse 𝓘(ℝ, E) (f ∘ (Subtype.val : I.interior M → M)) ↔
++      IsMorseOn I f (I.interior M) := by
++  rw [← isMorseOn_univ, isMorseOn_iff_criticalPoints,
++    isMorseOn_iff_criticalPoints_of_subset_interior subset_rfl]
++  have hfs : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ) ∞ (f ∘ (Subtype.val : I.interior M → M)) univ ↔
++      ContMDiffOn I 𝓘(ℝ) ∞ f (I.interior M) :=
++    contMDiffOn_univ.trans (I.contMDiff_comp_subtypeVal_interior_iff (J := 𝓘(ℝ)) (n := ∞))
++  refine and_congr hfs ?_
++  constructor
++  · intro h x hx hxc
++    exact (isManifoldNondegenerateCriticalPoint_comp_subtypeVal_interior_iff f ⟨x, hx⟩).1
++      (h ⟨x, hx⟩ (mem_univ _) ((criticalPoints_comp_subtypeVal_interior f).ge hxc))
++  · intro h x _ hxc
++    exact (isManifoldNondegenerateCriticalPoint_comp_subtypeVal_interior_iff f x).2
++      (h x x.property ((criticalPoints_comp_subtypeVal_interior f).le hxc))
++
+ namespace IsManifoldNondegenerateCriticalPoint
+ 
+ open scoped TauCeti.ManifoldWeakWhitney in
+diff --git a/TauCeti/Geometry/Manifold/Morse/Triad/Basic.lean b/TauCeti/Geometry/Manifold/Morse/Triad/Basic.lean
+index 35154fffc64..2229e1ed337 100644
+--- a/TauCeti/Geometry/Manifold/Morse/Triad/Basic.lean
++++ b/TauCeti/Geometry/Manifold/Morse/Triad/Basic.lean
+@@ -74,7 +74,7 @@ positive, respectively negative, on a common vector, and so is every convex comb
+ 
+ public section
+ 
+-open Function Set
++open Filter Function Set
+ open scoped ContDiff Manifold Topology
+ 
+ namespace TauCeti
+@@ -153,14 +153,30 @@ theorem notMem_criticalPoints (hx : x ∈ I.boundary M) : x ∉ criticalPoints I
+ theorem criticalPoints_subset_interior : criticalPoints I f ⊆ I.interior M :=
+   I.compl_boundary (M := M) ▸ hf.disjoint_criticalPoints_boundary.subset_compl_right
+ 
++/-- A value of a triad function lies strictly between `0` and `1` exactly away from its two
++ends. -/
++theorem mem_Ioo_iff : f x ∈ Ioo 0 1 ↔ x ∉ V₀ ∪ V₁ := by
++  constructor
++  · intro h hx
++    exact hx.elim (fun hx₀ ↦ h.1.ne' (hf.apply_eq_zero_iff.2 hx₀))
++      (fun hx₁ ↦ h.2.ne (hf.apply_eq_one_iff.2 hx₁))
++  · intro hx
++    have hx₀ : x ∉ V₀ := fun hx₀ ↦ hx (Or.inl hx₀)
++    have hx₁ : x ∉ V₁ := fun hx₁ ↦ hx (Or.inr hx₁)
++    exact ⟨lt_of_le_of_ne (hf.nonneg _) fun h ↦ hx₀ (hf.apply_eq_zero_iff.1 h.symm),
++      lt_of_le_of_ne (hf.le_one _) fun h ↦ hx₁ (hf.apply_eq_one_iff.1 h)⟩
++
++/-- When both ends lie in the boundary, every value of a triad function at an interior point
++lies strictly between `0` and `1`. -/
++theorem mem_Ioo_of_mem_interior (hV : V₀ ∪ V₁ ⊆ I.boundary M) {x : M}
++    (hx : x ∈ I.interior M) : f x ∈ Ioo 0 1 :=
++  hf.mem_Ioo_iff.2 fun hxV ↦ I.disjoint_interior_boundary.notMem_of_mem_left hx (hV hxV)
++
+ /-- If both ends lie in the boundary, every critical value of a triad function is strictly
+ between `0` and `1`. -/
+ theorem mapsTo_criticalPoints_Ioo (hV : V₀ ∪ V₁ ⊆ I.boundary M) :
+-    MapsTo f (criticalPoints I f) (Ioo 0 1) := by
+-  intro x hx
+-  have h : x ∉ V₀ ∪ V₁ := fun h ↦ hf.notMem_criticalPoints (hV h) hx
+-  exact ⟨(hf.nonneg x).lt_of_ne fun e ↦ h (.inl (hf.apply_eq_zero_iff.mp e.symm)),
+-    (hf.le_one x).lt_of_ne fun e ↦ h (.inr (hf.apply_eq_one_iff.mp e))⟩
++    MapsTo f (criticalPoints I f) (Ioo 0 1) :=
++  fun _ hx ↦ hf.mem_Ioo_of_mem_interior hV (hf.criticalPoints_subset_interior hx)
+ 
+ variable [IsManifold I 1 M]
+ 
+@@ -222,6 +238,38 @@ theorem isTriadFunction_iff_mapsTo_criticalPoints_Ioo [CompactSpace M]
+     exact ⟨fun e ↦ (hend (.inr e)).resolve_left fun hx ↦ one_ne_zero (e.symm.trans (h₀ x hx)),
+       h₁ x⟩
+ 
++/-- If `f₀` is a triad function whose ends lie in the boundary, any smooth function agreeing
++with `f₀` on a neighbourhood of the boundary and taking values in `(0, 1)` on the interior is also
++a triad function. -/
++theorem IsTriadFunction.of_eventuallyEq_nhdsSet_boundary_of_mapsTo_interior_Ioo
++    {f₀ : M → ℝ} (hf₀ : IsTriadFunction I V₀ V₁ f₀) (hV : V₀ ∪ V₁ ⊆ I.boundary M)
++    {f : M → ℝ} (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
++    (heq : f =ᶠ[𝓝ˢ (I.boundary M)] f₀) (hgval : MapsTo f (I.interior M) (Ioo 0 1)) :
++    IsTriadFunction I V₀ V₁ f := by
++  have key {x : M} {c : ℝ} (hc : c ∉ Ioo 0 1) : f x = c ↔ f₀ x = c := by
++    by_cases hx : x ∈ I.boundary M
++    · rw [heq.self_of_nhdsSet hx]
++    · have hxi : x ∈ I.interior M := by rwa [← I.compl_boundary]
++      exact iff_of_false (fun h ↦ hc (h ▸ hgval hxi))
++        (fun h ↦ hc (h ▸ hf₀.mem_Ioo_of_mem_interior hV hxi))
++  have hnc : Disjoint (criticalPoints I f) (I.boundary M) := by
++    rw [disjoint_left]
++    intro x hxc hxb
++    have heq' : f =ᶠ[𝓝 x] f₀ := heq.filter_mono (nhds_le_nhdsSet hxb)
++    exact hf₀.notMem_criticalPoints hxb (heq'.mem_criticalPoints_iff.1 hxc)
++  refine ⟨hfs, ?_, ?_, ?_, hnc⟩
++  · intro x
++    by_cases hx : x ∈ I.boundary M
++    · rw [heq.self_of_nhdsSet hx]
++      exact hf₀.mem_Icc x
++    · exact Ioo_subset_Icc_self (hgval (x := x) (by rw [← I.compl_boundary]; exact hx))
++  · ext x
++    simp only [mem_preimage, mem_singleton_iff]
++    exact (key (by simp)).trans hf₀.apply_eq_zero_iff
++  · ext x
++    simp only [mem_preimage, mem_singleton_iff]
++    exact (key (by simp)).trans hf₀.apply_eq_one_iff
++
+ /-- **A convex combination of two triad functions is a triad function**, when the boundary is
+ contained in `V₀ ∪ V₁`. -/
+ theorem IsTriadFunction.smul_add_smul (hf : IsTriadFunction I V₀ V₁ f)
+diff --git a/TauCeti/Geometry/Manifold/Morse/Triad/Existence.lean b/TauCeti/Geometry/Manifold/Morse/Triad/Existence.lean
+new file mode 100644
+index 00000000000..048830bc25e
+--- /dev/null
++++ b/TauCeti/Geometry/Manifold/Morse/Triad/Existence.lean
+@@ -0,0 +1,392 @@
++/-
++Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: The Tau Ceti contributors
++-/
++module
++
++public import TauCeti.Geometry.Manifold.Boundary.DefiningFunction.Basic
++public import TauCeti.Geometry.Manifold.Morse.Triad.Excellent
++public import TauCeti.Geometry.Manifold.Morse.Interior
++import TauCeti.Algebra.Order.Ring.Basic
++import TauCeti.Geometry.Manifold.ContMDiff.Splice
++import TauCeti.Geometry.Manifold.Metrizable
++import TauCeti.Geometry.Manifold.Morse.Generic.Strong
++import TauCeti.Geometry.Manifold.Morse.ScalarComposition
++
++/-!
++# Existence of excellent Morse functions on compact triads
++
++Every compact triad modelled on a Euclidean half-space carries an excellent Morse function.
++The initial triad-function construction is available more generally on Hausdorff sigma-compact
++manifolds. On a sigma-compact manifold, every triad function whose two prescribed ends lie in the
++boundary has an interior perturbation which is Morse on the interior and whose difference from the
++original function has topological support contained in the interior. The initial function
++interpolates between `1 - exp (-ρ)` and its complement, where `ρ` defines the boundary and a
++cutoff is `0` near `V₀` and `1` near `V₁`.
++
++## Main results
++
++* `IsClosed.exists_isTriadFunction`: existence of a triad function on a sigma-compact
++  manifold with a closed boundary partition.
++* `TauCeti.IsTriadFunction.exists_isTriadFunction_isMorseOn_interior`: an interiorly supported
++  Morse perturbation of a triad function on a sigma-compact manifold.
++* `IsClosed.exists_isTriadFunction_isExcellent`: existence of an excellent Morse triad
++  function on every compact triad.
++
++The explicit interval witnesses are `TauCeti.isTriadFunction_Icc` and `TauCeti.isExcellent_Icc`.
++
++## References
++
++* M. W. Hirsch, *Differential Topology*, Chapter 6, §1.
++-/
++
++public section
++
++open Filter Function Set TauCeti
++open scoped Manifold ContDiff Topology TauCeti.ManifoldWeakWhitney
++
++namespace TauCeti
++
++variable {E H W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
++  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace W] [ChartedSpace H W]
++  {k : WithTop ℕ∞}
++
++/-- `boundaryHeight ρ` is `1 - exp (-ρ)`. It is always strictly less than `1`, and lies in
++`[0, 1)` where `ρ` is nonnegative. -/
++private noncomputable def boundaryHeight (ρ : W → ℝ) (x : W) : ℝ := 1 - Real.exp (-ρ x)
++
++omit [TopologicalSpace W] in
++/-- The defining equation for `boundaryHeight`. -/
++private theorem boundaryHeight_apply (ρ : W → ℝ) (x : W) :
++    boundaryHeight ρ x = 1 - Real.exp (-ρ x) :=
++  (rfl)
++
++/-- The boundary height has the same regularity as the original function. -/
++private theorem _root_.ContMDiff.boundaryHeight {ρ : W → ℝ}
++    (hρ : ContMDiff I 𝓘(ℝ) k ρ) :
++    ContMDiff I 𝓘(ℝ) k (boundaryHeight ρ) := by
++  rw [show TauCeti.boundaryHeight ρ = fun x ↦ 1 - Real.exp (-ρ x) from
++    funext fun x ↦ boundaryHeight_apply ρ x]
++  exact contMDiff_const.sub (Real.contDiff_exp.contMDiff.comp hρ.neg)
++
++omit [TopologicalSpace W] in
++/-- The boundary height is nonnegative at a nonnegative point of the original function. -/
++private theorem boundaryHeight_nonneg {ρ : W → ℝ} {x : W} (hx : 0 ≤ ρ x) :
++    0 ≤ boundaryHeight ρ x := by
++  rw [boundaryHeight_apply, sub_nonneg, Real.exp_le_one_iff]
++  exact neg_nonpos.mpr hx
++
++omit [TopologicalSpace W] in
++/-- The boundary height is strictly below one everywhere. -/
++private theorem boundaryHeight_lt_one (ρ : W → ℝ) (x : W) : boundaryHeight ρ x < 1 := by
++  rw [boundaryHeight_apply, sub_lt_self_iff]
++  exact Real.exp_pos _
++
++omit [TopologicalSpace W] in
++/-- The boundary height vanishes exactly when the original function vanishes. -/
++@[simp] private theorem boundaryHeight_eq_zero_iff {ρ : W → ℝ} {x : W} :
++    boundaryHeight ρ x = 0 ↔ ρ x = 0 := by
++  rw [boundaryHeight_apply, sub_eq_zero]
++  constructor
++  · intro h
++    exact neg_eq_zero.1 ((Real.exp_eq_one_iff _).1 h.symm)
++  · intro h
++    rw [h]
++    simp
++
++omit [TopologicalSpace W] in
++/-- The splice lies in `[0, 1]` where `ρ` is nonnegative and `χ` lies in `[0, 1]`. -/
++private theorem cutoffSplice_mem_Icc {ρ χ : W → ℝ} {x : W} (hρ : 0 ≤ ρ x)
++    (hχ : χ x ∈ Icc (0 : ℝ) 1) :
++    cutoffSplice χ (boundaryHeight ρ) (fun x ↦ 1 - boundaryHeight ρ x) x ∈ Icc 0 1 := by
++  rw [cutoffSplice_apply]
++  have hr : boundaryHeight ρ x ∈ Icc (0 : ℝ) 1 :=
++    ⟨boundaryHeight_nonneg hρ, (boundaryHeight_lt_one ρ x).le⟩
++  exact (convex_Icc (0 : ℝ) 1).lineMap_mem hr (Set.Icc.one_sub_mem hr) hχ
++
++omit [TopologicalSpace W] in
++/-- Where `ρ` is nonnegative and `χ` lies in `[0, 1]`, the splice vanishes exactly when `χ` and
++`ρ` both vanish. -/
++private theorem cutoffSplice_eq_zero_iff {ρ χ : W → ℝ} {x : W} (hρ : 0 ≤ ρ x)
++    (hχ : χ x ∈ Icc (0 : ℝ) 1) :
++    cutoffSplice χ (boundaryHeight ρ) (fun x ↦ 1 - boundaryHeight ρ x) x = 0 ↔
++      χ x = 0 ∧ ρ x = 0 := by
++  rw [cutoffSplice_apply_eq, mul_add_mul_eq_zero_iff_of_pos hχ.1 (sub_nonneg.mpr hχ.2)
++    (by linarith) (boundaryHeight_nonneg hρ) (sub_pos.mpr (boundaryHeight_lt_one ρ x))]
++  exact and_congr_right fun _ ↦ boundaryHeight_eq_zero_iff
++
++omit [TopologicalSpace W] in
++/-- Where `ρ` is nonnegative and `χ` lies in `[0, 1]`, the splice is one exactly when `χ` is one
++and `ρ` vanishes. -/
++private theorem cutoffSplice_eq_one_iff {ρ χ : W → ℝ} {x : W} (hρ : 0 ≤ ρ x)
++    (hχ : χ x ∈ Icc (0 : ℝ) 1) :
++    cutoffSplice χ (boundaryHeight ρ) (fun x ↦ 1 - boundaryHeight ρ x) x = 1 ↔
++      χ x = 1 ∧ ρ x = 0 := by
++  rw [cutoffSplice_apply_eq]
++  have h := mul_add_mul_eq_zero_iff_of_pos (a := 1 - χ x) (b := χ x)
++    (r := boundaryHeight ρ x) (s := 1 - boundaryHeight ρ x) (sub_nonneg.mpr hχ.2) hχ.1
++    (by linarith) (boundaryHeight_nonneg hρ) (sub_pos.mpr (boundaryHeight_lt_one ρ x))
++  rw [show (1 - χ x) * boundaryHeight ρ x + χ x * (1 - boundaryHeight ρ x) = 1 ↔
++      χ x * boundaryHeight ρ x + (1 - χ x) * (1 - boundaryHeight ρ x) = 0 by
++    constructor <;> intro hx <;> nlinarith]
++  have h' : χ x * boundaryHeight ρ x + (1 - χ x) * (1 - boundaryHeight ρ x) = 0 ↔
++      1 - χ x = 0 ∧ boundaryHeight ρ x = 0 := by
++    simpa only [sub_sub_cancel] using h
++  exact h'.trans (and_congr (sub_eq_zero.trans eq_comm) boundaryHeight_eq_zero_iff)
++
++/-- A nonzero derivative of the original function rules out criticality of the boundary height. -/
++private theorem notMem_criticalPoints_boundaryHeight {ρ : W → ℝ} {x : W}
++    (hd : mvfderiv I ρ x ≠ 0) : x ∉ criticalPoints I (boundaryHeight ρ) := by
++  have hρ : MDifferentiableAt I 𝓘(ℝ) ρ x := by
++    by_contra h
++    exact hd (mvfderiv_zero_of_not_mdifferentiableAt h)
++  let φ : ℝ → ℝ := fun t ↦ 1 - Real.exp (-t)
++  have hφ : deriv φ (ρ x) ≠ 0 := by simp [φ, deriv_comp_neg]
++  have heq : boundaryHeight ρ = φ ∘ ρ := funext fun y ↦ boundaryHeight_apply ρ y
++  rw [heq, mem_criticalPoints_scalar_comp_iff (f := ρ) (φ := φ) hρ hφ, mem_criticalPoints]
++  exact hd
++
++section EuclideanSeed
++
++variable {n : ℕ} [ChartedSpace (EuclideanHalfSpace (n + 1)) W]
++
++/-- Let `ρ` be a boundary defining function, let the boundary be `V₀ ∪ V₁`, and suppose `χ = b`
++on `V₁` and `a ≠ b`. Then a point with `χ = a` and `ρ = 0` lies in `V₀`. Nothing is assumed on
++`V₀`. -/
++private theorem mem_first_end_of_chi_eq_and_rho_eq_zero
++    {V₀ V₁ : Set W} (hV : (𝓡∂ (n + 1)).boundary W = V₀ ∪ V₁) {ρ χ : W → ℝ}
++    (hρ : IsBoundaryDefiningFunctionOn n ρ univ) {a b : ℝ} (hab : a ≠ b)
++    (hχ₁ : ∀ x ∈ V₁, χ x = b)
++    {x : W} (hχx : χ x = a) (hρx : ρ x = 0) : x ∈ V₀ := by
++  have hb := (hρ.eq_zero_iff (mem_univ x)).1 hρx
++  rw [hV] at hb
++  rcases hb with hx₀ | hx₁
++  · exact hx₀
++  · have heq := hχ₁ x hx₁
++    rw [hχx] at heq
++    exact (hab heq).elim
++
++/-- The zero fibre of the splice is exactly the end where the cutoff is zero. -/
++private theorem cutoffSplice_eq_zero_iff_mem {V₀ V₁ : Set W}
++    (hV : (𝓡∂ (n + 1)).boundary W = V₀ ∪ V₁) {ρ χ : W → ℝ}
++    (hρ : IsBoundaryDefiningFunctionOn n ρ univ) {x : W} (hχ : χ x ∈ Icc (0 : ℝ) 1)
++    (hχ₀ : ∀ y ∈ V₀, χ y = 0) (hχ₁ : ∀ y ∈ V₁, χ y = 1) :
++    cutoffSplice χ (boundaryHeight ρ) (fun x ↦ 1 - boundaryHeight ρ x) x = 0 ↔ x ∈ V₀ := by
++  rw [cutoffSplice_eq_zero_iff (hρ.nonneg (mem_univ x)) hχ]
++  constructor
++  · rintro ⟨hxχ, hxρ⟩
++    exact mem_first_end_of_chi_eq_and_rho_eq_zero hV hρ zero_ne_one hχ₁ hxχ hxρ
++  · intro hx₀
++    have hb : x ∈ (𝓡∂ (n + 1)).boundary W := by rw [hV]; exact Or.inl hx₀
++    exact ⟨hχ₀ x hx₀, hρ.eq_zero x (mem_univ x) hb⟩
++
++/-- The one fibre of the splice is exactly the end where the cutoff is one. -/
++private theorem cutoffSplice_eq_one_iff_mem {V₀ V₁ : Set W}
++    (hV : (𝓡∂ (n + 1)).boundary W = V₀ ∪ V₁) {ρ χ : W → ℝ}
++    (hρ : IsBoundaryDefiningFunctionOn n ρ univ) {x : W} (hχ : χ x ∈ Icc (0 : ℝ) 1)
++    (hχ₀ : ∀ y ∈ V₀, χ y = 0) (hχ₁ : ∀ y ∈ V₁, χ y = 1) :
++    cutoffSplice χ (boundaryHeight ρ) (fun x ↦ 1 - boundaryHeight ρ x) x = 1 ↔ x ∈ V₁ := by
++  rw [cutoffSplice_eq_one_iff (hρ.nonneg (mem_univ x)) hχ]
++  constructor
++  · rintro ⟨hxχ, hxρ⟩
++    have hswap : (𝓡∂ (n + 1)).boundary W = V₁ ∪ V₀ := hV.trans (union_comm _ _)
++    exact mem_first_end_of_chi_eq_and_rho_eq_zero hswap hρ one_ne_zero hχ₀ hxχ hxρ
++  · intro hx₁
++    have hb : x ∈ (𝓡∂ (n + 1)).boundary W := by rw [hV]; exact Or.inr hx₁
++    exact ⟨hχ₁ x hx₁, hρ.eq_zero x (mem_univ x) hb⟩
++
++/-- If `ρ` defines the boundary, `χ` is smooth with values in `[0, 1]`, `χ` is `0` near `V₀`
++and `1` near `V₁`, and `V₀`, `V₁` partition the boundary, then their splice is a triad function. -/
++private theorem isTriadFunction_cutoffSplice {V₀ V₁ : Set W}
++    (hV : (𝓡∂ (n + 1)).boundary W = V₀ ∪ V₁) {ρ χ : W → ℝ}
++    (hρ : IsBoundaryDefiningFunctionOn n ρ univ)
++    (hχ : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ) ∞ χ)
++    (hχ₀ : ∀ᶠ x in 𝓝ˢ V₀, χ x = 0) (hχ₁ : ∀ᶠ x in 𝓝ˢ V₁, χ x = 1)
++    (hχr : ∀ x, χ x ∈ Icc (0 : ℝ) 1) :
++    IsTriadFunction (𝓡∂ (n + 1)) V₀ V₁
++      (cutoffSplice χ (boundaryHeight ρ) (fun x ↦ 1 - boundaryHeight ρ x)) where
++  contMDiff := by
++    have hρs := contMDiffOn_univ.1 hρ.contMDiffOn
++    exact hχ.cutoffSplice hρs.boundaryHeight (contMDiff_const.sub hρs.boundaryHeight)
++  mem_Icc := fun x ↦ cutoffSplice_mem_Icc (hρ.nonneg (mem_univ x)) (hχr x)
++  preimage_zero := Set.ext fun x ↦ cutoffSplice_eq_zero_iff_mem hV hρ (hχr x)
++    (fun y hy ↦ hχ₀.self_of_nhdsSet y hy) (fun y hy ↦ hχ₁.self_of_nhdsSet y hy)
++  preimage_one := Set.ext fun x ↦ cutoffSplice_eq_one_iff_mem hV hρ (hχr x)
++    (fun y hy ↦ hχ₀.self_of_nhdsSet y hy) (fun y hy ↦ hχ₁.self_of_nhdsSet y hy)
++  disjoint_criticalPoints_boundary := by
++    rw [disjoint_left]
++    intro x hxc hxb
++    have hρs := contMDiffOn_univ.1 hρ.contMDiffOn
++    have hn := notMem_criticalPoints_boundaryHeight
++      (hρ.mvfderiv_ne_zero x (mem_univ x) hxb)
++    rw [hV] at hxb
++    rcases hxb with hx₀ | hx₁
++    · have heq : cutoffSplice χ (boundaryHeight ρ) (fun x ↦ 1 - boundaryHeight ρ x) =ᶠ[𝓝 x]
++          boundaryHeight ρ := by
++        filter_upwards [hχ₀.filter_mono (nhds_le_nhdsSet hx₀)] with y hy
++        exact cutoffSplice_of_eq_zero hy
++      exact hn (heq.mem_criticalPoints_iff.1 hxc)
++    · have heq : cutoffSplice χ (boundaryHeight ρ) (fun x ↦ 1 - boundaryHeight ρ x) =ᶠ[𝓝 x]
++          fun y ↦ 1 - boundaryHeight ρ y :=
++        cutoffSplice_eventuallyEq_right (hχ₁.filter_mono (nhds_le_nhdsSet hx₁))
++      rw [← criticalPoints_const_sub (I := 𝓡∂ (n + 1)) (c := 1) (f := boundaryHeight ρ)] at hn
++      exact hn (heq.mem_criticalPoints_iff.1 hxc)
++
++end EuclideanSeed
++
++section InteriorApproximation
++
++variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
++  [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
++  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
++  [SigmaCompactSpace M]
++
++/-- Construct the protected interior approximation, preserving a closed neighbourhood of the
++boundary and controlling its values everywhere. -/
++private theorem exists_relative_approximation
++    {V₀ V₁ : Set M} (hV : V₀ ∪ V₁ ⊆ I.boundary M)
++    {f₀ : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯} (hf : IsTriadFunction I V₀ V₁ f₀) :
++    ∃ (U : Set M) (C : Set (I.interior M))
++      (g : C^∞⟮𝓘(ℝ, E), I.interior M; 𝓘(ℝ), ℝ⟯),
++      IsOpen U ∧ I.boundary M ⊆ U ∧ C = Subtype.val ⁻¹' closure U ∧
++      IsMorse 𝓘(ℝ, E) g ∧ (∀ x, g x ∈ Ioo 0 1) ∧
++      tsupport (fun y ↦ g y - f₀ y) ⊆ Cᶜ := by
++  let N : Set M := (criticalPoints I f₀)ᶜ
++  have hN : IsOpen N := hf.isClosed_criticalPoints.isOpen_compl
++  have hbN : I.boundary M ⊆ N := hN.mem_nhdsSet.1 hf.compl_criticalPoints_mem_nhdsSet_boundary
++  have := Manifold.metrizableSpace I M
++  obtain ⟨U, hU, hbU, hclU⟩ := normal_exists_closure_subset
++    (I.isClosed_boundary (n := ∞) (by simp)) hN hbN
++  let C : Set (I.interior M) := Subtype.val ⁻¹' closure U
++  have hC : IsClosed C := isClosed_closure.preimage continuous_subtypeVal
++  let F₀ : C^∞⟮𝓘(ℝ, E), I.interior M; 𝓘(ℝ), ℝ⟯ :=
++    ⟨f₀ ∘ Subtype.val, f₀.contMDiff.comp I.contMDiff_subtypeVal_interior⟩
++  have hfC : IsMorseOn 𝓘(ℝ, E) F₀ C := by
++    rw [isMorseOn_iff_criticalPoints]
++    refine ⟨F₀.contMDiff.contMDiffOn, fun x hx hxc ↦ ?_⟩
++    exact ((hclU hx) ((criticalPoints_comp_subtypeVal_interior f₀).le hxc)).elim
++  let _ : SigmaCompactSpace (I.interior M) :=
++    Manifold.sigmaCompactSpace_opens I ⟨I.interior M, I.isOpen_interior_of_finiteDimensional M⟩
++  let ε : I.interior M → ℝ := fun x ↦ min (F₀ x) (1 - F₀ x)
++  have hε : Continuous ε :=
++    F₀.contMDiff.continuous.min (continuous_const.sub F₀.contMDiff.continuous)
++  have hε₀ (x : I.interior M) : 0 < ε x := by
++    have hx := hf.mem_Ioo_of_mem_interior hV x.property
++    exact lt_min hx.1 (sub_pos.mpr hx.2)
++  obtain ⟨g, -, hgm, hgε, hgs⟩ := F₀.exists_isMorse_mem_ball_sub_compl
++    ContMDiffMap.StrongCkControl.empty hε hε₀ hC hfC
++  refine ⟨U, C, g, hU, hbU, rfl, hgm, ?_, ?_⟩
++  · intro x
++    have hx : |g x - f₀ (x : M)| < min (f₀ (x : M)) (1 - f₀ (x : M)) := by
++      simpa only [ε, F₀, ContMDiffMap.coeFn_mk, Function.comp_apply] using hgε x
++    rw [abs_lt] at hx
++    have hmin₀ := min_le_left (f₀ (x : M)) (1 - f₀ (x : M))
++    have hmin₁ := min_le_right (f₀ (x : M)) (1 - f₀ (x : M))
++    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
++  · simpa only [F₀, ContMDiffMap.coeFn_mk, Function.comp_apply] using hgs
++
++omit [SigmaCompactSpace M] [IsManifold I ∞ M] [T2Space M] in
++/-- The interior approximation extends to an interiorly supported perturbation which is a triad
++function and is Morse on the interior. -/
++private theorem exists_extended_of_approximation
++    {V₀ V₁ : Set M} (hV : V₀ ∪ V₁ ⊆ I.boundary M)
++    {f₀ : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯} {g : C^∞⟮𝓘(ℝ, E), I.interior M; 𝓘(ℝ), ℝ⟯}
++    (hf : IsTriadFunction I V₀ V₁ f₀)
++    {U : Set M} {C : Set (I.interior M)} (hU : IsOpen U) (hbU : I.boundary M ⊆ U)
++    (hC : C = Subtype.val ⁻¹' closure U) (hgs : tsupport (fun y ↦ g y - f₀ y) ⊆ Cᶜ)
++    (hgm : IsMorse 𝓘(ℝ, E) g) (hgval : ∀ x, g x ∈ Ioo 0 1) :
++    ∃ f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯,
++      IsTriadFunction I V₀ V₁ f ∧ IsMorseOn I f (I.interior M) ∧
++        tsupport (fun y ↦ f y - f₀ y) ⊆ I.interior M := by
++  have hKint : Uᶜ ⊆ I.interior M := by rw [← I.compl_boundary]; exact compl_subset_compl.mpr hbU
++  let δ : M → ℝ := Subtype.val.extend (fun x ↦ g x - f₀ x) 0
++  have hδsupp : tsupport δ ⊆ Uᶜ := by
++    refine closure_minimal (fun x hx ↦ ?_) hU.isClosed_compl
++    obtain ⟨y, hy, rfl⟩ := Function.support_extend_zero_subset hx
++    intro hyU
++    exact hgs (subset_tsupport _ hy) (hC.ge (subset_closure hyU))
++  have hδsmooth : ContMDiff I 𝓘(ℝ) ∞ δ := ContMDiff.extend_zero_of_tsupport_subset_interior I
++    (g.contMDiff.sub (f₀.contMDiff.comp I.contMDiff_subtypeVal_interior)) (hδsupp.trans hKint)
++  let f : M → ℝ := f₀ + δ
++  have hfs : ContMDiff I 𝓘(ℝ) ∞ f := f₀.contMDiff.add hδsmooth
++  have hf_int (x : I.interior M) : f (x : M) = g x := by
++    simp only [f, δ, Pi.add_apply, Subtype.val_injective.extend_apply]; ring
++  have hfU : EqOn f f₀ U := by
++    intro x hxU
++    have hδx : δ x = 0 := image_eq_zero_of_notMem_tsupport fun hxT ↦ hδsupp hxT hxU
++    simp [f, hδx]
++  have hfm : IsMorseOn I f (I.interior M) := by
++    apply (isMorse_comp_subtypeVal_interior_iff).1
++    rw [show f ∘ (Subtype.val : I.interior M → M) = g from funext hf_int]
++    exact hgm
++  have hgval' : MapsTo f (I.interior M) (Ioo 0 1) := fun x hx ↦ by
++    rw [hf_int ⟨x, hx⟩]
++    exact hgval ⟨x, hx⟩
++  have heq : f =ᶠ[𝓝ˢ (I.boundary M)] f₀ := by
++    filter_upwards [(hU.mem_nhdsSet.2 hbU)] with x hxU
++    exact hfU hxU
++  refine ⟨⟨f, hfs⟩, hf.of_eventuallyEq_nhdsSet_boundary_of_mapsTo_interior_Ioo
++    hV hfs heq hgval', hfm, ?_⟩
++  have hfd : (fun y ↦ f y - f₀ y) = δ := by funext y; simp [f]
++  have hs : tsupport δ ⊆ I.interior M := hδsupp.trans hKint
++  rw [← hfd] at hs
++  simpa only [ContMDiffMap.coeFn_mk] using hs
++
++/-- A triad function on a sigma-compact manifold, with both prescribed ends contained in the
++boundary, has an interior perturbation which is again a triad function and is Morse on the interior,
++with the difference supported topologically in the interior. -/
++theorem IsTriadFunction.exists_isTriadFunction_isMorseOn_interior
++    {V₀ V₁ : Set M} (hV : V₀ ∪ V₁ ⊆ I.boundary M)
++    {f₀ : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯} (hf : IsTriadFunction I V₀ V₁ f₀) :
++    ∃ f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯,
++      IsTriadFunction I V₀ V₁ f ∧ IsMorseOn I f (I.interior M) ∧
++        tsupport (fun y ↦ f y - f₀ y) ⊆ I.interior M := by
++  obtain ⟨U, C, g, hU, hbU, hC, hgm, hgval, hgs⟩ := exists_relative_approximation hV hf
++  exact exists_extended_of_approximation hV hf hU hbU hC hgs hgm hgval
++
++end InteriorApproximation
++
++section ExplicitSeed
++
++variable {n : ℕ} {W : Type*} [TopologicalSpace W]
++  [ChartedSpace (EuclideanHalfSpace (n + 1)) W] [IsManifold (𝓡∂ (n + 1)) ∞ W]
++  [T2Space W] [SigmaCompactSpace W]
++
++/-- Every Hausdorff sigma-compact triad modelled on a Euclidean half-space carries a triad
++function. -/
++theorem _root_.IsClosed.exists_isTriadFunction {V₀ V₁ : Set W}
++    (hV₀ : IsClosed V₀) (hV₁ : IsClosed V₁) (hd : Disjoint V₀ V₁)
++    (hV : (𝓡∂ (n + 1)).boundary W = V₀ ∪ V₁) :
++    ∃ f : C^∞⟮𝓡∂ (n + 1), W; 𝓘(ℝ), ℝ⟯, IsTriadFunction (𝓡∂ (n + 1)) V₀ V₁ f := by
++  let _ : LocallyCompactSpace (EuclideanHalfSpace (n + 1)) := (𝓡∂ (n + 1)).locallyCompactSpace
++  let _ : LocallyCompactSpace W := ChartedSpace.locallyCompactSpace (EuclideanHalfSpace (n + 1)) W
++  obtain ⟨ρ, hρ⟩ := exists_isBoundaryDefiningFunctionOn_univ (n := n) (M := W)
++  obtain ⟨χ, hχ₀, hχ₁, hχr⟩ := exists_contMDiffMap_zero_one_nhds_of_isClosed
++    (𝓡∂ (n + 1)) (n := ⊤) hV₀ hV₁ hd
++  have ht := isTriadFunction_cutoffSplice hV hρ χ.contMDiff hχ₀ hχ₁ hχr
++  exact ⟨⟨_, ht.contMDiff⟩, ht⟩
++
++end ExplicitSeed
++
++section Excellent
++
++variable {n : ℕ} {W : Type*} [TopologicalSpace W]
++  [ChartedSpace (EuclideanHalfSpace (n + 1)) W] [IsManifold (𝓡∂ (n + 1)) ∞ W]
++  [T2Space W] [CompactSpace W]
++
++/-- Every compact Hausdorff triad modelled on a Euclidean half-space carries an excellent triad
++function. -/
++theorem _root_.IsClosed.exists_isTriadFunction_isExcellent {V₀ V₁ : Set W}
++    (hV₀ : IsClosed V₀) (hV₁ : IsClosed V₁) (hd : Disjoint V₀ V₁)
++    (hV : (𝓡∂ (n + 1)).boundary W = V₀ ∪ V₁) :
++    ∃ f : C^∞⟮𝓡∂ (n + 1), W; 𝓘(ℝ), ℝ⟯,
++      IsTriadFunction (𝓡∂ (n + 1)) V₀ V₁ f ∧ IsExcellent (𝓡∂ (n + 1)) f := by
++  obtain ⟨f₀, hf₀⟩ := IsClosed.exists_isTriadFunction hV₀ hV₁ hd hV
++  obtain ⟨f, hf, hfm, -⟩ := hf₀.exists_isTriadFunction_isMorseOn_interior hV.ge
++  obtain ⟨g, -, hg, hge, -⟩ := hf.exists_isTriadFunction_isExcellent hV hfm univ_mem
++  exact ⟨g, hg, hge⟩
++
++end Excellent
++
++end TauCeti

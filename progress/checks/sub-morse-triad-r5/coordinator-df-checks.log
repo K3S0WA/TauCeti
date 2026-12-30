@@ -1,0 +1,96 @@
+2026-12-30T05:47:58Z
+exact-head audit start: 24242744 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:08Z
+warning-fatal 139-target build: 24242720 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:14Z
+independent warning-fatal source replay Basic: 24242712 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:15Z
+independent warning-fatal source replay Interior: 24242712 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:17Z
+independent warning-fatal source replay Splice: 24242712 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:18Z
+independent warning-fatal source replay Splice: 24242712 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:19Z
+independent warning-fatal source replay CriticalPoints: 24242712 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:21Z
+independent warning-fatal source replay Interior: 24242712 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:22Z
+independent warning-fatal source replay Basic: 24242712 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:24Z
+independent warning-fatal source replay Existence: 24242512 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:25Z
+ordinary CoreSemiring: 24242504 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:26Z
+ordinary SpliceConsumer: 24242504 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:27Z
+ordinary CerfSpliceConsumer: 24242500 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:29Z
+ordinary SemiringConsumer: 24242480 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:30Z
+ordinary ExtensionConsumer: 24242476 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:32Z
+ordinary SigmaCompactConsumer: 24242472 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:33Z
+ordinary SimpConsumer: 24242468 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:35Z
+ordinary Counterexamples: 24242468 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:36Z
+ordinary PublicAxioms: 24242464 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:55Z
+ordinary Signatures: 24242440 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:57Z
+ordinary FocusedModuleSystem: 24242428 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:58Z
+native LocalAxioms: 24242416 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:48:58Z
+focused module-system checker: 24242412 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T05:49:00Z
+exact-base scoped lint: 24242400 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  223G   24G  91% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

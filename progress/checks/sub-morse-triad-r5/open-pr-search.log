@@ -1,0 +1,123 @@
+Open-PR searches for every changed or generated declaration name (40 total).
+Public unauthenticated GitHub Search Issues API; declaration names only. Full source/base evidence is in reuse-final.log.
+mul_add_mul_eq_zero_iff_of_pos
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+mul_add_mul_eq_zero_iff_of_pos
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+contMDiffAt_comp_subtypeVal_interior_iff
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+contMDiffAt_comp_subtypeVal_interior_iff
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+contMDiff_comp_subtypeVal_interior_iff
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+contMDiff_comp_subtypeVal_interior_iff
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+extend_one_of_mulTSupport_subset_interior
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+extend_one_of_mulTSupport_subset_interior
+total_count=0; incomplete_results=False; PRs=[]
+extend_zero_of_tsupport_subset_interior
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+extend_zero_of_tsupport_subset_interior
+total_count=0; incomplete_results=False; PRs=[]
+cutoffSplice
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+cutoffSplice
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+cutoffSplice_apply
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+cutoffSplice_apply
+total_count=0; incomplete_results=False; PRs=[]
+cutoffSplice_apply_eq
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+cutoffSplice_apply_eq
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+cutoffSplice_self
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+cutoffSplice_self
+total_count=0; incomplete_results=False; PRs=[]
+cutoffSplice_of_eq_one
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+cutoffSplice_of_eq_one
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+cutoffSplice_of_eq_zero
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+cutoffSplice_of_eq_zero
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+cutoffSplice_eventuallyEq_right
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+cutoffSplice_eventuallyEq_right
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+cutoffSplice_eventuallyEq_left
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+cutoffSplice_eventuallyEq_left
+total_count=0; incomplete_results=False; PRs=[]
+ContMDiff.cutoffSplice
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+ContMDiff.cutoffSplice
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+contMDiff_uncurry_cutoffSplice
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+contMDiff_uncurry_cutoffSplice
+total_count=0; incomplete_results=False; PRs=[]
+criticalPoints_const_sub
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+criticalPoints_const_sub
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+isMorse_comp_subtypeVal_interior_iff
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+isMorse_comp_subtypeVal_interior_iff
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+IsTriadFunction.mem_Ioo_iff
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+IsTriadFunction.mem_Ioo_iff
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+IsTriadFunction.mem_Ioo_of_mem_interior
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+IsTriadFunction.mem_Ioo_of_mem_interior
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+IsTriadFunction.of_eventuallyEq_nhdsSet_boundary_of_mapsTo_interior_Ioo
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+IsTriadFunction.of_eventuallyEq_nhdsSet_boundary_of_mapsTo_interior_Ioo
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+boundaryHeight
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+boundaryHeight
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+boundaryHeight_apply
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+boundaryHeight_apply
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+ContMDiff.boundaryHeight
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+ContMDiff.boundaryHeight
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+boundaryHeight_nonneg
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+boundaryHeight_nonneg
+total_count=0; incomplete_results=False; PRs=[]
+boundaryHeight_lt_one
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+boundaryHeight_lt_one
+total_count=0; incomplete_results=False; PRs=[]
+boundaryHeight_eq_zero_iff
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+boundaryHeight_eq_zero_iff
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+cutoffSplice_mem_Icc
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+cutoffSplice_mem_Icc
+total_count=0; incomplete_results=False; PRs=[]
+cutoffSplice_eq_zero_iff
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+cutoffSplice_eq_zero_iff
+total_count=0; incomplete_results=False; PRs=[]
+cutoffSplice_eq_one_iff
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+cutoffSplice_eq_one_iff
+total_count=0; incomplete_results=False; PRs=[]
+notMem_criticalPoints_boundaryHeight
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+notMem_criticalPoints_boundaryHeight
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+mem_first_end_of_chi_eq_and_rho_eq_zero
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+mem_first_end_of_chi_eq_and_rho_eq_zero
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+cutoffSplice_eq_zero_iff_mem
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+cutoffSplice_eq_zero_iff_mem
+total_count=0; incomplete_results=False; PRs=[]
+cutoffSplice_eq_one_iff_mem
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+cutoffSplice_eq_one_iff_mem
+total_count=0; incomplete_results=False; PRs=[]
+isTriadFunction_cutoffSplice
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+isTriadFunction_cutoffSplice
+total_count=0; incomplete_results=False; PRs=[]
+exists_relative_approximation
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+exists_relative_approximation
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+exists_extended_of_approximation
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+exists_extended_of_approximation
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+IsTriadFunction.exists_isTriadFunction_isMorseOn_interior
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+IsTriadFunction.exists_isTriadFunction_isMorseOn_interior
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+IsClosed.exists_isTriadFunction
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+IsClosed.exists_isTriadFunction
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+IsClosed.exists_isTriadFunction_isExcellent
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+IsClosed.exists_isTriadFunction_isExcellent
+total_count=1; incomplete_results=False; PRs=[(70404, 'feat: existence of excellent Morse functions on compact triads', 'https://github.com/TauCetiProject/TauCeti/pull/70404')]
+IsTriadFunction.mapsTo_criticalPoints_Ioo
+URL: https://api.github.com/search/issues?q=repo%3ATauCetiProject%2FTauCeti+is%3Apr+is%3Aopen+IsTriadFunction.mapsTo_criticalPoints_Ioo
+total_count=0; incomplete_results=False; PRs=[]
+COMPLETE: all 40 queries returned. Every hit was PR #70404 itself; no other open PR was returned.
