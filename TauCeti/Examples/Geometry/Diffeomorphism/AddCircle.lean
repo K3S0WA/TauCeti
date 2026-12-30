@@ -29,7 +29,10 @@ weak Whitney topology (`TauCeti.not_tendsto_sinPerturbation_one`): their second 
 
 The convergence and its failure are read off the normalized lifts through
 `ContMDiffMap.tendsto_addCircle_addCircle_iff_lift`. The family is indexed by `k : ℕ` through
-`k + 2`, so that every member is a diffeomorphism.
+`k + 2`, so that every member is a diffeomorphism. At every order, the same family converges to
+the identity in the compact-open topology (`TauCeti.tendsto_sinPerturbation_compactOpen`). For
+orders at least two it consequently shows that forgetting smoothness is not a topological
+embedding (`TauCeti.not_isEmbedding_toContinuousMap_addCircle`).
 -/
 
 public section
@@ -201,5 +204,53 @@ theorem not_tendsto_sinPerturbation_one {n : ℕ∞ω} (hn : 2 ≤ n) :
   rw [dist_comm, dist_iteratedFDeriv_two_sinPerturbationLift, harg, sin_pi_div_two,
     abs_one] at hk
   exact lt_irrefl _ hk
+
+private theorem dist_sinPerturbation_one_le {n : ℕ∞ω} (k : ℕ)
+    (θ : AddCircle (2 * π)) :
+    dist ((sinPerturbation (n := n) k).toContMDiffMap.toContinuousMap θ)
+      ((1 : Diff 𝓘(ℝ) (AddCircle (2 * π)) n).toContMDiffMap.toContinuousMap θ) ≤
+        1 / ((k : ℝ) + 2) := by
+  induction θ using QuotientAddGroup.induction_on with
+  | H x =>
+      simp only [ContMDiffMap.coe_toContinuousMap, Diffeomorph.coe_toContMDiffMap,
+        Diffeomorph.one_apply]
+      rw [sinPerturbation_apply_coe, dist_eq_norm, ← AddCircle.coe_sub]
+      refine QuotientAddGroup.norm_mk_le_norm.trans ?_
+      rw [sinPerturbationLift_apply, add_sub_cancel_left, Real.norm_eq_abs, abs_div,
+        abs_of_pos (pow_pos (by positivity : (0 : ℝ) < k + 2) 2),
+        div_le_div_iff₀ (pow_pos (by positivity : (0 : ℝ) < k + 2) 2)
+          (by positivity : (0 : ℝ) < k + 2)]
+      calc
+        |sin ((k + 2) * x)| * ((k : ℝ) + 2) ≤ 1 * ((k : ℝ) + 2) := by
+          gcongr
+          exact abs_sin_le_one _
+        _ ≤ 1 * ((k : ℝ) + 2) ^ 2 := by
+          have hk : (0 : ℝ) < k + 2 := by positivity
+          nlinarith [hk]
+
+/-- The sine perturbations converge to the identity in the compact-open topology. -/
+theorem tendsto_sinPerturbation_compactOpen {n : ℕ∞ω} :
+    Tendsto (fun k ↦ (sinPerturbation (n := n) k).toContMDiffMap.toContinuousMap) atTop
+      (𝓝 (1 : Diff 𝓘(ℝ) (AddCircle (2 * π)) n).toContMDiffMap.toContinuousMap) := by
+  rw [ContinuousMap.tendsto_iff_tendstoUniformly]
+  apply tendstoUniformlyOn_univ.1
+  have hu : Tendsto (fun k : ℕ ↦ 1 / ((k : ℝ) + 2)) atTop (𝓝 0) := by
+    convert (tendsto_add_atTop_iff_nat 1).2
+      (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)) using 1
+    · ext k
+      push_cast
+      ring
+  exact TauCeti.tendstoUniformlyOn_of_dist_le hu
+    (Eventually.of_forall fun k θ _ ↦ dist_sinPerturbation_one_le k θ)
+
+/-- In orders at least two, the sine perturbations show that the forgetful map on the circle is
+not a topological embedding. -/
+theorem not_isEmbedding_toContinuousMap_addCircle {n : ℕ∞ω} (hn : 2 ≤ n) :
+    ¬ Topology.IsEmbedding (fun f : Diff 𝓘(ℝ) (AddCircle (2 * π)) n ↦
+      f.toContMDiffMap.toContinuousMap) := by
+  intro hemb
+  apply not_tendsto_sinPerturbation_one hn
+  apply hemb.tendsto_nhds_iff.2
+  exact tendsto_sinPerturbation_compactOpen
 
 end TauCeti
