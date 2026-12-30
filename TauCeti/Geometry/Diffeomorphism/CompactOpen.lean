@@ -177,6 +177,7 @@ private theorem norm_fderiv_oscillationMap_sub_id_le {E : Type*} [NormedAddCommG
       _ = _ := by ring
   rw [(hasFDerivAt_oscillationMap (hρ.differentiable one_ne_zero) ℓ v y z).fderiv,
     add_sub_cancel_left]
+  -- Distribute `smulRight` over the two derivative contributions.
   rw [show (((c * ε * ρ z) • Real.cos (oscillationCoordinate ε ℓ y z) • (ε⁻¹ • ℓ) +
       Real.sin (oscillationCoordinate ε ℓ y z) • (c * ε) • fderiv ℝ ρ z).smulRight v) =
     ((c * ε * ρ z) • Real.cos (oscillationCoordinate ε ℓ y z) •
@@ -313,6 +314,7 @@ private theorem tendsto_chartExtend_oscillationMap {E H M : Type*} [NormedAddCom
 private noncomputable def oscillationRate (k : ℕ) : ℝ := ((k + 1 : ℕ) : ℝ)⁻¹
 
 private theorem oscillationRate_pos (k : ℕ) : 0 < oscillationRate k := by
+  -- Unfold the reciprocal rate for the positivity tactic.
   unfold oscillationRate
   positivity
 
@@ -321,6 +323,7 @@ private theorem oscillationRate_le_one (k : ℕ) : oscillationRate k ≤ 1 := by
   exact_mod_cast Nat.succ_le_succ (Nat.zero_le k)
 
 private theorem tendsto_oscillationRate : Tendsto oscillationRate atTop (𝓝 0) := by
+  -- Unfold the rate to apply the library's reciprocal sequence limit.
   unfold oscillationRate
   simpa only [Nat.cast_add, Nat.cast_one, one_div] using
     tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
@@ -408,6 +411,7 @@ private theorem refl_mem_chartJetSet {E H M : Type*} [NormedAddCommGroup E]
   intro w hw
   obtain rfl := Set.mem_singleton_iff.mp hw
   constructor
+  -- Evaluate the identity diffeomorphism at the chart centre.
   · change (Diffeomorph.refl I M (↑n : WithTop ℕ∞))
       ((extChartAt I x).symm (extChartAt I x x)) ∈ (extChartAt I x).source
     rw [extChartAt_to_inv, Diffeomorph.coe_refl]
@@ -562,6 +566,7 @@ private theorem not_isEmbedding_of_modelOscillation {E H M : Type*} [NormedAddCo
   obtain ⟨k, hk⟩ := Filter.Eventually.exists hev
   exact hnot k hk
 
+
 /-- On a nonempty compact manifold with a positive-dimensional model, forgetting smoothness
 is not a topological embedding for the compact-open topology. -/
 theorem not_isEmbedding_toContinuousMap_of_nontrivial {E H M : Type*} [NormedAddCommGroup E]
@@ -580,6 +585,7 @@ theorem not_isEmbedding_toContinuousMap_of_nontrivial {E H M : Type*} [NormedAdd
   have hx : I.IsInteriorPoint x := by
     have hxsrc' : x ∈ (chartAt H x₀).source := by simpa only [extChartAt_source] using hxsrc
     apply (I.isInteriorPoint_iff_of_mem_atlas hn0 (chart_mem_atlas H x₀) hxsrc').2
+    -- Rewrite the interior-point condition in the extended chart.
     change (extChartAt I x₀) x ∈ interior (extChartAt I x₀).target
     rwa [(extChartAt I x₀).right_inv (interior_subset hy)]
   have ht : interior (extChartAt I x).target ∈ 𝓝 (extChartAt I x x) :=
