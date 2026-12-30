@@ -2,6 +2,13 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-30 (twenty-eighth note): cloven maps and joint inserters are submitted, nothing to do
+
+WFS §3.1.2, §3.3.1 and §3.3.3 are TauCeti#75781, AL §2.1.5 is TauCeti#75787, both in a new form by Claude. Do not prepare branches for them.
+Later work that uses your files Realization.lean, Cloven.lean, ClovenComposition.lean, ClovenRightComposition.lean or
+JointAccessibleLimits.lean will have to use the names of these pull requests: `ClovenLeft`, `ClovenRight`, `sectionMap`, `retractionMap`,
+`clovenLeftMaps`, `ClovenLeft.comp`, `JointInserter`. Change nothing now.
+
 ## 2026-12-30 (twenty-seventh note): one hypothesis in TauCeti#70405, when its next review comes
 
 `pr/sub-ball-exterior-r5` (94ef67eda3) is pushed. No action now; do this with the next round of that pull request.
