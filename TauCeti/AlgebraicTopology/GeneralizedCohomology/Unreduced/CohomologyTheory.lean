@@ -17,6 +17,8 @@ An **unreduced cohomology theory** on CW pairs with values in a category `C` wit
 `δ : Eⁿ(A, ∅) ⟶ Eⁿ⁺¹(X, A)`, subject to homotopy invariance, exactness of the sequence of a pair,
 excision `Eⁿ(X, B) ≅ Eⁿ(A, A ∩ B)` for a CW complex `X = A ∪ B` that is the union of two
 subcomplexes, and additivity for arbitrary disjoint unions of pairs. No dimension axiom is imposed.
+A map of theories is an isomorphism if it is one on every CW pair in every degree
+(`TauCeti.UnreducedCohomologyTheory.isIso_iff_isIso_app`).
 
 The shape is that of Mathlib's `TopPair.HomologyPretheory` with its Eilenberg–Steenrod axioms, with
 three differences. The absolute cohomology objects are the values on the pairs `(X, ∅)`, not
@@ -118,6 +120,30 @@ lemma Hom.comm_app (f : E ⟶ F) (n : ℤ) (X : CWPair.{u}ᵒᵖ) :
     (E.δ n).app X ≫ (f.hom (n + 1)).app X =
       (f.hom n).app (op (CWPair.subspace.obj X.unop)) ≫ (F.δ n).app X :=
   congr($(f.comm n).app X)
+
+/-- Evaluation of theories and their morphisms in a single degree. -/
+@[expose, simps]
+def eval (C : Type*) [Category* C] [HasZeroMorphisms C] (n : ℤ) :
+    UnreducedCohomologyTheory.{u} C ⥤ CWPair.{u}ᵒᵖ ⥤ C where
+  obj E := E.E n
+  map f := f.hom n
+
+instance (f : E ⟶ F) [IsIso f] (n : ℤ) : IsIso (f.hom n) :=
+  (eval C n).map_isIso f
+
+/-- A map of unreduced cohomology theories is invertible precisely when it is invertible on every
+CW pair in every degree. -/
+lemma isIso_iff_isIso_app (f : E ⟶ F) : IsIso f ↔ ∀ n X, IsIso ((f.hom n).app X) := by
+  refine ⟨fun _ _ _ ↦ inferInstance, fun h ↦ ?_⟩
+  have : ∀ n, IsIso (f.hom n) := fun n ↦ (NatTrans.isIso_iff_isIso_app _).2 (h n)
+  let g : F ⟶ E :=
+    { hom n := inv (f.hom n)
+      comm n := by
+        ext X
+        simp only [NatTrans.comp_app, Functor.whiskerLeft_app, NatIso.isIso_inv_app]
+        exact (CommSq.vert_inv (g := asIso ((f.hom n).app (op (CWPair.subspace.obj X.unop))))
+          (h := asIso ((f.hom (n + 1)).app X)) ⟨f.comm_app n X⟩).w }
+  exact ⟨g, by ext n; simp [g], by ext n; simp [g]⟩
 
 end Category
 
