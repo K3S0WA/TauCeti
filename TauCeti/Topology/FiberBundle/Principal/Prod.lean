@@ -39,7 +39,10 @@ induce an equivalence of fibre products `(p, q) ↦ (φ p, ψ q)`
 
 Extending the fibre product along the second projection `G × H → H` gives back `Q`
 (`TauCeti.PrincipalBundle.FiberProd.extendSndEquiv`): the projection `(p, q) ↦ q` is equivariant
-along it, so it induces `[(p, q), h] ↦ q • h`.
+along it, so it induces `[(p, q), h] ↦ q • h`. In the same way, extending it along
+the first projection gives back `P` (`TauCeti.PrincipalBundle.FiberProd.extendFstEquiv`).
+Conversely, every principal `(G × H)`-bundle is the fibre product of its extensions along the two
+projections (`TauCeti.PrincipalBundle.FiberProd.equivFiberProdExtend`).
 
 ## Main definitions
 
@@ -369,6 +372,71 @@ theorem extendSndEquiv_toEquiv_inl (p : P b) (q : Q b) :
     snd_mk]
 
 end ExtendSnd
+
+section ExtendFst
+
+variable {G H} [IsTopologicalGroup G] [PrincipalBundle G P] [PrincipalBundle H Q]
+
+variable (P Q) in
+/-- **Extending the fibre product along the first projection gives back the first factor**: the
+equivalence of principal `G`-bundles `(P ×_B Q) ×_{pr₁} G ≃ P`, `[(p, q), g] ↦ p • g`, induced by
+the projection `(p, q) ↦ p`, which is equivariant along the first projection `G × H → G`. -/
+noncomputable def extendFstEquiv :
+    Equiv G (Extend (FiberProd P Q) (ContinuousMonoidHom.fst G H : G × H →* G)
+      (map_continuous (ContinuousMonoidHom.fst G H))) P :=
+  Extend.principalEquivOfEquivariant (P := FiberProd P Q) _ _ (fun _ z ↦ z.fst)
+    (fun _ z g ↦ by
+      rw [fst_smul, unop_op]
+      simp only [MonoidHom.coe_ofClass, ContinuousMonoidHom.fst_toFun])
+    continuous_totalSpaceMk_fst
+
+/-- **The equivalence `(P ×_B Q) ×_{pr₁} G ≃ P` at `[(p, q), 1]`**: it sends `[(p, q), 1]` to
+`p`. Not `@[simp]`: `ContinuousMonoidHom.coe_fst` rewrites the coerced projection in its
+left-hand side to `MonoidHom.fst`. -/
+theorem extendFstEquiv_toEquiv_inl (p : P b) (q : Q b) :
+    (extendFstEquiv P Q).toEquiv b
+        (Extend.inl (ContinuousMonoidHom.fst G H : G × H →* G)
+          (map_continuous (ContinuousMonoidHom.fst G H)) (mk p q)) = p := by
+  rw [extendFstEquiv, Extend.principalEquivOfEquivariant_toEquiv, Extend.equivOfEquivariant_inl,
+    fst_mk]
+
+end ExtendFst
+
+section ExtendProd
+
+variable {G H} [IsTopologicalGroup G] [IsTopologicalGroup H] (R : B → Type*)
+  [TopologicalSpace (TotalSpace (G × H) R)] [∀ b, TopologicalSpace (R b)]
+  [FiberBundle (G × H) R] [∀ b, MulAction (G × H)ᵐᵒᵖ (R b)] [PrincipalBundle (G × H) R]
+
+/-- **A principal `(G × H)`-bundle is the fibre product of its extensions along the two
+projections**: the equivalence sends `r` to `([r, 1], [r, 1])`. -/
+noncomputable def equivFiberProdExtend :
+    Equiv (G × H) R (FiberProd
+      (Extend R (ContinuousMonoidHom.fst G H : G × H →* G)
+        (map_continuous (ContinuousMonoidHom.fst G H)))
+      (Extend R (ContinuousMonoidHom.snd G H : G × H →* H)
+        (map_continuous (ContinuousMonoidHom.snd G H)))) :=
+  .ofEquivariant (fun _ ↦ MonoidHom.id (G × H)) (fun _ r ↦ r)
+    (fun _ r ↦ mk (Extend.inl (ContinuousMonoidHom.fst G H : G × H →* G) _ r)
+      (Extend.inl (ContinuousMonoidHom.snd G H : G × H →* H) _ r)) (fun _ _ _ ↦ rfl)
+    (fun _ r g ↦ congrArg₂ mk
+      (Extend.inl_smul (ContinuousMonoidHom.fst G H : G × H →* G)
+        (map_continuous (ContinuousMonoidHom.fst G H)) r g)
+      (Extend.inl_smul (ContinuousMonoidHom.snd G H : G × H →* H)
+        (map_continuous (ContinuousMonoidHom.snd G H)) r g))
+    continuous_id
+    ((Extend.continuous_inl R _ _).totalSpaceMk_fiberProdMk (Extend.continuous_inl R _ _))
+
+/-- The equivalence of `R` with the fibre product of its extensions sends `r` to
+`([r, 1], [r, 1])`. -/
+@[simp]
+theorem equivFiberProdExtend_toEquiv_apply (r : R b) :
+    (equivFiberProdExtend R).toEquiv b r =
+      mk (Extend.inl (ContinuousMonoidHom.fst G H : G × H →* G) _ r)
+        (Extend.inl (ContinuousMonoidHom.snd G H : G × H →* H) _ r) :=
+  Equiv.ofEquivariant_toEquiv_apply_map _ (fun _ r ↦ r) _ _ _ _ _ r
+
+end ExtendProd
 
 end Bundle
 
