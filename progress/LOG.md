@@ -10341,3 +10341,8 @@ Reports and logs are in `progress/checks/mc-6.2.4/`.
 
 MC §6.2.5 is now ready and starts after the current TauCeti#70405 verdict. No full-library build,
 full verifier, push, PR, issue, comment, external CI or publication was performed.
+
+Pointwise-Kan backup refresh `checks/mc-6.2.4/backup-refresh.log` passed with SHA-256
+`f7f1d161f5a127acc640726bd3ecb3324cc548f80dfa5dd41fdfc31697489700`: accepted
+`mc/diagram-pointwise-kan` head `a9bd1025b3d1` and programme `a8cf36e576ae…` are included;
+only the ball-exterior candidate remains deferred until its verdict.
