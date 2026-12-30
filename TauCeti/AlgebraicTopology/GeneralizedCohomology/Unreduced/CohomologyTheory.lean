@@ -25,6 +25,9 @@ three differences. The absolute cohomology objects are the values on the pairs `
 separate functors with a comparison isomorphism. Excision is stated for two subcomplexes, since the
 complement of an open set in a CW complex need not be a CW complex. Additivity is stated for pairs.
 
+If the inclusion `A → X` is an isomorphism and `C` is preadditive, then `Eⁿ(X, A) = 0`
+(`TauCeti.UnreducedCohomologyTheory.isZero_obj_of_isIso_map`).
+
 Let `C` be preadditive and balanced. If the restriction `Eⁿ(X) ⟶ Eⁿ(A)` has a section,
 `Eⁿ(X, A) ⟶ Eⁿ(X)` is a monomorphism, and the biproduct `Eⁿ(A) ⊞ Eⁿ(X, A)` exists in `C`, then
 `Eⁿ(X)` is isomorphic to it (`TauCeti.UnreducedCohomologyTheory.isoBiprodOfSection`), naturally in
@@ -149,12 +152,26 @@ end Category
 
 end UnreducedCohomologyTheory
 
-/-! ### Splittings of the cohomology of a pair -/
-
 namespace UnreducedCohomologyTheory
 
 variable {C : Type*} [Category* C] [Preadditive C]
   (E : UnreducedCohomologyTheory.{u} C) (n : ℤ)
+
+/-- If the inclusion `A ⟶ X` of a CW pair is an isomorphism, then `Eⁿ(X, A) = 0`. -/
+lemma isZero_obj_of_isIso_map (X : CWPair.{u}) [IsIso X.obj.map] :
+    IsZero ((E.E n).obj (op X)) := by
+  have : IsIso ((ObjectProperty.ι _).map (CWPair.subspaceι.app X)) := by
+    rw [ObjectProperty.ι_map, CWPair.subspaceι_app_hom]
+    exact inferInstanceAs (IsIso (TopPair.incl.map X.obj.map))
+  have : IsIso (CWPair.subspaceι.app X) := isIso_of_reflects_iso _ (ObjectProperty.ι _)
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by lia⟩
+  refine ((E.exact_pair m X).exact 0).isZero_X₂ ?_ ?_
+  · exact zero_of_epi_comp ((E.E m).map (CWPair.subspaceι.app X).op)
+      ((E.exact_subspace m X).toIsComplex.zero 0)
+  · exact zero_of_comp_mono ((E.E (m + 1)).map (CWPair.subspaceι.app X).op)
+      ((E.exact_ambient (m + 1) X).toIsComplex.zero 0)
+
+/-! ### Splittings of the cohomology of a pair -/
 
 /-- If the restriction `Eⁿ(X) ⟶ Eⁿ(A)` is an epimorphism, then `Eⁿ⁺¹(X, A) ⟶ Eⁿ⁺¹(X)` is a
 monomorphism. -/
