@@ -21,7 +21,8 @@ Sliding every point of the cylinder to the top face deforms the mapping cylinder
 without moving the base, so the base inclusion is a homotopy equivalence.  Together with the
 factorization this replaces an arbitrary continuous map, up to homotopy equivalence of its
 target, by the inclusion of a closed subspace; that inclusion is moreover a cofibration, which
-is proved in `TauCeti.Topology.Homotopy.Extension.MappingCylinder`.
+is proved in `TauCeti.Topology.Homotopy.Extension.MappingCylinder`.  The mapping cylinder of a
+map of Hausdorff spaces is Hausdorff.
 
 The quotient is presented here as the quotient by the kernel of the normalization which replaces
 a point `(1, x)` of the top face by `f x`.  That makes two points of `I × X ⊕ Y` identified
@@ -326,6 +327,59 @@ theorem isClosedEmbedding_mkBase : IsClosedEmbedding (mkBase f) := by
     exact (isClosed_singleton.preimage continuous_fst).inter
       (hK.preimage (f.continuous.comp continuous_snd))
   · rwa [mkBase_injective.preimage_image]
+
+/-- The image in the mapping cylinder of an open subset of `X`, taken at all heights below the top
+face, is open. -/
+private lemma isOpen_image_mkCyl_ne_one {U : Set X} (hU : IsOpen U) :
+    IsOpen (mkCyl f '' {p | p.1 ≠ 1 ∧ p.2 ∈ U}) := by
+  rw [← isQuotientMap_sumElim_mkCyl_mkBase.isOpen_preimage, isOpen_sum_iff]
+  constructor
+  · convert (isOpen_ne (x := (1 : I)).preimage continuous_fst).inter
+      (hU.preimage continuous_snd) using 1
+    ext ⟨s, x⟩
+    constructor
+    · rintro ⟨⟨t, y⟩, ⟨ht, hy⟩, h⟩
+      obtain ⟨rfl, rfl⟩ | ⟨h, -⟩ := mkCyl_eq_mkCyl_iff.1 h
+      exacts [⟨ht, hy⟩, absurd h ht]
+    · exact fun h ↦ ⟨(s, x), h, rfl⟩
+  · convert isOpen_empty using 1
+    refine eq_empty_of_forall_notMem fun y ↦ ?_
+    rintro ⟨⟨t, x⟩, ⟨ht, -⟩, h⟩
+    exact ht (mkCyl_eq_mkBase_iff.1 h).1
+
+/-- **The mapping cylinder of a map of Hausdorff spaces is Hausdorff.** -/
+instance [T2Space X] [T2Space Y] : T2Space (MappingCylinder f) := by
+  let height : C(MappingCylinder f, I) :=
+    lift ⟨Prod.fst, continuous_fst⟩ (.const Y 1) fun _ ↦ rfl
+  refine ⟨fun m m' hne ↦ ?_⟩
+  -- Points of different heights, or with different projections to `Y`, are separated by continuity.
+  by_cases hh : height m = height m'
+  swap
+  · exact separated_by_continuous height.continuous hh
+  by_cases hp : proj f m = proj f m'
+  swap
+  · exact separated_by_continuous (proj f).continuous hp
+  induction m using ind with
+  | base y =>
+    induction m' using ind with
+    | base y' => exact absurd (congrArg (mkBase f) hp) hne
+    | cyl q => exact absurd ((mkCyl_eq_mkBase_iff (f := f)).2 ⟨hh.symm, hp.symm⟩).symm hne
+  | cyl q =>
+    induction m' using ind with
+    | base y => exact absurd ((mkCyl_eq_mkBase_iff (f := f)).2 ⟨hh, hp⟩) hne
+    | cyl q' =>
+      -- Two points at the same height below the top face are separated by their coordinates in `X`.
+      obtain ⟨s, x⟩ := q
+      obtain ⟨s', x'⟩ := q'
+      obtain rfl : s = s' := hh
+      have hs : s ≠ 1 := fun hs ↦ hne (mkCyl_eq_mkCyl_iff.2 (.inr ⟨hs, hs, hp⟩))
+      have hxx : x ≠ x' := by rintro rfl; exact hne rfl
+      obtain ⟨U, V, hU, hV, hx, hx', hUV⟩ := t2_separation hxx
+      refine ⟨_, _, isOpen_image_mkCyl_ne_one hU, isOpen_image_mkCyl_ne_one hV,
+        ⟨_, ⟨hs, hx⟩, rfl⟩, ⟨_, ⟨hs, hx'⟩, rfl⟩, disjoint_left.2 ?_⟩
+      rintro _ ⟨⟨t, y⟩, ⟨ht, hy⟩, rfl⟩ ⟨⟨t', y'⟩, ⟨-, hy'⟩, h⟩
+      obtain ⟨-, rfl⟩ | ⟨-, h, -⟩ := mkCyl_eq_mkCyl_iff.1 h
+      exacts [disjoint_left.1 hUV hy hy', ht h]
 
 section Deformation
 
