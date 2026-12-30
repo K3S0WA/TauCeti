@@ -59,14 +59,12 @@ result must stop and receive a `progress/HELP.md` entry before moving to the nex
 
 
 2026-12-30 steering (fork `claude-notes` `5d359d2f2da843b023bf018dc424420f1978bd50`, note 25):
-TauCeti#70405 round-five repair is active as Ultramath `smy9cd48d` on `pr/sub-ball-exterior-r5`,
-whose clean merge head `b931051502c0` has public PR head `560981e9a5` and upstream
-`3b8e3a1a5e2` as parents. The four findings require the scaled `unitBallDiffeomorph` reuse and
-deleted radial duplicate, complete membership/parameter API, a general `IsBicollar` side-boundary
-diffeomorphism with derived ball-exterior cases and arbitrary-dimension bounded-ball lemmas, and
-three documentation corrections; points 28–31 and Q1–Q5 apply to the whole branch. MC §6.2.4
-is accepted at `a9bd1025b3d1`; §6.2.6 is accepted at `7a2d5384fa`. §6.2.5 is next after
-the current ball-repair verdict. For the later
+TauCeti#70405 round-five repair is accepted at `94ef67eda34c` on `pr/sub-ball-exterior-r5`,
+after all four findings and the whole-branch Q1–Q5 review. Its independent gate passed 74
+changed/direct-importer targets (23,662 jobs), all six source replays, three consumers, 57 public
+reports, native 353 declarations/zero violations, scoped module-system and exact-base lint.
+MC §6.2.4 and §6.2.6 are accepted at `a9bd1025b3d1` and `7a2d5384fa`; §6.2.5 is next.
+For the later
 second half of MC §4.3.2, note 25B retires `Functor.MappingPath`/`MappingPathObject` in favour of
 `CategoricalPullback F (𝟭 D)`, with `Functor.mappingPathInclusion`, `CategoricalPullback.π₂`,
 and `Functor.strictInverse_map_map`; search main for the existing step statements before proving.

@@ -1,0 +1,7 @@
+local-axioms: TauCeti.Analysis.Normed.Module.Ball.Homeomorph: checked 74 compiled declaration(s)
+local-axioms: TauCeti.Geometry.Manifold.Boundary.BicollarSide: checked 85 compiled declaration(s)
+local-axioms: TauCeti.Geometry.Manifold.SmoothEmbedding.LocalDiffeomorph: checked 32 compiled declaration(s)
+local-axioms: TauCeti.Geometry.Manifold.Boundary.BallExterior: checked 41 compiled declaration(s)
+local-axioms: TauCeti.Geometry.Manifold.Boundary.BoundedBallExterior: checked 74 compiled declaration(s)
+local-axioms: TauCeti.Geometry.Manifold.Instances.OpenBall.Diffeomorph: checked 47 compiled declaration(s)
+local-axioms: checked 6 changed module(s), 353 declaration(s); 0 violation(s). Full CI audits check transitive dependencies and downstream importers.

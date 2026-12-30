@@ -1,0 +1,79 @@
+'TauCeti.unitBallParameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.unitBallParameter_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.unitBallParameter_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.unitBallParameter_sq_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenPartialHomeomorph.norm_univBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenPartialHomeomorph.norm_univBall_lt_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenPartialHomeomorph.norm_univBall_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenPartialHomeomorph.univBall_image_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Topology.IsOpenEmbedding.compactSpace_ballExterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Topology.IsOpenEmbedding.connectedSpace_ballExterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Topology.IsOpenEmbedding.ballExteriorBoundaryDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Topology.IsOpenEmbedding.coe_ballExteriorBoundaryDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Topology.IsOpenEmbedding.apply_ballExteriorBoundaryDiffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.IsBicollar.contMDiff_codRestrict_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.sideBoundaryDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.coe_sideBoundaryDiffeomorph_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.apply_sideBoundaryDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.imageOpenUnitBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.imageOpenUnitBall_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.imageUnitSphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.imageUnitSphere_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.imageClosedUnitBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.imageClosedUnitBall_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.boundedBallExterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.boundedBallExterior_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.mem_imageOpenUnitBall_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.mem_imageUnitSphere_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.mem_imageClosedUnitBall_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.mem_boundedBallExterior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.imageClosedUnitBall_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.isCompact_imageClosedUnitBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.boundedBallExterior_sdiff_imageUnitSphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.SmoothEmbedding.boundedRadialBicollar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.boundedRadialZeroSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.range_boundedRadialZeroSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.isBicollar_boundedRadialBicollar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.boundedRadialBicollar_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.preimage_boundedRadialBicollar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.isOpen_boundedBallExterior_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.isLocalDiffeomorph_boundedRadialBicollar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.SmoothEmbedding.contMDiff_boundedRadialBicollar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.boundedBallExterior_ofOpens_ballOpens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.nonempty_boundedBallExterior_ofOpens_ballOpens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.boundedBallExteriorChartedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.boundedBallExteriorBoundaryDiffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.SmoothEmbedding.coe_boundedBallExteriorBoundaryDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.SmoothEmbedding.apply_boundedBallExteriorBoundaryDiffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.SmoothEmbedding.isManifold_boundedBallExteriorChartedSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.SmoothEmbedding.boundary_boundedBallExteriorChartedSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.SmoothEmbedding.interior_boundedBallExteriorChartedSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.SmoothEmbedding.contMDiff_subtypeVal_boundedBallExteriorChartedSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.ballDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.coe_ballDiffeomorph_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.doubleBallDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.coe_doubleBallDiffeomorph_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.doubleBallDiffeomorph_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.SmoothEmbedding.isOpenEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]

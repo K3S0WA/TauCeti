@@ -1,0 +1,97 @@
+
+## Files
+M Analysis/Normed/Module/Ball/Homeomorph.lean 516 lines; 8 new public, 2 private
+M Geometry/Manifold/Boundary/BallExterior.lean 376 lines; 5 new public, 0 private
+M Geometry/Manifold/Boundary/BicollarSide.lean 805 lines; 4 new public, 2 private
+A Geometry/Manifold/Boundary/BoundedBallExterior.lean 578 lines; 34 new public, 7 private
+M Geometry/Manifold/Instances/OpenBall/Diffeomorph.lean 350 lines; 2 new public, 0 private
+M Geometry/Manifold/SmoothEmbedding/LocalDiffeomorph.lean 226 lines; 1 new public, 0 private
+
+## Imports: no name declared in the module occurs in the file (unused, or needed only for instances, notation, what it re-exports)
+Geometry/Manifold/Boundary/BallExterior.lean -> TauCeti.Analysis.Normed.Module.Connected (re-exports)
+
+## Names: the last component is declared elsewhere (duplicate? or the same fact for another object?)
+
+## Public declarations without docstring
+
+## Public declarations that nothing else on the branch uses (main result? or should it be private or go?)
+Geometry/Manifold/Boundary/BallExterior.lean 159 theorem compactSpace_ballExterior
+Geometry/Manifold/Boundary/BallExterior.lean 181 theorem connectedSpace_ballExterior
+Geometry/Manifold/Boundary/BallExterior.lean 362 theorem apply_ballExteriorBoundaryDiffeomorph
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 115 theorem mem_imageUnitSphere_iff
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 123 theorem mem_imageClosedUnitBall_iff
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 131 theorem mem_boundedBallExterior_iff
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 378 theorem boundedBallExterior_ofOpens_ballOpens
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 402 theorem nonempty_boundedBallExterior_ofOpens_ballOpens
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 476 theorem coe_boundedBallExteriorBoundaryDiffeomorph_symm_apply
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 493 theorem apply_boundedBallExteriorBoundaryDiffeomorph
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 520 theorem isManifold_boundedBallExteriorChartedSpace
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 534 theorem boundary_boundedBallExteriorChartedSpace
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 547 theorem interior_boundedBallExteriorChartedSpace
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 562 theorem contMDiff_subtypeVal_boundedBallExteriorChartedSpace
+
+## Public declarations used in their own file only
+Analysis/Normed/Module/Ball/Homeomorph.lean 148 theorem unitBallParameter_def
+Analysis/Normed/Module/Ball/Homeomorph.lean 168 theorem unitBallParameter_sq_mul
+Analysis/Normed/Module/Ball/Homeomorph.lean 186 theorem norm_univBall
+Analysis/Normed/Module/Ball/Homeomorph.lean 213 theorem norm_univBall_eq_one_iff
+Geometry/Manifold/Boundary/BallExterior.lean 327 def ballExteriorBoundaryDiffeomorph
+Geometry/Manifold/Boundary/BallExterior.lean 345 theorem coe_ballExteriorBoundaryDiffeomorph_symm_apply
+Geometry/Manifold/Boundary/BicollarSide.lean 651 theorem contMDiff_codRestrict_zero
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 66 def imageOpenUnitBall
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 71 theorem imageOpenUnitBall_def
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 76 def imageUnitSphere
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 81 theorem imageUnitSphere_def
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 86 def imageClosedUnitBall
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 91 theorem imageClosedUnitBall_def
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 96 def boundedBallExterior
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 101 theorem boundedBallExterior_def
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 107 theorem mem_imageOpenUnitBall_iff
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 137 theorem imageClosedUnitBall_eq_range
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 146 theorem isCompact_imageClosedUnitBall
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 153 theorem boundedBallExterior_sdiff_imageUnitSphere
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 171 abbrev boundedRadialBicollar
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 178 abbrev boundedRadialZeroSlice
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 184 theorem range_boundedRadialZeroSlice
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 212 theorem isBicollar_boundedRadialBicollar
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 222 theorem boundedRadialBicollar_apply
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 245 theorem preimage_boundedRadialBicollar
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 257 theorem isOpen_boundedBallExterior_sdiff
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 266 theorem isLocalDiffeomorph_boundedRadialBicollar
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 288 theorem contMDiff_boundedRadialBicollar
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 436 def boundedBallExteriorChartedSpace
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 460 def boundedBallExteriorBoundaryDiffeomorph
+
+## Private declarations: does the statement mention anything of this file? If not, it is general: public, in its own place
+Analysis/Normed/Module/Ball/Homeomorph.lean 151 theorem sq_sub_one_pos
+Analysis/Normed/Module/Ball/Homeomorph.lean 161 theorem unitBallParameter_mul_sqrt_aux
+Geometry/Manifold/Boundary/BicollarSide.lean 690 theorem invFunOn_sideBoundary
+Geometry/Manifold/Boundary/BicollarSide.lean 704 theorem contMDiff_invFunOn_sideBoundary
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 233 theorem norm_ballDiffeomorph_exp_unitBallParameter_smul_lt_one_iff
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 309 def boundedBallExteriorSuccChartedSpace
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 317 theorem boundary_boundedBallExteriorSuccChartedSpace
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 328 theorem interior_boundedBallExteriorSuccChartedSpace
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 343 theorem isManifold_boundedBallExteriorSuccChartedSpace
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 358 theorem contMDiff_subtypeVal_boundedBallExteriorSuccChartedSpace
+Geometry/Manifold/Boundary/BoundedBallExterior.lean 452 theorem boundedBallExteriorChartedSpace_succ
+
+## Possible silent unfolding, without a comment on the line before
+Geometry/Manifold/Boundary/BicollarSide.lean:674: unfold sideChart
+Geometry/Manifold/Boundary/BoundedBallExterior.lean:441: | zero => exact (NeZero.ne 0 rfl).elim
+Geometry/Manifold/Boundary/BoundedBallExterior.lean:456: boundedBallExteriorSuccChartedSpace hR e hk := rfl
+Geometry/Manifold/Boundary/BoundedBallExterior.lean:528: | zero => exact (NeZero.ne 0 rfl).elim
+Geometry/Manifold/Boundary/BoundedBallExterior.lean:541: | zero => exact (NeZero.ne 0 rfl).elim
+Geometry/Manifold/Boundary/BoundedBallExterior.lean:555: | zero => exact (NeZero.ne 0 rfl).elim
+Geometry/Manifold/Boundary/BoundedBallExterior.lean:570: | zero => exact (NeZero.ne 0 rfl).elim
+
+## Exposed bodies
+
+## Long proofs (over 50) and long steps (a have or let over 10 lines: a lemma of its own?)
+Geometry/Manifold/Boundary/BoundedBallExterior.lean:383: have himage : SmoothEmbedding.imageOpenUnitBall (16 lines)
+
+## Repeated blocks of 4 lines or more
+Geometry/Manifold/Boundary/BicollarSide.lean:705 = Geometry/Manifold/Boundary/BicollarSide.lean:737 = Geometry/Manifold/Boundary/BicollarSide.lean:789 | [IsManifold (𝓡 (n + 1)) k M] [IsManifold (𝓡 n) k N]
+Geometry/Manifold/Boundary/BoundedBallExterior.lean:461 = Geometry/Manifold/Boundary/BoundedBallExterior.lean:494 | (hk₁ : 1 ≤ k) (hk : k ≤ ∞)
+Geometry/Manifold/Boundary/BoundedBallExterior.lean:521 = Geometry/Manifold/Boundary/BoundedBallExterior.lean:563 | (hk₁ : 1 ≤ k) (hk : k ≤ ∞)
+
+## Words in comments

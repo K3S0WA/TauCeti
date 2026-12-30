@@ -10346,3 +10346,25 @@ Pointwise-Kan backup refresh `checks/mc-6.2.4/backup-refresh.log` passed with SH
 `f7f1d161f5a127acc640726bd3ecb3324cc548f80dfa5dd41fdfc31697489700`: accepted
 `mc/diagram-pointwise-kan` head `a9bd1025b3d1` and programme `a8cf36e576ae…` are included;
 only the ball-exterior candidate remains deferred until its verdict.
+
+
+## TauCeti#70405 round five accepted — 2026-12-30T02:29:48Z
+
+Accepted `94ef67eda34c23721c97b46e1e01e23f9c8a1119` on `pr/sub-ball-exterior-r5`; Ultramath
+`smy9cd48d` ended solved. All four note-25 findings are repaired: the scaled
+`unitBallDiffeomorph` construction replaces the hand-built radial/local-diffeomorphism layer;
+membership/parameter APIs are complete; one general `IsBicollar.sideBoundaryDiffeomorph` proves
+both exterior versions; closed-ball lemmas hold in every dimension; and the three documentation
+defects are fixed. The exact six-file +970/−10 target diff matches SHA-256
+`6fdcc3af9b25f54f3f7a81d0b72a895241460dad81e8c247912f7d7798afdcf7`.
+
+Coordinator audit `jmy9igczk` independently recomputed all 74 changed/direct-importer targets,
+passed the 23,662-job warning-fatal build, replayed all six sources, compiled all three consumers,
+regenerated the exact 68-declaration/max-38 inventory, checked 57 standard-only public reports,
+official native **353 declarations / 0 violations**, artifacts, scoped module-system, actual long-
+line and review inventories, exact-base lint (341 declarations/13 linters/no findings), and final
+clean state. The first harness failed only in its importer-inventory Python; the corrected rerun
+passed unchanged. Reports and logs are in `progress/checks/sub-ball-exterior-r5/`.
+
+MC §6.2.5 is next. No full-library build, full verifier, push, PR, issue, comment, external CI or
+publication was performed.

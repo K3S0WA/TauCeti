@@ -1,0 +1,20 @@
+2026-12-30T02:27:06Z
+## pr/sub-ball-exterior-r5
+94ef67eda34c23721c97b46e1e01e23f9c8a1119
+122	0	TauCeti/Analysis/Normed/Module/Ball/Homeomorph.lean
+78	1	TauCeti/Geometry/Manifold/Boundary/BallExterior.lean
+159	0	TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean
+577	0	TauCeti/Geometry/Manifold/Boundary/BoundedBallExterior.lean
+26	9	TauCeti/Geometry/Manifold/Instances/OpenBall/Diffeomorph.lean
+8	0	TauCeti/Geometry/Manifold/SmoothEmbedding/LocalDiffeomorph.lean
+9e66f12de4bc175cb539b1602a9dd2eeb89118b1cade86e7be9342333c4c38bc  TauCeti/Analysis/Normed/Module/Ball/Homeomorph.lean
+f8492c6411960d1a3b159103c113f2eebe28af9baa49177c040d59078319d501  TauCeti/Geometry/Manifold/Boundary/BallExterior.lean
+50f006672f62f98280ebc6770dbdde9a0e1ea7c858f08bbed11ea38bf3e46a3c  TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean
+e95d84c8a74b3504f37be670e3aaedae382de783a3b7efe8f0c30c1f8879308d  TauCeti/Geometry/Manifold/Boundary/BoundedBallExterior.lean
+cf7cb5e088ba63b667e3f58780734be5c48a662baba2770842ac7a39e048f669  TauCeti/Geometry/Manifold/Instances/OpenBall/Diffeomorph.lean
+48c9ecd8a80dc506376aa4761b505e2f1a64a208913e02bbae0216a8a51db51d  TauCeti/Geometry/Manifold/SmoothEmbedding/LocalDiffeomorph.lean
+18ca2576ccd44956e1dc38d09a04101c5be791077ee4ddd73f2157ad34be83bf  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-ball-r5-94ef67ed/RadiusBallConsumer.lean
+1de5b446b3417926cc49db5eb18d39c0af538390fcab203d2fa1b1cc15ec27db  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-ball-r5-94ef67ed/BoundedConsumer.lean
+8ea9f012391ed6e1b8a296b1575c976921bc088b22ffc98a42e8f069ec22a707  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-ball-r5-94ef67ed/SideBoundaryConsumer.lean
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

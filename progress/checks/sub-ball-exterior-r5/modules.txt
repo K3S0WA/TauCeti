@@ -1,0 +1,6 @@
+TauCeti.Analysis.Normed.Module.Ball.Homeomorph
+TauCeti.Geometry.Manifold.Boundary.BallExterior
+TauCeti.Geometry.Manifold.Boundary.BicollarSide
+TauCeti.Geometry.Manifold.Boundary.BoundedBallExterior
+TauCeti.Geometry.Manifold.Instances.OpenBall.Diffeomorph
+TauCeti.Geometry.Manifold.SmoothEmbedding.LocalDiffeomorph

@@ -1,0 +1,73 @@
+2026-12-30T02:23:21Z
+exact-head audit start: 27696892 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+fatal: path 'TauCeti/Geometry/Manifold/LocalDiffeomorph/Ball.lean' does not exist in '3b8e3a1a5e2eba91c26ce3194549ead045dc29af'
+fatal: path 'TauCeti/Geometry/Manifold/LocalDiffeomorph/Ball.lean' does not exist in '94ef67eda34c23721c97b46e1e01e23f9c8a1119'
+PASS exact clean head, six-file +970/-10 scope, diff hash, deletion and guards
+PASS candidate review inventory reproduced
+PASS independently recomputed 74 changed/direct-importer targets
+PASS long lines and exact 68-declaration/max-38 inventory
+2026-12-30T02:23:31Z
+warning-fatal 74-target build: 27696872 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS warning-fatal 74-target build
+2026-12-30T02:23:36Z
+independent warning-fatal source replay Homeomorph: 27696868 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T02:23:38Z
+independent warning-fatal source replay BallExterior: 27696864 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T02:23:39Z
+independent warning-fatal source replay BicollarSide: 27696864 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T02:23:41Z
+independent warning-fatal source replay BoundedBallExterior: 27696860 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T02:23:44Z
+independent warning-fatal source replay Diffeomorph: 27696860 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T02:23:46Z
+independent warning-fatal source replay LocalDiffeomorph: 27696856 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS all six independent exact-byte source replays
+2026-12-30T02:23:47Z
+ordinary RadiusBallConsumer: 27696856 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T02:23:48Z
+ordinary BoundedConsumer: 27696856 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T02:23:51Z
+ordinary SideBoundaryConsumer: 27696856 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS all three external consumers
+2026-12-30T02:23:52Z
+public signatures and axiom reports: 27696856 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS 57 public reports; standard axioms only
+2026-12-30T02:24:43Z
+official native LocalAxioms: 27696796 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T02:24:43Z
+scoped module-system: 27696792 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS artifacts, official native axioms and scoped module-system
+2026-12-30T02:24:45Z
+exact-base scoped lint: 27696780 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  219G   27G  90% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact-base scoped lint
+BALL EXTERIOR R5 EXACT-HEAD COORDINATOR AUDIT PASS
