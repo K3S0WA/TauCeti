@@ -38,6 +38,9 @@ to have characteristic zero: the nonvanishing of `D` follows from the invertibil
 
 * `TauCeti.sMatrix_mul_sMatrix_apply`, `TauCeti.sMatrix_mul_mulVec_simpleDim`: the pre-modular
   identities above;
+* `TauCeti.sMatrix_mulVec_simpleDim_eq_single`,
+  `TauCeti.sMatrix_sq_of_sMatrix_mulVec_simpleDim`: if `S *ᵥ d` is supported on the unit class, then
+  it is `D` times the unit basis vector, and `S ^ 2 = D • E`;
 * `IsUnit.sMatrix_mulVec_simpleDim`: for modular `C`, `S *ᵥ d` is `D` times the unit basis vector;
 * `IsUnit.sMatrix_sq`: the square identity `S ^ 2 = D • E`;
 * `IsUnit.globalDim_ne_zero_of_sMatrix`, `IsUnit.inv_sMatrix`, `IsUnit.sMatrix_pow_four`:
@@ -88,6 +91,15 @@ theorem sMatrix_mulVec_simpleDim_classOf_unit :
     (sMatrix k C *ᵥ simpleDim k C) (SimpleClasses.classOf (𝟙_ C)) = ∑ i, simpleDim k C i ^ 2 := by
   simp [Matrix.mulVec, dotProduct, sq]
 
+/-- If `S *ᵥ d` is `c` times the basis vector of the unit class, then `S ^ 2 = c • E`, where `E` is
+the duality matrix. -/
+theorem sMatrix_sq_of_sMatrix_mulVec_simpleDim [DecidableEq (SimpleClasses C)] {c : k}
+    (h : sMatrix k C *ᵥ simpleDim k C = Pi.single (SimpleClasses.classOf (𝟙_ C)) c) :
+    sMatrix k C ^ 2 = c • dualMatrix k C := by
+  ext j a
+  rw [sq, sMatrix_mul_sMatrix_apply, h, dualMatrix_eq_submatrix_one]
+  simp [Pi.single_apply, Matrix.one_apply, mul_comm]
+
 variable [SphericalCategory C]
 
 /-- In a braided spherical fusion category, `S_jb * (S *ᵥ d)_b = d_j * d_b * (S *ᵥ d)_b`: if the
@@ -115,6 +127,19 @@ theorem sMatrix_mul_mulVec_simpleDim (j b : SimpleClasses C) :
         refine Finset.sum_congr rfl fun c _ ↦ ?_
         ring
 
+omit [IsFiniteSemisimpleCategory C] in
+/-- If the coordinates of `S *ᵥ d` other than that of the unit class vanish, then `S *ᵥ d` is the
+global dimension times the basis vector of the unit class. -/
+theorem sMatrix_mulVec_simpleDim_eq_single [DecidableEq (SimpleClasses C)]
+    (h : ∀ b, b ≠ SimpleClasses.classOf (𝟙_ C) → (sMatrix k C *ᵥ simpleDim k C) b = 0) :
+    sMatrix k C *ᵥ simpleDim k C = Pi.single (SimpleClasses.classOf (𝟙_ C))
+      (endAlgEquivOfSimple k (𝟙_ C) (End.of (globalDim C))) := by
+  ext b
+  by_cases hb : b = SimpleClasses.classOf (𝟙_ C)
+  · rw [hb, Pi.single_eq_same, sMatrix_mulVec_simpleDim_classOf_unit,
+      endAlgEquivOfSimple_globalDim_eq_sum_simpleDim_sq]
+  · rw [Pi.single_eq_of_ne hb, h b hb]
+
 end Premodular
 
 section Modular
@@ -126,11 +151,7 @@ the unit class: `∑ i, S_bi * d_i = 0` for every simple class `b` other than th
 theorem _root_.IsUnit.sMatrix_mulVec_simpleDim (hS : IsUnit (sMatrix k C)) :
     sMatrix k C *ᵥ simpleDim k C = Pi.single (SimpleClasses.classOf (𝟙_ C))
       (endAlgEquivOfSimple k (𝟙_ C) (End.of (globalDim C))) := by
-  rw [endAlgEquivOfSimple_globalDim_eq_sum_simpleDim_sq]
-  ext b
-  by_cases hb : b = SimpleClasses.classOf (𝟙_ C)
-  · rw [hb, Pi.single_eq_same, sMatrix_mulVec_simpleDim_classOf_unit]
-  rw [Pi.single_eq_of_ne hb]
+  refine sMatrix_mulVec_simpleDim_eq_single fun b hb ↦ ?_
   by_contra h
   -- Otherwise the row of `S` at `b` would be `d_b` times the unit row, contradicting invertibility.
   refine hb ((Matrix.linearIndependent_rows_of_isUnit hS).eq_of_smul_apply_eq_smul_apply 1
@@ -145,10 +166,8 @@ spherical fusion category with invertible S-matrix, `S ^ 2 = D • E`, where `D`
 dimension and `E` is the duality matrix. -/
 theorem _root_.IsUnit.sMatrix_sq (hS : IsUnit (sMatrix k C)) :
     sMatrix k C ^ 2 =
-      endAlgEquivOfSimple k (𝟙_ C) (End.of (globalDim C)) • dualMatrix k C := by
-  ext j a
-  rw [sq, sMatrix_mul_sMatrix_apply, hS.sMatrix_mulVec_simpleDim, dualMatrix_eq_submatrix_one]
-  simp [Pi.single_apply, Matrix.one_apply, mul_comm]
+      endAlgEquivOfSimple k (𝟙_ C) (End.of (globalDim C)) • dualMatrix k C :=
+  sMatrix_sq_of_sMatrix_mulVec_simpleDim hS.sMatrix_mulVec_simpleDim
 
 /-- In a braided spherical fusion category with invertible S-matrix, the global dimension is
 nonzero. -/

@@ -78,6 +78,8 @@ is derived from this scalar-endomorphism condition by `TauCeti.normGlobalDim_con
   pairing of `Xᘁ` and `X` transported along it (`TauCeti.normalizedExactPairing_evaluation` and
   `TauCeti.normalizedExactPairing_coevaluation`), whose two closed loops are `𝟙 (𝟙_ C)` and the
   squared norm of `X`;
+* `TauCeti.normalizedExactPairing_evaluation_eq_smul`: its evaluation in a pivotal category is
+  the pivotal evaluation times the left dimension;
 * `TauCeti.normGlobalDim`: the global dimension as a sum of squared norms, independent of the
   isomorphisms by `TauCeti.normGlobalDim_congr_of_surjective` and equal to the pivotal global
   dimension by `TauCeti.normGlobalDim_eq_globalDim_of_surjective` under the scalar-endomorphism
@@ -412,6 +414,29 @@ theorem coevaluation_comp_normalizedExactPairing_evaluation (X : C) [Simple X]
   rw [normalizedExactPairing_evaluation, squaredNorm_def,
     doubleDualTrace_rightAdjointMate_normalizedDoubleDualIso_inv, Category.comp_id,
     doubleDualTrace_def]
+
+/-- In a pivotal category, the evaluation of `TauCeti.normalizedExactPairing k X` is the left
+dimension of `X` times the evaluation of `TauCeti.pivotalExactPairing X`. -/
+theorem normalizedExactPairing_evaluation_eq_smul [PivotalCategory C] (X : C) [Simple X]
+    [FiniteDimensional k (X ⟶ X)] :
+    @ExactPairing.evaluation C _ _ Xᘁ X (normalizedExactPairing k X) =
+      endAlgEquivOfSimple k (𝟙_ C) (End.of (leftDim X)) •
+        @ExactPairing.evaluation C _ _ Xᘁ X (pivotalExactPairing X) := by
+  -- The normalized isomorphism is `s` times the pivotal one, and its normalization gives `s`.
+  obtain ⟨s, hs⟩ := endomorphism_simple_eq_smul_id k
+    ((normalizedDoubleDualIso k X).hom ≫ (pivotalIsoApp X).inv)
+  have hhom : (normalizedDoubleDualIso k X).hom = s • (pivotalIsoApp X).hom := by
+    rw [← Category.id_comp (pivotalIsoApp X).hom, ← Linear.smul_comp, hs, Category.assoc,
+      Iso.inv_hom_id, Category.comp_id]
+  have hinv : (pivotalIsoApp X).inv = s • (normalizedDoubleDualIso k X).inv := by
+    rw [← Category.comp_id (normalizedDoubleDualIso k X).inv, ← Linear.comp_smul, hs,
+      Iso.inv_hom_id_assoc]
+  have hdim : endAlgEquivOfSimple k (𝟙_ C) (End.of (leftDim X)) = s := by
+    rw [endAlgEquivOfSimple_apply_eq_iff, ← doubleDualTrace_rightAdjointMate_pivotalIsoApp_inv,
+      hinv, rightAdjointMate_smul, doubleDualTrace_smul,
+      doubleDualTrace_rightAdjointMate_normalizedDoubleDualIso_inv]
+  rw [hdim, normalizedExactPairing_evaluation, hhom, pivotalExactPairing_evaluation,
+    MonoidalLinear.smul_whiskerRight, Linear.smul_comp]
 
 end Normalized
 
