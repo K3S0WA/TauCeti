@@ -10313,3 +10313,8 @@ consumers, focused checks and iterative whole-branch review. Repeating the initi
 discarding the partial work is forbidden. MC §6.2.5 remains waiting; the note-25 ball repair
 continues beside this run. No full build, full verifier, push, PR, external CI or publication was
 performed, and no part of §6.2.4 is accepted yet.
+
+Continuation backup refresh `checks/mc-6.2.4/backup-refresh.log` passed with SHA-256
+`98471b6450edaa4c54cedf36e738f45e2112c72acf56e9812de4ec7837061c19`; programme
+`1a0cb2e44797dac0908438243ef29b4e1a9aa9b4` is included. The pointwise-Kan and ball-exterior
+branches remain explicitly deferred until acceptance.
