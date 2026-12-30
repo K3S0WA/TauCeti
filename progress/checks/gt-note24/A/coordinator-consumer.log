@@ -1,0 +1,14 @@
+@Diffeomorph.exists_homotopy_ofSmoothFamily : ∀ {E : Type u_1} {H : Type u_2} {E' : Type u_3} {H' : Type u_4}
+  {M : Type u_5} {P : Type u_6} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : NormedAddCommGroup E'] [inst_4 : NormedSpace ℝ E'] [FiniteDimensional ℝ E'] [inst_6 : TopologicalSpace H]
+  [inst_7 : TopologicalSpace H'] {I : ModelWithCorners ℝ E H} [I.Boundaryless] {I' : ModelWithCorners ℝ E' H'}
+  [I'.Boundaryless] [inst_10 : TopologicalSpace M] [inst_11 : ChartedSpace H M] [inst_12 : IsManifold I ∞ M] [T2Space M]
+  [inst_14 : CompactSpace M] [inst_15 : TopologicalSpace P] [inst_16 : ChartedSpace H' P] [inst_17 : IsManifold I' ∞ P]
+  [T2Space P] [CompactSpace P] (f : C(P, M ≃ₘ⟮I, I⟯ M)),
+  ∃ g, ∃ (hg : ContMDiff (I'.prod I) I ∞ fun z => (g z.1) z.2), f.Homotopic (Diffeomorph.ofSmoothFamily g hg)
+'Diffeomorph.exists_homotopy_ofSmoothFamily' depends on axioms: [propext, dist_nonneg'✝, Classical.choice, Quot.sound]
+'_private._stdin.0.consumer_circle' depends on axioms: [propext,
+ dist_nonneg'✝,
+ Classical.choice,
+ Quot.sound,
+ ContinuousLinearMap.uniformity_eq_seminorm✝]

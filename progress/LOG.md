@@ -10656,3 +10656,23 @@ three axioms. The 6,328-job build, exact-base scoped lint (20 declarations/13 li
 ownership/axioms (20 declarations/zero violations across 5,147 dependencies), module-system check,
 spans (maximum 11) and line checks pass. Evidence is in `checks/gt-note24/B/`. The GT3.2.14 member
 continues; no full-library build, full verifier, push, PR, issue, comment or external CI was used.
+
+
+## GT3.2.14 boundaryless helper accepted; unrestricted row open — 2026-12-30T16:04:00Z
+
+Accepted `d2866371464333ec57567c4a914642a8e70a0077` on `gt/smooth-families` strictly as the
+largest genuine sorry-free helper, not as unrestricted GT3.2.14. `smya92o16` ended with two
+accepted solutions. For compact boundaryless `P` and `M`, the 592-line module constructs a genuine
+diffeomorphism-valued `ContinuousMap.Homotopy` to `Diffeomorph.ofSmoothFamily`, with every slice a
+diffeomorphism and the final family jointly `C^∞`; empty `M` is included.
+
+The 11,684-job build, exact-source and circle-consumer replays, exact-base scoped lint
+(54 declarations/13 linters), native 56/0 and module-system checks pass. The extra generated names
+in the principal axiom report were directly inspected in the environment and are private upstream
+theorems (`axiom=false, theorem=true`), not new axioms. Spans are at most 45 and lines at most 100.
+
+Unrestricted GT3.2.14 remains open: the present open-range and strong-density APIs both require
+boundaryless models, and `x ↦ x − εx²` on `[0,1]` demonstrates the open-range obstruction. No
+collar/gluing workaround or weakened full-target statement was introduced. Evidence is in
+`checks/gt-note24/A/`; no full-library build, full verifier, push, PR, issue, comment or external
+CI was used.
