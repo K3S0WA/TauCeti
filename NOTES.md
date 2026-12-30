@@ -2,6 +2,36 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-30 (thirty-first note): GT3.2.03 to 3.2.06 are read and right; one branch pr/sub-smooth-families for submission
+
+The four statements of 47b20af976 agree with the roadmap. The order stays: GT3.1.06 to 3.1.11, then GT3.1.28, 3.1.38, 3.2.13. The branch below and
+`pr/sub-embedding-space` (thirtieth note, C) come next, one member each; they may run beside the last bundle if the disk allows it. Still DO NOT
+START: GT3.2.14, GT3.3.02 and later rows of §3.3, everything under TauCetiRoadmap#285.
+
+New branch pr/sub-smooth-families, from 47b20af976 on newest upstream main:
+
+1. Reuse. `continuous_adjoint` and the private `forgetCompactOpen` go: main has the scoped instance `Diffeomorph.continuousEval_weakWhitney`
+   (Geometry/Diffeomorphism/Evaluation.lean), so joint continuity of the adjoint is `fun_prop`, as in `isotopyOfPath` there. Correct the module docstring.
+2. One type of families, not two. Delete `ContinuousSmoothFamily` with its `adjoint` (nothing uses it), `ofSmoothFamilyMap` and
+   `ofContinuousSmoothFamily`; the target of `ofSmoothFamilyEquiv` is the subtype of `C(P, M ≃ₘ^n⟮I, J⟯ N)` of maps with `C^n` adjoint, written out.
+3. Interface. `SmoothFamily.adjoint` is not exposed and has no `adjoint_apply`; `ofSmoothFamilyEquiv` has no simp lemmas for its two directions;
+   the two topologies have no lemma that says what they are (`isInducing_…`, or `continuous_…_iff`). Add these and an `ext` for `SmoothFamily`.
+4. Place. The general part and the circle are two subjects: Geometry/Diffeomorphism/SmoothFamily/Basic.lean (no import of KnotTheory or of the
+   circle) and SmoothFamily/Circle.lean (the two counterexamples).
+5. Private in Circle.lean: `oscillatingPhase` with its lemmas, `oscillatingRotationFamily`, `circleIdentitySmoothFamily`, `CircleSmoothFamily`,
+   `tendsto_ofSmoothFamily_oscillating`, `hasDerivAt_oscillatingRotationFamily_zero`. Public: the rotation family, the family `exp (i|t|) z` and
+   that it is not in the range, the strict inequality, and that the inverse comparison is not continuous.
+6. `continuous_fderiv_zero_one` mentions nothing of this file. State it for `f ↦ fderiv ℝ f x v` at any point and vector of a normed space, in the
+   folder of the weak Whitney topology; look first at the open TauCeti#74037 (`continuous_openFDeriv`) and do not copy from it.
+7. Closing and reopening `namespace TauCeti` three times is a leftover; one block. Each `rfl` and `change` needs a lemma or a comment
+   (`tools/review.py` lists thirteen lines); `change …; rfl` at the end of `continuous_ofSmoothFamily` can go once `adjoint_apply` is there.
+8. Q3 is not done: "needed to state it" is no answer. For `CompactSpace M`, `LocallyCompactSpace E` and `LocallyCompactSpace E'` say what the
+   statement without them would be, and give a counterexample or `declined`. The strict inequality is for the circle only; the module docstring
+   says why it cannot hold for all compact manifolds (in dimension zero both topologies agree), after you have checked it.
+9. Build the changed modules and direct importers only; short report by REVIEW-RULES.md, point 31.
+
+The shared backup bundle: a member's script replaced it by one with five refs. Only the coordinator writes the shared bundle; members write their own file.
+
 ## 2026-12-30 (thirtieth note): the well-order repair is pushed; which geometry rows to do; one small branch for the space of embeddings
 
 ### A. TauCeti#74748
