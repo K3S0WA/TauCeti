@@ -6,6 +6,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.MorphismProperty.IsInvertedBy
+public import Mathlib.CategoryTheory.Limits.Final
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.CategoryTheory.Limits.Opposites
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
@@ -17,6 +18,8 @@ Stability under colimits of a fixed shape is preserved by intersections and by
 inverse image along a functor preserving those colimits. Intersections also preserve
 stability under filtered colimits and under coproducts. These rules allow closure
 properties of quasi-isomorphisms to be deduced from those of isomorphisms.
+
+Stability under (co)limits is also inherited along final and initial functors, respectively.
 
 For a property stable under coproducts, `sigmaMap_mem` gives closure under coproduct maps
 and `IsInvertedBy.isIso_map_sigmaMap` shows that any functor inverting the property also
@@ -102,5 +105,27 @@ instance IsStableUnderColimitsOfShape.inverseImage (P : MorphismProperty D) (H :
       (isColimitOfPreserves H hs) (isColimitOfPreserves H ht)
       (Functor.whiskerRight f H) hf (H.map φ)
       (fun j ↦ by simpa using congrArg H.map (hφ j))
+
+/-- Stability under colimits is inherited along a final functor. -/
+lemma IsStableUnderColimitsOfShape.of_final {C J J' : Type*} [Category* C]
+    [Category* J] [Category* J'] (P : MorphismProperty C) (I : J ⥤ J') [I.Final]
+    [P.IsStableUnderColimitsOfShape J] : P.IsStableUnderColimitsOfShape J' where
+  condition X₁ X₂ c₁ c₂ h₁ h₂ f hf φ hφ :=
+    IsStableUnderColimitsOfShape.condition (W := P)
+      (I ⋙ X₁) (I ⋙ X₂) (c₁.whisker I) (c₂.whisker I)
+      ((Functor.Final.isColimitWhiskerEquiv I c₁).symm h₁)
+      ((Functor.Final.isColimitWhiskerEquiv I c₂).symm h₂)
+      (Functor.whiskerLeft I f) (fun j ↦ hf (I.obj j)) φ (fun j ↦ hφ (I.obj j))
+
+/-- Stability under limits is inherited along an initial functor. -/
+lemma IsStableUnderLimitsOfShape.of_initial {C J J' : Type*} [Category* C]
+    [Category* J] [Category* J'] (P : MorphismProperty C) (I : J ⥤ J') [I.Initial]
+    [P.IsStableUnderLimitsOfShape J] : P.IsStableUnderLimitsOfShape J' where
+  condition X₁ X₂ c₁ c₂ h₁ h₂ f hf φ hφ :=
+    IsStableUnderLimitsOfShape.condition (W := P)
+      (I ⋙ X₁) (I ⋙ X₂) (c₁.whisker I) (c₂.whisker I)
+      ((Functor.Initial.isLimitWhiskerEquiv I c₁).symm h₁)
+      ((Functor.Initial.isLimitWhiskerEquiv I c₂).symm h₂)
+      (Functor.whiskerLeft I f) (fun j ↦ hf (I.obj j)) φ (fun j ↦ hφ (I.obj j))
 
 end CategoryTheory.MorphismProperty
