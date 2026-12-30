@@ -64,7 +64,8 @@ MC §6.2.5 is accepted at `4c65f6b562f` and MC §6.2.6 at `7a2d5384fa`. The thre
 review repairs run **one member at a time**: TauCeti#70404 `pr/sub-morse-triad-r5` accepted at
 `e72fecff80c`, TauCeti#70406 `pr/sub-ball-exterior-boundary-sum-r6` accepted at `0a42e562c6f`,
 then TauCeti#74748 `pr/sub-well-order-wfs-r3` accepted at `d809336bac9a`; `smy9zrot1` ended solved.
-The GeometricTopology bundles follow. Do not prepare branches for AL §1.2.3–§1.2.5, whose equifiers are
+The GeometricTopology rows GT3.2.14 and GT3.3.01 are active as `smya92o16` on current upstream
+`2e8097d2d1`. Do not prepare branches for AL §1.2.3–§1.2.5, whose equifiers are
 being submitted in a new form by Claude. GT3.2.14, all §3.3 rows and TauCetiRoadmap#285 stay off
 limits, including within repairs. Changed modules and actual direct importers only.
 

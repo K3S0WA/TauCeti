@@ -10618,3 +10618,24 @@ contains 15 refs and 34 prerequisites, size 10,650,581 bytes and SHA-256
 `6134ed1f52bfbc1001f0265d9be49e07980a45e5f0f4f0450af708165a637b8c`; it also contains the
 acceptance/self-review commit `0561afd3d3c7`. No full-library build, full verifier, external CI,
 push, PR, issue, comment or publication was performed. The note-24 GT bundles follow.
+
+
+## Note-24 geometry launched — 2026-12-30T14:47:00Z
+
+Accepted well-order r3 is complete. Started Ultramath `smya92o16` with two Kimi members at maximum
+reasoning, **800 model calls / 720 minutes**, on two independent current-main branches at
+`2e8097d2d16d530eb1a2fa9bb49bb23b7007f055`:
+
+1. `gt/smooth-families` in `verify-gt-smooth-families`: **GT3.2.14**, every continuous family of
+   diffeomorphisms is homotopic to `Diffeomorph.ofSmoothFamily` of a jointly smooth family, with
+   every intermediate slice a diffeomorphism and no endpoint-fixed substitute.
+2. `gt/embedding-space-topology` in `verify-gt-embedding-space`: **GT3.3.01**, the induced weak
+   `$C^\infty$` topology on the existing `TauCeti.SmoothEmbedding`, its public API and a genuine
+   open-inclusion witness, with no duplicate embedding type or compact-open replacement.
+
+These targets are named here before launch so their cooperative claim coverage can be added. Public
+read-only checks found no exact open PR or Intention for either row; #73524 and #74573 are unrelated.
+No GT3.3.02 topology, later restriction-fibration row, collar/gluing work, Roadmap#285 activity, AL
+§1.2.3–§1.2.5 branch, r3 edit, full-library build, full verifier, push, PR, issue, comment or
+external CI action was started. Both branches share the matching current-pin package cache; disk is
+at least 25 GB free before their builds.

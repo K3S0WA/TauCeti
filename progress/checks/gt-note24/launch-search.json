@@ -1,0 +1,18 @@
+{
+  "upstream_main": "2e8097d2d16d530eb1a2fa9bb49bb23b7007f055",
+  "upstream_checked_at": "2026-12-30T14:42:06Z",
+  "lean": "leanprover/lean4:v4.38.0-rc2",
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "open_pr_ofSmoothFamily": {"total_count": 0, "incomplete_results": false},
+  "open_pr_smoothEmbedding_topology": {
+    "total_count": 2,
+    "incomplete_results": false,
+    "items": [
+      {"number": 73524, "title": "Split complex tangent and normal bundles", "disposition": "unrelated roadmap and construction"},
+      {"number": 74573, "title": "feat: pair-groupoid actions without a base point, over components, and the Möbius band", "disposition": "unrelated roadmap and construction"}
+    ]
+  },
+  "roadmap_issue_GT3.2.14": {"total_count": 0, "incomplete_results": false},
+  "roadmap_issue_GT3.3.01": {"total_count": 0, "incomplete_results": false},
+  "target_dependency_changes_since_454fb9bf9e": []
+}

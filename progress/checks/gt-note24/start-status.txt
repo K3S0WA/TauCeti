@@ -1,0 +1,6 @@
+swarm=smya92o16 (two Kimi members, max reasoning, 800 calls, 720 minutes)
+upstream=2e8097d2d16d530eb1a2fa9bb49bb23b7007f055
+lean=leanprover/lean4:v4.38.0-rc2
+mathlib=3b556f815b813d7d43e156c4ffc2c07abb413ce0
+direction_A=GT3.2.14 continuous families homotopic to jointly smooth families, verify-gt-smooth-families/gt/smooth-families
+direction_B=GT3.3.01 induced weak-C-infinity topology on existing SmoothEmbedding, verify-gt-embedding-space/gt/embedding-space-topology
