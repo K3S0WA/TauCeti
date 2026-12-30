@@ -26,8 +26,9 @@ function `v`. It is continuous, and in every preferred trivialization its coordi
 bundle these sections are parallel for every induced connection
 (`TauCeti.AssociatedBundle.covariantDerivative_fixedPointSection`).
 
-A continuous global section `s` of the principal bundle trivializes every associated bundle:
-`(b, v) ↦ [s b, v]` is a homeomorphism `B × F ≃ₜ P ×_G F`
+A section `σ` of the principal bundle continuous on an open set `U` trivializes every associated
+bundle over `U` (`TauCeti.AssociatedBundle.trivializationOfSection`): the inverse trivialization is
+`(b, v) ↦ [σ b, v]`. For a continuous global section `s` this is a homeomorphism `B × F ≃ₜ P ×_G F`
 (`TauCeti.AssociatedBundle.prodHomeomorphOfSection`).
 
 ## References
@@ -281,40 +282,86 @@ theorem continuousSectionEquiv_symm_apply
     (continuousSectionEquiv.symm u).val b = mk G p (u.val ⟨b, p⟩) :=
   sectionEquiv_symm_apply ⟨u.val, u.property⟩ p
 
-/-! ### Global sections of the principal bundle -/
+/-! ### Trivializations from sections of the principal bundle -/
 
-/-- **A global section of the principal bundle trivializes its associated bundles.** For a
-continuous section `s` of `P`, the map `(b, v) ↦ [s b, v]` is a homeomorphism from `B × F` onto
-the total space of the associated bundle. -/
-noncomputable def prodHomeomorphOfSection (s : ∀ b, P b)
-    (hs : Continuous fun b ↦ TotalSpace.mk' G b (s b)) :
-    B × F ≃ₜ TotalSpace F (AssociatedBundle G P F) where
-  toFun x := ⟨x.1, mk G (s x.1) x.2⟩
-  invFun y := (y.proj, (Equiv.ofBijective _ (mk_bijective (F := F) (s y.proj))).symm y.snd)
-  left_inv x := Prod.ext rfl (Equiv.ofBijective_symm_apply_apply _ _ x.2)
-  right_inv y := congrArg (TotalSpace.mk y.proj) (Equiv.ofBijective_apply_symm_apply _ _ y.snd)
-  continuous_toFun := (hs.comp continuous_fst).totalSpaceMk_associatedBundleMk continuous_snd
-  continuous_invFun := by
+section TrivializationOfSection
+
+variable (σ : ∀ b, P b) {U : Set B} (hU : IsOpen U)
+  (hσ : ContinuousOn (fun b ↦ TotalSpace.mk' G b (σ b)) U)
+
+variable (F) in
+/-- **A local section of the principal bundle trivializes its associated bundles.** For a section
+`σ` of `P` continuous on an open set `U`, the trivialization of the associated bundle over `U`
+whose inverse sends `(b, v)` to `[σ b, v]`. -/
+noncomputable def trivializationOfSection : Trivialization F (π F (AssociatedBundle G P F)) where
+  toFun y := (y.proj, (Equiv.ofBijective _ (mk_bijective (F := F) (σ y.proj))).symm y.snd)
+  invFun x := ⟨x.1, mk G (σ x.1) x.2⟩
+  source := π F (AssociatedBundle G P F) ⁻¹' U
+  target := U ×ˢ univ
+  map_source' _ hy := ⟨hy, mem_univ _⟩
+  map_target' _ hx := hx.1
+  left_inv' y _ := congrArg (TotalSpace.mk y.proj) (Equiv.ofBijective_apply_symm_apply _ _ y.snd)
+  right_inv' x _ := Prod.ext rfl (Equiv.ofBijective_symm_apply_apply _ _ x.2)
+  open_source := hU.preimage (FiberBundle.continuous_proj F (AssociatedBundle G P F))
+  open_target := hU.prod isOpen_univ
+  continuousOn_toFun := by
     have hπ := FiberBundle.continuous_proj F (AssociatedBundle G P F)
-    refine hπ.prodMk (continuous_iff_continuousAt.2 fun y₀ ↦ ?_)
+    refine hπ.continuousOn.prodMk fun y₀ hy₀ ↦ ContinuousAt.continuousWithinAt ?_
     set e := trivializationAt G P y₀.proj
     set eA := trivializationAt F (AssociatedBundle G P F) y₀.proj
     have hb₀ := mem_baseSet_trivializationAt G P y₀.proj
-    -- Near `y₀`, the representative of `y` in the frame `s y.proj` is `g⁻¹ • (eA y).2`, where
-    -- `g` is the coordinate of `s y.proj` in the chart `e`.
+    -- Near `y₀`, the representative of `y` in the frame `σ y.proj` is `g⁻¹ • (eA y).2`, where
+    -- `g` is the coordinate of `σ y.proj` in the chart `e`.
     have hg : ContinuousAt (fun y : TotalSpace F (AssociatedBundle G P F) ↦
-        (e ⟨y.proj, s y.proj⟩).2) y₀ :=
-      continuous_snd.continuousAt.comp
-        ((e.continuousAt (e.mem_source.2 hb₀)).comp (hs.comp hπ).continuousAt)
+        (e ⟨y.proj, σ y.proj⟩).2) y₀ :=
+      continuous_snd.continuousAt.comp ((e.continuousAt (e.mem_source.2 hb₀)).comp
+        ((hσ.continuousAt (hU.mem_nhds hy₀)).comp hπ.continuousAt))
     have hA : ContinuousAt (fun y ↦ (eA y).2) y₀ :=
       continuous_snd.continuousAt.comp
         (eA.continuousAt (eA.mem_source.2 (by simpa [eA] using hb₀)))
     refine (hg.inv.smul hA).congr_of_eventuallyEq ?_
     filter_upwards [hπ.continuousAt (e.open_baseSet.mem_nhds hb₀)] with y hy
     obtain ⟨b, w⟩ := y
-    obtain ⟨v, rfl⟩ := (mk_bijective (F := F) (s b)).2 w
+    obtain ⟨v, rfl⟩ := (mk_bijective (F := F) (σ b)).2 w
     simp only [Pi.smul_apply', Pi.inv_apply, Equiv.ofBijective_symm_apply_apply]
     rw [trivializationAt_mk_snd hy, inv_smul_smul]
+  continuousOn_invFun := ContinuousOn.totalSpaceMk_associatedBundleMk (f := Prod.fst)
+    (p := fun x ↦ σ x.1) (hσ.comp continuousOn_fst fun _ hx ↦ hx.1) continuousOn_snd
+  baseSet := U
+  open_baseSet := hU
+  source_eq := rfl
+  target_eq := rfl
+  proj_toFun _ _ := rfl
+
+/-- The trivialization determined by a section continuous on `U` has base set `U`. -/
+@[simp]
+theorem baseSet_trivializationOfSection : (trivializationOfSection F σ hU hσ).baseSet = U :=
+  (rfl)
+
+/-- The trivialization determined by a local section `σ` sends `[σ b, v]` to `(b, v)`. -/
+@[simp]
+theorem trivializationOfSection_mk (b : B) (v : F) :
+    trivializationOfSection F σ hU hσ ⟨b, mk G (σ b) v⟩ = (b, v) :=
+  Prod.ext rfl (Equiv.ofBijective_symm_apply_apply _ _ v)
+
+/-- The inverse of the trivialization determined by a local section `σ` sends `(b, v)` to
+`[σ b, v]`. -/
+@[simp]
+theorem trivializationOfSection_symm_apply (x : B × F) :
+    (trivializationOfSection F σ hU hσ).toOpenPartialHomeomorph.symm x =
+      ⟨x.1, mk G (σ x.1) x.2⟩ :=
+  (rfl)
+
+end TrivializationOfSection
+
+/-- **A global section of the principal bundle trivializes its associated bundles.** For a
+continuous section `s` of `P`, the map `(b, v) ↦ [s b, v]` is a homeomorphism from `B × F` onto
+the total space of the associated bundle. -/
+noncomputable def prodHomeomorphOfSection (s : ∀ b, P b)
+    (hs : Continuous fun b ↦ TotalSpace.mk' G b (s b)) :
+    B × F ≃ₜ TotalSpace F (AssociatedBundle G P F) :=
+  ((trivializationOfSection F s isOpen_univ hs.continuousOn).toOpenPartialHomeomorph
+    |>.toHomeomorphOfSourceEqUnivTargetEqUniv rfl univ_prod_univ).symm
 
 /-- The trivialization by a global section sends `(b, v)` to `[s b, v]`. -/
 @[simp]

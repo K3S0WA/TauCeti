@@ -37,10 +37,12 @@ with it lifts paths
 over the path component of `b` is joined to the fibre over `b`
 (`TauCeti.HasHomotopyLiftingProperty.exists_joined_of_joined`). Over a base contracted onto a
 point, it has a section through the path component of every point of the fibre over that point
-(`TauCeti.HasHomotopyLiftingProperty.exists_section`). By uniqueness of lifts, a covering
-map also lifts a free homotopy of loops to a free homotopy of loops starting at any loop lifting the
-first loop (`IsCoveringMap.exists_lift_freeHomotopy`). A local inverse chart through a point
-of a lifted path recovers the lift near that parameter.
+(`TauCeti.HasHomotopyLiftingProperty.exists_section`), and over a cylinder `A × I` each of its
+sections over `A × {0}` extends
+(`TauCeti.HasHomotopyLiftingProperty.exists_section_prod_unitInterval`). By uniqueness of lifts, a
+covering map also lifts a free homotopy of loops to a free homotopy of loops starting at any loop
+lifting the first loop (`IsCoveringMap.exists_lift_freeHomotopy`). A local inverse chart through a
+point of a lifted path recovers the lift near that parameter.
 
 Serre fibrations, the maps with the homotopy lifting property with respect to every disk, are in
 `TauCeti.Topology.Homotopy.SerreFibration.Basic`.
@@ -130,6 +132,14 @@ theorem HasHomotopyLiftingProperty.exists_section (h : HasHomotopyLiftingPropert
   refine ⟨⟨fun x ↦ G (1, x), by fun_prop⟩, funext fun x ↦ (hpG 1 x).trans (H.apply_one x),
     ⟨⟨fun t ↦ G (t, b), by fun_prop⟩, hG₀ b, rfl⟩, fun t ↦ ?_⟩
   exact (hpG t b).trans (hb t)
+
+/-- **Sections over a cylinder.** If `p : E → A × I` has the homotopy lifting property with respect
+to `A`, then every section of `p` over `A × {0}` extends to a section of `p`. -/
+theorem HasHomotopyLiftingProperty.exists_section_prod_unitInterval {p : E → A × I}
+    (h : HasHomotopyLiftingProperty p A) (s : C(A, E)) (hs : ∀ a, p (s a) = (a, 0)) :
+    ∃ S : C(A × I, E), p ∘ S = id ∧ ∀ a, S (a, 0) = s a := by
+  obtain ⟨S, hS, hS₀⟩ := h s .prodSwap fun a ↦ (hs a).symm
+  exact ⟨S.comp .prodSwap, funext fun x ↦ congrFun hS x.swap, hS₀⟩
 
 /-- A map with the homotopy lifting property with respect to a nonempty space, from a nonempty
 space onto a path-connected space, is surjective. -/

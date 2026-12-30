@@ -189,6 +189,15 @@ theorem _root_.Continuous.totalSpaceMk_fiberProdMk {Z : Type*} [TopologicalSpace
     Continuous fun z ↦ TotalSpace.mk' (G × H) (E := FiberProd P Q) (f z) (mk (p z) (q z)) :=
   continuous_iff.2 ⟨hp, hq⟩
 
+/-- Two families of points of `P` and `Q` over the same varying base point, both continuous at `z₀`,
+form a family of points of the fibre product continuous at `z₀`. -/
+theorem _root_.ContinuousAt.totalSpaceMk_fiberProdMk {Z : Type*} [TopologicalSpace Z] {f : Z → B}
+    {p : ∀ z, P (f z)} {q : ∀ z, Q (f z)} {z₀ : Z}
+    (hp : ContinuousAt (fun z ↦ TotalSpace.mk' G (f z) (p z)) z₀)
+    (hq : ContinuousAt (fun z ↦ TotalSpace.mk' H (f z) (q z)) z₀) :
+    ContinuousAt (fun z ↦ TotalSpace.mk' (G × H) (E := FiberProd P Q) (f z) (mk (p z) (q z))) z₀ :=
+  isInducing_diag.continuousAt_iff.2 (hp.prodMk hq)
+
 end Topology
 
 section Action
