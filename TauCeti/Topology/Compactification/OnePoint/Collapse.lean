@@ -15,7 +15,9 @@ Let `e : X → M` be an open embedding and `g : X → V` a map. The **collapse**
 and `g` is the map `M → OnePoint V` that sends `e x` to `g x` and every point outside the range
 of `e` to `∞` (`TauCeti.onePointCollapse`). When `M` is Hausdorff and `g` is proper, it is
 continuous (`TauCeti.continuous_onePointCollapse`): the preimage of the complement of a compact
-set `K ⊆ V` is the complement of the compact, hence closed, set `e (g⁻¹ K)`.
+set `K ⊆ V` is the complement of the compact, hence closed, set `e (g⁻¹ K)`. For an arbitrary space
+`M` and a continuous map `g` the collapse is continuous exactly when these sets are closed for all
+closed compact `K` (`TauCeti.continuous_onePointCollapse_iff`).
 
 This is the topological core of the Pontryagin–Thom construction, where `e` is a framed tubular
 neighbourhood `S × ℝᵏ → M` of a compact submanifold `S` and `g` is the projection to `ℝᵏ`, which
@@ -35,6 +37,8 @@ source of homotopies between collapse maps.
   range of `e` back into the range of another injection; reparametrization of the domain
   (`TauCeti.onePointCollapse_comp`) and transport along a bijection of `M`
   (`TauCeti.onePointCollapse_equiv_comp`) are special cases.
+* `TauCeti.continuous_onePointCollapse_iff`: a criterion for continuity, with no separation
+  condition on `M`.
 * `TauCeti.continuous_onePointCollapse`: continuity for an open embedding `e` into a Hausdorff
   space and a proper map `g`.
 * `TauCeti.continuous_onePointCollapse_slice`: continuity of a family of collapses.
@@ -176,20 +180,33 @@ theorem onePointCollapse_slice_eq {T : Type*} {e : T × X → M} {g : T × X →
 
 variable [TopologicalSpace X] [TopologicalSpace M] [TopologicalSpace V]
 
+/-- **Criterion for continuity of the collapse.** For an open embedding `e` into any space and a
+continuous map `g`, the collapse along `e` and `g` is continuous if and only if `e (g⁻¹ K)` is
+closed for every closed compact set `K`. -/
+theorem continuous_onePointCollapse_iff (he : IsOpenEmbedding e) (hg : Continuous g) :
+    Continuous (onePointCollapse e g) ↔
+      ∀ K : Set V, IsClosed K → IsCompact K → IsClosed (e '' (g ⁻¹' K)) := by
+  -- For `∞ ∈ s` the complement of the preimage of `s` is the image of a closed compact set.
+  have hc {s : Set (OnePoint V)} (hs : ∞ ∈ s) :
+      (onePointCollapse e g ⁻¹' s)ᶜ = e '' (g ⁻¹' ((↑) ⁻¹' s : Set V)ᶜ) := by
+    rw [← preimage_compl, preimage_onePointCollapse he.injective (by simpa), preimage_compl]
+  refine ⟨fun h K hK hKc ↦ ?_, fun h ↦ continuous_def.2 fun s hs ↦ ?_⟩
+  · have hs := (isOpen_compl_image_coe.2 ⟨hK, hKc⟩).preimage h
+    rwa [← isClosed_compl_iff, hc (by simp), ← preimage_compl, compl_compl,
+      coe_injective.preimage_image] at hs
+  · by_cases hinf : ∞ ∈ s
+    · have hs' := (isOpen_iff_of_mem hinf).1 hs
+      rw [← isClosed_compl_iff, hc hinf]
+      exact h _ hs'.1 hs'.2
+    · rw [preimage_onePointCollapse he.injective hinf]
+      exact he.isOpenMap _ (((isOpen_iff_of_notMem hinf).1 hs).preimage hg)
+
 /-- **Continuity of the collapse.** For an open embedding `e` into a Hausdorff space and a proper
 map `g`, the collapse of `M` onto `OnePoint V` along `e` and `g` is continuous. -/
 theorem continuous_onePointCollapse [T2Space M] (he : IsOpenEmbedding e) (hg : IsProperMap g) :
-    Continuous (onePointCollapse e g) := by
-  refine continuous_def.2 fun s hs ↦ ?_
-  by_cases hinf : ∞ ∈ s
-  · -- The complement of the preimage is the image of a compact set, hence closed.
-    have hc : (onePointCollapse e g ⁻¹' s)ᶜ = e '' (g ⁻¹' ((↑) ⁻¹' s : Set V)ᶜ) := by
-      rw [← preimage_compl, preimage_onePointCollapse he.injective (by simpa), preimage_compl]
-    rw [← isClosed_compl_iff, hc]
-    exact ((hg.isCompact_preimage ((isOpen_iff_of_mem' hinf).1 hs).1).image
-      he.continuous).isClosed
-  · rw [preimage_onePointCollapse he.injective hinf]
-    exact he.isOpenMap _ (((isOpen_iff_of_notMem hinf).1 hs).preimage hg.continuous)
+    Continuous (onePointCollapse e g) :=
+  (continuous_onePointCollapse_iff he hg.continuous).2 fun _ _ hK ↦
+    ((hg.isCompact_preimage hK).image he.continuous).isClosed
 
 /-- **Continuity of a family of collapses.** If `(t, x) ↦ (t, e (t, x))` is an open embedding of
 `T × X` into the Hausdorff space `T × M` and `g` is proper, then the collapses along the slices

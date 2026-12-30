@@ -22,7 +22,9 @@ bounded bundle neighbourhoods by an entire vector bundle.
 
 The construction uses Mathlib's `OpenPartialHomeomorph.univUnitBall`, by Yury Kudryashov
 and Oliver Nash, separately in each fibre. Regularity on a bundle total space additionally
-requires regularity of the fibre norm. For closed balls,
+requires regularity of the fibre norm. When the norm is continuous on the total space of a vector
+bundle, radial compression is a homeomorphism from the total space to the open unit ball bundle
+(`Bundle.TotalSpace.radialHomeomorph`). For closed balls,
 `Continuous.radialRetraction_totalSpace` obtains continuity from the bounded rescaling lemma
 `Continuous.smul_totalSpace_of_norm_le`.
 -/
@@ -126,3 +128,55 @@ theorem Continuous.radialRetraction_totalSpace
       (continuousAt_const.min (continuousAt_const.div (hnorm x hx) hne))
   simpa only [c, TauCeti.radialRetraction_def, algebraMap_smul 𝕜] using
     hφ.smul_totalSpace_of_norm_le hc hcAt
+
+section Homeomorph
+
+variable (𝕜 : Type*) {B F : Type*} {V : B → Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
+  [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [∀ b, NormedAddCommGroup (V b)] [∀ b, Module 𝕜 (V b)] [∀ b, NormedSpace ℝ (V b)]
+  [∀ b, IsScalarTower ℝ 𝕜 (V b)] [TopologicalSpace (TotalSpace F V)] [FiberBundle F V]
+  [VectorBundle 𝕜 F V]
+
+/-- **The open unit ball bundle is homeomorphic to the total space.** For a vector bundle over a
+real or complex field `𝕜` whose fibre norm is continuous, fibrewise radial compression is a
+homeomorphism of the total space onto the vectors of norm less than one. -/
+def Bundle.TotalSpace.radialHomeomorph
+    (hnorm : Continuous fun p : TotalSpace F V ↦ ‖p.snd‖) :
+    TotalSpace F V ≃ₜ {p : TotalSpace F V | ‖p.snd‖ < 1} where
+  toFun p := ⟨radialMap p, norm_radialMap_lt_one p⟩
+  invFun p := radialInverse p.val
+  left_inv := radialInverse_map
+  right_inv p := Subtype.ext (radialMap_inverse p.val p.property)
+  continuous_toFun := by
+    have hc : Continuous fun p : TotalSpace F V ↦
+        algebraMap ℝ 𝕜 (Real.sqrt (1 + ‖p.snd‖ ^ 2))⁻¹ :=
+      (continuous_algebraMap ℝ 𝕜).comp
+        (((continuous_const.add (hnorm.pow 2)).sqrt).inv₀ fun p ↦
+          (Real.sqrt_pos.2 (by positivity : 0 < 1 + ‖p.snd‖ ^ 2)).ne')
+    refine Continuous.subtype_mk ((hc.smul_totalSpace continuous_id).congr fun p ↦ ?_) _
+    rw [radialMap_apply, algebraMap_smul]
+    -- `id p` is `p`.
+    rfl
+  continuous_invFun := by
+    have hc : Continuous fun p : {p : TotalSpace F V | ‖p.snd‖ < 1} ↦
+        algebraMap ℝ 𝕜 (Real.sqrt (1 - ‖p.val.snd‖ ^ 2))⁻¹ :=
+      (continuous_algebraMap ℝ 𝕜).comp
+        (((continuous_const.sub ((hnorm.comp continuous_subtypeVal).pow 2)).sqrt).inv₀ fun p ↦
+          (Real.sqrt_pos.2 (sub_pos.2 (pow_lt_one₀ (norm_nonneg _) p.property two_ne_zero))).ne')
+    refine (hc.smul_totalSpace continuous_subtypeVal).congr fun p ↦ ?_
+    rw [radialInverse_apply, algebraMap_smul]
+
+@[simp]
+theorem Bundle.TotalSpace.coe_radialHomeomorph
+    (hnorm : Continuous fun p : TotalSpace F V ↦ ‖p.snd‖) (p : TotalSpace F V) :
+    (radialHomeomorph 𝕜 hnorm p : TotalSpace F V) = p.radialMap :=
+  (rfl)
+
+@[simp]
+theorem Bundle.TotalSpace.radialHomeomorph_symm_apply
+    (hnorm : Continuous fun p : TotalSpace F V ↦ ‖p.snd‖)
+    (p : {p : TotalSpace F V | ‖p.snd‖ < 1}) :
+    (radialHomeomorph 𝕜 hnorm).symm p = (p : TotalSpace F V).radialInverse :=
+  (rfl)
+
+end Homeomorph
