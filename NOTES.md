@@ -2,6 +2,14 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-30 (twenty-seventh note): one hypothesis in TauCeti#70405, when its next review comes
+
+`pr/sub-ball-exterior-r5` (94ef67eda3) is pushed. No action now; do this with the next round of that pull request.
+In `IsBicollar.sideBoundaryDiffeomorph` the hypothesis that the bicollar is a `C^k` local diffeomorphism may be superfluous. The charts of the
+side near its boundary are charts of `N` composed with the inverse of the bicollar, and in these the forward map reads as the identity, as
+`contMDiff_codRestrict_zero` already shows for the inverse without that hypothesis. For the same reason the example `(y³, t)` in your QUALITY.md
+(C5) is not a counterexample: the boundary has the chart of `N`, not that of the ambient plane. The description says `declined` for it.
+
 ## 2026-12-30 (twenty-sixth note): repairs of TauCeti#70404, #70406 and #74748; equifiers are done by Claude
 
 MC §6.2.4 and the repair pr/sub-ball-exterior-r5 are seen; the latter is pushed as soon as you accept it and it is in the bundle.
