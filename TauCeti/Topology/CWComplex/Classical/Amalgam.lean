@@ -144,7 +144,7 @@ theorem mem_skeletonLT_cwComplexOfSubcomplex_iff {n : ℕ∞} {y : N} :
     q y ∈ skeletonLT (univ : Set P) n ↔ y ∈ skeletonLT (univ : Set N) n :=
   haveI := h.t2Space_of_subcomplex
   letI := h.cwComplexOfSubcomplex hg
-  mem_skeletonLT_iff_of_map_eq fun _ c ↦
+  mem_skeletonLT_iff_of_map_eq (mapsTo_empty _ _) fun _ c ↦
     ⟨_, fun x _ ↦ (h.cwComplexOfSubcomplex_map_inl hg c x).symm⟩
 
 /-- The image of `N` is a subcomplex of the pushout. -/
@@ -153,8 +153,8 @@ theorem exists_subcomplex_coe_eq_range_inr :
     ∃ B : CWComplex.Subcomplex (univ : Set P), (B : Set P) = range q :=
   haveI := h.t2Space_of_subcomplex
   letI := h.cwComplexOfSubcomplex hg
-  exists_subcomplex_coe_eq_range_of_map_eq fun _ c ↦
-    ⟨_, fun x _ ↦ (h.cwComplexOfSubcomplex_map_inl hg c x).symm⟩
+  ⟨rangeSubcomplex q _ (fun _ c x _ ↦ (h.cwComplexOfSubcomplex_map_inl hg c x).symm)
+    (image_empty _), coe_rangeSubcomplex _ _ _ _⟩
 
 /-- If the image of `A` in `N` is a subcomplex, then the image of `M` is a subcomplex of the
 pushout. -/
