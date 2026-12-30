@@ -5,7 +5,7 @@ Authors: The Tau Ceti contributors
 -/
 module
 
-public import TauCeti.Topology.FiberBundle.Principal.MilnorJoin.Basic
+public import TauCeti.Topology.FiberBundle.Principal.MilnorJoin.Coordinates
 
 /-!
 # Maps to Milnor's join from finitely many coordinates
@@ -16,7 +16,8 @@ is positive, define a continuous map from `X` to Milnor's infinite join of copie
 (`TauCeti.MilnorTotalSpace.ofFinCoord`): the point `x` has weight `w_j x` and label `ℓ_j x` at the
 index `j < N`, and weight zero at the other indices. If `G` acts on `X` on the right, the `w_j` are
 invariant and the `ℓ_j` are equivariant, then so is this map
-(`TauCeti.MilnorTotalSpace.ofFinCoord_op_smul`). This is how a principal bundle with a finite
+(`TauCeti.MilnorTotalSpace.ofFinCoord_op_smul`). It is the case of finitely many nonzero weights of
+`TauCeti.MilnorTotalSpace.ofCoord`. This is how a principal bundle with a finite
 partition of unity subordinate to trivializing open sets is classified by Milnor's universal
 bundle.
 
@@ -31,7 +32,7 @@ public section
 
 noncomputable section
 
-open MulOpposite Set Topology
+open Function MulOpposite Set Topology
 
 namespace TauCeti.MilnorTotalSpace
 
@@ -40,68 +41,72 @@ variable {G X : Type*} [TopologicalSpace X] {N : ℕ}
 variable (w : Fin N → C(X, ℝ)) (ℓ : Fin N → X → G) (hw : ∀ j x, 0 ≤ w j x)
   (hsum : ∀ x, ∑ j, w j x = 1)
 
-section Point
+private def extendWeight (i : ℕ) : C(X, ℝ) := if h : i < N then w ⟨i, h⟩ else 0
 
-variable [One G]
+private theorem extendWeight_val (j : Fin N) : extendWeight w j = w j := dite_eq_left j.isLt
 
-private def finCoordPt (x : X) : MilnorTotalSpace G :=
-  ofFinsetCoord (Finset.range N) (Function.extend Fin.val (fun j ↦ w j x) 0)
-    (Function.extend Fin.val (fun j ↦ ℓ j x) 1)
-    (fun i hi ↦ (hw ⟨i, Finset.mem_range.1 hi⟩ x).trans_eq
-      (Fin.val_injective.extend_apply (fun j ↦ w j x) 0 ⟨i, Finset.mem_range.1 hi⟩).symm)
-    (by simpa [Finset.sum_range, Fin.val_injective.extend_apply] using hsum x)
+private theorem extendWeight_of_le {i : ℕ} (hi : N ≤ i) : extendWeight w i = 0 :=
+  dite_eq_right hi.not_gt
 
-private theorem weight_finCoordPt (j : Fin N) (x : X) :
-    weight j (finCoordPt w ℓ hw hsum x) = w j x := by
-  rw [finCoordPt, weight_ofFinsetCoord, ite_eq_left (Finset.mem_range.2 j.isLt),
-    Fin.val_injective.extend_apply]
+private theorem support_extendWeight (x : X) :
+    support (fun i ↦ extendWeight w i x) ⊆ Finset.range N := fun i hi ↦ by
+  by_contra h
+  exact hi (by simp [extendWeight_of_le w (by simpa using h)])
 
-private theorem weight_finCoordPt_of_le {i : ℕ} (hi : N ≤ i) (x : X) :
-    weight i (finCoordPt w ℓ hw hsum x) = 0 := by
-  rw [finCoordPt, weight_ofFinsetCoord, ite_eq_right (by simpa using hi)]
+include hsum in
+private theorem finsum_extendWeight (x : X) : ∑ᶠ i, extendWeight w i x = 1 := by
+  rw [finsum_eq_sum_of_support_subset _ (support_extendWeight w x), Finset.sum_range]
+  simpa only [extendWeight_val] using hsum x
 
-private theorem label_finCoordPt {j : Fin N} {x : X} (hx : 0 < w j x) :
-    label j (finCoordPt w ℓ hw hsum x) = ℓ j x := by
-  rw [finCoordPt, label_ofFinsetCoord _ _ _ _ _ (Finset.mem_range.2 j.isLt)
-    (by rwa [Fin.val_injective.extend_apply]), Fin.val_injective.extend_apply]
+include hw in
+private theorem extendWeight_nonneg (i : ℕ) (x : X) : 0 ≤ extendWeight w i x := by
+  rcases lt_or_ge i N with hi | hi
+  · exact (hw ⟨i, hi⟩ x).trans_eq (DFunLike.congr_fun (extendWeight_val w ⟨i, hi⟩) x).symm
+  · simp [extendWeight_of_le w hi]
 
-end Point
+variable [Group G]
 
-variable [Group G] [TopologicalSpace G] (hℓ : ∀ j, ContinuousOn (ℓ j) {x | 0 < w j x})
+private def extendLabel (i : ℕ) (x : X) : G := if h : i < N then ℓ ⟨i, h⟩ x else 1
+
+omit [TopologicalSpace X] in
+private theorem extendLabel_val (j : Fin N) : extendLabel ℓ j = ℓ j :=
+  funext fun _ ↦ dite_eq_left j.isLt
+
+variable [TopologicalSpace G] (hℓ : ∀ j, ContinuousOn (ℓ j) {x | 0 < w j x})
+
+include hℓ in
+private theorem continuousOn_extendLabel (i : ℕ) :
+    ContinuousOn (extendLabel ℓ i) {x | 0 < extendWeight w i x} := by
+  rcases lt_or_ge i N with hi | hi
+  · rw [extendLabel_val ℓ ⟨i, hi⟩, extendWeight_val w ⟨i, hi⟩]
+    exact hℓ ⟨i, hi⟩
+  · simp [extendWeight_of_le w hi]
 
 /-- **The map to Milnor's join defined by finitely many coordinates**: continuous functions
 `w j : X → [0, ∞)`, `j < N`, with sum `1`, and maps `ℓ j : X → G` continuous where `w j` is
 positive, define the continuous map sending `x` to the point with weight `w j x` and label `ℓ j x`
 at the index `j < N`, and with weight zero at the indices at least `N`. -/
-def ofFinCoord : C(X, MilnorTotalSpace G) where
-  toFun := finCoordPt w ℓ hw hsum
-  continuous_toFun := by
-    refine continuous_iff.2 ⟨fun i ↦ ?_, fun i ↦ ?_⟩ <;> rcases lt_or_ge i N with hi | hi
-    · exact (w ⟨i, hi⟩).continuous.congr fun x ↦ (weight_finCoordPt w ℓ hw hsum ⟨i, hi⟩ x).symm
-    · exact continuous_const.congr fun x ↦ (weight_finCoordPt_of_le w ℓ hw hsum hi x).symm
-    · have hs : {x | 0 < weight i (finCoordPt w ℓ hw hsum x)} = {x | 0 < w ⟨i, hi⟩ x} := by
-        ext x
-        exact iff_of_eq (congrArg (0 < ·) (weight_finCoordPt w ℓ hw hsum ⟨i, hi⟩ x))
-      rw [hs]
-      exact (hℓ ⟨i, hi⟩).congr fun x hx ↦ label_finCoordPt w ℓ hw hsum hx
-    · simp [weight_finCoordPt_of_le w ℓ hw hsum hi]
+def ofFinCoord : C(X, MilnorTotalSpace G) :=
+  ofCoord (extendWeight w) (extendLabel ℓ) (extendWeight_nonneg w hw)
+    (fun x ↦ (Finset.finite_toSet _).subset (support_extendWeight w x))
+    (finsum_extendWeight w hsum) (continuousOn_extendLabel w ℓ hℓ)
 
 /-- The weight of `ofFinCoord w ℓ` at an index `j < N` is `w j`. -/
 @[simp]
 theorem weight_ofFinCoord (j : Fin N) (x : X) :
     weight j (ofFinCoord w ℓ hw hsum hℓ x) = w j x :=
-  weight_finCoordPt w ℓ hw hsum j x
+  (weight_ofCoord _ _ _ _ _ _ _ _).trans (DFunLike.congr_fun (extendWeight_val w j) x)
 
 /-- The weights of `ofFinCoord w ℓ` vanish at the indices at least `N`. -/
 theorem weight_ofFinCoord_of_le {i : ℕ} (hi : N ≤ i) (x : X) :
     weight i (ofFinCoord w ℓ hw hsum hℓ x) = 0 :=
-  weight_finCoordPt_of_le w ℓ hw hsum hi x
+  (weight_ofCoord _ _ _ _ _ _ _ _).trans (DFunLike.congr_fun (extendWeight_of_le w hi) x)
 
 /-- The label of `ofFinCoord w ℓ` at an index `j < N` is `ℓ j` where the weight is positive. -/
 @[simp]
 theorem label_ofFinCoord {j : Fin N} {x : X} (hx : 0 < w j x) :
     label j (ofFinCoord w ℓ hw hsum hℓ x) = ℓ j x :=
-  label_finCoordPt w ℓ hw hsum hx
+  (label_ofCoord _ _ _ _ _ _ (by rwa [extendWeight_val])).trans (congrFun (extendLabel_val ℓ j) x)
 
 /-- **Equivariant coordinates define an equivariant map to Milnor's join**: if the weights are
 invariant under a right action of `G` on `X`, and the labels are equivariant where the weights are
@@ -109,20 +114,12 @@ positive, then the map `ofFinCoord w ℓ` is equivariant. -/
 theorem ofFinCoord_op_smul [SMul Gᵐᵒᵖ X] (hwG : ∀ j (g : G) x, w j (op g • x) = w j x)
     (hℓG : ∀ j (g : G) x, 0 < w j x → ℓ j (op g • x) = ℓ j x * g) (g : G) (x : X) :
     ofFinCoord w ℓ hw hsum hℓ (op g • x) = op g • ofFinCoord w ℓ hw hsum hℓ x := by
-  refine ext_coord (fun i ↦ ?_) fun i hi ↦ ?_ <;> rcases lt_or_ge i N with h | h
-  · rw [weight_smul]
-    exact (weight_ofFinCoord w ℓ hw hsum hℓ ⟨i, h⟩ _).trans
-      ((hwG _ g x).trans (weight_ofFinCoord w ℓ hw hsum hℓ ⟨i, h⟩ x).symm)
-  · rw [weight_smul, weight_ofFinCoord_of_le w ℓ hw hsum hℓ h,
-      weight_ofFinCoord_of_le w ℓ hw hsum hℓ h]
-  · have hx : 0 < w ⟨i, h⟩ (op g • x) :=
-      (mem_coordSet_iff.1 hi).trans_eq (weight_ofFinCoord w ℓ hw hsum hℓ ⟨i, h⟩ _)
-    have hx' : 0 < w ⟨i, h⟩ x := by rwa [← hwG _ g]
-    rw [label_op_smul g (mem_coordSet_iff.2
-      (hx'.trans_eq (weight_ofFinCoord w ℓ hw hsum hℓ ⟨i, h⟩ x).symm))]
-    exact (label_ofFinCoord w ℓ hw hsum hℓ hx).trans ((hℓG _ g x hx').trans
-      (congrArg (· * g) (label_ofFinCoord w ℓ hw hsum hℓ hx').symm))
-  · rw [mem_coordSet_iff, weight_ofFinCoord_of_le w ℓ hw hsum hℓ h] at hi
-    exact (lt_irrefl 0 hi).elim
+  refine ofCoord_op_smul _ _ _ _ _ _ (fun i g x ↦ ?_) (fun i g x hx ↦ ?_) g x <;>
+    rcases lt_or_ge i N with hi | hi
+  · rw [extendWeight_val w ⟨i, hi⟩, hwG]
+  · simp [extendWeight_of_le w hi]
+  · rw [extendWeight_val w ⟨i, hi⟩] at hx
+    rw [extendLabel_val ℓ ⟨i, hi⟩, hℓG _ g x hx]
+  · simp [extendWeight_of_le w hi] at hx
 
 end TauCeti.MilnorTotalSpace
