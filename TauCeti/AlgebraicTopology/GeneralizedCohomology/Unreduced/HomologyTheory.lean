@@ -19,7 +19,9 @@ a CW complex `X = A ∪ B` that is the union of two subcomplexes, and additivity
 pairs go to coproducts. No dimension axiom is imposed. The shape is that of Mathlib's
 `TopPair.HomologyPretheory`, with the differences described in the file of
 `TauCeti.UnreducedCohomologyTheory`. A map of theories is an isomorphism if it is one on every CW
-pair in every degree (`TauCeti.UnreducedHomologyTheory.isIso_iff_isIso_app`).
+pair in every degree (`TauCeti.UnreducedHomologyTheory.isIso_iff_isIso_app`). If the inclusion
+`A → X` is an isomorphism and `C` is preadditive, then `Eₙ(X, A) = 0`
+(`TauCeti.UnreducedHomologyTheory.isZero_obj_of_isIso_map`).
 
 As for `TauCeti.ReducedHomologyTheory.op`, a homology theory with values in `C` is a cohomology
 theory with values in `Cᵒᵖ` **with the same grading**: the opposite of `∂ : Eₙ₊₁(X, A) ⟶ Eₙ(A)` is a
@@ -282,6 +284,12 @@ lemma isIso_iff_isIso_app {C : Type*} [Category* C] [HasZeroMorphisms C]
     UnreducedCohomologyTheory.isIso_iff_isIso_app]
   exact forall_congr' fun n ↦ ⟨fun h X ↦ (isIso_op_iff _).1 (h (Opposite.op X)),
     fun h X ↦ (isIso_op_iff _).2 (h X.unop)⟩
+
+/-- If the inclusion `A ⟶ X` of a CW pair is an isomorphism, then `Eₙ(X, A) = 0`. -/
+lemma isZero_obj_of_isIso_map {C : Type*} [Category* C] [Preadditive C]
+    (E : UnreducedHomologyTheory.{u} C) (n : ℤ) (X : CWPair.{u}) [IsIso X.obj.map] :
+    IsZero ((E.E n).obj X) :=
+  (E.op.isZero_obj_of_isIso_map n X).unop
 
 -- At the abstract equivalence's endpoints the degreewise identities are transports.
 @[simp]
