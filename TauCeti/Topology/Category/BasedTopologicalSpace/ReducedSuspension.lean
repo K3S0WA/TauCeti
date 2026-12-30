@@ -26,6 +26,8 @@ pointed homotopy category; see the module
   `[f x, s]`.
 * `TauCeti.BasedTopologicalSpace.reducedSuspensionReverse`: the based reversal
   `[x, s] ↦ [x, 1 - s]`, which commutes with suspended maps.
+* `TauCeti.BasedTopologicalSpace.iteratedReducedSuspension`: the iterates of the reduced suspension
+  functor.
 
 ## References
 
@@ -125,5 +127,22 @@ theorem reducedSuspension_map_comp_reducedSuspensionReverse (f : X ⟶ Y) :
     simp only [comp_eq_hom_comp, Hom.toContinuousMap_comp, reducedSuspension_map_toContinuousMap,
       reducedSuspensionReverse_toContinuousMap]
     exact (ReducedSuspension.map_comp_reverse _ _).symm
+
+/-- The **iterated reduced suspension functor** `Σʳ` on based spaces, with
+`Σʳ⁺¹ X = Σʳ (Σ X)`. It is exposed because isomorphisms such as
+`TauCeti.thomSpaceTrivialPiProdIso` are defined by recursion on `r`. -/
+@[expose, implicit_reducible]
+def iteratedReducedSuspension : ℕ → BasedTopologicalSpace.{u} ⥤ BasedTopologicalSpace.{u}
+  | 0 => 𝟭 _
+  | r + 1 => reducedSuspension ⋙ iteratedReducedSuspension r
+
+@[simp]
+theorem iteratedReducedSuspension_zero : iteratedReducedSuspension.{u} 0 = 𝟭 _ :=
+  (rfl)
+
+-- Not `simp`: `r + 1` suspensions are the simpler form, and stay folded.
+theorem iteratedReducedSuspension_succ (r : ℕ) :
+    iteratedReducedSuspension.{u} (r + 1) = reducedSuspension ⋙ iteratedReducedSuspension r :=
+  (rfl)
 
 end TauCeti.BasedTopologicalSpace
