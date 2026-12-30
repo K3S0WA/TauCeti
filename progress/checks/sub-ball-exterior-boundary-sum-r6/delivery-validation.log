@@ -1,0 +1,8 @@
+DELIVERY VALIDATION PASS
+HEAD 0a42e562c6f458c644c0e61842e3a7853f954bce
+diff SHA-256 a3294042c768d1793b563489c89db2092a8e188cc36f67fec08036d141c9734b
+83 declarations; 64/64 goals; 88/88 haves; 149 persisted have links
+213 search items; 513 query IDs; all appear in QUALITY.md and search log
+QUALITY.md deterministic SHA-256 f4617ee5f565a706498c734568b69d725f593cd3db62104f4c35f21ed7785d80
+four reports, final logs, source hashes, and audit hashes verified
+worktree clean; exact-base diff unchanged; no Lean source changed

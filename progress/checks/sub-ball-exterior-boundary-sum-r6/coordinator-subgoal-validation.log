@@ -1,0 +1,7 @@
+COORDINATOR RULE-30 VALIDATION PASS
+HEAD 0a42e562c6f458c644c0e61842e3a7853f954bce
+83 declarations; 64 goals; 88 haves; 213 search items; 513 queries
+query exits: 229 with hits / 284 without
+entry 28: all 7 required haves with search IDs, including hformula and hvc/injective_range
+entry 22: all 9 haves with search IDs
+all inventory have search IDs resolve to persisted items

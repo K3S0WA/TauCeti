@@ -1,0 +1,25 @@
+targets (24):
+TauCeti.Geometry.Manifold.Boundary.BallExterior
+TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum
+TauCeti.Geometry.Manifold.Boundary.Basic
+TauCeti.Geometry.Manifold.Boundary.BicollarSide
+TauCeti.Geometry.Manifold.Boundary.Collar.Basic
+TauCeti.Geometry.Manifold.LocallyFlat.TwoEuclideanOpens
+TauCeti.Geometry.Manifold.Projectivization.CylindricalEnd
+TauCeti.Geometry.Manifold.Boundary.Charts
+TauCeti.Geometry.Manifold.Boundary.InwardFlow
+TauCeti.Geometry.Manifold.Complex.ClosedUpperHalfPlane
+TauCeti.Geometry.Manifold.DifferentialForm.Support
+TauCeti.Geometry.Manifold.Flow.SectionFixedPoint
+TauCeti.Geometry.Manifold.Instances.ClosedBall.Basic
+TauCeti.Geometry.Manifold.MFDeriv.Chart.TangentHom
+TauCeti.Geometry.Manifold.MFDeriv.Parametric.FixedPoint
+TauCeti.Geometry.Manifold.Measure
+TauCeti.LowDimTopology.SolidTorusNeighborhood.Exterior
+TauCeti.Geometry.Manifold.Boundary.Collar.Chart
+TauCeti.Geometry.Manifold.Boundary.Collar.HalfSpace
+TauCeti.Geometry.Manifold.Boundary.Neat.Cylinder
+TauCeti.Geometry.Manifold.Instances.ClosedBall.Collar
+TauCeti.KnotTheory.Slice.ConnectedSum
+TauCeti.Topology.ImplicitAtlas.DeformationSpace.Chart
+TauCeti.Topology.Stratification.Orthant

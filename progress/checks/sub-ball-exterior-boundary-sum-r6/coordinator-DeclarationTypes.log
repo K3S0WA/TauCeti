@@ -1,0 +1,1316 @@
+@@ Topology.IsOpenEmbedding.coe_boundaryBallExteriorDiffeomorphSum_symm_apply_inl
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} {k : WithTop ℕ∞}
+  [inst_6 : IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) k X] (hφ : Topology.IsOpenEmbedding φ)
+  (hφd : IsLocalDiffeomorph (modelWithCornersSelf ℝ E) (modelWithCornersEuclideanHalfSpace (n + 1)) k φ) (hk : k ≤ ↑⊤)
+  (hr : 0 < r) (hk0 : k ≠ 0) (x : ↑(ModelWithCorners.boundary X)),
+  ↑↑((hφ.boundaryBallExteriorDiffeomorphSum hφd hk hr hk0).symm (Sum.inl x)) = ↑x
+@@ Topology.IsOpenEmbedding.isManifold_ballExteriorChartedSpaceOfHalfSpace
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} {k : WithTop ℕ∞}
+  [IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) k X] (hφ : Topology.IsOpenEmbedding φ),
+  IsLocalDiffeomorph (modelWithCornersSelf ℝ E) (modelWithCornersEuclideanHalfSpace (n + 1)) k φ →
+    k ≤ ↑⊤ → ∀ (hr : 0 < r), IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) k ↑(TauCeti.ballExterior φ r)
+@@ Topology.IsOpenEmbedding.isBicollar_sphereBicollar
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X] {φ : E → X} {r : ℝ}
+  [inst_2 : NormedSpace ℝ E],
+  Topology.IsOpenEmbedding φ → 0 < r → TauCeti.IsBicollar (fun u => φ (r • ↑u)) (TauCeti.sphereBicollar φ r)
+@@ Topology.IsOpenEmbedding.boundaryBallExteriorDiffeomorphSum
+{E : Type u_1} →
+  {X : Type u_2} →
+    {n : ℕ} →
+      [inst : NormedAddCommGroup E] →
+        [inst_1 : TopologicalSpace X] →
+          [inst_2 : InnerProductSpace ℝ E] →
+            [inst_3 : Fact (Module.finrank ℝ E = n + 1)] →
+              [inst_4 : T2Space X] →
+                [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] →
+                  {φ : E → X} →
+                    {r : ℝ} →
+                      {k : WithTop ℕ∞} →
+                        [IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) k X] →
+                          (hφ : Topology.IsOpenEmbedding φ) →
+                            IsLocalDiffeomorph (modelWithCornersSelf ℝ E) (modelWithCornersEuclideanHalfSpace (n + 1)) k
+                                φ →
+                              k ≤ ↑⊤ →
+                                (hr : 0 < r) →
+                                  k ≠ 0 →
+                                    Diffeomorph (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n)))
+                                      (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n)))
+                                      (↑(ModelWithCorners.boundary ↑(TauCeti.ballExterior φ r)))
+                                      (↑(ModelWithCorners.boundary X) ⊕ ↑(Metric.sphere 0 1)) k
+@@ Topology.IsOpenEmbedding.boundary_ballExteriorChartedSpace
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X] {φ : E → X} {r : ℝ} {n : ℕ}
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) X] (hφ : Topology.IsOpenEmbedding φ) (hr : 0 < r),
+  ModelWithCorners.boundary ↑(TauCeti.ballExterior φ r) = Subtype.val ⁻¹' φ '' Metric.sphere 0 r
+@@ Topology.IsOpenEmbedding.isCompact_ballExterior
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X] {φ : E → X} {r : ℝ}
+  [CompactSpace X], Topology.IsOpenEmbedding φ → IsCompact (TauCeti.ballExterior φ r)
+@@ Topology.IsOpenEmbedding.isOpen_ballExterior_sdiff_range
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X] {φ : E → X} {r : ℝ}
+  [inst_2 : NormedSpace ℝ E] [ProperSpace E] [T2Space X],
+  Topology.IsOpenEmbedding φ → 0 < r → IsOpen (TauCeti.ballExterior φ r \ Set.range fun u => φ (r • ↑u))
+@@ Topology.IsOpenEmbedding.ballExteriorChartedSpace
+{E : Type u_1} →
+  {X : Type u_2} →
+    [inst : NormedAddCommGroup E] →
+      [inst_1 : TopologicalSpace X] →
+        {φ : E → X} →
+          {r : ℝ} →
+            {n : ℕ} →
+              [inst_2 : InnerProductSpace ℝ E] →
+                [Fact (Module.finrank ℝ E = n + 1)] →
+                  [T2Space X] →
+                    [ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) X] →
+                      Topology.IsOpenEmbedding φ →
+                        0 < r → ChartedSpace (EuclideanHalfSpace (n + 1)) ↑(TauCeti.ballExterior φ r)
+@@ Topology.IsOpenEmbedding.frontier_ballExterior
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X] {φ : E → X} {r : ℝ}
+  [NormedSpace ℝ E] [ProperSpace E] [T2Space X],
+  Topology.IsOpenEmbedding φ → r ≠ 0 → frontier (TauCeti.ballExterior φ r) = φ '' Metric.sphere 0 r
+@@ Topology.IsOpenEmbedding.interior_ballExteriorChartedSpace
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X] {φ : E → X} {r : ℝ} {n : ℕ}
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) X] (hφ : Topology.IsOpenEmbedding φ) (hr : 0 < r),
+  ModelWithCorners.interior ↑(TauCeti.ballExterior φ r) = Subtype.val ⁻¹' (φ '' Metric.closedBall 0 r)ᶜ
+@@ Topology.IsOpenEmbedding.interior_ballExteriorChartedSpaceOfHalfSpace
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r),
+  ModelWithCorners.interior ↑(TauCeti.ballExterior φ r) =
+    Subtype.val ⁻¹' ((Set.range fun u => φ (r • ↑u)) ∪ ModelWithCorners.boundary X)ᶜ
+@@ Topology.IsOpenEmbedding.isClosed_ballExterior
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X] {φ : E → X} {r : ℝ},
+  Topology.IsOpenEmbedding φ → IsClosed (TauCeti.ballExterior φ r)
+@@ Topology.IsOpenEmbedding.boundary_ballExteriorChartedSpaceOfHalfSpace
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r),
+  ModelWithCorners.boundary ↑(TauCeti.ballExterior φ r) =
+    Subtype.val ⁻¹' ((Set.range fun u => φ (r • ↑u)) ∪ ModelWithCorners.boundary X)
+@@ Topology.IsOpenEmbedding.contMDiff_subtypeVal_ballExteriorChartedSpaceOfHalfSpace
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} {k : WithTop ℕ∞}
+  [IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) k X] (hφ : Topology.IsOpenEmbedding φ),
+  ContMDiff (modelWithCornersSelf ℝ E) (modelWithCornersEuclideanHalfSpace (n + 1)) k φ →
+    ∀ (hr : 0 < r),
+      ContMDiff (modelWithCornersEuclideanHalfSpace (n + 1)) (modelWithCornersEuclideanHalfSpace (n + 1)) k Subtype.val
+@@ Topology.IsOpenEmbedding.boundaryBallExteriorDiffeomorphSum_apply_of_eq
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} {k : WithTop ℕ∞}
+  [inst_6 : IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) k X] (hφ : Topology.IsOpenEmbedding φ)
+  (hφd : IsLocalDiffeomorph (modelWithCornersSelf ℝ E) (modelWithCornersEuclideanHalfSpace (n + 1)) k φ) (hk : k ≤ ↑⊤)
+  (hr : 0 < r) (hk0 : k ≠ 0) (q : ↑(ModelWithCorners.boundary ↑(TauCeti.ballExterior φ r))) (u : ↑(Metric.sphere 0 1)),
+  ↑↑q = φ (r • ↑u) → (hφ.boundaryBallExteriorDiffeomorphSum hφd hk hr hk0) q = Sum.inr u
+@@ Topology.IsOpenEmbedding.contMDiff_subtypeVal_ballExteriorChartedSpace
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X] {φ : E → X} {r : ℝ} {n : ℕ}
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) X] {k : WithTop ℕ∞}
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) k X] (hφ : Topology.IsOpenEmbedding φ),
+  ContMDiff (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) k φ →
+    ∀ (hr : 0 < r),
+      ContMDiff (modelWithCornersEuclideanHalfSpace (n + 1)) (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) k
+        Subtype.val
+@@ Topology.IsOpenEmbedding.ballExteriorChartedSpaceOfHalfSpace
+{E : Type u_1} →
+  {X : Type u_2} →
+    {n : ℕ} →
+      [inst : NormedAddCommGroup E] →
+        [inst_1 : TopologicalSpace X] →
+          [inst_2 : InnerProductSpace ℝ E] →
+            [Fact (Module.finrank ℝ E = n + 1)] →
+              [T2Space X] →
+                [ChartedSpace (EuclideanHalfSpace (n + 1)) X] →
+                  {φ : E → X} →
+                    {r : ℝ} →
+                      Topology.IsOpenEmbedding φ →
+                        0 < r → ChartedSpace (EuclideanHalfSpace (n + 1)) ↑(TauCeti.ballExterior φ r)
+@@ Topology.IsOpenEmbedding.nonempty_boundary_ballExteriorChartedSpaceOfHalfSpace
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r), Nonempty ↑(ModelWithCorners.boundary ↑(TauCeti.ballExterior φ r))
+@@ Topology.IsOpenEmbedding.coe_boundaryBallExteriorDiffeomorphSum_symm_apply_inr
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} {k : WithTop ℕ∞}
+  [inst_6 : IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) k X] (hφ : Topology.IsOpenEmbedding φ)
+  (hφd : IsLocalDiffeomorph (modelWithCornersSelf ℝ E) (modelWithCornersEuclideanHalfSpace (n + 1)) k φ) (hk : k ≤ ↑⊤)
+  (hr : 0 < r) (hk0 : k ≠ 0) (u : ↑(Metric.sphere 0 1)),
+  ↑↑((hφ.boundaryBallExteriorDiffeomorphSum hφd hk hr hk0).symm (Sum.inr u)) = φ (r • ↑u)
+@@ Topology.IsOpenEmbedding.boundaryBallExteriorDiffeomorphSum_apply_of_mem_boundary
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} {k : WithTop ℕ∞}
+  [inst_6 : IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) k X] (hφ : Topology.IsOpenEmbedding φ)
+  (hφd : IsLocalDiffeomorph (modelWithCornersSelf ℝ E) (modelWithCornersEuclideanHalfSpace (n + 1)) k φ) (hk : k ≤ ↑⊤)
+  (hr : 0 < r) (hk0 : k ≠ 0) (q : ↑(ModelWithCorners.boundary ↑(TauCeti.ballExterior φ r)))
+  (hx : ↑↑q ∈ ModelWithCorners.boundary X), (hφ.boundaryBallExteriorDiffeomorphSum hφd hk hr hk0) q = Sum.inl ⟨↑↑q, hx⟩
+@@ Topology.IsOpenEmbedding.isManifold_ballExteriorChartedSpace
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X] {φ : E → X} {r : ℝ} {n : ℕ}
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) X] {k : WithTop ℕ∞}
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) k X] (hφ : Topology.IsOpenEmbedding φ),
+  IsLocalDiffeomorph (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) k φ →
+    k ≤ ↑⊤ → ∀ (hr : 0 < r), IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) k ↑(TauCeti.ballExterior φ r)
+@@ TauCeti.coe_euclideanHalfSpaceHomeomorphProd_snd
+∀ {n : ℕ} (x : EuclideanHalfSpace (n + 1)), ↑((TauCeti.euclideanHalfSpaceHomeomorphProd n) x).2 = (↑x).ofLp 0
+@@ TauCeti.sphereBicollar_apply
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (φ : E → X) (r : ℝ)
+  (q : ↑(Metric.sphere 0 1) × ℝ), TauCeti.sphereBicollar φ r q = φ ((r * Real.exp q.2) • ↑q.1)
+@@ TauCeti.IsBicollar.collarPiece.congr_simp
+∀ {M : Type u_1} {N : Type u_2} {b b_1 : N × ℝ → M} (e_b : b = b_1) {C : Set M} (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0)
+  (a a_1 : N × EuclideanHalfSpace 1),
+  a = a_1 → TauCeti.IsBicollar.collarPiece hC a = TauCeti.IsBicollar.collarPiece ⋯ a_1
+@@ TauCeti.IsBicollar.collarPiece
+{M : Type u_1} →
+  {N : Type u_2} → {b : N × ℝ → M} → {C : Set M} → b ⁻¹' C = Set.univ ×ˢ Set.Ici 0 → N × EuclideanHalfSpace 1 → ↑C
+@@ TauCeti.IsBicollar.mem_target_of_mem_offRangeChart_target
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] {f : N → M} {C : Set M}
+  (hCo : IsOpen (C \ Set.range f)) (x : ↑C) (hx : ↑x ∉ Set.range f)
+  (e : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))) {z : EuclideanHalfSpace (n + 1)},
+  z ∈ (TauCeti.IsBicollar.offRangeChart hCo x hx e).target → z ∈ e.target
+@@ TauCeti.IsBicollar.collarChart_apply_zero_of_eq
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (y : N) {x : ↑C},
+  ↑x = f y → (↑(↑(TauCeti.IsBicollar.collarChart hC hb y) x)).ofLp 0 = 0
+@@ TauCeti.IsBicollar.isManifold_sideChartedSpaceOfCharts
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M} {k : WithTop ℕ∞}
+  {F : Type u_3} {H : Type u_4} [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] [inst_5 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ F H} [inst_6 : ChartedSpace H M]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) k N] (hb : TauCeti.IsBicollar f b),
+  IsLocalDiffeomorph ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod (modelWithCornersSelf ℝ ℝ)) I k b →
+    ∀ (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f))
+      (e : (x : ↑C) → ↑x ∉ Set.range f → OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1)))
+      (he : ∀ (x : ↑C) (hx : ↑x ∉ Set.range f), ↑x ∈ (e x hx).source),
+      (∀ (x : ↑C) (hx : ↑x ∉ Set.range f),
+          ContMDiffOn I (modelWithCornersEuclideanHalfSpace (n + 1)) k (↑(e x hx)) (e x hx).source) →
+        (∀ (x : ↑C) (hx : ↑x ∉ Set.range f),
+            ContMDiffOn (modelWithCornersEuclideanHalfSpace (n + 1)) I k (↑(e x hx).symm) (e x hx).target) →
+          IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) k ↑C
+@@ TauCeti.IsBicollar.collarChart_apply_collarPiece
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (y : N) (q : N × EuclideanHalfSpace 1),
+  ↑(TauCeti.IsBicollar.collarChart hC hb y) (TauCeti.IsBicollar.collarPiece hC q) =
+    (TauCeti.EuclideanHalfSpace.collarDiffeomorph n) (↑(chartAt (EuclideanSpace ℝ (Fin n)) y) q.1, q.2)
+@@ TauCeti.IsBicollar.contMDiff_subtypeVal_sideChartedSpace
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M} {k : WithTop ℕ∞}
+  [inst_3 : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) k M]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) k N] (hb : TauCeti.IsBicollar f b),
+  ContMDiff ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod (modelWithCornersSelf ℝ ℝ))
+      (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) k b →
+    ∀ (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f)),
+      ContMDiff (modelWithCornersEuclideanHalfSpace (n + 1)) (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) k
+        Subtype.val
+@@ TauCeti.IsBicollar.collarPiece_mem_collarChart_source_iff._simp_1
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (y : N) (q : N × EuclideanHalfSpace 1),
+  (TauCeti.IsBicollar.collarPiece hC q ∈ (TauCeti.IsBicollar.collarChart hC hb y).source) =
+    (q.1 ∈ (chartAt (EuclideanSpace ℝ (Fin n)) y).source)
+@@ TauCeti.IsBicollar.collarPiece_mem_collarChart_source_iff
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (y : N) (q : N × EuclideanHalfSpace 1),
+  TauCeti.IsBicollar.collarPiece hC q ∈ (TauCeti.IsBicollar.collarChart hC hb y).source ↔
+    q.1 ∈ (chartAt (EuclideanSpace ℝ (Fin n)) y).source
+@@ TauCeti.IsBicollar.contMDiffOn_collarChart_symm_trans_offRangeChart
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M} {k : WithTop ℕ∞}
+  {F : Type u_3} {H : Type u_4} [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] [inst_5 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ F H} [inst_6 : ChartedSpace H M]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) k N] (hb : TauCeti.IsBicollar f b),
+  IsLocalDiffeomorph ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod (modelWithCornersSelf ℝ ℝ)) I k b →
+    ∀ (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f)) (y : N) (x : ↑C) (hx : ↑x ∉ Set.range f)
+      (e : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))),
+      ContMDiffOn I (modelWithCornersEuclideanHalfSpace (n + 1)) k (↑e) e.source →
+        ContMDiffOn (modelWithCornersEuclideanHalfSpace (n + 1)) (modelWithCornersEuclideanHalfSpace (n + 1)) k
+          (↑((TauCeti.IsBicollar.collarChart hC hb y).symm.trans (TauCeti.IsBicollar.offRangeChart hCo x hx e)))
+          ((TauCeti.IsBicollar.collarChart hC hb y).symm.trans (TauCeti.IsBicollar.offRangeChart hCo x hx e)).source
+@@ TauCeti.IsBicollar.sideChartedSpace
+{n : ℕ} →
+  {M : Type u_1} →
+    {N : Type u_2} →
+      [inst : TopologicalSpace M] →
+        [inst_1 : TopologicalSpace N] →
+          [ChartedSpace (EuclideanSpace ℝ (Fin n)) N] →
+            {f : N → M} →
+              {b : N × ℝ → M} →
+                {C : Set M} →
+                  [ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M] →
+                    TauCeti.IsBicollar f b →
+                      b ⁻¹' C = Set.univ ×ˢ Set.Ici 0 →
+                        IsOpen (C \ Set.range f) → ChartedSpace (EuclideanHalfSpace (n + 1)) ↑C
+@@ TauCeti.IsBicollar.coe_collarPiece
+∀ {M : Type u_1} {N : Type u_2} {b : N × ℝ → M} {C : Set M} (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0)
+  (p : N × EuclideanHalfSpace 1), ↑(TauCeti.IsBicollar.collarPiece hC p) = b (p.1, (↑p.2).ofLp 0)
+@@ TauCeti.IsBicollar.interior_sideChartedSpaceOfCharts
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f)) {D : Set M}
+  (e : (x : ↑C) → ↑x ∉ Set.range f → OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1)))
+  (he : ∀ (x : ↑C) (hx : ↑x ∉ Set.range f), ↑x ∈ (e x hx).source),
+  (∀ (x : ↑C) (hx : ↑x ∉ Set.range f), (↑(↑(e x hx) ↑x)).ofLp 0 = 0 ↔ ↑x ∈ D) →
+    ModelWithCorners.interior ↑C = Subtype.val ⁻¹' (Set.range f ∪ D)ᶜ
+@@ TauCeti.IsBicollar.sideChartedSpaceOfCharts
+{n : ℕ} →
+  {M : Type u_1} →
+    {N : Type u_2} →
+      [inst : TopologicalSpace M] →
+        [inst_1 : TopologicalSpace N] →
+          [ChartedSpace (EuclideanSpace ℝ (Fin n)) N] →
+            {f : N → M} →
+              {b : N × ℝ → M} →
+                {C : Set M} →
+                  TauCeti.IsBicollar f b →
+                    b ⁻¹' C = Set.univ ×ˢ Set.Ici 0 →
+                      IsOpen (C \ Set.range f) →
+                        (e : (x : ↑C) → ↑x ∉ Set.range f → OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))) →
+                          (∀ (x : ↑C) (hx : ↑x ∉ Set.range f), ↑x ∈ (e x hx).source) →
+                            ChartedSpace (EuclideanHalfSpace (n + 1)) ↑C
+@@ TauCeti.IsBicollar.sideChartedSpaceOfCharts_chartAt
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f))
+  (e : (x : ↑C) → ↑x ∉ Set.range f → OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1)))
+  (he : ∀ (x : ↑C) (hx : ↑x ∉ Set.range f), ↑x ∈ (e x hx).source) (x : ↑C),
+  chartAt (EuclideanHalfSpace (n + 1)) x =
+    if h : ↑x ∈ Set.range f then TauCeti.IsBicollar.collarChart hC hb (Exists.choose h)
+    else TauCeti.IsBicollar.offRangeChart hCo x h (e x h)
+@@ TauCeti.IsBicollar.offRangeChart_apply
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] {f : N → M} {C : Set M}
+  (hCo : IsOpen (C \ Set.range f)) (x : ↑C) (hx : ↑x ∉ Set.range f)
+  (e : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))) {c : ↑C},
+  ↑c ∉ Set.range f → ↑(TauCeti.IsBicollar.offRangeChart hCo x hx e) c = ↑e ↑c
+@@ TauCeti.IsBicollar.mem_offRangeChart_source_iff
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] {f : N → M} {C : Set M}
+  (hCo : IsOpen (C \ Set.range f)) (x : ↑C) (hx : ↑x ∉ Set.range f)
+  (e : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))) {c : ↑C},
+  c ∈ (TauCeti.IsBicollar.offRangeChart hCo x hx e).source ↔ ↑c ∉ Set.range f ∧ ↑c ∈ e.source
+@@ TauCeti.IsBicollar.boundary_sideChartedSpace
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  [inst_3 : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M] (hb : TauCeti.IsBicollar f b)
+  (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f)),
+  ModelWithCorners.boundary ↑C = Subtype.val ⁻¹' Set.range f
+@@ TauCeti.IsBicollar.collarPiece_apply_zero
+∀ {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N] {f : N → M} {b : N × ℝ → M}
+  {C : Set M},
+  TauCeti.IsBicollar f b →
+    ∀ (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (y : N), ↑(TauCeti.IsBicollar.collarPiece hC (y, 0)) = f y
+@@ TauCeti.IsBicollar.mem_collarChart_target_iff
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (y : N) {z : EuclideanHalfSpace (n + 1)},
+  z ∈ (TauCeti.IsBicollar.collarChart hC hb y).target ↔
+    ((TauCeti.EuclideanHalfSpace.collarDiffeomorph n).symm z).1 ∈ (chartAt (EuclideanSpace ℝ (Fin n)) y).target
+@@ TauCeti.IsBicollar.offRangeChart.congr_simp
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] {f f_1 : N → M} (e_f : f = f_1) {C : Set M}
+  (hCo : IsOpen (C \ Set.range f)) (x x_1 : ↑C) (e_x : x = x_1) (hx : ↑x ∉ Set.range f)
+  (e e_1 : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))),
+  e = e_1 → TauCeti.IsBicollar.offRangeChart hCo x hx e = TauCeti.IsBicollar.offRangeChart ⋯ x_1 ⋯ e_1
+@@ TauCeti.IsBicollar.offRangeChart
+{n : ℕ} →
+  {M : Type u_1} →
+    {N : Type u_2} →
+      [inst : TopologicalSpace M] →
+        {f : N → M} →
+          {C : Set M} →
+            IsOpen (C \ Set.range f) →
+              (x : ↑C) →
+                ↑x ∉ Set.range f →
+                  OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1)) →
+                    OpenPartialHomeomorph (↑C) (EuclideanHalfSpace (n + 1))
+@@ TauCeti.IsBicollar.boundary_sideChartedSpaceOfCharts
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f)) {D : Set M}
+  (e : (x : ↑C) → ↑x ∉ Set.range f → OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1)))
+  (he : ∀ (x : ↑C) (hx : ↑x ∉ Set.range f), ↑x ∈ (e x hx).source),
+  (∀ (x : ↑C) (hx : ↑x ∉ Set.range f), (↑(↑(e x hx) ↑x)).ofLp 0 = 0 ↔ ↑x ∈ D) →
+    ModelWithCorners.boundary ↑C = Subtype.val ⁻¹' (Set.range f ∪ D)
+@@ TauCeti.IsBicollar.contMDiffOn_offRangeChart_symm_trans_offRangeChart
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] {f : N → M} {C : Set M} {k : WithTop ℕ∞}
+  {F : Type u_3} {H : Type u_4} [inst_1 : NormedAddCommGroup F] [inst_2 : NormedSpace ℝ F] [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ F H} [inst_4 : ChartedSpace H M] (hCo : IsOpen (C \ Set.range f)) (x : ↑C)
+  (hx : ↑x ∉ Set.range f) (e : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))),
+  ContMDiffOn (modelWithCornersEuclideanHalfSpace (n + 1)) I k (↑e.symm) e.target →
+    ∀ (x' : ↑C) (hx' : ↑x' ∉ Set.range f) (e' : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))),
+      ContMDiffOn I (modelWithCornersEuclideanHalfSpace (n + 1)) k (↑e') e'.source →
+        ContMDiffOn (modelWithCornersEuclideanHalfSpace (n + 1)) (modelWithCornersEuclideanHalfSpace (n + 1)) k
+          (↑((TauCeti.IsBicollar.offRangeChart hCo x hx e).symm.trans (TauCeti.IsBicollar.offRangeChart hCo x' hx' e')))
+          ((TauCeti.IsBicollar.offRangeChart hCo x hx e).symm.trans
+              (TauCeti.IsBicollar.offRangeChart hCo x' hx' e')).source
+@@ TauCeti.IsBicollar.contMDiff_subtypeVal_sideChartedSpaceOfCharts
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M} {k : WithTop ℕ∞}
+  {F : Type u_3} {H : Type u_4} [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] [inst_5 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ F H} [inst_6 : ChartedSpace H M]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) k N] (hb : TauCeti.IsBicollar f b),
+  ContMDiff ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod (modelWithCornersSelf ℝ ℝ)) I k b →
+    ∀ (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f))
+      (e : (x : ↑C) → ↑x ∉ Set.range f → OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1)))
+      (he : ∀ (x : ↑C) (hx : ↑x ∉ Set.range f), ↑x ∈ (e x hx).source),
+      (∀ (x : ↑C) (hx : ↑x ∉ Set.range f),
+          ContMDiffOn (modelWithCornersEuclideanHalfSpace (n + 1)) I k (↑(e x hx).symm) (e x hx).target) →
+        ContMDiff (modelWithCornersEuclideanHalfSpace (n + 1)) I k Subtype.val
+@@ TauCeti.IsBicollar.mem_collarChart_source_of_eq
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (y : N) {x : ↑C},
+  ↑x = f y → x ∈ (TauCeti.IsBicollar.collarChart hC hb y).source
+@@ TauCeti.IsBicollar.contMDiffOn_offRangeChart_symm_trans_collarChart
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M} {k : WithTop ℕ∞}
+  {F : Type u_3} {H : Type u_4} [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] [inst_5 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ F H} [inst_6 : ChartedSpace H M]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) k N] (hb : TauCeti.IsBicollar f b),
+  IsLocalDiffeomorph ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod (modelWithCornersSelf ℝ ℝ)) I k b →
+    ∀ (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f)) (x : ↑C) (hx : ↑x ∉ Set.range f)
+      (e : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))),
+      ContMDiffOn (modelWithCornersEuclideanHalfSpace (n + 1)) I k (↑e.symm) e.target →
+        ∀ (y : N),
+          ContMDiffOn (modelWithCornersEuclideanHalfSpace (n + 1)) (modelWithCornersEuclideanHalfSpace (n + 1)) k
+            (↑((TauCeti.IsBicollar.offRangeChart hCo x hx e).symm.trans (TauCeti.IsBicollar.collarChart hC hb y)))
+            ((TauCeti.IsBicollar.offRangeChart hCo x hx e).symm.trans (TauCeti.IsBicollar.collarChart hC hb y)).source
+@@ TauCeti.IsBicollar.coe_offRangeChart_symm_apply_of_mem_target
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] {f : N → M} {C : Set M}
+  (hCo : IsOpen (C \ Set.range f)) (x : ↑C) (hx : ↑x ∉ Set.range f)
+  (e : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))) {z : EuclideanHalfSpace (n + 1)},
+  z ∈ (TauCeti.IsBicollar.offRangeChart hCo x hx e).target →
+    ↑(↑(TauCeti.IsBicollar.offRangeChart hCo x hx e).symm z) = ↑e.symm z
+@@ TauCeti.IsBicollar.interior_sideChartedSpace
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  [inst_3 : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M] (hb : TauCeti.IsBicollar f b)
+  (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f)),
+  ModelWithCorners.interior ↑C = Subtype.val ⁻¹' (Set.range f)ᶜ
+@@ TauCeti.IsBicollar.isOpenEmbedding_collarPiece
+∀ {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N] {f : N → M} {b : N × ℝ → M}
+  {C : Set M},
+  TauCeti.IsBicollar f b →
+    ∀ (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0), Topology.IsOpenEmbedding (TauCeti.IsBicollar.collarPiece hC)
+@@ TauCeti.IsBicollar.collarChart.congr_simp
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f f_1 : N → M} (e_f : f = f_1) {b b_1 : N × ℝ → M}
+  (e_b : b = b_1) {C : Set M} (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hb : TauCeti.IsBicollar f b) (y y_1 : N),
+  y = y_1 → TauCeti.IsBicollar.collarChart hC hb y = TauCeti.IsBicollar.collarChart ⋯ ⋯ y_1
+@@ TauCeti.IsBicollar.collarChart
+{n : ℕ} →
+  {M : Type u_1} →
+    {N : Type u_2} →
+      [inst : TopologicalSpace M] →
+        [inst_1 : TopologicalSpace N] →
+          [ChartedSpace (EuclideanSpace ℝ (Fin n)) N] →
+            {f : N → M} →
+              {b : N × ℝ → M} →
+                {C : Set M} →
+                  b ⁻¹' C = Set.univ ×ˢ Set.Ici 0 →
+                    TauCeti.IsBicollar f b → N → OpenPartialHomeomorph (↑C) (EuclideanHalfSpace (n + 1))
+@@ TauCeti.IsBicollar.collarChart_symm_apply
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (y : N) (z : EuclideanHalfSpace (n + 1)),
+  ↑(TauCeti.IsBicollar.collarChart hC hb y).symm z =
+    TauCeti.IsBicollar.collarPiece hC
+      (↑(chartAt (EuclideanSpace ℝ (Fin n)) y).symm ((TauCeti.EuclideanHalfSpace.collarDiffeomorph n).symm z).1,
+        ((TauCeti.EuclideanHalfSpace.collarDiffeomorph n).symm z).2)
+@@ TauCeti.IsBicollar.contMDiffOn_collarChart_symm_trans_collarChart
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M} {k : WithTop ℕ∞}
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) k N] (hb : TauCeti.IsBicollar f b)
+  (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (y y' : N),
+  ContMDiffOn (modelWithCornersEuclideanHalfSpace (n + 1)) (modelWithCornersEuclideanHalfSpace (n + 1)) k
+    (↑((TauCeti.IsBicollar.collarChart hC hb y).symm.trans (TauCeti.IsBicollar.collarChart hC hb y')))
+    ((TauCeti.IsBicollar.collarChart hC hb y).symm.trans (TauCeti.IsBicollar.collarChart hC hb y')).source
+@@ TauCeti.IsBicollar.isManifold_sideChartedSpace
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M} {k : WithTop ℕ∞}
+  [inst_3 : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) k M]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) k N] (hb : TauCeti.IsBicollar f b),
+  IsLocalDiffeomorph ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod (modelWithCornersSelf ℝ ℝ))
+      (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) k b →
+    ∀ (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f)),
+      IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) k ↑C
+@@ TauCeti.contMDiff_sphereBicollar
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X] {φ : E → X} {r : ℝ} {n : ℕ}
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] {F : Type u_3} {H : Type u_4}
+  [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace ℝ F] [inst_6 : TopologicalSpace H] {I : ModelWithCorners ℝ F H}
+  [inst_7 : ChartedSpace H X] {k : WithTop ℕ∞},
+  ContMDiff (modelWithCornersSelf ℝ E) I k φ →
+    ContMDiff ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod (modelWithCornersSelf ℝ ℝ)) I k
+      (TauCeti.sphereBicollar φ r)
+@@ TauCeti.preimage_sphereBicollar_ballExterior
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] {φ : E → X} {r : ℝ} [inst_1 : NormedSpace ℝ E],
+  Function.Injective φ → 0 < r → TauCeti.sphereBicollar φ r ⁻¹' TauCeti.ballExterior φ r = Set.univ ×ˢ Set.Ici 0
+@@ TauCeti.euclideanHalfSpaceHomeomorphProd_fst
+∀ {n : ℕ} (x : EuclideanHalfSpace (n + 1)),
+  ((TauCeti.euclideanHalfSpaceHomeomorphProd n) x).1 = (TauCeti.euclideanHalfSpaceBoundaryProj n) ↑x
+@@ TauCeti.euclideanHalfSpaceBoundaryProj_euclideanHalfSpaceHomeomorphProd_symm_apply
+∀ {n : ℕ} (p : EuclideanSpace ℝ (Fin n) × NNReal),
+  (TauCeti.euclideanHalfSpaceBoundaryProj n) ↑((TauCeti.euclideanHalfSpaceHomeomorphProd n).symm p) = p.1
+@@ TauCeti.mem_ballExterior._simp_1
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] {φ : E → X} {r : ℝ} {x : X},
+  (x ∈ TauCeti.ballExterior φ r) = (x ∉ φ '' Metric.ball 0 r)
+@@ TauCeti.mem_ballExterior
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] {φ : E → X} {r : ℝ} {x : X},
+  x ∈ TauCeti.ballExterior φ r ↔ x ∉ φ '' Metric.ball 0 r
+@@ TauCeti.ballExterior_id
+∀ {E : Type u_1} [inst : NormedAddCommGroup E] {r : ℝ}, TauCeti.ballExterior id r = (Metric.ball 0 r)ᶜ
+@@ TauCeti.euclideanHalfSpaceHomeomorphProd
+(n : ℕ) → EuclideanHalfSpace (n + 1) ≃ₜ EuclideanSpace ℝ (Fin n) × NNReal
+@@ TauCeti.ModelWithCorners.mem_interior_extend_target_of_mem_maximalAtlas
+∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4}
+  [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {k : WithTop ℕ∞} {e e' : OpenPartialHomeomorph M H} {x : M},
+  k ≠ 0 →
+    e ∈ IsManifold.maximalAtlas I k M →
+      e' ∈ IsManifold.maximalAtlas I k M →
+        x ∈ e.source →
+          x ∈ e'.source →
+            ↑(e.extend I) x ∈ interior (e.extend I).target → ↑(e'.extend I) x ∈ interior (e'.extend I).target
+@@ TauCeti.ModelWithCorners.isInteriorPoint_iff_of_mem_contDiffGroupoid
+∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {k : WithTop ℕ∞}
+  {φ : OpenPartialHomeomorph H H},
+  φ ∈ contDiffGroupoid k I → k ≠ 0 → ∀ {z : H}, z ∈ φ.source → (I.IsInteriorPoint z ↔ I.IsInteriorPoint (↑φ z))
+@@ TauCeti.ModelWithCorners.extChartAt_target_mem_nhds_of_isInteriorPoint
+∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4}
+  [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {k : WithTop ℕ∞} [IsManifold I k M],
+  k ≠ 0 →
+    ∀ (α : M) {x : M},
+      x ∈ (extChartAt I α).source → I.IsInteriorPoint x → (extChartAt I α).target ∈ nhds (↑(extChartAt I α) x)
+@@ TauCeti.ModelWithCorners.isInteriorPoint_iff_mem_interior_range
+∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4}
+  [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {k : WithTop ℕ∞} {e : OpenPartialHomeomorph M H} {x : M},
+  k ≠ 0 → e ∈ IsManifold.maximalAtlas I k M → x ∈ e.source → (I.IsInteriorPoint x ↔ ↑I (↑e x) ∈ interior (Set.range ↑I))
+@@ TauCeti.ModelWithCorners.isBoundaryPoint_iff_of_mem_contDiffGroupoid
+∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {k : WithTop ℕ∞}
+  {φ : OpenPartialHomeomorph H H},
+  φ ∈ contDiffGroupoid k I → k ≠ 0 → ∀ {z : H}, z ∈ φ.source → (I.IsBoundaryPoint z ↔ I.IsBoundaryPoint (↑φ z))
+@@ TauCeti.ModelWithCorners.isBoundaryPoint_iff_mem_frontier_range
+∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4}
+  [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {k : WithTop ℕ∞} {e : OpenPartialHomeomorph M H} {x : M},
+  k ≠ 0 → e ∈ IsManifold.maximalAtlas I k M → x ∈ e.source → (I.IsBoundaryPoint x ↔ ↑I (↑e x) ∈ frontier (Set.range ↑I))
+@@ TauCeti.ModelWithCorners.isInteriorPoint_extChartAt_symm_iff
+∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4}
+  [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {k : WithTop ℕ∞} [IsManifold I k M],
+  k ≠ 0 →
+    ∀ (α : M) {z : E},
+      z ∈ (extChartAt I α).target → (I.IsInteriorPoint (↑(extChartAt I α).symm z) ↔ z ∈ interior (Set.range ↑I))
+@@ TauCeti.EuclideanHalfSpace.coe_collarDiffeomorph_apply
+∀ (n : ℕ) {k : WithTop ℕ∞} (p : EuclideanSpace ℝ (Fin n) × EuclideanHalfSpace 1),
+  ↑((TauCeti.EuclideanHalfSpace.collarDiffeomorph n) p) = (TauCeti.EuclideanHalfSpace.collarAmbientEquiv n) (p.1, ↑p.2)
+@@ TauCeti.EuclideanHalfSpace.collarDiffeomorph_apply_zero
+∀ (n : ℕ) {k : WithTop ℕ∞} (p : EuclideanSpace ℝ (Fin n) × EuclideanHalfSpace 1),
+  (↑((TauCeti.EuclideanHalfSpace.collarDiffeomorph n) p)).ofLp 0 = (↑p.2).ofLp 0
+@@ TauCeti.EuclideanHalfSpace.collarAmbientEquiv_apply_zero_eq_boundaryParam
+∀ (n : ℕ) (x : EuclideanSpace ℝ (Fin n)),
+  (TauCeti.EuclideanHalfSpace.collarAmbientEquiv n) (x, 0) = (TauCeti.euclideanHalfSpaceBoundaryParam n) x
+@@ TauCeti.EuclideanHalfSpace.collarDiffeomorph
+(n : ℕ) →
+  {k : WithTop ℕ∞} →
+    Diffeomorph ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod (modelWithCornersEuclideanHalfSpace 1))
+      (modelWithCornersEuclideanHalfSpace (n + 1)) (EuclideanSpace ℝ (Fin n) × EuclideanHalfSpace 1)
+      (EuclideanHalfSpace (n + 1)) k
+@@ TauCeti.EuclideanHalfSpace.collarAmbientEquiv_apply_succ
+∀ (n : ℕ) (x : EuclideanSpace ℝ (Fin n)) (t : EuclideanSpace ℝ (Fin 1)) (i : Fin n),
+  ((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n) (x, t)).ofLp i.succ = x.ofLp i
+@@ TauCeti.EuclideanHalfSpace.model_collarDiffeomorph
+∀ (n : ℕ) {k : WithTop ℕ∞} (p : EuclideanSpace ℝ (Fin n) × EuclideanHalfSpace 1),
+  ↑(modelWithCornersEuclideanHalfSpace (n + 1)) ((TauCeti.EuclideanHalfSpace.collarDiffeomorph n) p) =
+    (TauCeti.EuclideanHalfSpace.collarAmbientEquiv n)
+      (↑((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod (modelWithCornersEuclideanHalfSpace 1)) p)
+@@ TauCeti.EuclideanHalfSpace.ext_of_boundaryProj
+∀ {n : ℕ} {x y : EuclideanHalfSpace (n + 1)},
+  (TauCeti.euclideanHalfSpaceBoundaryProj n) ↑x = (TauCeti.euclideanHalfSpaceBoundaryProj n) ↑y →
+    (↑x).ofLp 0 = (↑y).ofLp 0 → x = y
+@@ TauCeti.EuclideanHalfSpace.collarDiffeomorph_symm_apply_snd_apply_zero
+∀ (n : ℕ) {k : WithTop ℕ∞} (y : EuclideanHalfSpace (n + 1)),
+  (↑((TauCeti.EuclideanHalfSpace.collarDiffeomorph n).symm y).2).ofLp 0 = (↑y).ofLp 0
+@@ TauCeti.EuclideanHalfSpace.collarModelDiffeomorph
+(n : ℕ) →
+  (k : WithTop ℕ∞) →
+    Diffeomorph ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod (modelWithCornersEuclideanHalfSpace 1))
+      (modelWithCornersEuclideanHalfSpace (n + 1)) (ModelProd (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace 1))
+      (EuclideanHalfSpace (n + 1)) k
+@@ TauCeti.EuclideanHalfSpace.collarAmbientEquiv_symm_apply_fst
+∀ (n : ℕ) (y : EuclideanSpace ℝ (Fin (n + 1))),
+  ((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n).symm y).1 = (TauCeti.euclideanHalfSpaceBoundaryProj n) y
+@@ TauCeti.EuclideanHalfSpace.exists_continuousLinearEquiv_image_range_prod
+∀ (n : ℕ),
+  ∃ A,
+    ⇑A '' Set.range ↑((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod (modelWithCornersEuclideanHalfSpace 1)) =
+      Set.range ↑(modelWithCornersEuclideanHalfSpace (n + 1))
+@@ TauCeti.EuclideanHalfSpace.collarModelDiffeomorph_apply
+∀ (n : ℕ) (k : WithTop ℕ∞) (z : ModelProd (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace 1)),
+  (TauCeti.EuclideanHalfSpace.collarModelDiffeomorph n k) z = (TauCeti.EuclideanHalfSpace.collarDiffeomorph n) z
+@@ TauCeti.EuclideanHalfSpace.collarDiffeomorph_apply_zero_eq_boundaryParam
+∀ (n : ℕ) {k : WithTop ℕ∞} (x : EuclideanSpace ℝ (Fin n)),
+  (TauCeti.EuclideanHalfSpace.collarDiffeomorph n) (x, 0) = TauCeti.EuclideanHalfSpace.boundaryParam n x
+@@ TauCeti.EuclideanHalfSpace.collarAmbientEquiv_symm_apply_snd_apply_zero_nonneg
+∀ (n : ℕ) (y : EuclideanHalfSpace (n + 1)), 0 ≤ ((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n).symm ↑y).2.ofLp 0
+@@ TauCeti.EuclideanHalfSpace.collarAmbientEquiv_symm_apply_snd_apply_zero
+∀ (n : ℕ) (y : EuclideanSpace ℝ (Fin (n + 1))),
+  ((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n).symm y).2.ofLp 0 = y.ofLp 0
+@@ TauCeti.EuclideanHalfSpace.collarModelDiffeomorph_symm_apply
+∀ (n : ℕ) (k : WithTop ℕ∞) (y : EuclideanHalfSpace (n + 1)),
+  (TauCeti.EuclideanHalfSpace.collarModelDiffeomorph n k).symm y =
+    (TauCeti.EuclideanHalfSpace.collarDiffeomorph n).symm y
+@@ TauCeti.EuclideanHalfSpace.collarAmbientEquiv_apply_zero
+∀ (n : ℕ) (x : EuclideanSpace ℝ (Fin n)) (t : EuclideanSpace ℝ (Fin 1)),
+  ((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n) (x, t)).ofLp 0 = t.ofLp 0
+@@ TauCeti.EuclideanHalfSpace.toHomeomorph_collarModelDiffeomorph
+∀ (n : ℕ) (k : WithTop ℕ∞),
+  (TauCeti.EuclideanHalfSpace.collarModelDiffeomorph n k).toHomeomorph =
+    (TauCeti.EuclideanHalfSpace.collarDiffeomorph n).toHomeomorph
+@@ TauCeti.EuclideanHalfSpace.collarDiffeomorph_symm_apply_coe
+∀ (n : ℕ) {k : WithTop ℕ∞} (y : EuclideanHalfSpace (n + 1)),
+  (((TauCeti.EuclideanHalfSpace.collarDiffeomorph n).symm y).1,
+      ↑((TauCeti.EuclideanHalfSpace.collarDiffeomorph n).symm y).2) =
+    (TauCeti.EuclideanHalfSpace.collarAmbientEquiv n).symm ↑y
+@@ TauCeti.EuclideanHalfSpace.euclideanHalfSpaceBoundaryProj_collarDiffeomorph
+∀ (n : ℕ) {k : WithTop ℕ∞} (p : EuclideanSpace ℝ (Fin n) × EuclideanHalfSpace 1),
+  (TauCeti.euclideanHalfSpaceBoundaryProj n) ↑((TauCeti.EuclideanHalfSpace.collarDiffeomorph n) p) = p.1
+@@ TauCeti.EuclideanHalfSpace.collarAmbientEquiv
+(n : ℕ) → (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin (n + 1))
+@@ TauCeti.EuclideanHalfSpace.collarDiffeomorph_symm_apply_fst
+∀ (n : ℕ) {k : WithTop ℕ∞} (y : EuclideanHalfSpace (n + 1)),
+  ((TauCeti.EuclideanHalfSpace.collarDiffeomorph n).symm y).1 = TauCeti.EuclideanHalfSpace.boundaryProj n y
+@@ TauCeti.EuclideanHalfSpace.collarDiffeomorph_apply_succ
+∀ (n : ℕ) {k : WithTop ℕ∞} (p : EuclideanSpace ℝ (Fin n) × EuclideanHalfSpace 1) (i : Fin n),
+  (↑((TauCeti.EuclideanHalfSpace.collarDiffeomorph n) p)).ofLp i.succ = p.1.ofLp i
+@@ TauCeti.euclideanHalfSpaceHomeomorphProd_symm_apply_zero
+∀ {n : ℕ} (p : EuclideanSpace ℝ (Fin n) × NNReal),
+  (↑((TauCeti.euclideanHalfSpaceHomeomorphProd n).symm p)).ofLp 0 = ↑p.2
+@@ TauCeti.sphereBicollar
+{E : Type u_1} →
+  {X : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (E → X) → ℝ → ↑(Metric.sphere 0 1) × ℝ → X
+@@ TauCeti.ballExterior
+{E : Type u_1} → {X : Type u_2} → [NormedAddCommGroup E] → (E → X) → ℝ → Set X
+@@ TauCeti.euclideanHalfSpaceOneHomeomorphNNReal
+EuclideanHalfSpace 1 ≃ₜ NNReal
+@@ TauCeti.isLocalDiffeomorph_sphereBicollar
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X] {φ : E → X} {r : ℝ} {n : ℕ}
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] {F : Type u_3} {H : Type u_4}
+  [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace ℝ F] [inst_6 : TopologicalSpace H] {I : ModelWithCorners ℝ F H}
+  [inst_7 : ChartedSpace H X] {k : WithTop ℕ∞},
+  IsLocalDiffeomorph (modelWithCornersSelf ℝ E) I k φ →
+    k ≤ ↑⊤ →
+      r ≠ 0 →
+        IsLocalDiffeomorph ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod (modelWithCornersSelf ℝ ℝ)) I k
+          (TauCeti.sphereBicollar φ r)
+@@ TauCeti.coe_euclideanHalfSpaceOneHomeomorphNNReal_apply
+∀ (x : EuclideanHalfSpace 1), ↑(TauCeti.euclideanHalfSpaceOneHomeomorphNNReal x) = (↑x).ofLp 0
+@@ TauCeti.euclideanHalfSpaceOneHomeomorphNNReal_symm_apply_zero
+∀ (t : NNReal), (↑(TauCeti.euclideanHalfSpaceOneHomeomorphNNReal.symm t)).ofLp 0 = ↑t
+@@ TauCeti.ballExterior_sdiff_image_sphere
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] (φ : E → X) (r : ℝ),
+  TauCeti.ballExterior φ r \ φ '' Metric.sphere 0 r = (φ '' Metric.closedBall 0 r)ᶜ
+@@ IsLocalDiffeomorph.range_subset_interior
+∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4}
+  [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] [BoundarylessManifold I M] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace 𝕜 F] {G : Type u_6} [inst_9 : TopologicalSpace G]
+  {J : ModelWithCorners 𝕜 F G} {N : Type u_7} [inst_10 : TopologicalSpace N] [inst_11 : ChartedSpace G N]
+  {k : WithTop ℕ∞} {f : M → N}, IsLocalDiffeomorph I J k f → k ≠ 0 → Set.range f ⊆ ModelWithCorners.interior N
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.euclideanHalfSpaceHomeomorphProd.eq_1
+∀ (n : ℕ),
+  TauCeti.euclideanHalfSpaceHomeomorphProd n =
+    (TauCeti.EuclideanHalfSpace.collarDiffeomorph n).toHomeomorph.symm.trans
+      ((Homeomorph.refl (EuclideanSpace ℝ (Fin n))).prodCongr TauCeti.euclideanHalfSpaceOneHomeomorphNNReal)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.euclideanHalfSpaceOneHomeomorphNNReal._proof_9
+Continuous fun x => ⟨(WithLp.toLp 2 ∘ fun a x => ↑a) x, ⋯⟩
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.euclideanHalfSpaceOneHomeomorphNNReal._proof_8
+Continuous fun x => Nonneg.mk (((fun f => f.ofLp 0) ∘ Subtype.val) x) ⋯
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.euclideanHalfSpaceOneHomeomorphNNReal._proof_6
+∀ (x : NNReal),
+  Nonneg.mk ((↑⟨WithLp.toLp 2 fun x_1 => ↑x, ⋯⟩).ofLp 0) ⋯ = Nonneg.mk ((↑⟨WithLp.toLp 2 fun x_1 => ↑x, ⋯⟩).ofLp 0) ⋯
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.euclideanHalfSpaceOneHomeomorphNNReal._proof_7
+∀ (x : { x // 0 ≤ x.ofLp 0 }), 0 ≤ (↑x).ofLp 0
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.euclideanHalfSpaceOneHomeomorphNNReal._proof_3
+∀ (x : EuclideanHalfSpace 1), 0 ≤ ↑(Nonneg.mk ((↑x).ofLp 0) ⋯)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.euclideanHalfSpaceOneHomeomorphNNReal._proof_1
+∀ (x : EuclideanHalfSpace 1), 0 ≤ (↑x).ofLp 0
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.euclideanHalfSpaceOneHomeomorphNNReal._proof_5
+∀ (x : NNReal), 0 ≤ (↑⟨WithLp.toLp 2 fun x_1 => ↑x, ⋯⟩).ofLp 0
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.euclideanHalfSpaceOneHomeomorphNNReal._proof_2
+(1 + 1).AtLeastTwo
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.euclideanHalfSpaceOneHomeomorphNNReal._proof_4
+∀ (x : EuclideanHalfSpace 1), ⟨WithLp.toLp 2 fun x_1 => ↑(Nonneg.mk ((↑x).ofLp 0) ⋯), ⋯⟩ = x
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.EuclideanHalfSpace.collarEquiv._proof_1
+NeZero (0 + 1)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.EuclideanHalfSpace.collarEquiv._proof_3
+∀ (n : ℕ) (p : EuclideanSpace ℝ (Fin n) × EuclideanHalfSpace 1),
+  0 ≤ ((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n) (p.1, ↑p.2)).ofLp 0
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.EuclideanHalfSpace.collarEquiv._proof_4
+∀ (n : ℕ) (p : EuclideanSpace ℝ (Fin n) × EuclideanHalfSpace 1),
+  0 ≤
+    ((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n).symm
+            ↑⟨(TauCeti.EuclideanHalfSpace.collarAmbientEquiv n) (p.1, ↑p.2), ⋯⟩).2.ofLp
+      0
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.EuclideanHalfSpace.collarEquiv._proof_6
+∀ (n : ℕ) (y : EuclideanHalfSpace (n + 1)),
+  0 ≤
+    ((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n)
+          ((((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n).symm ↑y).1,
+                ⟨((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n).symm ↑y).2, ⋯⟩).1,
+            ↑(((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n).symm ↑y).1,
+                  ⟨((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n).symm ↑y).2, ⋯⟩).2)).ofLp
+      0
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.EuclideanHalfSpace.collarEquiv._proof_5
+∀ (n : ℕ) (p : EuclideanSpace ℝ (Fin n) × EuclideanHalfSpace 1),
+  (((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n).symm
+          ↑⟨(TauCeti.EuclideanHalfSpace.collarAmbientEquiv n) (p.1, ↑p.2), ⋯⟩).1,
+      ⟨((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n).symm
+            ↑⟨(TauCeti.EuclideanHalfSpace.collarAmbientEquiv n) (p.1, ↑p.2), ⋯⟩).2,
+        ⋯⟩) =
+    p
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.EuclideanHalfSpace.collarEquiv._proof_2
+∀ (n : ℕ), NeZero (n + 1)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.EuclideanHalfSpace.collarEquiv._proof_7
+∀ (n : ℕ) (y : EuclideanHalfSpace (n + 1)),
+  ⟨(TauCeti.EuclideanHalfSpace.collarAmbientEquiv n)
+        ((((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n).symm ↑y).1,
+              ⟨((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n).symm ↑y).2, ⋯⟩).1,
+          ↑(((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n).symm ↑y).1,
+                ⟨((TauCeti.EuclideanHalfSpace.collarAmbientEquiv n).symm ↑y).2, ⋯⟩).2),
+      ⋯⟩ =
+    y
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.EuclideanHalfSpace.collarEquiv
+(n : ℕ) → EuclideanSpace ℝ (Fin n) × EuclideanHalfSpace 1 ≃ EuclideanHalfSpace (n + 1)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.EuclideanHalfSpace.collarAmbientEquiv._proof_2
+RingHomInvPair (RingHom.id ℝ) (RingHom.id ℝ)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.EuclideanHalfSpace.collarAmbientEquiv._proof_3
+RingHomCompTriple (RingHom.id ℝ) (RingHom.id ℝ) (RingHom.id ℝ)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.EuclideanHalfSpace.collarAmbientEquiv.eq_1
+∀ (n : ℕ),
+  TauCeti.EuclideanHalfSpace.collarAmbientEquiv n =
+    ((ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin n))).prodCongr
+          ((EuclideanSpace.equiv (Fin 1) ℝ).trans (ContinuousLinearEquiv.piUnique ℝ fun x => ℝ))).trans
+      (TauCeti.euclideanHalfSpaceBoundaryNormalEquiv n)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.EuclideanHalfSpace.collarAmbientEquiv._proof_4
+RingHomCompTriple (RingHom.id ℝ) (RingHom.id ℝ) (RingHom.id ℝ)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.EuclideanHalfSpace.collarAmbientEquiv._proof_1
+RingHomCompTriple (RingHom.id ℝ) (RingHom.id ℝ) (RingHom.id ℝ)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.EuclideanHalfSpace.collarDiffeomorph._proof_2
+∀ (n : ℕ) {k : WithTop ℕ∞},
+  ContMDiff (modelWithCornersEuclideanHalfSpace (n + 1))
+    ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod (modelWithCornersEuclideanHalfSpace 1)) k
+    ⇑(TauCeti.EuclideanHalfSpace.collarEquiv✝ n).symm
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.EuclideanHalfSpace.collarDiffeomorph._proof_1
+∀ (n : ℕ) {k : WithTop ℕ∞},
+  ContMDiff ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod (modelWithCornersEuclideanHalfSpace 1))
+    (modelWithCornersEuclideanHalfSpace (n + 1)) k ⇑(TauCeti.EuclideanHalfSpace.collarEquiv✝ n)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.TauCeti.EuclideanHalfSpace.collarModelDiffeomorph._proof_1
+∀ (k : WithTop ℕ∞), k ≤ ⊤
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.ModelWithCorners.exists_continuousLinearEquiv_image_range_prod._simp_1_1
+∀ {α : Type u} {β : Type v} (f : α → β) (s : Set α) (y : β), (y ∈ f '' s) = ∃ x ∈ s, f x = y
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.ModelWithCorners.exists_continuousLinearEquiv_image_range_prod._simp_1_2
+∀ {α : Type u} {β : Type v} {s : Set α} {t : Set β} {p : α × β}, (p ∈ s ×ˢ t) = (p.1 ∈ s ∧ p.2 ∈ t)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.ModelWithCorners.exists_continuousLinearEquiv_image_range_prod._simp_1_4
+∀ {α : Type u_1} {β : Type u_2} {p : α × β → Prop}, (∃ x, p x) = ∃ a b, p (a, b)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.ModelWithCorners.exists_continuousLinearEquiv_image_range_prod.match_1_5
+∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] {n : ℕ}
+  (hn : Module.finrank ℝ E = n) (v : EuclideanSpace ℝ (Fin n)) (s : EuclideanSpace ℝ (Fin 1)),
+  let e := ContinuousLinearEquiv.ofFinrankEq ⋯;
+  ∀ (motive : (∃ a, ∃ b ∈ Set.range ↑(modelWithCornersEuclideanHalfSpace 1), e a = v ∧ b = s) → Prop)
+    (x : ∃ a, ∃ b ∈ Set.range ↑(modelWithCornersEuclideanHalfSpace 1), e a = v ∧ b = s),
+    (∀ (w : E) (w_1 : EuclideanSpace ℝ (Fin 1)) (hb : w_1 ∈ Set.range ↑(modelWithCornersEuclideanHalfSpace 1))
+        (left : e w = v) (hs : w_1 = s), motive ⋯) →
+      motive x
+@@ _private.TauCeti.Geometry.Manifold.Boundary.Collar.Basic.0.ModelWithCorners.exists_continuousLinearEquiv_image_range_prod._simp_1_3
+∀ {α : Type u} (x : α), (x ∈ Set.univ) = True
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.sideOffRangeChart.eq_1
+∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M] {C : Set M}
+  [inst_1 : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M] (x : ↑C),
+  TauCeti.IsBicollar.sideOffRangeChart✝ x =
+    (chartAt (EuclideanSpace ℝ (Fin (n + 1))) ↑x).trans
+      (Topology.IsOpenEmbedding.toOpenPartialHomeomorph (TauCeti.EuclideanHalfSpace.interiorEmbedding n) ⋯)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.sideOffRangeChart._proof_1
+∀ {n : ℕ}, Nonempty (EuclideanSpace ℝ (Fin (n + 1)))
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.sideOffRangeChart
+{n : ℕ} →
+  {M : Type u_1} →
+    [inst : TopologicalSpace M] →
+      {C : Set M} →
+        [ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M] → ↑C → OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.collarChart_symm_mem_collarChart_source
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (y y' : N) {z : EuclideanHalfSpace (n + 1)},
+  ↑(TauCeti.IsBicollar.collarChart hC hb y).symm z ∈ (TauCeti.IsBicollar.collarChart hC hb y').source →
+    ↑(chartAt (EuclideanSpace ℝ (Fin n)) y).symm ((TauCeti.EuclideanHalfSpace.collarDiffeomorph n).symm z).1 ∈
+      (chartAt (EuclideanSpace ℝ (Fin n)) y').source
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.boundary_sideChartedSpaceOfCharts._simp_1_1
+∀ {α : Type u} {β : Type v} {f : α → β} {s : Set β} {a : α}, (a ∈ f ⁻¹' s) = (f a ∈ s)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.contMDiffAt_collarChart_symm_coe
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {b : N × ℝ → M} {k : WithTop ℕ∞} {F : Type u_3} {H : Type u_4}
+  [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] [inst_5 : TopologicalSpace H] {I : ModelWithCorners ℝ F H}
+  [inst_6 : ChartedSpace H M] [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) k N],
+  ContMDiff ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod (modelWithCornersSelf ℝ ℝ)) I k b →
+    ∀ (y : N) {z : EuclideanHalfSpace (n + 1)},
+      ((TauCeti.EuclideanHalfSpace.collarDiffeomorph n).symm z).1 ∈ (chartAt (EuclideanSpace ℝ (Fin n)) y).target →
+        ContMDiffAt (modelWithCornersEuclideanHalfSpace (n + 1)) I k
+          (fun z =>
+            b
+              (↑(chartAt (EuclideanSpace ℝ (Fin n)) y).symm ((TauCeti.EuclideanHalfSpace.collarDiffeomorph n).symm z).1,
+                (↑((TauCeti.EuclideanHalfSpace.collarDiffeomorph n).symm z).2).ofLp 0))
+          z
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.mem_offRangeChart_source_iff._simp_1_3
+∀ {α : Type u} {β : Type v} {f : α → β} {s : Set β} {a : α}, (a ∈ f ⁻¹' s) = (f a ∈ s)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.mem_offRangeChart_source_iff._simp_1_2
+∀ {α : Type u} (x : α) (a b : Set α), (x ∈ a ∩ b) = (x ∈ a ∧ x ∈ b)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.isOpenEmbedding_collarPiece.match_1_1
+∀ {M : Type u_1} {N : Type u_2} {b : N × ℝ → M} {C : Set M} (x : ↑C) (motive : x ∈ Subtype.val ⁻¹' Set.range b → Prop)
+  (x_1 : x ∈ Subtype.val ⁻¹' Set.range b), (∀ (p : N × ℝ) (hp : b p = ↑x), motive ⋯) → motive x_1
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.offRangeChart.eq_1
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] {f : N → M} {C : Set M}
+  (hCo : IsOpen (C \ Set.range f)) (x : ↑C) (hx : ↑x ∉ Set.range f)
+  (e : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))),
+  TauCeti.IsBicollar.offRangeChart hCo x hx e =
+    (Topology.IsOpenEmbedding.toOpenPartialHomeomorph (Set.inclusion ⋯) ⋯).symm.trans
+      ((Topology.IsOpenEmbedding.toOpenPartialHomeomorph Subtype.val ⋯).trans e)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.offRangeChart._proof_1
+∀ {M : Type u_1} {N : Type u_2} {f : N → M} {C : Set M}, C \ Set.range f ⊆ C
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.offRangeChart._proof_2
+∀ {M : Type u_1} {N : Type u_2} {f : N → M} {C : Set M} (x : ↑C), ↑x ∉ Set.range f → Nonempty ↑(C \ Set.range f)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.offRangeChart._proof_3
+∀ {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] {f : N → M} {C : Set M},
+  IsOpen (C \ Set.range f) → Topology.IsOpenEmbedding Subtype.val
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.contMDiffOn_sideOffRangeChart_symm._simp_1_3
+∀ {α : Type u} {β : Type v} {f : α → β} {s : Set β} {a : α}, (a ∈ f ⁻¹' s) = (f a ∈ s)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.contMDiffOn_sideOffRangeChart_symm._simp_1_2
+∀ {α : Type u} (x : α) (a b : Set α), (x ∈ a ∩ b) = (x ∈ a ∧ x ∈ b)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.contMDiffOn_sideOffRangeChart_symm
+∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M] {C : Set M} {k : WithTop ℕ∞}
+  [inst_1 : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) k M] (x : ↑C),
+  ContMDiffOn (modelWithCornersEuclideanHalfSpace (n + 1)) (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) k
+    (↑(TauCeti.IsBicollar.sideOffRangeChart✝ x).symm) (TauCeti.IsBicollar.sideOffRangeChart✝ x).target
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.sideChartedSpaceOfCharts._proof_1
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f))
+  (e : (x : ↑C) → ↑x ∉ Set.range f → OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))) (x : ↑C),
+  TauCeti.IsBicollar.atlasChart✝ hb hC hCo e x ∈ Set.range (TauCeti.IsBicollar.atlasChart✝ hb hC hCo e)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.contMDiffAt_collarChart_symm_pair
+∀ {n : ℕ} {N : Type u_2} [inst : TopologicalSpace N] [inst_1 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N]
+  {k : WithTop ℕ∞} [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) k N] (y : N)
+  {z : EuclideanHalfSpace (n + 1)},
+  ((TauCeti.EuclideanHalfSpace.collarDiffeomorph n).symm z).1 ∈ (chartAt (EuclideanSpace ℝ (Fin n)) y).target →
+    ContMDiffAt (modelWithCornersEuclideanHalfSpace (n + 1))
+      ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod (modelWithCornersEuclideanHalfSpace 1)) k
+      (fun z =>
+        (↑(chartAt (EuclideanSpace ℝ (Fin n)) y).symm ((TauCeti.EuclideanHalfSpace.collarDiffeomorph n).symm z).1,
+          ((TauCeti.EuclideanHalfSpace.collarDiffeomorph n).symm z).2))
+      z
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.mem_target_and_coe_symm_eq_of_mem_offRangeChart_target._simp_1_3
+∀ {α : Type u} {β : Type v} {f : α → β} {s : Set β} {a : α}, (a ∈ f ⁻¹' s) = (f a ∈ s)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.mem_target_and_coe_symm_eq_of_mem_offRangeChart_target._simp_1_2
+∀ {α : Type u} (x : α) (a b : Set α), (x ∈ a ∩ b) = (x ∈ a ∧ x ∈ b)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.mem_target_and_coe_symm_eq_of_mem_offRangeChart_target
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] {f : N → M} {C : Set M}
+  (hCo : IsOpen (C \ Set.range f)) (x : ↑C) (hx : ↑x ∉ Set.range f)
+  (e : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))) {z : EuclideanHalfSpace (n + 1)},
+  z ∈ (TauCeti.IsBicollar.offRangeChart hCo x hx e).target →
+    z ∈ e.target ∧ ↑(↑(TauCeti.IsBicollar.offRangeChart hCo x hx e).symm z) = ↑e.symm z
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.sideOffRangeChart_val_zero
+∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M] {C : Set M}
+  [inst_1 : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M] (x : ↑C),
+  (↑(↑(TauCeti.IsBicollar.sideOffRangeChart✝ x) ↑x)).ofLp 0 = 0 ↔ ↑x ∈ ∅
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.exists_collarPiece_eq_offRangeChart_symm
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f)) (x : ↑C)
+  (hx : ↑x ∉ Set.range f) (e : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))) (y : N)
+  {w : EuclideanHalfSpace (n + 1)},
+  w ∈ ((TauCeti.IsBicollar.offRangeChart hCo x hx e).symm.trans (TauCeti.IsBicollar.collarChart hC hb y)).source →
+    ∃ q,
+      TauCeti.IsBicollar.collarPiece hC q = ↑(TauCeti.IsBicollar.offRangeChart hCo x hx e).symm w ∧
+        q.1 ∈ (chartAt (EuclideanSpace ℝ (Fin n)) y).source ∧ 0 < (↑q.2).ofLp 0 ∧ ↑e.symm w = b (q.1, (↑q.2).ofLp 0)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.atlasChart.congr_simp
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b b_1 : N × ℝ → M} (e_b : b = b_1) {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f))
+  (e e_1 : (x : ↑C) → ↑x ∉ Set.range f → OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))),
+  e = e_1 →
+    ∀ (x x_1 : ↑C),
+      x = x_1 → TauCeti.IsBicollar.atlasChart✝ hb hC hCo e x = TauCeti.IsBicollar.atlasChart✝ ⋯ ⋯ hCo e_1 x_1
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.atlasChart.eq_1
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f))
+  (e : (x : ↑C) → ↑x ∉ Set.range f → OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))) (x : ↑C),
+  TauCeti.IsBicollar.atlasChart✝ hb hC hCo e x =
+    if h : ↑x ∈ Set.range f then TauCeti.IsBicollar.collarChart hC hb (Exists.choose h)
+    else TauCeti.IsBicollar.offRangeChart hCo x h (e x h)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.atlasChart
+{n : ℕ} →
+  {M : Type u_1} →
+    {N : Type u_2} →
+      [inst : TopologicalSpace M] →
+        [inst_1 : TopologicalSpace N] →
+          [ChartedSpace (EuclideanSpace ℝ (Fin n)) N] →
+            {f : N → M} →
+              {b : N × ℝ → M} →
+                {C : Set M} →
+                  TauCeti.IsBicollar f b →
+                    b ⁻¹' C = Set.univ ×ˢ Set.Ici 0 →
+                      IsOpen (C \ Set.range f) →
+                        ((x : ↑C) → ↑x ∉ Set.range f → OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))) →
+                          ↑C → OpenPartialHomeomorph (↑C) (EuclideanHalfSpace (n + 1))
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.atlasChart_spec
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f)) {D : Set M}
+  (e : (x : ↑C) → ↑x ∉ Set.range f → OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))),
+  (∀ (x : ↑C) (hx : ↑x ∉ Set.range f), ↑x ∈ (e x hx).source) →
+    (∀ (x : ↑C) (hx : ↑x ∉ Set.range f), (↑(↑(e x hx) ↑x)).ofLp 0 = 0 ↔ ↑x ∈ D) →
+      ∀ (x : ↑C),
+        x ∈ (TauCeti.IsBicollar.atlasChart✝ hb hC hCo e x).source ∧
+          ((↑(↑(TauCeti.IsBicollar.atlasChart✝ hb hC hCo e x) x)).ofLp 0 = 0 ↔ ↑x ∈ Set.range f ∪ D)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.mem_atlasChart_source
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f))
+  (e : (x : ↑C) → ↑x ∉ Set.range f → OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))),
+  (∀ (x : ↑C) (hx : ↑x ∉ Set.range f), ↑x ∈ (e x hx).source) →
+    ∀ (x : ↑C), x ∈ (TauCeti.IsBicollar.atlasChart✝ hb hC hCo e x).source
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.contMDiffOn_sideOffRangeChart._simp_1_2
+∀ {α : Type u} (x : α) (a b : Set α), (x ∈ a ∩ b) = (x ∈ a ∧ x ∈ b)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.contMDiffOn_sideOffRangeChart._simp_1_3
+∀ {α : Type u} {β : Type v} {f : α → β} {s : Set β} {a : α}, (a ∈ f ⁻¹' s) = (f a ∈ s)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.contMDiffOn_sideOffRangeChart
+∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M] {C : Set M} {k : WithTop ℕ∞}
+  [inst_1 : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) k M] (x : ↑C),
+  ContMDiffOn (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) (modelWithCornersEuclideanHalfSpace (n + 1)) k
+    (↑(TauCeti.IsBicollar.sideOffRangeChart✝ x)) (TauCeti.IsBicollar.sideOffRangeChart✝ x).source
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.isOpenEmbedding_inclusion_sdiff
+∀ {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] {f : N → M} {C : Set M},
+  IsOpen (C \ Set.range f) → Topology.IsOpenEmbedding (Set.inclusion ⋯)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.collarChart_spec._simp_1_5
+∀ {α : Type u} (x : α), (x ∈ Set.univ) = True
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.collarChart_spec._simp_1_2
+∀ {α : Type u} (x : α) (a b : Set α), (x ∈ a ∩ b) = (x ∈ a ∧ x ∈ b)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.collarChart_spec._simp_1_4
+∀ {α : Type u} {β : Type v} {s : Set α} {t : Set β} {p : α × β}, (p ∈ s ×ˢ t) = (p.1 ∈ s ∧ p.2 ∈ t)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.collarChart_spec._simp_1_3
+∀ {α : Type u} {β : Type v} {f : α → β} {s : Set β} {a : α}, (a ∈ f ⁻¹' s) = (f a ∈ s)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.collarChart_spec
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hb : TauCeti.IsBicollar f b) (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (y : N) {x : ↑C},
+  ↑x = f y →
+    x ∈ (TauCeti.IsBicollar.collarChart hC hb y).source ∧ (↑(↑(TauCeti.IsBicollar.collarChart hC hb y) x)).ofLp 0 = 0
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.contMDiffAt_collarDiffeomorph_chartAt
+∀ {n : ℕ} {N : Type u_2} [inst : TopologicalSpace N] [inst_1 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N]
+  {k : WithTop ℕ∞} [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) k N] (y : N)
+  {g : EuclideanHalfSpace (n + 1) → N × EuclideanHalfSpace 1} {z : EuclideanHalfSpace (n + 1)},
+  ContMDiffAt (modelWithCornersEuclideanHalfSpace (n + 1))
+      ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod (modelWithCornersEuclideanHalfSpace 1)) k g z →
+    (g z).1 ∈ (chartAt (EuclideanSpace ℝ (Fin n)) y).source →
+      ContMDiffAt (modelWithCornersEuclideanHalfSpace (n + 1)) (modelWithCornersEuclideanHalfSpace (n + 1)) k
+        (fun z =>
+          (TauCeti.EuclideanHalfSpace.collarDiffeomorph n) (↑(chartAt (EuclideanSpace ℝ (Fin n)) y) (g z).1, (g z).2))
+        z
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.sideChartedSpace.eq_1
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  [inst_3 : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M] (hb : TauCeti.IsBicollar f b)
+  (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hCo : IsOpen (C \ Set.range f)),
+  hb.sideChartedSpace hC hCo =
+    hb.sideChartedSpaceOfCharts hC hCo (fun x x_1 => TauCeti.IsBicollar.sideOffRangeChart✝ x) ⋯
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.collarChart._proof_1
+∀ {n : ℕ}, NeZero (n + 1)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.collarChart._proof_2
+∀ {N : Type u_1} (y : N), Nonempty (N × EuclideanHalfSpace 1)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.collarChart.eq_1
+∀ {n : ℕ} {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace N]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) N] {f : N → M} {b : N × ℝ → M} {C : Set M}
+  (hC : b ⁻¹' C = Set.univ ×ˢ Set.Ici 0) (hb : TauCeti.IsBicollar f b) (y : N),
+  TauCeti.IsBicollar.collarChart hC hb y =
+    (Topology.IsOpenEmbedding.toOpenPartialHomeomorph (TauCeti.IsBicollar.collarPiece hC) ⋯).symm.trans
+      (((chartAt (EuclideanSpace ℝ (Fin n)) y).prod (OpenPartialHomeomorph.refl (EuclideanHalfSpace 1))).trans
+        (TauCeti.EuclideanHalfSpace.collarDiffeomorph n).toHomeomorph.toOpenPartialHomeomorph)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.mem_sideOffRangeChart_source
+∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M] {C : Set M}
+  [inst_1 : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M] (x : ↑C),
+  ↑x ∈ (TauCeti.IsBicollar.sideOffRangeChart✝ x).source
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.collarPiece._proof_1
+NeZero (0 + 1)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.collarPiece._proof_2
+∀ {M : Type u_2} {N : Type u_1} {b : N × ℝ → M} {C : Set M},
+  b ⁻¹' C = Set.univ ×ˢ Set.Ici 0 → ∀ (p : N × EuclideanHalfSpace 1), (p.1, (↑p.2).ofLp 0) ∈ b ⁻¹' C
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BicollarSide.0.TauCeti.IsBicollar.inclusion_sdiff_symm_apply
+∀ {M : Type u_1} {N : Type u_2} [inst : TopologicalSpace M] {f : N → M} {C : Set M} (hCo : IsOpen (C \ Set.range f))
+  [inst_1 : Nonempty ↑(C \ Set.range f)] {c : ↑C} (hc : ↑c ∉ Set.range f),
+  ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph (Set.inclusion ⋯) ⋯).symm c = ⟨↑c, ⋯⟩
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.0.Topology.IsOpenEmbedding.ballExteriorChartedSpace._proof_1
+∀ {E : Type u_2} {X : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X] {φ : E → X} {r : ℝ}
+  [inst_2 : InnerProductSpace ℝ E],
+  Topology.IsOpenEmbedding φ → 0 < r → TauCeti.IsBicollar (fun u => φ (r • ↑u)) (TauCeti.sphereBicollar φ r)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.0.Topology.IsOpenEmbedding.ballExteriorChartedSpace._proof_3
+∀ {E : Type u_2} {X : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X] {φ : E → X} {r : ℝ} {n : ℕ}
+  [inst_2 : InnerProductSpace ℝ E] [Fact (Module.finrank ℝ E = n + 1)] [T2Space X],
+  Topology.IsOpenEmbedding φ → 0 < r → IsOpen (TauCeti.ballExterior φ r \ Set.range fun u => φ (r • ↑u))
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.0.Topology.IsOpenEmbedding.ballExteriorChartedSpace._proof_2
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X] {φ : E → X} {r : ℝ}
+  [inst_2 : InnerProductSpace ℝ E],
+  Topology.IsOpenEmbedding φ → 0 < r → TauCeti.sphereBicollar φ r ⁻¹' TauCeti.ballExterior φ r = Set.univ ×ˢ Set.Ici 0
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.0.TauCeti.preimage_sphereBicollar_ballExterior._simp_1_2
+∀ {E : Type u_4} [inst : SeminormedAddGroup E] {a : E} {r : ℝ}, (a ∈ Metric.ball 0 r) = (‖a‖ < r)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.0.TauCeti.preimage_sphereBicollar_ballExterior._simp_1_4
+∀ {α : Type u} (x : α), (x ∈ Set.univ) = True
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.0.TauCeti.preimage_sphereBicollar_ballExterior._simp_1_5
+∀ {α : Type u_1} [inst : Preorder α] {b x : α}, (x ∈ Set.Ici b) = (b ≤ x)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.0.TauCeti.preimage_sphereBicollar_ballExterior._simp_1_6
+∀ {α : Type u_1} [inst : LinearOrder α] {a b : α}, (¬a < b) = (b ≤ a)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.0.TauCeti.preimage_sphereBicollar_ballExterior._simp_1_1
+∀ {α : Type u} {β : Type v} {f : α → β} {s : Set β} {a : α}, (a ∈ f ⁻¹' s) = (f a ∈ s)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.0.TauCeti.preimage_sphereBicollar_ballExterior._simp_1_3
+∀ {α : Type u} {β : Type v} {s : Set α} {t : Set β} {p : α × β}, (p ∈ s ×ˢ t) = (p.1 ∈ s ∧ p.2 ∈ t)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.0.TauCeti.ballExterior.eq_1
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] (φ : E → X) (r : ℝ),
+  TauCeti.ballExterior φ r = (φ '' Metric.ball 0 r)ᶜ
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.mem_exterior_range
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] {φ : E → X} {r : ℝ},
+  Topology.IsOpenEmbedding φ →
+    0 < r →
+      ∀ (u : ↑(Topology.IsOpenEmbedding.S✝ E)), Topology.IsOpenEmbedding.f✝ φ r u ∈ Topology.IsOpenEmbedding.C✝ φ r
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.injective_range
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] {φ : E → X} {r : ℝ},
+  Topology.IsOpenEmbedding φ → 0 < r → Function.Injective (Topology.IsOpenEmbedding.f✝ φ r)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.C
+{E : Type u_1} → {X : Type u_2} → [NormedAddCommGroup E] → (E → X) → ℝ → Set X
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.S
+(E : Type u_3) → [NormedAddCommGroup E] → Set E
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.chartAt_homeomorph_of_mem_range
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (hφi : Set.range φ ⊆ ModelWithCorners.interior X)
+  (p q : ↑(ModelWithCorners.boundary ↑(Topology.IsOpenEmbedding.C✝ φ r))),
+  ↑↑p ∈ Set.range (Topology.IsOpenEmbedding.f✝ φ r) →
+    q ∈ (chartAt (EuclideanSpace ℝ (Fin n)) p).source →
+      ↑(chartAt (EuclideanSpace ℝ (Fin n)) ((Topology.IsOpenEmbedding.boundarySumHomeomorph✝ hφ hr hφi) p))
+          ((Topology.IsOpenEmbedding.boundarySumHomeomorph✝ hφ hr hφi) q) =
+        ↑(chartAt (EuclideanSpace ℝ (Fin n)) p) q
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundarySumHomeomorph._proof_5
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r),
+  (Topology.IsClosedEmbedding fun q => ↑↑q) →
+    Topology.IsClosedEmbedding (Topology.IsOpenEmbedding.f✝ φ r) →
+      Topology.IsClosedEmbedding (Topology.IsOpenEmbedding.rangePoint✝ hφ hr)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundarySumHomeomorph._proof_8
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (hφi : Set.range φ ⊆ ModelWithCorners.interior X),
+  Topology.IsClosedEmbedding (Topology.IsOpenEmbedding.boundaryPoint✝ hφ hr hφi) →
+    Topology.IsClosedEmbedding (Topology.IsOpenEmbedding.rangePoint✝ hφ hr) →
+      Function.Injective
+          (Sum.elim (Topology.IsOpenEmbedding.boundaryPoint✝ hφ hr hφi) (Topology.IsOpenEmbedding.rangePoint✝ hφ hr)) →
+        Topology.IsEmbedding
+          (Sum.elim (Topology.IsOpenEmbedding.boundaryPoint✝ hφ hr hφi) (Topology.IsOpenEmbedding.rangePoint✝ hφ hr))
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundarySumHomeomorph._proof_6
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (hφi : Set.range φ ⊆ ModelWithCorners.interior X),
+  Topology.IsClosedEmbedding (Topology.IsOpenEmbedding.boundaryPoint✝ hφ hr hφi) →
+    Topology.IsClosedEmbedding (Topology.IsOpenEmbedding.rangePoint✝ hφ hr) →
+      Function.Injective
+        (Sum.elim (Topology.IsOpenEmbedding.boundaryPoint✝ hφ hr hφi) (Topology.IsOpenEmbedding.rangePoint✝ hφ hr))
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundarySumHomeomorph._proof_7
+∀ {E : Type u_2} {X : Type u_1} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (hφi : Set.range φ ⊆ ModelWithCorners.interior X)
+  (q : ↑(ModelWithCorners.boundary ↑(Topology.IsOpenEmbedding.C✝ φ r))),
+  ∃ a, Sum.elim (Topology.IsOpenEmbedding.boundaryPoint✝ hφ hr hφi) (Topology.IsOpenEmbedding.rangePoint✝ hφ hr) a = q
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundarySumHomeomorph._proof_1
+∀ {E : Type u_2} {X : Type u_1} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r), Topology.IsClosedEmbedding (Subtype.val ∘ Subtype.val)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundarySumHomeomorph._proof_3
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] {φ : E → X} {r : ℝ}, Topology.IsOpenEmbedding φ → Continuous (φ ∘ fun u => r • ↑u)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundarySumHomeomorph.congr_simp
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (hφi : Set.range φ ⊆ ModelWithCorners.interior X),
+  Topology.IsOpenEmbedding.boundarySumHomeomorph✝ hφ hr hφi = Topology.IsOpenEmbedding.boundarySumHomeomorph✝ hφ hr hφi
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundarySumHomeomorph._proof_2
+∀ {E : Type u_2} {X : Type u_1} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (hφi : Set.range φ ⊆ ModelWithCorners.interior X),
+  (Topology.IsClosedEmbedding fun q => ↑↑q) →
+    Topology.IsClosedEmbedding (Topology.IsOpenEmbedding.boundaryPoint✝ hφ hr hφi)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundarySumHomeomorph._proof_4
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [T2Space X] {φ : E → X} {r : ℝ},
+  Topology.IsOpenEmbedding φ →
+    0 < r →
+      FiniteDimensional ℝ E →
+        Continuous (Topology.IsOpenEmbedding.f✝ φ r) → Topology.IsClosedEmbedding (Topology.IsOpenEmbedding.f✝ φ r)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundarySumHomeomorph
+{E : Type u_1} →
+  {X : Type u_2} →
+    {n : ℕ} →
+      [inst : NormedAddCommGroup E] →
+        [inst_1 : TopologicalSpace X] →
+          [inst_2 : InnerProductSpace ℝ E] →
+            [inst_3 : Fact (Module.finrank ℝ E = n + 1)] →
+              [inst_4 : T2Space X] →
+                [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] →
+                  {φ : E → X} →
+                    {r : ℝ} →
+                      (hφ : Topology.IsOpenEmbedding φ) →
+                        (hr : 0 < r) →
+                          Set.range φ ⊆ ModelWithCorners.interior X →
+                            ↑(ModelWithCorners.boundary ↑(Topology.IsOpenEmbedding.C✝ φ r)) ≃ₜ
+                              ↑(ModelWithCorners.boundary X) ⊕ ↑(Topology.IsOpenEmbedding.S✝ E)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundarySumHomeomorph_apply_of_mem_range
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (hφi : Set.range φ ⊆ ModelWithCorners.interior X)
+  (q : ↑(ModelWithCorners.boundary ↑(Topology.IsOpenEmbedding.C✝ φ r)))
+  (hq : ↑↑q ∈ Set.range (Topology.IsOpenEmbedding.f✝ φ r)),
+  (Topology.IsOpenEmbedding.boundarySumHomeomorph✝ hφ hr hφi) q = Sum.inr (Exists.choose hq)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundarySumHomeomorph_apply_of_notMem_range
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (hφi : Set.range φ ⊆ ModelWithCorners.interior X)
+  (q : ↑(ModelWithCorners.boundary ↑(Topology.IsOpenEmbedding.C✝ φ r)))
+  (hq : ↑↑q ∉ Set.range (Topology.IsOpenEmbedding.f✝ φ r)),
+  (Topology.IsOpenEmbedding.boundarySumHomeomorph✝ hφ hr hφi) q = Sum.inl ⟨↑↑q, ⋯⟩
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.f
+{E : Type u_1} →
+  {X : Type u_2} →
+    [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (E → X) → ℝ → ↑(Topology.IsOpenEmbedding.S✝ E) → X
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundarySumHomeomorph_symm_apply_inr
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (hφi : Set.range φ ⊆ ModelWithCorners.interior X) (u : ↑(Topology.IsOpenEmbedding.S✝ E)),
+  (Topology.IsOpenEmbedding.boundarySumHomeomorph✝ hφ hr hφi).symm (Sum.inr u) =
+    Topology.IsOpenEmbedding.rangePoint✝ hφ hr u
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.eventually_chartAt_homeomorph
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (hφi : Set.range φ ⊆ ModelWithCorners.interior X)
+  (p : ↑(ModelWithCorners.boundary ↑(Topology.IsOpenEmbedding.C✝ φ r))),
+  ∀ᶠ (q : ↑(ModelWithCorners.boundary ↑(Topology.IsOpenEmbedding.C✝ φ r))) in nhds p,
+    ↑(chartAt (EuclideanSpace ℝ (Fin n)) ((Topology.IsOpenEmbedding.boundarySumHomeomorph✝ hφ hr hφi) p))
+        ((Topology.IsOpenEmbedding.boundarySumHomeomorph✝ hφ hr hφi) q) =
+      ↑(chartAt (EuclideanSpace ℝ (Fin n)) p) q
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundary_of_notMem_range
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (q : ↑(ModelWithCorners.boundary ↑(Topology.IsOpenEmbedding.C✝ φ r))),
+  ↑↑q ∉ Set.range (Topology.IsOpenEmbedding.f✝ φ r) → ↑↑q ∈ ModelWithCorners.boundary X
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundaryBallExteriorDiffeomorphSum.eq_1
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} {k : WithTop ℕ∞}
+  [inst_6 : IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) k X] (hφ : Topology.IsOpenEmbedding φ)
+  (hφd : IsLocalDiffeomorph (modelWithCornersSelf ℝ E) (modelWithCornersEuclideanHalfSpace (n + 1)) k φ) (hk : k ≤ ↑⊤)
+  (hr : 0 < r) (hk0 : k ≠ 0),
+  hφ.boundaryBallExteriorDiffeomorphSum hφd hk hr hk0 =
+    have _hφi := ⋯;
+    (Topology.IsOpenEmbedding.boundarySumHomeomorph✝ hφ hr _hφi).toDiffeomorphOfChartAt
+      (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin n))) ⋯ k
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundaryBallExteriorDiffeomorphSum._proof_2
+RingHomInvPair (RingHom.id ℝ) (RingHom.id ℝ)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundaryBallExteriorDiffeomorphSum._proof_3
+∀ {E : Type u_2} {X : Type u_1} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (_hφi : Set.range φ ⊆ ModelWithCorners.interior X)
+  (p : ↑(ModelWithCorners.boundary ↑(Topology.IsOpenEmbedding.C✝ φ r))),
+  ∀ᶠ (x : ↑(ModelWithCorners.boundary ↑(Topology.IsOpenEmbedding.C✝ φ r))) in nhds p,
+    ↑(chartAt (EuclideanSpace ℝ (Fin n)) ((Topology.IsOpenEmbedding.boundarySumHomeomorph✝ hφ hr _hφi) p))
+        ((Topology.IsOpenEmbedding.boundarySumHomeomorph✝ hφ hr _hφi) x) =
+      (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin n))) (↑(chartAt (EuclideanSpace ℝ (Fin n)) p) x)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundaryBallExteriorDiffeomorphSum._proof_1
+∀ {E : Type u_2} {X : Type u_1} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {k : WithTop ℕ∞},
+  IsLocalDiffeomorph (modelWithCornersSelf ℝ E) (modelWithCornersEuclideanHalfSpace (n + 1)) k φ →
+    k ≠ 0 → Set.range φ ⊆ ModelWithCorners.interior X
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.range_normal_eq_zero
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (q : ↑(ModelWithCorners.boundary ↑(Topology.IsOpenEmbedding.C✝ φ r)))
+  (u : ↑(Topology.IsOpenEmbedding.S✝ E)) (v : ↑(Topology.IsOpenEmbedding.S✝ E) × EuclideanHalfSpace 1),
+  TauCeti.IsBicollar.collarPiece ⋯ v = ↑q → ↑q ∈ (TauCeti.IsBicollar.collarChart ⋯ ⋯ u).source → v.2 = 0
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundarySumHomeomorph_symm_apply_inl
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (hφi : Set.range φ ⊆ ModelWithCorners.interior X) (x : ↑(ModelWithCorners.boundary X)),
+  (Topology.IsOpenEmbedding.boundarySumHomeomorph✝ hφ hr hφi).symm (Sum.inl x) =
+    Topology.IsOpenEmbedding.boundaryPoint✝ hφ hr hφi x
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.chartAt_homeomorph_of_notMem_range
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (hφi : Set.range φ ⊆ ModelWithCorners.interior X)
+  (p q : ↑(ModelWithCorners.boundary ↑(Topology.IsOpenEmbedding.C✝ φ r))),
+  ↑↑p ∉ Set.range (Topology.IsOpenEmbedding.f✝ φ r) →
+    q ∈ (chartAt (EuclideanSpace ℝ (Fin n)) p).source →
+      ↑(chartAt (EuclideanSpace ℝ (Fin n)) ((Topology.IsOpenEmbedding.boundarySumHomeomorph✝ hφ hr hφi) p))
+          ((Topology.IsOpenEmbedding.boundarySumHomeomorph✝ hφ hr hφi) q) =
+        ↑(chartAt (EuclideanSpace ℝ (Fin n)) p) q
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.notMem_range_of_mem_boundary
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ},
+  Set.range φ ⊆ ModelWithCorners.interior X →
+    ∀ {x : X}, x ∈ ModelWithCorners.boundary X → x ∉ Set.range (Topology.IsOpenEmbedding.f✝ φ r)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.rangePoint
+{E : Type u_1} →
+  {X : Type u_2} →
+    {n : ℕ} →
+      [inst : NormedAddCommGroup E] →
+        [inst_1 : TopologicalSpace X] →
+          [inst_2 : InnerProductSpace ℝ E] →
+            [inst_3 : Fact (Module.finrank ℝ E = n + 1)] →
+              [inst_4 : T2Space X] →
+                [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] →
+                  {φ : E → X} →
+                    {r : ℝ} →
+                      (hφ : Topology.IsOpenEmbedding φ) →
+                        (hr : 0 < r) →
+                          ↑(Topology.IsOpenEmbedding.S✝ E) →
+                            ↑(ModelWithCorners.boundary ↑(Topology.IsOpenEmbedding.C✝ φ r))
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.chartAt_homeomorph_of_mem_range_of_collarPiece
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (hφi : Set.range φ ⊆ ModelWithCorners.interior X)
+  (p q : ↑(ModelWithCorners.boundary ↑(Topology.IsOpenEmbedding.C✝ φ r)))
+  (hp : ↑↑p ∈ Set.range (Topology.IsOpenEmbedding.f✝ φ r))
+  (v : ↑(Topology.IsOpenEmbedding.S✝ E) × EuclideanHalfSpace 1),
+  TauCeti.IsBicollar.collarPiece ⋯ v = ↑q →
+    ↑q ∈ (TauCeti.IsBicollar.collarChart ⋯ ⋯ (Exists.choose hp)).source →
+      chartAt (EuclideanHalfSpace (n + 1)) ↑p = TauCeti.IsBicollar.collarChart ⋯ ⋯ (Exists.choose hp) →
+        ↑(chartAt (EuclideanSpace ℝ (Fin n)) ((Topology.IsOpenEmbedding.boundarySumHomeomorph✝ hφ hr hφi) p))
+            ((Topology.IsOpenEmbedding.boundarySumHomeomorph✝ hφ hr hφi) q) =
+          ↑(chartAt (EuclideanSpace ℝ (Fin n)) p) q
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.ballExteriorChartedSpaceOfHalfSpace._proof_3
+∀ {E : Type u_2} {X : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] {φ : E → X} {r : ℝ},
+  Topology.IsOpenEmbedding φ → 0 < r → TauCeti.IsBicollar (fun u => φ (r • ↑u)) (TauCeti.sphereBicollar φ r)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.ballExteriorChartedSpaceOfHalfSpace._proof_1
+∀ {n : ℕ}, NeZero (n + 1)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.ballExteriorChartedSpaceOfHalfSpace._proof_5
+∀ {E : Type u_2} {X : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [T2Space X] {φ : E → X} {r : ℝ},
+  Topology.IsOpenEmbedding φ →
+    0 < r → FiniteDimensional ℝ E → IsOpen (TauCeti.ballExterior φ r \ Set.range fun u => φ (r • ↑u))
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.ballExteriorChartedSpaceOfHalfSpace._proof_4
+∀ {E : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] {φ : E → X} {r : ℝ},
+  Topology.IsOpenEmbedding φ → 0 < r → TauCeti.sphereBicollar φ r ⁻¹' TauCeti.ballExterior φ r = Set.univ ×ˢ Set.Ici 0
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.ballExteriorChartedSpaceOfHalfSpace._proof_6
+∀ {E : Type u_2} {X : Type u_1} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ}
+  (x : ↑(TauCeti.ballExterior φ r)),
+  (↑x ∉ Set.range fun u => φ (r • ↑u)) → ↑x ∈ (chartAt (EuclideanHalfSpace (n + 1)) ↑x).source
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.ballExteriorChartedSpaceOfHalfSpace.eq_1
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r),
+  hφ.ballExteriorChartedSpaceOfHalfSpace hr =
+    have this := ⋯;
+    ⋯.sideChartedSpaceOfCharts ⋯ ⋯ (fun x x_1 => chartAt (EuclideanHalfSpace (n + 1)) ↑x) ⋯
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.ballExteriorChartedSpaceOfHalfSpace._proof_2
+∀ {E : Type u_1} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [Fact (Module.finrank ℝ E = n + 1)], FiniteDimensional ℝ E
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.mem_boundary_rangePoint
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (u : ↑(Topology.IsOpenEmbedding.S✝ E)),
+  ⟨Topology.IsOpenEmbedding.f✝ φ r u, ⋯⟩ ∈ ModelWithCorners.boundary ↑(Topology.IsOpenEmbedding.C✝ φ r)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.mem_boundary_boundaryPoint
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (hφi : Set.range φ ⊆ ModelWithCorners.interior X) (x : ↑(ModelWithCorners.boundary X)),
+  ⟨↑x, ⋯⟩ ∈ ModelWithCorners.boundary ↑(Topology.IsOpenEmbedding.C✝ φ r)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.mem_exterior_of_mem_boundary
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ},
+  Set.range φ ⊆ ModelWithCorners.interior X →
+    ∀ {x : X}, x ∈ ModelWithCorners.boundary X → x ∈ Topology.IsOpenEmbedding.C✝ φ r
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.ballExteriorChartedSpaceOfHalfSpace_chartAt
+∀ {E : Type u_1} {X : Type u_2} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : InnerProductSpace ℝ E] [inst_3 : Fact (Module.finrank ℝ E = n + 1)] [inst_4 : T2Space X]
+  [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ} (hφ : Topology.IsOpenEmbedding φ)
+  (hr : 0 < r) (x : ↑(Topology.IsOpenEmbedding.C✝ φ r)),
+  chartAt (EuclideanHalfSpace (n + 1)) x =
+    if h : ↑x ∈ Set.range (Topology.IsOpenEmbedding.f✝ φ r) then TauCeti.IsBicollar.collarChart ⋯ ⋯ (Exists.choose h)
+    else TauCeti.IsBicollar.offRangeChart ⋯ x h (chartAt (EuclideanHalfSpace (n + 1)) ↑x)
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundaryPoint._proof_1
+∀ {E : Type u_2} {X : Type u_1} {n : ℕ} [inst : NormedAddCommGroup E] [inst_1 : TopologicalSpace X]
+  [inst_2 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] {φ : E → X} {r : ℝ},
+  Set.range φ ⊆ ModelWithCorners.interior X →
+    ∀ (x : ↑(ModelWithCorners.boundary X)), ↑x ∈ Topology.IsOpenEmbedding.C✝ φ r
+@@ _private.TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum.0.Topology.IsOpenEmbedding.boundaryPoint
+{E : Type u_1} →
+  {X : Type u_2} →
+    {n : ℕ} →
+      [inst : NormedAddCommGroup E] →
+        [inst_1 : TopologicalSpace X] →
+          [inst_2 : InnerProductSpace ℝ E] →
+            [inst_3 : Fact (Module.finrank ℝ E = n + 1)] →
+              [inst_4 : T2Space X] →
+                [inst_5 : ChartedSpace (EuclideanHalfSpace (n + 1)) X] →
+                  {φ : E → X} →
+                    {r : ℝ} →
+                      (hφ : Topology.IsOpenEmbedding φ) →
+                        (hr : 0 < r) →
+                          Set.range φ ⊆ ModelWithCorners.interior X →
+                            ↑(ModelWithCorners.boundary X) →
+                              ↑(ModelWithCorners.boundary ↑(Topology.IsOpenEmbedding.C✝ φ r))
+@@ ModelWithCorners.exists_continuousLinearEquiv_image_range_prod
+∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : TopologicalSpace H] (J : ModelWithCorners ℝ E H) [J.Boundaryless] {n : ℕ},
+  Module.finrank ℝ E = n →
+    ∃ A,
+      ⇑A '' Set.range ↑(J.prod (modelWithCornersEuclideanHalfSpace 1)) =
+        Set.range ↑(modelWithCornersEuclideanHalfSpace (n + 1))

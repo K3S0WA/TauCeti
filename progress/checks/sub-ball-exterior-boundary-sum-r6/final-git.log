@@ -1,0 +1,17 @@
+HEAD: 0a42e562c6f458c644c0e61842e3a7853f954bce
+BASE: 66a97bea044698a243b69e14ccddb6eb0f52fe4e
+STATUS:
+## pr/sub-ball-exterior-boundary-sum-r6
+DIFF NAMES:
+TauCeti/Geometry/Manifold/Boundary/BallExterior.lean
+TauCeti/Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean
+TauCeti/Geometry/Manifold/Boundary/Basic.lean
+TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean
+TauCeti/Geometry/Manifold/Boundary/Collar/Basic.lean
+DIFF SHORTSTAT:
+ 5 files changed, 1100 insertions(+), 303 deletions(-)
+DIFF SHA256: a3294042c768d1793b563489c89db2092a8e188cc36f67fec08036d141c9734b
+DIFF CHECK:
+diff check exit: 0
+AUTHOR:
+K3S0WA <40498367+K3S0WA@users.noreply.github.com>

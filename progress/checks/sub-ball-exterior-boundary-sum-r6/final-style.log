@@ -1,0 +1,61 @@
+HEAD: 0a42e562c6f458c644c0e61842e3a7853f954bce
+BASE: 66a97bea044698a243b69e14ccddb6eb0f52fe4e
+changed source files: 5
+TauCeti/Geometry/Manifold/Boundary/BallExterior.lean
+TauCeti/Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean
+TauCeti/Geometry/Manifold/Boundary/Basic.lean
+TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean
+TauCeti/Geometry/Manifold/Boundary/Collar/Basic.lean
+external Lean files: 8
+CollarConsumers.lean
+CoreFragments.lean
+DeclarationNames.lean
+DeclarationTypes.lean
+FocusedModuleSystem.lean
+PublicAxioms.lean
+RangeInteriorConsumers.lean
+SmoothnessConsumers.lean
+long lines >100: 0
+forbidden placeholder/option hits: 0
+changed declarations: 83
+max declaration span: 47
+declarations >50: 0
+elaborated declaration types: 83
+elaborated binders: 1179 (364 instance)
+Rule 30 qualifying declarations: 64
+Rule 30 goals searched: 64/64
+Rule 30 haves reconciled and searched: 88/88
+Rule 30 complete-expression items: 213
+Rule 30 unique full-Mathlib/current/exact-base queries: 513
+Rule 30 unsearched goals: 0
+Rule 30 unsearched haves: 0
+git diff --check exit: 0
+
+
+git status --porcelain lines: 0
+
+public axiom reports: 47
+disallowed axiom lines: 0
+
+SHA256:
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-boundary-sum-r6/TauCeti/Geometry/Manifold/Boundary/BallExterior.lean: d1a13d26d67569e8a26191aa555d0be9df9629a92f155b05d87d64277e860cfe
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-boundary-sum-r6/TauCeti/Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean: a7eacb83542df7afc423003ae5f2dbed822053c49154dd9eae98feec0311e17f
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-boundary-sum-r6/TauCeti/Geometry/Manifold/Boundary/Basic.lean: a23924854477f5eec1f008a375834b49c858bdc259bb331a61c5dc4056ff20fd
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-boundary-sum-r6/TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean: c5c0146e67c3908118488b3d00e1500be06afe9e25d9cb0da70ab938798819a1
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-ball-exterior-boundary-sum-r6/TauCeti/Geometry/Manifold/Boundary/Collar/Basic.lean: 093d1f053d7d5c35883d070b40e2656b711984b021e4deec313e4c455b2bd92a
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/ball-exterior-boundary-sum-r6/CollarConsumers.lean: e01847ba16cc1561e697165b03608393a13cb9c3b726a524a7007f2dd69da961
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/ball-exterior-boundary-sum-r6/CoreFragments.lean: ce011248047f8390db3f91cc476e7f66fa5ed32b7756d24429eb7799d77d8ed0
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/ball-exterior-boundary-sum-r6/DeclarationNames.lean: fb2b9754fc435b12d7a6f0d09a25422f4158fcb2c8498ce02b5a45c489c43913
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/ball-exterior-boundary-sum-r6/DeclarationTypes.lean: 481bb015b01f8e72d349e510dc252ae5e1f7221d4df4db6fb98cdbce9ee2af53
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/ball-exterior-boundary-sum-r6/FocusedModuleSystem.lean: 8442f81cbc10fc6363c70cff8216e92fe68ab4513e2141ae64ae88e83ece2d6a
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/ball-exterior-boundary-sum-r6/PublicAxioms.lean: 1ee9e1233ed9b4b7108ff4d55b833874ddbcc73db2900c7a62802b100f30a992
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/ball-exterior-boundary-sum-r6/RangeInteriorConsumers.lean: c7de6147ec9cac6f11e4adc8fe405815e90f54223eb43019a06db7054893914c
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/ball-exterior-boundary-sum-r6/SmoothnessConsumers.lean: 4cd340c57d0a29ece48092a4002c4f43cc42ea8f9dc494738b537b0aa1b0ec44
+RULE 30 AUDIT SHA256:
+subgoal-inventory.json: 8f94cf809633f43870a427bc3d2d9d475b12261da49c30a5e6d0a4eaedaccde6
+subgoal-searches.json: 7249cffcb89ad13ef549cf2961939ea28a3c8b12955d1c52c692ffe6d69c1f3d
+subgoal-searches.log: 9ed66695358d9ab7d7f67735123157f06aad09af146328503ff1fb7efd01cdaf
+subgoal-validation.json: 32b372ca57ba216e1fc030068a105621d07044a127c9a63c7c553db5f8c6369f
+subgoal-hit-review.md: e2d431185934e5325e68f3790f6a984c086d4de90a8339521ea1740a7e4e6fb6
+subgoal_audit.py: 18c8a705f02a69e587252fbc56212c8d704f3076dcc9f691c28f7d138617fe83
+build_quality.py: 3ec0036fd3bdda86b1157da7f12d806be858591e3a18c2056a7ee1d680dfebd1

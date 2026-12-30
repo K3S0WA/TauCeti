@@ -1,0 +1,25 @@
+2026-12-30T08:39:59Z
+## pr/sub-ball-exterior-boundary-sum-r6
+0a42e562c6f458c644c0e61842e3a7853f954bce
+20	14	TauCeti/Geometry/Manifold/Boundary/BallExterior.lean
+575	0	TauCeti/Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean
+22	0	TauCeti/Geometry/Manifold/Boundary/Basic.lean
+475	289	TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean
+8	0	TauCeti/Geometry/Manifold/Boundary/Collar/Basic.lean
+d1a13d26d67569e8a26191aa555d0be9df9629a92f155b05d87d64277e860cfe  TauCeti/Geometry/Manifold/Boundary/BallExterior.lean
+a7eacb83542df7afc423003ae5f2dbed822053c49154dd9eae98feec0311e17f  TauCeti/Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean
+a23924854477f5eec1f008a375834b49c858bdc259bb331a61c5dc4056ff20fd  TauCeti/Geometry/Manifold/Boundary/Basic.lean
+c5c0146e67c3908118488b3d00e1500be06afe9e25d9cb0da70ab938798819a1  TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean
+093d1f053d7d5c35883d070b40e2656b711984b021e4deec313e4c455b2bd92a  TauCeti/Geometry/Manifold/Boundary/Collar/Basic.lean
+e01847ba16cc1561e697165b03608393a13cb9c3b726a524a7007f2dd69da961  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-boundary-sum-r6-0a42/CollarConsumers.lean
+ce011248047f8390db3f91cc476e7f66fa5ed32b7756d24429eb7799d77d8ed0  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-boundary-sum-r6-0a42/CoreFragments.lean
+fb2b9754fc435b12d7a6f0d09a25422f4158fcb2c8498ce02b5a45c489c43913  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-boundary-sum-r6-0a42/DeclarationNames.lean
+766c95a4c9682f5ac9af20baef43480e46da4d406aff4de667c205d0ab111dba  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-boundary-sum-r6-0a42/DeclarationTypes.lean
+8442f81cbc10fc6363c70cff8216e92fe68ab4513e2141ae64ae88e83ece2d6a  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-boundary-sum-r6-0a42/FocusedModuleSystem.lean
+1ee9e1233ed9b4b7108ff4d55b833874ddbcc73db2900c7a62802b100f30a992  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-boundary-sum-r6-0a42/PublicAxioms.lean
+c7de6147ec9cac6f11e4adc8fe405815e90f54223eb43019a06db7054893914c  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-boundary-sum-r6-0a42/RangeInteriorConsumers.lean
+4cd340c57d0a29ece48092a4002c4f43cc42ea8f9dc494738b537b0aa1b0ec44  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-boundary-sum-r6-0a42/SmoothnessConsumers.lean
+4d4280dd89caffca3abb8ff69680a12bbfb2ca967b0eb4d30f6514145983dea0  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-boundary-sum-r6-0a42/Signatures.lean
+a3294042c768d1793b563489c89db2092a8e188cc36f67fec08036d141c9734b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/coordinator-review-boundary-sum-r6-0a42/actual-final.diff
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd

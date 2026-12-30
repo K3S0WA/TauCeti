@@ -1,0 +1,81 @@
+'Topology.IsOpenEmbedding.isOpen_ballExterior_sdiff_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.contMDiff_sphereBicollar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.isLocalDiffeomorph_sphereBicollar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Topology.IsOpenEmbedding.ballExteriorChartedSpaceOfHalfSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Topology.IsOpenEmbedding.isManifold_ballExteriorChartedSpaceOfHalfSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Topology.IsOpenEmbedding.contMDiff_subtypeVal_ballExteriorChartedSpaceOfHalfSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Topology.IsOpenEmbedding.boundary_ballExteriorChartedSpaceOfHalfSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Topology.IsOpenEmbedding.interior_ballExteriorChartedSpaceOfHalfSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Topology.IsOpenEmbedding.boundaryBallExteriorDiffeomorphSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Topology.IsOpenEmbedding.coe_boundaryBallExteriorDiffeomorphSum_symm_apply_inl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Topology.IsOpenEmbedding.coe_boundaryBallExteriorDiffeomorphSum_symm_apply_inr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Topology.IsOpenEmbedding.boundaryBallExteriorDiffeomorphSum_apply_of_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Topology.IsOpenEmbedding.boundaryBallExteriorDiffeomorphSum_apply_of_mem_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Topology.IsOpenEmbedding.nonempty_boundary_ballExteriorChartedSpaceOfHalfSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IsLocalDiffeomorph.range_subset_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.collarPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.coe_collarPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.isOpenEmbedding_collarPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.collarPiece_apply_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.collarChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.mem_collarChart_source_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.collarChart_apply_zero_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.offRangeChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.offRangeChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.mem_offRangeChart_source_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.mem_target_of_mem_offRangeChart_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.coe_offRangeChart_symm_apply_of_mem_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.IsBicollar.sideChartedSpaceOfCharts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.sideChartedSpaceOfCharts_chartAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.boundary_sideChartedSpaceOfCharts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.interior_sideChartedSpaceOfCharts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.sideChartedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.boundary_sideChartedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.interior_sideChartedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.collarChart_apply_collarPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.collarChart_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.mem_collarChart_target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.collarPiece_mem_collarChart_source_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.contMDiffOn_collarChart_symm_trans_collarChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.IsBicollar.contMDiffOn_collarChart_symm_trans_offRangeChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.IsBicollar.contMDiffOn_offRangeChart_symm_trans_offRangeChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.IsBicollar.contMDiffOn_offRangeChart_symm_trans_collarChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.IsBicollar.isManifold_sideChartedSpaceOfCharts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.contMDiff_subtypeVal_sideChartedSpaceOfCharts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TauCeti.IsBicollar.isManifold_sideChartedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.IsBicollar.contMDiff_subtypeVal_sideChartedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.EuclideanHalfSpace.euclideanHalfSpaceBoundaryProj_collarDiffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

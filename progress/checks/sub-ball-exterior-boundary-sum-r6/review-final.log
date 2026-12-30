@@ -1,0 +1,113 @@
+
+## Files
+M Geometry/Manifold/Boundary/BallExterior.lean 305 lines; 3 new public, 0 private
+A Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 576 lines; 11 new public, 23 private
+M Geometry/Manifold/Boundary/Basic.lean 138 lines; 1 new public, 0 private
+M Geometry/Manifold/Boundary/BicollarSide.lean 832 lines; 28 new public, 12 private
+M Geometry/Manifold/Boundary/Collar/Basic.lean 422 lines; 1 new public, 0 private
+
+## Imports: no name declared in the module occurs in the file (unused, or needed only for instances, notation, what it re-exports)
+
+## Names: the last component is declared elsewhere (duplicate? or the same fact for another object?)
+
+## Public declarations without docstring
+
+## Public declarations that nothing else on the branch uses (main result? or should it be private or go?)
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 116 theorem contMDiff_subtypeVal_ballExteriorChartedSpaceOfHalfSpace
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 151 theorem interior_ballExteriorChartedSpaceOfHalfSpace
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 492 theorem coe_boundaryBallExteriorDiffeomorphSum_symm_apply_inl
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 509 theorem coe_boundaryBallExteriorDiffeomorphSum_symm_apply_inr
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 526 theorem boundaryBallExteriorDiffeomorphSum_apply_of_eq
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 547 theorem boundaryBallExteriorDiffeomorphSum_apply_of_mem_boundary
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 565 theorem nonempty_boundary_ballExteriorChartedSpaceOfHalfSpace
+
+## Public declarations used in their own file only
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 73 def ballExteriorChartedSpaceOfHalfSpace
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 99 theorem isManifold_ballExteriorChartedSpaceOfHalfSpace
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 134 theorem boundary_ballExteriorChartedSpaceOfHalfSpace
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 475 def boundaryBallExteriorDiffeomorphSum
+Geometry/Manifold/Boundary/BicollarSide.lean 128 theorem coe_collarPiece
+Geometry/Manifold/Boundary/BicollarSide.lean 133 theorem isOpenEmbedding_collarPiece
+Geometry/Manifold/Boundary/BicollarSide.lean 190 theorem mem_collarChart_source_of_eq
+Geometry/Manifold/Boundary/BicollarSide.lean 196 theorem collarChart_apply_zero_of_eq
+Geometry/Manifold/Boundary/BicollarSide.lean 280 theorem mem_target_of_mem_offRangeChart_target
+Geometry/Manifold/Boundary/BicollarSide.lean 289 theorem coe_offRangeChart_symm_apply_of_mem_target
+Geometry/Manifold/Boundary/BicollarSide.lean 459 theorem mem_collarChart_target_iff
+Geometry/Manifold/Boundary/BicollarSide.lean 469 theorem collarPiece_mem_collarChart_source_iff
+Geometry/Manifold/Boundary/BicollarSide.lean 539 theorem contMDiffOn_collarChart_symm_trans_collarChart
+Geometry/Manifold/Boundary/BicollarSide.lean 567 theorem contMDiffOn_collarChart_symm_trans_offRangeChart
+Geometry/Manifold/Boundary/BicollarSide.lean 599 theorem contMDiffOn_offRangeChart_symm_trans_offRangeChart
+Geometry/Manifold/Boundary/BicollarSide.lean 661 theorem contMDiffOn_offRangeChart_symm_trans_collarChart
+
+## Private declarations: does the statement mention anything of this file? If not, it is general: public, in its own place
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 64 abbrev C
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 66 abbrev S
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 68 abbrev f
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 82 theorem ballExteriorChartedSpaceOfHalfSpace_chartAt
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 169 theorem mem_exterior_of_mem_boundary
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 177 theorem mem_exterior_range
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 185 theorem notMem_range_of_mem_boundary
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 191 theorem mem_boundary_boundaryPoint
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 200 theorem mem_boundary_rangePoint
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 208 def boundaryPoint
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 217 def rangePoint
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 223 theorem boundary_of_notMem_range
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 235 theorem injective_range
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 239 def boundarySumHomeomorph
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 273 theorem boundarySumHomeomorph_symm_apply_inl
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 280 theorem boundarySumHomeomorph_symm_apply_inr
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 290 theorem boundarySumHomeomorph_apply_of_mem_range
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 301 theorem boundarySumHomeomorph_apply_of_notMem_range
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 313 theorem range_normal_eq_zero
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 333 theorem chartAt_homeomorph_of_mem_range_of_collarPiece
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 381 theorem chartAt_homeomorph_of_mem_range
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 412 theorem chartAt_homeomorph_of_notMem_range
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean 456 theorem eventually_chartAt_homeomorph
+Geometry/Manifold/Boundary/BicollarSide.lean 207 theorem inclusion_sdiff_symm_apply
+Geometry/Manifold/Boundary/BicollarSide.lean 261 theorem mem_target_and_coe_symm_eq_of_mem_offRangeChart_target
+Geometry/Manifold/Boundary/BicollarSide.lean 296 def atlasChart
+Geometry/Manifold/Boundary/BicollarSide.lean 303 theorem mem_atlasChart_source
+Geometry/Manifold/Boundary/BicollarSide.lean 314 theorem atlasChart_spec
+Geometry/Manifold/Boundary/BicollarSide.lean 386 def sideOffRangeChart
+Geometry/Manifold/Boundary/BicollarSide.lean 390 theorem mem_sideOffRangeChart_source
+Geometry/Manifold/Boundary/BicollarSide.lean 394 theorem sideOffRangeChart_val_zero
+Geometry/Manifold/Boundary/BicollarSide.lean 496 theorem contMDiffAt_collarChart_symm_coe
+Geometry/Manifold/Boundary/BicollarSide.lean 630 theorem exists_collarPiece_eq_offRangeChart_symm
+Geometry/Manifold/Boundary/BicollarSide.lean 776 theorem contMDiffOn_sideOffRangeChart
+Geometry/Manifold/Boundary/BicollarSide.lean 786 theorem contMDiffOn_sideOffRangeChart_symm
+
+## Possible silent unfolding, without a comment on the line before
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean:270: · exact ⟨.inl ⟨q.val.val, hb⟩, Subtype.ext (Subtype.ext rfl)⟩
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean:311: exact Subtype.ext (Subtype.ext rfl)
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean:351: rw [← hv, show v = (v.1, 0) from Prod.ext rfl hv0,
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean:504: rfl
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean:522: rfl
+Geometry/Manifold/Boundary/BicollarSide.lean:717: unfold atlasChart
+Geometry/Manifold/Boundary/BicollarSide.lean:753: unfold atlasChart
+
+## Exposed bodies
+
+## Long proofs (over 50) and long steps (a have or let over 10 lines: a lemma of its own?)
+Geometry/Manifold/Boundary/BicollarSide.lean:140: have hrange : range (collarPiece hC) = Subtype.val ⁻¹' range b := by (11 lines)
+Geometry/Manifold/Boundary/BicollarSide.lean:575: have hF : ∀ w ∈ ((collarChart (n := n) hC hb y).symm ≫ₕ (12 lines)
+Geometry/Manifold/Boundary/BicollarSide.lean:749: have key : ContMDiffAt (𝓡∂ (n + 1)) I k (17 lines)
+
+## Repeated blocks of 4 lines or more
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean:142 = Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean:159 | (hφ.isBicollar_sphereBicollar hr)
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean:386 = Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean:417 | (hq : q ∈ (chartAt (EuclideanSpace ℝ (Fin n)) p).source) :
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean:499 = Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean:517 | let := hφ.ballExteriorChartedSpaceOfHalfSpace (n := n) hr
+Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean:527 = Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean:548 | [IsManifold (𝓡∂ (n + 1)) k X] (hφ : IsOpenEmbedding φ)
+Geometry/Manifold/Boundary/BicollarSide.lean:356 = Geometry/Manifold/Boundary/BicollarSide.lean:372 | (hCo : IsOpen (C \ range f)) {D : Set M}
+
+## Words in comments
+Geometry/Manifold/Boundary/Basic.lean:31: its target when `k ≠ 0` (`IsLocalDiffeomorph.range_subset_interior`).
+Geometry/Manifold/Boundary/Basic.lean:121: manifold interior of its target when `k ≠ 0`. -/
+Geometry/Manifold/Boundary/BicollarSide.lean:259: /-- A point in the target of a chart off the image of `f` lies in the ambient target, and the
+Geometry/Manifold/Boundary/BicollarSide.lean:278: /-- A point in the target of a chart off the image of `f` lies in the ambient partial
+Geometry/Manifold/Boundary/BicollarSide.lean:279: homeomorphism's target. -/
+Geometry/Manifold/Boundary/BicollarSide.lean:288: homeomorphism on its target. -/
+Geometry/Manifold/Boundary/BicollarSide.lean:457: /-- A point is in a collar chart's target exactly when the first coordinate of its inverse
+Geometry/Manifold/Boundary/BicollarSide.lean:458: image under `collarDiffeomorph` lies in the corresponding chart target. -/
+Geometry/Manifold/Boundary/BicollarSide.lean:495: coordinates, for any target model. -/
+Geometry/Manifold/Boundary/BicollarSide.lean:582: -- Only membership in the target chart's source is needed for the transition formula.
+Geometry/Manifold/Boundary/BicollarSide.lean:703: off the image of `f` and its inverse is `C^k` on its source or target. -/

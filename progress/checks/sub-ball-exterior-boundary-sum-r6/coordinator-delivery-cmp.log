@@ -1,0 +1,11 @@
+S delivery byte-comparison PASS
+REPORT.md
+QUALITY.md
+SELF-REVIEW.md
+REVIEW-DISPOSITIONS.md
+subgoal-validation.json
+subgoal-inventory.json
+subgoal-searches.json
+subgoal-searches.log
+subgoal-hit-review.md
+delivery-validation.log

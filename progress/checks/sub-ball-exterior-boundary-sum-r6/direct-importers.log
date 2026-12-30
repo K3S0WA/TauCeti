@@ -1,0 +1,53 @@
+HEAD: 2cf3d13b833983652f69d726ce32d3ce7d4c0c2d
+TauCeti.Geometry.Manifold.Boundary.BallExterior
+  TauCeti/Geometry/Manifold/Boundary/BallExterior/BoundarySum.lean
+  TauCeti/Geometry/Manifold/LocallyFlat/TwoEuclideanOpens.lean
+  TauCeti/Geometry/Manifold/Projectivization/CylindricalEnd.lean
+TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum
+
+TauCeti.Geometry.Manifold.Boundary.Basic
+  TauCeti/Geometry/Manifold/Boundary/Charts.lean
+  TauCeti/Geometry/Manifold/Boundary/InwardFlow.lean
+  TauCeti/Geometry/Manifold/Complex/ClosedUpperHalfPlane.lean
+  TauCeti/Geometry/Manifold/DifferentialForm/Support.lean
+  TauCeti/Geometry/Manifold/Flow/SectionFixedPoint.lean
+  TauCeti/Geometry/Manifold/Instances/ClosedBall/Basic.lean
+  TauCeti/Geometry/Manifold/MFDeriv/Chart/TangentHom.lean
+  TauCeti/Geometry/Manifold/MFDeriv/Parametric/FixedPoint.lean
+  TauCeti/Geometry/Manifold/Measure.lean
+TauCeti.Geometry.Manifold.Boundary.BicollarSide
+  TauCeti/Geometry/Manifold/Boundary/BallExterior.lean
+  TauCeti/LowDimTopology/SolidTorusNeighborhood/Exterior.lean
+TauCeti.Geometry.Manifold.Boundary.Collar.Basic
+  TauCeti/Geometry/Manifold/Boundary/Collar/Chart.lean
+  TauCeti/Geometry/Manifold/Boundary/Collar/HalfSpace.lean
+  TauCeti/Geometry/Manifold/Boundary/Neat/Cylinder.lean
+  TauCeti/Geometry/Manifold/Instances/ClosedBall/Collar.lean
+  TauCeti/KnotTheory/Slice/ConnectedSum.lean
+  TauCeti/Topology/ImplicitAtlas/DeformationSpace/Chart.lean
+  TauCeti/Topology/Stratification/Orthant.lean
+ALL TARGET MODULES
+TauCeti.Geometry.Manifold.Boundary.BallExterior
+TauCeti.Geometry.Manifold.Boundary.BallExterior.BoundarySum
+TauCeti.Geometry.Manifold.Boundary.Basic
+TauCeti.Geometry.Manifold.Boundary.BicollarSide
+TauCeti.Geometry.Manifold.Boundary.Charts
+TauCeti.Geometry.Manifold.Boundary.Collar.Basic
+TauCeti.Geometry.Manifold.Boundary.Collar.Chart
+TauCeti.Geometry.Manifold.Boundary.Collar.HalfSpace
+TauCeti.Geometry.Manifold.Boundary.InwardFlow
+TauCeti.Geometry.Manifold.Boundary.Neat.Cylinder
+TauCeti.Geometry.Manifold.Complex.ClosedUpperHalfPlane
+TauCeti.Geometry.Manifold.DifferentialForm.Support
+TauCeti.Geometry.Manifold.Flow.SectionFixedPoint
+TauCeti.Geometry.Manifold.Instances.ClosedBall.Basic
+TauCeti.Geometry.Manifold.Instances.ClosedBall.Collar
+TauCeti.Geometry.Manifold.LocallyFlat.TwoEuclideanOpens
+TauCeti.Geometry.Manifold.MFDeriv.Chart.TangentHom
+TauCeti.Geometry.Manifold.MFDeriv.Parametric.FixedPoint
+TauCeti.Geometry.Manifold.Measure
+TauCeti.Geometry.Manifold.Projectivization.CylindricalEnd
+TauCeti.KnotTheory.Slice.ConnectedSum
+TauCeti.LowDimTopology.SolidTorusNeighborhood.Exterior
+TauCeti.Topology.ImplicitAtlas.DeformationSpace.Chart
+TauCeti.Topology.Stratification.Orthant

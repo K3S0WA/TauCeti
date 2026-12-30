@@ -1,0 +1,90 @@
+2026-12-30T08:36:25Z
+exact-head audit start: 18880332 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS weakened inclusion statement has only ContMDiff and no local-diffeomorphism/hk
+PASS 83 elaborated-type quality entries and explicit inherited-instance audit
+PASS exact clean head, five-file +1100/-303 scope, required repairs, separation and guards
+PASS final review inventory reproduced
+PASS independently recomputed 24 changed/direct-importer targets
+PASS 83 changed source declarations; maximum span 47
+PASS actual long-line and changed-declaration-only span checks
+2026-12-30T08:36:35Z
+warning-fatal 24-target build: 18880172 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS warning-fatal 24-target build
+2026-12-30T08:36:37Z
+independent warning-fatal source replay BallExterior: 18880168 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T08:36:38Z
+independent warning-fatal source replay BoundarySum: 18880168 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T08:36:40Z
+independent warning-fatal source replay Basic: 18880164 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T08:36:41Z
+independent warning-fatal source replay BicollarSide: 18880164 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T08:36:43Z
+independent warning-fatal source replay Basic: 18880164 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS all five independent exact-byte source replays
+2026-12-30T08:36:44Z
+ordinary CollarConsumers: 18880164 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T08:36:46Z
+ordinary CoreFragments: 18880164 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T08:36:48Z
+ordinary DeclarationNames: 18880164 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T08:36:50Z
+ordinary DeclarationTypes: 18880140 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T08:36:53Z
+ordinary FocusedModuleSystem: 18880032 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T08:36:54Z
+ordinary PublicAxioms: 18880032 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T08:37:34Z
+ordinary RangeInteriorConsumers: 18879972 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T08:37:35Z
+ordinary SmoothnessConsumers: 18879972 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T08:37:37Z
+ordinary generated public signatures: 18879972 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS all eight external consumer replays and 47 generated public signatures
+PASS 47 standard-only public axiom reports
+2026-12-30T08:37:38Z
+native LocalAxioms: 18879928 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+2026-12-30T08:37:38Z
+focused module-system checker: 18879924 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS artifacts, native 245/0 and focused module-system
+2026-12-30T08:37:40Z
+exact-base scoped lint: 18879908 KiB available
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda4       248G  228G   19G  93% /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd
+PASS exact-base scoped lint
+BOUNDARY SUM R6 EXACT-HEAD COORDINATOR AUDIT PASS

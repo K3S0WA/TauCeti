@@ -10522,3 +10522,38 @@ performed.
 Boundary-sum launch backup refresh `checks/sub-ball-exterior-boundary-sum-r6/backup-refresh.log`
 passed with SHA-256 `5070ec3ddad4f98e47612d1c9aa1bd45f363cacafc4acd515bac7a4213640cf5`;
 programme `6b8fbf79945…` is included and only active r6 is deferred until acceptance.
+
+
+## TauCeti#70406 round six accepted — 2026-12-30T10:23:58Z
+
+Accepted `0a42e562c6f458c644c0e61842e3a7853f954bce` on `pr/sub-ball-exterior-boundary-sum-r6`;
+Ultramath `smy9q6jca` ended solved. The exact-base diff is five files (+1100/−303), SHA-256
+`a3294042c768d1793b563489c89db2092a8e188cc36f67fec08036d141c9734b`.
+It implements both collar source/target membership iffs and the required simp rule, deletes the
+superseded one-way/existential APIs and migrates all callers, adds the generic boundaryless
+`IsLocalDiffeomorph.range_subset_interior`, separates public conjunction-valued specifications,
+repairs the documentation, and splits the long boundary-chart proof. The inclusion and bicollar
+smoothness results were additionally generalized to require only `ContMDiff`, without a local-
+diffeomorphism argument or `k ≤ ∞`. No #70405 content is present.
+
+Four substantive review rounds were completed rather than waived: weakest hypotheses and inherited
+instances; current `ContMDiff` statement searches and complete binder metadata; exhaustive Rule-30
+goal/`have` searches; and synchronization of the mandated S deliverables. The final quality package
+contains 83 declarations, 1,179 binders (364 instance), and, for Rule 30, 64 qualifying goals and
+88 source `have`s represented by 213 search items and 513 complete-expression queries. Entry 28's
+full collar-chart equation and `injective_range` term and entry 22's nine `have`s are covered, with
+foreign-hit dispositions. All required S reports and subgoal evidence are byte-identical to the
+submitted copies and delivery validation passes.
+
+Coordinator audit `jmy9vs4fb` independently recomputed the 24 changed/direct-importer targets and
+83 changed declarations, and passed exact head/scope/separation guards, the 14,826-job warning-fatal
+build, all five exact-byte source replays, all eight external consumer/signature replays, 47
+standard-only public axiom reports, native **245 declarations / 0 violations**, artifacts, five
+focused module-system flags, changed-only spans (maximum 47), all-external-file line checks,
+exact-base scoped lint (237 declarations/13 linters/no findings), and final clean state. The
+coordinator independently validated the Rule-30 counts, query exits, required regressions, search-ID
+links, and S byte comparisons. Reports and logs are in
+`progress/checks/sub-ball-exterior-boundary-sum-r6/`.
+
+Well-order r3 is next; the note-24 GT bundles follow its acceptance. No full-library build, full
+verifier, push, PR, issue, comment, external CI or publication was performed.

@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "head": "0a42e562c6f458c644c0e61842e3a7853f954bce",
+  "base": "66a97bea044698a243b69e14ccddb6eb0f52fe4e",
+  "changed_declarations": 83,
+  "qualifying_declarations": 64,
+  "all_source_have_occurrences_reconciled": 88,
+  "raw_head_source_have_tokens_independently_reconciled": 88,
+  "qualifying_haves_searched": 88,
+  "qualifying_goals_searched": 64,
+  "search_items_validated": 213,
+  "unique_domain_queries_validated": 513,
+  "query_exit_code_counts": {
+    "1": 284,
+    "0": 229
+  },
+  "queries_with_hits_by_domain": {
+    "current": 171,
+    "base": 53,
+    "mathlib": 5
+  },
+  "unsearched_qualifying_goal_ids": [],
+  "unsearched_qualifying_have_ids": [],
+  "regressions": {
+    "entry_28_haves": [
+      "hv0",
+      "hqv",
+      "hqr",
+      "hformula",
+      "hvc",
+      "hpmap",
+      "hqmap"
+    ],
+    "entry_22_have_count": 9
+  }
+}

@@ -1,0 +1,279 @@
+# Shared-name statement inspection for open PR #70405 (read-only; no content imported)
+$ git grep -n -E <shared names> 94ef67eda34c23721c97b46e1e01e23f9c8a1119 -- TauCeti/Geometry/Manifold
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:35:give it a bicollar (`Topology.IsOpenEmbedding.isBicollar_sphereBicollar`), whose nonnegative half
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:36:lies in the exterior (`TauCeti.preimage_sphereBicollar_ballExterior`). The exterior is therefore
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:37:a side of this bicollar, and `TauCeti.IsBicollar.sideChartedSpace` charts it on the half-space
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:54:* `TauCeti.sphereBicollar φ r`: the bicollar `(u, t) ↦ φ ((r * exp t) • u)` of the sphere of
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:61:* `Topology.IsOpenEmbedding.isBicollar_sphereBicollar`: the sphere of radius `r` is bicollared.
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:62:* `TauCeti.preimage_sphereBicollar_ballExterior`: the exterior is the outer side of the bicollar.
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:69:* `TauCeti.contMDiff_sphereBicollar` and `TauCeti.isLocalDiffeomorph_sphereBicollar`: when `φ`
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:120:radius `r * exp t` (`Topology.IsOpenEmbedding.isBicollar_sphereBicollar`). Its zero slice is the
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:122:(`TauCeti.preimage_sphereBicollar_ballExterior`). -/
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:123:def sphereBicollar [NormedSpace ℝ E] (φ : E → X) (r : ℝ) (q : sphere (0 : E) 1 × ℝ) : X :=
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:127:theorem sphereBicollar_apply [NormedSpace ℝ E] (φ : E → X) (r : ℝ) (q : sphere (0 : E) 1 × ℝ) :
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:128:    sphereBicollar φ r q = φ ((r * Real.exp q.2) • (q.1 : E)) :=
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:133:theorem preimage_sphereBicollar_ballExterior [NormedSpace ℝ E] (hφ : Function.Injective φ)
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:134:    (hr : 0 < r) : sphereBicollar φ r ⁻¹' ballExterior φ r = univ ×ˢ Ici 0 := by
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:136:  simp only [mem_preimage, mem_ballExterior, sphereBicollar_apply, hφ.mem_set_image,
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:196:`TauCeti.sphereBicollar φ r` is a bicollar of the sphere `u ↦ φ (r • u)` of radius `r`. -/
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:197:theorem isBicollar_sphereBicollar (hφ : IsOpenEmbedding φ) (hr : 0 < r) :
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:198:    IsBicollar (fun u : sphere (0 : E) 1 => φ (r • (u : E))) (sphereBicollar φ r) where
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:207:private theorem isOpen_ballExterior_sdiff_range [ProperSpace E] [T2Space X]
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:221:bicollar `TauCeti.sphereBicollar φ r` of its boundary sphere, charted by
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:222:`TauCeti.IsBicollar.sideChartedSpace` on the half-space `EuclideanHalfSpace (n + 1)`. Its manifold
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:229:  (hφ.isBicollar_sphereBicollar hr).sideChartedSpace (n := n)
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:230:    (preimage_sphereBicollar_ballExterior hφ.injective hr) (hφ.isOpen_ballExterior_sdiff_range hr)
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:238:  exact (hφ.isBicollar_sphereBicollar hr).boundary_sideChartedSpace (n := n)
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:239:    (preimage_sphereBicollar_ballExterior hφ.injective hr) (hφ.isOpen_ballExterior_sdiff_range hr)
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:253:/-- If `φ : E → X` is `C^k`, then so is the bicollar `TauCeti.sphereBicollar φ r`,
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:255:theorem _root_.TauCeti.contMDiff_sphereBicollar {k : WithTop ℕ∞}
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:257:    ContMDiff ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k (sphereBicollar φ r) := by
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:258:  have h : sphereBicollar φ r =
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:260:    funext (sphereBicollar_apply φ r)
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:268:`TauCeti.sphereBicollar φ r` of the sphere of radius `r ≠ 0`: it is the exponential polar
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:270:theorem _root_.TauCeti.isLocalDiffeomorph_sphereBicollar {k : WithTop ℕ∞}
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:272:    IsLocalDiffeomorph ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k (sphereBicollar φ r) := by
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:276:  have h : sphereBicollar φ r = φ ∘ L ∘ polar :=
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:278:      simp only [sphereBicollar_apply, Function.comp_apply, polar_apply, L,
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:303:  exact (hφ.isBicollar_sphereBicollar hr).isManifold_sideChartedSpace (n := n)
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:304:    (isLocalDiffeomorph_sphereBicollar hφd hk hr.ne')
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:305:    (preimage_sphereBicollar_ballExterior hφ.injective hr) (hφ.isOpen_ballExterior_sdiff_range hr)
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:318:  exact (hφ.isBicollar_sphereBicollar hr).contMDiff_subtypeVal_sideChartedSpace (n := n)
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:319:    (contMDiff_sphereBicollar hφd)
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:320:    (preimage_sphereBicollar_ballExterior hφ.injective hr) (hφ.isOpen_ballExterior_sdiff_range hr)
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:338:  exact (hφ.isBicollar_sphereBicollar hr).sideBoundaryDiffeomorph
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:339:    (isLocalDiffeomorph_sphereBicollar hφd hk hr.ne')
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:340:    (preimage_sphereBicollar_ballExterior hφ.injective hr)
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:341:    (hφ.isOpen_ballExterior_sdiff_range hr)
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:356:  exact (hφ.isBicollar_sphereBicollar hr).coe_sideBoundaryDiffeomorph_symm_apply
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:357:    (isLocalDiffeomorph_sphereBicollar hφd hk hr.ne')
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:358:    (preimage_sphereBicollar_ballExterior hφ.injective hr)
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BallExterior.lean:359:    (hφ.isOpen_ballExterior_sdiff_range hr) u
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:50:* `TauCeti.IsBicollar.sideChartedSpace`: the charted-space structure on a side of a bicollar,
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:59:* `TauCeti.IsBicollar.boundary_sideChartedSpace`: the manifold boundary of the side is the image
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:61:* `TauCeti.IsBicollar.interior_sideChartedSpace`: its manifold interior is the rest of the side.
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:62:* `TauCeti.IsBicollar.isManifold_sideChartedSpace`: when the bicollar is a smooth local
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:64:* `TauCeti.IsBicollar.contMDiff_subtypeVal_sideChartedSpace`: its inclusion into `M` is smooth.
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:72:bicollars, so `sideChartedSpace` is a definition rather than an instance.
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:231:(`TauCeti.IsBicollar.boundary_sideChartedSpace`). -/
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:233:def sideChartedSpace (hb : IsBicollar f b) (hC : b ⁻¹' C = univ ×ˢ Ici 0)
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:241:theorem boundary_sideChartedSpace (hb : IsBicollar f b) (hC : b ⁻¹' C = univ ×ˢ Ici 0)
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:243:    letI := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:245:  let := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:254:theorem interior_sideChartedSpace (hb : IsBicollar f b) (hC : b ⁻¹' C = univ ×ˢ Ici 0)
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:256:    letI := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:258:  let := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:259:  rw [← ModelWithCorners.compl_boundary, hb.boundary_sideChartedSpace hC hCo, preimage_compl]
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:589:local diffeomorphism, then the charts of `TauCeti.IsBicollar.sideChartedSpace` on a side `C` have
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:591:`f` (`TauCeti.IsBicollar.boundary_sideChartedSpace`). -/
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:592:theorem isManifold_sideChartedSpace [IsManifold (𝓡 (n + 1)) k M] [IsManifold (𝓡 n) k N]
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:595:    letI := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:597:  let := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:619:manifold structure of `TauCeti.IsBicollar.isManifold_sideChartedSpace`. -/
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:620:theorem contMDiff_subtypeVal_sideChartedSpace [IsManifold (𝓡 (n + 1)) k M]
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:624:    letI := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:626:  let := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:653:    letI := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:657:  let := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:692:    letI := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:695:  let := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:708:    letI := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:711:  let := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:714:    (hb.contMDiff_subtypeVal_sideChartedSpace hbd.contMDiff hC hCo).comp
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:723:      rw [← hb.boundary_sideChartedSpace (n := n) hC hCo]
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:740:    letI := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:742:  let := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:744:    hb.boundary_sideChartedSpace hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:781:    letI := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:783:  let := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:792:    letI := hb.sideChartedSpace (n := n) hC hCo
+94ef67eda34c23721c97b46e1e01e23f9c8a1119:TauCeti/Geometry/Manifold/Boundary/BicollarSide.lean:794:  let := hb.sideChartedSpace (n := n) hC hCo
+$ git show 94ef...:BallExterior.lean | rg -A12 -B3 <shared declarations>
+66-  ball.
+67-* `Topology.IsOpenEmbedding.frontier_ballExterior`: the frontier of the exterior in `X` is the
+68-  sphere of radius `r`.
+69:* `TauCeti.contMDiff_sphereBicollar` and `TauCeti.isLocalDiffeomorph_sphereBicollar`: when `φ`
+70-  is smooth, respectively a smooth local diffeomorphism, so is the bicollar of the sphere.
+71-* `Topology.IsOpenEmbedding.isManifold_ballExteriorChartedSpace`: when `X` is a smooth manifold
+72-  and `φ` a smooth local diffeomorphism, the exterior is a smooth manifold with boundary.
+73-* `Topology.IsOpenEmbedding.contMDiff_subtypeVal_ballExteriorChartedSpace`: when `φ` is smooth,
+74-  the inclusion of the exterior into `X` is smooth.
+75-* `Topology.IsOpenEmbedding.ballExteriorBoundaryDiffeomorph`: the intrinsic boundary is
+76-  diffeomorphic to the round unit sphere through the radial parametrization.
+77-
+78-## References
+79-
+80-* J. M. Lee, *Introduction to Topological Manifolds*, 2nd ed., Graduate Texts in Mathematics
+81-  202, Springer, 2011 (connected sums, formed by deleting balls and gluing along the boundary
+--
+120-radius `r * exp t` (`Topology.IsOpenEmbedding.isBicollar_sphereBicollar`). Its zero slice is the
+121-sphere of radius `r`, and its nonnegative half lies in the exterior of the ball
+122-(`TauCeti.preimage_sphereBicollar_ballExterior`). -/
+123:def sphereBicollar [NormedSpace ℝ E] (φ : E → X) (r : ℝ) (q : sphere (0 : E) 1 × ℝ) : X :=
+124-  φ ((r * Real.exp q.2) • (q.1 : E))
+125-
+126-@[simp]
+127-theorem sphereBicollar_apply [NormedSpace ℝ E] (φ : E → X) (r : ℝ) (q : sphere (0 : E) 1 × ℝ) :
+128-    sphereBicollar φ r q = φ ((r * Real.exp q.2) • (q.1 : E)) :=
+129-  (rfl)
+130-
+131-/-- The nonnegative half of the bicollar of the sphere of radius `r` is exactly the part lying in
+132-the exterior of the ball of radius `r`. -/
+133-theorem preimage_sphereBicollar_ballExterior [NormedSpace ℝ E] (hφ : Function.Injective φ)
+134-    (hr : 0 < r) : sphereBicollar φ r ⁻¹' ballExterior φ r = univ ×ˢ Ici 0 := by
+135-  ext ⟨u, t⟩
+--
+204-
+205-/-- The exterior of a ball, with its boundary sphere removed, is open: it is the complement of the
+206-compact image of the closed ball. -/
+207:private theorem isOpen_ballExterior_sdiff_range [ProperSpace E] [T2Space X]
+208-    (hφ : IsOpenEmbedding φ) (hr : 0 < r) :
+209-    IsOpen (ballExterior φ r \ range fun u : sphere (0 : E) 1 => φ (r • (u : E))) := by
+210-  rw [range_comp' φ, range_smul_coe_sphere hr, ballExterior_sdiff_image_sphere]
+211-  exact ((isCompact_closedBall 0 r).image hφ.continuous).isClosed.isOpen_compl
+212-
+213-end NormedSpace
+214-
+215-variable {n : ℕ} [InnerProductSpace ℝ E] [Fact (Module.finrank ℝ E = n + 1)] [T2Space X]
+216-  [ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) X]
+217-
+218-/-- **The exterior of a ball is a manifold with boundary.** For an open embedding `φ : E → X` of a
+219-real inner product space of dimension `n + 1` into a Hausdorff topological `(n + 1)`-manifold and
+--
+227-    ChartedSpace (EuclideanHalfSpace (n + 1)) (ballExterior φ r) :=
+228-  haveI : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
+229-  (hφ.isBicollar_sphereBicollar hr).sideChartedSpace (n := n)
+230:    (preimage_sphereBicollar_ballExterior hφ.injective hr) (hφ.isOpen_ballExterior_sdiff_range hr)
+231-
+232-/-- The manifold boundary of the exterior of a ball of radius `r` is the sphere of radius `r`. -/
+233-theorem boundary_ballExteriorChartedSpace (hφ : IsOpenEmbedding φ) (hr : 0 < r) :
+234-    letI := hφ.ballExteriorChartedSpace (n := n) hr
+235-    (𝓡∂ (n + 1)).boundary (ballExterior φ r) = Subtype.val ⁻¹' (φ '' sphere 0 r) := by
+236-  have : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
+237-  rw [← range_smul_coe_sphere hr, ← range_comp' φ]
+238-  exact (hφ.isBicollar_sphereBicollar hr).boundary_sideChartedSpace (n := n)
+239:    (preimage_sphereBicollar_ballExterior hφ.injective hr) (hφ.isOpen_ballExterior_sdiff_range hr)
+240-
+241-/-- The manifold interior of the exterior of a ball of radius `r` is the complement of the closed
+242-ball of radius `r`. -/
+243-theorem interior_ballExteriorChartedSpace (hφ : IsOpenEmbedding φ) (hr : 0 < r) :
+244-    letI := hφ.ballExteriorChartedSpace (n := n) hr
+245-    (𝓡∂ (n + 1)).interior (ballExterior φ r) = Subtype.val ⁻¹' (φ '' closedBall 0 r)ᶜ := by
+246-  let := hφ.ballExteriorChartedSpace (n := n) hr
+247-  rw [← ModelWithCorners.compl_boundary, hφ.boundary_ballExteriorChartedSpace hr, ← preimage_compl,
+248-    ← ballExterior_sdiff_image_sphere, sdiff_eq, preimage_inter, preimage_compl]
+249-  ext x
+250-  simp
+251-
+--
+267-/-- If `φ : E → X` is a `C^k` local diffeomorphism, for some `k ≤ ∞`, then so is the bicollar
+268-`TauCeti.sphereBicollar φ r` of the sphere of radius `r ≠ 0`: it is the exponential polar
+269-coordinates `TauCeti.polar` followed by a dilation by `r * exp 1` and `φ`. -/
+270:theorem _root_.TauCeti.isLocalDiffeomorph_sphereBicollar {k : WithTop ℕ∞}
+271-    (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡 (n + 1)) k φ) (hk : k ≤ ∞) (hr : r ≠ 0) :
+272-    IsLocalDiffeomorph ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k (sphereBicollar φ r) := by
+273-  have : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
+274-  let L : E ≃L[ℝ] E := (LinearEquiv.smulOfNeZero ℝ E (r * Real.exp 1)
+275-    (mul_ne_zero hr (Real.exp_pos 1).ne')).toContinuousLinearEquiv
+276-  have h : sphereBicollar φ r = φ ∘ L ∘ polar :=
+277-    funext fun p ↦ by
+278-      simp only [sphereBicollar_apply, Function.comp_apply, polar_apply, L,
+279-        LinearEquiv.coe_toContinuousLinearEquiv', LinearEquiv.smulOfNeZero_apply, smul_smul]
+280-      rw [mul_assoc, ← Real.exp_add, add_sub_cancel]
+281-  have hL : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) k L := fun x ↦ by
+282-    simpa using (L.toPartialDiffeomorph (n := k)).isLocalDiffeomorphAt _ _ _ (x := x) (by simp)
+--
+301-  have : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
+302-  have : IsManifold (𝓡 n) k (sphere (0 : E) 1) := IsManifold.of_le le_top
+303-  exact (hφ.isBicollar_sphereBicollar hr).isManifold_sideChartedSpace (n := n)
+304:    (isLocalDiffeomorph_sphereBicollar hφd hk hr.ne')
+305:    (preimage_sphereBicollar_ballExterior hφ.injective hr) (hφ.isOpen_ballExterior_sdiff_range hr)
+306-
+307-/-- If the open embedding `φ : E → X` is `C^k`, then the inclusion of the exterior of the ball of
+308-radius `r` into `X` is `C^k`, for the charts of `Topology.IsOpenEmbedding.ballExteriorChartedSpace`
+309-(a `C^k` manifold structure by `Topology.IsOpenEmbedding.isManifold_ballExteriorChartedSpace` when
+310-`φ` is moreover a local diffeomorphism). -/
+311-theorem contMDiff_subtypeVal_ballExteriorChartedSpace {k : WithTop ℕ∞}
+312-    [IsManifold (𝓡 (n + 1)) k X] (hφ : IsOpenEmbedding φ)
+313-    (hφd : ContMDiff 𝓘(ℝ, E) (𝓡 (n + 1)) k φ) (hr : 0 < r) :
+314-    letI := hφ.ballExteriorChartedSpace (n := n) hr
+315-    ContMDiff (𝓡∂ (n + 1)) (𝓡 (n + 1)) k (Subtype.val : ballExterior φ r → X) := by
+316-  have : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
+317-  have : IsManifold (𝓡 n) k (sphere (0 : E) 1) := IsManifold.of_le le_top
+318-  exact (hφ.isBicollar_sphereBicollar hr).contMDiff_subtypeVal_sideChartedSpace (n := n)
+319-    (contMDiff_sphereBicollar hφd)
+320:    (preimage_sphereBicollar_ballExterior hφ.injective hr) (hφ.isOpen_ballExterior_sdiff_range hr)
+321-
+322-/-- **The boundary of a ball exterior is the round sphere.** The radial parametrization
+323-`u ↦ φ (r • u)` identifies the intrinsic boundary of `TauCeti.ballExterior φ r` with the unit
+324-sphere by a `C^k` diffeomorphism when `φ` is an open embedding and a `C^k` local diffeomorphism,
+325-`k ≤ ∞`, and `r > 0`. Its forward map reads the first component of the inverse bicollar; the
+326-inverse is the radial parametrization. -/
+327-def ballExteriorBoundaryDiffeomorph {k : WithTop ℕ∞} [IsManifold (𝓡 (n + 1)) k X]
+328-    (hφ : IsOpenEmbedding φ) (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡 (n + 1)) k φ)
+329-    (hk : k ≤ ∞) (hr : 0 < r) :
+330-    letI := hφ.ballExteriorChartedSpace (n := n) hr
+331-    (𝓡∂ (n + 1)).boundary (ballExterior φ r) ≃ₘ^k⟮𝓡 n, 𝓡 n⟯
+332-      sphere (0 : E) 1 := by
+--
+336-    (Fact.out : Module.finrank ℝ E = n + 1)
+337-  letI : Nonempty (sphere (0 : E) 1) := (NormedSpace.sphere_nonempty.mpr zero_le_one).coe_sort
+338-  exact (hφ.isBicollar_sphereBicollar hr).sideBoundaryDiffeomorph
+339:    (isLocalDiffeomorph_sphereBicollar hφd hk hr.ne')
+340-    (preimage_sphereBicollar_ballExterior hφ.injective hr)
+341:    (hφ.isOpen_ballExterior_sdiff_range hr)
+342-
+343-/-- The inverse of the ball-exterior boundary diffeomorphism is the radial embedding. -/
+344-@[simp]
+345-theorem coe_ballExteriorBoundaryDiffeomorph_symm_apply {k : WithTop ℕ∞}
+346-    [IsManifold (𝓡 (n + 1)) k X] (hφ : IsOpenEmbedding φ)
+347-    (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡 (n + 1)) k φ) (hk : k ≤ ∞) (hr : 0 < r)
+348-    (u : sphere (0 : E) 1) :
+349-    letI := hφ.ballExteriorChartedSpace (n := n) hr
+350-    ((hφ.ballExteriorBoundaryDiffeomorph hφd hk hr).symm u : X) = φ (r • (u : E)) := by
+351-  let := hφ.ballExteriorChartedSpace (n := n) hr
+352-  let : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
+353-  let : Nontrivial E := Module.nontrivial_of_finrank_eq_succ
+354-    (Fact.out : Module.finrank ℝ E = n + 1)
+355-  let : Nonempty (sphere (0 : E) 1) := (NormedSpace.sphere_nonempty.mpr zero_le_one).coe_sort
+356-  exact (hφ.isBicollar_sphereBicollar hr).coe_sideBoundaryDiffeomorph_symm_apply
+357:    (isLocalDiffeomorph_sphereBicollar hφd hk hr.ne')
+358-    (preimage_sphereBicollar_ballExterior hφ.injective hr)
+359:    (hφ.isOpen_ballExterior_sdiff_range hr) u
+360-
+361-/-- The radial embedding of the forward image of a boundary point is that point. -/
+362-theorem apply_ballExteriorBoundaryDiffeomorph {k : WithTop ℕ∞}
+363-    [IsManifold (𝓡 (n + 1)) k X] (hφ : IsOpenEmbedding φ)
+364-    (hφd : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓡 (n + 1)) k φ) (hk : k ≤ ∞) (hr : 0 < r) :
+365-    letI := hφ.ballExteriorChartedSpace (n := n) hr
+366-    ∀ x : (𝓡∂ (n + 1)).boundary (ballExterior φ r),
+367-      φ (r • ((hφ.ballExteriorBoundaryDiffeomorph hφd hk hr x : sphere (0 : E) 1) : E)) =
+368-        (x : X) := by
+369-  let := hφ.ballExteriorChartedSpace (n := n) hr
+370-  intro x
+371-  rw [← hφ.coe_ballExteriorBoundaryDiffeomorph_symm_apply hφd hk hr]
+$ git show 94ef...:BicollarSide.lean | rg -A12 -B3 <shared declarations>
+230-`EuclideanHalfSpace (n + 1)`. The image of `f` is its manifold boundary
+231-(`TauCeti.IsBicollar.boundary_sideChartedSpace`). -/
+232-@[instance_reducible]
+233:def sideChartedSpace (hb : IsBicollar f b) (hC : b ⁻¹' C = univ ×ˢ Ici 0)
+234-    (hCo : IsOpen (C \ range f)) : ChartedSpace (EuclideanHalfSpace (n + 1)) C where
+235-  atlas := range (sideChart hb hC hCo)
+236-  chartAt := sideChart hb hC hCo
+237-  mem_chart_source x := (sideChart_spec hb hC hCo x).1
+238-  chart_mem_atlas x := mem_range_self x
+239-
+240-/-- The manifold boundary of a side of a bicollar of `f` is the image of `f`. -/
+241:theorem boundary_sideChartedSpace (hb : IsBicollar f b) (hC : b ⁻¹' C = univ ×ˢ Ici 0)
+242-    (hCo : IsOpen (C \ range f)) :
+243-    letI := hb.sideChartedSpace (n := n) hC hCo
+244-    (𝓡∂ (n + 1)).boundary C = Subtype.val ⁻¹' range f := by
+245-  let := hb.sideChartedSpace (n := n) hC hCo
+246-  ext x
+247-  simp only [ModelWithCorners.boundary, ModelWithCorners.IsBoundaryPoint, extChartAt_coe,
+248-    Function.comp_apply, frontier_range_modelWithCornersEuclideanHalfSpace,
+249-    modelWithCornersEuclideanHalfSpace_apply, mem_ofPred_eq, mem_preimage, eq_comm (a := (0 : ℝ))]
+250-  exact (sideChart_spec hb hC hCo x).2
+251-
+252-/-- The manifold interior of a side of a bicollar of `f` is the part of the side off the image
+253-of `f`. -/
