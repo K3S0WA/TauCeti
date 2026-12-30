@@ -1,0 +1,4 @@
+722c9c56f998bfd2336efaca951900bcc19a781c7deaecc1aed0bd511cba096b  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-diagram-pointwise-kan/TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean
+ee0e79953ccaafad4432596c165c26a56c1e2448847933a9a71fec7a60d97dd5  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-diagram-pointwise-kan/TauCeti/CategoryTheory/MorphismProperty/Colimits.lean
+9c87c66112cf250bfa5f5e2494a3f06e88e5f3472c99590ff014e5d2563072a1  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-diagram-pointwise-kan/TauCeti/CategoryTheory/Comma/StructuredArrow/KanExtension.lean
+23d837a665f3a35102a9c093eaf3823e92ae977975d72de392a82c90ff018f05  /workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/../verify-diagram-pointwise-kan/TauCeti/CategoryTheory/Functor/KanExtension/MorphismProperty.lean

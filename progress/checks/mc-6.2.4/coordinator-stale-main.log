@@ -1,0 +1,28 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy97hzbx/m1/Main.lean:53:7: error(lean.unknownIdentifier): Unknown identifier `accessibleProjectiveModelCategoryOfLargeCategory`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy97hzbx/m1/Main.lean:56:6: error(lean.unknownIdentifier): Unknown identifier `isQuillen_colimConstAdj_accessibleProjectiveModelCategoryOfLargeCategory`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy97hzbx/m1/Main.lean:62:8: error(lean.unknownIdentifier): Unknown identifier `weakEquivalences_accessibleProjectiveModelCategoryOfLargeCategory`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy97hzbx/m1/Main.lean:70:19: error: Invalid argument name `hJ` for function `isCofibrant_restrict_costructuredArrowProj_accessibleProjectiveModelCategory`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `D`: h̵J̵D̲
+  • `M`: h̵J̵M̲
+  • `D'`: h̵J̵D̲'̲
+  • `f`: h̵J̵f̲
+  • `d'`: h̵J̵d̲'̲
+  • `F`: h̵J̵F̲
+  • `hF`: hJ̵F̲
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy97hzbx/m1/Main.lean:74:7: error(lean.unknownIdentifier): Unknown identifier `weakEquivalences_accessibleProjectiveModelCategoryOfLargeCategory`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy97hzbx/m1/Main.lean:128:7: error(lean.unknownIdentifier): Unknown identifier `accessibleInjectiveModelCategoryOfLargeCategory`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy97hzbx/m1/Main.lean:131:6: error(lean.unknownIdentifier): Unknown identifier `isQuillen_constLimAdj_accessibleInjectiveModelCategoryOfLargeCategory`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy97hzbx/m1/Main.lean:137:8: error(lean.unknownIdentifier): Unknown identifier `weakEquivalences_accessibleInjectiveModelCategoryOfLargeCategory`
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy97hzbx/m1/Main.lean:145:19: error: Invalid argument name `hJ` for function `isFibrant_restrict_structuredArrowProj_accessibleInjectiveModelCategory`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `D`: h̵J̵D̲
+  • `M`: h̵J̵M̲
+  • `D'`: h̵J̵D̲'̲
+  • `f`: h̵J̵f̲
+  • `d'`: h̵J̵d̲'̲
+  • `F`: h̵J̵F̲
+  • `hF`: hJ̵F̲
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.ultramath/smy97hzbx/m1/Main.lean:149:7: error(lean.unknownIdentifier): Unknown identifier `weakEquivalences_accessibleInjectiveModelCategoryOfLargeCategory`

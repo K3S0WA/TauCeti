@@ -1,0 +1,5 @@
+## mc/diagram-pointwise-kan
+ M TauCeti/AlgebraicTopology/ModelCategory/AccessibleDiagram.lean
+ M TauCeti/CategoryTheory/MorphismProperty/Colimits.lean
+?? TauCeti/CategoryTheory/Comma/StructuredArrow/KanExtension.lean
+?? TauCeti/CategoryTheory/Functor/KanExtension/MorphismProperty.lean

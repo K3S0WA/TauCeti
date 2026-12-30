@@ -10290,3 +10290,26 @@ Backup refresh `checks/mc-6.2.6/backup-refresh.log` passed with SHA-256
 `2ed65377cc4e20d2df6303eb66a2c286d23fc5356547a79ebba86dfefe3c837d`: the bundle contains the
 accepted `mc/functor-tensor` head `7a2d5384fa` and programme `bad5a5dd5ec0…`; only active
 `mc/diagram-pointwise-kan` and `pr/sub-ball-exterior-r5` remain deferred until acceptance.
+
+
+## MC §6.2.4 exhausted; narrowed continuation started — 2026-12-30T00:27:36Z
+
+Initial run `smy97hzbx` ended exhausted at exactly 400 model calls, with no submission and no
+rejected solution. Its uncommitted state is preserved, not reset: new comma/Guitart and
+characteristic-equation modules, final/initial stability, and an `AccessibleDiagram.lean`
+addition with comma restriction and both main pointwise equivalences. Coordinator replay of the
+actual current `AccessibleDiagram.lean` with `-DwarningAsError=true` passed. The older
+standalone `Main.lean` is stale and fails on removed `OfLargeCategory` names; it is not a
+candidate. The arbitrary-localization left calc proof elaborates, while the right dual still has
+`isDefEq`/`whnf` heartbeat failures. Current hashes, status and all three diagnostics are in
+`progress/checks/mc-6.2.4/`; raw sources and the tracked patch are also backed up in
+`.scratch/mc-6.2.4-continuation/`.
+
+Started continuation `smy9eafqe`: one Kimi member at maximum reasoning, **350 steps / 480
+minutes**. Its narrowed task requires the independent-universe/statement audit, both
+arbitrary-localization forms without a heartbeat override, factoring both main proofs to 50 lines
+and fixing the 108-character line, all original finite/nonidentity/empty/terminal and localized
+consumers, focused checks and iterative whole-branch review. Repeating the initial exploration or
+discarding the partial work is forbidden. MC §6.2.5 remains waiting; the note-25 ball repair
+continues beside this run. No full build, full verifier, push, PR, external CI or publication was
+performed, and no part of §6.2.4 is accepted yet.
