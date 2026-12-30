@@ -10490,3 +10490,8 @@ Reports and logs are in `progress/checks/sub-morse-triad-r5/`.
 
 Boundary-sum r6 is next, followed by well-order r3 and then the note-24 GT bundles. No full-library
 build, full verifier, push, PR, issue, comment, external CI or publication was performed.
+
+Morse-r5 backup refresh `checks/sub-morse-triad-r5/backup-acceptance.log` passed with SHA-256
+`3618a6cea162d485c629bf8f310c42b0745179f05b8ad5efe8cb06c3bdf70a5d`: the verified bundle
+contains accepted `pr/sub-morse-triad-r5` head `e72fecff80c` and programme
+`b285766394f653be4ba500f0e164a7cbdecdce0a0c`; no active branch remains deferred.
