@@ -10639,3 +10639,20 @@ No GT3.3.02 topology, later restriction-fibration row, collar/gluing work, Roadm
 §1.2.3–§1.2.5 branch, r3 edit, full-library build, full verifier, push, PR, issue, comment or
 external CI action was started. Both branches share the matching current-pin package cache; disk is
 at least 25 GB free before their builds.
+
+
+## GT3.3.01 accepted — 2026-12-30T15:52:00Z
+
+Accepted `558e0263c3e747f515a50b18d3d1e89055f30889` on `gt/embedding-space-topology`; member `m1`
+of `smya92o16` stopped with one accepted solution. The one-file +168 module induces the weak
+`$C^\infty$` topology on the existing `TauCeti.SmoothEmbedding` along `toContMDiffMap`, with
+range/coercion, inducing/embedding, continuity/tendsto, open-set/neighbourhood, evaluation and
+Hausdorff API and genuine identity/open-inclusion witnesses. There is no duplicate embedding type,
+compact-open replacement, target compactness or later `Diff_c(M)` work.
+
+The reviewer and coordinator independently replayed the exact source and ordinary consumer,
+including `ofOpens`. All 17 signatures and principal axiom outcomes passed with only the permitted
+three axioms. The 6,328-job build, exact-base scoped lint (20 declarations/13 linters), native
+ownership/axioms (20 declarations/zero violations across 5,147 dependencies), module-system check,
+spans (maximum 11) and line checks pass. Evidence is in `checks/gt-note24/B/`. The GT3.2.14 member
+continues; no full-library build, full verifier, push, PR, issue, comment or external CI was used.

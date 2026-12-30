@@ -1,0 +1,148 @@
+@TauCeti.SmoothEmbedding.toContMDiffMap_injective : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {F : Type u_4} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] {G : Type u_5}
+  [inst_6 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_6} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace H N] {M : Type u_7} [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace G M]
+  {n : WithTop ℕ∞}, Function.Injective TauCeti.SmoothEmbedding.toContMDiffMap
+@TauCeti.SmoothEmbedding.toContMDiffMap_inj : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {F : Type u_4} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] {G : Type u_5}
+  [inst_6 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_6} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace H N] {M : Type u_7} [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace G M] {n : WithTop ℕ∞}
+  {f g : TauCeti.SmoothEmbedding I J n N M}, f.toContMDiffMap = g.toContMDiffMap ↔ f = g
+@TauCeti.SmoothEmbedding.mem_range_toContMDiffMap_iff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {E : Type u_2} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {F : Type u_4} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] {G : Type u_5}
+  [inst_6 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_6} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace H N] {M : Type u_7} [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace G M] {n : WithTop ℕ∞}
+  {f : ContMDiffMap I J N M n},
+  f ∈ Set.range TauCeti.SmoothEmbedding.toContMDiffMap ↔ Manifold.IsSmoothEmbedding I J n ⇑f
+@TauCeti.SmoothEmbedding.toContMDiffMap_id : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {N : Type u_4} [inst_4 : TopologicalSpace N] [inst_5 : ChartedSpace H N] {n : WithTop ℕ∞}
+  [inst_6 : IsManifold I n N], TauCeti.SmoothEmbedding.id.toContMDiffMap = ContMDiffMap.id
+@TauCeti.SmoothEmbedding.contMDiffMap_id_mem_range_toContMDiffMap : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {E : Type u_2} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {N : Type u_4} [inst_4 : TopologicalSpace N] [inst_5 : ChartedSpace H N] {n : WithTop ℕ∞}
+  [IsManifold I n N], ContMDiffMap.id ∈ Set.range TauCeti.SmoothEmbedding.toContMDiffMap
+@TauCeti.SmoothEmbedding.weakWhitneyTopology : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              {I : ModelWithCorners 𝕜 E H} →
+                {F : Type u_4} →
+                  [inst_4 : NormedAddCommGroup F] →
+                    [inst_5 : NormedSpace 𝕜 F] →
+                      {G : Type u_5} →
+                        [inst_6 : TopologicalSpace G] →
+                          {J : ModelWithCorners 𝕜 F G} →
+                            {N : Type u_6} →
+                              [inst_7 : TopologicalSpace N] →
+                                [inst_8 : ChartedSpace H N] →
+                                  {M : Type u_7} →
+                                    [inst_9 : TopologicalSpace M] →
+                                      [inst_10 : ChartedSpace G M] →
+                                        {n : WithTop ℕ∞} →
+                                          [CompactSpace N] →
+                                            [IsManifold I n N] →
+                                              [IsManifold J n M] → TopologicalSpace (TauCeti.SmoothEmbedding I J n N M)
+@TauCeti.SmoothEmbedding.isEmbedding_toContMDiffMap : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {F : Type u_4} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] {G : Type u_5}
+  [inst_6 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_6} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace H N] {M : Type u_7} [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace G M] {n : WithTop ℕ∞}
+  [inst_11 : CompactSpace N] [inst_12 : IsManifold I n N] [inst_13 : IsManifold J n M],
+  Topology.IsEmbedding TauCeti.SmoothEmbedding.toContMDiffMap
+@TauCeti.SmoothEmbedding.isInducing_toContMDiffMap : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {F : Type u_4} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] {G : Type u_5}
+  [inst_6 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_6} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace H N] {M : Type u_7} [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace G M] {n : WithTop ℕ∞}
+  [inst_11 : CompactSpace N] [inst_12 : IsManifold I n N] [inst_13 : IsManifold J n M],
+  Topology.IsInducing TauCeti.SmoothEmbedding.toContMDiffMap
+@TauCeti.SmoothEmbedding.continuous_toContMDiffMap : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {F : Type u_4} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] {G : Type u_5}
+  [inst_6 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_6} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace H N] {M : Type u_7} [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace G M] {n : WithTop ℕ∞}
+  [inst_11 : CompactSpace N] [inst_12 : IsManifold I n N] [inst_13 : IsManifold J n M],
+  Continuous TauCeti.SmoothEmbedding.toContMDiffMap
+@TauCeti.SmoothEmbedding.continuous_weakWhitney_iff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {F : Type u_4} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] {G : Type u_5}
+  [inst_6 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_6} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace H N] {M : Type u_7} [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace G M] {n : WithTop ℕ∞}
+  [inst_11 : CompactSpace N] [inst_12 : IsManifold I n N] [inst_13 : IsManifold J n M] {P : Type u_8}
+  [inst_14 : TopologicalSpace P] {f : P → TauCeti.SmoothEmbedding I J n N M},
+  Continuous f ↔ Continuous fun p => (f p).toContMDiffMap
+@TauCeti.SmoothEmbedding.tendsto_weakWhitney_iff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {F : Type u_4} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] {G : Type u_5}
+  [inst_6 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_6} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace H N] {M : Type u_7} [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace G M] {n : WithTop ℕ∞}
+  [inst_11 : CompactSpace N] [inst_12 : IsManifold I n N] [inst_13 : IsManifold J n M] {P : Type u_8} {l : Filter P}
+  {f : P → TauCeti.SmoothEmbedding I J n N M} {e : TauCeti.SmoothEmbedding I J n N M},
+  Filter.Tendsto f l (nhds e) ↔ Filter.Tendsto (fun p => (f p).toContMDiffMap) l (nhds e.toContMDiffMap)
+@TauCeti.SmoothEmbedding.isOpen_weakWhitney_iff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {F : Type u_4} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] {G : Type u_5}
+  [inst_6 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_6} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace H N] {M : Type u_7} [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace G M] {n : WithTop ℕ∞}
+  [inst_11 : CompactSpace N] [inst_12 : IsManifold I n N] [inst_13 : IsManifold J n M]
+  {s : Set (TauCeti.SmoothEmbedding I J n N M)},
+  IsOpen s ↔ ∃ t, IsOpen t ∧ TauCeti.SmoothEmbedding.toContMDiffMap ⁻¹' t = s
+@TauCeti.SmoothEmbedding.nhds_eq_comap_toContMDiffMap : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {E : Type u_2} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {F : Type u_4} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] {G : Type u_5}
+  [inst_6 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_6} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace H N] {M : Type u_7} [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace G M] {n : WithTop ℕ∞}
+  [inst_11 : CompactSpace N] [inst_12 : IsManifold I n N] [inst_13 : IsManifold J n M]
+  (e : TauCeti.SmoothEmbedding I J n N M),
+  nhds e = Filter.comap TauCeti.SmoothEmbedding.toContMDiffMap (nhds e.toContMDiffMap)
+@TauCeti.SmoothEmbedding.continuous_eval_const : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {F : Type u_4} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] {G : Type u_5}
+  [inst_6 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_6} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace H N] {M : Type u_7} [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace G M] {n : WithTop ℕ∞}
+  [inst_11 : CompactSpace N] [inst_12 : IsManifold I n N] [inst_13 : IsManifold J n M] (x : N), Continuous fun e => e x
+@TauCeti.SmoothEmbedding.evalAt : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              {I : ModelWithCorners 𝕜 E H} →
+                {F : Type u_4} →
+                  [inst_4 : NormedAddCommGroup F] →
+                    [inst_5 : NormedSpace 𝕜 F] →
+                      {G : Type u_5} →
+                        [inst_6 : TopologicalSpace G] →
+                          {J : ModelWithCorners 𝕜 F G} →
+                            {N : Type u_6} →
+                              [inst_7 : TopologicalSpace N] →
+                                [inst_8 : ChartedSpace H N] →
+                                  {M : Type u_7} →
+                                    [inst_9 : TopologicalSpace M] →
+                                      [inst_10 : ChartedSpace G M] →
+                                        {n : WithTop ℕ∞} →
+                                          [inst_11 : CompactSpace N] →
+                                            [inst_12 : IsManifold I n N] →
+                                              [inst_13 : IsManifold J n M] → N → C(TauCeti.SmoothEmbedding I J n N M, M)
+@TauCeti.SmoothEmbedding.evalAt_apply : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {F : Type u_4} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] {G : Type u_5}
+  [inst_6 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_6} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace H N] {M : Type u_7} [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace G M] {n : WithTop ℕ∞}
+  [inst_11 : CompactSpace N] [inst_12 : IsManifold I n N] [inst_13 : IsManifold J n M] (x : N)
+  (e : TauCeti.SmoothEmbedding I J n N M), (TauCeti.SmoothEmbedding.evalAt x) e = e x
+@TauCeti.SmoothEmbedding.t2Space_weakWhitney : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {F : Type u_4} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] {G : Type u_5}
+  [inst_6 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_6} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace H N] {M : Type u_7} [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace G M] {n : WithTop ℕ∞}
+  [inst_11 : CompactSpace N] [inst_12 : IsManifold I n N] [inst_13 : IsManifold J n M] [T2Space M],
+  T2Space (TauCeti.SmoothEmbedding I J n N M)

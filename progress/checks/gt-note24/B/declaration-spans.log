@@ -1,0 +1,46 @@
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/verify-gt-embedding-space/TauCeti/Geometry/Manifold/SmoothEmbedding/Topology.lean
+  toContMDiffMap_injective: lines 59-63, span 5
+  toContMDiffMap_inj: lines 64-69, span 6
+  mem_range_toContMDiffMap_iff: lines 70-80, span 11
+  toContMDiffMap_id: lines 81-88, span 8
+  contMDiffMap_id_mem_range_toContMDiffMap: lines 89-98, span 10
+  weakWhitneyTopology: lines 99-109, span 11
+  isEmbedding_toContMDiffMap: lines 110-114, span 5
+  isInducing_toContMDiffMap: lines 115-119, span 5
+  continuous_toContMDiffMap: lines 120-125, span 6
+  continuous_weakWhitney_iff: lines 126-131, span 6
+  tendsto_weakWhitney_iff: lines 132-137, span 6
+  isOpen_weakWhitney_iff: lines 138-143, span 6
+  nhds_eq_comap_toContMDiffMap: lines 144-148, span 5
+  continuous_eval_const: lines 149-152, span 4
+  evalAt: lines 153-156, span 4
+  evalAt_apply: lines 157-161, span 5
+  t2Space_weakWhitney: lines 162-168, span 7
+  declarations: 17; maximum span: 11
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-note24/B/NativeAxioms.lean
+  auditedRoot: lines 29-31, span 3
+  allowedAxioms: lines 32-34, span 3
+  inAuditedLib: lines 35-37, span 3
+  pathToModule: lines 38-41, span 4
+  collectLeanModules: lines 42-53, span 12
+  auditedModules: lines 54-60, span 7
+  AxiomCacheM: lines 61-76, span 16
+  reachesDisallowedAxiom: lines 77-105, span 29
+  auditResults: lines 106-155, span 50
+  scope: lines 156-165, span 10
+  report: lines 166-186, span 21
+  check: lines 187-235, span 49
+  inventory: lines 236-251, span 16
+  snapshot: lines 252-289, span 38
+  phase: lines 290-310, span 21
+  main: lines 311-341, span 31
+  declarations: 16; maximum span: 50
+/workspace/nucleus/work/projects/p-674ace07795d4dcf921e60183e6a98fd/repo/.scratch/gt-note24/B/NativeModuleSystem.lean
+  auditedRoot: lines 27-29, span 3
+  pathToModule: lines 30-33, span 4
+  collectLeanModules: lines 34-45, span 12
+  auditedModules: lines 46-52, span 7
+  getIsModule: lines 53-57, span 5
+  moduleIsOptedIn: lines 58-66, span 9
+  main: lines 67-90, span 24
+  declarations: 7; maximum span: 24

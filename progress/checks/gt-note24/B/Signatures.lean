@@ -1,0 +1,19 @@
+import TauCeti.Geometry.Manifold.SmoothEmbedding.Topology
+
+#check @TauCeti.SmoothEmbedding.toContMDiffMap_injective
+#check @TauCeti.SmoothEmbedding.toContMDiffMap_inj
+#check @TauCeti.SmoothEmbedding.mem_range_toContMDiffMap_iff
+#check @TauCeti.SmoothEmbedding.toContMDiffMap_id
+#check @TauCeti.SmoothEmbedding.contMDiffMap_id_mem_range_toContMDiffMap
+#check @TauCeti.SmoothEmbedding.weakWhitneyTopology
+#check @TauCeti.SmoothEmbedding.isEmbedding_toContMDiffMap
+#check @TauCeti.SmoothEmbedding.isInducing_toContMDiffMap
+#check @TauCeti.SmoothEmbedding.continuous_toContMDiffMap
+#check @TauCeti.SmoothEmbedding.continuous_weakWhitney_iff
+#check @TauCeti.SmoothEmbedding.tendsto_weakWhitney_iff
+#check @TauCeti.SmoothEmbedding.isOpen_weakWhitney_iff
+#check @TauCeti.SmoothEmbedding.nhds_eq_comap_toContMDiffMap
+#check @TauCeti.SmoothEmbedding.continuous_eval_const
+#check @TauCeti.SmoothEmbedding.evalAt
+#check @TauCeti.SmoothEmbedding.evalAt_apply
+#check @TauCeti.SmoothEmbedding.t2Space_weakWhitney
