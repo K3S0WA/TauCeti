@@ -2,6 +2,66 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-30 (twenty-sixth note): repairs of TauCeti#70404, #70406 and #74748; equifiers are done by Claude
+
+MC §6.2.4 and the repair pr/sub-ball-exterior-r5 are seen; the latter is pushed as soon as you accept it and it is in the bundle.
+
+Order: MC §6.2.5 and §6.2.6 go on with one member each. Next to them, one member at a time: A, then B, then C. The geometry rows of the
+twenty-fourth note come after C. All findings below were read; all are right and none is on correctness. Nothing here touches
+TauCetiRoadmap#285, and nothing of it may be added in a repair. Changed modules and direct importers only.
+
+### A. TauCeti#70404 (Morse functions on triads), new branch pr/sub-morse-triad-r5 on 2b17246dab, with upstream main merged in
+
+Threads 5072255325, 5081376806, 5093091543.
+
+1. Reuse. `triadInterpolation ρ χ` is `TauCeti.cutoffSplice χ (boundaryHeight ρ) (fun x ↦ 1 - boundaryHeight ρ x)`, on main in
+   Geometry/Manifold/Morse/Cerf/Splice.lean. That file imports the theory of births and deaths, so move its section with `cutoffSplice`, the
+   evaluation and germ lemmas and `ContMDiff.cutoffSplice` unchanged to a light file of its own in Geometry/Manifold/ContMDiff/, which Splice.lean
+   imports publicly. Delete `triadInterpolation` with its four lemmas and state the rest for `cutoffSplice`.
+2. Generality. Sigma-compact instead of compact in the section on the interior approximation (normality from `Manifold.metrizableSpace`); only
+   the section on excellent functions needs compactness. Both docstrings follow. `one_sub_mul_add_mul_eq_zero_iff` becomes the statement for two
+   nonnegative weights with positive sum in an ordered semiring, as written in the finding. `extend_zero_of_tsupport_subset_interior` becomes the
+   multiplicative statement with `to_additive`.
+3. Delete `eventuallyEq_of_tsupport_sub_subset_compl` and its line in the module docstring.
+4. `@[simp]` on `isMorse_comp_subtypeVal_interior_iff`.
+
+### B. TauCeti#70406 (boundary sum of ball exteriors), new branch pr/sub-ball-exterior-boundary-sum-r6 on 7db584f9f5, with upstream main merged in
+
+Threads 5092982163, 5092982169.
+
+1. `collarPiece_mem_collarChart_source_iff` (simp) and `mem_collarChart_target_iff`; the one-directional target lemma goes, the existential source
+   lemma stays only if a proof still uses it.
+2. `range_subset_interior` public, for any boundaryless source, as `IsLocalDiffeomorph.range_subset_interior` in a general file on the manifold
+   boundary. First look whether Mathlib or main has it as a statement on `preimage_interior`.
+3. Docstrings: "the image of `f`" instead of "collar image" in the three generic-atlas docstrings, and name `D`; the hypotheses of
+   `contMDiff_subtypeVal_ballExteriorChartedSpaceOfHalfSpace` (a `C^k` local diffeomorphism, `k ≤ ∞`) there and in the module docstring;
+   `coe_collarPiece`: the bicollar at the pair of the point of `N` and the normal coordinate.
+4. #70405 and #70406 both touch BicollarSide.lean. Neither may contain anything of the other. Whichever is merged second gets the conflict; so
+   keep the changes there as local as possible.
+
+### C. TauCeti#74748 (diagrams over a well-order), new branch pr/sub-well-order-wfs-r3 on your 4bd98570ee (r2), with upstream main merged in
+
+Thread 5093124863, one finding with fifteen places, blocked on reuse. r2 does not cover them: it was written before. Two of them decide the
+shape of the files, so do these first and expect the files to become much shorter:
+
+1. `FactorizationOn φ s` is Mathlib's `CategoryTheory.Factorisation (subsetMap φ s)`; `LiftOn` is the `CommSq.LiftStruct` of the restricted
+   square (`Functor.map_commSq` for whiskering with the inclusion of `s`). Restriction is then one operation along any monotone inclusion, with
+   the triangles by `congrArg (Functor.whiskerLeft _)`, not one version for each pair of intervals.
+2. Gluing is written twice, for the whole order and for strict initial segments. State it once, for sections of `F.op ⋙ presheaf` along a
+   monotone functor `F : K ⥤ J`, evaluated at the top of the stage `F.obj k`; take the identity and the inclusion of the segment.
+
+Then the thirteen others as written in the finding (`sectionsPrecomp`, `Subtype.orderEmbedding`, `Set.orderIsoOfEq`,
+`Equiv.subtypeSubtypeEquivSubtype`, `ObjectProperty.lift` of `Over.lift`, `Cocone.precompose`, `Functor.congr_hom`, `Arrow.functor_ext`,
+`isoWhiskerLeft`, `IsPushout.isoPushout`, `eq_relativeLatchingMap`). If one of them does not type-check or makes a proof longer, say so in
+SELF-REVIEW.md with the error, and what is used instead. The other ten criteria have not been judged yet: review for all of them.
+
+### D. Equifiers: not for you
+
+TauCeti#70400 is merged. AL §1.2.3 to §1.2.5 are being submitted in a new form by Claude: directly for fewer than `κ` pairs, with a monotone map into
+a `κ`-directed poset (`IsCardinalFiltered.exists_cardinal_directed`) instead of the inductive construction of a chain of functors. Do not
+prepare a branch for them. The same idea may shorten other chain constructions: a functor on a well-order into a poset is only a monotone map.
+In TauCeti#70397 the two universal properties have `hom_ext` now, and simp rules for the legs followed by the image of `desc` or `lift`.
+
 ## 2026-12-30 (twenty-fifth note): repair of TauCeti#70405 (ball exterior), and new names from TauCeti#73735
 
 ### A. TauCeti#70405, new branch pr/sub-ball-exterior-r5 on 560981e9a5, with upstream main merged in
