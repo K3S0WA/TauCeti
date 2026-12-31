@@ -5,7 +5,7 @@ Roadmap: VonNeumannAlgebras
 
 This PR proves that a W⋆-algebra has separable predual if and only if it has a faithful normal representation on a separable Hilbert space. Target: `TauCetiRoadmap/VonNeumannAlgebras/README.md`, "V4.Core — duality and the easy normality direction": "an algebra has separable predual exactly when it has a faithful normal representation on a separable Hilbert space (the equivalence recalled in Hiai, §1.8, p. 9, and Peterson, §2.8, p. 36; Anantharaman–Popa, Definition 2.6.6, p. 48, call such algebras separable)".
 
-- `Submodule.IsPredual.separableSpace_iff_exists_representation`: the equivalence, for a unital C⋆-algebra with a given predual.
+- `Submodule.IsPredual.separableSpace_iff_exists_representation`: the equivalence, for a unital C⋆-algebra with a given predual. Normal is `Submodule.IsNormalRepresentation`: the matrix coefficients are in the predual.
 - `Submodule.IsPredual.exists_positive_mem_forall_eq_zero`: a separable predual contains a positive functional that vanishes at no nonzero nonnegative element.
 
 The roadmap cuts down a representation to a separable invariant subspace. Here the representation is the GNS representation of the faithful functional, a weighted sum over a dense sequence of the positive functionals in the predual; its Hilbert space is separable since countably many elements of the algebra separate the predual. For the converse, the predual is the closed span of the matrix coefficients (`Submodule.IsPredual.eq_topologicalClosure_span`).

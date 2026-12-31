@@ -15,7 +15,7 @@ Not here: products and pairings.
 Quality pass:
 - Q1 Mathlib duplicates: checked — Mathlib has no such theories.
 - Q2 Tau Ceti duplicates, on main and in open PRs: checked — everything is deduced from the cohomological statements through `ReducedHomologyTheory.op` and `UnreducedHomologyTheory.op`; no construction is repeated. The equivalence is not obtained as a composite of equivalences, because its functors would then not be the two constructions by definition. Searched "cohomology theory", "homology theory", "reduced unreduced", "Puppe", "excision" and "mapping cone" in the titles of the open PRs, and "homologyEquiv", "toReduced" on main.
-- Q3 Hypotheses: checked — as in cohomology, the category is abelian for the exact sequence of a triple; I have no counterexample for a weaker assumption.
+- Q3 Hypotheses: declined — as in cohomology, the category is abelian for the exact sequence of a triple; I have no counterexample for a weaker assumption.
 - Q4 Section variables: checked — the two constructions from reduced theories only ask for zero morphisms.
 - Q5 Proofs of at most 50 lines: checked — all are below 50 lines.
 

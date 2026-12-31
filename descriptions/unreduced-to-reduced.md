@@ -16,7 +16,7 @@ Not here: that the two functors are inverse to each other; homology; products.
 Quality pass:
 - Q1 Mathlib duplicates: checked — Mathlib has no such theories. `descend` is like `CategoryTheory.Quotient.lift`, which does not apply directly because `PointedCWHomotopyCat` is a full subcategory of a quotient.
 - Q2 Tau Ceti duplicates, on main and in open PRs: checked — exactness is the sequence of the triple `(X, A, *)` from `Unreduced/Triple.lean`, and the relative groups of a quotient are `quotientIso`. Searched "cohomology theory", "homology theory", "reduced unreduced", "Puppe", "excision" and "mapping cone" in the titles of the open PRs, and "toReduced", "coneδ" on main.
-- Q3 Hypotheses: checked — the category is abelian for the exact sequence of a triple and the five lemma, on which the suspension isomorphism and exactness rest; I have no counterexample for a weaker assumption. The definitions which do not need it ask for zero morphisms.
+- Q3 Hypotheses: declined — the category is abelian for the exact sequence of a triple and the five lemma, on which the suspension isomorphism and exactness rest; I have no counterexample for a weaker assumption. The definitions which do not need it ask for zero morphisms.
 - Q4 Section variables: checked — the hypotheses on the category are stated separately for the declarations before the suspension isomorphism.
 - Q5 Proofs of at most 50 lines: checked — all are below 50 lines.
 

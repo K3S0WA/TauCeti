@@ -13,7 +13,7 @@ Not here: rank `0`, where the Euler class is not defined on main.
 
 Quality pass:
 - Q1 Mathlib duplicates: checked — Mathlib has no characteristic classes.
-- Q2 Tau Ceti duplicates, on main and in open PRs: checked — the proof uses `TauCeti.chernClass_eq_uliftIntegralCohomologyEquiv_complexEulerClass` from main. No open PR was found with this formula.
+- Q2 Tau Ceti duplicates, on main and in open PRs: checked — the proof uses `TauCeti.chernClass_eq_uliftIntegralCohomologyEquiv_complexEulerClass` from main. No open PR was found with this formula. Outside Tau Ceti, the library `formal-math-library/quantum-topology` has the case `r = 1` for the plane bundle underlying a complex line bundle over a compact base, as `c₂(ℂ ⊗ V) = -c₁(V)²` (`eq_neg_cup_of_isChernClass_complexified`).
 - Q3 Hypotheses: checked — compactness of the base and the fibre inner products come from `TauCeti.pontryaginClass`. The rank is written as `m + 1 = 2r` because the Euler class on main is defined for positive rank.
 - Q4 Section variables: checked — the build and the linters report no unused variable or instance.
 - Q5 Proofs of at most 50 lines: checked — the only proof is under 30 lines.

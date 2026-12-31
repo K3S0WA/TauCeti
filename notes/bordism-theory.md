@@ -4,19 +4,19 @@ Tangential bordism roadmap, 3.3 (B2.3) and 2.6 (B1.4). All branches are local, o
 
 | Branch (`claude/…`) | Commit | Needs | Proves |
 |---|---|---|---|
-| bordism-compact-support | 78bd67ef69 | rel-bordism-group | classes and relations of 𝔑ₙ(X), 𝔑ₙ(X, A) come from compact subsets; direct limits over directed unions |
-| bordism-pair-isomorphism | f6c62aa6c3 | rel-bordism-exact | five lemma for maps of pairs; homotopy equivalences and homeomorphisms of pairs |
+| bordism-compact-support | dc9b0b3c60 | rel-bordism-group | classes and relations of 𝔑ₙ(X), 𝔑ₙ(X, A) come from compact subsets; direct limits over directed unions |
+| bordism-pair-isomorphism | c25c13a051 | rel-bordism-exact | five lemma for maps of pairs; homotopy equivalences and homeomorphisms of pairs |
 | bordism-zero | e15fae99d0 | bordism-group | 𝔑₀(X) is free over ℤ/2 on the path components; 𝔑₀ of a path-connected space is ℤ/2 |
-| bordism-subcomplexes | 9faba7030d | rel-bordism-mayer-vietoris, bordism-pair-isomorphism | excision for two subcomplexes; Mayer–Vietoris for every pair of subsets with excision |
-| bordism-disjoint-union | c6dc63acbf | bordism-compact-support, bordism-pair-isomorphism, rel-bordism-excision, rel-bordism-triple | disjoint unions go to direct sums, any index type |
-| rel-bordism-zero | 6eaf606000 | rel-bordism-exact, bordism-zero | 𝔑₀(X, A) is free on the path components that do not meet A |
-| rel-bordism-small | b429d9976e | rel-bordism-group, bordism-group-small | 𝔑ₙ(X, A) is small in the universe of X; independence of the universe of the manifolds |
+| bordism-subcomplexes | 119820f777 | rel-bordism-excision, bordism-pair-isomorphism | excision for two subcomplexes |
+| bordism-disjoint-union | f61837e279 | bordism-compact-support, bordism-pair-isomorphism, rel-bordism-excision, rel-bordism-triple | disjoint unions go to direct sums, any index type |
+| rel-bordism-zero | 8125c30365 | rel-bordism-exact, bordism-zero | 𝔑₀(X, A) is free on the path components that do not meet A |
+| rel-bordism-small | e4acf25412 | rel-bordism-group, bordism-group-small | 𝔑ₙ(X, A) is small in the universe of X; independence of the universe of the manifolds |
 | homology-theory-nonnegative | e1431167d4 | unreduced-homology | functors in degrees n ≥ 0 with the axioms extend by zero to an unreduced homology theory |
-| unoriented-bordism-theory | 7b6ea192b9 | bordism-disjoint-union, bordism-subcomplexes, homology-theory-nonnegative | unoriented bordism is an unreduced homology theory on CW pairs |
+| unoriented-bordism-theory | 517a66612d | bordism-disjoint-union, bordism-subcomplexes, homology-theory-nonnegative | unoriented bordism is an unreduced homology theory on CW pairs |
 
 ## Remarks
 
-- Mayer–Vietoris on `claude/rel-bordism-mayer-vietoris` assumes that the interiors cover. `claude/bordism-subcomplexes` changes the hypothesis to bijectivity of the excision homomorphism. The two can be merged into one before the first is proposed.
+- Mayer–Vietoris on `claude/rel-bordism-mayer-vietoris` assumes only that `mapSubtype B A` is bijective, so it applies to two subcomplexes by `mapSubtype_bijective_of_subcomplexes`.
 - The component of a class at one member of a disjoint union is found by excision, not by restricting manifolds, so no new geometry is needed.
 
 ## Existing elsewhere

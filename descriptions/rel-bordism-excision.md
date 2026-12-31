@@ -1,12 +1,12 @@
 Title: feat: excision for unoriented bordism
-WAITING on `claude/rel-bordism-exact` and `claude/rel-bordism-cut`. Delete this line and rebase on main before opening.
+WAITING on `claude/rel-bordism-group` and `claude/rel-bordism-cut`. Delete this line and rebase on main before opening.
 
 Roadmap: TangentialBordism
 
 If a space `X` is the union of the interiors of `A` and `B`, the inclusion of `B` induces an isomorphism `𝔑ₙ(B, A ∩ B) ≃ 𝔑ₙ(X, A)`. There is no other condition on `X`, `A` or `B`. Target: `TauCetiRoadmap/TangentialBordism/README.md`, "3.3 Boundary and homology theory (B2.3)": "pair/triple long exact sequences, excision and Mayer–Vietoris with their actual witness maps", and "Excision, disjoint unions and filtered CW continuity preserve the actual representative comparisons."
 
-- `RelBordismGroup.excisionMap A B`, the induced homomorphism; `excisionMap_map`: it is natural.
-- `excisionMap_bijective` and `excisionEquiv`: excision. `map_compl_bijective`: a subset `U` whose closure lies in the interior of `A` can be removed.
+- `RelBordismGroup.mapSubtype_bijective` and `excisionEquiv`: excision, for the homomorphism `mapSubtype B A` induced by the inclusion, which is defined with the groups and is natural.
+- `mapSubtype_compl_bijective`: a subset `U` whose closure lies in the interior of `A` can be removed.
 
 This is Conner and Floyd, *Differentiable Periodic Maps*, Chapter I, (5.7), in the unoriented version of §8.
 

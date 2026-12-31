@@ -1,5 +1,5 @@
 Title: feat: the exact unoriented bordism sequence of a pair
-WAITING on `claude/rel-bordism-boundary`. Delete this line and rebase on main before opening.
+WAITING on `claude/rel-bordism-group` and `claude/rel-bordism-boundary`. Delete this line and rebase on main before opening.
 
 Roadmap: TangentialBordism
 

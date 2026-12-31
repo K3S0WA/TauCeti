@@ -15,7 +15,7 @@ Not here: the Pontryagin square and congruences mod 4.
 Quality pass:
 - Q1 Mathlib duplicates: checked — Mathlib has no characteristic classes.
 - Q2 Tau Ceti duplicates, on main and in open PRs: checked — the comparison of Chern with Stiefel–Whitney classes and the Whitney sum formula are the existing ones. No open PR was found with these congruences.
-- Q3 Hypotheses: checked — compactness of the base and the fibre inner products come from `TauCeti.chernClass`. The base is Hausdorff because the comparison of `w₂ⱼ` with `cⱼ` assumes it; I have no counterexample without it.
+- Q3 Hypotheses: declined — compactness of the base and the fibre inner products come from `TauCeti.chernClass`. The base is Hausdorff because the comparison of `w₂ⱼ` with `cⱼ` assumes it; I have no counterexample without it.
 - Q4 Section variables: checked — the build and the linters report no unused variable or instance.
 - Q5 Proofs of at most 50 lines: checked — all are under 30 lines.
 

@@ -16,7 +16,7 @@ Not here: the Puppe sequence of an arbitrary pointed map; relative groups.
 Quality pass:
 - Q1 Mathlib duplicates: checked — Mathlib has no reduced theories and no Puppe sequence. `exact_mk₂_of_iso` is `ComposableArrows.exact_of_iso` for `isoMk₂`, with the two squares as hypotheses.
 - Q2 Tau Ceti duplicates, on main and in open PRs: checked — the axiom of `ReducedCohomologyTheory` is exactness at `Eⁿ(X)` only. Searched "cohomology theory", "homology theory", "reduced unreduced", "Puppe", "excision" and "mapping cone" in the titles of the open PRs, and `pairδ`, `exact_pairSequence` and `exact_mappingCone` on main. #75772 (open) proves that based homotopy classes of maps out of the Puppe sequence of a based map are exact; this PR is about an arbitrary reduced theory, whose axiom is exactness for CW pairs. The mapping cone, its CW structure and the connecting morphism `X/A ⟶ ΣA` are those of the prerequisites. The homology statements are deduced from cohomology with values in the opposite category.
-- Q3 Hypotheses: checked — the basepoint must lie in `A` for `A` to be a pointed complex. Declined: `exact_mappingCone` is stated for cellular maps, since the CW structure on the mapping cone is made for those; I have no counterexample without this. The category only has zero morphisms.
+- Q3 Hypotheses: declined — the basepoint must lie in `A` for `A` to be a pointed complex. Declined: `exact_mappingCone` is stated for cellular maps, since the CW structure on the mapping cone is made for those; I have no counterexample without this. The category only has zero morphisms.
 - Q4 Section variables: checked — the CW structures of `X` are used by every declaration of their section.
 - Q5 Proofs of at most 50 lines: checked — all are below 50 lines.
 

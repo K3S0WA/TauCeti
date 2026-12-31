@@ -10,7 +10,7 @@ Not here: its use for CW pairs.
 
 Quality pass:
 - Q1 Mathlib duplicates: checked — Mathlib has quotients of spaces by relations, and no pair quotient `X/A` with basepoint.
-- Q2 Tau Ceti duplicates, on main and in open PRs: checked — the nearest result is `ordinaryPairQuotientHomeomorph` in the same file, for a compact ambient space and a target without a subspace. Searched `IsHomeomorph` with `ordinaryPairQuotient` on main, and "excision" and "mapping cone" in the titles of the open PRs.
+- Q2 Tau Ceti duplicates, on main and in open PRs: checked — the nearest result is `ordinaryPairQuotientHomeomorph` in the same file, for a compact ambient space and a target without a subspace. Excision for relative `K⁰` on main (`TauCeti.RelativeTopologicalKZero.pullback_bijective_of_bijOn`) is about compact Hausdorff pairs and does not state a homeomorphism of quotients. Searched `IsHomeomorph` with `ordinaryPairQuotient` on main, and "excision" and "mapping cone" in the titles of the open PRs.
 - Q3 Hypotheses: checked — each is needed. Closed embedding: `([0,1), ∅) ⟶ (S¹, ∅)` is a continuous bijection satisfying the rest. `B` closed: for `Y = [0,1]`, `B = (0,1]`, `X = {0}`, `A = ∅` the quotient `X/A` is discrete with two points and `Y/B` is not. `f⁻¹(B) ⊆ A`: `(point, ∅) ⟶ (point, point)`. Covering: `(∅, ∅) ⟶ (point, ∅)`.
 - Q4 Section variables: checked — the theorem uses none.
 - Q5 Proofs of at most 50 lines: checked — all are below 50 lines.

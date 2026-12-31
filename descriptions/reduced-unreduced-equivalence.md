@@ -15,7 +15,7 @@ Not here: multiplicative theories, which the roadmap asks for in the same place,
 Quality pass:
 - Q1 Mathlib duplicates: checked — Mathlib has no such theories. The equivalence is built from the unit, the counit and one triangle identity.
 - Q2 Tau Ceti duplicates, on main and in open PRs: checked — the comparison maps come from `CWPair.quotientAdjunction`. The proof of the homology version of `isIso_iff_isIso_app` on main is replaced, so that there is one proof. Searched "cohomology theory", "homology theory", "reduced unreduced", "Puppe", "excision" and "mapping cone" in the titles of the open PRs, and "reducedEquiv", "comparison" on main.
-- Q3 Hypotheses: checked — the category is abelian because the functor `toReducedFunctor` needs it; I have no counterexample for a weaker assumption.
+- Q3 Hypotheses: declined — the category is abelian because the functor `toReducedFunctor` needs it; I have no counterexample for a weaker assumption.
 - Q4 Section variables: checked — `isIso_iff_isIso_app` and `eval` only ask for zero morphisms.
 - Q5 Proofs of at most 50 lines: checked — all are below 50 lines.
 

@@ -6,7 +6,7 @@ Roadmap: VonNeumannAlgebras
 This PR proves that a C⋆-algebra with a predual is isomorphic to a von Neumann algebra on a Hilbert space. Target: `TauCetiRoadmap/VonNeumannAlgebras/README.md`, "V4.Core — duality and the easy normality direction": "every C*-algebra with `WStarAlgebra` is star-isomorphic to a concrete von Neumann algebra, through the direct sum of the GNS representations of the states lying in the predual (Sakai's theorem: Peterson, Theorem 4.4.6, p. 66): this is `exists_vonNeumannAlgebra_starAlgEquiv`", and "a faithful ultraweakly continuous concrete representation inducing the given predual".
 
 - `WStarAlgebra.exists_vonNeumannAlgebra_starAlgEquiv`: Sakai's theorem.
-- `Submodule.IsPredual.exists_injective_normal_representation`: a faithful unital representation all of whose matrix coefficients are in the given predual.
+- `Submodule.IsPredual.exists_injective_normal_representation`: a faithful unital representation that is normal with respect to the given predual (`Submodule.IsNormalRepresentation`): all its matrix coefficients are in the predual.
 - `Submodule.IsPredual.centralizer_centralizer_range`: the image of any such representation is equal to its double commutant.
 - `Submodule.IsPredual.eq_topologicalClosure_span`: any such representation determines the predual, as the closed span of its matrix coefficients.
 

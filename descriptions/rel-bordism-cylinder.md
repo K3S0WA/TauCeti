@@ -3,7 +3,7 @@ WAITING on `claude/rel-bordism-sublevel`, `claude/collar-extend`, `claude/codim-
 
 Roadmap: TangentialBordism
 
-Relative cycles that are homotopic through maps of pairs are relatively bordant (`RelBordism.nonempty_of_homotopy`); so are diffeomorphic ones, and a cycle is bordant to itself (`nonempty_refl`). Target: `TauCetiRoadmap/TangentialBordism/README.md`, "2.5 Relative cycles (B1.3)": "Prove invariance under changing a relative representative by an allowed collar homotopy", with "Collar homotopies fix boundary values and give equivalent relative representatives." The homotopies here may also move the boundary inside `A`.
+Relative cycles that are homotopic through maps of pairs are relatively bordant (`RelBordism.nonempty_of_homotopy`); so are diffeomorphic ones, and a cycle is bordant to itself (`nonempty_refl`). Target: `TauCetiRoadmap/TangentialBordism/README.md`, "2.5 Relative cycles (B1.3)": "Prove invariance under changing a relative representative by an allowed collar homotopy", with "Collar homotopies fix boundary values and give equivalent relative representatives." For `nonempty_refl` the target is "2.4 Collared witnesses (B1.2)": "Prove reflexivity, symmetry and transitivity by these witnesses, including their relative versions." The homotopies here may also move the boundary inside `A`.
 
 The cylinder on a manifold `M` with boundary has corners. The proof avoids them: `M` lies with codimension zero in a closed manifold `P`, its double, which has a retraction `ρ` to `M` and a smooth function `β ≥ 0` that is zero near `M` (`RelBordismCycle.exists_closed_hull`). The bordism is `{(y, τ) | τ² + β y ≤ 1}` in `P × ℝ`. It contains the two ends of the cylinder in its boundary, and the rest of the boundary is sent by `ρ` to `∂M`.
 

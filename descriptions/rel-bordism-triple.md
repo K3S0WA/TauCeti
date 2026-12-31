@@ -9,7 +9,7 @@ For subsets `B ⊆ A` of a space `X` this PR proves that the sequence
 
 is exact. Target: `TauCetiRoadmap/TangentialBordism/README.md`, "3.3 Boundary and homology theory (B2.3)": "pair/triple long exact sequences" and "Boundary is natural for pair maps and is the connecting homomorphism in the pair and triple sequences."
 
-- `RelBordismGroup.mapSubtype`, `mapOfSubset`, `tripleBoundary`: the homomorphisms. The connecting homomorphism is the boundary followed by the homomorphism from the group of `A` to that of `(A, B)`; `tripleBoundary_map`: it is natural.
+- `RelBordismGroup.mapOfSubset`, `tripleBoundary`: the homomorphisms; the one from `(A, B)` to `(X, B)` is `mapSubtype`, defined with the groups. The connecting homomorphism is the boundary followed by the homomorphism from the group of `A` to that of `(A, B)`; `tripleBoundary_map`: it is natural.
 - `exact_tripleBoundary_mapSubtype`, `exact_mapSubtype_mapOfSubset`, `exact_mapOfSubset_tripleBoundary`, `mapOfSubset_surjective`: exactness.
 
 The proof uses only the exact sequences of the three pairs.

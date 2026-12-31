@@ -21,7 +21,7 @@ Not here: left Hilbert algebras in the sense of Tomita and Takesaki, the von Neu
 Quality pass:
 - Q1 Mathlib duplicates: checked — Mathlib has no Hilbert algebras. The extensions to `H` use `LinearMap.extendOfNorm` and `LinearEquiv.extendOfIsometry`.
 - Q2 Tau Ceti duplicates, on main and in open PRs: checked — the GNS space, `π_τ`, the right representation, `J_τ` and the density of products are reused from main. Searched main and open PRs for Hilbert algebra and GNS trace.
-- Q3 Hypotheses: checked — completeness of `H` is assumed only for the extended operators. Lower semicontinuity in the results on `𝔄_τ` is needed: the module docstring of `Trace/GNS/LowerSemicontinuous.lean` has a trace on `C₀((0,1])` with `π_τ = 0` and `Λ_τ ≠ 0`.
+- Q3 Hypotheses: declined — `StarModule 𝕜 𝔄`, `IsScalarTower 𝕜 𝔄 𝔄` and `SMulCommClass 𝕜 𝔄 𝔄` follow from the axioms and the injectivity of `𝔄 → H`. They are kept, since they say that `𝔄` is a ⋆-algebra over `𝕜`, and the operators on `𝔄` are linear maps only with them. Completeness of `H` is assumed only for the extended operators. Lower semicontinuity in the results on `𝔄_τ` is needed: the module docstring of `Trace/GNS/LowerSemicontinuous.lean` has a trace on `C₀((0,1])` with `π_τ = 0` and `Λ_τ ≠ 0`.
 - Q4 Section variables: checked — the scalar compatibilities are introduced in the sections that use them; the linter reports none unused.
 - Q5 Proofs of at most 50 lines: checked — the longest has about 15 lines.
 

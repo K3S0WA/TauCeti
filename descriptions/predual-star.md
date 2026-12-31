@@ -11,6 +11,8 @@ This PR proves that the star of a W⋆-algebra is weak-⋆ continuous and that t
 
 The mechanism: the positive cone is weak-⋆ closed (#76631). A self-adjoint contraction `a` satisfies `0 ≤ a + 1`, so bounded weak-⋆ limits of self-adjoint elements are self-adjoint, which gives continuity of the star on the unit ball; by the criterion `Submodule.mem_iff_forall_tendsto_zero` of #74043 this is enough. The Hahn–Banach theorem for the cone in the weak-⋆ topology gives functionals in the predual with nonnegative real part on the cone, and the average with the image under the star is positive.
 
+The weak-⋆ continuity of the star was proved in Lean before, in Jireh Loreaux's project LeanOA (https://github.com/j-loreaux/LeanOA, `LeanOA/Ultraweak/ContinuousStar.lean`). No code of it was used.
+
 Not here: multiplication, uniqueness of the predual, representations.
 
 Quality pass:

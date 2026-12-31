@@ -14,8 +14,8 @@ Not here: the excision isomorphism, which is the next PR.
 
 Quality pass:
 - Q1 Mathlib duplicates: checked — Mathlib has only `SingularManifold`, for closed manifolds. The open proposal leanprover-community/mathlib4#31350 is about closed manifolds as well.
-- Q2 Tau Ceti duplicates, on main and in open PRs: checked — main has the absolute `BordismCycle`, `Bordism` and nothing relative: searched for `RelBordism`, `RelativeBordism`, `Relative` in `Geometry/Manifold/Bordism` and "relative cycle". Searched the open PRs for relative bordism, relative cobordism, relative cycle bordism, bordism pair and bordism excision: nothing.
-- Q3 Hypotheses: checked — the interiors cover: for `A = B = ∅` and `X` a point, a point is not bordant to a cycle over `∅`; for `X = ℝ`, `A = (-∞, 0]`, `B = (0, ∞)`, the point `1` bounds for `(X, A)` and not for `(B, ∅)`. In `relBordant_of_mapsTo_interior` the cycles go to the interior of `B`, since the manifold is cut away from them. Excision shows afterwards that the conclusion also holds without this condition; it is removed there, by replacing the cycles with bordant ones.
+- Q2 Tau Ceti duplicates, on main and in open PRs: checked — main has the absolute `BordismCycle`, `Bordism` and nothing relative: searched for `RelBordism`, `RelativeBordism`, `Relative` in `Geometry/Manifold/Bordism` and "relative cycle". Searched the open PRs for relative bordism, relative cobordism, relative cycle bordism, bordism pair and bordism excision: nothing. The regular value is from `exists_mem_Ioo_forall_isRegularValue_of_contMDiffOn` on main.
+- Q3 Hypotheses: declined — the interiors cover: for `A = B = ∅` and `X` a point, a point is not bordant to a cycle over `∅`; for `X = ℝ`, `A = (-∞, 0]`, `B = (0, ∞)`, the point `1` bounds for `(X, A)` and not for `(B, ∅)`. `relBordant_of_mapsTo_interior`, the cycles go to the interior of `B`: declined; the conclusion holds without it, but this is proved by excision, which uses this lemma.
 - Q4 Section variables: checked — no change.
 - Q5 Proofs of at most 50 lines: checked — all proofs are at most 50 lines, not counting the statement.
 

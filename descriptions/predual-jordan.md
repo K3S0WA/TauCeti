@@ -15,7 +15,7 @@ Not here: that the infimum is attained, abstract W⋆-algebras, and the characte
 
 Quality pass:
 - Q1 Mathlib duplicates: checked — no change. I looked for "Jordan decomposition" and for positive functionals on C⋆-algebras. Mathlib has the Jordan decomposition of signed measures, and `ContinuousLinearMap.monotone_iff_opNorm_eq_map_one`, which is used.
-- Q2 Tau Ceti duplicates, on main and in open PRs: checked — I looked for "Jordan decomposition", "four positive" and "normal functional", on main and in the titles and texts of open PRs. No decomposition of functionals on operator algebras was found. #75137 is about domination of a positive normal functional by a vector functional on a corner.
+- Q2 Tau Ceti duplicates, on main and in open PRs: checked — I looked for "Jordan decomposition", "four positive" and "normal functional", on main and in the titles and texts of open PRs. No decomposition of functionals on operator algebras was found. #75137 is about local domination between two normal functionals below a positive operator.
 - Q3 Hypotheses: checked — kept with counterexamples: membership of `φ` in the predual (positive functionals in the predual span a subspace of it, so a functional outside it has no decomposition); selfadjointness (`M = ℂ` and `φ = i`; a difference of positive functionals is selfadjoint); `‖φ‖ < r` (since `‖φ‖ ≤ a 1 + b 1` for every decomposition). Completeness of `H` is needed to state the results.
 - Q4 Section variables: checked — no change.
 - Q5 Proofs of at most 50 lines: checked — all are under 35 lines.

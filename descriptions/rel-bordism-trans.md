@@ -1,9 +1,9 @@
 Title: feat: relative bordism is an equivalence relation
-WAITING on `claude/rel-bordism-end`. Delete this line and rebase on main before opening.
+WAITING on `claude/rel-bordism-cylinder` and `claude/rel-bordism-end`. Delete this line and rebase on main before opening.
 
 Roadmap: TangentialBordism
 
-Two relative bordisms with a common end can be glued along it (`RelBordism.nonempty_glue`), so relative bordism is an equivalence relation. Target: `TauCetiRoadmap/TangentialBordism/README.md`, "2.5 Relative cycles (B1.3)", "Construct relative cycles and bordisms on pairs"; the quotient is needed for `TauCetiRoadmap/TangentialBordism/README.md`, "3.3 Boundary and homology theory (B2.3)".
+Two relative bordisms with a common end can be glued along it (`RelBordism.nonempty_glue`), so relative bordism is an equivalence relation. Target: `TauCetiRoadmap/TangentialBordism/README.md`, "2.4 Collared witnesses (B1.2)": "Prove reflexivity, symmetry and transitivity by these witnesses, including their relative versions.", with the API item "collar gluing composes witnesses". The equivalence relation is needed for "3.1 Bordism quotient (B2.1)".
 
 - `RelBordant s t`, with `refl`, `symm`, `trans`, `equivalence`, `setoid`. It is compatible with disjoint unions and with maps of pairs.
 

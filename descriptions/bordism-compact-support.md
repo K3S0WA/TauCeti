@@ -9,7 +9,6 @@ This PR proves that every class of the unoriented bordism group of a space, or o
 - `BordismGroup.directLimitEquiv` and `RelBordismGroup.directLimitEquiv`, with their values on the members: the group of `X` is the direct limit of those of the members.
 - `exists_subset_subcomplex_of_isCompact`: a directed family of subcomplexes with union a Hausdorff CW complex satisfies the condition on compact subsets.
 - `AddCommGroup.DirectLimit.lift_bijective`: a homomorphism from a direct limit is bijective if every element of the target comes from a member and every element of a member with image zero vanishes later.
-- `RelBordismGroup.map_map`: two induced homomorphisms in turn, for any map that agrees with the composition.
 
 Not here: disjoint unions, which are the next PR; CW approximation of arbitrary spaces.
 

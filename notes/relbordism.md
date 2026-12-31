@@ -10,28 +10,29 @@ a compact manifold W with smooth boundary, a map W -> X, and a smooth embedding 
 with codimension zero in dW, compatible with the maps, such that the rest of dW goes to A. This is the relation of
 Conner-Floyd, Differentiable Periodic Maps, Chapter I, section 4, p. 10 (oriented) and section 8, p. 18 (unoriented),
 where two cycles are bordant if their disjoint union bounds. The corner between the cycles and the free face is
-rounded, so no manifolds with corners occur. Section 2.5 asks for the free face to go to A, for face intersections
+rounded, so no manifolds with corners occur. The conventions of the roadmap ask for collars along every face and
+compatible corner intersections; a comparison with bordisms with corners is not proved. Section 2.5 asks for the free face to go to A, for face intersections
 and for map restrictions: `mapsTo_freeFace`, `freeFace_inter_range_incl` and the fields of the structure.
 
 ## Proved (branch, commit, based on: content)
 
-- `claude/rel-bordism-basic` (911e01af2c; on origin/main): `RelBordismCycle`, `RelBordism`, free face, operations; `borderedModel n` (half-space, or a point model in dimension 0).
-- `claude/collar-extend` (b65cc5121e; on origin/main): maps prescribed on a collar; push of a collar to the boundary; function with regular value 1 whose levels are collar slices.
-- `claude/codim-zero-embedding` (96a79c7893; on origin/main): smooth embeddings of codimension zero: local diffeomorphism on the interior, extension of functions by zero and of homotopies by the identity.
-- `claude/glue-regular-value` (53d073343b; on origin/main): functions with a regular value glue along a boundary diffeomorphism.
+- `claude/rel-bordism-basic` (4fdab10a16; on origin/main): `RelBordismCycle`, `RelBordism`, free face, operations; `borderedModel n` (half-space, or a point model in dimension 0).
+- `claude/collar-extend` (a312206e13; on origin/main): maps prescribed on a collar; push of a collar to the boundary; function with regular value 1 whose levels are collar slices.
+- `claude/codim-zero-embedding` (e6459881e3; on origin/main): smooth embeddings of codimension zero: local diffeomorphism on the interior, extension of functions by zero and of homotopies by the identity.
+- `claude/glue-regular-value` (0822e93fcb; on origin/main): functions with a regular value glue along a boundary diffeomorphism.
 - `claude/sublevel-embedding` (86f9811359; on origin/main): the inclusion of a regular sublevel is a smooth embedding, also at the boundary.
-- `claude/rel-bordism-sublevel` (102fd3a854; on rel-bordism-basic): a compact regular sublevel with two cycles in its level is a relative bordism.
-- `claude/rel-bordism-cylinder` (e29df6c2fb; on rel-bordism-sublevel, collar-extend, codim-zero-embedding, glue-regular-value): homotopic cycles are relatively bordant; reflexivity.
-- `claude/rel-bordism-end` (375ad8894a; on rel-bordism-cylinder): `GluingEnd`: function and map on one side of a gluing.
-- `claude/rel-bordism-trans` (d104bf1c3c; on rel-bordism-end): gluing along a common end; `RelBordant` is an equivalence relation.
-- `claude/rel-bordism-group` (7caf39b2a6; on rel-bordism-trans, bordism-group): `RelBordismGroup n X A`, abelian of exponent two; functor; homotopy invariance; `ofAbsolute`.
-- `claude/rel-bordism-boundary` (f70f788192; on rel-bordism-group): the free face as a closed manifold or as a null-bordism; closing up a cycle with null-bordant boundary.
-- `claude/rel-bordism-exact` (9aaeb55172; on rel-bordism-boundary): `boundary`, natural; long exact sequence of a pair; `(X, empty)`.
-- `claude/rel-bordism-triple` (9ef8b064f8; on rel-bordism-exact): long exact sequence of a triple, natural connecting map.
-- `claude/rel-bordism-cut` (f22adb091f; on rel-bordism-trans, sublevel-embedding): cutting cycles and bordisms along a regular level.
-- `claude/rel-bordism-excision` (c26c672de7; on rel-bordism-exact, rel-bordism-cut): excision when the interiors of A and B cover X; removal of U with closure in the interior of A.
-- `claude/rel-bordism-mayer-vietoris` (c2271392d3; on rel-bordism-excision): Mayer-Vietoris sequence, natural connecting map.
-- `claude/rel-bordism-all` (dcc7aa5e59) is only a merge of the last branches, for checks.
+- `claude/rel-bordism-sublevel` (dee0a56aee; on rel-bordism-basic): a compact regular sublevel with two cycles in its level is a relative bordism.
+- `claude/rel-bordism-cylinder` (44c0c51db5; on rel-bordism-sublevel, collar-extend, codim-zero-embedding, glue-regular-value): homotopic cycles are relatively bordant; reflexivity.
+- `claude/rel-bordism-end` (51e20e665f; on rel-bordism-basic, collar-extend, codim-zero-embedding): `GluingEnd`: function and map on one side of a gluing.
+- `claude/rel-bordism-trans` (ca7d909317; on rel-bordism-cylinder, rel-bordism-end): gluing along a common end; `RelBordant` is an equivalence relation.
+- `claude/rel-bordism-group` (b2e2916e8e; on rel-bordism-trans, bordism-group): `RelBordismGroup n X A`, abelian of exponent two; functor; homotopy invariance; `ofAbsolute`; `mapSubtype B A`, the homomorphism from the group of `(B, B ∩ A)` to that of `(X, A)`, used for triples and excision.
+- `claude/rel-bordism-boundary` (f7708938f6; on rel-bordism-trans, bordism-trans): the free face as a closed manifold or as a null-bordism; closing up a cycle with null-bordant boundary.
+- `claude/rel-bordism-exact` (1a666717c7; on rel-bordism-group, rel-bordism-boundary): `boundary`, natural; long exact sequence of a pair; `(X, empty)`.
+- `claude/rel-bordism-triple` (e91487dd4a; on rel-bordism-exact): long exact sequence of a triple, natural connecting map.
+- `claude/rel-bordism-cut` (a17097539f; on rel-bordism-trans, sublevel-embedding): cutting cycles and bordisms along a regular level.
+- `claude/rel-bordism-excision` (aef86ef6b4; on rel-bordism-group, rel-bordism-cut): `mapSubtype B A` is bijective (excision) when the interiors of A and B cover X; removal of U with closure in the interior of A.
+- `claude/rel-bordism-mayer-vietoris` (0de76c907e; on rel-bordism-exact, rel-bordism-excision): Mayer-Vietoris sequence for every pair of subsets for which `mapSubtype B A` is bijective in the dimensions needed; natural connecting map.
+- `claude/rel-bordism-all` (5839d150d4) is only a merge of the last branches, for checks.
 
 ## Method
 
@@ -47,18 +48,7 @@ boundary (`RelBordism.nonempty_of_sublevel`).
 
 ## Open, with ideas
 
-- Compact support (3.3, "arbitrary disjoint unions and filtered CW continuity"), the next step. If X is a directed
-  union of subspaces X_i such that every compact subset lies in some X_i (with the subspace topology), then the groups
-  of (X, A) are the direct limit of those of (X_i, A cap X_i). Surjective: a cycle has compact image. Injective: a
-  bordism W has compact image. Both need only `RelBordismCycle.map` and `RelBordism.map` with a lift of the map to a
-  subspace. The CW case follows from the fact that a compact subset lies in a finite subcomplex. Disjoint unions: apply
-  this to finite partial unions, and use excision or a decomposition into clopen parts for the finite case.
-- Smallness (2.6) for pairs. The group of (X, A) is an extension of a subgroup of the group of A by a quotient of the
-  group of X (`exact_ofAbsolute_boundary`), and in degree zero a quotient of that of X. Both are small by
-  `claude/bordism-group-small`; so no new geometry is needed, only `Small` for a group with small kernel and range.
-  Independence of the universe: compare the two exact sequences with the five lemma.
-- Degree zero: the group of (X, A) is the quotient of that of X by the image of that of A; it has the path components
-  of X that do not meet A as a basis over Z/2, once the absolute group in degree zero is computed.
+- Compact support, disjoint unions, smallness and degree zero for pairs are done: see `state-bordism-theory.md`.
 - Tangential structures and orientations (2.5, last part, and signs in 3.3). The constructions use only open
   submanifolds, boundaries, regular sublevels and products with R, so a structure has to restrict along these. For
   orientations the outward normal at a level needs the boundary orientation of a regular sublevel. Mayer-Vietoris and
@@ -73,3 +63,6 @@ boundary (`RelBordism.nonempty_of_sublevel`).
 
 `UnorientedCobordismGroup X n` for closed manifolds over X, and bordism categories. A search of its declarations for
 relative bordism, relative cycles, excision for bordism and the bordism sequence of a pair had no result.
+That the disjoint union of two immersions with a common complement is an immersion is proved there
+(`EmbeddingAux.isImmersionOfComplement_sumMap`). Here only the case of relative cycles in codimension zero is proved
+(`RelBordismCycle.isSmoothEmbedding_sumMap`), with credit.
