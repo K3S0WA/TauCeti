@@ -192,6 +192,7 @@ private theorem singularHomologyFunctor_map_comp_homeomorph {L U X : Type w}
       (((singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)).map
         (TopCat.ofHom f)).hom μ := by
   let G := (singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)
+  -- `G` is only an abbreviation for the singular homology functor, used to match `map_comp`.
   change (G.map (TopCat.ofHom q)).hom ((G.map (TopCat.ofHom e.toContinuousMap)).hom μ) =
     (G.map (TopCat.ofHom f)).hom μ
   have hcomp : TopCat.ofHom e.toContinuousMap ≫ TopCat.ofHom q = TopCat.ofHom f := by
@@ -232,6 +233,7 @@ theorem IsFundamentalClass.singularHomologyFunctor_map_sumElim_apply_eq_add
   have hμs (b : Bool) : IsFundamentalClass (μs b) := by
     cases b
     exacts [hμN.map_homeomorph eN, hμM.map_homeomorph eM]
+  -- Equal indices have an empty disjointness hypothesis; distinct inclusions are complementary.
   have hs : Pairwise (Disjoint on s) := by
     rintro (_ | _) (_ | _) h
     exacts [absurd rfl h, isCompl_range_inl_range_inr.disjoint.symm,
@@ -241,15 +243,19 @@ theorem IsFundamentalClass.singularHomologyFunctor_map_sumElim_apply_eq_add
   have hso (b : Bool) : IsOpen (s b) := by
     cases b
     exacts [IsOpenEmbedding.inr.isOpen_range, IsOpenEmbedding.inl.isOpen_range]
+  -- The restriction of `Sum.elim f g` to the first summand is `f`.
   have htermM : (G.map (TopCat.ofHom (q.comp (ContinuousMap.subtypeVal (s true))))).hom
       ((G.map (TopCat.ofHom eM.toContinuousMap)).hom μM) = (G.map (TopCat.ofHom f)).hom μM :=
     singularHomologyFunctor_map_comp_homeomorph _ _ _ (fun _ ↦ rfl)
+  -- The restriction of `Sum.elim f g` to the second summand is `g`.
   have htermN : (G.map (TopCat.ofHom (q.comp (ContinuousMap.subtypeVal (s false))))).hom
       ((G.map (TopCat.ofHom eN.toContinuousMap)).hom μN) = (G.map (TopCat.ofHom g)).hom μN :=
     singularHomologyFunctor_map_comp_homeomorph _ _ _ (fun _ ↦ rfl)
+  -- Refold through `G`, so the general partition formula applies.
   change (G.map (TopCat.ofHom q)).hom μ =
     (G.map (TopCat.ofHom f)).hom μM + (G.map (TopCat.ofHom g)).hom μN
   rw [hμ.singularHomologyFunctor_map_apply_eq_sum hn hso hs hU hμs, Fintype.sum_bool]
+  -- The two `Bool` summands reduce to the two coproduct inclusions.
   change (G.map (TopCat.ofHom (q.comp (ContinuousMap.subtypeVal (s true))))).hom
       ((G.map (TopCat.ofHom eM.toContinuousMap)).hom μM) +
     (G.map (TopCat.ofHom (q.comp (ContinuousMap.subtypeVal (s false))))).hom
@@ -386,6 +392,7 @@ theorem IsFundamentalClass.singularHomologyFunctor_map_sumElim_id_id_apply_eq_ze
       (ModuleCat.of (ZMod 2) (ZMod 2))).map (TopCat.ofHom (ContinuousMap.id M))).hom ν = ν := by
     rw [← ContinuousMap.singularHomologyMap_eq_singularHomologyFunctor_map]
     exact ContinuousMap.singularHomologyMap_id ν
+  -- The general coproduct formula reduces the fold to the sum of two identity images.
   erw [hμ.singularHomologyFunctor_map_sumElim_apply_eq_add hE hν hν
     (ContinuousMap.id M) (ContinuousMap.id M), hid]
   exact ZModModule.add_self ν

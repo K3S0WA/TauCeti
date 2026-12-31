@@ -103,6 +103,7 @@ theorem fundamentalClass_def (K : Type w) [Ring K] [IsDedekindFiniteMonoid K] [S
       _ = g (s.f x) := rfl
       _ = g (s.toContinuousMap x) := congrArg g (congrFun (coe_toContinuousMap s) x).symm
       _ = (g.comp s.toContinuousMap) x := (ContinuousMap.comp_apply _ _ _).symm
+  -- Rewrite the reference-map equality through the singular homology functor.
   erw [fundamentalClass_def, fundamentalClass_def, hmap, TopCat.ofHom_comp, Functor.map_comp]
   exact ModuleCat.comp_apply _ _ _
 
@@ -117,6 +118,7 @@ theorem fundamentalClass_def (K : Type w) [Ring K] [IsDedekindFiniteMonoid K] [S
       ⟨Sum.elim s.toContinuousMap t.toContinuousMap,
         s.toContinuousMap.continuous.sumElim t.toContinuousMap.continuous⟩ := by
     ext (x | x) <;> simp only [coe_toContinuousMap, sum_f, Sum.elim_inl, Sum.elim_inr] <;> rfl
+  -- The general coproduct formula identifies the two cycle classes.
   erw [fundamentalClass_def, fundamentalClass_def, fundamentalClass_def, hmap]
   exact (isFundamentalClass_fundamentalClass K (s.sum t)
     |>.singularHomologyFunctor_map_sumElim_apply_eq_add
@@ -148,6 +150,7 @@ theorem fundamentalClass_eq_of_homeomorph (K : Type w) [Ring K] [IsDedekindFinit
   have hcomp : TopCat.ofHom e.toContinuousMap ≫ TopCat.ofHom t.toContinuousMap =
       TopCat.ofHom s.toContinuousMap := by
     ext x
+    -- Unfold only categorical composition; reference maps use their public coercion lemmas.
     change t.toContinuousMap (e.toContinuousMap x) = s.toContinuousMap x
     simpa only [Homeomorph.coe_toContinuousMap, coe_toContinuousMap] using he x
   have h := congrArg (fun φ ↦ (G.map φ).hom (fundamentalClassOfManifold K s)) hcomp
@@ -155,7 +158,8 @@ theorem fundamentalClass_eq_of_homeomorph (K : Type w) [Ring K] [IsDedekindFinit
   rw [fundamentalClass_def, fundamentalClass_def, ← hμ]
   exact h.symm
 
-/-- A closed manifold as the identity bordism cycle over itself. -/
+/-- A closed manifold as the identity bordism cycle over itself. Its carrier is exposed because
+homology statements need it to be definitionally `M`. -/
 @[expose] def refl (M : Type w) [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (𝓡 n) ∞ M] [CompactSpace M]
     [BoundarylessManifold (𝓡 n) M] : BordismCycle.{w} n M where
@@ -170,6 +174,7 @@ theorem fundamentalClass_eq_of_homeomorph (K : Type w) [Ring K] [IsDedekindFinit
   have hid : (refl (n := n) M).toContinuousMap = ContinuousMap.id M := by
     ext x
     exact congrFun (coe_toContinuousMap _) _
+  -- The identity continuous map acts trivially on singular homology.
   erw [fundamentalClass_def, hid,
     ← ContinuousMap.singularHomologyMap_eq_singularHomologyFunctor_map]
   exact ContinuousMap.singularHomologyMap_id _
@@ -201,6 +206,7 @@ private theorem exists_isFundamentalClass_boundary (B : Bordism s t) (K : Type w
   let _ := liftedInteriorChartedSpace B
   let _ := liftedBoundaryChartedSpace B
   have hι := (𝓡∂ (n + 1)).isOpen_interior_of_finiteDimensional B.W |>.isOpenEmbedding_subtypeVal
+  -- The manifold interior and boundary are complementary subsets.
   have hιf : range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W) =
       (range (Subtype.val : (𝓡∂ (n + 1)).boundary B.W → B.W))ᶜ := by
     rw [Subtype.range_coe, Subtype.range_coe, ModelWithCorners.compl_boundary]
@@ -245,8 +251,10 @@ private theorem map_boundary_fundamentalClassOfManifold_eq_zero
   let _ : ChartedSpace (ULift.{w} (EuclideanSpace ℝ (Fin n)))
       ↥((range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ) :=
     (boundarySet_eq B) ▸ liftedBoundaryChartedSpace B
+  -- Transport compactness to the complementary boundary subtype.
   let _ : CompactSpace ↥((range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ) :=
     (boundarySet_eq B) ▸ inferInstanceAs (CompactSpace ((𝓡∂ (n + 1)).boundary B.W))
+  -- Hausdorffness is transported along the same set equality.
   let _ : T2Space ↥((range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ) :=
     (boundarySet_eq B) ▸ inferInstanceAs (T2Space ((𝓡∂ (n + 1)).boundary B.W))
   let _ := BordismCycle.liftedChartedSpace s
@@ -274,6 +282,7 @@ private theorem map_boundary_fundamentalClassOfManifold_eq_zero
       (ModuleCat.of K K) (n + 1) n rfl) γ
     exact (ModuleCat.comp_apply _ _ _).symm.trans h
   rw [← hclass] at hzero
+  -- Apply the reference map to the zero image of the boundary class.
   exact (congrArg
     (fun z ↦ (SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom B.F))
       (ModuleCat.of K K) n).hom z) hzero).trans (map_zero _)
@@ -301,6 +310,28 @@ private theorem boundary_comp (B : Bordism s t) :
       (Set.equivOfEq_symm_apply (boundarySet_eq B) (B.boundaryDiffeomorph (.inr x))))).trans
       (B.F_inr x)
 
+private theorem boundary_transport (B : Bordism s t) (K : Type w) [Ring K]
+    (μst : ((TopCat.toSSet.obj (TopCat.of (s.M ⊕ t.M))).homology (ModuleCat.of K K) n :
+      ModuleCat.{w} K)) :
+    (SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom
+      ⟨Sum.elim s.toContinuousMap t.toContinuousMap,
+        s.toContinuousMap.continuous.sumElim t.toContinuousMap.continuous⟩))
+      (ModuleCat.of K K) n).hom μst =
+      (SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom B.F)) (ModuleCat.of K K) n).hom
+        ((SSet.homologyMap (TopCat.toSSet.map (TopPair.ofSubset (X := TopCat.of B.W)
+          (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ).map)
+          (ModuleCat.of K K) n).hom
+        ((SSet.homologyMap (TopCat.toSSet.map
+          (TopCat.ofHom (boundaryHomeomorph B).toContinuousMap)) (ModuleCat.of K K) n).hom
+          μst)) := by
+  have hcomp := B.boundary_comp
+  have h := congrArg (fun φ ↦ (SSet.homologyMap (TopCat.toSSet.map φ)
+    (ModuleCat.of K K) n).hom μst) hcomp
+  rw [TopCat.toSSet.map_comp, TopCat.toSSet.map_comp,
+    SSet.homologyMap_comp, SSet.homologyMap_comp,
+    ModuleCat.comp_apply, ModuleCat.comp_apply] at h
+  exact h.symm
+
 private theorem fundamentalClass_add_eq_zero (B : Bordism s t) (K : Type w) [Ring K]
     [IsDedekindFiniteMonoid K] [Subsingleton Kˣ] :
     BordismCycle.fundamentalClass K s + BordismCycle.fundamentalClass K t = 0 := by
@@ -319,20 +350,7 @@ private theorem fundamentalClass_add_eq_zero (B : Bordism s t) (K : Type w) [Rin
       (BordismCycle.isFundamentalClass_fundamentalClass K s)
       (BordismCycle.isFundamentalClass_fundamentalClass K t)
       s.toContinuousMap t.toContinuousMap)
-  have htransport : (SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom q))
-      (ModuleCat.of K K) n).hom μst =
-      (SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom B.F)) (ModuleCat.of K K) n).hom
-        ((SSet.homologyMap (TopCat.toSSet.map (TopPair.ofSubset (X := TopCat.of B.W)
-    (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ).map) (ModuleCat.of K K) n).hom
-          ((SSet.homologyMap (TopCat.toSSet.map
-            (TopCat.ofHom (boundaryHomeomorph B).toContinuousMap)) (ModuleCat.of K K) n).hom
-            μst)) := by
-    have h := congrArg (fun φ ↦ (SSet.homologyMap (TopCat.toSSet.map φ)
-      (ModuleCat.of K K) n).hom μst) hcomp
-    rw [TopCat.toSSet.map_comp, TopCat.toSSet.map_comp,
-      SSet.homologyMap_comp, SSet.homologyMap_comp,
-      ModuleCat.comp_apply, ModuleCat.comp_apply] at h
-    exact h.symm
+  have htransport := B.boundary_transport K μst
   rw [singularHomologyFunctor_obj_map_hom_apply] at hadd
   exact hadd.symm.trans (htransport.trans hzeroF)
 
