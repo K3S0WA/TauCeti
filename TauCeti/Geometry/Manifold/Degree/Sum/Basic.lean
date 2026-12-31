@@ -72,7 +72,7 @@ theorem degreeAtRegularValue_sumMap_inr (o : Manifold.Orientation I M ι)
       degreeAtRegularValue oN oN' g y := by
   have hcomp := degreeAtRegularValue_comp_eq_finsum_inter_range
     (o.sum oN) oN (o'.sum oN') (m := 1) isLocalDiffeomorph_sumInr one_ne_zero
-    Sum.inr_injective (oN.isOrientationPreservingAt_sum_inr o) (Sum.map f g) (Sum.inr y)
+    Sum.inr_injective (o.isOrientationPreservingAt_sum_inr oN) (Sum.map f g) (Sum.inr y)
   have hinr : Sum.map f g ∘ Sum.inr = Sum.inr ∘ g :=
     funext fun x ↦ Sum.map_inr f g x
   rw [hinr, degreeAtRegularValue_comp_left (e := Sum.inr) (by intro x hx; simpa using hx)
