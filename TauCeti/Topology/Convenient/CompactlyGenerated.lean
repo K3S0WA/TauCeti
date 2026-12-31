@@ -27,6 +27,7 @@ and establish the point-set inputs for `CompactlyGenerated.{u, w}`:
 * Compact subsets as `CompHaus.{u}` images (`IsCompact.exists_compHaus_range_eq`), giving
   `TauCeti.instUCompactlyGeneratedSpaceOfCompactlyCoherentSpaceOfT2` and the compact-open comparison
   `Topology.ContinuousMapGeneratedBy.homeomorphContinuousMapCompHaus`.
+* Closed subspaces of compactly generated spaces (`IsClosed.uCompactlyGeneratedSpace`).
 * Locally compact product preservation
   (`TauCeti.uCompactlyGeneratedSpace_prod_of_locallyCompactSpace_right`,
   `TauCeti.uCompactlyGeneratedSpace_prod_of_locallyCompactSpace_left`), specializing Whitehead's
@@ -160,6 +161,20 @@ instance (priority := 100) instUCompactlyGeneratedSpaceOfCompactlyCoherentSpaceO
     exact p.continuous.isClosedMap _ (hs S p)
   rw [← Subtype.preimage_coe_inter_self]
   exact hclosed.preimage continuous_subtypeVal
+
+/-- A closed subspace of a compactly generated space is compactly generated. -/
+lemma _root_.IsClosed.uCompactlyGeneratedSpace {X : Type v} [TopologicalSpace X]
+    [UCompactlyGeneratedSpace.{u} X] {C : Set X} (hC : IsClosed C) :
+    UCompactlyGeneratedSpace.{u} C := by
+  refine uCompactlyGeneratedSpace_of_isClosed fun s h ↦ ?_
+  rw [hC.isClosedEmbedding_subtypeVal.isClosed_iff_image_isClosed]
+  refine UCompactlyGeneratedSpace.isClosed fun S f ↦ ?_
+  have hS : IsClosed (f ⁻¹' C) := hC.preimage f.continuous
+  have : CompactSpace (f ⁻¹' C) := isCompact_iff_compactSpace.1 hS.isCompact
+  have h₁ := h (.of (f ⁻¹' C)) ⟨fun x ↦ ⟨f x, x.property⟩, by fun_prop⟩
+  convert hS.isClosedEmbedding_subtypeVal.isClosedMap _ h₁ using 1
+  ext x
+  simp
 
 variable {X : Type v} {Y : Type w} [TopologicalSpace X] [TopologicalSpace Y]
   [UCompactlyGeneratedSpace.{u} X] [UCompactlyGeneratedSpace.{u} Y]
