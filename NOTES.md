@@ -2,6 +2,49 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-31 (thirty-fourth note): new roadmap section, TangentialBordism §3.4: the fundamental class of a bordism class, unoriented
+
+First finish what is running: pr/sub-ball-exterior-r6, pr/sub-compact-open-embedding-r1, pr/sub-degree-sum-r1. All claimed rows of model categories and
+of geometric topology that may be worked on are then done, so this is the next work, and the only one. Roadmap text: TangentialBordism/README.md, §3.4,
+only the map ΩO_n → H_n(–; F₂) for closed manifolds. Our claim is TauCetiRoadmap#8535; its text is being extended by this item, do not wait for that.
+DO NOT START: oriented, Spin or other structures; point signs and signed counts of 0-manifolds (somebody else's, #9770); degree zero (proved already);
+pairs (X, A); connected sums; anything on collars or gluing (TauCetiRoadmap#285), where only what is on main may be used.
+The branches `claude/…` of this fork are other work: you may read them, HANDOVER.md on `claude/handover` says what each proves; do not push there and
+do not prove anything listed there again.
+
+### A. Branch pr/sub-bordism-fundamental-class, from newest upstream main, imports only main
+
+Theorem: let `B : Bordism s t` for two cycles over `X` (Geometry/Manifold/Bordism/Basic.lean). Then `s.f_* [s.M] = t.f_* [t.M]` in `H_n(X; K)`.
+Coefficients: any ring `K` as in `existsUnique_isFundamentalClass_of_subsingleton_units` (its only unit is `1`; then `-1 = 1`, so `2 = 0`); for `ZMod 2` this is
+the roadmap's statement. Singular homology wants all spaces and `K` in one universe; keep it arbitrary.
+
+Proof in words. Let `W` be the manifold of `B`. Its interior is an open embedded `(n+1)`-manifold with collared complement `∂W`.
+1. The class `γ` of `H_{n+1}(W, ∂W; K)` that generates at each interior point exists: `existsUnique_span_localHomologyRestriction_range_eq_top`.
+2. Its boundary `δγ` in `H_n(∂W; K)` is a fundamental class: `isFundamentalClass_singularHomologyδ_of_forall_span_eq_top`. By uniqueness
+   (`IsFundamentalClass.eq_of_subsingleton_units`) and `IsFundamentalClass.map_homeomorph` it is the image of `[s.M ⊕ t.M]` under `B.boundaryDiffeomorph`.
+3. `δγ` goes to `0` in `H_n(W; K)`: two maps in the exact sequence of the pair. Apply `B.F`.
+4. `[M ⊕ N] = inl_* [M] + inr_* [N]`: Singular/LocalHomology/Components.lean has this for a finite partition into open subsets
+   (`isFundamentalClass_sum_singularHomologyFunctor_map_subtypeVal`, `IsFundamentalClass.singularHomologyFunctor_map_apply_eq_sum`). State the form for `M ⊕ N` and a map
+   `Sum.elim f g`, in that file. The proof on the fold map there (`…_map_sumElim_id_id_apply_eq_zero`) does this by hand for `M ⊕ M`; it then becomes short.
+5. So `s.f_*[s.M] + t.f_*[t.M] = 0`, and `-1 = 1`.
+Look for the collar of `∂W` in Boundary/Collar/Existence.lean (`nonempty_smoothCollar`), Collar/Brown.lean and Corners/FundamentalChain.lean, which treats the same
+situation for corners: perhaps steps 1 and 2 are there for a manifold with boundary already. The case `n = 0` must be included.
+
+Interface. `BordismCycle.fundamentalClass K s : H_n(X; K)`, the image of the class of `s.M`; lemmas: `map` along `g : C(X, Y)`, `sum`, `empty`, a
+homeomorphism over `X`; invariance under `Bordism`. A consequence to include, since it shows that the map is not zero: for a nonempty closed `M` the cycle
+`(M, id)` has no bordism to the empty cycle over `M`, in other words `M` is no retract of a compact `W` with `∂W = M`.
+Decide the files by the criteria first (REVIEW-RULES.md, points 21, 28). About 200 to 300 lines in all.
+
+### B. After A: the homomorphism on groups, NOT for submission yet
+
+`TauCeti.BordismGroup` is on `claude/bordism-group`, which waits for TauCeti#76834. On top of it, in a separate branch wip-bordism-fundamental-class:
+the additive map `BordismGroup n X →+ H_n(X; K)` and naturality in `X`. A few lines from A. Record it, and stop there: ask in the chat what is next.
+
+### Before any Lean
+
+Write the plan (statements, files, what main has for each step, with the names found) in progress/, compare it with REVIEW-RULES.md, points 1 to 6 and 28,
+and put the statements in the chat. You need not wait for an answer. Points 1, 8 and 23 of REVIEW-RULES.md have new sentences.
+
 ## 2026-12-31 (thirty-third note): pr/sub-compact-open-embedding and pr/sub-degree-sum are read and right; one short round on each before they go
 
 Both agree with the roadmap. What follows comes from a review of the two heads by the criteria; it saves a round of about 15 hours each. Edit now,
