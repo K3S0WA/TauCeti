@@ -2,6 +2,60 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-31 (thirty-second note): repair of TauCeti#70405; two geometry branches to prepare for submission; what I need in the chat
+
+The four heads d0f1151378, b454635223, cf399b7b75, 8f0aea9120 are read and agree with the roadmap: GT3.1.06 to 3.1.11, 3.1.28, 3.1.38, 3.2.13 count
+as proved. GT3.1.38 and 3.2.13 follow from what is on main, so they get no pull request. The interval example is only an example: drop it, no work.
+Order: A first, then B, then C. One member each; B and C may run beside A if the disk allows it. DO NOT START: GT3.2.14, GT3.3.02 and later rows of
+§3.3, everything under TauCetiRoadmap#285.
+
+### A. New branch pr/sub-ball-exterior-r6, on 94ef67eda3 (TauCeti#70405, sixth review: reuse, interface, generality, documentation; all right)
+
+1. Main point, asked by two criteria. For `1 < R` put `φ := e ∘ ballDiffeomorph hR` and `a := unitBallParameter R`. This `φ` is an open embedding and a
+   `C^k` local diffeomorphism of the WHOLE space, and `boundedBallExterior e = ballExterior φ a`, since `‖univBall 0 R x‖ < 1 ↔ ‖x‖ < a`. So the bicollar,
+   the atlas, boundary, interior, smoothness, inclusion and boundary diffeomorphism are those of `ballExterior`. Prove the equality and its two
+   companions (sphere, closed ball). Delete `boundedRadialBicollar`, `boundedRadialZeroSlice`, their lemmas and the private `…Succ…` layer.
+   For the transport use one private lemma per result with a variable set `C` and `hC : C = ballExterior φ a`, then `subst`. The public statements on
+   `boundedBallExterior e` stay, for every `n` with `[NeZero n]`. BoundedBallExterior.lean should become much shorter than its 577 lines.
+2. From the equality: `isClosed_boundedBallExterior`, `compactSpace_boundedBallExterior` (`M` compact), `connectedSpace_boundedBallExterior`
+   (`M` preconnected, `2 ≤ n`), `frontier_boundedBallExterior` (the embedded unit sphere).
+3. The boundary diffeomorphism is stated through `e`: add `univBall 0 R (unitBallParameter R • u) = u` for `‖u‖ = 1`, `1 < R` in Ball/Homeomorph.lean, and
+   write `e ⟨u, _⟩` in its two evaluation lemmas.
+4. `ballDiffeomorph_symm_apply`; use it and the forward lemma in the two proofs on `doubleBallDiffeomorph` instead of unfolding `ballDiffeomorph`.
+   `unitBallParameter_def` is not `simp`.
+5. Ball/Homeomorph.lean: state the norm formula, the two criteria and the image of the sphere for any centre `c` in the file's `W`, `P`, with `dist · c`;
+   the forms at centre 0 by `simpa`.
+6. `IsBicollar.sideBoundaryDiffeomorph` and its two lemmas without `[Nonempty N]`: choose the preimage under `f` from the boundary point. No `[NeZero (m + 1)]`.
+   Then try the twenty-seventh note: is the local diffeomorphism hypothesis on the bicollar needed at all? If it falls, remove it; if not after an
+   honest attempt, keep it and say in one sentence where the proof uses it.
+7. BicollarSide.lean speaks of an arbitrary bicollar: no "radial", no "time zero" there; say `f` and "normal coordinate zero", and that the bicollar is
+   a `C^k` local diffeomorphism where it is assumed. In BoundedBallExterior.lean: the nonnegative half of the bicollar is the part of the
+   parametrization in the exterior, not the exterior; the order is polar coordinates, then `ballDiffeomorph`, then `e`; the Euclidean exterior is
+   nonempty in positive dimension only.
+8. Merge newest upstream main. After the repair one full pass by REVIEW-RULES.md, points 28 to 31, on all changed files. TauCeti#70406 touches
+   BallExterior.lean and BicollarSide.lean too: do not copy anything from it.
+
+### B. New branch pr/sub-compact-open-embedding, from d0f1151378
+
+1. Delete the whole circle section and the import of `TauCeti.Examples…`: the general theorem gives the circle, already for `1 ≤ n` instead of `2 ≤ n`.
+2. Delete the counts on the zero sphere (`unitSphereZero…`, `natCard_…`) and `isEmbedding_toContinuousMap_unitSphere_zero`: nothing uses them.
+3. `ModelOscillation` with three hypotheses repeated in five lemmas: make these hypotheses fields, or avoid the structure. Look first for a shorter
+   proof: it is enough that for one chart the first chart derivative at the centre is continuous on the weak Whitney space
+   (`ContMDiffMap.continuous_chartIteratedFDeriv`); then no `chartJetSet` and no neighbourhood `V` is needed.
+4. `discreteTopology_…` and the embedding in dimension zero for `M ≃ₘ^n⟮I, J⟯ N` if the proofs allow it; the remark on continuity and injectivity stays.
+5. Q3 with a counterexample or `declined` for each hypothesis, above all `HasContDiffBump E`, `ProperSpace E`, `T2Space M`.
+
+### C. New branch pr/sub-degree-sum, from b454635223
+
+The file proves for two circles what holds for any two oriented manifolds. First look on main for an orientation on a disjoint union; I found only
+`Orientation.glue`. State generally: the orientation on `M ⊕ N` from `glue`, that `Sum.inl` and `Sum.inr` preserve it, and the signed count of
+`Sum.map f g` at `Sum.inl y` and `Sum.inr y`. The circle example is then a few lines. Place the general part by the subject of its statements.
+
+### D. The branches pr/sub-embedding-space (cf399b7b75) and pr/sub-smooth-families (8f0aea9120)
+
+Good work, both read; nothing to change. Claude opens the pull requests. For their texts please write in the chat, for each of the two heads: the
+checks that were run on exactly this head (base commit, build jobs, lint, axioms), and Q3: every hypothesis with its counterexample or `declined`.
+
 ## 2026-12-30 (thirty-first note): GT3.2.03 to 3.2.06 are read and right; one branch pr/sub-smooth-families for submission
 
 The four statements of 47b20af976 agree with the roadmap. The order stays: GT3.1.06 to 3.1.11, then GT3.1.28, 3.1.38, 3.2.13. The branch below and
