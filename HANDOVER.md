@@ -1,6 +1,6 @@
 # Handover: the `claude/…` branches of this fork
 
-State of 31 December 2026, 05:00 UTC. Written by Claude. Every branch below compiles with Lean, contains no `sorry` and uses only the three standard axioms, but Tau Ceti's own review has approved only what is merged.
+State of 31 December 2026, 07:30 UTC. Written by Claude. Every branch below compiles with Lean, contains no `sorry` and uses only the three standard axioms, but Tau Ceti's own review has approved only what is merged.
 
 This page is about the branches `claude/…` only. The branches `backup/…`, `pr/…` and `programme` (model categories, accessible categories, weak factorization systems, Morse functions) are other work.
 
@@ -21,7 +21,7 @@ Search Tau Ceti's main, its open pull requests and claims (also on its second se
 
 `j-loreaux/LeanOA` (no license, so no code may be taken) proves the uniqueness of the predual of a W*-algebra, separate weak-* continuity of the multiplication, suprema of bounded directed sets, and that a weak-* closed subspace has a predual. Pull requests on these must credit it; whether to propose `predual-mul` and `predual-unique` beside it is not decided.
 
-`bordism-trans`, `bordism-group` and everything that waits for them: `quantum-topology` has the bordism group of a space for oriented manifolds. Whether ours, for unoriented manifolds, is proposed is not decided yet. The branches that do not depend on this are `collar-extend`, `codim-zero-embedding`, `glue-regular-value` and `sublevel-embedding`.
+`bordism-trans`, `bordism-group` and everything that waits for them: `quantum-topology` has the bordism group of a space for oriented manifolds. Decided on 31 December: ours, for unoriented manifolds, are proposed; the oriented ones are migrated later. The descriptions name that library.
 
 ## Next steps, by topic
 
