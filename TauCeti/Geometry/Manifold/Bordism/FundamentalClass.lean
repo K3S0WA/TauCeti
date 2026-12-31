@@ -343,9 +343,6 @@ private theorem fundamentalClass_add_eq_zero (B : Bordism s t) (K : Type w) [Rin
   let _ := BordismCycle.liftedChartedSpace (s.sum t)
   -- `μst` is definitionally the manifold class of the disjoint union.
   have hzeroF := B.map_boundary_fundamentalClassOfManifold_eq_zero K μst rfl
-  let q : C(s.M ⊕ t.M, X) := ⟨Sum.elim s.toContinuousMap t.toContinuousMap,
-    s.toContinuousMap.continuous.sumElim t.toContinuousMap.continuous⟩
-  have hcomp := B.boundary_comp
   have hadd := (BordismCycle.isFundamentalClass_fundamentalClass K (s.sum t)
     |>.singularHomologyFunctor_map_sumElim_apply_eq_add
       (E := ULift.{w} (EuclideanSpace ℝ (Fin n))) (by simp)
