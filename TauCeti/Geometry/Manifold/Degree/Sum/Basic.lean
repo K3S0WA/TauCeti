@@ -52,8 +52,9 @@ theorem degreeAtRegularValue_sumMap_inl (o : Manifold.Orientation I M ι)
   have hcomp := degreeAtRegularValue_comp_eq_finsum_inter_range
     (o.sum oN) o (o'.sum oN') (m := 1) isLocalDiffeomorph_sumInl one_ne_zero
     Sum.inl_injective (o.isOrientationPreservingAt_sum_inl oN) (Sum.map f g) (Sum.inl y)
-  rw [show Sum.map f g ∘ Sum.inl = Sum.inl ∘ f from funext fun x ↦ Sum.map_inl f g x,
-    degreeAtRegularValue_comp_left (e := Sum.inl) (by intro x hx; simpa using hx)
+  have hinl : Sum.map f g ∘ Sum.inl = Sum.inl ∘ f :=
+    funext fun x ↦ Sum.map_inl f g x
+  rw [hinl, degreeAtRegularValue_comp_left (e := Sum.inl) (by intro x hx; simpa using hx)
       (o'.isOrientationPreservingAt_sum_inl oN' y) hf] at hcomp
   have hrange : (Sum.map f g) ⁻¹' {Sum.inl y} ⊆ range (Sum.inl : M → M ⊕ N) := by
     rintro (x | x) _
@@ -72,8 +73,9 @@ theorem degreeAtRegularValue_sumMap_inr (o : Manifold.Orientation I M ι)
   have hcomp := degreeAtRegularValue_comp_eq_finsum_inter_range
     (o.sum oN) oN (o'.sum oN') (m := 1) isLocalDiffeomorph_sumInr one_ne_zero
     Sum.inr_injective (oN.isOrientationPreservingAt_sum_inr o) (Sum.map f g) (Sum.inr y)
-  rw [show Sum.map f g ∘ Sum.inr = Sum.inr ∘ g from funext fun x ↦ Sum.map_inr f g x,
-    degreeAtRegularValue_comp_left (e := Sum.inr) (by intro x hx; simpa using hx)
+  have hinr : Sum.map f g ∘ Sum.inr = Sum.inr ∘ g :=
+    funext fun x ↦ Sum.map_inr f g x
+  rw [hinr, degreeAtRegularValue_comp_left (e := Sum.inr) (by intro x hx; simpa using hx)
       (o'.isOrientationPreservingAt_sum_inr oN' y) hg] at hcomp
   have hrange : (Sum.map f g) ⁻¹' {Sum.inr y} ⊆ range (Sum.inr : N → M ⊕ N) := by
     rintro (x | x) _
