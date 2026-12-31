@@ -41,7 +41,7 @@ public section
 
 noncomputable section
 
-open Metric NormedSpace Submodule Topology
+open Filter Metric NormedSpace Submodule Topology
 
 universe u v
 
@@ -94,6 +94,18 @@ at it. -/
 theorem eq_of_forall_mem_apply_eq (hP : IsPredual P) {v w : V} (h : ∀ φ ∈ P, φ v = φ w) : v = w :=
   hP.linearIsometryEquiv.injective <| ContinuousLinearMap.ext fun φ => by
     simpa only [linearIsometryEquiv_apply] using h φ φ.property
+
+/-- **The norm is weak-* lower semicontinuous**: a weak-* limit of vectors that are frequently in a
+closed ball about zero is in this ball. -/
+theorem norm_le_of_tendsto (hP : IsPredual P) {α : Type*} {l : Filter α} {v : α → V} {w : V} {r : ℝ}
+    (hv : ∃ᶠ a in l, ‖v a‖ ≤ r) (h : ∀ φ ∈ P, Tendsto (fun a => φ (v a)) l (𝓝 (φ w))) :
+    ‖w‖ ≤ r := by
+  obtain ⟨a, ha⟩ := hv.exists
+  rw [← hP.norm_evalOn]
+  refine ContinuousLinearMap.opNorm_le_bound _ ((norm_nonneg _).trans ha) fun φ => ?_
+  rw [evalOn_apply, mul_comm]
+  exact le_of_tendsto_of_frequently (h φ φ.property).norm
+    (hv.mono fun a ha => (φ : StrongDual 𝕜 V).le_opNorm_of_le ha)
 
 variable [ProperSpace 𝕜]
 
