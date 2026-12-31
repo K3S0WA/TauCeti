@@ -33,6 +33,9 @@ definition (`TauCeti.totalStiefelWhitneyClass_modelSpace_eq`), it is natural
   space.
 * `TauCeti.totalStiefelWhitneyClass_pullback`: `w(g^* E) = g^* w(E)`.
 * `TauCeti.totalStiefelWhitneyClass_hermitianSum`: `w(E₁ ⊕ E₂) = w(E₁) w(E₂)`.
+* `TauCeti.totalStiefelWhitneyClass_hermitianSum_trivial`,
+  `TauCeti.stiefelWhitneyClass_hermitianSum_trivial`: adding a trivial bundle does not change the
+  Stiefel–Whitney classes.
 
 ## References
 
@@ -155,5 +158,30 @@ theorem totalStiefelWhitneyClass_hermitianSum
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   rw [stiefelWhitneyClass_hermitianSum (V₁ := V) (V₂ := V₂), map_sum, Finset.sum_range]
   exact Finset.sum_congr rfl fun i _ ↦ TopCat.of_singularCup (X := TopCat.of B) (k := ZMod 2) _ _ _
+
+/-- **The Stiefel–Whitney classes of a bundle with a trivial summand**: adding a trivial bundle does
+not change the total class, `w(E ⊕ ε) = w(E)`. -/
+theorem totalStiefelWhitneyClass_hermitianSum_trivial
+    {G : Type} [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
+    {V' : Type} [NormedAddCommGroup V'] [InnerProductSpace ℝ V'] [CompleteSpace V']
+    [FiniteDimensional ℝ V'] [Fact (finrank ℝ V' = finrank ℝ (F × G))] :
+    totalStiefelWhitneyClass (F × G) (HermitianSum ℝ E (Trivial B G)) V' =
+      totalStiefelWhitneyClass F E V := by
+  have : Fact (finrank ℝ G = finrank ℝ G) := ⟨rfl⟩
+  have h : totalStiefelWhitneyClass G (Trivial B G) G = 1 := by
+    rw [totalStiefelWhitneyClass_def, Finset.sum_range_succ', Finset.sum_eq_zero fun i _ ↦ by
+      rw [stiefelWhitneyClass_trivial_eq_zero B G i.succ_ne_zero, map_zero],
+      stiefelWhitneyClass_zero, zero_add, TopCat.one_singularCohomology]
+  rw [totalStiefelWhitneyClass_hermitianSum (V := V) (V₂ := G), h, mul_one]
+
+/-- Adding a trivial bundle does not change the Stiefel–Whitney classes, `wᵢ(E ⊕ ε) = wᵢ(E)`. -/
+theorem stiefelWhitneyClass_hermitianSum_trivial
+    {G : Type} [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
+    {V' : Type} [NormedAddCommGroup V'] [InnerProductSpace ℝ V'] [CompleteSpace V']
+    [FiniteDimensional ℝ V'] [Fact (finrank ℝ V' = finrank ℝ (F × G))] (i : ℕ) :
+    stiefelWhitneyClass (F × G) (HermitianSum ℝ E (Trivial B G)) V' i =
+      stiefelWhitneyClass F E V i := by
+  rw [← totalStiefelWhitneyClass_apply, totalStiefelWhitneyClass_hermitianSum_trivial (V := V),
+    totalStiefelWhitneyClass_apply]
 
 end TauCeti
