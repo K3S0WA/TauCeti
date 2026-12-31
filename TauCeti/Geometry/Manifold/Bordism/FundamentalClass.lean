@@ -382,14 +382,11 @@ def fundamentalClass (K : Type w) [Ring K] [IsDedekindFiniteMonoid K] [Subsingle
   toFun := lift (BordismCycle.fundamentalClass K) fun _ _ h ↦
     h.elim fun B ↦ B.fundamentalClass_eq K
   map_zero' := by
-    change BordismCycle.fundamentalClass K (BordismCycle.empty n X) = 0
-    exact BordismCycle.fundamentalClass_empty K
+    rw [← mk_empty, lift_mk, BordismCycle.fundamentalClass_empty]
   map_add' a b := by
     induction a with | _ s
     induction b with | _ t
-    change BordismCycle.fundamentalClass K (s.sum t) =
-      BordismCycle.fundamentalClass K s + BordismCycle.fundamentalClass K t
-    exact BordismCycle.fundamentalClass_sum K s t
+    rw [← mk_sum, lift_mk, lift_mk, lift_mk, BordismCycle.fundamentalClass_sum]
 
 /-- The fundamental-class homomorphism on the class of a cycle. -/
 @[simp] theorem fundamentalClass_mk (K : Type w) [Ring K] [IsDedekindFiniteMonoid K]
