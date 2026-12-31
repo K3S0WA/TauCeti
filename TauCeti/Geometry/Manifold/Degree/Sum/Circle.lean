@@ -6,29 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Degree.Sum.Basic
+public import TauCeti.Geometry.Diffeomorphism.Sphere.Conjugation
 public import TauCeti.Geometry.Manifold.Orientation.Sphere.Basic
 
 /-!
 # Signed fibre counts on a disjoint union of circles
 
-On two copies of the unit circle in `ℂ`, the sum orientation lets the identity on one copy and
-complex conjugation on the other be compared at every value. The resulting diffeomorphism has
-signed fibre count `+1` on the identity copy and `-1` on the conjugation copy. Thus the signed
-count depends on the point of this disconnected manifold, and the diffeomorphism does not preserve
-its orientation globally.
-
-## Main definitions
-
-* `TauCeti.circleSumOrientation`: the sum of the outward-normal orientations.
-* `TauCeti.idSumConjSphere`: the identity on the left circle and conjugation on the right circle.
+On two copies of the unit circle in `ℂ`, the identity on one copy and complex conjugation on the
+other have signed fibre count `+1` on the identity copy and `-1` on the conjugation copy, for every
+circle orientation. Thus the signed count depends on the point of this disconnected manifold, and
+the corresponding diffeomorphism does not preserve the sum orientation globally.
 
 ## Main results
 
-* `TauCeti.degreeAtRegularValue_idSumConjSphere_inl` and
-  `TauCeti.degreeAtRegularValue_idSumConjSphere_inr`: the signed counts are `+1` and `-1`.
-* `TauCeti.degreeAtRegularValue_idSumConjSphere_ne`: the counts at the two copies differ.
-* `TauCeti.idSumConjSphere_notMem_orientationPreservingSubgroup`: global orientation preservation
-  fails.
+* `TauCeti.degreeAtRegularValue_sumMap_id_conjSphere_inl`: the count on the identity copy is `+1`.
+* `TauCeti.degreeAtRegularValue_sumMap_id_conjSphere_inr`: the count on the conjugation copy is
+  `-1`.
+* `TauCeti.sumCongr_refl_conjCircleDiffeomorph_notMem_orientationPreservingSubgroup`: the
+  corresponding diffeomorphism is outside the orientation-preserving subgroup.
 -/
 
 public section
@@ -42,124 +37,47 @@ namespace TauCeti
 
 attribute [local instance] finrank_real_complex_fact'
 
-/-- The sum of the outward-normal orientations of two copies of the unit circle. -/
-def circleSumOrientation :
-    Manifold.Orientation (𝓡 1) ((sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1)) (Fin 1) :=
-  Complex.orientation.sphereOrientation.sum Complex.orientation.sphereOrientation
-
-/-- The circle-sum orientation is the sum of the two outward-normal orientations. -/
-theorem circleSumOrientation_def :
-    circleSumOrientation =
-      Complex.orientation.sphereOrientation.sum Complex.orientation.sphereOrientation := (rfl)
-
-/-- The diffeomorphism of two copies of the unit circle which is the identity on the left copy and
-complex conjugation on the right copy. -/
-def idSumConjSphere : Diff (𝓡 1) ((sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1)) ∞ :=
-  Diffeomorph.sumCongr (Diffeomorph.refl (𝓡 1) (sphere (0 : ℂ) 1) ∞)
-    (Complex.conjLIE.unitSphereDiffeomorph ∞)
-
-/-- The underlying map of `idSumConjSphere` is `Sum.map id conjSphere`. -/
-theorem coe_idSumConjSphere :
-    (idSumConjSphere : (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1) →
-      (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1)) = Sum.map id conjSphere := by
-  have hconj :
-      (Complex.conjLIE.unitSphereDiffeomorph (n := 1) (k := 1) ∞ :
-        (sphere (0 : ℂ) 1) → (sphere (0 : ℂ) 1)) = conjSphere := by
-    funext z
-    apply Subtype.ext
-    simpa only [coe_conjSphere, Complex.conjLIE_apply] using
-      (LinearIsometryEquiv.coe_unitSphereDiffeomorph_apply
-        (n := 1) (k := 1) (m := ∞) Complex.conjLIE z)
-  rw [idSumConjSphere, Diffeomorph.sumCongr_coe, Diffeomorph.coe_refl, hconj]
-
-/-- On the left summand, `idSumConjSphere` is the identity. -/
+/-- For any circle orientation, the identity-conjugation map has signed fibre count `+1` at a
+point of the left summand. -/
 @[simp]
-theorem idSumConjSphere_inl :
-    (idSumConjSphere : (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1) →
-      (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1)) ∘ Sum.inl = Sum.inl ∘ id := by
-  rw [coe_idSumConjSphere]
-  exact funext fun x ↦ Sum.map_inl id conjSphere x
+theorem degreeAtRegularValue_sumMap_id_conjSphere_inl
+    (o : Manifold.Orientation (𝓡 1) (sphere (0 : ℂ) 1) (Fin 1))
+    (y : sphere (0 : ℂ) 1) :
+    degreeAtRegularValue (o.sum o) (o.sum o) (Sum.map id conjSphere) (Sum.inl y) = 1 := by
+  rw [degreeAtRegularValue_sumMap_inl o o o o (fun _ _ ↦ mdifferentiableAt_id),
+    degreeAtRegularValue_id]
 
-/-- On the right summand, `idSumConjSphere` is complex conjugation. -/
+/-- For any circle orientation, the identity-conjugation map has signed fibre count `-1` at a
+point of the right summand. -/
 @[simp]
-theorem idSumConjSphere_inr :
-    (idSumConjSphere : (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1) →
-      (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1)) ∘ Sum.inr = Sum.inr ∘ conjSphere := by
-  rw [coe_idSumConjSphere]
-  exact funext fun x ↦ Sum.map_inr id conjSphere x
+theorem degreeAtRegularValue_sumMap_id_conjSphere_inr
+    (o : Manifold.Orientation (𝓡 1) (sphere (0 : ℂ) 1) (Fin 1))
+    (y : sphere (0 : ℂ) 1) :
+    degreeAtRegularValue (o.sum o) (o.sum o) (Sum.map id conjSphere) (Sum.inr y) = -1 := by
+  rw [degreeAtRegularValue_sumMap_inr o o o o
+    (fun _ _ ↦ (contMDiff_conjSphere (m := 1)).mdifferentiableAt one_ne_zero),
+    degreeAtRegularValue_conjSphere]
 
-private theorem finite_preimage_idSumConjSphere (y : (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1)) :
-    ((idSumConjSphere : (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1) →
-      (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1)) ⁻¹' {y}).Finite :=
-  Set.Finite.preimage (EquivLike.injective idSumConjSphere).injOn (Set.finite_singleton y)
-
-/-- At a point of the left circle, the signed fibre count of the identity-conjugation
-diffeomorphism is `+1`. -/
-@[simp]
-theorem degreeAtRegularValue_idSumConjSphere_inl (y : (sphere (0 : ℂ) 1)) :
-    degreeAtRegularValue circleSumOrientation circleSumOrientation idSumConjSphere
-      (Sum.inl y) = 1 := by
-  calc
-    degreeAtRegularValue circleSumOrientation circleSumOrientation idSumConjSphere
-        (Sum.inl y) =
-        degreeAtRegularValue Complex.orientation.sphereOrientation
-          Complex.orientation.sphereOrientation id y := by
-      rw [circleSumOrientation_def, coe_idSumConjSphere]
-      apply degreeAtRegularValue_sumMap_inl
-      · simpa only [coe_idSumConjSphere] using finite_preimage_idSumConjSphere (Sum.inl y)
-      · exact fun _ _ ↦ mdifferentiableAt_id
-    _ = 1 := degreeAtRegularValue_id _ _
-
-/-- At a point of the right circle, the signed fibre count of the identity-conjugation
-diffeomorphism is `-1`. -/
-@[simp]
-theorem degreeAtRegularValue_idSumConjSphere_inr (y : (sphere (0 : ℂ) 1)) :
-    degreeAtRegularValue circleSumOrientation circleSumOrientation idSumConjSphere
-      (Sum.inr y) = -1 := by
-  calc
-    degreeAtRegularValue circleSumOrientation circleSumOrientation idSumConjSphere
-        (Sum.inr y) =
-        degreeAtRegularValue Complex.orientation.sphereOrientation
-          Complex.orientation.sphereOrientation conjSphere y := by
-      rw [circleSumOrientation_def, coe_idSumConjSphere]
-      apply degreeAtRegularValue_sumMap_inr
-      · simpa only [coe_idSumConjSphere] using finite_preimage_idSumConjSphere (Sum.inr y)
-      · exact fun _ _ ↦ (contMDiff_conjSphere (m := 1)).mdifferentiableAt one_ne_zero
-    _ = -1 := degreeAtRegularValue_conjSphere _ _
-
-/-- The signed fibre count of the identity-conjugation diffeomorphism depends on the point of the
-disconnected circle sum. -/
-theorem degreeAtRegularValue_idSumConjSphere_ne (y z : (sphere (0 : ℂ) 1)) :
-    degreeAtRegularValue circleSumOrientation circleSumOrientation idSumConjSphere
-        (Sum.inl y) ≠
-      degreeAtRegularValue circleSumOrientation circleSumOrientation idSumConjSphere
-        (Sum.inr z) := by
-  rw [degreeAtRegularValue_idSumConjSphere_inl, degreeAtRegularValue_idSumConjSphere_inr]
-  decide
-
-/-- The identity-conjugation diffeomorphism does not preserve the glued orientation globally. -/
-theorem idSumConjSphere_notMem_orientationPreservingSubgroup :
-    idSumConjSphere ∉ Diffeomorph.orientationPreservingSubgroup
-      (n := ∞) (by simp) circleSumOrientation := by
+/-- The identity-conjugation diffeomorphism does not preserve any sum orientation of two circles. -/
+theorem sumCongr_refl_conjCircleDiffeomorph_notMem_orientationPreservingSubgroup
+    (o : Manifold.Orientation (𝓡 1) (sphere (0 : ℂ) 1) (Fin 1)) :
+    Diffeomorph.sumCongr (Diffeomorph.refl (𝓡 1) (sphere (0 : ℂ) 1) ∞)
+      conjCircleDiffeomorph ∉ Diffeomorph.orientationPreservingSubgroup
+        (n := ∞) (by simp) (o.sum o) := by
   intro hmem
-  obtain ⟨z⟩ := (inferInstance : Nonempty (sphere (0 : ℂ) 1))
+  obtain ⟨y⟩ := (inferInstance : Nonempty (sphere (0 : ℂ) 1))
+  let e := Diffeomorph.sumCongr (Diffeomorph.refl (𝓡 1) (sphere (0 : ℂ) 1) ∞)
+    conjCircleDiffeomorph
   have hpres := Diffeomorph.mem_orientationPreservingSubgroup_iff.1 hmem
-  rw [circleSumOrientation_def] at hpres
-  have hpcomp := (hpres (Sum.inr z)).comp
-    (Complex.orientation.sphereOrientation.isOrientationPreservingAt_sum_inr
-      Complex.orientation.sphereOrientation z)
-  have hrcomp : Manifold.Orientation.IsOrientationReversingAt
-      Complex.orientation.sphereOrientation
-      (Complex.orientation.sphereOrientation.sum Complex.orientation.sphereOrientation)
-      ((idSumConjSphere : (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1) →
-        (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1)) ∘ Sum.inr) z := by
-    rw [idSumConjSphere_inr]
-    exact (Complex.orientation.sphereOrientation.isOrientationPreservingAt_sum_inr
-      Complex.orientation.sphereOrientation (conjSphere z)).comp_reversing
-      (isOrientationReversingAt_conjSphere z)
-  exact Manifold.Orientation.not_isOrientationPreservingAt_and_isOrientationReversingAt
-    Complex.orientation.sphereOrientation
-    (Complex.orientation.sphereOrientation.sum Complex.orientation.sphereOrientation)
-    _ z ⟨hpcomp, hrcomp⟩
+  have hdeg : degreeAtRegularValue (o.sum o) (o.sum o) e (Sum.inr y) = 1 := by
+    rw [degreeAtRegularValue_eq_ncard (fun x _ ↦ hpres x),
+      Set.ncard_preimage_of_injective_subset_range e.injective
+        (by simp [e.surjective.range_eq]),
+      Set.ncard_singleton, Nat.cast_one]
+  have he : (e : (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1) →
+      (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1)) = Sum.map id conjSphere := by
+    simp only [e, Diffeomorph.sumCongr_coe, Diffeomorph.coe_refl, coe_conjCircleDiffeomorph]
+  rw [he, degreeAtRegularValue_sumMap_id_conjSphere_inr] at hdeg
+  norm_num at hdeg
 
 end TauCeti
