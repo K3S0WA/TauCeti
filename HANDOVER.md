@@ -44,15 +44,15 @@ Search Tau Ceti's main, its open pull requests and claims (also on its second se
 | bordism-group | 54e73936d2 | define the unoriented bordism groups of a space | waits for bordism-trans |
 | bordism-pair-isomorphism | c25c13a051 | maps of pairs that induce isomorphisms of bordism groups | waits for rel-bordism-exact |
 | bordism-subcomplexes | 119820f777 | excision in unoriented bordism for subcomplexes | waits for rel-bordism-excision, bordism-pair-isomorphism |
-| bordism-trans | e16e4b0857 | compose bordisms and define the bordism relation | complete, not opened |
+| bordism-trans | e16e4b0857 | compose bordisms and define the bordism relation | open, #76834 |
 | bordism-zero | e15fae99d0 | unoriented bordism in dimension zero | waits for bordism-group |
 | boundary-orientation-local-diffeomorphism | 3a5a44b6fb | boundary orientations under local diffeomorphisms | open, #76300 |
-| codim-zero-embedding | e6459881e3 | extend functions along smooth embeddings of codimension zero | complete, not opened |
-| collar-extend | a312206e13 | extend maps prescribed on a collar | complete, not opened |
+| codim-zero-embedding | e6459881e3 | extend functions along smooth embeddings of codimension zero | open, #76836 |
+| collar-extend | a312206e13 | extend maps prescribed on a collar | open, #76835 |
 | glue-regular-value | 0822e93fcb | glue functions with a regular value along a boundary diffeomorphism | complete, not opened |
 | homology-theory-nonnegative | e1431167d4 | homology theories that vanish in negative degrees | waits for unreduced-homology |
 | orientation-disjoint-union | 52a929356a | the orientation of a disjoint union of manifolds | open, #76299 |
-| rel-bordism-basic | 4fdab10a16 | define relative cycles and relative bordisms | complete, not opened |
+| rel-bordism-basic | 4fdab10a16 | define relative cycles and relative bordisms | open, #76838 |
 | rel-bordism-boundary | f7708938f6 | the free face of a relative bordism | waits for rel-bordism-trans, bordism-trans |
 | rel-bordism-cut | a17097539f | cut relative cycles and relative bordisms | waits for rel-bordism-trans, sublevel-embedding |
 | rel-bordism-cylinder | 44c0c51db5 | homotopic relative cycles are relatively bordant | waits for rel-bordism-sublevel, collar-extend, codim-zero-embedding, glue-regular-value |
@@ -67,7 +67,7 @@ Search Tau Ceti's main, its open pull requests and claims (also on its second se
 | rel-bordism-triple | e91487dd4a | the exact unoriented bordism sequence of a triple | waits for rel-bordism-exact |
 | rel-bordism-zero | 8125c30365 | unoriented bordism of pairs in dimension zero | waits for rel-bordism-exact, bordism-zero |
 | singular-manifold-small | 90feaa7706 | diffeomorphism classes of manifolds over a space are small | open, #76294 |
-| sublevel-embedding | 86f9811359 | the inclusion of a regular sublevel is a smooth embedding | complete, not opened |
+| sublevel-embedding | 86f9811359 | the inclusion of a regular sublevel is a smooth embedding | open, #76837 |
 | unoriented-bordism-theory | 517a66612d | unoriented bordism is a homology theory on CW pairs | waits for bordism-disjoint-union, bordism-subcomplexes, homology-theory-nonnegative |
 
 ### Characteristic classes

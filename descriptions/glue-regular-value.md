@@ -11,7 +11,7 @@ Not here: the smooth structure on the glued manifold, which is on main and is us
 
 Quality pass:
 - Q1 Mathlib duplicates: checked — Mathlib does not glue manifolds along boundaries.
-- Q2 Tau Ceti duplicates, on main and in open PRs: checked — read `Gluing/Boundary` on main: the charted space, the smooth inclusions of the interiors and of the bicollar are there and are used. `CapAttachment.desc` and `ComponentPushout.desc` glue continuous maps for other gluings. Nothing on functions with a regular value. Searched the open PRs for boundary pushout: PL atlases and orientations.
+- Q2 Tau Ceti duplicates, on main and in open PRs: checked — read `Gluing/Boundary` on main: the charted space, the smooth inclusions of the interiors and of the bicollar are there and are used. `CapAttachment.desc` and `ComponentPushout.desc` glue continuous maps for other gluings. `Gluing/Boundary/DefiningFunction.lean` has functions on the glued manifold with regular value `0` along the seam (`BoundaryPushout.IsSeamDefiningFunction`); it does not glue two given maps. Searched the open PRs for boundary pushout: PL atlases and orientations.
 - Q3 Hypotheses: checked — agreement on the collars: `f₁ = 0`, `f₂ = 1`; for smoothness `f₁ = 0` and `f₂` the depth, which agree on the seam. Regularity on the seam: two functions that are the square of the depth on the collars, at the value zero. Regularity in the interiors: a constant function on one side away from the collar. `k ≠ 0`: regular points use the derivative.
 - Q4 Section variables: checked — no change.
 - Q5 Proofs of at most 50 lines: checked — all proofs are at most 50 lines, not counting the statement.
