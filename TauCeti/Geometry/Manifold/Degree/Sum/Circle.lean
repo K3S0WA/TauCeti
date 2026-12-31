@@ -69,11 +69,13 @@ theorem sumCongr_refl_conjCircleDiffeomorph_notMem_orientationPreservingSubgroup
   let e := Diffeomorph.sumCongr (Diffeomorph.refl (𝓡 1) (sphere (0 : ℂ) 1) ∞)
     conjCircleDiffeomorph
   have hpres := Diffeomorph.mem_orientationPreservingSubgroup_iff.1 hmem
+  have hfibre : ((e : (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1) →
+      (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1)) ⁻¹' {Sum.inr y}).ncard = 1 := by
+    rw [Set.ncard_preimage_of_injective_subset_range (f := (e : (sphere (0 : ℂ) 1) ⊕
+      (sphere (0 : ℂ) 1) → (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1)))
+      e.injective (by simp), Set.ncard_singleton]
   have hdeg : degreeAtRegularValue (o.sum o) (o.sum o) e (Sum.inr y) = 1 := by
-    rw [degreeAtRegularValue_eq_ncard (fun x _ ↦ hpres x),
-      Set.ncard_preimage_of_injective_subset_range e.injective
-        (by simp [e.surjective.range_eq]),
-      Set.ncard_singleton, Nat.cast_one]
+    rw [degreeAtRegularValue_eq_ncard (fun x _ ↦ hpres x), hfibre, Nat.cast_one]
   have he : (e : (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1) →
       (sphere (0 : ℂ) 1) ⊕ (sphere (0 : ℂ) 1)) = Sum.map id conjSphere := by
     simp only [e, Diffeomorph.sumCongr_coe, Diffeomorph.coe_refl, coe_conjCircleDiffeomorph]
