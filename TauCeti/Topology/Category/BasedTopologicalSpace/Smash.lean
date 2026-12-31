@@ -34,6 +34,9 @@ The definitions and names follow those for pointed types in
 * `TauCeti.BasedTopologicalSpace.smash.lift`: the based map out of `X ∧ Y` given by a function of
   two variables; `TauCeti.BasedTopologicalSpace.smash.hom_ext` gives uniqueness.
 * `TauCeti.BasedTopologicalSpace.smash.map`: the smash product of two based maps.
+* `TauCeti.BasedTopologicalSpace.smash.swap`, `TauCeti.BasedTopologicalSpace.smash.assoc`: the
+  exchange of factors and the associator, with the pentagon and hexagon identities.
+* `TauCeti.BasedTopologicalSpace.smash.diagonal`: the reduced diagonal `X → X ∧ X`.
 
 ## References
 
@@ -217,6 +220,142 @@ lemma map_id : map (Hom.id X) (Hom.id Y) = Hom.id (smash X Y) :=
 lemma map_comp (f' : Hom X' X'') (f : Hom X X') (g' : Hom Y' Y'') (g : Hom Y Y') :
     map (f'.comp f) (g'.comp g) = (map f' g').comp (map f g) :=
   hom_ext fun x y ↦ by simp
+
+/-! ### Symmetry and the reduced diagonal -/
+
+/-- The exchange of factors `X ∧ Y → Y ∧ X`, `x ∧ y ↦ y ∧ x`. -/
+def swap (X Y : BasedTopologicalSpace.{u}) : Hom (smash X Y) (smash Y X) :=
+  lift (fun x y ↦ mk y x) (continuous_mk KelleyProd.continuous_snd KelleyProd.continuous_fst)
+    (fun _ ↦ mk_basepoint_right _) (fun _ ↦ mk_basepoint_left _)
+
+@[simp]
+lemma swap_mk (x : X.carrier) (y : Y.carrier) : swap X Y (mk x y) = mk y x :=
+  lift_mk _ _ _ _ _ _
+
+@[simp]
+lemma swap_comp_swap : (swap Y X).comp (swap X Y) = Hom.id (smash X Y) :=
+  hom_ext fun x y ↦ by simp
+
+/-- The exchange of factors is natural. -/
+lemma swap_comp_map (f : Hom X X') (g : Hom Y Y') :
+    (swap X' Y').comp (map f g) = (map g f).comp (swap X Y) :=
+  hom_ext fun x y ↦ by simp
+
+/-- The **reduced diagonal** `X → X ∧ X`, `x ↦ x ∧ x`, of a compactly generated based space. -/
+def diagonal (X : BasedTopologicalSpace.{u}) [UCompactlyGeneratedSpace.{u} X.carrier] :
+    Hom X (smash X X) :=
+  ⟨⟨fun x ↦ mk x x, continuous_mk continuous_id continuous_id⟩, mk_basepoint_left _⟩
+
+@[simp]
+lemma diagonal_apply (X : BasedTopologicalSpace.{u}) [UCompactlyGeneratedSpace.{u} X.carrier]
+    (x : X.carrier) : diagonal X x = mk x x :=
+  (rfl)
+
+/-! ### Associativity -/
+
+/-- The associator `(X ∧ Y) ∧ Z → X ∧ (Y ∧ Z)`, `(x ∧ y) ∧ z ↦ x ∧ (y ∧ z)`. -/
+def assoc (X Y Z : BasedTopologicalSpace.{u}) :
+    Hom (smash (smash X Y) Z) (smash X (smash Y Z)) :=
+  let h (z : Z.carrier) := lift (X := X) (Y := Y) (Z := smash X (smash Y Z))
+    (fun x y ↦ mk x (mk y z))
+    (continuous_mk KelleyProd.continuous_fst
+      (continuous_mk KelleyProd.continuous_snd continuous_const))
+    (fun _ ↦ mk_basepoint_left _) (fun _ ↦ by rw [mk_basepoint_left, mk_basepoint_right])
+  lift (fun w z ↦ h z w)
+    (continuous_iff_comp_mk_left.2 <| by
+      simp only [h, KelleyProd.mk_fst, KelleyProd.mk_snd, lift_mk]
+      exact continuous_mk (KelleyProd.continuous_fst.comp KelleyProd.continuous_fst)
+        (continuous_mk (KelleyProd.continuous_snd.comp KelleyProd.continuous_fst)
+          KelleyProd.continuous_snd))
+    (fun z ↦ (h z).map_basepoint_apply)
+    (fun w ↦ by
+      induction w using ind with | h x y
+      simp only [h, lift_mk, mk_basepoint_right])
+
+@[simp]
+lemma assoc_mk (x : X.carrier) (y : Y.carrier) (z : Z.carrier) :
+    assoc X Y Z (mk (mk x y) z) = mk x (mk y z) :=
+  (lift_mk _ _ _ _ _ _).trans (lift_mk _ _ _ _ _ _)
+
+/-- The inverse associator `X ∧ (Y ∧ Z) → (X ∧ Y) ∧ Z`, `x ∧ (y ∧ z) ↦ (x ∧ y) ∧ z`. -/
+def assocInv (X Y Z : BasedTopologicalSpace.{u}) :
+    Hom (smash X (smash Y Z)) (smash (smash X Y) Z) :=
+  (swap Z (smash X Y)).comp <| (map (Hom.id Z) (swap Y X)).comp <| (assoc Z Y X).comp <|
+    (map (swap Y Z) (Hom.id X)).comp (swap X (smash Y Z))
+
+@[simp]
+lemma assocInv_mk (x : X.carrier) (y : Y.carrier) (z : Z.carrier) :
+    assocInv X Y Z (mk x (mk y z)) = mk (mk x y) z := by
+  simp [assocInv]
+
+/-- Based maps out of `(X ∧ Y) ∧ Z` agree if they agree on the points `(x ∧ y) ∧ z`. -/
+lemma hom_ext₃ {W : BasedTopologicalSpace.{u}} {f g : Hom (smash (smash X Y) Z) W}
+    (h : ∀ x y z, f (mk (mk x y) z) = g (mk (mk x y) z)) : f = g :=
+  hom_ext fun w z ↦ by
+    induction w using ind with | h x y
+    exact h x y z
+
+variable (X Y Z) in
+@[simp]
+lemma assocInv_comp_assoc :
+    (assocInv X Y Z).comp (assoc X Y Z) = Hom.id (smash (smash X Y) Z) :=
+  hom_ext₃ fun x y z ↦ by simp
+
+variable (X Y Z) in
+@[simp]
+lemma assoc_comp_assocInv :
+    (assoc X Y Z).comp (assocInv X Y Z) = Hom.id (smash X (smash Y Z)) :=
+  hom_ext fun x w ↦ by
+    induction w using ind with | h y z
+    simp
+
+/-! ### Coherence -/
+
+/-- The associator is natural. -/
+lemma assoc_comp_map_map (f : Hom X X') (g : Hom Y Y') (h : Hom Z Z') :
+    (assoc X' Y' Z').comp (map (map f g) h) = (map f (map g h)).comp (assoc X Y Z) :=
+  hom_ext₃ fun x y z ↦ by simp
+
+/-- The pentagon identity for the associator. -/
+lemma pentagon (W X Y Z : BasedTopologicalSpace.{u}) :
+    ((map (Hom.id W) (assoc X Y Z)).comp (assoc W (smash X Y) Z)).comp
+        (map (assoc W X Y) (Hom.id Z)) =
+      (assoc W X (smash Y Z)).comp (assoc (smash W X) Y Z) :=
+  hom_ext₃ fun v y z ↦ by
+    induction v using ind
+    simp
+
+/-- The hexagon identity: exchanging `X` with `Y ∧ Z` is exchanging it with `Y` and then `Z`. -/
+lemma hexagon (X Y Z : BasedTopologicalSpace.{u}) :
+    ((assoc Y Z X).comp (swap X (smash Y Z))).comp (assoc X Y Z) =
+      ((map (Hom.id Y) (swap X Z)).comp (assoc Y X Z)).comp (map (swap X Y) (Hom.id Z)) :=
+  hom_ext₃ fun x y z ↦ by simp
+
+/-- The hexagon identity: exchanging `X ∧ Y` with `Z` is exchanging `Y` with it and then `X`. -/
+lemma hexagon_inv (X Y Z : BasedTopologicalSpace.{u}) :
+    ((assocInv Z X Y).comp (swap (smash X Y) Z)).comp (assocInv X Y Z) =
+      ((map (swap X Z) (Hom.id Y)).comp (assocInv X Z Y)).comp (map (Hom.id X) (swap Y Z)) :=
+  hom_ext fun x w ↦ by
+    induction w using ind
+    simp
+
+/-- The reduced diagonal is natural. -/
+lemma diagonal_comp [UCompactlyGeneratedSpace.{u} X.carrier]
+    [UCompactlyGeneratedSpace.{u} Y.carrier] (f : Hom X Y) :
+    (diagonal Y).comp f = (map f f).comp (diagonal X) :=
+  DFunLike.ext _ _ fun x ↦ by simp
+
+/-- The reduced diagonal is cocommutative. -/
+@[simp]
+lemma swap_comp_diagonal [UCompactlyGeneratedSpace.{u} X.carrier] :
+    (swap X X).comp (diagonal X) = diagonal X :=
+  DFunLike.ext _ _ fun x ↦ by simp
+
+/-- The reduced diagonal is coassociative. -/
+lemma assoc_comp_map_diagonal_comp_diagonal [UCompactlyGeneratedSpace.{u} X.carrier] :
+    ((assoc X X X).comp (map (diagonal X) (Hom.id X))).comp (diagonal X) =
+      (map (Hom.id X) (diagonal X)).comp (diagonal X) :=
+  DFunLike.ext _ _ fun x ↦ by simp
 
 end smash
 
