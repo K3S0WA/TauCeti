@@ -38,6 +38,10 @@ under the operations their axioms use:
   `TauCeti.PointedCWHomotopyCat.pairQuotientπ`), whose composite is the class of the
   basepoint-constant map (`TauCeti.PointedCWHomotopyCat.ofSubcomplexι_comp_pairQuotientπ`).
 
+The functor `TauCeti.PointedCWHomotopyCat.quotient` from pointed CW complexes and based maps is
+full, and a contravariant functor on them which takes the same value on homotopic maps descends to
+`TauCeti.PointedCWHomotopyCat` (`TauCeti.PointedCWHomotopyCat.descend`).
+
 ## References
 
 * A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Chapter 0 (operations on
@@ -50,7 +54,7 @@ noncomputable section
 
 universe u
 
-open CategoryTheory Limits Set Topology Topology.RelCWComplex
+open CategoryTheory Limits Opposite Set Topology Topology.RelCWComplex
 
 namespace TauCeti
 
@@ -234,6 +238,55 @@ lemma homMk_surjective {X Y : BasedTopologicalSpace.{u}} {hX : isPointedCW X}
     {hY : isPointedCW Y} (f : of X hX ⟶ of Y hY) : ∃ g : X ⟶ Y, homMk g = f :=
   let ⟨g, hg⟩ := PointedHomotopyCat.quotient.map_surjective f.hom
   ⟨g, ObjectProperty.hom_ext _ hg⟩
+
+/-! ### Based maps as representatives, and functors on based maps -/
+
+/-- The pointed CW complex underlying an object of `TauCeti.PointedCWHomotopyCat`. -/
+abbrev underlying (X : PointedCWHomotopyCat.{u}) :
+    BasedTopologicalSpace.isPointedCW.{u}.FullSubcategory :=
+  ⟨X.obj.as, X.property⟩
+
+instance : quotient.{u}.Full where
+  map_surjective f :=
+    let ⟨g, hg⟩ := PointedHomotopyCat.quotient.map_surjective f.hom
+    ⟨ObjectProperty.homMk g, ObjectProperty.hom_ext _ hg⟩
+
+/-- A based map in the class of a morphism of `TauCeti.PointedCWHomotopyCat`. -/
+def representative {X Y : PointedCWHomotopyCat.{u}} (f : X ⟶ Y) : X.underlying ⟶ Y.underlying :=
+  quotient.preimage f
+
+lemma quotient_map_representative {X Y : PointedCWHomotopyCat.{u}} (f : X ⟶ Y) :
+    quotient.map (representative f) = f :=
+  quotient.map_preimage (X := X.underlying) (Y := Y.underlying) f
+
+section Descend
+
+variable {C : Type*} [Category* C]
+
+/-- A contravariant functor on pointed CW complexes and based maps which takes the same value on
+homotopic maps, as a functor on the pointed homotopy category. -/
+@[expose, simps obj]
+def descend (F : BasedTopologicalSpace.isPointedCW.{u}.FullSubcategoryᵒᵖ ⥤ C)
+    (hF : ∀ ⦃X Y⦄ ⦃f g : X ⟶ Y⦄, quotient.map f = quotient.map g → F.map f.op = F.map g.op) :
+    PointedCWHomotopyCat.{u}ᵒᵖ ⥤ C where
+  obj X := F.obj (op X.unop.underlying)
+  map f := F.map (representative f.unop).op
+  map_id X := (hF ((quotient_map_representative (𝟙 X.unop)).trans
+    (quotient.map_id X.unop.underlying).symm)).trans (F.map_id _)
+  map_comp f g := (hF ((quotient_map_representative (g.unop ≫ f.unop)).trans
+    ((congrArg₂ (· ≫ ·) (quotient_map_representative g.unop).symm
+      (quotient_map_representative f.unop).symm).trans (quotient.map_comp _ _).symm))).trans
+        (F.map_comp _ _)
+
+variable (F : BasedTopologicalSpace.isPointedCW.{u}.FullSubcategoryᵒᵖ ⥤ C)
+  (hF : ∀ ⦃X Y⦄ ⦃f g : X ⟶ Y⦄, quotient.map f = quotient.map g → F.map f.op = F.map g.op)
+
+/-- On the class of a based map `f` the functor `descend F` is `F.map f`. -/
+lemma descend_map_quotient_map {X Y : BasedTopologicalSpace.isPointedCW.{u}.FullSubcategory}
+    (f : X ⟶ Y) : (descend F hF).map (quotient.map f).op = F.map f.op :=
+  hF (quotient_map_representative (quotient.map f))
+
+end Descend
 
 /-! ### Reduced suspension -/
 
