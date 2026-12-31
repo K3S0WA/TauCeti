@@ -32,6 +32,8 @@ A composable pair whose middle object is zero is exact
   carries exact sequences to exact sequences.
 * `CategoryTheory.ComposableArrows.exact_mk₂_of_isZero`: a composable pair with zero middle object
   is exact.
+* `CategoryTheory.ComposableArrows.exact_mk₂_of_iso`: a composable pair isomorphic to an exact one
+  is exact, with the isomorphism given by its three components.
 -/
 
 public section
@@ -73,5 +75,12 @@ theorem Exact.map {D : Type*} [Category* D] [HasZeroMorphisms D] {n : ℕ}
 lemma exact_mk₂_of_isZero {X₀ X₁ X₂ : C} (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂) (h : IsZero X₁) :
     (mk₂ f g).Exact :=
   exact₂_mk _ (by simp [h.eq_of_src g 0]) (ShortComplex.exact_of_isZero_X₂ _ h)
+
+/-- A composable pair is exact if it is isomorphic to an exact one. The isomorphism is given by its
+three components. -/
+lemma exact_mk₂_of_iso {X₀ X₁ X₂ Y₀ Y₁ Y₂ : C} {f : X₀ ⟶ X₁} {g : X₁ ⟶ X₂} {f' : Y₀ ⟶ Y₁}
+    {g' : Y₁ ⟶ Y₂} (h : (mk₂ f' g').Exact) (e₀ : X₀ ≅ Y₀) (e₁ : X₁ ≅ Y₁) (e₂ : X₂ ≅ Y₂)
+    (hf : f ≫ e₁.hom = e₀.hom ≫ f') (hg : g ≫ e₂.hom = e₁.hom ≫ g') : (mk₂ f g).Exact :=
+  exact_of_iso (isoMk₂ (f := mk₂ f g) (g := mk₂ f' g') e₀ e₁ e₂ hf hg).symm h
 
 end CategoryTheory.ComposableArrows
