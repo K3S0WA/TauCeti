@@ -2,6 +2,45 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-31 (thirty-third note): pr/sub-compact-open-embedding and pr/sub-degree-sum are read and right; one short round on each before they go
+
+Both agree with the roadmap. What follows comes from a review of the two heads by the criteria; it saves a round of about 15 hours each. Edit now,
+build when the disk allows it (A of the thirty-second note goes first; its build output can go once A is accepted and in the bundle).
+New branches, on top of the accepted heads: `pr/sub-compact-open-embedding-r1` (on 373a7fbdfe) and `pr/sub-degree-sum-r1` (on df8e0768d2).
+The coordinator may do both itself. DO NOT START: GT3.2.14, GT3.3.02 and later rows of §3.3, everything under TauCetiRoadmap#285.
+
+### A. pr/sub-compact-open-embedding-r1 (one file, CompactOpen.lean)
+
+1. Generality. `isEmbedding_toContinuousMap_of_subsingleton` does not need `[Subsingleton E']`: if there is no diffeomorphism the type is empty
+   (`Topology.IsEmbedding.of_subsingleton`), and a diffeomorphism `e` carries discreteness from `M` to `N` (`e.toHomeomorph.discreteTopology`).
+2. Repeated proof. `chartExtend_comp_apply` is the value at the point of `chartExtend_comp_eventually`: delete it and use
+   `hcoord.eq_of_nhdsWithin (mem_extChartAt_target x)` (`Filter.EventuallyEq.eq_of_nhdsWithin`). In the same way `hidpoint` comes from `hid`.
+3. `isEmbedding_toContinuousMap_iff_subsingleton`: two lines, with `not_nontrivial_iff_subsingleton`, instead of the nested case distinction.
+4. The hypothesis `ht` of the private lemmas follows from `hx` (`I.isInteriorPoint_iff`); drop it where `hx` is there.
+5. Module docstring: list the main results by name; say that the last two theorems concern self-maps of a nonempty compact Hausdorff manifold with
+   locally compact model and order `1 ≤ n ≤ ∞`. Delete the last paragraph ("no new wrapper is introduced": it describes our work). Refill the
+   paragraph with the short line. "forgetting smoothness" in the docstring of the negative theorem: it is `C^n`, say "forgetting differentiability".
+6. `T2Space M`: is it needed for the statement or only for the extension by the identity? `declined` is fine if you do not know.
+
+### B. pr/sub-degree-sum-r1
+
+1. The finiteness hypothesis `hfin` of `degreeAtRegularValue_sumMap_inl` and `_inr` is not needed. The fibre over `Sum.inl y` lies in the range of
+   `Sum.inl`, so `degreeAtRegularValue_comp_eq_finsum_inter_range` with `j = Sum.inl` gives the count of `Sum.map f g ∘ Sum.inl = Sum.inl ∘ f` at
+   once, without additivity; then `degreeAtRegularValue_comp_left` as now. The private lemma `degreeAtRegularValue_sumMap_eq_add` goes.
+2. Reuse. Complex conjugation of the circle as a diffeomorphism is on main: `TauCeti.conjCircleDiffeomorph` with `coe_conjCircleDiffeomorph`, in
+   Geometry/Manifold/Instances/KleinBottle.lean. The first half of `coe_idSumConjSphere` proves this again. A file on degrees should not import the
+   Klein bottle: move the definition and those of its lemmas that do not mention the Klein bottle, unchanged and with the same names, to
+   Geometry/Diffeomorphism/Sphere.lean if its imports allow it, else to a file of their own next to it; KleinBottle.lean imports that file publicly.
+3. Sum/Circle.lean becomes a few lines. Delete `circleSumOrientation` with its `_def` (it only renames `o.sum o`), `idSumConjSphere` with its three
+   lemmas, and the `_ne` theorem (it is `1 ≠ -1`). Keep three theorems, for any orientation `o` of the circle where the proof allows it, as
+   `degreeAtRegularValue_conjSphere` does: the count of `Sum.map id conjSphere` for `o.sum o` is `1` at `Sum.inl y` and `-1` at `Sum.inr y`; and
+   `Diffeomorph.sumCongr (Diffeomorph.refl ..) conjCircleDiffeomorph` is not in the orientation preserving subgroup. For the last one look first for
+   a shorter proof: an orientation preserving map has sign `+1` at the one point of each fibre, so its count at `Sum.inr y` would be `1`, not `-1`.
+4. Q3 again for the changed statements; differentiability of `f` on the fibre: a counterexample or `declined`.
+
+In the chat, when done: the exact heads, base, jobs, lint, axioms, and Q3 in plain sentences, as you did today. That form was very good.
+Never remove a clone that has a local commit, also not one called a cache: this happened today with a roadmap clone.
+
 ## 2026-12-31 (thirty-second note): repair of TauCeti#70405; two geometry branches to prepare for submission; what I need in the chat
 
 The four heads d0f1151378, b454635223, cf399b7b75, 8f0aea9120 are read and agree with the roadmap: GT3.1.06 to 3.1.11, 3.1.28, 3.1.38, 3.2.13 count
