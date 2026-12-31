@@ -102,6 +102,35 @@ lemma quotientAdjunction_unit_app_hom (X : CWPair.{u}) :
     ((Category.comp_id _).trans (BasedTopologicalSpace.toTopPair.map_id _))).trans
       (Category.comp_id _)
 
+/-- Based maps of pointed CW complexes are the same as maps of pairs `(X, *) ⟶ (Y, *)`. -/
+def fullyFaithfulPointed : pointed.{u}.FullyFaithful where
+  preimage g := ObjectProperty.homMk (BasedTopologicalSpace.fullyFaithfulToTopPair.preimage g.hom)
+  map_preimage g := ObjectProperty.hom_ext _
+    (BasedTopologicalSpace.fullyFaithfulToTopPair.map_preimage g.hom)
+  preimage_map f := ObjectProperty.hom_ext _
+    (BasedTopologicalSpace.fullyFaithfulToTopPair.preimage_map f.hom)
+
+instance : pointed.{u}.Full := fullyFaithfulPointed.full
+
+instance : pointed.{u}.Faithful := fullyFaithfulPointed.faithful
+
+/-- The based map `X/A ⟶ Y` of a map of CW pairs `g : (X, A) ⟶ (Y, *)` is `g` on the image of
+`X`. -/
+lemma quotientAdjunction_homEquiv_symm_apply_π (X : CWPair.{u})
+    (Y : BasedTopologicalSpace.isPointedCW.{u}.FullSubcategory) (g : X ⟶ pointed.obj Y)
+    (x : X.obj.fst) :
+    ((quotientAdjunction.homEquiv X Y).symm g).hom.toContinuousMap (X.obj.ordinaryPairQuotientπ x) =
+      TopPair.Hom.fst g.hom x := by
+  have h := congrArg (fun k : X ⟶ pointed.obj Y ↦ TopPair.Hom.fst k.hom)
+    ((quotientAdjunction.homEquiv_unit X Y _).symm.trans
+      ((quotientAdjunction.homEquiv X Y).apply_symm_apply g))
+  refine .trans ?_ (ConcreteCategory.congr_hom h x)
+  refine congrArg ((quotientAdjunction.homEquiv X Y).symm g).hom.toContinuousMap ?_
+  refine (ConcreteCategory.congr_hom
+    (TopPair.fst_pointedQuotientAdjunction_unit_app X.obj) x).symm.trans ?_
+  exact congrArg (fun k : X.obj ⟶ _ ↦ TopPair.Hom.fst k x)
+    (quotientAdjunction_unit_app_hom X).symm
+
 /-- Homotopic maps of CW pairs `(X, A) ⟶ (Y, B)` induce the same morphism `X/A ⟶ Y/B` of the pointed
 homotopy category. -/
 lemma homMk_quotient_map_eq_of_homotopic {X Y : CWPair.{u}} {f g : X ⟶ Y}
