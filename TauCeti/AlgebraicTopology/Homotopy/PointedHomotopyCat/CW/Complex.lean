@@ -166,6 +166,20 @@ abbrev homMk {X Y : BasedTopologicalSpace.{u}} {hX : isPointedCW X} {hY : isPoin
     (f : X ⟶ Y) : of X hX ⟶ of Y hY :=
   ObjectProperty.homMk (PointedHomotopyCat.quotient.map f)
 
+/-- The functor from pointed CW complexes and based maps to `TauCeti.PointedCWHomotopyCat`, which
+sends a based map to its pointed homotopy class. -/
+@[expose] def quotient : BasedTopologicalSpace.isPointedCW.{u}.FullSubcategory ⥤
+    PointedCWHomotopyCat.{u} :=
+  ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ PointedHomotopyCat.quotient) fun X ↦ X.property
+
+@[simp]
+lemma quotient_obj (X : BasedTopologicalSpace.isPointedCW.{u}.FullSubcategory) :
+    quotient.obj X = of X.obj X.property := rfl
+
+@[simp]
+lemma quotient_map {X Y : BasedTopologicalSpace.isPointedCW.{u}.FullSubcategory} (f : X ⟶ Y) :
+    quotient.map f = homMk f.hom := rfl
+
 /-- The class of the identity is the identity. The identity of `X` is written
 `BasedTopologicalSpace.Hom.id X`, the simp normal form of `𝟙 X`. -/
 @[simp]
