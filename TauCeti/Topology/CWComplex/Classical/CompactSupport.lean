@@ -5,7 +5,7 @@ Authors: The Tau Ceti contributors
 -/
 module
 
-public import Mathlib.Topology.CWComplex.Classical.Basic
+public import Mathlib.Topology.CWComplex.Classical.Subcomplex
 public import Mathlib.Topology.DiscreteSubset
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
 
@@ -20,7 +20,9 @@ Hausdorff ambient space the closure of every open cell meets only finitely many 
 Consequently every compact subset lies in a skeleton of finite dimension, even when the complex is
 infinite-dimensional. The base itself need not be compact or finite-dimensional. So the preimages
 of the skeleta under a continuous map into the complex absorb every compact set
-(`TauCeti.exists_subset_preimageSkeleton_of_isCompact`).
+(`TauCeti.exists_subset_preimageSkeleton_of_isCompact`). More generally, a directed family of
+subcomplexes that exhausts the complex absorbs every compact subset
+(`TauCeti.exists_subset_subcomplex_of_isCompact`).
 
 These are the compact-support statements used to pass from skeletal homology to homology
 of the whole pair. They do not require local finiteness of the CW structure. The key weak-topology
@@ -128,6 +130,33 @@ theorem exists_subset_skeletonLT_of_isCompact {K : Set X} (hK : IsCompact K) (hK
   · obtain ⟨m, i, hxi⟩ := by simpa only [mem_iUnion] using hxC
     refine mem_skeletonLT_iff.2 (Or.inr ⟨m, ?_, i, hxi⟩)
     exact_mod_cast Nat.lt_succ_of_le (hN ⟨⟨m, i⟩, ⟨x, hx, hxi⟩, rfl⟩)
+
+/-- **A directed family of subcomplexes that exhausts the complex absorbs compact sets.** If every
+point of the complex `C` lies in a member of the directed family `E` of subcomplexes, then every
+compact subset of `C` lies in a member of `E`. -/
+theorem exists_subset_subcomplex_of_isCompact {ι : Type*} [Nonempty ι] {E : ι → Subcomplex C}
+    (hE : Directed (· ≤ ·) E) (hEC : C ⊆ ⋃ i, (E i : Set X)) {K : Set X} (hK : IsCompact K)
+    (hKC : K ⊆ C) : ∃ i, K ⊆ E i := by
+  let I := {a : Σ n, cell C n | (K ∩ openCell a.1 a.2).Nonempty}
+  have hI : I.Finite := finite_setOf_nonempty_inter_openCell_of_isCompact hK
+  -- An open cell that meets a subcomplex lies in it.
+  have hcell (a : Σ n, cell C n) : ∃ i, openCell a.1 a.2 ⊆ E i := by
+    obtain ⟨x, hx⟩ := openCell_nonempty a.1 a.2
+    obtain ⟨i, hi⟩ := mem_iUnion.1 (hEC (openCell_subset_complex _ _ hx))
+    refine ⟨i, by_contra fun h ↦ ?_⟩
+    have ha : a.2 ∉ (E i).I a.1 := fun ha ↦ h ((E i).openCell_subset_of_mem ha)
+    exact disjoint_left.1 ((E i).disjoint_openCell_subcomplex_of_notMem ha) hx hi
+  choose i hi using hcell
+  classical
+  obtain ⟨j, hj⟩ := hE.finset_le (hI.toFinset.image i)
+  refine ⟨j, fun x hx ↦ ?_⟩
+  have hxC := hKC hx
+  rw [← union_iUnion_openCell_eq_complex (C := C)] at hxC
+  obtain hxD | hxC := hxC
+  · exact (E j).base_subset hxD
+  · obtain ⟨m, c, hxc⟩ := by simpa only [mem_iUnion] using hxC
+    have hc : (⟨m, c⟩ : Σ n, cell C n) ∈ I := ⟨x, hx, hxc⟩
+    exact hj _ (Finset.mem_image_of_mem i (hI.mem_toFinset.2 hc)) (hi ⟨m, c⟩ hxc)
 
 /-- **The skeletal filtration absorbs compact sets.** If `f` is continuous with values in the
 complex `C`, every compact subset of `E` lies in the preimage of some skeleton, since its image is
