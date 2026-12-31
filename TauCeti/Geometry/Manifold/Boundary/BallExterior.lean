@@ -332,9 +332,6 @@ def ballExteriorBoundaryDiffeomorph {k : WithTop ℕ∞} [IsManifold (𝓡 (n + 
       sphere (0 : E) 1 := by
   letI := hφ.ballExteriorChartedSpace (n := n) hr
   letI : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
-  letI : Nontrivial E := Module.nontrivial_of_finrank_eq_succ
-    (Fact.out : Module.finrank ℝ E = n + 1)
-  letI : Nonempty (sphere (0 : E) 1) := (NormedSpace.sphere_nonempty.mpr zero_le_one).coe_sort
   exact (hφ.isBicollar_sphereBicollar hr).sideBoundaryDiffeomorph
     (isLocalDiffeomorph_sphereBicollar hφd hk hr.ne')
     (preimage_sphereBicollar_ballExterior hφ.injective hr)
@@ -350,9 +347,6 @@ theorem coe_ballExteriorBoundaryDiffeomorph_symm_apply {k : WithTop ℕ∞}
     ((hφ.ballExteriorBoundaryDiffeomorph hφd hk hr).symm u : X) = φ (r • (u : E)) := by
   let := hφ.ballExteriorChartedSpace (n := n) hr
   let : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
-  let : Nontrivial E := Module.nontrivial_of_finrank_eq_succ
-    (Fact.out : Module.finrank ℝ E = n + 1)
-  let : Nonempty (sphere (0 : E) 1) := (NormedSpace.sphere_nonempty.mpr zero_le_one).coe_sort
   exact (hφ.isBicollar_sphereBicollar hr).coe_sideBoundaryDiffeomorph_symm_apply
     (isLocalDiffeomorph_sphereBicollar hφd hk hr.ne')
     (preimage_sphereBicollar_ballExterior hφ.injective hr)

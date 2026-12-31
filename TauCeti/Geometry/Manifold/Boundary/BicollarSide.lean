@@ -42,8 +42,8 @@ Between two collar charts the transition is a chart change of `N` times the iden
 normal coordinate, and between two interior charts it is a chart change of `M`. Between a collar
 chart and an interior chart it is the bicollar, or its inverse, read in charts: it is only defined
 at positive normal coordinate, where the truncation of the normal coordinate at `0` plays no role.
-The inverse radial parametrization also identifies the intrinsic boundary of the side with `N`
-by a `C^k` diffeomorphism.
+The inverse of `b` also identifies the intrinsic boundary of the side with `N` by a
+`C^k` diffeomorphism.
 
 ## Main definitions
 
@@ -52,7 +52,7 @@ by a `C^k` diffeomorphism.
   topological manifold with boundary, and it is a smooth one when the bicollar is a smooth local
   diffeomorphism.
 * `TauCeti.IsBicollar.sideBoundaryDiffeomorph`: the diffeomorphism from the boundary of a side
-  to `N`, with inverse the radial inclusion at time zero.
+  to `N`, with inverse `f`, regarded as the slice of `b` at normal coordinate zero.
 
 ## Main results
 
@@ -63,8 +63,8 @@ by a `C^k` diffeomorphism.
   diffeomorphism, the side is a smooth manifold with boundary.
 * `TauCeti.IsBicollar.contMDiff_subtypeVal_sideChartedSpace`: its inclusion into `M` is smooth.
 * `TauCeti.IsBicollar.contMDiff_codRestrict_zero`: its zero slice is smooth as a map into the side.
-* `TauCeti.IsBicollar.apply_sideBoundaryDiffeomorph`: the radial inclusion undoes the forward
-  boundary map.
+* `TauCeti.IsBicollar.apply_sideBoundaryDiffeomorph`: applying `f` to the forward boundary
+  point recovers the original boundary point.
 
 ## Implementation notes
 
@@ -459,7 +459,7 @@ private theorem contMDiffOn_collarChart_symm_trans_collarChart [IsManifold (𝓡
 /-- Transitions from a collar chart to an interior chart are smooth. -/
 private theorem contMDiffOn_collarChart_symm_trans_interiorChart [IsManifold (𝓡 (n + 1)) k M]
     [IsManifold (𝓡 n) k N] (hb : IsBicollar f b)
-    (hbd : IsLocalDiffeomorph ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k b)
+    (hbd : ContMDiff ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k b)
     (hC : b ⁻¹' C = univ ×ˢ Ici 0) (hCo : IsOpen (C \ range f)) (y : N) (x : C)
     (hx : (x : M) ∉ range f) :
     ContMDiffOn (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) k
@@ -482,7 +482,7 @@ private theorem contMDiffOn_collarChart_symm_trans_interiorChart [IsManifold (�
   have hzs' := (mem_interiorChart_source hCo x hx hzs).2
   rw [collarChart_symm_apply, coe_collarPiece] at hzs'
   exact (contMDiffAt_interiorEmbedding_chartAt (x : M)
-    (contMDiffAt_collarChart_symm_coe hbd.contMDiff y (mem_collarChart_target hb hC y hzt))
+    (contMDiffAt_collarChart_symm_coe hbd y (mem_collarChart_target hb hC y hzt))
     hzs').contMDiffWithinAt
 
 omit [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin n)) N] in
@@ -601,7 +601,7 @@ theorem isManifold_sideChartedSpace [IsManifold (𝓡 (n + 1)) k M] [IsManifold 
     unfold sideChart
     split_ifs
     · exact contMDiffOn_collarChart_symm_trans_collarChart hb hC _ _
-    · exact contMDiffOn_collarChart_symm_trans_interiorChart hb hbd hC hCo _ _ _
+    · exact contMDiffOn_collarChart_symm_trans_interiorChart hb hbd.contMDiff hC hCo _ _ _
     · exact contMDiffOn_interiorChart_symm_trans_collarChart hb hbd hC hCo _ _ _
     · exact contMDiffOn_interiorChart_symm_trans_interiorChart hCo _ _ _ _
   refine { compatible := ?_ }
@@ -646,8 +646,8 @@ theorem contMDiff_subtypeVal_sideChartedSpace [IsManifold (𝓡 (n + 1)) k M]
   exact key.comp_contMDiffWithinAt_of_eq ((𝓡∂ (n + 1)).contMDiffOn_symm _ (mem_range_self _))
     ((𝓡∂ (n + 1)).left_inv _)
 
-/-- If `N` is a `C^k` manifold, the zero slice of a bicollar is `C^k` as a map into a side with
-its side charts. -/
+/-- If `N` is a `C^k` manifold, then `f` is `C^k` as a map into a side with its side
+charts. -/
 theorem contMDiff_codRestrict_zero [IsManifold (𝓡 n) k N] (hb : IsBicollar f b)
     (hC : b ⁻¹' C = univ ×ˢ Ici 0) (hCo : IsOpen (C \ range f)) :
     letI := hb.sideChartedSpace (n := n) hC hCo
@@ -686,37 +686,53 @@ theorem contMDiff_codRestrict_zero [IsManifold (𝓡 n) k N] (hb : IsBicollar f 
   · exact (h ⟨y, rfl⟩).elim
 
 open Function in
-/-- The inverse bicollar on a boundary point is the radial witness at time zero. -/
-private theorem invFunOn_sideBoundary [Nonempty N] (hb : IsBicollar f b)
+/-- Choose the inverse bicollar at a boundary point, using a preimage under `f` to supply the
+otherwise irrelevant default value of `invFunOn`. -/
+private def boundaryInvFunOn (hb : IsBicollar f b)
+    (hC : b ⁻¹' C = univ ×ˢ Ici 0) (hCo : IsOpen (C \ range f)) :
+    letI := hb.sideChartedSpace (n := n) hC hCo
+    (𝓡∂ (n + 1)).boundary C → N × ℝ := by
+  let := hb.sideChartedSpace (n := n) hC hCo
+  intro x
+  have hx : ∃ y, f y = (x : M) := by
+    have hx' : (x : C) ∈ Subtype.val ⁻¹' range f := by
+      rw [← hb.boundary_sideChartedSpace (n := n) hC hCo]
+      exact x.property
+    exact hx'
+  let y := Classical.choose hx
+  letI : Nonempty (N × ℝ) := ⟨(y, 0)⟩
+  exact invFunOn b univ (x : M)
+
+open Function in
+/-- The chosen inverse bicollar on a boundary point is its preimage at normal coordinate zero. -/
+private theorem apply_boundaryInvFunOn (hb : IsBicollar f b)
     (hC : b ⁻¹' C = univ ×ˢ Ici 0) (hCo : IsOpen (C \ range f)) :
     letI := hb.sideChartedSpace (n := n) hC hCo
     ∀ (x : (𝓡∂ (n + 1)).boundary C) {y : N}, f y = (x : M) →
-      invFunOn b univ (x : M) = (y, 0) := by
+      boundaryInvFunOn hb hC hCo x = (y, 0) := by
   let := hb.sideChartedSpace (n := n) hC hCo
   intro x y hy
+  let : Nonempty (N × ℝ) := ⟨(y, 0)⟩
   have hx : (x : M) ∈ range b := ⟨(y, 0), (hb.apply_zero y).trans hy⟩
   apply hb.isOpenEmbedding.injective
+  rw [boundaryInvFunOn]
   rw [(surjOn_image b univ).rightInvOn_invFunOn (by simpa only [image_univ] using hx)]
   exact ((hb.apply_zero y).trans hy).symm
 
 open Function in
 /-- The inverse bicollar reads the first component of a boundary point smoothly. -/
-private theorem contMDiff_invFunOn_sideBoundary [Nonempty N]
+private theorem contMDiff_invFunOn_sideBoundary
     [IsManifold (𝓡 (n + 1)) k M] [IsManifold (𝓡 n) k N]
     (hb : IsBicollar f b) (hbd : IsLocalDiffeomorph ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k b)
     (hC : b ⁻¹' C = univ ×ˢ Ici 0) (hCo : IsOpen (C \ range f)) :
     letI := hb.sideChartedSpace (n := n) hC hCo
     ContMDiff (𝓡 n) (𝓡 n) k fun x : (𝓡∂ (n + 1)).boundary C =>
-      (invFunOn b univ (x : M)).1 := by
+      (boundaryInvFunOn hb hC hCo x).1 := by
   let := hb.sideChartedSpace (n := n) hC hCo
   have hval : ContMDiff (𝓡 n) (𝓡 (n + 1)) k
       ((Subtype.val : C → M) ∘ (Subtype.val : (𝓡∂ (n + 1)).boundary C → C)) :=
     (hb.contMDiff_subtypeVal_sideChartedSpace hbd.contMDiff hC hCo).comp
       TauCeti.contMDiff_subtypeVal_boundary
-  have hinvSmooth : ContMDiffOn (𝓡 (n + 1)) ((𝓡 n).prod 𝓘(ℝ)) k
-      (invFunOn b univ) (range b) := by
-    simpa only [image_univ] using IsLocalDiffeomorphOn.contMDiffOn_invFunOn
-      (hbd.isLocalDiffeomorphOn univ) isOpen_univ hb.isOpenEmbedding.injective.injOn
   intro x
   have hx : (x : M) ∈ range f := by
     have hx' : (x : C) ∈ Subtype.val ⁻¹' range f := by
@@ -724,16 +740,22 @@ private theorem contMDiff_invFunOn_sideBoundary [Nonempty N]
       exact x.property
     exact hx'
   obtain ⟨y, hy⟩ := hx
+  let : Nonempty (N × ℝ) := ⟨(y, 0)⟩
+  have hinvSmooth : ContMDiffOn (𝓡 (n + 1)) ((𝓡 n).prod 𝓘(ℝ)) k
+      (invFunOn b univ) (range b) := by
+    simpa only [image_univ] using IsLocalDiffeomorphOn.contMDiffOn_invFunOn
+      (hbd.isLocalDiffeomorphOn univ) isOpen_univ hb.isOpenEmbedding.injective.injOn
   have hxb : (x : M) ∈ range b := ⟨(y, 0), (hb.apply_zero y).trans hy⟩
-  exact contMDiffAt_fst.comp x
+  refine (contMDiffAt_fst.comp x
     ((hinvSmooth.contMDiffAt (hb.isOpenEmbedding.isOpen_range.mem_nhds hxb)).comp x
-      hval.contMDiffAt)
+      hval.contMDiffAt)).congr_of_eventuallyEq (Filter.Eventually.of_forall fun z => ?_)
+  simp only [boundaryInvFunOn, Function.comp_apply]
 
 open Function in
 /-- **The boundary of a side of a `C^k` bicollar is `C^k`-diffeomorphic to `N`.**
-The forward map reads the first component of the inverse radial parametrization; the inverse is
-the radial inclusion at time zero. -/
-def sideBoundaryDiffeomorph [Nonempty N]
+The forward map reads the first component of the inverse of `b`; the inverse is `f`, regarded
+as the slice of `b` at normal coordinate zero. -/
+def sideBoundaryDiffeomorph
     [IsManifold (𝓡 (n + 1)) k M] [IsManifold (𝓡 n) k N]
     (hb : IsBicollar f b) (hbd : IsLocalDiffeomorph ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k b)
     (hC : b ⁻¹' C = univ ×ˢ Ici 0) (hCo : IsOpen (C \ range f)) :
@@ -742,39 +764,38 @@ def sideBoundaryDiffeomorph [Nonempty N]
   let := hb.sideChartedSpace (n := n) hC hCo
   let hbnd : (𝓡∂ (n + 1)).boundary C = Subtype.val ⁻¹' range f :=
     hb.boundary_sideChartedSpace hC hCo
-  let radial : N → C := Set.codRestrict f C fun y => by
+  let zeroSlice : N → C := Set.codRestrict f C fun y => by
     have hy : (y, 0) ∈ b ⁻¹' C := by rw [hC]; exact ⟨mem_univ _, le_rfl⟩
     rwa [mem_preimage, hb.apply_zero] at hy
-  let radialBoundary (y : N) : (𝓡∂ (n + 1)).boundary C := ⟨radial y, by
+  let zeroSliceBoundary (y : N) : (𝓡∂ (n + 1)).boundary C := ⟨zeroSlice y, by
     rw [hbnd]
     exact ⟨y, rfl⟩⟩
   exact
-    { toFun := fun x => (invFunOn b univ (x : M)).1
-      invFun := radialBoundary
+    { toFun := fun x => (boundaryInvFunOn hb hC hCo x).1
+      invFun := zeroSliceBoundary
       left_inv := fun x => by
         have hx : (x : C) ∈ Subtype.val ⁻¹' range f := by
           rw [← hbnd]
           exact x.property
         obtain ⟨y, hy⟩ := hx
-        have hinv := invFunOn_sideBoundary hb hC hCo x hy
+        have hinv := apply_boundaryInvFunOn hb hC hCo x hy
         apply Subtype.ext
         apply Subtype.ext
-        -- Stripping the two subtypes leaves the radial value of the forward point.
-        change f (invFunOn b univ (x : M)).1 = (x : M)
+        -- Stripping the two subtypes leaves the value of `f` at the forward point.
+        change f (boundaryInvFunOn hb hC hCo x).1 = (x : M)
         rw [hinv]
         exact hy
       right_inv := fun y => by
-        -- The inverse radial construction has underlying point `f y`.
-        change (invFunOn b univ (f y)).1 = y
-        have hy := hb.isOpenEmbedding.injective.injOn.leftInvOn_invFunOn (mem_univ (y, 0))
-        rw [← hb.apply_zero y, hy]
+        -- The inverse zero-slice construction has underlying point `f y`.
+        change (boundaryInvFunOn hb hC hCo (zeroSliceBoundary y)).1 = y
+        rw [apply_boundaryInvFunOn hb hC hCo (zeroSliceBoundary y) (y := y) rfl]
       contMDiff_toFun := contMDiff_invFunOn_sideBoundary hb hbd hC hCo
       contMDiff_invFun := TauCeti.contMDiff_iff_comp_subtypeVal_boundary.2
         (hb.contMDiff_codRestrict_zero hC hCo) }
 
-/-- The inverse of the side-boundary diffeomorphism is the radial inclusion. -/
+/-- The inverse of the side-boundary diffeomorphism is `f`. -/
 @[simp]
-theorem coe_sideBoundaryDiffeomorph_symm_apply [Nonempty N]
+theorem coe_sideBoundaryDiffeomorph_symm_apply
     [IsManifold (𝓡 (n + 1)) k M] [IsManifold (𝓡 n) k N]
     (hb : IsBicollar f b) (hbd : IsLocalDiffeomorph ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k b)
     (hC : b ⁻¹' C = univ ×ˢ Ici 0) (hCo : IsOpen (C \ range f)) (y : N) :
@@ -784,8 +805,8 @@ theorem coe_sideBoundaryDiffeomorph_symm_apply [Nonempty N]
   -- Both subtype coercions of the zero-slice inverse reduce to its underlying point `f y`.
   rfl
 
-/-- The radial inclusion of the forward image of a boundary point is that point. -/
-theorem apply_sideBoundaryDiffeomorph [Nonempty N]
+/-- Applying `f` to the forward image of a boundary point gives that point. -/
+theorem apply_sideBoundaryDiffeomorph
     [IsManifold (𝓡 (n + 1)) k M] [IsManifold (𝓡 n) k N]
     (hb : IsBicollar f b) (hbd : IsLocalDiffeomorph ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k b)
     (hC : b ⁻¹' C = univ ×ˢ Ici 0) (hCo : IsOpen (C \ range f)) :
