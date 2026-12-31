@@ -143,6 +143,13 @@ def op (E : ReducedHomologyTheory.{u} C) : ReducedCohomologyTheory.{u} Cᵒᵖ w
     ((E.exact_pairQuotient n X A hA).exact 0).op.exact_toComposableArrows
   wedgeIsLimit n _ X := Cofan.IsColimit.op (E.wedgeIsColimit n X)
 
+/-- The suspension isomorphism of the opposite theory is the opposite of the inverse suspension
+isomorphism. -/
+lemma op_suspensionIso_hom_app (E : ReducedHomologyTheory.{u} C) (n : ℤ)
+    (X : PointedCWHomotopyCat.{u}) : (E.op.suspensionIso n).hom.app (Opposite.op X) =
+      ((E.suspensionIso n).inv.app X).op :=
+  Category.comp_id _
+
 end ReducedHomologyTheory
 
 namespace ReducedCohomologyTheory
@@ -159,6 +166,15 @@ def unop (E : ReducedCohomologyTheory.{u} Cᵒᵖ) : ReducedHomologyTheory.{u} C
     ((E.exact_pairQuotient n X A hA).exact 0).unop.exact_toComposableArrows
   wedgeIsColimit n _ X :=
     isColimitOfIsColimitCofanMkObj (opOp C) _ _ (Fan.IsLimit.op (E.wedgeIsLimit n X))
+
+/-- The inverse suspension isomorphism of the homology theory of `E` is the opposite of the
+suspension isomorphism of `E`. -/
+lemma unop_suspensionIso_inv_app (E : ReducedCohomologyTheory.{u} Cᵒᵖ) (n : ℤ)
+    (X : PointedCWHomotopyCat.{u}) : (E.unop.suspensionIso n).inv.app X =
+      ((E.suspensionIso n).hom.app (Opposite.op X)).unop := by
+  simp
+  -- The two sides differ in the spelling of the reduced suspension of `X` in the opposite category.
+  rfl
 
 private lemma unopOp_suspensionIso_comm (E : ReducedCohomologyTheory.{u} Cᵒᵖ) (n : ℤ) :
     CommSq (E.unop.op.suspensionIso n).hom (E.E n).unopOpIso.hom
