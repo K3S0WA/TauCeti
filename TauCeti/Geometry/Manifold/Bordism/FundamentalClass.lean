@@ -100,7 +100,7 @@ theorem fundamentalClass_def (K : Type w) [Ring K] [IsDedekindFiniteMonoid K] [S
     ext x
     calc
       (s.map g).toContinuousMap x = (s.map g).f x := congrFun (coe_toContinuousMap _) _
-      _ = g (s.f x) := rfl
+      _ = g (s.f x) := by exact congrFun (map_f g s) x
       _ = g (s.toContinuousMap x) := congrArg g (congrFun (coe_toContinuousMap s) x).symm
       _ = (g.comp s.toContinuousMap) x := (ContinuousMap.comp_apply _ _ _).symm
   -- Rewrite the reference-map equality through the singular homology functor.
@@ -229,6 +229,7 @@ private theorem exists_isFundamentalClass_boundary (B : Bordism s t) (K : Type w
 private theorem boundarySet_eq (B : Bordism s t) :
     (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ =
       (𝓡∂ (n + 1)).boundary B.W := by
+  -- Rewrite the interior as the complement of the boundary, then simplify both complements.
   rw [show range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W) =
     (range (Subtype.val : (𝓡∂ (n + 1)).boundary B.W → B.W))ᶜ by
       rw [Subtype.range_coe, Subtype.range_coe, ModelWithCorners.compl_boundary],
@@ -340,6 +341,7 @@ private theorem fundamentalClass_add_eq_zero (B : Bordism s t) (K : Type w) [Rin
   let _ := BordismCycle.liftedChartedSpace s
   let _ := BordismCycle.liftedChartedSpace t
   let _ := BordismCycle.liftedChartedSpace (s.sum t)
+  -- `μst` is definitionally the manifold class of the disjoint union.
   have hzeroF := B.map_boundary_fundamentalClassOfManifold_eq_zero K μst rfl
   let q : C(s.M ⊕ t.M, X) := ⟨Sum.elim s.toContinuousMap t.toContinuousMap,
     s.toContinuousMap.continuous.sumElim t.toContinuousMap.continuous⟩

@@ -236,6 +236,7 @@ theorem IsFundamentalClass.singularHomologyFunctor_map_sumElim_apply_eq_add
   -- Equal indices have an empty disjointness hypothesis; distinct inclusions are complementary.
   have hs : Pairwise (Disjoint on s) := by
     rintro (_ | _) (_ | _) h
+    -- The two ranges are disjoint in both orders; equal indices contradict the hypothesis.
     exacts [absurd rfl h, isCompl_range_inl_range_inr.disjoint.symm,
       isCompl_range_inl_range_inr.disjoint, absurd rfl h]
   have hU : ⋃ b, s b = univ := by
@@ -243,14 +244,6 @@ theorem IsFundamentalClass.singularHomologyFunctor_map_sumElim_apply_eq_add
   have hso (b : Bool) : IsOpen (s b) := by
     cases b
     exacts [IsOpenEmbedding.inr.isOpen_range, IsOpenEmbedding.inl.isOpen_range]
-  -- The restriction of `Sum.elim f g` to the first summand is `f`.
-  have htermM : (G.map (TopCat.ofHom (q.comp (ContinuousMap.subtypeVal (s true))))).hom
-      ((G.map (TopCat.ofHom eM.toContinuousMap)).hom μM) = (G.map (TopCat.ofHom f)).hom μM :=
-    singularHomologyFunctor_map_comp_homeomorph _ _ _ (fun _ ↦ rfl)
-  -- The restriction of `Sum.elim f g` to the second summand is `g`.
-  have htermN : (G.map (TopCat.ofHom (q.comp (ContinuousMap.subtypeVal (s false))))).hom
-      ((G.map (TopCat.ofHom eN.toContinuousMap)).hom μN) = (G.map (TopCat.ofHom g)).hom μN :=
-    singularHomologyFunctor_map_comp_homeomorph _ _ _ (fun _ ↦ rfl)
   -- Refold through `G`, so the general partition formula applies.
   change (G.map (TopCat.ofHom q)).hom μ =
     (G.map (TopCat.ofHom f)).hom μM + (G.map (TopCat.ofHom g)).hom μN
@@ -260,7 +253,8 @@ theorem IsFundamentalClass.singularHomologyFunctor_map_sumElim_apply_eq_add
       ((G.map (TopCat.ofHom eM.toContinuousMap)).hom μM) +
     (G.map (TopCat.ofHom (q.comp (ContinuousMap.subtypeVal (s false))))).hom
       ((G.map (TopCat.ofHom eN.toContinuousMap)).hom μN) = _
-  rw [htermM, htermN]
+  rw [singularHomologyFunctor_map_comp_homeomorph _ _ _ (fun _ ↦ rfl),
+    singularHomologyFunctor_map_comp_homeomorph _ _ _ (fun _ ↦ rfl)]
 
 end Sum
 
