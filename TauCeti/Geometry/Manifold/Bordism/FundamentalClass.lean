@@ -161,10 +161,6 @@ theorem fundamentalClass_eq_of_homeomorph (K : Type w) [Ring K] [IsDedekindFinit
     [BoundarylessManifold (𝓡 n) M] : BordismCycle.{w} n M where
   toSingularManifold := { M := M, f := id, hf := continuous_id }
 
-@[simp] theorem refl_f (M : Type w) [TopologicalSpace M] [T2Space M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (𝓡 n) ∞ M] [CompactSpace M]
-    [BoundarylessManifold (𝓡 n) M] : (refl (n := n) M).f = id := rfl
-
 /-- The fundamental class of the identity cycle is the manifold's fundamental class. -/
 @[simp] theorem fundamentalClass_refl (K : Type w) [Ring K] [IsDedekindFiniteMonoid K]
     [Subsingleton Kˣ] (M : Type w) [TopologicalSpace M] [T2Space M]
@@ -224,70 +220,118 @@ private theorem exists_isFundamentalClass_boundary (B : Bordism s t) (K : Type w
       exact hγ x)
   exact ⟨γ, hδ⟩
 
-private theorem fundamentalClass_add_eq_zero (B : Bordism s t) (K : Type w) [Ring K]
-    [IsDedekindFiniteMonoid K] [Subsingleton Kˣ] :
-    BordismCycle.fundamentalClass K s + BordismCycle.fundamentalClass K t = 0 := by
-  let P := TopPair.ofSubset (X := TopCat.of B.W)
-    (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ
-  let μst : ((TopCat.toSSet.obj (TopCat.of (s.M ⊕ t.M))).homology (ModuleCat.of K K) n :
-    ModuleCat.{w} K) := BordismCycle.fundamentalClassOfManifold K (s.sum t)
-  have hboundary : (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ =
+private theorem boundarySet_eq (B : Bordism s t) :
+    (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ =
       (𝓡∂ (n + 1)).boundary B.W := by
-    rw [show range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W) =
-      (range (Subtype.val : (𝓡∂ (n + 1)).boundary B.W → B.W))ᶜ by
-        rw [Subtype.range_coe, Subtype.range_coe, ModelWithCorners.compl_boundary],
-      compl_compl, Subtype.range_coe]
-  let e := B.boundaryDiffeomorph.toHomeomorph.trans (Homeomorph.setCongr hboundary).symm
+  rw [show range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W) =
+    (range (Subtype.val : (𝓡∂ (n + 1)).boundary B.W → B.W))ᶜ by
+      rw [Subtype.range_coe, Subtype.range_coe, ModelWithCorners.compl_boundary],
+    compl_compl, Subtype.range_coe]
+
+private abbrev boundaryHomeomorph (B : Bordism s t) :
+    s.M ⊕ t.M ≃ₜ ↥((range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ) :=
+  B.boundaryDiffeomorph.toHomeomorph.trans (Homeomorph.setCongr (boundarySet_eq B)).symm
+
+private theorem map_boundary_fundamentalClassOfManifold_eq_zero
+    (B : Bordism s t) (K : Type w) [Ring K] [IsDedekindFiniteMonoid K] [Subsingleton Kˣ]
+    (μst : ((TopCat.toSSet.obj (TopCat.of (s.M ⊕ t.M))).homology (ModuleCat.of K K) n :
+      ModuleCat.{w} K))
+    (hμst : μst = BordismCycle.fundamentalClassOfManifold K (s.sum t)) :
+    (SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom B.F)) (ModuleCat.of K K) n).hom
+      ((SSet.homologyMap (TopCat.toSSet.map (TopPair.ofSubset (X := TopCat.of B.W)
+    (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ).map) (ModuleCat.of K K) n).hom
+        ((SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom (boundaryHomeomorph B).toContinuousMap))
+          (ModuleCat.of K K) n).hom μst)) = 0 := by
   let _ : ChartedSpace (ULift.{w} (EuclideanSpace ℝ (Fin n)))
       ↥((range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ) :=
-    hboundary ▸ liftedBoundaryChartedSpace B
+    (boundarySet_eq B) ▸ liftedBoundaryChartedSpace B
   let _ : CompactSpace ↥((range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ) :=
-    hboundary ▸ inferInstanceAs (CompactSpace ((𝓡∂ (n + 1)).boundary B.W))
+    (boundarySet_eq B) ▸ inferInstanceAs (CompactSpace ((𝓡∂ (n + 1)).boundary B.W))
+  let _ : T2Space ↥((range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ) :=
+    (boundarySet_eq B) ▸ inferInstanceAs (T2Space ((𝓡∂ (n + 1)).boundary B.W))
   let _ := BordismCycle.liftedChartedSpace s
   let _ := BordismCycle.liftedChartedSpace t
   let _ := BordismCycle.liftedChartedSpace (s.sum t)
   obtain ⟨γ, hδ⟩ := B.exists_isFundamentalClass_boundary K
-  have hclass : (SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom e.toContinuousMap))
-      (ModuleCat.of K K) n).hom μst = P.singularHomologyδ (ModuleCat.of K K) (n + 1) n rfl γ := by
+  have hclass : (SSet.homologyMap (TopCat.toSSet.map
+      (TopCat.ofHom (boundaryHomeomorph B).toContinuousMap)) (ModuleCat.of K K) n).hom μst =
+        (TopPair.ofSubset (X := TopCat.of B.W)
+    (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ).singularHomologyδ (ModuleCat.of K K) (n + 1) n rfl γ := by
     rw [← singularHomologyFunctor_obj_map_hom_apply]
+    rw [hμst]
     exact ((BordismCycle.isFundamentalClass_fundamentalClass K (s.sum t)).map_homeomorph
-      e).eq_of_subsingleton_units (E := ULift.{w} (EuclideanSpace ℝ (Fin n))) (by simp) hδ
-  have hzero : (SSet.homologyMap (TopCat.toSSet.map P.map) (ModuleCat.of K K) n).hom
-      (P.singularHomologyδ (ModuleCat.of K K) (n + 1) n rfl γ) = 0 := by
+      (boundaryHomeomorph B)).eq_of_subsingleton_units
+        (E := ULift.{w} (EuclideanSpace ℝ (Fin n))) (by simp) hδ
+  have hzero : (SSet.homologyMap (TopCat.toSSet.map (TopPair.ofSubset (X := TopCat.of B.W)
+    (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ).map) (ModuleCat.of K K) n).hom
+      ((TopPair.ofSubset (X := TopCat.of B.W)
+    (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ).singularHomologyδ (ModuleCat.of K K) (n + 1) n rfl γ) = 0 := by
     have h := ConcreteCategory.congr_hom
-      (P.singularHomologyδ_comp (ModuleCat.of K K) (n + 1) n rfl) γ
+      ((TopPair.ofSubset (X := TopCat.of B.W)
+    (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ).singularHomologyδ_comp (ModuleCat.of K K) (n + 1) n rfl) γ
     exact (ModuleCat.comp_apply _ _ _).symm.trans h
   rw [← hclass] at hzero
-  have hzeroF := congrArg
+  exact (congrArg
     (fun z ↦ (SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom B.F))
-      (ModuleCat.of K K) n).hom z) hzero
+      (ModuleCat.of K K) n).hom z) hzero).trans (map_zero _)
+
+private theorem boundary_comp (B : Bordism s t) :
+    TopCat.ofHom (boundaryHomeomorph B).toContinuousMap ≫
+      (TopPair.ofSubset (X := TopCat.of B.W)
+        (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ).map ≫
+      TopCat.ofHom B.F = TopCat.ofHom
+        ⟨Sum.elim s.toContinuousMap t.toContinuousMap,
+          s.toContinuousMap.continuous.sumElim t.toContinuousMap.continuous⟩ := by
+  ext (x | x)
+  · simp only [boundaryHomeomorph, Homeomorph.trans_apply, Homeomorph.setCongr,
+      ConcreteCategory.comp_apply, TopPair.ofSubset_map, TopCat.hom_ofHom,
+      ContinuousMap.subtypeVal, ContinuousMap.coe_mk, Homeomorph.coe_toContinuousMap,
+      Diffeomorph.coe_toHomeomorph, BordismCycle.coe_toContinuousMap, Sum.elim_inl]
+    exact (congrArg B.F (congrArg Subtype.val
+      (Set.equivOfEq_symm_apply (boundarySet_eq B) (B.boundaryDiffeomorph (.inl x))))).trans
+      (B.F_inl x)
+  · simp only [boundaryHomeomorph, Homeomorph.trans_apply, Homeomorph.setCongr,
+      ConcreteCategory.comp_apply, TopPair.ofSubset_map, TopCat.hom_ofHom,
+      ContinuousMap.subtypeVal, ContinuousMap.coe_mk, Homeomorph.coe_toContinuousMap,
+      Diffeomorph.coe_toHomeomorph, BordismCycle.coe_toContinuousMap, Sum.elim_inr]
+    exact (congrArg B.F (congrArg Subtype.val
+      (Set.equivOfEq_symm_apply (boundarySet_eq B) (B.boundaryDiffeomorph (.inr x))))).trans
+      (B.F_inr x)
+
+private theorem fundamentalClass_add_eq_zero (B : Bordism s t) (K : Type w) [Ring K]
+    [IsDedekindFiniteMonoid K] [Subsingleton Kˣ] :
+    BordismCycle.fundamentalClass K s + BordismCycle.fundamentalClass K t = 0 := by
+  let μst : ((TopCat.toSSet.obj (TopCat.of (s.M ⊕ t.M))).homology (ModuleCat.of K K) n :
+    ModuleCat.{w} K) := BordismCycle.fundamentalClassOfManifold K (s.sum t)
+  let _ := BordismCycle.liftedChartedSpace s
+  let _ := BordismCycle.liftedChartedSpace t
+  let _ := BordismCycle.liftedChartedSpace (s.sum t)
+  have hzeroF := B.map_boundary_fundamentalClassOfManifold_eq_zero K μst rfl
   let q : C(s.M ⊕ t.M, X) := ⟨Sum.elim s.toContinuousMap t.toContinuousMap,
     s.toContinuousMap.continuous.sumElim t.toContinuousMap.continuous⟩
-  have hcomp : TopCat.ofHom e.toContinuousMap ≫ P.map ≫ TopCat.ofHom B.F = TopCat.ofHom q := by
-    ext (x | x)
-    · simp only [P, q, e, Homeomorph.trans_apply, Homeomorph.setCongr,
-        ConcreteCategory.comp_apply, TopPair.ofSubset_map, TopCat.hom_ofHom,
-        ContinuousMap.subtypeVal, ContinuousMap.coe_mk, Homeomorph.coe_toContinuousMap,
-        Diffeomorph.coe_toHomeomorph, BordismCycle.coe_toContinuousMap, Sum.elim_inl]
-      exact (congrArg B.F (congrArg Subtype.val
-        (Set.equivOfEq_symm_apply hboundary (B.boundaryDiffeomorph (.inl x))))).trans (B.F_inl x)
-    · simp only [P, q, e, Homeomorph.trans_apply, Homeomorph.setCongr,
-        ConcreteCategory.comp_apply, TopPair.ofSubset_map, TopCat.hom_ofHom,
-        ContinuousMap.subtypeVal, ContinuousMap.coe_mk, Homeomorph.coe_toContinuousMap,
-        Diffeomorph.coe_toHomeomorph, BordismCycle.coe_toContinuousMap, Sum.elim_inr]
-      exact (congrArg B.F (congrArg Subtype.val
-        (Set.equivOfEq_symm_apply hboundary (B.boundaryDiffeomorph (.inr x))))).trans (B.F_inr x)
+  have hcomp := B.boundary_comp
   have hadd := (BordismCycle.isFundamentalClass_fundamentalClass K (s.sum t)
     |>.singularHomologyFunctor_map_sumElim_apply_eq_add
       (E := ULift.{w} (EuclideanSpace ℝ (Fin n))) (by simp)
       (BordismCycle.isFundamentalClass_fundamentalClass K s)
       (BordismCycle.isFundamentalClass_fundamentalClass K t)
       s.toContinuousMap t.toContinuousMap)
-  rw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply, ← SSet.homologyMap_comp,
-    ← SSet.homologyMap_comp, ← TopCat.toSSet.map_comp, ← TopCat.toSSet.map_comp,
-    hcomp] at hzeroF
+  have htransport : (SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom q))
+      (ModuleCat.of K K) n).hom μst =
+      (SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom B.F)) (ModuleCat.of K K) n).hom
+        ((SSet.homologyMap (TopCat.toSSet.map (TopPair.ofSubset (X := TopCat.of B.W)
+    (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ).map) (ModuleCat.of K K) n).hom
+          ((SSet.homologyMap (TopCat.toSSet.map
+            (TopCat.ofHom (boundaryHomeomorph B).toContinuousMap)) (ModuleCat.of K K) n).hom
+            μst)) := by
+    have h := congrArg (fun φ ↦ (SSet.homologyMap (TopCat.toSSet.map φ)
+      (ModuleCat.of K K) n).hom μst) hcomp
+    rw [TopCat.toSSet.map_comp, TopCat.toSSet.map_comp,
+      SSet.homologyMap_comp, SSet.homologyMap_comp,
+      ModuleCat.comp_apply, ModuleCat.comp_apply] at h
+    exact h.symm
   rw [singularHomologyFunctor_obj_map_hom_apply] at hadd
-  exact hadd.symm.trans (hzeroF.trans (map_zero _))
+  exact hadd.symm.trans (htransport.trans hzeroF)
 
 /-- Bordant cycles have the same fundamental class in every coefficient ring whose only unit is
 `1`. -/
