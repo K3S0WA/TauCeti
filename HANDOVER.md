@@ -115,18 +115,18 @@ Search Tau Ceti's main, its open pull requests and claims (also on its second se
 
 | Branch `claude/…` | Head | Content | State |
 |---|---|---|---|
-| canonical-trace | 52b38ba66c | the canonical trace on bounded and on compact operators | complete, not opened |
+| canonical-trace | 52b38ba66c | the canonical trace on bounded and on compact operators | open, #76764 |
 | radon-trace-gns | a65f312b51 | the GNS space of the trace of a measure is L² | waits for radon-trace; changes in review-6 |
 | radon-trace-riesz | 9f6cae7398 | densely defined lower semicontinuous traces on C₀(X) are Radon measures | waits for radon-trace, trace-pedersen |
 | radon-trace | 1438401c08 | the trace on C₀(X) given by a measure | needs a rebase and the changes in review-6 |
 | trace-closed-domain | 4c48062ed2 | reduction of a trace to its closed domain | superseded: merged by another author on 31 December (#24132 on their second server); only the last theorem, on lower semicontinuity of the restriction, is new |
-| trace-gns-bounded | 54332c315c | the GNS space of a bounded trace | complete, not opened |
-| trace-gns-kernel | 7b472ca9f7 | a semifinite trace is faithful iff its GNS representation is injective | complete, not opened |
+| trace-gns-bounded | 3b817c209a | the GNS space of a bounded trace | open, #76765 |
+| trace-gns-kernel | 7b472ca9f7 | a semifinite trace is faithful iff its GNS representation is injective | waits for #76757, whose lemma `gnsNonUnitalStarAlgHom_eq_zero_iff` replaces one of this branch |
 | trace-hilbert-algebra | 0f877ad280 | Hilbert algebras, and the Hilbert algebra of a trace | open, #76757 |
 | trace-ideal-correspondence | 0fde7f6328 | traces as densely defined traces on closed ideals | waits for trace-ideal-extension; adapt to `IsTrace.closedDomain` of main |
 | trace-ideal-extension | 3fb0af3b99 | extension by infinity of a trace on a closed ideal | needs a rebase and the small changes in review-6 |
 | trace-pedersen | c0b2067b17 | traces on the Pedersen ideal | open, #76756 |
-| trace-regularization | eea2e6fda4 | the lower semicontinuous regularization of a trace | complete, not opened |
+| trace-regularization | eea2e6fda4 | the lower semicontinuous regularization of a trace | open, #76763 |
 
 ### Preduals and W*-algebras (claims #8538, #10547)
 
