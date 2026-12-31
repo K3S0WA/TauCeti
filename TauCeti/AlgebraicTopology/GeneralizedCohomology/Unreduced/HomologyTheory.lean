@@ -27,6 +27,11 @@ morphism `Eₙ(A) ⟶ Eₙ₊₁(X, A)` of `Cᵒᵖ`, a connecting map of degree
 `TauCeti.UnreducedHomologyTheory.opEquiv` is the resulting equivalence of categories
 `(UnreducedHomologyTheory C)ᵒᵖ ≌ UnreducedCohomologyTheory Cᵒᵖ`.
 
+In a balanced preadditive category, a CW pair `(X, A)` with a retraction `X ⟶ A` splits as
+`Eₙ(X) ≅ Eₙ(A) ⊞ Eₙ(X, A)` (`TauCeti.UnreducedHomologyTheory.isoBiprodOfRetraction`). For a pointed
+CW complex this is the split augmentation `Eₙ(X) ≅ Eₙ(*) ⊞ Eₙ(X, *)`
+(`TauCeti.UnreducedHomologyTheory.augmentationIso`).
+
 ## References
 
 * A. Hatcher, *Algebraic Topology*, §2.3, pp. 160–161 (the axioms for homology).
@@ -307,6 +312,222 @@ lemma opEquiv_counitIso_inv_app_hom (E : UnreducedCohomologyTheory.{u} Cᵒᵖ) 
     ((opEquiv C).counitIso.inv.app E).hom n =
       eqToHom (by rw [Functor.comp_obj, opEquiv_functor, opEquiv_inverse]; rfl) :=
   E.unopOpIso_inv_hom n
+
+end UnreducedHomologyTheory
+
+/-! ### Splittings of the homology of a pair -/
+
+namespace UnreducedHomologyTheory
+
+variable {C : Type*} [Category* C] [Preadditive C]
+  (E : UnreducedHomologyTheory.{u} C) (n : ℤ)
+
+/-- If `Eₙ(A) ⟶ Eₙ(X)` is a monomorphism, then `Eₙ₊₁(X) ⟶ Eₙ₊₁(X, A)` is an epimorphism. -/
+lemma epi_map_ambientπ_of_mono (X : CWPair.{u}) [Mono ((E.E n).map (CWPair.subspaceι.app X))] :
+    Epi ((E.E (n + 1)).map (CWPair.ambientπ.app X)) :=
+  ((E.exact_pair n X).exact 0).epi_f <|
+    zero_of_comp_mono ((E.E n).map (CWPair.subspaceι.app X))
+      ((E.exact_subspace n X).toIsComplex.zero 0)
+
+/-- The short complex `Eₙ(A) → Eₙ(X) → Eₙ(X, A)` of a CW pair `(X, A)`. -/
+abbrev pairShortComplex (X : CWPair.{u}) : ShortComplex C :=
+  .mk ((E.E n).map (CWPair.subspaceι.app X)) ((E.E n).map (CWPair.ambientπ.app X))
+    ((E.exact_ambient n X).toIsComplex.zero 0)
+
+section HomologyRetraction
+
+variable [Balanced C] {X : CWPair.{u}}
+  (ρ : (E.E n).obj (CWPair.ambient.obj X) ⟶ (E.E n).obj (CWPair.subspace.obj X))
+  (hρ : (E.E n).map (CWPair.subspaceι.app X) ≫ ρ = 𝟙 _)
+  [Epi ((E.E n).map (CWPair.ambientπ.app X))]
+
+/-- A retraction `ρ` of `Eₙ(A) ⟶ Eₙ(X)` splits the sequence `Eₙ(A) → Eₙ(X) → Eₙ(X, A)` of a CW
+pair `(X, A)` if its second map is an epimorphism. By `epi_map_ambientπ_of_mono`, this is so if
+`Eₙ₋₁(A) ⟶ Eₙ₋₁(X)` is a monomorphism. -/
+def pairSplittingOfRetraction : (E.pairShortComplex n X).Splitting :=
+  .ofExactOfRetraction _ ((E.exact_ambient n X).exact 0) ρ hρ ‹_›
+
+@[simp]
+lemma pairSplittingOfRetraction_r : (E.pairSplittingOfRetraction n ρ hρ).r = ρ := (rfl)
+
+variable [HasBinaryBiproduct ((E.E n).obj (CWPair.subspace.obj X)) ((E.E n).obj X)]
+
+/-- The decomposition `Eₙ(X) ≅ Eₙ(A) ⊞ Eₙ(X, A)` of the homology of a CW pair `(X, A)` given by a
+retraction `ρ` of `Eₙ(A) ⟶ Eₙ(X)`. The projections are `ρ` and the map induced by
+`(X, ∅) ⟶ (X, A)`. -/
+def isoBiprodOfHomologyRetraction :
+    (E.E n).obj (CWPair.ambient.obj X) ≅
+      (E.E n).obj (CWPair.subspace.obj X) ⊞ (E.E n).obj X :=
+  have : HasBinaryBiproduct (E.pairShortComplex n X).X₁ (E.pairShortComplex n X).X₃ :=
+    inferInstanceAs
+      (HasBinaryBiproduct ((E.E n).obj (CWPair.subspace.obj X)) ((E.E n).obj X))
+  (E.pairSplittingOfRetraction n ρ hρ).isoBinaryBiproduct
+
+@[reassoc (attr := simp)]
+lemma isoBiprodOfHomologyRetraction_hom_fst :
+    (E.isoBiprodOfHomologyRetraction n ρ hρ).hom ≫ biprod.fst = ρ := by
+  simp [isoBiprodOfHomologyRetraction]
+
+@[reassoc (attr := simp)]
+lemma isoBiprodOfHomologyRetraction_hom_snd :
+    (E.isoBiprodOfHomologyRetraction n ρ hρ).hom ≫ biprod.snd =
+      (E.E n).map (CWPair.ambientπ.app X) := by
+  simp [isoBiprodOfHomologyRetraction]
+
+/-- The inclusion of the first summand is induced by the inclusion of the subspace. -/
+@[reassoc (attr := simp)]
+lemma inl_isoBiprodOfHomologyRetraction_inv :
+    biprod.inl ≫ (E.isoBiprodOfHomologyRetraction n ρ hρ).inv =
+      (E.E n).map (CWPair.subspaceι.app X) := by
+  simp [isoBiprodOfHomologyRetraction]
+
+/-- The splitting is natural in maps of pairs that commute with the retractions. -/
+@[reassoc]
+theorem isoBiprodOfHomologyRetraction_hom_naturality {Y : CWPair.{u}}
+    [Epi ((E.E n).map (CWPair.ambientπ.app Y))]
+    [HasBinaryBiproduct ((E.E n).obj (CWPair.subspace.obj Y)) ((E.E n).obj Y)]
+    (ρ' : (E.E n).obj (CWPair.ambient.obj Y) ⟶ (E.E n).obj (CWPair.subspace.obj Y))
+    (hρ' : (E.E n).map (CWPair.subspaceι.app Y) ≫ ρ' = 𝟙 _) (f : X ⟶ Y)
+    (hf : (E.E n).map (CWPair.ambient.map f) ≫ ρ' = ρ ≫ (E.E n).map (CWPair.subspace.map f)) :
+    (E.E n).map (CWPair.ambient.map f) ≫ (E.isoBiprodOfHomologyRetraction n ρ' hρ').hom =
+      (E.isoBiprodOfHomologyRetraction n ρ hρ).hom ≫
+        biprod.map ((E.E n).map (CWPair.subspace.map f)) ((E.E n).map f) := by
+  refine biprod.hom_ext _ _ ?_ ?_
+  · simp only [Category.assoc, isoBiprodOfHomologyRetraction_hom_fst, biprod.map_fst,
+      isoBiprodOfHomologyRetraction_hom_fst_assoc, hf]
+  · simp only [Category.assoc, isoBiprodOfHomologyRetraction_hom_snd, biprod.map_snd,
+      isoBiprodOfHomologyRetraction_hom_snd_assoc, ← Functor.map_comp,
+      CWPair.ambientπ.naturality, Functor.id_map]
+
+end HomologyRetraction
+
+section Retraction
+
+variable {X : CWPair.{u}} (r : CWPair.ambient.obj X ⟶ CWPair.subspace.obj X)
+  (hr : CWPair.subspaceι.app X ≫ r = 𝟙 _)
+
+include hr in
+private lemma map_subspaceι_comp_map_retraction :
+    (E.E n).map (CWPair.subspaceι.app X) ≫ (E.E n).map r = 𝟙 _ := by
+  rw [← Functor.map_comp, hr, CategoryTheory.Functor.map_id]
+
+include hr in
+/-- If the inclusion `A → X` has a retraction, then `Eₙ(X) ⟶ Eₙ(X, A)` is an epimorphism. -/
+lemma epi_map_ambientπ_of_retraction : Epi ((E.E n).map (CWPair.ambientπ.app X)) := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by lia⟩
+  have : IsSplitMono ((E.E m).map (CWPair.subspaceι.app X)) :=
+    .mk' ⟨_, E.map_subspaceι_comp_map_retraction m r hr⟩
+  exact E.epi_map_ambientπ_of_mono m X
+
+variable [Balanced C] [HasBinaryBiproduct ((E.E n).obj (CWPair.subspace.obj X)) ((E.E n).obj X)]
+
+/-- The decomposition `Eₙ(X) ≅ Eₙ(A) ⊞ Eₙ(X, A)` of the homology of a CW pair `(X, A)` with a
+retraction `r : X ⟶ A` of the inclusion. The projections are induced by `r` and by
+`(X, ∅) ⟶ (X, A)`. -/
+def isoBiprodOfRetraction :
+    (E.E n).obj (CWPair.ambient.obj X) ≅
+      (E.E n).obj (CWPair.subspace.obj X) ⊞ (E.E n).obj X :=
+  have := E.epi_map_ambientπ_of_retraction n r hr
+  E.isoBiprodOfHomologyRetraction n ((E.E n).map r) (E.map_subspaceι_comp_map_retraction n r hr)
+
+@[reassoc (attr := simp)]
+lemma isoBiprodOfRetraction_hom_fst :
+    (E.isoBiprodOfRetraction n r hr).hom ≫ biprod.fst = (E.E n).map r :=
+  have := E.epi_map_ambientπ_of_retraction n r hr
+  E.isoBiprodOfHomologyRetraction_hom_fst n _ _
+
+@[reassoc (attr := simp)]
+lemma isoBiprodOfRetraction_hom_snd :
+    (E.isoBiprodOfRetraction n r hr).hom ≫ biprod.snd = (E.E n).map (CWPair.ambientπ.app X) :=
+  have := E.epi_map_ambientπ_of_retraction n r hr
+  E.isoBiprodOfHomologyRetraction_hom_snd n _ _
+
+/-- The inclusion of the first summand is induced by the inclusion of the subspace. -/
+@[reassoc (attr := simp)]
+lemma inl_isoBiprodOfRetraction_inv :
+    biprod.inl ≫ (E.isoBiprodOfRetraction n r hr).inv = (E.E n).map (CWPair.subspaceι.app X) :=
+  have := E.epi_map_ambientπ_of_retraction n r hr
+  E.inl_isoBiprodOfHomologyRetraction_inv n _ _
+
+/-- The splitting is natural in maps of pairs that commute with the retractions. -/
+@[reassoc]
+theorem isoBiprodOfRetraction_hom_naturality {Y : CWPair.{u}}
+    [HasBinaryBiproduct ((E.E n).obj (CWPair.subspace.obj Y)) ((E.E n).obj Y)]
+    (r' : CWPair.ambient.obj Y ⟶ CWPair.subspace.obj Y)
+    (hr' : CWPair.subspaceι.app Y ≫ r' = 𝟙 _) (f : X ⟶ Y)
+    (hf : CWPair.ambient.map f ≫ r' = r ≫ CWPair.subspace.map f) :
+    (E.E n).map (CWPair.ambient.map f) ≫ (E.isoBiprodOfRetraction n r' hr').hom =
+      (E.isoBiprodOfRetraction n r hr).hom ≫
+        biprod.map ((E.E n).map (CWPair.subspace.map f)) ((E.E n).map f) :=
+  have := E.epi_map_ambientπ_of_retraction n r hr
+  have := E.epi_map_ambientπ_of_retraction n r' hr'
+  E.isoBiprodOfHomologyRetraction_hom_naturality n _ _ _ _ f <| by
+    simp only [← Functor.map_comp, hf]
+
+end Retraction
+
+/-! ### The split augmentation -/
+
+section Augmentation
+
+variable [Balanced C]
+
+/-- The biproduct in the splitting of the pair `(X, *)` exists, since its subspace is `point`. -/
+private instance hasBinaryBiproduct_subspace_pointed
+    (X : BasedTopologicalSpace.isPointedCW.{u}.FullSubcategory)
+    [h : HasBinaryBiproduct ((E.E n).obj CWPair.point) ((E.E n).obj (CWPair.pointed.obj X))] :
+    HasBinaryBiproduct ((E.E n).obj (CWPair.subspace.obj (CWPair.pointed.obj X)))
+      ((E.E n).obj (CWPair.pointed.obj X)) := h
+
+/-- **The split augmentation** `Eₙ(X) ≅ Eₙ(*) ⊞ Eₙ(X, *)` of a pointed CW complex `X`: the
+splitting of the pair `(X, *)` given by the retraction `X ⟶ *`. The projections are induced by
+`X ⟶ *` and `(X, ∅) ⟶ (X, *)`. The subspace of `(X, *)` is `CWPair.point` by definition. -/
+def augmentationIso (X : BasedTopologicalSpace.isPointedCW.{u}.FullSubcategory)
+    [HasBinaryBiproduct ((E.E n).obj CWPair.point) ((E.E n).obj (CWPair.pointed.obj X))] :
+    (E.E n).obj (CWPair.ambient.obj (CWPair.pointed.obj X)) ≅
+      (E.E n).obj CWPair.point ⊞ (E.E n).obj (CWPair.pointed.obj X) :=
+  E.isoBiprodOfRetraction n (X := CWPair.pointed.obj X) (CWPair.ambientToPoint _)
+    (by rw [CWPair.subspaceι_app_pointed]; exact CWPair.basepointι_comp_ambientToPoint X)
+
+@[reassoc (attr := simp)]
+lemma augmentationIso_hom_fst (X : BasedTopologicalSpace.isPointedCW.{u}.FullSubcategory)
+    [HasBinaryBiproduct ((E.E n).obj CWPair.point) ((E.E n).obj (CWPair.pointed.obj X))] :
+    (E.augmentationIso n X).hom ≫ biprod.fst =
+      (E.E n).map (CWPair.ambientToPoint (CWPair.pointed.obj X)) :=
+  E.isoBiprodOfRetraction_hom_fst n (X := CWPair.pointed.obj X) _ _
+
+@[reassoc (attr := simp)]
+lemma augmentationIso_hom_snd (X : BasedTopologicalSpace.isPointedCW.{u}.FullSubcategory)
+    [HasBinaryBiproduct ((E.E n).obj CWPair.point) ((E.E n).obj (CWPair.pointed.obj X))] :
+    (E.augmentationIso n X).hom ≫ biprod.snd =
+      (E.E n).map (CWPair.ambientπ.app (CWPair.pointed.obj X)) :=
+  E.isoBiprodOfRetraction_hom_snd n (X := CWPair.pointed.obj X) _ _
+
+/-- The inclusion of the first summand is induced by the inclusion of the basepoint. -/
+@[reassoc (attr := simp)]
+lemma inl_augmentationIso_inv (X : BasedTopologicalSpace.isPointedCW.{u}.FullSubcategory)
+    [HasBinaryBiproduct ((E.E n).obj CWPair.point) ((E.E n).obj (CWPair.pointed.obj X))] :
+    biprod.inl ≫ (E.augmentationIso n X).inv = (E.E n).map (CWPair.basepointι X) := by
+  rw [← CWPair.subspaceι_app_pointed]
+  exact E.inl_isoBiprodOfRetraction_inv n (X := CWPair.pointed.obj X) _ _
+
+/-- The splitting is natural in based maps. -/
+@[reassoc]
+theorem augmentationIso_hom_naturality
+    {X Y : BasedTopologicalSpace.isPointedCW.{u}.FullSubcategory}
+    [HasBinaryBiproduct ((E.E n).obj CWPair.point) ((E.E n).obj (CWPair.pointed.obj X))]
+    [HasBinaryBiproduct ((E.E n).obj CWPair.point) ((E.E n).obj (CWPair.pointed.obj Y))]
+    (f : X ⟶ Y) :
+    (E.E n).map (CWPair.ambient.map (CWPair.pointed.map f)) ≫ (E.augmentationIso n Y).hom =
+      (E.augmentationIso n X).hom ≫ biprod.map (𝟙 _) ((E.E n).map (CWPair.pointed.map f)) := by
+  refine biprod.hom_ext _ _ ?_ ?_
+  · simp only [Category.assoc, augmentationIso_hom_fst, biprod.map_fst, Category.comp_id,
+      ← Functor.map_comp, CWPair.ambient_map_comp_ambientToPoint]
+  · simp only [Category.assoc, augmentationIso_hom_snd, biprod.map_snd,
+      augmentationIso_hom_snd_assoc, ← Functor.map_comp, CWPair.ambientπ.naturality,
+      Functor.id_map]
+
+end Augmentation
 
 end UnreducedHomologyTheory
 
