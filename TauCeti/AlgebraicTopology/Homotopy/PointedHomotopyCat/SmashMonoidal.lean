@@ -7,6 +7,7 @@ module
 
 public import TauCeti.AlgebraicTopology.Homotopy.PointedHomotopyCat.Smash
 public import TauCeti.AlgebraicTopology.Homotopy.PointedHomotopyCat.Sphere
+public import TauCeti.Topology.Category.BasedTopologicalSpace.SmashSuspension
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
 /-!
@@ -23,6 +24,12 @@ theory is the group of coefficients, and `e` is its point other than the basepoi
 
 The reduced diagonal `X → X ∧ X` (`TauCeti.PointedCWHomotopyCat.diagonal`) is natural,
 cocommutative and coassociative. Pulling external products back along it gives internal products.
+
+The suspension coordinate moves out of either factor, by natural isomorphisms `ΣX ∧ Y ≅ Σ(X ∧ Y)`
+(`TauCeti.PointedCWHomotopyCat.suspTensorIso`) and `X ∧ ΣY ≅ Σ(X ∧ Y)`
+(`TauCeti.PointedCWHomotopyCat.tensorSuspIso`). Moving both coordinates out of `ΣX ∧ ΣY` in the
+two possible orders gives maps to `ΣΣ(X ∧ Y)` which differ by the exchange of the two coordinates
+(`TauCeti.PointedCWHomotopyCat.suspTensorIso_hom_comp_map_tensorSuspIso_hom`).
 
 ## References
 
@@ -431,6 +438,74 @@ lemma diagonal_whiskerRight_associator (X : PointedCWHomotopyCat.{u}) :
   ((Represents.diagonal X).comp (((Represents.diagonal X).whiskerRight X).comp
     (.associator X X X))).eq ((Represents.diagonal X).comp ((Represents.diagonal X).whiskerLeft X))
       smash.assoc_comp_map_diagonal_comp_diagonal
+
+/-! ### Suspension coordinates -/
+
+private lemma Represents.susp {f' : X.obj.as ⟶ Y.obj.as} {f : X ⟶ Y}
+    (h : Represents f' f) : Represents (X := reducedSuspension.obj X) (Y := reducedSuspension.obj Y)
+      (BasedTopologicalSpace.reducedSuspension.map f') (reducedSuspension.map f) :=
+  congrArg PointedCWHomotopyCat.reducedSuspension.map h
+
+/-- The isomorphism `ΣX ∧ Y ≅ Σ(X ∧ Y)`, `[x, t] ∧ y ↦ [x ∧ y, t]`, which moves a suspension
+coordinate out of the first factor. -/
+def suspTensorIso (X Y : PointedCWHomotopyCat.{u}) :
+    reducedSuspension.obj X ⊗ Y ≅ reducedSuspension.obj (X ⊗ Y) :=
+  isoMk (smash.suspLeft X.obj.as Y.obj.as) (smash.suspLeftInv X.obj.as Y.obj.as)
+    smash.suspLeftInv_comp_suspLeft smash.suspLeft_comp_suspLeftInv
+
+/-- The isomorphism `X ∧ ΣY ≅ Σ(X ∧ Y)`, `x ∧ [y, t] ↦ [x ∧ y, t]`, which moves a suspension
+coordinate out of the second factor: it is `TauCeti.PointedCWHomotopyCat.suspTensorIso` conjugated
+by the braiding. -/
+@[expose] def tensorSuspIso (X Y : PointedCWHomotopyCat.{u}) :
+    X ⊗ reducedSuspension.obj Y ≅ reducedSuspension.obj (X ⊗ Y) :=
+  β_ X (reducedSuspension.obj Y) ≪≫ suspTensorIso Y X ≪≫ reducedSuspension.mapIso (β_ Y X)
+
+/-- The exchange `[[x, s], t] ↦ [[x, t], s]` of the coordinates of a double suspension. -/
+def suspensionSwap (X : PointedCWHomotopyCat.{u}) :
+    reducedSuspension.obj (reducedSuspension.obj X) ⟶
+      reducedSuspension.obj (reducedSuspension.obj X) :=
+  homMk (hX := isPointedCW_reducedSuspension (isPointedCW_reducedSuspension X.property))
+    (hY := isPointedCW_reducedSuspension (isPointedCW_reducedSuspension X.property))
+    (BasedTopologicalSpace.suspensionSwap X.obj.as)
+
+private lemma Represents.suspTensorIso (X Y : PointedCWHomotopyCat.{u}) :
+    Represents (X := reducedSuspension.obj X ⊗ Y) (Y := reducedSuspension.obj (X ⊗ Y))
+      (smash.suspLeft X.obj.as Y.obj.as) (suspTensorIso X Y).hom :=
+  rfl
+
+private lemma Represents.tensorSuspIso (X Y : PointedCWHomotopyCat.{u}) :
+    Represents (X := X ⊗ reducedSuspension.obj Y) (Y := reducedSuspension.obj (X ⊗ Y))
+      (smash.suspRight X.obj.as Y.obj.as) (tensorSuspIso X Y).hom :=
+  (Represents.swap X (reducedSuspension.obj Y)).comp
+    ((Represents.suspTensorIso Y X).comp (Represents.swap Y X).susp)
+
+private lemma Represents.suspensionSwap (X : PointedCWHomotopyCat.{u}) :
+    Represents (X := reducedSuspension.obj (reducedSuspension.obj X))
+      (Y := reducedSuspension.obj (reducedSuspension.obj X))
+      (BasedTopologicalSpace.suspensionSwap X.obj.as) (suspensionSwap X) :=
+  rfl
+
+/-- The isomorphism `ΣX ∧ Y ≅ Σ(X ∧ Y)` is natural. -/
+@[reassoc]
+lemma suspTensorIso_hom_naturality (f : X ⟶ X') (g : Y ⟶ Y') :
+    (reducedSuspension.map f ⊗ₘ g) ≫ (suspTensorIso X' Y').hom =
+      (suspTensorIso X Y).hom ≫ reducedSuspension.map (f ⊗ₘ g) := by
+  obtain ⟨f', hf⟩ := exists_represents f
+  obtain ⟨g', hg⟩ := exists_represents g
+  exact ((hf.susp.tensorHom hg).comp (.suspTensorIso X' Y')).eq
+    ((Represents.suspTensorIso X Y).comp (hf.tensorHom hg).susp)
+    (smash.suspLeft_comp_map f' g')
+
+/-- Moving the two coordinates out of `ΣX ∧ ΣY` in the two possible orders gives maps to
+`ΣΣ(X ∧ Y)` which differ by the exchange of the coordinates. -/
+lemma suspTensorIso_hom_comp_map_tensorSuspIso_hom (X Y : PointedCWHomotopyCat.{u}) :
+    (suspTensorIso X (reducedSuspension.obj Y)).hom ≫
+        reducedSuspension.map (tensorSuspIso X Y).hom =
+      (tensorSuspIso (reducedSuspension.obj X) Y).hom ≫
+        reducedSuspension.map (suspTensorIso X Y).hom ≫ suspensionSwap (X ⊗ Y) :=
+  ((Represents.suspTensorIso X _).comp (Represents.tensorSuspIso X Y).susp).eq
+    ((Represents.tensorSuspIso _ Y).comp ((Represents.suspTensorIso X Y).susp.comp
+      (.suspensionSwap (X ⊗ Y)))) smash.map_suspRight_comp_suspLeft
 
 end PointedCWHomotopyCat
 
