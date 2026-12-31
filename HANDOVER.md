@@ -17,7 +17,7 @@ This page is about the branches `claude/…` only. The branches `backup/…`, `p
 
 ## Before starting something new
 
-Search Tau Ceti's main, its open pull requests and claims (also on its second server git.taucetiproject.org, which GitHub's search does not show), Mathlib, and `formal-math-library/quantum-topology`. What the last one proves is not proved again here. Branches marked ON HOLD overlap with it.
+Search Tau Ceti's main, its open pull requests and claims (also on its second server git.taucetiproject.org, which GitHub's search does not show), Mathlib, `google-deepmind/formal-papers` (PaperLib), and `formal-math-library/quantum-topology`. https://gigalean.org searches all of these at once; use single words, first the search by file name, then the search by type (`/api/v1/typesearch`), which matches declarations. What the last one proves is not proved again here. Branches marked ON HOLD overlap with it.
 
 `j-loreaux/LeanOA` (no license, so no code may be taken) proves the uniqueness of the predual of a W*-algebra, separate weak-* continuity of the multiplication, suprema of bounded directed sets, and that a weak-* closed subspace has a predual. Pull requests on these must credit it; whether to propose `predual-mul` and `predual-unique` beside it is not decided.
 
@@ -28,7 +28,7 @@ Search Tau Ceti's main, its open pull requests and claims (also on its second se
 - **Bordism.** Unoriented bordism is proved to be a homology theory on CW pairs. Next: the same for manifolds with a stable tangential structure, then the Pontryagin–Thom map, for which `thom-collapse` gives the collapse. See `notes/bordism-theory.md`, `notes/relbordism.md`.
 - **Cohomology theories.** The equivalence of reduced and unreduced theories is proved. Products: the structure of a multiplicative theory, the ring E*(X) and the cup product are on the branches of the section Products; whether `smash-monoidal`, on which most of them rest, is proposed beside `quantum-topology` is not decided. Next: values on spheres, Brown representability for the cohomology theories themselves (`brown-…`, waiting on #67561 by another author).
 - **Characteristic classes.** Next: 2·c_odd(E ⊗ ℂ) = 0, hence the Whitney formula up to 2-torsion; it is short once #73883 (another author) is merged. See `notes/pontryagin.md`.
-- **W*-algebras.** Sakai's theorem is proved. Next: normal equals completely additive. See `notes/sakai.md`, `notes/traceduality.md`.
+- **W*-algebras.** Sakai's theorem is proved. For von Neumann algebras on a Hilbert space PaperLib has the predual, (M_*)* = M, and that normal equals completely additive (`PaperLib/Analysis/VonNeumannAlgebra/Predual*.lean`): `von-neumann-predual` must name it, and the last one need not be proved from scratch. See `notes/sakai.md`, `notes/traceduality.md`.
 - **Thom spaces.** Next: independence of the collapse from the tube, the duality map. See `notes/thom.md`.
 - **Traces.** Radon measures give traces on C₀(X), and conversely (`radon-trace-riesz`). Next: the closed domain of the trace on B(H) is K(H). See `notes/lsc-traces.md`.
 
