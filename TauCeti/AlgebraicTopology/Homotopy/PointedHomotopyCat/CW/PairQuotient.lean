@@ -70,6 +70,16 @@ lemma quotient_obj_obj (X : CWPair.{u}) :
 lemma quotient_map_hom {X Y : CWPair.{u}} (f : X ⟶ Y) :
     (quotient.map f).hom = TopPair.pointedQuotient.map f.hom := rfl
 
+/-- A map of CW pairs which induces a homeomorphism of the quotients induces an isomorphism of
+pointed CW complexes. -/
+lemma isIso_quotient_map_of_isHomeomorph {X Y : CWPair.{u}} (f : X ⟶ Y)
+    (h : IsHomeomorph (TopPair.ordinaryPairQuotientMap f.hom)) : IsIso (quotient.map f) := by
+  let e := BasedTopologicalSpace.isoOfHomeo (X := (quotient.obj X).obj) (Y := (quotient.obj Y).obj)
+    h.homeomorph (TopPair.ordinaryPairQuotientMap_basepoint f.hom)
+  have he : (ObjectProperty.isoMk _ e).hom = quotient.map f :=
+    ObjectProperty.hom_ext _ (BasedTopologicalSpace.isoOfHomeo_hom _ _)
+  exact he ▸ (ObjectProperty.isoMk _ e).isIso_hom
+
 /-- **The pointed quotient of a CW pair is left adjoint to `X ↦ (X, *)`.** -/
 def quotientAdjunction : quotient.{u} ⊣ pointed :=
   TopPair.pointedQuotientAdjunction.restrictFullyFaithful (ObjectProperty.fullyFaithfulι _)
