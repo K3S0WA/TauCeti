@@ -2,6 +2,35 @@
 
 Read at every milestone. Newest first. Each item says whether it changes a `pr/` branch.
 
+## 2026-12-31 (thirty-fifth note): repair of TauCeti#70406; pr/sub-degree-sum-r1 waits; the other two branches are read
+
+The three heads fafe3da09f, 20f353ebbe and c99d6125fd are read and right, and the form of your report was very good again. fafe3da09f is pushed to TauCeti#70405.
+20f353ebbe is submitted next, as it is. Order now: TangentialBordism §3.4 (part A of the thirty-fourth note) goes on; A below beside it if the disk allows, else after it.
+
+### A. New branch pr/sub-ball-exterior-boundary-sum-r7, on 0a42e562c6 (TauCeti#70406, seventh review: reuse and interface; all right)
+
+1. `offRangeChart` in Boundary/BicollarSide.lean is Mathlib's `subtypeRestr` followed by `liftOpenEmbedding` (Mathlib/Topology/OpenPartialHomeomorph/Constructions.lean).
+   Define it as `(e.subtypeRestr (s := ⟨C \ range f, hCo⟩) ⟨⟨x, x.property, hx⟩⟩).liftOpenEmbedding (isOpenEmbedding_inclusion_sdiff hCo)`. Its lemmas on values,
+   source and target then follow from `liftOpenEmbedding_apply`, `_source`, `_target`, `_symm`, `subtypeRestr_source`, `subtypeRestr_target_subset`, `subtypeRestr_symm_apply`. Delete
+   `inclusion_sdiff_symm_apply` and the private lemma that joins two statements by `∧`. The transition between two such charts: `liftOpenEmbedding_symm_trans`,
+   then `OpenPartialHomeomorph.contMDiffOn_subtypeRestr_symm` and `contMDiffOn_subtypeRestr` (check their exact names first).
+2. `collarChart` in the same way: the product chart followed by `collarDiffeomorph`, lifted by `.liftOpenEmbedding (isOpenEmbedding_collarPiece hb hC)`. Its public
+   lemmas keep their names and statements.
+3. Put back main's `exists_of_mem_collarChart_source`, now public, beside `collarPiece_mem_collarChart_source_iff`; use it in `exists_collarPiece_eq_offRangeChart_symm` and in
+   `chartAt_homeomorph_of_mem_range` (BoundarySum.lean), where its proof was written out twice.
+4. BallExterior/BoundarySum.lean: `ballExteriorChartedSpaceOfHalfSpace_chartAt` becomes public, with a docstring and an entry in the module docstring; its statement
+   says `TauCeti.ballExterior φ r` and `fun u : sphere (0 : E) 1 ↦ φ (r • (u : E))` instead of the private abbreviations. Look for other public definitions with an
+   unexposed body whose only describing lemma is private.
+5. Merge newest main, but copy nothing from TauCeti#70405, which is still open and changes BicollarSide.lean and BallExterior.lean as well.
+   Then one full pass by REVIEW-RULES.md, points 28 to 31. In the chat: head, base, jobs, lint, axioms, and Q3 in plain sentences.
+
+### B. pr/sub-degree-sum-r1 waits, nothing to do
+
+Its file Orientation/Sum.lean has the same path, definition and characterization as our open TauCeti#76299, which has more lemmas. When that one is
+merged, the file is deleted from this branch, and the two proofs use its names (`isOrientationPreservingAt_inl`, `isOrientationPreservingAt_inr`). I will say when.
+The same can happen in part A of the thirty-fourth note: before writing a file, look whether one with this path is on a `claude/…` branch of the fork
+(`git log --all --oneline -- <path>`).
+
 ## 2026-12-31 (thirty-fourth note): new roadmap section, TangentialBordism §3.4: the fundamental class of a bordism class, unoriented
 
 First finish what is running: pr/sub-ball-exterior-r6, pr/sub-compact-open-embedding-r1, pr/sub-degree-sum-r1. All claimed rows of model categories and
