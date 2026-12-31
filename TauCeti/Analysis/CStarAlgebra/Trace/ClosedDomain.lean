@@ -7,6 +7,7 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Ideal
 public import TauCeti.Analysis.CStarAlgebra.Trace.Domain
+public import TauCeti.Analysis.CStarAlgebra.Trace.Ideal
 import TauCeti.Analysis.CStarAlgebra.Hereditary.Ideal
 import TauCeti.Analysis.CStarAlgebra.Trace.Density
 
@@ -26,14 +27,17 @@ the C⋆-algebra `I_τ`:
 * `τ` is lower semicontinuous iff its restriction to `I_τ` is
   (`TauCeti.IsTrace.lowerSemicontinuousOn_comp_closedDomain_iff`).
 
-So questions about a lower semicontinuous trace reduce to a densely defined one. The trace `τ`
-itself is densely defined iff `I_τ = B` (`TauCeti.IsTrace.closedDomain_eq_top_iff`).
+So questions about a lower semicontinuous trace reduce to a densely defined one. On the positive
+cone, `τ` is the extension by infinity of its restriction to `I_τ`
+(`TauCeti.IsTrace.eqOn_extend_closedDomain`), and `I_τ` is the only closed two-sided ideal for which
+`τ` is the extension by infinity of a densely defined trace
+(`TauCeti.IsTrace.eq_closedDomain_of_eqOn_extend`). The trace `τ` itself is densely defined iff
+`I_τ = B` (`TauCeti.IsTrace.closedDomain_eq_top_iff`).
 
 The first item is immediate, since a positive `x` with `τ(x) < ∞` lies in `𝔪_τ`. For the second,
 `𝔪_τ` is dense in `I_τ` and contained in `𝔫_τ`, and a trace is densely defined as soon as its
-square-integrable elements are dense. For the third, `τ` is constant equal to `∞` on the positive
-elements of the open set `B ∖ I_τ`, so near a point of this set there is nothing to prove, and near
-a point of `I_τ` only the values on `I_τ` matter.
+square-integrable elements are dense. The third holds for every extension by infinity
+(`TauCeti.lowerSemicontinuousOn_extend_coe_top_iff`).
 
 ## Main definitions
 
@@ -48,7 +52,6 @@ a point of `I_τ` only the values on `I_τ` matter.
 public section
 
 open scoped ENNReal
-open Filter Topology
 
 namespace TauCeti.IsTrace
 
@@ -109,6 +112,14 @@ theorem closedDomain_eq_top_iff (hτ : IsTrace τ) : hτ.closedDomain = ⊤ ↔ 
   rw [hτ.isDenselyDefined_iff_dense_domain, dense_iff_closure_eq, ← coe_closedDomain,
     ← SetLike.coe_set_eq, TwoSidedIdeal.coe_top]
 
+/-- A trace is, on the positive cone, the extension by infinity of its restriction to its closed
+domain. -/
+theorem eqOn_extend_closedDomain (hτ : IsTrace τ) :
+    Set.EqOn (Function.extend ((↑) : hτ.closedDomain → B) (τ ∘ hτ.closedDomain.starAlgHom) ⊤) τ
+      {x | 0 ≤ x} := by
+  rw [TwoSidedIdeal.coe_starAlgHom]
+  exact eqOn_extend_coe_top fun x ↦ hτ.map_eq_top_of_notMem_closedDomain
+
 /-- The restriction of a trace to its closed domain is densely defined. It is a trace by
 `TauCeti.IsTrace.comp`. -/
 theorem isDenselyDefined_comp_closedDomain (hτ : IsTrace τ) :
@@ -125,19 +136,30 @@ semicontinuous on the positive cone there. -/
 theorem lowerSemicontinuousOn_comp_closedDomain_iff (hτ : IsTrace τ) :
     LowerSemicontinuousOn (τ ∘ hτ.closedDomain.starAlgHom) {x | 0 ≤ x} ↔
       LowerSemicontinuousOn τ {x | 0 ≤ x} := by
-  simp only [TwoSidedIdeal.coe_starAlgHom]
-  refine ⟨fun h x hx t ht ↦ ?_, fun h ↦ h.comp continuous_subtypeVal.continuousOn fun _ hx ↦ hx⟩
-  by_cases hxI : x ∈ hτ.closedDomain
-  · -- Near a point of `I_τ`, `τ > t` on `I_τ` by hypothesis and `τ = ∞` outside `I_τ`.
-    have hev := eventually_nhdsWithin_iff.1 (h ⟨x, hxI⟩ hx t ht)
-    rw [IsInducing.subtypeVal.nhds_eq_comap, eventually_comap] at hev
-    filter_upwards [mem_nhdsWithin_of_mem_nhds hev, eventually_mem_nhdsWithin] with y hy hy₀
-    by_cases hyI : y ∈ hτ.closedDomain
-    · exact hy ⟨y, hyI⟩ rfl hy₀
-    · exact (hτ.map_eq_top_of_notMem_closedDomain hy₀ hyI).symm ▸ ht.trans_le le_top
-  · -- Outside the closed ideal `I_τ`, `τ = ∞`.
-    filter_upwards [mem_nhdsWithin_of_mem_nhds
-      (hτ.isClosed_closedDomain.isOpen_compl.mem_nhds hxI), eventually_mem_nhdsWithin] with y hy hy₀
-    exact (hτ.map_eq_top_of_notMem_closedDomain hy₀ hy).symm ▸ ht.trans_le le_top
+  rw [← lowerSemicontinuousOn_extend_coe_top_iff]
+  have h := hτ.eqOn_extend_closedDomain
+  exact forall₂_congr fun x hx ↦
+    ⟨fun hl ↦ LowerSemicontinuousWithinAt.congr_of_eventuallyEq hl hx h.eventuallyEq_nhdsWithin,
+      fun hl ↦ LowerSemicontinuousWithinAt.congr_of_eventuallyEq hl hx
+        h.symm.eventuallyEq_nhdsWithin⟩
+
+/-- **Traces as densely defined traces on closed ideals.** If `τ` is, on the positive cone, the
+extension by infinity of a densely defined trace `σ` on a closed two-sided ideal `I`, then `I` is
+the closed domain of `τ`. -/
+theorem eq_closedDomain_of_eqOn_extend (hτ : IsTrace τ) {I : TwoSidedIdeal B}
+    [hI : IsClosed (I : Set B)] {σ : I → ℝ≥0∞} (hd : IsDenselyDefined σ)
+    (h : Set.EqOn τ (Function.extend ((↑) : I → B) σ ⊤) {x | 0 ≤ x}) : I = hτ.closedDomain := by
+  refine le_antisymm (fun x hx ↦ ?_) (hτ.closedDomain_le_iff.2 fun x hx hxI ↦
+    (h hx).trans (Function.extend_val_apply' hxI))
+  have hfin : finitePart τ = finitePart (Function.extend ((↑) : I → B) σ ⊤) := by
+    ext y
+    simp only [mem_finitePart]
+    exact and_congr_right fun hy ↦ by rw [h hy]
+  have hdom : (↑) '' (domain σ : Set I) ⊆ (domain τ : Set B) := by
+    rintro _ ⟨z, hz, rfl⟩
+    rw [domain_def, hfin, ← domain_def, domain_extend_coe_top]
+    exact Submodule.mem_map.2 ⟨z, hz, by simp⟩
+  exact hτ.mem_closedDomain.2 <| closure_mono hdom <|
+    (image_closure_subset_closure_image continuous_subtypeVal) ⟨⟨x, hx⟩, hd.dense_domain _, rfl⟩
 
 end TauCeti.IsTrace
