@@ -30,6 +30,8 @@ Adding a disjoint basepoint to a space `X` gives the based space `X₊ = * ⊔ X
 * `TauCeti.BasedTopologicalSpace`: a topological space with a basepoint.
 * `TauCeti.BasedTopologicalSpace.Hom`: basepoint-preserving continuous maps, with `Hom.id` and
   `Hom.comp`, forming a category.
+* `TauCeti.BasedTopologicalSpace.isoOfHomeo`: the isomorphism of based spaces given by a
+  homeomorphism preserving the basepoints.
 * `TauCeti.BasedTopologicalSpace.toTopPair`: the functor `X ↦ (X, *)` to topological pairs.
 * `TauCeti.BasedTopologicalSpace.addBasepoint`: the functor `X ↦ X₊` adding a disjoint basepoint.
 * `TauCeti.BasedTopologicalSpace.addBasepointInr` and `addBasepointIsColimit`: the inclusion
@@ -155,6 +157,27 @@ theorem id_eq_hom_id (X : BasedTopologicalSpace.{u}) : (𝟙 X : X ⟶ X) = Hom.
 theorem comp_eq_hom_comp {X Y Z : BasedTopologicalSpace.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
     f ≫ g = Hom.comp g f :=
   rfl
+
+/-- A homeomorphism preserving the basepoints is an isomorphism of based spaces. -/
+def isoOfHomeo {X Y : BasedTopologicalSpace.{u}} (e : X.carrier ≃ₜ Y.carrier)
+    (he : e X.basepoint = Y.basepoint) : X ≅ Y where
+  hom := ⟨⟨e, e.continuous⟩, he⟩
+  inv := ⟨⟨e.symm, e.symm.continuous⟩, e.symm_apply_eq.2 he.symm⟩
+  hom_inv_id := Hom.ext <| ContinuousMap.ext fun x ↦ (Hom.comp_apply _ _ x).trans <|
+    (e.symm_apply_apply x).trans (Hom.id_apply x).symm
+  inv_hom_id := Hom.ext <| ContinuousMap.ext fun x ↦ (Hom.comp_apply _ _ x).trans <|
+    (e.apply_symm_apply x).trans (Hom.id_apply x).symm
+
+@[simp]
+theorem isoOfHomeo_hom {X Y : BasedTopologicalSpace.{u}} (e : X.carrier ≃ₜ Y.carrier)
+    (he : e X.basepoint = Y.basepoint) : (isoOfHomeo e he).hom = ⟨⟨e, e.continuous⟩, he⟩ :=
+  (rfl)
+
+@[simp]
+theorem isoOfHomeo_inv {X Y : BasedTopologicalSpace.{u}} (e : X.carrier ≃ₜ Y.carrier)
+    (he : e X.basepoint = Y.basepoint) :
+    (isoOfHomeo e he).inv = ⟨⟨e.symm, e.symm.continuous⟩, e.symm_apply_eq.2 he.symm⟩ :=
+  (rfl)
 
 /-- The topological pair `(X, *)` of a based space: the one-point space, embedded at the
 basepoint, as a subspace of `X`. A based map is a map of pairs which is the identity on the
