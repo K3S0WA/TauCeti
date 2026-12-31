@@ -55,6 +55,8 @@ zero.
   of the pieces of a finite disjoint open partition sum to a fundamental class.
 * `TauCeti.IsFundamentalClass.singularHomologyFunctor_map_apply_eq_sum`: with coefficients whose
   only unit is `1`, `f_*[M]` is the sum of the images of the fundamental classes of the pieces.
+* `TauCeti.IsFundamentalClass.singularHomologyFunctor_map_sumElim_apply_eq_add`: the image of the
+  fundamental class of `M ⊕ N` under `Sum.elim f g` is `f_*[M] + g_*[N]`.
 * `TauCeti.singularHomologyFunctor_map_eq_zero_iff_forall_connectedComponents`: a map induces zero
   on top homology exactly when it kills the fundamental class of every connected component.
 * `TauCeti.singularHomologyFunctor_map_ne_zero_iff_exists_connectedComponents`: over `ZMod 2`, a
@@ -170,6 +172,91 @@ theorem IsFundamentalClass.singularHomologyFunctor_map_apply_eq_sum [CompactSpac
   exact (LinearMap.comp_apply _ _ (μs i)).symm
 
 end SubsingletonUnits
+
+section Sum
+
+variable {K : Type w} [Ring K] [IsDedekindFiniteMonoid K] [Subsingleton Kˣ]
+  {M N E : Type w} [TopologicalSpace M] [T2Space M] [TopologicalSpace N] [T2Space N]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [ChartedSpace E M] [ChartedSpace E N] {n : ℕ}
+
+omit [IsDedekindFiniteMonoid K] [Subsingleton Kˣ] [T2Space M] [T2Space N] in
+private theorem singularHomologyFunctor_map_comp_homeomorph {L U X : Type w}
+    [TopologicalSpace L] [TopologicalSpace U] [TopologicalSpace X]
+    (e : L ≃ₜ U) (q : C(U, X)) (f : C(L, X)) (h : ∀ x, q (e x) = f x)
+    {μ : ((TopCat.toSSet.obj (TopCat.of L)).homology (ModuleCat.of K K) n : ModuleCat.{w} K)} :
+    (((singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)).map
+      (TopCat.ofHom q)).hom
+      ((((singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)).map
+        (TopCat.ofHom e.toContinuousMap)).hom μ) =
+      (((singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)).map
+        (TopCat.ofHom f)).hom μ := by
+  let G := (singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)
+  -- `G` is only an abbreviation for the singular homology functor, used to match `map_comp`.
+  change (G.map (TopCat.ofHom q)).hom ((G.map (TopCat.ofHom e.toContinuousMap)).hom μ) =
+    (G.map (TopCat.ofHom f)).hom μ
+  have hcomp : TopCat.ofHom e.toContinuousMap ≫ TopCat.ofHom q = TopCat.ofHom f := by
+    ext x
+    exact h x
+  have heq := congrArg (fun φ ↦ (G.map φ).hom μ) hcomp
+  rw [G.map_comp] at heq
+  exact heq
+
+/-- **The fundamental class of a disjoint union.** Let `M` and `N` be compact `n`-manifolds,
+with coefficients in a Dedekind-finite ring whose only unit is `1`, such as `ZMod 2`. The image
+under `Sum.elim f g` of the fundamental class of `M ⊕ N` is the sum of the images under `f` and
+`g` of the fundamental classes of `M` and `N`. -/
+theorem IsFundamentalClass.singularHomologyFunctor_map_sumElim_apply_eq_add
+    [CompactSpace M] [CompactSpace N] (hn : finrank ℝ E = n)
+    {μ : ((TopCat.toSSet.obj (TopCat.of (M ⊕ N))).homology (ModuleCat.of K K) n :
+      ModuleCat.{w} K)} (hμ : IsFundamentalClass μ)
+    {μM : ((TopCat.toSSet.obj (TopCat.of M)).homology (ModuleCat.of K K) n : ModuleCat.{w} K)}
+    (hμM : IsFundamentalClass μM)
+    {μN : ((TopCat.toSSet.obj (TopCat.of N)).homology (ModuleCat.of K K) n : ModuleCat.{w} K)}
+    (hμN : IsFundamentalClass μN) {X : Type w} [TopologicalSpace X]
+    (f : C(M, X)) (g : C(N, X)) :
+    (((singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)).map
+      (TopCat.ofHom (⟨Sum.elim f g, f.continuous.sumElim g.continuous⟩ : C(M ⊕ N, X)))).hom μ =
+        (((singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)).map
+          (TopCat.ofHom f)).hom μM +
+        (((singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)).map
+          (TopCat.ofHom g)).hom μN := by
+  let G := (singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)
+  let q : C(M ⊕ N, X) := ⟨Sum.elim f g, f.continuous.sumElim g.continuous⟩
+  let s : Bool → Set (M ⊕ N) := fun b ↦ bif b then range Sum.inl else range Sum.inr
+  let eM : M ≃ₜ s true := IsOpenEmbedding.inl.isEmbedding.toHomeomorph
+  let eN : N ≃ₜ s false := IsOpenEmbedding.inr.isEmbedding.toHomeomorph
+  let μs : (b : Bool) → ((TopCat.toSSet.obj (TopCat.of (s b))).homology
+      (ModuleCat.of K K) n : ModuleCat.{w} K) := fun b ↦
+    Bool.rec ((G.map (TopCat.ofHom eN.toContinuousMap)).hom μN)
+      ((G.map (TopCat.ofHom eM.toContinuousMap)).hom μM) b
+  have hμs (b : Bool) : IsFundamentalClass (μs b) := by
+    cases b
+    exacts [hμN.map_homeomorph eN, hμM.map_homeomorph eM]
+  -- Equal indices have an empty disjointness hypothesis; distinct inclusions are complementary.
+  have hs : Pairwise (Disjoint on s) := by
+    rintro (_ | _) (_ | _) h
+    -- The two ranges are disjoint in both orders; equal indices contradict the hypothesis.
+    exacts [absurd rfl h, isCompl_range_inl_range_inr.disjoint.symm,
+      isCompl_range_inl_range_inr.disjoint, absurd rfl h]
+  have hU : ⋃ b, s b = univ := by
+    rw [← range_inl_union_range_inr, union_eq_iUnion]
+  have hso (b : Bool) : IsOpen (s b) := by
+    cases b
+    exacts [IsOpenEmbedding.inr.isOpen_range, IsOpenEmbedding.inl.isOpen_range]
+  -- Refold through `G`, so the general partition formula applies.
+  change (G.map (TopCat.ofHom q)).hom μ =
+    (G.map (TopCat.ofHom f)).hom μM + (G.map (TopCat.ofHom g)).hom μN
+  rw [hμ.singularHomologyFunctor_map_apply_eq_sum hn hso hs hU hμs, Fintype.sum_bool]
+  -- The two `Bool` summands reduce to the two coproduct inclusions.
+  change (G.map (TopCat.ofHom (q.comp (ContinuousMap.subtypeVal (s true))))).hom
+      ((G.map (TopCat.ofHom eM.toContinuousMap)).hom μM) +
+    (G.map (TopCat.ofHom (q.comp (ContinuousMap.subtypeVal (s false))))).hom
+      ((G.map (TopCat.ofHom eN.toContinuousMap)).hom μN) = _
+  rw [singularHomologyFunctor_map_comp_homeomorph _ _ _ (fun _ ↦ rfl),
+    singularHomologyFunctor_map_comp_homeomorph _ _ _ (fun _ ↦ rfl)]
+
+end Sum
 
 section Components
 
