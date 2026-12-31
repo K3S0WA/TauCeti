@@ -33,7 +33,8 @@ cohomology group is a product, not a direct sum.
 A **morphism of reduced cohomology theories** (`TauCeti.ReducedCohomologyTheory.Hom`) is a family
 of natural transformations in every degree commuting with the suspension isomorphisms; a merely
 degreewise natural family is not enough. Reduced cohomology theories and their morphisms form a
-category.
+category. A morphism is invertible as soon as it is invertible on every pointed CW complex in every
+degree (`TauCeti.ReducedCohomologyTheory.isIso_iff_isIso_app`).
 
 The structure and its morphisms follow the shape of Mathlib's `TopPair.HomologyPretheory`
 and `TopPair.HomologyPretheory.Hom` in `Mathlib.AlgebraicTopology.EilenbergSteenrod`.
@@ -129,6 +130,31 @@ lemma Hom.comm_inv_app (f : E ⟶ F) (n : ℤ) (X : PointedCWHomotopyCat.{u}ᵒ�
       (E.suspensionIso n).inv.app X ≫ (f.hom n).app X :=
   (CommSq.horiz_inv (f := (E.suspensionIso n).app X) (i := (F.suspensionIso n).app X)
     ⟨f.comm_app n X⟩).w.symm
+
+/-- Evaluation of theories and their morphisms in a single degree. -/
+@[expose, simps]
+def eval (C : Type*) [Category* C] [HasZeroMorphisms C] (n : ℤ) :
+    ReducedCohomologyTheory.{u} C ⥤ PointedCWHomotopyCat.{u}ᵒᵖ ⥤ C where
+  obj E := E.E n
+  map f := f.hom n
+
+instance (f : E ⟶ F) [IsIso f] (n : ℤ) : IsIso (f.hom n) :=
+  (eval C n).map_isIso f
+
+/-- A map of reduced cohomology theories is invertible precisely when it is invertible
+on every pointed CW complex in every degree. -/
+lemma isIso_iff_isIso_app (f : E ⟶ F) :
+    IsIso f ↔ ∀ n X, IsIso ((f.hom n).app X) := by
+  refine ⟨fun _ _ _ ↦ inferInstance, fun h ↦ ?_⟩
+  have : ∀ n, IsIso (f.hom n) := fun n ↦ (NatTrans.isIso_iff_isIso_app _).2 (h n)
+  let g : F ⟶ E :=
+    { hom n := inv (f.hom n)
+      comm n := by
+        ext X
+        simp only [NatTrans.comp_app, Functor.whiskerLeft_app, NatIso.isIso_inv_app]
+        exact (CommSq.vert_inv (g := asIso ((f.hom n).app X)) (h := asIso
+          ((f.hom (n + 1)).app (op (reducedSuspension.obj X.unop)))) ⟨f.comm_app n X⟩).w }
+  exact ⟨g, by ext n; simp [g], by ext n; simp [g]⟩
 
 variable (E)
 

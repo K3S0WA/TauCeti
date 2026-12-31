@@ -131,21 +131,6 @@ def eval (C : Type*) [Category* C] [HasZeroMorphisms C] (n : ℤ) :
 instance (f : E ⟶ F) [IsIso f] (n : ℤ) : IsIso (f.hom n) :=
   (eval C n).map_isIso f
 
-/-- A map of reduced homology theories is invertible precisely when it is invertible
-on every pointed CW complex in every degree. -/
-lemma isIso_iff_isIso_app (f : E ⟶ F) :
-    IsIso f ↔ ∀ n X, IsIso ((f.hom n).app X) := by
-  refine ⟨fun _ _ _ ↦ inferInstance, fun h ↦ ?_⟩
-  have : ∀ n, IsIso (f.hom n) := fun n ↦ (NatTrans.isIso_iff_isIso_app _).2 (h n)
-  let g : F ⟶ E :=
-    { hom n := inv (f.hom n)
-      comm n := by
-        ext X
-        simp only [NatTrans.comp_app, Functor.whiskerLeft_app, NatIso.isIso_inv_app]
-        exact (CommSq.vert_inv (g := asIso ((f.hom n).app X))
-          (h := asIso ((f.hom (n + 1)).app (reducedSuspension.obj X))) ⟨f.comm_app n X⟩).w }
-  exact ⟨g, by ext n; simp [g], by ext n; simp [g]⟩
-
 /-! ### Duality with cohomology in the opposite category -/
 
 /-- A homology theory with values in `C` gives a cohomology theory with values in `Cᵒᵖ`,
@@ -316,6 +301,17 @@ lemma opEquiv_functor : (opEquiv.{u} C).functor = opFunctor C :=
 @[simp]
 lemma opEquiv_inverse : (opEquiv.{u} C).inverse = unopFunctor C :=
   (rfl)
+
+/-- A map of reduced homology theories is invertible precisely when it is invertible
+on every pointed CW complex in every degree. -/
+lemma isIso_iff_isIso_app {C : Type*} [Category* C] [HasZeroMorphisms C]
+    {E F : ReducedHomologyTheory.{u} C} (f : E ⟶ F) :
+    IsIso f ↔ ∀ n X, IsIso ((f.hom n).app X) := by
+  have : (opFunctor C).IsEquivalence := (opEquiv C).isEquivalence_functor
+  rw [← isIso_op_iff, ← isIso_iff_of_reflects_iso _ (opFunctor C),
+    ReducedCohomologyTheory.isIso_iff_isIso_app]
+  exact forall_congr' fun n ↦ ⟨fun h X ↦ (isIso_op_iff _).1 (h (Opposite.op X)),
+    fun h X ↦ (isIso_op_iff _).2 (h X.unop)⟩
 
 -- At the abstract equivalence's endpoints the degreewise identities are transports.
 @[simp]
