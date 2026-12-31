@@ -181,52 +181,23 @@ variable {K : Type w} [Ring K] [IsDedekindFiniteMonoid K] [Subsingleton Kˣ]
   [ChartedSpace E M] [ChartedSpace E N] {n : ℕ}
 
 omit [IsDedekindFiniteMonoid K] [Subsingleton Kˣ] [T2Space M] [T2Space N] in
-private theorem singularHomologyFunctor_map_sumElim_inl {X : Type w} [TopologicalSpace X]
-    (f : C(M, X)) (g : C(N, X))
-    {μM : ((TopCat.toSSet.obj (TopCat.of M)).homology (ModuleCat.of K K) n : ModuleCat.{w} K)} :
+private theorem singularHomologyFunctor_map_comp_homeomorph {L U X : Type w}
+    [TopologicalSpace L] [TopologicalSpace U] [TopologicalSpace X]
+    (e : L ≃ₜ U) (q : C(U, X)) (f : C(L, X)) (h : ∀ x, q (e x) = f x)
+    {μ : ((TopCat.toSSet.obj (TopCat.of L)).homology (ModuleCat.of K K) n : ModuleCat.{w} K)} :
     (((singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)).map
-      (TopCat.ofHom ((⟨Sum.elim f g, f.continuous.sumElim g.continuous⟩ : C(M ⊕ N, X)).comp
-        (ContinuousMap.subtypeVal (range Sum.inl))))).hom
+      (TopCat.ofHom q)).hom
       ((((singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)).map
-        (TopCat.ofHom IsOpenEmbedding.inl.isEmbedding.toHomeomorph.toContinuousMap)).hom μM) =
+        (TopCat.ofHom e.toContinuousMap)).hom μ) =
       (((singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)).map
-        (TopCat.ofHom f)).hom μM := by
+        (TopCat.ofHom f)).hom μ := by
   let G := (singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)
-  change (G.map (TopCat.ofHom ((⟨Sum.elim f g, f.continuous.sumElim g.continuous⟩ :
-      C(M ⊕ N, X)).comp (ContinuousMap.subtypeVal (range Sum.inl))))).hom
-    ((G.map (TopCat.ofHom IsOpenEmbedding.inl.isEmbedding.toHomeomorph.toContinuousMap)).hom μM) =
-      (G.map (TopCat.ofHom f)).hom μM
-  have hcomp : TopCat.ofHom IsOpenEmbedding.inl.isEmbedding.toHomeomorph.toContinuousMap ≫
-      TopCat.ofHom ((⟨Sum.elim f g, f.continuous.sumElim g.continuous⟩ : C(M ⊕ N, X)).comp
-        (ContinuousMap.subtypeVal (range Sum.inl))) = TopCat.ofHom f := by
+  change (G.map (TopCat.ofHom q)).hom ((G.map (TopCat.ofHom e.toContinuousMap)).hom μ) =
+    (G.map (TopCat.ofHom f)).hom μ
+  have hcomp : TopCat.ofHom e.toContinuousMap ≫ TopCat.ofHom q = TopCat.ofHom f := by
     ext x
-    rfl
-  have heq := congrArg (fun φ ↦ (G.map φ).hom μM) hcomp
-  rw [G.map_comp] at heq
-  exact heq
-
-omit [IsDedekindFiniteMonoid K] [Subsingleton Kˣ] [T2Space M] [T2Space N] in
-private theorem singularHomologyFunctor_map_sumElim_inr {X : Type w} [TopologicalSpace X]
-    (f : C(M, X)) (g : C(N, X))
-    {μN : ((TopCat.toSSet.obj (TopCat.of N)).homology (ModuleCat.of K K) n : ModuleCat.{w} K)} :
-    (((singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)).map
-      (TopCat.ofHom ((⟨Sum.elim f g, f.continuous.sumElim g.continuous⟩ : C(M ⊕ N, X)).comp
-        (ContinuousMap.subtypeVal (range Sum.inr))))).hom
-      ((((singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)).map
-        (TopCat.ofHom IsOpenEmbedding.inr.isEmbedding.toHomeomorph.toContinuousMap)).hom μN) =
-      (((singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)).map
-        (TopCat.ofHom g)).hom μN := by
-  let G := (singularHomologyFunctor (ModuleCat.{w} K) n).obj (ModuleCat.of K K)
-  change (G.map (TopCat.ofHom ((⟨Sum.elim f g, f.continuous.sumElim g.continuous⟩ :
-      C(M ⊕ N, X)).comp (ContinuousMap.subtypeVal (range Sum.inr))))).hom
-    ((G.map (TopCat.ofHom IsOpenEmbedding.inr.isEmbedding.toHomeomorph.toContinuousMap)).hom μN) =
-      (G.map (TopCat.ofHom g)).hom μN
-  have hcomp : TopCat.ofHom IsOpenEmbedding.inr.isEmbedding.toHomeomorph.toContinuousMap ≫
-      TopCat.ofHom ((⟨Sum.elim f g, f.continuous.sumElim g.continuous⟩ : C(M ⊕ N, X)).comp
-        (ContinuousMap.subtypeVal (range Sum.inr))) = TopCat.ofHom g := by
-    ext x
-    rfl
-  have heq := congrArg (fun φ ↦ (G.map φ).hom μN) hcomp
+    exact h x
+  have heq := congrArg (fun φ ↦ (G.map φ).hom μ) hcomp
   rw [G.map_comp] at heq
   exact heq
 
@@ -272,10 +243,10 @@ theorem IsFundamentalClass.singularHomologyFunctor_map_sumElim_apply_eq_add
     exacts [IsOpenEmbedding.inr.isOpen_range, IsOpenEmbedding.inl.isOpen_range]
   have htermM : (G.map (TopCat.ofHom (q.comp (ContinuousMap.subtypeVal (s true))))).hom
       ((G.map (TopCat.ofHom eM.toContinuousMap)).hom μM) = (G.map (TopCat.ofHom f)).hom μM :=
-    singularHomologyFunctor_map_sumElim_inl f g
+    singularHomologyFunctor_map_comp_homeomorph _ _ _ (fun _ ↦ rfl)
   have htermN : (G.map (TopCat.ofHom (q.comp (ContinuousMap.subtypeVal (s false))))).hom
       ((G.map (TopCat.ofHom eN.toContinuousMap)).hom μN) = (G.map (TopCat.ofHom g)).hom μN :=
-    singularHomologyFunctor_map_sumElim_inr f g
+    singularHomologyFunctor_map_comp_homeomorph _ _ _ (fun _ ↦ rfl)
   change (G.map (TopCat.ofHom q)).hom μ =
     (G.map (TopCat.ofHom f)).hom μM + (G.map (TopCat.ofHom g)).hom μN
   rw [hμ.singularHomologyFunctor_map_apply_eq_sum hn hso hs hU hμs, Fintype.sum_bool]

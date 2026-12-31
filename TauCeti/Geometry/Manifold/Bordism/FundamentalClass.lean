@@ -256,7 +256,8 @@ private theorem map_boundary_fundamentalClassOfManifold_eq_zero
   have hclass : (SSet.homologyMap (TopCat.toSSet.map
       (TopCat.ofHom (boundaryHomeomorph B).toContinuousMap)) (ModuleCat.of K K) n).hom μst =
         (TopPair.ofSubset (X := TopCat.of B.W)
-    (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ).singularHomologyδ (ModuleCat.of K K) (n + 1) n rfl γ := by
+    (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ).singularHomologyδ
+      (ModuleCat.of K K) (n + 1) n rfl γ := by
     rw [← singularHomologyFunctor_obj_map_hom_apply]
     rw [hμst]
     exact ((BordismCycle.isFundamentalClass_fundamentalClass K (s.sum t)).map_homeomorph
@@ -265,10 +266,12 @@ private theorem map_boundary_fundamentalClassOfManifold_eq_zero
   have hzero : (SSet.homologyMap (TopCat.toSSet.map (TopPair.ofSubset (X := TopCat.of B.W)
     (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ).map) (ModuleCat.of K K) n).hom
       ((TopPair.ofSubset (X := TopCat.of B.W)
-    (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ).singularHomologyδ (ModuleCat.of K K) (n + 1) n rfl γ) = 0 := by
+    (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ).singularHomologyδ
+      (ModuleCat.of K K) (n + 1) n rfl γ) = 0 := by
     have h := ConcreteCategory.congr_hom
       ((TopPair.ofSubset (X := TopCat.of B.W)
-    (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ).singularHomologyδ_comp (ModuleCat.of K K) (n + 1) n rfl) γ
+    (range (Subtype.val : (𝓡∂ (n + 1)).interior B.W → B.W))ᶜ).singularHomologyδ_comp
+      (ModuleCat.of K K) (n + 1) n rfl) γ
     exact (ModuleCat.comp_apply _ _ _).symm.trans h
   rw [← hclass] at hzero
   exact (congrArg
