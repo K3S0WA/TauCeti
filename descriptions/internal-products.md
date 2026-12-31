@@ -22,7 +22,7 @@ Not here: the isomorphism of `E*(S⁰)` with the cohomology of a point for the u
 Quality pass:
 - Q1 Mathlib duplicates: checked — no change. `ComonObj`, `IsComonHom`, `DirectSum.GRing` and `DirectSum.Gmodule` are Mathlib's.
 - Q2 Tau Ceti duplicates, on main and in open PRs: checked — comodules are `TauCeti.Comod` on main. Searched on main: `Multiplicative`, `cup`, `GRing`, `Comod`; in open PRs: "smash", "multiplicative cohomology", "cup product", "cross product". In the library `formal-math-library/quantum-topology` cup products are axioms of `MultiplicativeCohomologyTheory`; I found no ring constructed from external products there.
-- Q3 Hypotheses: checked — cocommutativity is used only in `cup_comm`. Declined for a counterexample without it: I have none among pointed CW complexes.
+- Q3 Hypotheses: checked — cocommutativity is kept in `cup_comm`: `C = S⁰ ∨ S² ∨ S² ∨ S⁴` is a comonoid with `Δ(x) = x ∧ e + e ∧ x` on the two spheres `S²` and `Δ(x) = x ∧ e + e ∧ x + j(x)` on `S⁴`, where `e` is the point of `S⁰` other than the basepoint and `j : S⁴ ≅ S² ∧ S² → C ∧ C` smashes the first `S²` with the second. In its integral cohomology the generators `a`, `b` of degree 2 satisfy `a ∪ b ≠ 0` and `b ∪ a = 0`.
 - Q4 Section variables: checked — no change.
 - Q5 Proofs of at most 50 lines: checked — all are under 20 lines.
 

@@ -10,14 +10,14 @@ This page is about the branches `claude/…` only. The branches `backup/…`, `p
 2. Rebase it on Tau Ceti's current main. Keep only the commits that belong to the topic: many branches contain the commits of the branches they wait for. The descriptions say which.
 3. Build the changed modules and the ones that import them, then run the repository's axiom check and lint.
 4. Read `descriptions/<name>.md`: the text of the pull request, ready to use, with the quality pass. Delete the line that begins with WAITING. Compare every sentence with the code again, since main moves.
-5. Read the findings in `reviews/`, where the branch is listed: some corrections are not applied yet. These branches have had no independent review: all of the section Products, `trace-ideal-extension`, `trace-ideal-correspondence`, `trace-gns-…`, `radon-trace…`.
+5. Read the findings in `reviews/`, where the branch is listed: some corrections are not applied yet. The branches on products and the last ones on traces were reviewed at the very end (`review-6`, `review-7`): the corrections of the texts are partly applied, those of the code not.
 6. Open one pull request per branch, never one on top of another.
 
 `notes/` has for each topic what is proved, what is open, and proof ideas for the next steps.
 
 ## Before starting something new
 
-Search Tau Ceti's main, its open pull requests and claims, Mathlib, and `formal-math-library/quantum-topology`. What the last one proves is not proved again here. Branches marked ON HOLD overlap with it.
+Search Tau Ceti's main, its open pull requests and claims (also on its second server git.taucetiproject.org, which GitHub's search does not show), Mathlib, and `formal-math-library/quantum-topology`. What the last one proves is not proved again here. Branches marked ON HOLD overlap with it.
 
 `j-loreaux/LeanOA` (no license, so no code may be taken) proves the uniqueness of the predual of a W*-algebra, separate weak-* continuity of the multiplication, suprema of bounded directed sets, and that a weak-* closed subspace has a predual. Pull requests on these must credit it; whether to propose `predual-mul` and `predual-unique` beside it is not decided.
 
@@ -74,15 +74,15 @@ Search Tau Ceti's main, its open pull requests and claims, Mathlib, and `formal-
 
 | Branch `claude/…` | Head | Content | State |
 |---|---|---|---|
-| complexification-euler-class | 3420300f39 | the Euler class of a complexification | complete, not opened |
-| complexification-metric | 357db81e7f | the Hermitian metric on the complexification of a vector bundle | complete, not opened |
+| complexification-euler-class | 3420300f39 | the Euler class of a complexification | open, #76752 |
+| complexification-metric | 357db81e7f | the Hermitian metric on the complexification of a vector bundle | open, #76751 |
 | integral-stiefel-whitney-reduction | 783a6ef343 | integral Stiefel–Whitney classes mod 2 | ON HOLD, overlap with quantum-topology: depends on ring-bockstein-cup |
 | integral-stiefel-whitney | 2cbb842bb2 | integral Stiefel–Whitney classes | waits for ring-bockstein |
 | pontryagin-classes | 70c98cd9b8 | Pontryagin classes | waits for complexification-metric |
 | pontryagin-euler-class | 06d3701ab1 | the top Pontryagin class is the square of the Euler class | waits for pontryagin-classes, complexification-euler-class |
 | pontryagin-mod-two | aa6908e85d | Pontryagin classes mod 2 | waits for pontryagin-classes |
 | ring-bockstein-cup | 619572ff9e | the reduced Bockstein homomorphism is a derivation | ON HOLD, overlap with quantum-topology: Sq¹ and the Cartan formula mod 2 (ours: any coefficient ring) |
-| ring-bockstein | a7e8a9e240 | the Bockstein homomorphism of a quotient of the coefficient ring | complete, not opened |
+| ring-bockstein | a7e8a9e240 | the Bockstein homomorphism of a quotient of the coefficient ring | open, #76750 |
 
 ### Thom spaces (claim #10545)
 
@@ -115,24 +115,24 @@ Search Tau Ceti's main, its open pull requests and claims, Mathlib, and `formal-
 
 | Branch `claude/…` | Head | Content | State |
 |---|---|---|---|
-| canonical-trace | 94443bb953 | the canonical trace on bounded and on compact operators | complete, not opened |
-| radon-trace-gns | a65f312b51 | the GNS space of the trace of a measure is L² | waits for radon-trace |
+| canonical-trace | 52b38ba66c | the canonical trace on bounded and on compact operators | complete, not opened |
+| radon-trace-gns | a65f312b51 | the GNS space of the trace of a measure is L² | waits for radon-trace; changes in review-6 |
 | radon-trace-riesz | 9f6cae7398 | densely defined lower semicontinuous traces on C₀(X) are Radon measures | waits for radon-trace, trace-pedersen |
-| radon-trace | 1438401c08 | the trace on C₀(X) given by a measure | complete, not opened |
-| trace-closed-domain | 4c48062ed2 | reduction of a trace to its closed domain | complete, not opened |
-| trace-gns-bounded | 72ca59fbf0 | the GNS space of a bounded trace | complete, not opened |
-| trace-gns-kernel | 098fef01bb | a semifinite trace is faithful iff its GNS representation is injective | complete, not opened |
-| trace-hilbert-algebra | 0f877ad280 | Hilbert algebras, and the Hilbert algebra of a trace | complete, not opened |
-| trace-ideal-correspondence | 0fde7f6328 | traces as densely defined traces on closed ideals | waits for trace-ideal-extension, trace-closed-domain |
-| trace-ideal-extension | 3fb0af3b99 | extension by infinity of a trace on a closed ideal | complete, not opened |
-| trace-pedersen | c0b2067b17 | traces on the Pedersen ideal | complete, not opened |
-| trace-regularization | 7236549f0f | the lower semicontinuous regularization of a trace | complete, not opened |
+| radon-trace | 1438401c08 | the trace on C₀(X) given by a measure | needs a rebase and the changes in review-6 |
+| trace-closed-domain | 4c48062ed2 | reduction of a trace to its closed domain | superseded: merged by another author on 31 December (#24132 on their second server); only the last theorem, on lower semicontinuity of the restriction, is new |
+| trace-gns-bounded | 54332c315c | the GNS space of a bounded trace | complete, not opened |
+| trace-gns-kernel | 7b472ca9f7 | a semifinite trace is faithful iff its GNS representation is injective | complete, not opened |
+| trace-hilbert-algebra | 0f877ad280 | Hilbert algebras, and the Hilbert algebra of a trace | open, #76757 |
+| trace-ideal-correspondence | 0fde7f6328 | traces as densely defined traces on closed ideals | waits for trace-ideal-extension; adapt to `IsTrace.closedDomain` of main |
+| trace-ideal-extension | 3fb0af3b99 | extension by infinity of a trace on a closed ideal | needs a rebase and the small changes in review-6 |
+| trace-pedersen | c0b2067b17 | traces on the Pedersen ideal | open, #76756 |
+| trace-regularization | eea2e6fda4 | the lower semicontinuous regularization of a trace | complete, not opened |
 
 ### Preduals and W*-algebras (claims #8538, #10547)
 
 | Branch `claude/…` | Head | Content | State |
 |---|---|---|---|
-| predual-jordan | 4050a9c96a | positive functionals in the predual of a von Neumann algebra | waits for von-neumann-predual, trace-class-duality, predual-weak-star-closed, ultraweak-weak-star |
+| predual-jordan | 4050a9c96a | positive functionals in the predual of a von Neumann algebra | superseded by wstar-jordan |
 | predual-mul | 28de257cf5 | multiplication in a W⋆-algebra is separately weak-⋆ continuous | waits for predual-star, #76631, #74043, projections-span, #76632 |
 | predual-order | f5d5c4c4c1 | the order of a C⋆-algebra with a predual | open, #76631 |
 | predual-separable | 0dce59cc09 | von Neumann algebras with separable predual | waits for von-neumann-predual, trace-class-duality, predual-weak-star-closed, ultraweak-weak-star |
@@ -205,7 +205,7 @@ Search Tau Ceti's main, its open pull requests and claims, Mathlib, and `formal-
 | pair-mapping-cone | ec54a9f4f6 | the mapping cone of a pair of spaces | waits for #76680, #76512 |
 | pointed-cw-subcomplex-inclusions | eb40e229ac | inclusions between subcomplexes in the pointed CW homotopy category | open, #76490 |
 | pointed-quotient-adjunction | c9168497df | the based quotient of a pair as a left adjoint | open, #76680 |
-| quotient-excision | 14a3440fd1 | excision for the quotient of a pair of spaces | complete, not opened |
+| quotient-excision | 14a3440fd1 | excision for the quotient of a pair of spaces | open, #76753 |
 | reduced-homology-spheres | dfa6a82786 | the reduced homology of spheres | open, #76295 |
 | reduced-mapping-cone-cw | 6ca6b46c31 | the CW structure on the reduced mapping cone of a cellular map | waits for reduced-mapping-cone-pushout |
 | reduced-mapping-cone-pushout | 22a062392b | the reduced mapping cone as a pushout | open, #76296 |

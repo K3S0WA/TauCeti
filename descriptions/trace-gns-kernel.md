@@ -17,7 +17,7 @@ Quality pass:
 - Q2 Tau Ceti duplicates, on main and in open PRs: checked — searched main for uses of `gnsNonUnitalStarAlgHom` with injectivity and kernels, and open PRs for GNS with trace and faithful.
 - Q3 Hypotheses: checked — counterexamples for the ones kept. Semifinite: on `ℂ`, the trace that is `∞` at every `x > 0` is faithful and lower semicontinuous, and `H_τ = 0`. Lower semicontinuous: on `C₀((0, 1])`, `τ(f) = lim f(t)/t` along an ultrafilter at `0` is semifinite; `π_τ` is zero, and `τ(f) = 1` for `f(t) = t`.
 - Q4 Section variables: checked — no unused ones; the linter reports none.
-- Q5 Proofs of at most 50 lines: checked — the longest has about 20 lines.
+- Q5 Proofs of at most 50 lines: checked — the longest has about 14 lines.
 
 The code and this description were written by Claude (Opus 5.6) at the direction of Luuk Stehouwer.
 

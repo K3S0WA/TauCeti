@@ -1,143 +1,103 @@
-# Review of 16 relative-bordism branches, 30/31 December 2026
+# Review of 15 branches (third round: W*-algebras, characteristic classes), night of 30 December 2026
 
 Read-only review: nothing built, no tree changed. Lean marked (not compiled) must be built first.
-Every file and description was read, statements first. No false or vacuous theorem was found.
-Base: all branches sit on origin/main 9a5cc9ccf8. Severity: A = must change before opening, B = a reviewer will probably ask for it, C = small.
-Roadmap: every quoted sentence is in TangentialBordism/README.md word for word. Three descriptions quote the wrong section (4, 9, 10).
-Open pull requests: titles and descriptions searched (relative bordism, bordism group, bordism excision, boundary pushout, regular sublevel, codimension zero embedding, immersion of a disjoint union, collar extension). No duplicate. #76483 (frontiers of embedded manifold interiors) is topological, by invariance of domain; it is near branch 3 but has no smooth statement and no extension. Name it in Q2 of branch 3. Mathlib: #31350 (open), #23138 (closed), absolute bordism only.
-Not checked: the builds; the page and item numbers in Conner–Floyd (the book was not available here; the comparison below uses the relation as I know it).
+Statements and proofs were read. No false, vacuous or circular statement was found; signs and degrees agree with Milnor–Stasheff as I know the text (the book was not opened) and with the roadmap.
+Merge: `git merge-tree` of all 15 with origin/main (9a5cc9ccf8) has no conflict. That does not show that they compile there; the base 454fb9bf9e is older.
+Roadmap: verbatim quotes of group 1 (V4.Core, V4.PositivePredual) are exact. Group 2 cites the title of 3.3 without its "(C3.3)" and paraphrases correctly.
+Not possible here: files of other pull requests (API refuses; titles and texts come from the search only). The files of Jordan's library named below are not in the local copy: their statements come from the declaration list, partly cut off.
+"Jordan's library" = formal-math-library/quantum-topology, paths below `library/`.
+Severity: A = must change before opening, B = a reviewer will probably ask for it, C = small.
+All "WAITING:" lines must be deleted before opening (not repeated below).
 
-## JORDAN'S LIBRARY: ONE REAL OVERLAP
-"Jordan's library" = formal-math-library/quantum-topology, paths below `library/`, searched by keyword in the declaration list; four files opened.
-- **`IsImmersion.sumMap` and, in part, `IsSmoothEmbedding.sumMap` of rel-bordism-basic are proved there**: Canon/Geometry/Manifold/Bordism/SmoothCob/Construction/Sum.lean, `EmbeddingAux.isImmersionOfComplement_sumMap` (any models and smoothness, for a common complement `F`), `EmbeddingAux.isEmbedding_sumMap`, and `smoothEmbeddingSumMap` (closed n-manifolds into manifolds modelled on `𝓡 n × 𝓡∂ 1`). By our rule these must not be opened as our results. See 1.
-- Near, but not the same: Canon/Lemmas/Manifold/CodimensionZero.lean, `mem_nhds_of_isImmersion_of_isInteriorPoint`: only for the inclusion of a subset `M` of a vector space, conclusion `M ∈ 𝓝 x`. Branch 3 (general manifolds, local diffeomorphism, extension by zero) is not there.
-- Near, but not the same: Canon/Bridge/Proofs/Manifold3/CyclicSurgery/BoundarySlope/Straight/PushCollar.lean, `continuous_extend_collar` and the crushing homotopy after it: the continuous case for a collar of a torus only. collar-extend has any compact `N` (its continuous part mostly restates main's `IsOpenEmbedding.exists_continuousMap_extend_id` for collars) and the smooth version, which is not there.
-- Absolute groups are there (oriented `BordismB.SingularBordismGroup`, `UnorientedCobordismGroup X n`, `FramedBordismGroup`). **Relative cycles, bordism of pairs, exact sequences of pairs or triples, geometric excision and Mayer–Vietoris for bordism: nothing found.** "Excision" there concerns cobordism categories and singular homology.
+Openable now, after the text fixes: ring-bockstein, complexification-metric, complexification-euler-class. All others wait (stacked pull requests are prohibited).
 
-## THE DEFINITIONS
-Written out. `RelBordismCycle n X A`: a compact Hausdorff smooth n-manifold `M` with boundary and a continuous `f : M → X` with `f(∂M) ⊆ A`. `RelBordism s t`: a compact Hausdorff smooth (n+1)-manifold `W` with smooth boundary, a continuous `F : W → X`, and a smooth embedding `s.M ⊔ t.M → ∂W` (codimension zero) such that `F` restricts to the two maps and `F(z) ∈ A` for every `z ∈ ∂W` outside the image.
-This is Conner and Floyd's relation (`M₁ ⊔ M₂` a regular submanifold of `∂W`, the rest to `A`), unoriented. Nothing is needed on `∂(s.M)`: it goes to `A` because `s` is a cycle. It is the relation of §2.5 and §3.3 except for the corner, see 1 A.
-Tests, all right:
-- n = 0: the model is `𝓡 0`, cycles are finite sets of points, `W` is a compact 1-manifold. Injectivity stops three points from bounding.
-- X a point, A empty: the embedding is onto `∂W`. This is absolute bordism (proved: `emptyEquiv`).
-- A = X: the condition on the free face is empty, every cycle is zero (proved: `Subsingleton`).
-- (Dⁿ, Sⁿ⁻¹) → (X, A) with only the boundary going to `A`: a cycle, in general not zero. If all of `Dⁿ` goes to `A`: zero.
-- ([0,1], {0,1}): the interval is a cycle with non-zero boundary, as the check of §2.5 asks.
-Hidden in hypotheses: nothing harmful. Second countability follows from compactness; Hausdorff is needed (the interval with a doubled end point). `W` is in the universe of the cycles, so the group lies in `Type (max (u+1) v)` and depends on `u` formally. The free face carries no smooth structure of its own; it is an open part of `∂W` together with the common boundary (`freeFace_inter_range_incl`).
+# Group 1: abstract W*-algebras
+Jordan's library: no `WStarAlgebra`, no preduals, no Sakai; only von Neumann algebras on a Hilbert space and GNS. Nothing here is proved there.
+Open pull requests: none with these statements besides our own.
+Not circular: `IsPredual` is a property of a given subspace of the dual. `unique` compares two arbitrary ones by `mem_iff_upperScottContinuous`, whose right side does not mention P. `WStarAlgebra.predual` is chosen, then shown to be the only one.
 
-## THE THEOREMS
-Group laws, exactness of the pair (also at the end in degree 0), triple, excision and Mayer–Vietoris say what their docstrings say.
-Excision: interiors of `A` and `B` cover `X`; `map_compl_bijective` is the usual form, closure `U` ⊆ interior `A`. Mayer–Vietoris: `c ↦ (c, c)`, `(a, b) ↦ a - b`, composite zero. The connecting map is taken through the piece over `B`; the other choice differs by a sign, which is no difference here since `2x = 0`.
+## 1. predual-star: ready, but waits for #76631 and #74043
+A. (stack) The branch carries 552502d733 "The Dixmier–Ng theorem, as in #74043" and f5d5c4c4c1 (#76631). Both must disappear by rebasing after they land. The same holds for branches 2–6.
+No finding on the mathematics. The Q3 counterexamples checked by hand (ℂ² with (1,i); Banach limit; dense subspace of ℓ¹) are right.
 
-## 1. rel-bordism-basic: ready after two A changes
-A. Jordan (above). `IsImmersion.sumMap` and `IsSmoothEmbedding.sumMap` are used in Basic, Cylinder and Trans, so they cannot just be deleted. Do not list them as a result. Smallest honest form, if the rule allows a helper (coordinator to decide): replace the bullet "For this: …" of the description by
-   "For this, a helper: the disjoint union of two smooth embeddings is one (`IsSmoothEmbedding.sumMap`). This is also proved, with charts, in formal-math-library/quantum-topology (`EmbeddingAux.isImmersionOfComplement_sumMap`, `smoothEmbeddingSumMap`, the latter for closed manifolds in the boundary of a product model). The proof here is independent and uses the local diffeomorphisms `Sum.inl` and `Sum.inr` of main."
-   and add the same credit to the module docstring of SmoothEmbedding/Sum.lean. "Independent" only if the author did not see that file. If the rule allows no helper: ask David Jordan to contribute it, and all of 1 and 6–16 wait.
-A. The roadmap asks for more than the description admits. Conventions: "relative bordisms have an additional face mapping into A, collars along every face and compatible corner intersections". Replace the paragraph "The manifold `W` has no corners. …" by:
-   "The manifold `W` has no corners. The roadmap describes relative bordisms with 'an additional face mapping into A, collars along every face and compatible corner intersections'. Here the corner between the cycles and the free face is rounded, as in Conner and Floyd, so the definition needs only manifolds with smooth boundary. The intersection of the faces is kept as a theorem: the free face meets each cycle exactly in its boundary (`freeFace_inter_range_incl`). A comparison with bordisms with corners is not here; it is not needed for the groups or the exact sequences."
-B. `isSmoothEmbedding_incl_inl` and `isSmoothEmbedding_incl_inr` are in End.lean, but `absorbRight` here proves the first one inline. Move both to Basic.lean, after `isSmoothEmbedding_incl`, and use in `absorbRight` (not compiled):
-   `isSmoothEmbedding_comp_diffeomorph (f := b.incl ∘ Sum.inl) (.sumEmpty (borderedModel n) s.M ∞) b.isSmoothEmbedding_incl_inl`.
-B. Size: 609 lines in three files. Sum.lean is independent; a reviewer may ask for its own PR.
-B. Here and in all later branches: `⟨Subtype.val, continuous_subtypeVal⟩` is Mathlib's `ContinuousMap.subtypeVal _`, which main uses widely. Replace (not compiled; the maps are definitionally equal).
+## 2. wstar-jordan: ready, but waits for predual-star
+No finding of severity A or B on the statements.
 
-## 2. collar-extend: ready after the text changes
-B. Module docstring, "Together the two applications say that a compact manifold `M` is, up to a homotopy fixing `∂M`, …": this is not proved. Delete the sentence.
-B. `contMDiff_comp_slice`, `contMDiff_lift_slice`: the names say only "smooth", the docstrings say "is an immersion". The theorems prove smoothness and an injective differential; Mathlib's `IsImmersion` is stronger as a definition. In both docstrings replace "is an immersion" by "is smooth with injective differential", and in the description "slices of the collar are immersed" by "slices of the collar are smooth with injective differential".
-C. Description, third bullet: `c` is undefined. Replace "and whose level sets for values in `[1, 2)` are the slices of the collar at depth `c / 8`" by "and whose level set at `c ∈ [1, 2)` is the slice of the collar at depth `c / 8`".
-C. Description, second bullet: "for a function on the collar and a global function" → "for a map on the collar and a global map to a manifold".
-C. Q3, `k ≠ 0`: replace "a continuous collar gives no differentiable line" by: "`W = [0, ∞)` with a collar whose depth function is a homeomorphism equal to `d(w) = 1/2 + (w - 1/2)^3` near `w = 1/2`, and `f = d`. Then `f` along the collar line is the depth, with derivative `1`, and `f` has derivative zero at `w = 1/2`." Also list `[CompactSpace ∂W]` in `contMDiff_extend`.
+## 3. predual-mul: ready, but waits for predual-star, #76631, #76632, #74043
+A. (stack) The branch contains the merge commit dbf73fb856. Open it from a fresh branch on main with its own commit only.
+B. Normality of a representation is written out as `∀ ξ η, ∃ φ ∈ P, ∀ a, φ a = ⟪ξ, π a η⟫_ℂ` here and again in Predual/Representation.lean and Predual/SeparableRepresentation.lean. A reviewer will probably ask for one named predicate, introduced in the first file that needs it (not compiled; adapt the binders to the file):
+   `/-- A representation is normal with respect to P if its matrix coefficients belong to P. -/`
+   `def Submodule.IsNormalRepresentation (P : Submodule ℂ (StrongDual ℂ A)) (π : A →⋆ₐ[ℂ] (H →L[ℂ] H)) : Prop := ∀ ξ η : H, ∃ φ ∈ P, ∀ a, φ a = ⟪ξ, π a η⟫_ℂ`
+   If declined, say in Q2: "Main's `VonNeumannAlgebra.IsNormalFunctional` is for functionals on a von Neumann algebra on a Hilbert space and does not apply to an abstract algebra."
 
-## 3. codim-zero-embedding: ready after the text changes
-A. Q3 admits a hypothesis without a counterexample (`1 ≤ n`), so by the template the line must begin with "declined". Replace "Q3 Hypotheses: checked —" by "Q3 Hypotheses: declined —", and the last sentence by "`1 ≤ n`: declined; the proof is by the inverse function theorem, and I have no counterexample for `n = 0`."
-   The hypothesis is probably unnecessary: an immersion of codimension zero is in suitable charts a linear isomorphism. That proof would have to show that these charts send interior points to interior points.
-A. "The same regular values" is claimed, one direction is proved. Three places:
-   - docstring of `isRegularValue_extend_zero`: "A nonzero regular value of `α` is a regular value of its extension by zero."
-   - module docstring, "with the same regular values different from zero": "and nonzero regular values of the function are regular values of the extension".
-   - description, likewise if it says "same". Or prove the converse.
-A. "constant on `∂M`" reads as a constant map; the hypothesis is `R (u, x) = x`. Module docstring, docstring of `continuous_extend_snd`, second bullet of the description, and Q3 ("`R` constant on the boundary"): replace "constant on `∂M`" by "which is the identity on `∂M` at all times".
-B. Q2 should add: "Main has `Manifold.IsImmersion.isLocalDiffeomorph` for a source without boundary; here the source may have boundary, and the statement is at interior points."
+## 4. predual-unique: text fix; waits for predual-mul
+A. Description, Q2 misstates #75137. Its text compares two normal functionals; the vector functional is a special case, and it too uses positive operators, not projections. Replace the sentence "#75137 (open) proves local domination … in place of projections." by:
+   "#75137 (open) proves local domination for two normal functionals on a von Neumann algebra on a Hilbert space; the private `exists_forall_re_le` is the corresponding statement for positive functionals on an abstract W⋆-algebra, where no Hilbert space is given."
+   (The description predual-jordan.md, Q2, line 18, has a similar sentence about "a vector functional on a corner"; not in my task, but worth the same look.)
+B. Predual/Unique.lean:272, docstring of `mem_iff_upperScottContinuous` gives one direction of an iff. Replace by:
+   "/-- **A positive functional belongs to a given predual if and only if it is normal.** The right side does not mention the predual. -/"
 
-## 4. glue-regular-value: ready after one text change
-A. Transitivity is a target of §2.4, not of §2.5. Replace "2.5 Relative cycles (B1.3)" (transitivity of relative bordism) by:
-   "2.4 Collared witnesses (B1.2)": "Prove reflexivity, symmetry and transitivity by these witnesses, including their relative versions."
-B. `BoundaryPushout.exists_continuousMap` is an existence statement around Mathlib's `IsPushout.continuousMapDesc`. Main defines such a map in the parallel case (`ComponentPushout.desc`). Make it a definition `desc` with the two simp lemmas, or say in the docstring why existence is enough.
+## 5. sakai: ready, but waits for predual-mul
+Sakai's theorem is stated as it should be: an injective normal representation whose range is its own double commutant. The Hilbert space is in the universe of the algebra; harmless.
+B. See 3 (named predicate for normality).
+C. The roadmap sums over states, the code over all positive functionals of the predual; the description explains this.
+Not on main (searched `WStarAlgebra`, `starAlgEquiv` with `VonNeumannAlgebra`).
 
-## 5. sublevel-embedding: ready
-No finding. It has nothing to do with relative bordism itself; it can go at any time.
+## 6. separable-representation: ready, but waits for sakai
+B. See 3. The route differs from the roadmap's and the description says so.
 
-## 6. rel-bordism-sublevel: after 1
-A. Q3 says "The conditions on the derivative of `κ` are part of the definition of a smooth embedding". That is no counterexample. Begin the line with "declined", and replace the sentence by "Declined: the condition on the derivative of `κ`, which is needed for the conclusion 'smooth embedding' by this proof; I have no counterexample. `N` Hausdorff: the interval with a doubled end point bounds three points."
+# Group 2: characteristic classes
 
-## 7. rel-bordism-cylinder: after 2, 3, 4, 6
-B. `nonempty_of_rounded_cylinder` assumes `hβ0 : ∀ y, 0 ≤ β y`, not named in Q3. It is unnecessary: it is used only for compactness, and `β` is bounded below since `P` is compact. Remove it and prove `hc` with (not compiled)
-   `obtain ⟨m, hm⟩ := (isCompact_range hβ.continuous).bddBelow`
-   and the interval `Icc (-(1 + |m|)) (1 + |m|)`, from `τ² ≤ 1 - m ≤ (1 + |m|)²` (`abs_le_of_sq_le_sq`). Otherwise begin Q3 with "declined" and name it.
-B. Name also §2.4 as target ("Prove reflexivity, …", as in 4) for `nonempty_refl`.
+## 7. ring-bockstein: can be opened now, after the text fix
+A. Roadmap C1.2 fixes `TopCat.singularCohomologyBockstein` as the Bockstein, and says: "Build its coefficient-change compatibility with the graded and supported interfaces here; do not define a second Bockstein." The new `def TopCat.singularCohomologyRingBockstein` will be read as a second one. It is the pinned map composed with an isomorphism, so the code can stay; the text must say so.
+   Description, replace the last two sentences of the first paragraph ("The existing … kernel of `f_*`.") by:
+   "This is not a second Bockstein homomorphism. Section 1.2 (C1.2) of the same file fixes `TopCat.singularCohomologyBockstein` and asks for \"its coefficient-change compatibility\". That map starts from the cohomology of chains over `R` with values in `k`; mod 2 characteristic classes live in the cohomology of chains over `k`. The definition here is that map after the isomorphism of the two groups, which the file already used for the kernel of `f_*`."
+   Docstring of the definition and module docstring, add: "It is `TopCat.singularCohomologyBockstein` of `0 → R → R → k → 0`, read on the cohomology of chains over `k`."
+C. #75168 (open, functoriality of coefficient changes) works on the same file family; a rebase may be needed.
+Jordan's library: `Sq¹` through lifts to ℤ/4 (SteenrodSquareTorsion.lean: `Sq¹ c = 0` gives a lift to ℤ/4), only for ℤ/2. No integral `β` with its kernel and image. Not a duplicate.
 
-## 8. rel-bordism-end: after 1, 2, 3 (not 7)
-A. Q3: "`α ≥ 0`: … I have no counterexample." The line must begin with "Q3 Hypotheses: declined —".
-B. The WAITING line is stricter than the code, which imports Basic, Collar.Extend and SmoothEmbedding.CodimensionZero, not Cylinder. Replace by "WAITING on `claude/rel-bordism-basic`, `claude/collar-extend` and `claude/codim-zero-embedding`." Then 7 and 8 can be reviewed at the same time. The docstring then may not refer to `exists_depth_push` as if it were in an imported file.
-B. `endProfile`, its lemmas and `depthQuarter` are public names directly in `TauCeti` for one construction. Move them to the namespace `RelBordism`.
-B. `isSmoothEmbedding_incl_inl/_inr` belong in Basic.lean (see 1).
-B. Target: name §2.4 ("Construct cylinders, reversed witnesses, disjoint union and gluing.") besides §2.5.
+## 8. integral-stiefel-whitney: ready, but waits for ring-bockstein
+Definition right: `W_{k+1} = β w_k`, `W_0 = 0`, `2 W = 0`, `W₁ = 0`, zero for `k > rank + 1`, and that bound is sharp.
+Jordan's library: no integral Stiefel–Whitney classes found. No further finding.
 
-## 9. rel-bordism-trans: after 7, 8
-A. The target is in the wrong section. Replace "2.5 Relative cycles (B1.3)", "Construct relative cycles and bordisms on pairs"; the quotient is needed for …" by:
-   "2.4 Collared witnesses (B1.2)": "Prove reflexivity, symmetry and transitivity by these witnesses, including their relative versions.", with the API item "collar gluing composes witnesses". The equivalence relation is needed for "3.1 Bordism quotient (B2.1)".
+## 9. ring-bockstein-cup: DO NOT OPEN before a decision; waits also for ring-bockstein
+A. **For ℤ → ℤ/2 both main results are in substance proved in Jordan's library**, for relative singular cohomology mod 2:
+   - `Canon/Lemmas/AlgebraicTopology/SteenrodSquareCartan.lean`, `steenrodSq_relativeCupProduct`: the Cartan formula; for k = 1 it says that `Sq¹` is a derivation;
+   - `…/SteenrodSquare.lean`, `steenrodSq_self`: `Sqⁿ` of a class of degree n is its cup square; for n = 1 this is our degree-one theorem;
+   - `…/SteenrodSquareBockstein.lean`, `exists_steenrodSq_one_eq`: `Sq¹` is computed by lifts to ℤ/4, that is, it is the Bockstein.
+   Not there: general `f : R → k`, the signs `(-1)ᵖ`, the integral lift `β`, and the comparison with Tau Ceti's own cohomology. Whether this counts as "proved there" is to be decided.
+   If it is opened, add to Q2: "Outside Tau Ceti, the library `formal-math-library/quantum-topology` proves the Cartan formula for Steenrod squares on relative singular cohomology mod 2, that `Sqⁿ` is the cup square in degree `n`, and that `Sq¹` is computed by lifts to `ℤ/4`. Together these contain the case `ℤ → ℤ/2`. New here are general coefficient rings, with signs, and the integral Bockstein homomorphism."
+B. Q2 does not name main's `Cohomology/Cup/SquareModTwo.lean`, which makes the same computation for lifts to ℤ/4 inside a proof. Add: "`TopCat.singularCup_self_eq_zero_iff_of_two_smul_eq_zero` on main uses the analogous computation for lifts to `ℤ/4` inside its proof; its statement is that the cup square is injective when `H₁` is killed by `2`."
+B. BocksteinCup.lean, `local macro "cochains("` and `local macro "val("`: CLAUDE.md prefers definitions to custom term syntax. Main has a precedent (`evenH(` in Projectivization/Chern/*). Replace them by private reducible definitions, or say in the docstring why not. (`evenH(` in Pontryagin/Basic.lean copies the precedent; no change.)
+C. Imports `RestrictScalars.Unit` and `Cohomology.Bockstein`: check whether they are still needed beside `BaseChange.Bockstein`. Remove the extra blank lines (221, 222, 292).
 
-## 10. rel-bordism-group: after 9 and bordism-trans, bordism-group (both still not merged)
-A. The boundary map and exact sequences quoted as target are not in this PR. Put first:
-   "Target: `TauCetiRoadmap/TangentialBordism/README.md`, "3.1 Bordism quotient (B2.1)": "Prove all abelian group laws, pushforward identity/composition and homotopy invariance." and "the parameter and pair versions are constructed here from B1"; also the check of 3.3, "For (X,X), every relative group is 0"."
-   and extend "Not here": "Section 3.1 wants the quotient over the small representatives of B1. Here it is over all cycles in `Type u`; the comparison is not here."
-A. (with 13 and 15) Define the map induced by a subset here, once. See 15.
+## 10. integral-stiefel-whitney-reduction: waits for 8 and 9, and for the decision on 9
+Formula right: `w₁ w_j + (j+1) w_{j+1}`, equal to the roadmap's `(j−1)` mod 2; `W₃ ↦ w₃ + w₁ w₂`.
+Jordan's library has only definitions here (`SatisfiesWuFormula`, `wuClass`); no such formula for `w_j` proved. No open pull request with it.
+If 9 is not opened, this one needs its two results in some other way.
 
-## 11. rel-bordism-boundary: after 9 and bordism-trans
-B. The files import only Relative.Trans and Bordism.Trans, not Group. WAITING line: "WAITING on `claude/rel-bordism-trans` and `claude/bordism-trans`."
-C. "the null-bordism is the free face": it is the free face enlarged by a collar. Say so in the module docstring and in the description.
+## 11. complexification-metric: can be opened now, after the text fix
+A. Q2 says that main's Riemannian file does not give fibre inner products or topological statements. That file (`Geometry/Manifold/VectorBundle/Riemannian/Complexification.lean`) does have the fibre inner product `complexificationInnerProductSpace` of a smooth metric, its values on pure tensors, and continuity of the fibre norm. Replace "and `Geometry/Manifold/…` a smooth metric on the complexification of a smooth bundle. Neither gives fibre inner products for Mathlib's norm on `ℂ ⊗[ℝ] E x` or statements for topological bundles." by:
+   "and `Geometry/Manifold/VectorBundle/Riemannian/Complexification.lean` the same Hermitian form for a smooth metric `g` on a smooth bundle, with its values on pure tensors and the continuity of its fibre norm. That inner product is built from `g`, not from an inner product on the fibres `E x`, and needs a smooth structure; `TauCeti.chernClass` takes fibre inner products on a topological bundle."
+B. A reviewer will ask why the formula on pure tensors is proved twice. Either deduce main's version from the new linear-algebra file, or answer: "The smooth version can be deduced from this one in a separate refactoring."
 
-## 12. rel-bordism-exact: after 10, 11
-C. `_root_.TauCeti.RelBordant.boundary` is declared from inside `namespace RelBordismGroup`. Close the namespace first or move it to Boundary.lean.
+## 12. pontryagin-classes: text fix; waits for complexification-metric
+Definition right: `pᵢ = (−1)ⁱ c₂ᵢ(ℂ ⊗ E)`; the correction term of the sum formula is in the right degrees.
+A. Q2, last sentence: "without theorems about them, and studies `p₁`" understates Jordan's library. Replace the sentence by:
+   "Outside Tau Ceti, the library `formal-math-library/quantum-topology` defines Pontryagin classes from an abstract system of Chern classes, without theorems about them. For `p₁` it proves existence and uniqueness over a compact base, and invariance under bundle maps over homeomorphisms (`IsFirstPontryaginClass`). The higher classes, the sum formula, stability and vanishing were not found there."
+B. The text says that #73883 "defines … as `-c₂` of its complexification". Its description does not say this as a definition and its files could not be read. Replace "defines the first Pontryagin class … and proves `p₁ = c₁² - 2c₂`" by "computes the first Pontryagin class of the real bundle underlying a complex bundle, `p₁ = c₁² - 2c₂`, through `ℂ ⊗ E ≅ E ⊕ Ē`", unless someone has read its files.
+B. If #73883 lands first there will be two definitions of `p₁` in neighbouring folders (`Chern/Pontryagin/`, `Pontryagin/`). Then make one the case `i = 1` of the other in this pull request; a sentence for later will not satisfy the reviewer.
 
-## 13. rel-bordism-triple: after 12 (and 15 or 10, by the choice in 15)
-A. `mapSubtype A B` and `excisionMap B A` of branch 15 are the same definition with the same `_mk` lemma. See 15.
-A. `private abbrev incl` restates Mathlib's `ContinuousMap.subtypeVal`. Delete it and replace `incl A` by `(ContinuousMap.subtypeVal A)` and `incl _` by `(ContinuousMap.subtypeVal _)` (not compiled).
+## 13. pontryagin-mod-two: ready, but waits for pontryagin-classes
+`cⱼ(ℂ ⊗ E) ≡ wⱼ²` and `pᵢ ≡ w₂ᵢ²` right. Jordan's library: not found.
+C. Q3 admits that no counterexample is known without Hausdorff; by the template such a line begins with `declined`. Replace "Q3 Hypotheses: checked —" by "Q3 Hypotheses: declined —".
 
-## 14. rel-bordism-cut: after 5, 7, 9
-A. Q3 says itself that the conclusion of `relBordant_of_mapsTo_interior` holds without "the cycles go to the interior of `B`". Begin the line with "Q3 Hypotheses: declined —" and write "`relBordant_of_mapsTo_interior`, the cycles go to the interior of `B`: declined; the conclusion holds without it, but this is proved by excision, which uses this lemma."
-B. Private `exists_mem_Ioo_isRegularValue` is a case of main's `exists_mem_Ioo_forall_isRegularValue_of_contMDiffOn` (Sard/Countable.lean). Use that with a one-element index type (not compiled), or say in Q2 why it does not apply.
+## 14. complexification-euler-class: can be opened now, after the text fix
+Sign right: `(−1)^{n(n−1)/2}`, as for the orientation of `ℂ ⊗ W ≅ W ⊕ W`.
+A. Q2, add: "Outside Tau Ceti, the library `formal-math-library/quantum-topology` proves the case of a complex line bundle `V` over a compact base in terms of Chern classes, `c₂(ℂ ⊗ V) = -c₁(V)²` (`eq_neg_cup_of_isChernClass_complexified`). General rank and the orientation statement were not found there."
+B. Placement: main has `Topology/VectorBundle/Orientation/Complex/Complexification.lean` with the 2-torsion theorem on the same class. Put the new theorem there if the imports allow it, or say why it has its own file.
 
-## 15. rel-bordism-excision: after 10, 14
-A. Duplicate definition: `excisionMap A B : (B, A ∩ B) → (X, A)` is `mapSubtype B A` of branch 13, letter for letter up to the names. A reviewer will block the second one. Keep one, in Group.lean (branch 10), after `map_mk`, with explicit `A B` (not compiled):
-   ```
-   variable (A B) in
-   /-- The homomorphism from the bordism group of `(A, A ∩ B)` to that of `(X, B)` induced by the
-   inclusion of `A`. -/
-   def mapSubtype : RelBordismGroup.{u} n A (Subtype.val ⁻¹' B) →+ RelBordismGroup.{u} n X B :=
-     map (.subtypeVal A) fun _ hx ↦ hx
-
-   /-- The homomorphism `mapSubtype` on the class of a relative cycle. -/
-   @[simp] theorem mapSubtype_mk (s : RelBordismCycle.{u} n A (Subtype.val ⁻¹' B)) :
-       mapSubtype A B (mk s) = mk (s.map (.subtypeVal A) fun _ hx ↦ hx) :=
-     map_mk _ _ s
-   ```
-   Move `excisionMap_map` with it as `mapSubtype_map` (proof unchanged up to names). Delete `mapSubtype`, `mapSubtype_mk` from Triple.lean and `excisionMap`, `_mk`, `_map` from Excision.lean; there write `mapSubtype B A` for `excisionMap A B`, so `mapSubtype_bijective (h : interior A ∪ interior B = univ) : Bijective (mapSubtype B A)`. Mayer–Vietoris follows. Keep `excisionEquiv`.
-B. The code uses Group and Cut, not Exact. WAITING line: "WAITING on `claude/rel-bordism-group` and `claude/rel-bordism-cut`."
-
-## 16. rel-bordism-mayer-vietoris: after 12, 15
-A. `private abbrev incl` again, as in 13: Mathlib's `ContinuousMap.subtypeVal`.
-B. The connecting map cannot be computed from outside: `mayerVietorisBoundary_eq` is private and uses the private `interEquiv`. Its codomain is recovered from `B` by an equality of sets, so state it publicly after pushing to `B` or with the map from the preimage (not compiled):
-   ```
-   /-- The connecting homomorphism: if a class `x` of `(B, A ∩ B)` and a class `w` of `X` agree over
-   `(X, A)`, it sends `w` to the boundary of `x`. -/
-   theorem mayerVietorisBoundary_eq (h : interior A ∪ interior B = univ)
-       {w : BordismGroup.{u} (n + 1) X} {x : RelBordismGroup.{u} (n + 1) B (Subtype.val ⁻¹' A)}
-       (hx : excisionMap A B x = ofAbsolute (n + 1) A w) :
-       map (.inclusion inter_subset_right) (mayerVietorisBoundary h w) =
-         map (.subtypeVal _) (boundary x)
-   ```
-   It follows from the present private lemma and `map_inter_right`. It determines the class only after mapping to `B`; if a full characterisation is wanted, make `interEquiv` and the private lemma public.
-
-## ORDER
-Now, after the text changes: 2, 3, 4, 5; 1 after the decision on `sumMap`.
-Then 6; then 7 and 8 together; then 9; with bordism-trans and bordism-group merged: 10, 11 and 14 together; then 12 and 15; then 13 and 16.
-Stacked pull requests are not allowed, so each step waits for the merge of the one before. Sizes and cuts are reasonable; all proofs are at most 50 lines without the statement and no line exceeds 100 characters.
+## 15. pontryagin-euler-class: text fix; waits for 12 and 14
+`pᵣ = e²` with sign 1, right.
+A. Q2, add: "Outside Tau Ceti, the library `formal-math-library/quantum-topology` has the case `r = 1` for the plane bundle underlying a complex line bundle over a compact base, as `c₂(ℂ ⊗ V) = -c₁(V)²` (`eq_neg_cup_of_isChernClass_complexified`)."
+C. #73384 (open) also compares the top Chern class with the Euler class; the proof uses the version already on main.

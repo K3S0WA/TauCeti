@@ -1,169 +1,143 @@
-# Review of 24 branches (traces, reduced and unreduced theories, bordism as a theory), night of 31 December 2026
+# Review of 16 relative-bordism branches, 30/31 December 2026
 
 Read-only review: nothing built, no tree changed. Lean marked (not compiled) must be built first.
-Heads reviewed: refs `fork/claude/<name>`, fetched 02:55 UTC; they were equal to the local branches. If the rebasing agent has pushed since then, the text findings still have to be compared with the new heads.
-Statements first, then proofs. No false, vacuous or circular theorem was found.
-Merge: `git merge-tree` with origin/main (9a5cc9ccf8): no conflict for 23 branches, **a conflict for canonical-trace**. That does not show that they compile there; groups 1 and 2 have older bases (454fb9bf9e, addc90d24).
-Roadmap quotes: all exact (TracesOnCStarAlgebras, GeneralizedCohomology 1.2 and 1.3, TangentialBordism 2.6 and 3.3).
-Not checked: the builds; page and item numbers in books and papers (none was opened); files of other people's pull requests (searched by title and text only).
-"Jordan's library" = formal-math-library/quantum-topology at cc485809, paths below `library/`, searched by keyword in the declaration list; four of its files were opened.
-Severity: A = must change before opening, B = a reviewer will probably ask for it, C = small.
-All WAITING lines must be deleted before opening (not repeated below).
+Every file and description was read, statements first. No false or vacuous theorem was found.
+Base: all branches sit on origin/main 9a5cc9ccf8. Severity: A = must change before opening, B = a reviewer will probably ask for it, C = small.
+Roadmap: every quoted sentence is in TangentialBordism/README.md word for word. Three descriptions quote the wrong section (4, 9, 10).
+Open pull requests: titles and descriptions searched (relative bordism, bordism group, bordism excision, boundary pushout, regular sublevel, codimension zero embedding, immersion of a disjoint union, collar extension). No duplicate. #76483 (frontiers of embedded manifold interiors) is topological, by invariance of domain; it is near branch 3 but has no smooth statement and no extension. Name it in Q2 of branch 3. Mathlib: #31350 (open), #23138 (closed), absolute bordism only.
+Not checked: the builds; the page and item numbers in Conner–Floyd (the book was not available here; the comparison below uses the relation as I know it).
 
-**Openable now:** trace-closed-domain, trace-regularization, trace-pedersen, trace-hilbert-algebra, quotient-excision. **After a rebase and a rebuild:** canonical-trace. All others wait.
+## JORDAN'S LIBRARY: ONE REAL OVERLAP
+"Jordan's library" = formal-math-library/quantum-topology, paths below `library/`, searched by keyword in the declaration list; four files opened.
+- **`IsImmersion.sumMap` and, in part, `IsSmoothEmbedding.sumMap` of rel-bordism-basic are proved there**: Canon/Geometry/Manifold/Bordism/SmoothCob/Construction/Sum.lean, `EmbeddingAux.isImmersionOfComplement_sumMap` (any models and smoothness, for a common complement `F`), `EmbeddingAux.isEmbedding_sumMap`, and `smoothEmbeddingSumMap` (closed n-manifolds into manifolds modelled on `𝓡 n × 𝓡∂ 1`). By our rule these must not be opened as our results. See 1.
+- Near, but not the same: Canon/Lemmas/Manifold/CodimensionZero.lean, `mem_nhds_of_isImmersion_of_isInteriorPoint`: only for the inclusion of a subset `M` of a vector space, conclusion `M ∈ 𝓝 x`. Branch 3 (general manifolds, local diffeomorphism, extension by zero) is not there.
+- Near, but not the same: Canon/Bridge/Proofs/Manifold3/CyclicSurgery/BoundarySlope/Straight/PushCollar.lean, `continuous_extend_collar` and the crushing homotopy after it: the continuous case for a collar of a torus only. collar-extend has any compact `N` (its continuous part mostly restates main's `IsOpenEmbedding.exists_continuousMap_extend_id` for collars) and the smooth version, which is not there.
+- Absolute groups are there (oriented `BordismB.SingularBordismGroup`, `UnorientedCobordismGroup X n`, `FramedBordismGroup`). **Relative cycles, bordism of pairs, exact sequences of pairs or triples, geometric excision and Mayer–Vietoris for bordism: nothing found.** "Excision" there concerns cobordism categories and singular homology.
 
-Recurring A, called (Q3) below: by the template a Q3 line that admits a hypothesis without a counterexample must begin with "declined". Replace "- Q3 Hypotheses: checked —" by "- Q3 Hypotheses: declined —"; the rest of the line can stay unless another text is given.
+## THE DEFINITIONS
+Written out. `RelBordismCycle n X A`: a compact Hausdorff smooth n-manifold `M` with boundary and a continuous `f : M → X` with `f(∂M) ⊆ A`. `RelBordism s t`: a compact Hausdorff smooth (n+1)-manifold `W` with smooth boundary, a continuous `F : W → X`, and a smooth embedding `s.M ⊔ t.M → ∂W` (codimension zero) such that `F` restricts to the two maps and `F(z) ∈ A` for every `z ∈ ∂W` outside the image.
+This is Conner and Floyd's relation (`M₁ ⊔ M₂` a regular submanifold of `∂W`, the rest to `A`), unoriented. Nothing is needed on `∂(s.M)`: it goes to `A` because `s` is a cycle. It is the relation of §2.5 and §3.3 except for the corner, see 1 A.
+Tests, all right:
+- n = 0: the model is `𝓡 0`, cycles are finite sets of points, `W` is a compact 1-manifold. Injectivity stops three points from bounding.
+- X a point, A empty: the embedding is onto `∂W`. This is absolute bordism (proved: `emptyEquiv`).
+- A = X: the condition on the free face is empty, every cycle is zero (proved: `Subsingleton`).
+- (Dⁿ, Sⁿ⁻¹) → (X, A) with only the boundary going to `A`: a cycle, in general not zero. If all of `Dⁿ` goes to `A`: zero.
+- ([0,1], {0,1}): the interval is a cycle with non-zero boundary, as the check of §2.5 asks.
+Hidden in hypotheses: nothing harmful. Second countability follows from compactness; Hausdorff is needed (the interval with a doubled end point). `W` is in the universe of the cycles, so the group lies in `Type (max (u+1) v)` and depends on `u` formally. The free face carries no smooth structure of its own; it is an open part of `∂W` together with the common boundary (`freeFace_inter_range_incl`).
 
-## JORDAN'S LIBRARY: TWO THINGS TO DECIDE
-1. **unreduced-mayer-vietoris: most of the sequence is proved there for axiomatic cohomology theories.** The class of theories is different (all topological pairs, values in abelian groups, excision when the closure of `U` lies in the interior of `B`), the connecting map is the same composite with the same sign.
-   - Canon/AlgebraicGeometry/Spectral/ZariskiSpectrum/Boundary.lean: `mayerVietorisBoundary`.
-   - Canon/Lemmas/ComplementaryLemmas/Spectral/KilledProducts.lean: `mayerVietorisBoundary_eq_zero_iff`, exactness at `Eⁿ(A ∩ B)`; also `isBoundaryLinear`, a product formula for the connecting map.
-   - Canon/Lemmas/ComplementaryLemmas/SphereClass/MayerVietoris.lean: exactness at `Eⁿ⁺¹(X)` (`exists_mayerVietorisBoundary_eq`, `pull_mayerVietorisBoundary_subset`, `_compl`) and naturality in the space (`pull_mayerVietorisBoundary`).
-   - Canon/Lemmas/ComplementaryLemmas/RepresentedTheory/MapsOfProducts.lean: `app_mayerVietorisBoundary`, naturality in the theory.
-   - Not found there: exactness at `Eⁿ(A) ⊞ Eⁿ(B)`, the swap rule, two subcomplexes of a CW complex, abelian categories, homology of axiomatic theories, the Barratt–Whitehead sequence and the hexagon lemma in abelian categories.
-   Neither version contains the other: excision for two subcomplexes is a different axiom. But by our rule it must not be opened as if the sequence were new. The coordinator decides whether to open it with the credit in 15, or to leave it for the migration.
-2. **Group 3 rests on bordism-trans, which is held back until Luuk answers.** Seven of its eight branches contain it (all but homology-theory-nonnegative). Nothing in group 3 itself was found there: no relative bordism, exact sequences, compact support, infinite disjoint unions, or homology theory for bordism, and nothing on the unoriented group in dimension zero. Near: in the oriented case Canon/Bordism/Witnesses/WeightedCount.lean (`weightedCountHom : SingularBordismGroup X 0 →+ ℤ`) and Canon/Lemmas/FurtherTheorems/StableTheory/Proofs/Bordism/PointFilling.lean (`isBordantMap_emptyMap_points`: points with signed count zero over each point of `Z` bound). See 19.
-Traces and groups 1 and 2 otherwise: only finite traces on II₁ factors, `IsTraceClass`, and definitions of reduced and unreduced theories (Canon/AlgebraicTopology/HomologyTheory/{EilenbergSteenrod,Reduced}.lean, `PointedQuotient`, `InclusionCofiber.collapseCone`). No equivalence of reduced and unreduced theories, no lower semicontinuous traces, no Pedersen ideal, no Hilbert algebras were found.
+## THE THEOREMS
+Group laws, exactness of the pair (also at the end in degree 0), triple, excision and Mayer–Vietoris say what their docstrings say.
+Excision: interiors of `A` and `B` cover `X`; `map_compl_bijective` is the usual form, closure `U` ⊆ interior `A`. Mayer–Vietoris: `c ↦ (c, c)`, `(a, b) ↦ a - b`, composite zero. The connecting map is taken through the piece over `B`; the other choice differs by a sign, which is no difference here since `2x = 0`.
 
-## OPEN PULL REQUESTS
-No duplicate. Traces, Pedersen, Combes, Hilbert algebra: none. #75772 (Puppe sequence for homotopy classes) is named in reduced-pair-sequence. Bordism: only our #76294 and #76299. Mayer–Vietoris: our #76494; #67556 (families of subcomplexes are excisive, for singular chains) is about chains, not theories.
+## 1. rel-bordism-basic: ready after two A changes
+A. Jordan (above). `IsImmersion.sumMap` and `IsSmoothEmbedding.sumMap` are used in Basic, Cylinder and Trans, so they cannot just be deleted. Do not list them as a result. Smallest honest form, if the rule allows a helper (coordinator to decide): replace the bullet "For this: …" of the description by
+   "For this, a helper: the disjoint union of two smooth embeddings is one (`IsSmoothEmbedding.sumMap`). This is also proved, with charts, in formal-math-library/quantum-topology (`EmbeddingAux.isImmersionOfComplement_sumMap`, `smoothEmbeddingSumMap`, the latter for closed manifolds in the boundary of a product model). The proof here is independent and uses the local diffeomorphisms `Sum.inl` and `Sum.inr` of main."
+   and add the same credit to the module docstring of SmoothEmbedding/Sum.lean. "Independent" only if the author did not see that file. If the rule allows no helper: ask David Jordan to contribute it, and all of 1 and 6–16 wait.
+A. The roadmap asks for more than the description admits. Conventions: "relative bordisms have an additional face mapping into A, collars along every face and compatible corner intersections". Replace the paragraph "The manifold `W` has no corners. …" by:
+   "The manifold `W` has no corners. The roadmap describes relative bordisms with 'an additional face mapping into A, collars along every face and compatible corner intersections'. Here the corner between the cycles and the free face is rounded, as in Conner and Floyd, so the definition needs only manifolds with smooth boundary. The intersection of the faces is kept as a theorem: the free face meets each cycle exactly in its boundary (`freeFace_inter_range_incl`). A comparison with bordisms with corners is not here; it is not needed for the groups or the exact sequences."
+B. `isSmoothEmbedding_incl_inl` and `isSmoothEmbedding_incl_inr` are in End.lean, but `absorbRight` here proves the first one inline. Move both to Basic.lean, after `isSmoothEmbedding_incl`, and use in `absorbRight` (not compiled):
+   `isSmoothEmbedding_comp_diffeomorph (f := b.incl ∘ Sum.inl) (.sumEmpty (borderedModel n) s.M ∞) b.isSmoothEmbedding_incl_inl`.
+B. Size: 609 lines in three files. Sum.lean is independent; a reviewer may ask for its own PR.
+B. Here and in all later branches: `⟨Subtype.val, continuous_subtypeVal⟩` is Mathlib's `ContinuousMap.subtypeVal _`, which main uses widely. Replace (not compiled; the maps are definitionally equal).
 
-# Group 1: traces, and excision for quotients
+## 2. collar-extend: ready after the text changes
+B. Module docstring, "Together the two applications say that a compact manifold `M` is, up to a homotopy fixing `∂M`, …": this is not proved. Delete the sentence.
+B. `contMDiff_comp_slice`, `contMDiff_lift_slice`: the names say only "smooth", the docstrings say "is an immersion". The theorems prove smoothness and an injective differential; Mathlib's `IsImmersion` is stronger as a definition. In both docstrings replace "is an immersion" by "is smooth with injective differential", and in the description "slices of the collar are immersed" by "slices of the collar are smooth with injective differential".
+C. Description, third bullet: `c` is undefined. Replace "and whose level sets for values in `[1, 2)` are the slices of the collar at depth `c / 8`" by "and whose level set at `c ∈ [1, 2)` is the slice of the collar at depth `c / 8`".
+C. Description, second bullet: "for a function on the collar and a global function" → "for a map on the collar and a global map to a manifold".
+C. Q3, `k ≠ 0`: replace "a continuous collar gives no differentiable line" by: "`W = [0, ∞)` with a collar whose depth function is a homeomorphism equal to `d(w) = 1/2 + (w - 1/2)^3` near `w = 1/2`, and `f = d`. Then `f` along the collar line is the depth, with derivative `1`, and `f` has derivative zero at `w = 1/2`." Also list `[CompactSpace ∂W]` in `contMDiff_extend`.
 
-## 1. trace-closed-domain: ready, openable now, first of the traces
-Theorems, quote and Q3 counterexamples are right.
-B. `closedDomain` is also the closure of `𝔫_τ`, since `𝔪_τ ⊆ 𝔫_τ ⊆ closedDomain`. Branch 2 needs exactly this. Add (not compiled; check the coercions):
+## 3. codim-zero-embedding: ready after the text changes
+A. Q3 admits a hypothesis without a counterexample (`1 ≤ n`), so by the template the line must begin with "declined". Replace "Q3 Hypotheses: checked —" by "Q3 Hypotheses: declined —", and the last sentence by "`1 ≤ n`: declined; the proof is by the inverse function theorem, and I have no counterexample for `n = 0`."
+   The hypothesis is probably unnecessary: an immersion of codimension zero is in suitable charts a linear isomorphism. That proof would have to show that these charts send interior points to interior points.
+A. "The same regular values" is claimed, one direction is proved. Three places:
+   - docstring of `isRegularValue_extend_zero`: "A nonzero regular value of `α` is a regular value of its extension by zero."
+   - module docstring, "with the same regular values different from zero": "and nonzero regular values of the function are regular values of the extension".
+   - description, likewise if it says "same". Or prove the converse.
+A. "constant on `∂M`" reads as a constant map; the hypothesis is `R (u, x) = x`. Module docstring, docstring of `continuous_extend_snd`, second bullet of the description, and Q3 ("`R` constant on the boundary"): replace "constant on `∂M`" by "which is the identity on `∂M` at all times".
+B. Q2 should add: "Main has `Manifold.IsImmersion.isLocalDiffeomorph` for a source without boundary; here the source may have boundary, and the statement is at interior points."
+
+## 4. glue-regular-value: ready after one text change
+A. Transitivity is a target of §2.4, not of §2.5. Replace "2.5 Relative cycles (B1.3)" (transitivity of relative bordism) by:
+   "2.4 Collared witnesses (B1.2)": "Prove reflexivity, symmetry and transitivity by these witnesses, including their relative versions."
+B. `BoundaryPushout.exists_continuousMap` is an existence statement around Mathlib's `IsPushout.continuousMapDesc`. Main defines such a map in the parallel case (`ComponentPushout.desc`). Make it a definition `desc` with the two simp lemmas, or say in the docstring why existence is enough.
+
+## 5. sublevel-embedding: ready
+No finding. It has nothing to do with relative bordism itself; it can go at any time.
+
+## 6. rel-bordism-sublevel: after 1
+A. Q3 says "The conditions on the derivative of `κ` are part of the definition of a smooth embedding". That is no counterexample. Begin the line with "declined", and replace the sentence by "Declined: the condition on the derivative of `κ`, which is needed for the conclusion 'smooth embedding' by this proof; I have no counterexample. `N` Hausdorff: the interval with a doubled end point bounds three points."
+
+## 7. rel-bordism-cylinder: after 2, 3, 4, 6
+B. `nonempty_of_rounded_cylinder` assumes `hβ0 : ∀ y, 0 ≤ β y`, not named in Q3. It is unnecessary: it is used only for compactness, and `β` is bounded below since `P` is compact. Remove it and prove `hc` with (not compiled)
+   `obtain ⟨m, hm⟩ := (isCompact_range hβ.continuous).bddBelow`
+   and the interval `Icc (-(1 + |m|)) (1 + |m|)`, from `τ² ≤ 1 - m ≤ (1 + |m|)²` (`abs_le_of_sq_le_sq`). Otherwise begin Q3 with "declined" and name it.
+B. Name also §2.4 as target ("Prove reflexivity, …", as in 4) for `nonempty_refl`.
+
+## 8. rel-bordism-end: after 1, 2, 3 (not 7)
+A. Q3: "`α ≥ 0`: … I have no counterexample." The line must begin with "Q3 Hypotheses: declined —".
+B. The WAITING line is stricter than the code, which imports Basic, Collar.Extend and SmoothEmbedding.CodimensionZero, not Cylinder. Replace by "WAITING on `claude/rel-bordism-basic`, `claude/collar-extend` and `claude/codim-zero-embedding`." Then 7 and 8 can be reviewed at the same time. The docstring then may not refer to `exists_depth_push` as if it were in an imported file.
+B. `endProfile`, its lemmas and `depthQuarter` are public names directly in `TauCeti` for one construction. Move them to the namespace `RelBordism`.
+B. `isSmoothEmbedding_incl_inl/_inr` belong in Basic.lean (see 1).
+B. Target: name §2.4 ("Construct cylinders, reversed witnesses, disjoint union and gluing.") besides §2.5.
+
+## 9. rel-bordism-trans: after 7, 8
+A. The target is in the wrong section. Replace "2.5 Relative cycles (B1.3)", "Construct relative cycles and bordisms on pairs"; the quotient is needed for …" by:
+   "2.4 Collared witnesses (B1.2)": "Prove reflexivity, symmetry and transitivity by these witnesses, including their relative versions.", with the API item "collar gluing composes witnesses". The equivalence relation is needed for "3.1 Bordism quotient (B2.1)".
+
+## 10. rel-bordism-group: after 9 and bordism-trans, bordism-group (both still not merged)
+A. The boundary map and exact sequences quoted as target are not in this PR. Put first:
+   "Target: `TauCetiRoadmap/TangentialBordism/README.md`, "3.1 Bordism quotient (B2.1)": "Prove all abelian group laws, pushforward identity/composition and homotopy invariance." and "the parameter and pair versions are constructed here from B1"; also the check of 3.3, "For (X,X), every relative group is 0"."
+   and extend "Not here": "Section 3.1 wants the quotient over the small representatives of B1. Here it is over all cycles in `Type u`; the comparison is not here."
+A. (with 13 and 15) Define the map induced by a subset here, once. See 15.
+
+## 11. rel-bordism-boundary: after 9 and bordism-trans
+B. The files import only Relative.Trans and Bordism.Trans, not Group. WAITING line: "WAITING on `claude/rel-bordism-trans` and `claude/bordism-trans`."
+C. "the null-bordism is the free face": it is the free face enlarged by a collar. Say so in the module docstring and in the description.
+
+## 12. rel-bordism-exact: after 10, 11
+C. `_root_.TauCeti.RelBordant.boundary` is declared from inside `namespace RelBordismGroup`. Close the namespace first or move it to Boundary.lean.
+
+## 13. rel-bordism-triple: after 12 (and 15 or 10, by the choice in 15)
+A. `mapSubtype A B` and `excisionMap B A` of branch 15 are the same definition with the same `_mk` lemma. See 15.
+A. `private abbrev incl` restates Mathlib's `ContinuousMap.subtypeVal`. Delete it and replace `incl A` by `(ContinuousMap.subtypeVal A)` and `incl _` by `(ContinuousMap.subtypeVal _)` (not compiled).
+
+## 14. rel-bordism-cut: after 5, 7, 9
+A. Q3 says itself that the conclusion of `relBordant_of_mapsTo_interior` holds without "the cycles go to the interior of `B`". Begin the line with "Q3 Hypotheses: declined —" and write "`relBordant_of_mapsTo_interior`, the cycles go to the interior of `B`: declined; the conclusion holds without it, but this is proved by excision, which uses this lemma."
+B. Private `exists_mem_Ioo_isRegularValue` is a case of main's `exists_mem_Ioo_forall_isRegularValue_of_contMDiffOn` (Sard/Countable.lean). Use that with a one-element index type (not compiled), or say in Q2 why it does not apply.
+
+## 15. rel-bordism-excision: after 10, 14
+A. Duplicate definition: `excisionMap A B : (B, A ∩ B) → (X, A)` is `mapSubtype B A` of branch 13, letter for letter up to the names. A reviewer will block the second one. Keep one, in Group.lean (branch 10), after `map_mk`, with explicit `A B` (not compiled):
    ```
-   /-- The closure of the ideal `𝔫_τ` of square-integrable elements is the closed domain ideal. -/
-   theorem closure_sqIntegrable (hτ : IsTrace τ) : closure (sqIntegrable τ) = hτ.closedDomain :=
-     (closure_minimal hτ.sqIntegrable_subset_closedDomain hτ.isClosed_closedDomain).antisymm
-       (by rw [coe_closedDomain]; exact closure_mono hτ.domain_subset_sqIntegrable)
+   variable (A B) in
+   /-- The homomorphism from the bordism group of `(A, A ∩ B)` to that of `(X, B)` induced by the
+   inclusion of `A`. -/
+   def mapSubtype : RelBordismGroup.{u} n A (Subtype.val ⁻¹' B) →+ RelBordismGroup.{u} n X B :=
+     map (.subtypeVal A) fun _ hx ↦ hx
+
+   /-- The homomorphism `mapSubtype` on the class of a relative cycle. -/
+   @[simp] theorem mapSubtype_mk (s : RelBordismCycle.{u} n A (Subtype.val ⁻¹' B)) :
+       mapSubtype A B (mk s) = mk (s.map (.subtypeVal A) fun _ hx ↦ hx) :=
+     map_mk _ _ s
    ```
+   Move `excisionMap_map` with it as `mapSubtype_map` (proof unchanged up to names). Delete `mapSubtype`, `mapSubtype_mk` from Triple.lean and `excisionMap`, `_mk`, `_map` from Excision.lean; there write `mapSubtype B A` for `excisionMap A B`, so `mapSubtype_bijective (h : interior A ∪ interior B = univ) : Bijective (mapSubtype B A)`. Mayer–Vietoris follows. Keep `excisionEquiv`.
+B. The code uses Group and Cut, not Exact. WAITING line: "WAITING on `claude/rel-bordism-group` and `claude/rel-bordism-cut`."
 
-## 2. trace-regularization: ready, openable now; better after 1 has landed
-The result is stronger than the roadmap item (the trace need not be densely defined). Q3 counterexamples checked by hand: right.
-B. `lowerEnvelope_eq_top` is stated with `hτ.sqIntegrableIdeal.topologicalClosure`. This is the same ideal as `closedDomain` of branch 1. If 1 lands first, state it with `x ∉ hτ.closedDomain`. If both are opened together, add to Q2 here:
-   "The closure of `𝔫_τ` in `lowerEnvelope_eq_top` is also the closure of `𝔪_τ`; the pull request on the closed domain ideal gives it a name, and the statement will use that name when both are on main."
-
-## 3. trace-pedersen: ready, openable now
-No finding. All six counterexamples of Q3 are right.
-
-## 4. canonical-trace: mathematics right; rebase first
-A. Conflict in TauCeti/Analysis/OperatorIdeal/Family/TraceClass.lean: main gained `ContinuousLinearMap.comp_comp_mem_traceClass` (#74676) at the place where this branch adds two lemmas, and an entry in the same list of the module docstring. Keep both blocks and both entries; rebuild the file and its importers.
-A. Q2 says that private helpers became public. The diff only adds two lemmas and no private lemma of main changes. Replace "changed — two private helpers became public lemmas of `Family/TraceClass.lean`, next to the same lemmas that exist for the logarithmic ideal." by:
-   "checked — two general lemmas are added to `Family/TraceClass.lean`, next to the same lemmas that exist for the logarithmic ideal. For the Schatten scale main has `mem_finiteSubmodule_schattenOperatorGauge_of_rank_le` and `isCompactOperator_of_schattenGauge_lt_top`; the two lemmas are the case `p = 1`, stated for the trace-class family."
-B. A reviewer may then ask to deduce the two lemmas from the Schatten ones. Do it if a comparison of the two gauges at `p = 1` is on main; otherwise say so in the same line.
-C. Q3, "completeness of the spaces is needed to state the results": correct for the adjoint; leave it.
-
-## 5. trace-hilbert-algebra: ready, openable now
-Definition compared with Dixmier's axioms as I know them: `(x|y) = (y*|x*)`, `(xy|z) = (y|x*z)`, left multiplication bounded, products total. All four are there and nothing more. Takesaki's left Hilbert algebras are more general (`*` only closable); the text does not claim them.
-A. (Q3) Three assumptions on the scalars follow from the axioms and are not mentioned. `StarModule 𝕜 𝔄`: `(cx)*` and `c̄x*` have the same inner product with every `y*`, by the first axiom. `SMulCommClass`: by the second axiom, `x(cy)` and `c(xy)` have the same inner product with every `z`. `IsScalarTower`: from these two by applying `*`. By the template a derivable hypothesis is a finding. Replace the line by:
-   "- Q3 Hypotheses: declined — `StarModule 𝕜 𝔄`, `IsScalarTower 𝕜 𝔄 𝔄` and `SMulCommClass 𝕜 𝔄 𝔄` follow from the axioms and the injectivity of `𝔄 → H`. They are kept, since they say that `𝔄` is a ⋆-algebra over `𝕜`, and the operators on `𝔄` are linear maps only with them. Completeness of `H` is assumed only for the extended operators. Lower semicontinuity in the results on `𝔄_τ` is needed: the module docstring of `Trace/GNS/LowerSemicontinuous.lean` has a trace on `C₀((0,1])` with `π_τ = 0` and `Λ_τ ≠ 0`."
-C. Docstring of the predicate: "Hilbert space `H`", but completeness is not assumed there. Write "inner product space `H`".
-
-## 6. quotient-excision: ready, openable now
-No finding. The four counterexamples of Q3 are right.
-
-# Group 2: reduced and unreduced theories
-**Signs: consistent.** `pairδ` and `unreducedδ` are the suspension isomorphism followed by pullback along `X/A → ΣA` (resp. `Σ(A₊)`), without a sign. On the pair `(CX, X)`: `boundary_cone` says that the boundary map followed by `Σ(X₊) → ΣX` is the class of `(t, x) ↦ [x, 1 - t]`. The reversal of `t` is there, and the suspension isomorphism of `toReduced` is defined by the same collapse. So the unit commutes with the suspension isomorphisms and the counit with the connecting maps, both without a sign. Homology is the opposite category; the suspension isomorphism is inverted, no sign.
-**Additivity: right for infinite families.** The index type is any `ι : Type u`; products in cohomology, coproducts in homology, through the left adjoint `X/A`.
-Descriptions say correctly what is not there: multiplicative theories and arbitrary pointed maps (roadmap 1.2 and 1.3 ask for both).
-Several of these branches carry the commit 21609ab49a "local base: imports" and all prerequisites. Each has to be opened from a fresh branch on main with its own commit only.
-
-## 7. reduced-pair-sequence: ready after the text; waits for #68840, #76296, #76349, #76512, reduced-mapping-cone-cw
-A. (Q3) `exact_mappingCone` for cellular maps only: replace "checked — the basepoint must lie" by "declined — the basepoint must lie", and "Declined: `exact_mappingCone`" by "`exact_mappingCone`".
-B. `exact_mappingCone` exists for cohomology only, while the pair sequence is given for both. Add the homology form by `op` as the other statements, or replace in "Not here": "relative groups." by "relative groups; exactness at the mapping cone in homology."
-
-## 8. pair-mapping-cone: ready; waits for #76680, #76512
-C. "Not here", replace "for a CW pair; this is in the next PR." by "for a CW pair."
-
-## 9. cw-pair-boundary: ready; waits for 8, cw-pair-quotient, #76512
-No finding. The Hawaiian earring example is right: `H₁` of the mapping cone is the reduced `H₀(A)`, countable.
-
-## 10. reduced-to-unreduced: ready; waits for 6, 7, 9, #68840
-No finding of severity A or B.
-C. "Not here", delete "Only the first is needed next."
-
-## 11. cone-cw-pair: ready after the text; waits for 9, 10, reduced-mapping-cone-cw
-A. The WAITING line is incomplete. The code also uses `isIso_quotient_map_of_isHomeomorph`, which branch 10 adds, and the CW structure on the reduced mapping cone. Add `claude/reduced-to-unreduced` and `claude/reduced-mapping-cone-cw`.
-A. (Q3) `exists_map_cone`.
-
-## 12. unreduced-to-reduced: ready after the text; waits for 10, 11, unreduced-triple, cw-pair-quotient-iso
-A. (Q3) abelian category.
-C. `quotient_map_representative` is used only inside `descend`. Make it private, or merge it into `descend_map_quotient_map`.
-
-## 13. reduced-unreduced-equivalence: ready after the text; waits for 12
-A. (Q3) abelian category.
-B. (with 14) The names go in opposite directions: `reducedEquivUnreduced` here, `unreducedHomologyEquivReduced` in 14. Name both by the same direction, for example `UnreducedCohomologyTheory.equivReduced` and `UnreducedHomologyTheory.equivReduced`, and take `.symm` in one of them (not compiled). If the direction in 14 is forced by the opposite category, say so in its docstring.
-
-## 14. reduced-unreduced-homology: ready after the text; waits for 13, unreduced-homology
-A. (Q3) abelian category.
-B. Names, see 13.
-
-## 15. unreduced-mayer-vietoris: decision first (Jordan, above); then waits for #76494, #68840, unreduced-triple
-Exactness at the three middle terms, the second map `(a, b) ↦ a| - b|`, the connecting map (as in May, p. 147, by the roadmap) and the swap rule are right. The sign in the hexagon lemma agrees with Eilenberg–Steenrod I.15 as I know it.
-A. Credit. Q2 names only main. Add to Q2, and the first sentence also to the References of MayerVietoris.lean:
-   "The library of David Jordan and Shayne Longpre (formal-math-library/quantum-topology) has the connecting map for a cohomology theory on all topological pairs with values in abelian groups (`ComplementaryLemmas.mayerVietorisBoundary`), with exactness at `Eⁿ(A ∩ B)` and at `Eⁿ⁺¹(X)`, and naturality. Its excision axiom is about interiors; here the theory is on CW pairs, with excision for two subcomplexes and values in an abelian category. I did not find there exactness at `Eⁿ(A) ⊞ Eⁿ(B)` or the swap rule. No code is taken from it."
-   The last sentence only if it is true.
-A. (Q3) Replace the line by:
-   "- Q3 Hypotheses: declined — `X = A ∪ B` is needed for excision, by which the connecting map is defined. In the ladder `x` has to be an epimorphism only, and `x'` an isomorphism, for the connecting map to be defined. The category is abelian for the diagram chases; I have no counterexample for a weaker assumption."
-B. Two topics: the ladder and hexagon lemmas in `CategoryTheory/Abelian/CommSq/Ladder.lean` do not mention theories. They can be opened as soon as #76494 has landed, as their own pull request. They are also the part that Jordan's library does not have.
-C. The description says that open covers "can be obtained" from this. Nothing here shows it. Replace "from which the one for open covers of the extended theory can be obtained" by "The one for open covers of the extended theory is not here".
-
-## 16. unreduced-homology-mayer-vietoris: ready; waits for 15, unreduced-homology
-Signs `(a, b) ↦ a + b`, `c ↦ (c, -c)` right; the composite is zero. The docstring says that May puts the sign on the other map.
-B. Q3: say also here that the category is abelian, and begin with "declined", as in 15.
-
-# Group 3: bordism as a homology theory
-All except 23 wait for bordism-trans (held back) and bordism-group. The boundary sign is no issue, since `2x = 0`. Dimension zero (cycles are finite sets of points) and negative degrees (value zero, with `𝔑₀(X) → 𝔑₀(X, A)` surjective) are treated correctly. Additivity holds for infinite families: direct sum, by compactness.
-B. (17, 18, 20) `⟨Subtype.val, continuous_subtypeVal⟩` is Mathlib's `ContinuousMap.subtypeVal _`, as in the previous review (not compiled).
-B. (20, 24) The duplicate definition `excisionMap A B` = `mapSubtype B A` found in the previous review is still on the reviewed heads. DisjointUnion.lean and HomologyTheory.lean use it (`excisionMap_bijective`, `excisionMap_mk`, `mapSubtype_mk`, `excisionMap_bijective_of_subcomplexes`), so they change with it.
-
-## 17. bordism-compact-support: ready after the text; waits for rel-bordism-group
-Right without any condition on the topology of `X`. The example in Q3 is right: `[0, 1]` and its finite subsets.
-B. Q3 names one hypothesis. Add: "Directedness in `exists_subset_subcomplex_of_isCompact`: two points, with the family of the two one-point subcomplexes, and `K` both points."
-B. `RelBordismGroup.map_map` is public, the absolute form is the private `map_val_map_inclusion`. Add `BordismGroup.map_map` next to `BordismGroup.map_comp` and use it (not compiled):
+## 16. rel-bordism-mayer-vietoris: after 12, 15
+A. `private abbrev incl` again, as in 13: Mathlib's `ContinuousMap.subtypeVal`.
+B. The connecting map cannot be computed from outside: `mayerVietorisBoundary_eq` is private and uses the private `interEquiv`. Its codomain is recovered from `B` by an equality of sets, so state it publicly after pushing to `B` or with the map from the preimage (not compiled):
    ```
-   theorem map_map {Z : Type*} [TopologicalSpace Z] {h : C(Y, Z)} {g : C(X, Y)} {k : C(X, Z)}
-       (e : ∀ x, h (g x) = k x) (a : BordismGroup.{u} n X) : map h (map g a) = map k a := by
-     obtain rfl : h.comp g = k := ContinuousMap.ext e
-     exact (DFunLike.congr_fun (map_comp h g) a).symm
+   /-- The connecting homomorphism: if a class `x` of `(B, A ∩ B)` and a class `w` of `X` agree over
+   `(X, A)`, it sends `w` to the boundary of `x`. -/
+   theorem mayerVietorisBoundary_eq (h : interior A ∪ interior B = univ)
+       {w : BordismGroup.{u} (n + 1) X} {x : RelBordismGroup.{u} (n + 1) B (Subtype.val ⁻¹' A)}
+       (hx : excisionMap A B x = ofAbsolute (n + 1) A w) :
+       map (.inclusion inter_subset_right) (mayerVietorisBoundary h w) =
+         map (.subtypeVal _) (boundary x)
    ```
-B. The direct-limit lemma and the CW lemma are independent of bordism and can be opened now as small pull requests, if a roadmap target is named for them.
+   It follows from the present private lemma and `map_inter_right`. It determines the class only after mapping to `B`; if a full characterisation is wanted, make `interEquiv` and the private lemma public.
 
-## 18. bordism-pair-isomorphism: ready; waits for rel-bordism-exact
-B. Q3 treats only `A → B`. Add: "`X → Y` has to be an isomorphism too: for `A = B = ∅`, a point in a space of two points."
-
-## 19. bordism-zero: ready after the text; waits for bordism-group
-`𝔑₀(X)` is free over `ℤ/2` on the path components: right for every space. The topologist's sine curve is a right example.
-A. Q3, "none on `X`", is false for `zeroEquivZMod` and `mk_eq_zero_iff_even_card` (path-connected), and `even_ncard_boundary_inter` has two hypotheses on `W`. Replace "checked — none on `X`." by:
-   "checked — `zeroEquiv` has none on `X`. `zeroEquivZMod` and `mk_eq_zero_iff_even_card` need `X` path-connected: two points in different components do not bound. `even_ncard_boundary_inter` needs `W` compact, for `[0, ∞)`, and Hausdorff, for the interval with one end point doubled, which has three boundary points."
-B. `even_ncard_boundary_inter` is about 1-manifolds, not about bordism groups. Move it to Boundary/OneDimensional.lean, after `ModelWithCorners.even_ncard_boundary_euclideanHalfSpace_one`, in that namespace.
-B. Q2, add: "For oriented manifolds formal-math-library/quantum-topology has the homomorphism that counts points with signs (`weightedCountHom`) and that points with signed count zero over each point of a space bound; the unoriented group in dimension zero I did not find there."
-C. Docstring of `BordismGroup.point`: `Ω₀(X)` → `𝔑₀(X)`, the notation of the description and of the later files.
-
-## 20. bordism-disjoint-union: ready after the text; waits for 17, 18, rel-bordism-excision, rel-bordism-triple
-B. Q3 gives a counterexample for one of three hypotheses of `map_bijective_of_isOpenEmbedding`. Add: "`g` an open embedding: the continuous bijection `[0, 1) → S¹` with `A = B = ∅`, in dimension one, goes from `0` to `ℤ/2`. `A = g⁻¹(B)`: the identity of `[0, 1]` with `A = ∅` and `B = [0, 1]`, in dimension zero."
-C. Reference to Milnor without pages: 337–341 (from memory; check).
-
-## 21. rel-bordism-zero: ready; waits for rel-bordism-exact, 19
-No finding.
-
-## 22. rel-bordism-small: ready; waits for rel-bordism-group, bordism-group-small
-B. The proof repeats that of the absolute case (`copy`, `copy_mk`, `copy_copy`, `copy_self`, `copy_add`). Q2 says so honestly, but a reviewer can ask for one proof: the absolute statements are the case `A = ∅` by `emptyEquiv`. Name this possibility in Q2 with the reason for not using it (the absolute groups come first in the order of files).
-
-## 23. homology-theory-nonnegative: ready after one change; waits for #68840, unreduced-homology only
-It does not depend on bordism-trans and can go before the rest of the group.
-B. `[Abelian C]` is stronger than what the proof uses, and Q3 does not mention it. `UnreducedHomologyTheory` asks for zero morphisms only, and the lemmas used (`ShortComplex.exact_iff_epi`, `exact_of_isZero_X₂`) ask for a preadditive category with a zero object. Replace `[Abelian C]` by `[Preadditive C] [HasZeroObject C]` (not compiled), and "with values in an abelian category" in the description by "with values in a preadditive category with a zero object". If it does not compile, begin Q3 with "declined" and name it.
-
-## 24. unoriented-bordism-theory: ready after the text; waits for 20, bordism-subcomplexes, 23
-The connecting map is the boundary followed by the identification of the image of `A` with `A`, as the docstring says. Values are in `AddCommGrpCat.{u + 1}`, also stated.
-A. Credit. The roadmap (end of 3.3) says who has the theorem. Add to the References, and one sentence to the description:
-   "* D. S. Freed, *Bordism: Old and New*, Lecture 12, and H. Miller, *Notes on Cobordism*, Chapter 1, §4, Theorem 4.2, for the fact that bordism is a generalized homology theory. Miller deduces it from the Thom spectrum; the proof here is geometric, as in Conner and Floyd."
-B. The quoted target contains "triple long exact sequences" and "Mayer–Vietoris". Add: "The triple and Mayer–Vietoris sequences are in earlier pull requests; here is the part that makes a theory."
-C. `ofRange` is private and `unorientedBordismTheoryObjEquiv_δ` asks for a map `r` with the same property. The docstring says which map it is; that is enough.
-
-# ORDER
-Now: 1 (then 2), 3, 5, 6; 4 after the rebase.
-Group 2, after the open prerequisites (#68840, #76296, #76349, #76512, #76680) and their unopened successors: 8 and 7; 9; 10; 11; 12; 13; 14. The ladder and hexagon lemmas of 15 after #76494; the rest of 15 and 16 after the decision on Jordan's library.
-Group 3: 23 after #68840 and unreduced-homology. Everything else after Luuk's answer on bordism-trans: 19; 17, 22; 18; 21; 20; 24.
+## ORDER
+Now, after the text changes: 2, 3, 4, 5; 1 after the decision on `sumMap`.
+Then 6; then 7 and 8 together; then 9; with bordism-trans and bordism-group merged: 10, 11 and 14 together; then 12 and 15; then 13 and 16.
+Stacked pull requests are not allowed, so each step waits for the merge of the one before. Sizes and cuts are reasonable; all proofs are at most 50 lines without the statement and no line exceeds 100 characters.

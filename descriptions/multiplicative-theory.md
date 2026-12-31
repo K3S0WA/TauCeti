@@ -15,7 +15,7 @@ Difference from the text of the roadmap: the second suspension law, the right un
 Not here: relative products, examples, representability by ring spectra.
 
 Quality pass:
-- Q1 Mathlib duplicates: checked — no change. Mathlib has no generalized cohomology theories.
+- Q1 Mathlib duplicates: checked — no change. Mathlib has no products on homology or cohomology theories.
 - Q2 Tau Ceti duplicates, on main and in open PRs: checked — no change. Searched on main: `Multiplicative`, `cross`, `ReducedCohomologyTheory`; in open PRs: "smash", "multiplicative cohomology", "cup product", "cross product". The library `formal-math-library/quantum-topology` has a structure `MultiplicativeCohomologyTheory` (`library/Canon/AlgebraicTopology/GeneralizedCohomology/Multiplicative.lean`), with internal and relative cup products and their signs as axioms, for theories on pairs. The present one has only external products of reduced theories as data, and internal products are to be derived from them. No code of it was used.
 - Q3 Hypotheses: checked — no change. The theorems hold for every multiplicative structure.
 - Q4 Section variables: checked — no change.
