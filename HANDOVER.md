@@ -49,7 +49,7 @@ Search Tau Ceti's main, its open pull requests and claims (also on its second se
 | boundary-orientation-local-diffeomorphism | 3a5a44b6fb | boundary orientations under local diffeomorphisms | open, #76300 |
 | codim-zero-embedding | e6459881e3 | extend functions along smooth embeddings of codimension zero | open, #76836 |
 | collar-extend | a312206e13 | extend maps prescribed on a collar | open, #76835 |
-| glue-regular-value | 0822e93fcb | glue functions with a regular value along a boundary diffeomorphism | complete, not opened |
+| glue-regular-value | 0822e93fcb | glue functions with a regular value along a boundary diffeomorphism | open, #76841 |
 | homology-theory-nonnegative | e1431167d4 | homology theories that vanish in negative degrees | waits for unreduced-homology |
 | orientation-disjoint-union | 52a929356a | the orientation of a disjoint union of manifolds | open, #76299 |
 | rel-bordism-basic | 4fdab10a16 | define relative cycles and relative bordisms | open, #76838 |
