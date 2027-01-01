@@ -1,6 +1,6 @@
 # Handover: the `claude/…` branches of this fork
 
-State of 31 December 2026, 07:30 UTC. Written by Claude. Every branch below compiles with Lean, contains no `sorry` and uses only the three standard axioms, but Tau Ceti's own review has approved only what is merged.
+State of 1 January 2027, 09:45 UTC. Written by Claude. Every branch below compiles with Lean, contains no `sorry` and uses only the three standard axioms, but Tau Ceti's own review has approved only what is merged.
 
 This page is about the branches `claude/…` only. The branches `backup/…`, `pr/…` and `programme` (model categories, accessible categories, weak factorization systems, Morse functions) are other work.
 
@@ -46,13 +46,13 @@ Search Tau Ceti's main, its open pull requests and claims (also on its second se
 | bordism-subcomplexes | 119820f777 | excision in unoriented bordism for subcomplexes | waits for rel-bordism-excision, bordism-pair-isomorphism |
 | bordism-trans | e16e4b0857 | compose bordisms and define the bordism relation | open, #76834 |
 | bordism-zero | e15fae99d0 | unoriented bordism in dimension zero | waits for bordism-group |
-| boundary-orientation-local-diffeomorphism | 3a5a44b6fb | boundary orientations under local diffeomorphisms | open, #76300 |
-| codim-zero-embedding | e6459881e3 | extend functions along smooth embeddings of codimension zero | open, #76836 |
+| boundary-orientation-local-diffeomorphism | cf48e02f21 | boundary orientations under local diffeomorphisms | open, #76300 |
+| codim-zero-embedding | ece56fc218 | extend functions along smooth embeddings of codimension zero | open, #76836 |
 | collar-extend | a312206e13 | extend maps prescribed on a collar | open, #76835 |
 | glue-regular-value | 0822e93fcb | glue functions with a regular value along a boundary diffeomorphism | open, #76841 |
 | homology-theory-nonnegative | e1431167d4 | homology theories that vanish in negative degrees | waits for unreduced-homology |
-| orientation-disjoint-union | 52a929356a | the orientation of a disjoint union of manifolds | open, #76299 |
-| rel-bordism-basic | 4fdab10a16 | define relative cycles and relative bordisms | open, #76838 |
+| orientation-disjoint-union | 781245c0dc | the orientation of a disjoint union of manifolds | open, #76299 |
+| rel-bordism-basic | 374ce79cd8 | define relative cycles and relative bordisms | open, #76838 |
 | rel-bordism-boundary | f7708938f6 | the free face of a relative bordism | waits for rel-bordism-trans, bordism-trans |
 | rel-bordism-cut | a17097539f | cut relative cycles and relative bordisms | waits for rel-bordism-trans, sublevel-embedding |
 | rel-bordism-cylinder | 44c0c51db5 | homotopic relative cycles are relatively bordant | waits for rel-bordism-sublevel, collar-extend, codim-zero-embedding, glue-regular-value |
@@ -66,30 +66,30 @@ Search Tau Ceti's main, its open pull requests and claims (also on its second se
 | rel-bordism-trans | ca7d909317 | relative bordism is an equivalence relation | waits for rel-bordism-cylinder, rel-bordism-end |
 | rel-bordism-triple | e91487dd4a | the exact unoriented bordism sequence of a triple | waits for rel-bordism-exact |
 | rel-bordism-zero | 8125c30365 | unoriented bordism of pairs in dimension zero | waits for rel-bordism-exact, bordism-zero |
-| singular-manifold-small | 90feaa7706 | diffeomorphism classes of manifolds over a space are small | open, #76294 |
-| sublevel-embedding | 86f9811359 | the inclusion of a regular sublevel is a smooth embedding | open, #76837 |
+| singular-manifold-small | 28a1ed78e2 | diffeomorphism classes of manifolds over a space are small | open, #76294 |
+| sublevel-embedding | cb4ebbb403 | the inclusion of a regular sublevel is a smooth embedding | open, #76837 |
 | unoriented-bordism-theory | 517a66612d | unoriented bordism is a homology theory on CW pairs | waits for bordism-disjoint-union, bordism-subcomplexes, homology-theory-nonnegative |
 
 ### Characteristic classes
 
 | Branch `claude/…` | Head | Content | State |
 |---|---|---|---|
-| complexification-euler-class | 3420300f39 | the Euler class of a complexification | open, #76752 |
-| complexification-metric | 357db81e7f | the Hermitian metric on the complexification of a vector bundle | open, #76751 |
+| complexification-euler-class | ee6a8a92c0 | the Euler class of a complexification | open, #76752 |
+| complexification-metric | 040b1cc23a | the Hermitian metric on the complexification of a vector bundle | open, #76751 |
 | integral-stiefel-whitney-reduction | 783a6ef343 | integral Stiefel–Whitney classes mod 2 | ON HOLD, overlap with quantum-topology: depends on ring-bockstein-cup |
 | integral-stiefel-whitney | 2cbb842bb2 | integral Stiefel–Whitney classes | waits for ring-bockstein |
 | pontryagin-classes | 70c98cd9b8 | Pontryagin classes | waits for complexification-metric |
 | pontryagin-euler-class | 06d3701ab1 | the top Pontryagin class is the square of the Euler class | waits for pontryagin-classes, complexification-euler-class |
 | pontryagin-mod-two | aa6908e85d | Pontryagin classes mod 2 | waits for pontryagin-classes |
 | ring-bockstein-cup | 619572ff9e | the reduced Bockstein homomorphism is a derivation | ON HOLD, overlap with quantum-topology: Sq¹ and the Cartan formula mod 2 (ours: any coefficient ring) |
-| ring-bockstein | a7e8a9e240 | the Bockstein homomorphism of a quotient of the coefficient ring | open, #76750 |
+| ring-bockstein | 20ae107575 | the Bockstein homomorphism of a quotient of the coefficient ring | open, #76750 |
 
 ### Thom spaces (claim #10545)
 
 | Branch `claude/…` | Head | Content | State |
 |---|---|---|---|
-| thom-collapse | 8fb34df9ec | the collapse map onto a Thom space | open, #76683 |
-| thom-map | 314d6ba1a9 | the universal property and functoriality of Thom spaces | open, #76682 |
+| thom-collapse | 511f29e663 | the collapse map onto a Thom space | open, #76683 |
+| thom-map | 5bd7a077c7 | the universal property and functoriality of Thom spaces | open, #76682 |
 | thom-norm | 58fd2d3c38 | the Thom space does not depend on the fibre norm | waits for thom-map |
 | thom-one-point | a2cb7d3d1c | the Thom space over a compact base is a one-point compactification | waits for thom-map |
 | thom-smash | cfe6054697 | smash products and the Thom space of an external direct sum | waits for thom-map |
@@ -99,11 +99,11 @@ Search Tau Ceti's main, its open pull requests and claims (also on its second se
 
 | Branch `claude/…` | Head | Content | State |
 |---|---|---|---|
-| contractible-fibre | 3901aeed54 | numerable bundles with contractible fibre are homotopy equivalences | open, #76713 |
+| contractible-fibre | 4249dbdb56 | numerable bundles with contractible fibre are homotopy equivalences | open, #76713 |
 | equivariant-extension-cw | b5e424d144 | equivariant maps out of principal bundles over relative CW complexes | ON HOLD, overlap with quantum-topology: equivariant maps out of principal bundles over CW complexes (ours: also relative to any base) |
 | milnor-classifying-map | 65e0182672 | the classifying map of a numerated principal bundle | ON HOLD, overlap with quantum-topology: classifying maps of principal bundles |
 | milnor-classifying-prod | 1732b82503 | Milnor's classifying space of a product of groups | ON HOLD, overlap with quantum-topology: depends on the classification of principal bundles |
-| milnor-equivariant-homotopy | 4ce786ecea | equivariant maps to Milnor's join are unique up to homotopy | open, #76292 |
+| milnor-equivariant-homotopy | 289a304db1 | equivariant maps to Milnor's join are unique up to homotopy | open, #76292 |
 | numerable-principal-classes | 9c01849fe7 | isomorphism classes of numerable principal bundles | ON HOLD, overlap with quantum-topology: classification of principal bundles |
 | principal-bundles-cw | 0353399fab | the classification of principal bundles over CW complexes | ON HOLD, overlap with quantum-topology: classification of principal bundles |
 | principal-classification | c6b939ef29 | the classification of numerable principal bundles | ON HOLD, overlap with quantum-topology: classification of principal bundles |
@@ -115,18 +115,18 @@ Search Tau Ceti's main, its open pull requests and claims (also on its second se
 
 | Branch `claude/…` | Head | Content | State |
 |---|---|---|---|
-| canonical-trace | 52b38ba66c | the canonical trace on bounded and on compact operators | open, #76764 |
+| canonical-trace | 7acb0e51cb | the canonical trace on bounded and on compact operators | open, #76764 |
 | radon-trace-gns | a65f312b51 | the GNS space of the trace of a measure is L² | waits for radon-trace; changes in review-6 |
 | radon-trace-riesz | 9f6cae7398 | densely defined lower semicontinuous traces on C₀(X) are Radon measures | waits for radon-trace, trace-pedersen |
-| radon-trace | 1438401c08 | the trace on C₀(X) given by a measure | needs a rebase and the changes in review-6 |
+| radon-trace | e93e8a5395 | the trace on C₀(X) given by a measure | open, #77772 |
 | trace-closed-domain | 4c48062ed2 | reduction of a trace to its closed domain | superseded: merged by another author on 31 December (#24132 on their second server); only the last theorem, on lower semicontinuity of the restriction, is new |
-| trace-gns-bounded | 3b817c209a | the GNS space of a bounded trace | open, #76765 |
+| trace-gns-bounded | 69e285b684 | the GNS space of a bounded trace | open, #76765 |
 | trace-gns-kernel | 7b472ca9f7 | a semifinite trace is faithful iff its GNS representation is injective | waits for #76757, whose lemma `gnsNonUnitalStarAlgHom_eq_zero_iff` replaces one of this branch |
-| trace-hilbert-algebra | 0f877ad280 | Hilbert algebras, and the Hilbert algebra of a trace | open, #76757 |
-| trace-ideal-correspondence | 0fde7f6328 | traces as densely defined traces on closed ideals | waits for trace-ideal-extension; adapt to `IsTrace.closedDomain` of main |
-| trace-ideal-extension | 3fb0af3b99 | extension by infinity of a trace on a closed ideal | needs a rebase and the small changes in review-6 |
-| trace-pedersen | c0b2067b17 | traces on the Pedersen ideal | open, #76756 |
-| trace-regularization | eea2e6fda4 | the lower semicontinuous regularization of a trace | open, #76763 |
+| trace-hilbert-algebra | c065b6b2fe | Hilbert algebras, and the Hilbert algebra of a trace | open, #76757 |
+| trace-ideal-correspondence | 0fde7f6328 | traces as densely defined traces on closed ideals | open, #77867 |
+| trace-ideal-extension | d0d4aa79e7 | extension by infinity of a trace on a closed ideal | open, #77867 |
+| trace-pedersen | 583787d38d | traces on the Pedersen ideal | open, #76756 |
+| trace-regularization | c6cca223da | the lower semicontinuous regularization of a trace | open, #76763 |
 
 ### Preduals and W*-algebras (claims #8538, #10547)
 
@@ -134,16 +134,16 @@ Search Tau Ceti's main, its open pull requests and claims (also on its second se
 |---|---|---|---|
 | predual-jordan | 4050a9c96a | positive functionals in the predual of a von Neumann algebra | superseded by wstar-jordan |
 | predual-mul | 28de257cf5 | multiplication in a W⋆-algebra is separately weak-⋆ continuous | waits for predual-star, #76631, #74043, projections-span, #76632 |
-| predual-order | f5d5c4c4c1 | the order of a C⋆-algebra with a predual | open, #76631 |
+| predual-order | a79f63e4d0 | the order of a C⋆-algebra with a predual | open, #76631 |
 | predual-separable | 0dce59cc09 | von Neumann algebras with separable predual | waits for von-neumann-predual, trace-class-duality, predual-weak-star-closed, ultraweak-weak-star |
 | predual-star | 99b4442b9e | the star and positivity in a C⋆-algebra with a predual | waits for predual-order, #76631, dixmier-ng, #74043 |
 | predual-transport | ca6b9fc816 | preduals of retracts and of conjugate spaces | open, #76293 |
 | predual-unique | 29adad6b27 | the predual of a W⋆-algebra is unique | waits for predual-mul, predual-star, #76631, #76632, #74043 |
-| predual-weak-star-closed | a526ea6f26 | preduals of weak-* closed subspaces | open, #76681 |
-| projections-span | b73628b036 | projections span a monotone σ-complete C⋆-algebra | open, #76632 |
+| predual-weak-star-closed | e5e21a9f1e | preduals of weak-* closed subspaces | open, #76681 |
+| projections-span | 6138b99cbe | projections span a monotone σ-complete C⋆-algebra | open, #76632 |
 | sakai | c094683eb8 | Sakai's theorem on W⋆-algebras | waits for predual-mul, predual-star, #76631, #76632, #74043 |
 | separable-representation | 928b886f48 | W⋆-algebras with separable predual | waits for sakai, predual-mul, predual-star, #76631, #76632, #74043 |
-| trace-class-duality | 1a2ce62765 | the dual of the trace class is the space of bounded operators | open, #76712 |
+| trace-class-duality | 6a1766ba5e | the dual of the trace class is the space of bounded operators | open, #76712 |
 | ultraweak-weak-star | c6a7d690e9 | the ultraweak topology is the weak-* topology of the trace class | waits for trace-class-duality |
 | von-neumann-predual | eaff643eb8 | the predual of a von Neumann algebra | waits for trace-class-duality, predual-weak-star-closed, ultraweak-weak-star |
 | wstar-jordan | 9687708c1c | Jordan decomposition in the predual of a W⋆-algebra | waits for predual-star, #76631, #74043 |
@@ -152,14 +152,14 @@ Search Tau Ceti's main, its open pull requests and claims (also on its second se
 
 | Branch `claude/…` | Head | Content | State |
 |---|---|---|---|
-| cstar-direct-sum | 45a89c8f31 | direct sums of arbitrary families in C⋆-categories | open, #76487 |
-| dagger-bicategory | 4b8abf14b8 | dagger bicategories and dagger pseudofunctors | open, #76422 |
-| hilbert-splittings | e275cd0b1b | Unitary splittings in the categories of Hilbert spaces | open, #76515 |
-| qsystem-bicategory | aa3c92f69b | the bicategory of Q-systems | open, #76425 |
-| qsystem-bimod-completion | 87eff58e45 | orthogonal sums and splittings of bimodules | open, #76423 |
-| qsystem-bimod-cstar | 651a82c6de | the C*-category of dagger Frobenius bimodules | open, #76424 |
-| qsystem-bimod-frobenius | d67308e540 | Frobenius equations of a bimodule from coisometric actions | open, #76513 |
-| qsystem-dagger-functor | 683d7ac392 | Q-systems and their bimodules under dagger tensor functors | open, #76514 |
+| cstar-direct-sum | 2c8fffda8b | direct sums of arbitrary families in C⋆-categories | open, #76487 |
+| dagger-bicategory | a453b5964d | dagger bicategories and dagger pseudofunctors | open, #76422 |
+| hilbert-splittings | a88020ebe7 | Unitary splittings in the categories of Hilbert spaces | open, #76515 |
+| qsystem-bicategory | 68c76a71fa | the bicategory of Q-systems | open, #76425 |
+| qsystem-bimod-completion | b303d54ede | orthogonal sums and splittings of bimodules | open, #76423 |
+| qsystem-bimod-cstar | 6136816123 | the C*-category of dagger Frobenius bimodules | open, #76424 |
+| qsystem-bimod-frobenius | 3d9925968f | Frobenius equations of a bimodule from coisometric actions | open, #76513 |
+| qsystem-dagger-functor | 587e126957 | Q-systems and their bimodules under dagger tensor functors | open, #76514 |
 
 ### Modular categories
 
@@ -176,45 +176,45 @@ Search Tau Ceti's main, its open pull requests and claims (also on its second se
 | multiplicative-theory | f043edb290 | multiplicative reduced cohomology theories | waits for smash-suspension |
 | smash-comparison | 6cb6a6fd15 | the two topologies on the smash product of based spaces | waits for smash-product, thom-smash |
 | smash-monoidal | c61dc88dd8 | the pointed homotopy category of CW complexes is symmetric monoidal | ON HOLD, overlap with quantum-topology: symmetric monoidal smash product of based k-spaces (ours: pointed CW complexes up to homotopy) |
-| smash-product | 6f263e1156 | the smash product of pointed CW complexes | complete, not opened |
+| smash-product | 9ee4fbb788 | the smash product of pointed CW complexes | open, #77770 |
 | smash-suspension | 095afe5731 | suspension coordinates in smash products | waits for smash-monoidal |
 
 ### Cohomology theories, Brown representability (claims #8537, #10420)
 
 | Branch `claude/…` | Head | Content | State |
 |---|---|---|---|
-| based-cellular-approximation | 96f11e29db | cellular approximation relative to a subcomplex carried into the 0-skeleton | open, #76493 |
+| based-cellular-approximation | fb199c5176 | cellular approximation relative to a subcomplex carried into the 0-skeleton | open, #76493 |
 | brown-cohomology-theory | b3f1d8077e | reduced cohomology theories are representable on connected complexes | waits for brown-representability, brown-mayer-vietoris |
-| brown-connected-cw | 3932811c50 | spheres detect isomorphisms of connected pointed CW complexes | open, #76489 |
-| brown-half-exact | 076ba0841b | Brown representability for half-exact functors | open, #76488 |
+| brown-connected-cw | 33a39b1634 | spheres detect isomorphisms of connected pointed CW complexes | open, #76489 |
+| brown-half-exact | 38527bdf6c | Brown representability for half-exact functors | open, #76488 |
 | brown-mayer-vietoris | 7a32fc3f85 | the Mayer–Vietoris property of reduced cohomology theories | waits for pair-connecting, cw-mapping-cylinder, brown-connected-cw, mayer-vietoris-ladder, #75772 |
 | brown-representability | 7e64d5edbc | Brown representability on connected pointed CW complexes | waits for brown-half-exact, reduced-telescope, brown-connected-cw, cw-triad, cw-mapping-cylinder |
 | cone-cw-pair | f8845a7538 | the cone on a pointed CW complex as a CW pair | waits for reduced-to-unreduced, reduced-mapping-cone-cw, cw-pair-boundary |
-| connecting-map-right-cup | 4f60612a21 | the connecting morphism of a pair and the cup product on the right | open, #76297 |
+| connecting-map-right-cup | ef67b23687 | the connecting morphism of a pair and the cup product on the right | open, #76297 |
 | cw-mapping-cylinder | 6535a2ddc0 | the mapping cylinder of a cellular map is a CW complex | complete, not opened |
 | cw-pair-boundary | 1a9a99d651 | the boundary map of a CW pair | waits for pair-mapping-cone, cw-pair-quotient, #76512 |
 | cw-pair-quotient-iso | f9b587ae86 | the relative groups of a CW pair are those of its quotient | waits for unreduced-homology, cw-pair-quotient, subcomplex-cone |
 | cw-pair-quotient | 6d6fd6c75b | the pointed quotient of a CW pair | waits for unreduced-cohomology, #68840, pointed-quotient-adjunction |
-| cw-pushout-subcomplex | 0da2ed1282 | the base of a cellular pushout is a subcomplex | open, #76349 |
-| cw-range-subcomplex | b89a0f2ecf | the range of a map carrying cells onto cells is a subcomplex | open, #76492 |
+| cw-pushout-subcomplex | cbf38de600 | the base of a cellular pushout is a subcomplex | open, #76349 |
+| cw-range-subcomplex | ff38ac89fc | the range of a map carrying cells onto cells is a subcomplex | open, #76492 |
 | cw-triad | c70b516c80 | homotopy pushouts of pointed CW complexes as unions of subcomplexes | waits for cw-mapping-cylinder, #76349 |
-| cylinder-pair-cohomology | 958d2b3b98 | the relative cohomology of a cylinder modulo its ends | open, #76298 |
-| exact-braid | 9d7e6b3cc8 | the braid lemma, and the exact sequence of a triple from it | open, #76679 |
-| mayer-vietoris-ladder | 39460c0ef3 | the Mayer–Vietoris sequence of a ladder in an abelian category | open, #76494 |
-| pair-connecting | 0f6ec9e663 | the mapping cone of a cofibration and the connecting morphism of a CW pair | open, #76512 |
+| cylinder-pair-cohomology | ca1722d16e | the relative cohomology of a cylinder modulo its ends | open, #76298 |
+| exact-braid | 6db8593661 | the braid lemma, and the exact sequence of a triple from it | open, #76679 |
+| mayer-vietoris-ladder | 880f9ac397 | the Mayer–Vietoris sequence of a ladder in an abelian category | open, #76494 |
+| pair-connecting | 7e83697149 | the mapping cone of a cofibration and the connecting morphism of a CW pair | open, #76512 |
 | pair-mapping-cone | ec54a9f4f6 | the mapping cone of a pair of spaces | waits for #76680, #76512 |
-| pointed-cw-subcomplex-inclusions | eb40e229ac | inclusions between subcomplexes in the pointed CW homotopy category | open, #76490 |
-| pointed-quotient-adjunction | c9168497df | the based quotient of a pair as a left adjoint | open, #76680 |
-| quotient-excision | 14a3440fd1 | excision for the quotient of a pair of spaces | open, #76753 |
-| reduced-homology-spheres | dfa6a82786 | the reduced homology of spheres | open, #76295 |
+| pointed-cw-subcomplex-inclusions | 369a078f4a | inclusions between subcomplexes in the pointed CW homotopy category | open, #76490 |
+| pointed-quotient-adjunction | d19b4e3f2c | the based quotient of a pair as a left adjoint | open, #76680 |
+| quotient-excision | 0046b23418 | excision for the quotient of a pair of spaces | open, #76753 |
+| reduced-homology-spheres | 423d7b8aa1 | the reduced homology of spheres | open, #76295 |
 | reduced-mapping-cone-cw | 6ca6b46c31 | the CW structure on the reduced mapping cone of a cellular map | waits for reduced-mapping-cone-pushout |
-| reduced-mapping-cone-pushout | 22a062392b | the reduced mapping cone as a pushout | open, #76296 |
+| reduced-mapping-cone-pushout | a2688091a4 | the reduced mapping cone as a pushout | open, #76296 |
 | reduced-pair-sequence | 16a46835de | the exact sequence of a CW pair in a reduced theory | waits for #76512, #76296, #76349, reduced-mapping-cone-cw, #68840 |
-| reduced-telescope | a6a0287021 | the reduced mapping telescope as a weak colimit of pointed CW complexes | open, #76491 |
+| reduced-telescope | 59afe2f5e3 | the reduced mapping telescope as a weak colimit of pointed CW complexes | open, #76491 |
 | reduced-to-unreduced | a1a266eac5 | the unreduced cohomology theory of a reduced one | waits for reduced-pair-sequence, cw-pair-boundary, quotient-excision, #68840 |
 | reduced-unreduced-equivalence | 7cf54dc01a | reduced and unreduced cohomology theories are equivalent | waits for unreduced-to-reduced |
 | reduced-unreduced-homology | d5b0a08892 | reduced and unreduced homology theories are equivalent | waits for reduced-unreduced-equivalence, unreduced-homology |
-| relative-cylinder | 2fbc3f8a58 | the relative cylinder of a based CW complex | open, #76350 |
+| relative-cylinder | b70a379c55 | the relative cylinder of a based CW complex | open, #76350 |
 | subcomplex-cone | b93d512e5d | attaching a cone to a CW complex along a subcomplex | waits for unreduced-cohomology, #68840 |
 | unreduced-homology-mayer-vietoris | 7c61a15b70 | the Mayer–Vietoris sequence in unreduced homology | waits for unreduced-mayer-vietoris, unreduced-homology |
 | unreduced-homology-splitting | 03060a1d4b | the split augmentation in unreduced homology | waits for unreduced-homology |
