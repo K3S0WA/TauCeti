@@ -148,6 +148,24 @@ theorem isLatticeWord_append_singleton {r : List ℕ} {k : ℕ} :
       · split_ifs <;> omega
     · exact h p hp i
 
+/-- Whether a word is a lattice word depends on a prefix `p` only through the letters of `p`, with
+multiplicity, and through whether `p` is a lattice word. -/
+theorem Perm.isLatticeWord_append_congr_left {p q : List ℕ} (hpq : p.Perm q)
+    (h : p.IsLatticeWord ↔ q.IsLatticeWord) (r : List ℕ) :
+    (p ++ r).IsLatticeWord ↔ (q ++ r).IsLatticeWord := by
+  induction r using reverseRecOn with
+  | nil => simpa using h
+  | append_singleton r k ih =>
+    simp only [← append_assoc, isLatticeWord_append_singleton, ih, count_append, hpq.count_eq]
+
+/-- The reverse of a word starting with the letter `x` is a lattice word exactly when the reverse of
+the rest of it is a lattice word which, if `x = i + 1`, contains `x` strictly fewer times than
+`i`. -/
+theorem isLatticeWord_reverse_cons {x : ℕ} {s : List ℕ} :
+    (x :: s).reverse.IsLatticeWord ↔
+      s.reverse.IsLatticeWord ∧ ∀ i, x = i + 1 → s.count (i + 1) < s.count i := by
+  simp only [reverse_cons, isLatticeWord_append_singleton, count_reverse]
+
 end List
 
 namespace TauCeti
@@ -241,7 +259,11 @@ theorem exists_robinsonSchensted_filter_le_fst_eq_appendToRow {w : List α} {k :
         simp only [filter_append, hxk, hxk.le, decide_true, filter_cons_of_pos, filter_nil,
           robinsonSchensted_append_singleton]
       · exact le_length_rowInsert x hs
-      · rw [heq, rowInsert_appendToRow hxk fun _ => lt_of_mem_flatten_robinsonSchensted_filter_lt]
+      · rw [heq, rowInsert_appendToRow hxk
+          (fun _ _ _ hz =>
+            lt_of_mem_flatten_robinsonSchensted_filter_lt (mem_flatten_of_mem_getD hz))
+          fun _ hz =>
+            (lt_of_mem_flatten_robinsonSchensted_filter_lt (mem_flatten_of_mem_getD hz)).le]
     · have hx : x ∉ w := by simpa [count_append, count_eq_zero] using hk
       have hfilter : w.filter (· ≤ x) = w.filter (· < x) := filter_congr fun a ha => by grind
       refine ⟨0, Nat.zero_le _, ?_⟩

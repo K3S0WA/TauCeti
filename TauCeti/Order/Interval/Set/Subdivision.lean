@@ -16,6 +16,7 @@ import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Order.Interval.Set.Disjoint
 import Mathlib.Order.Lattice.Nat
 import TauCeti.Data.Fin.Basic
+import TauCeti.Order.Fin.Basic
 
 /-!
 # Intervals inside the cells of a subdivision
@@ -50,6 +51,8 @@ a sum of indicators, takes the value of that cell. For a monotone sequence, the 
   `k + 1` of the overlapping intervals `[τ j, τ (j + k + 1))`;
 * `MonotoneOn.sum_eq_sum_range_sum_filter_mem_Ioc`: for a sequence monotone up to `n`, finite sums
   over points of `(τ 0, τ n]` split along the cells;
+* `MonotoneOn.sum_range_eq_of_forall_add_eq`: a function of intervals that is additive over adjacent
+  intervals is the sum of its values over the cells of a sequence monotone up to `n`;
 * `MonotoneOn.sum_filter_lt_eq_sum_range`: in a sum over the cells of a monotone sequence, the cells
   reduced to its greatest point can be left out;
 * `MonotoneOn.exists_mem_Ioc_sum_indicator_eq`: a function constant on the cells of a monotone
@@ -59,6 +62,8 @@ a sum of indicators, takes the value of that cell. For a monotone sequence, the 
 * `TauCeti.ne_zero_of_map_zero_of_map_last`: a family from `a` to `b ≠ a` has at least one cell;
 * `TauCeti.exists_mem_Icc_castSucc_succ_of_map_zero_of_map_last`: every point of `[a, b]` lies in
   a cell of a family from `a` to `b ≠ a`;
+* `Monotone.mem_Icc_iff_exists_mem_Icc_castSucc_succ`: the closed cells of a monotone family
+  with at least one cell cover exactly the interval between its first and last entries;
 * `Monotone.mem_Icc_of_map_zero_of_map_last`: every point of a monotone subdivision from `a` to
   `b` lies in `Icc a b`;
 * `Monotone.mem_uIcc_of_map_zero_of_map_last`: every point of a monotone subdivision from `a` to
@@ -200,6 +205,19 @@ theorem _root_.MonotoneOn.exists_mem_Ioc_sum_indicator_eq {α M : Type*} [Linear
     indicator_of_notMem (hτ.notMem_Ioc_of_mem_Ioc_of_ne (Finset.mem_range.1 hj) hin hji hi) _,
     indicator_of_mem hi]
 
+/-- If `g x₁ x₂` is additive over adjacent subintervals of `[τ 0, τ n]`, then its value at the
+endpoints is the sum of its values over the cells of the sequence `τ` monotone up to `n`. -/
+theorem _root_.MonotoneOn.sum_range_eq_of_forall_add_eq {α M : Type*} [Preorder α]
+    [AddCancelCommMonoid M] {τ : ℕ → α} {n : ℕ} (hτ : MonotoneOn τ (Iic n)) {g : α → α → M}
+    (hg : ∀ x ∈ Icc (τ 0) (τ n), ∀ z ∈ Icc (τ 0) (τ n), ∀ y ∈ Icc x z, g x y + g y z = g x z) :
+    ∑ i ∈ Finset.range n, g (τ i) (τ (i + 1)) = g (τ 0) (τ n) := by
+  have hle {i j : ℕ} (hij : i ≤ j) (hj : j ≤ n) : τ i ≤ τ j := hτ (hij.trans hj) hj hij
+  have h0 : τ 0 ∈ Icc (τ 0) (τ n) := ⟨le_rfl, hle n.zero_le le_rfl⟩
+  refine Finset.sum_range_induction _ (fun k ↦ g (τ 0) (τ k))
+    (add_eq_left.mp (hg _ h0 _ h0 _ ⟨le_rfl, le_rfl⟩)) n fun k hk ↦ ?_
+  exact (hg _ h0 _ ⟨hle (Nat.zero_le _) hk, hle hk le_rfl⟩ _
+    ⟨hle k.zero_le hk.le, hle k.le_succ hk⟩).symm
+
 /-- For a monotone sequence `τ`, each point lies in at most `k + 1` of the intervals
 `[τ j, τ (j + k + 1))`: two such intervals containing a point have indices at most `k` apart. -/
 theorem _root_.Monotone.encard_setOf_mem_Ico_le {α : Type*} [Preorder α] {τ : ℕ → α}
@@ -256,6 +274,13 @@ theorem exists_mem_Icc_castSucc_succ_of_map_zero_of_map_last {α : Type*} [Linea
     (hb : s (Fin.last N) = b) (hx : x ∈ Icc a b) :
     ∃ i : Fin N, x ∈ Icc (s i.castSucc) (s i.succ) :=
   exists_mem_Icc_castSucc_succ s (ne_zero_of_map_zero_of_map_last hab ha hb) (ha ▸ hb ▸ hx)
+
+/-- For a monotone family with at least one cell, a point lies between the first and last entries
+exactly when it lies in one of the successive closed cells. -/
+theorem _root_.Monotone.mem_Icc_iff_exists_mem_Icc_castSucc_succ {α : Type*} [LinearOrder α]
+    {x : α} {N : ℕ} {s : Fin (N + 1) → α} (hs : Monotone s) (hN : N ≠ 0) :
+    x ∈ Icc (s 0) (s (Fin.last N)) ↔ ∃ i : Fin N, x ∈ Icc (s i.castSucc) (s i.succ) :=
+  ⟨exists_mem_Icc_castSucc_succ s hN, fun ⟨i, hi⟩ ↦ hs.Icc_castSucc_succ_subset i hi⟩
 
 /-- A bound for the cell widths of a mesh of a nondegenerate interval is nonnegative: there is at
 least one cell. -/

@@ -9,6 +9,7 @@ public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Basic
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.Modulus.Basic
 public import TauCeti.Topology.Algebra.Group.SmoothCharacter
+import TauCeti.Algebra.Ring.Invertible
 import TauCeti.Topology.Algebra.Group.ContinuousAut.CompactOpenSubgroup
 
 /-!
@@ -54,8 +55,13 @@ action of `G`.
 * `TauCeti.HaarMeasureWithValues.rightTranslation_apply_eq_smul`: right translation by `g`
   multiplies every Haar measure by `χ_G(g)`.
 * `TauCeti.HaarMeasureWithValues.apply_op_smul`: `μ(K g) = χ_G(g) μ(K)` for every compact open `K`.
+* `TauCeti.HaarMeasureWithValues.rightTranslation_apply_of_mem`: right translation by an element of
+  a compact open subgroup preserves every Haar measure.
 * `TauCeti.HaarMeasureWithValues.rightTranslationCharacter_apply_of_mem`: `χ_G` is trivial on every
   compact open subgroup, also when its pro-order is not invertible.
+* `TauCeti.HaarMeasureWithValues.rightTranslationCharacter_apply_of_mem_commutator`,
+  `TauCeti.HaarMeasureWithValues.rightTranslation_apply_of_mem_commutator`: `χ_G` is trivial on the
+  commutator subgroup, whose elements therefore preserve every Haar measure.
 * `TauCeti.HaarMeasureWithValues.isSmoothCharacter_rightTranslationCharacter`: `χ_G` is smooth.
 * `TauCeti.HaarMeasureWithValues.rightTranslationCharacter_eq`: `χ_G` does not depend on `U₀`.
 * `TauCeti.HaarMeasureWithValues.rightTranslationCharacter_apply_eq_zpow`: if conjugation by `g`
@@ -191,6 +197,24 @@ theorem rightTranslation_apply_apply (g : G) (μ : HaarMeasureWithValues A G) (K
     rightTranslation R A G g μ K = μ (op g • K) :=
   (rfl)
 
+/-- **Right translation by an element of a compact open subgroup preserves every Haar measure.** The
+pro-order of the subgroup need not be invertible. -/
+theorem rightTranslation_apply_of_mem {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] {U : OpenSubgroup G} (hU : IsCompact (U : Set G)) {g : G} (hg : g ∈ U)
+    (μ : HaarMeasureWithValues A G) : rightTranslation R A G g μ = μ := by
+  ext K
+  -- `K` is a union of left cosets of an open subgroup `N` normalized by `U`, so that `N g = g N`.
+  obtain ⟨W, -, hKW⟩ := K.exists_openSubgroup_le_forall_mul_mem ⊤
+  obtain ⟨N, hN, -, hconj⟩ := CompactOpenSubgroup.exists_le_conj_smul_eq ⟨U, hU⟩ W
+  have hKN (k) (hk : k ∈ K) (n) (hn : n ∈ N.toOpenSubgroup) : k * n ∈ K := hKW k hk n (hN hn)
+  have hcoset : op g • N.toOpenSubgroup.toCompactOpens N.isCompact =
+      g • N.toOpenSubgroup.toCompactOpens N.isCompact := by
+    have key := ContinuousAut.toCompactOpens_conj_smul_compactOpenSubgroup g N
+    simp only [hconj g hg] at key
+    simpa only [op_inv, smul_inv_smul] using congrArg (op g • ·) key
+  rw [(rightTranslation R A G g μ).apply_eq_ncard_smul K _ N.isCompact hKN,
+    μ.apply_eq_ncard_smul K _ N.isCompact hKN, rightTranslation_apply_apply, hcoset, apply_smul]
+
 end RightTranslation
 
 /-! ### The character of right translation -/
@@ -255,17 +279,10 @@ theorem rightTranslationCharacter_eq {U₁ : OpenSubgroup G} (hU₁ : IsCompact 
 /-- The character of right translation is trivial on every compact open subgroup `U₁`. The pro-order
 of `U₁` need not be invertible. -/
 theorem rightTranslationCharacter_apply_of_mem {U₁ : OpenSubgroup G} (hU₁ : IsCompact (U₁ : Set G))
-    {g : G} (hg : g ∈ U₁) : rightTranslationCharacter A hU₀ h g = 1 := by
-  -- An open subgroup `N ≤ U₀` normalized by `U₁` satisfies `N g = g N` and has unit volume.
-  obtain ⟨N, hN, -, hconj⟩ := CompactOpenSubgroup.exists_le_conj_smul_eq ⟨U₁, hU₁⟩ U₀
-  have hcoset : op g • N.toOpenSubgroup.toCompactOpens N.isCompact =
-      g • N.toOpenSubgroup.toCompactOpens N.isCompact := by
-    have key := ContinuousAut.toCompactOpens_conj_smul_compactOpenSubgroup g N
-    simp only [hconj g hg] at key
-    simpa only [op_inv, smul_inv_smul] using congrArg (op g • ·) key
-  refine Units.ext <| ((isUnit_normalized_apply_toCompactOpens_iff hU₀ h _ N.isCompact).2
-    (h.mono_openSubgroup hU₀ hN)).mul_right_cancel ?_
-  rw [← apply_op_smul, hcoset, apply_smul, Units.val_one, one_mul]
+    {g : G} (hg : g ∈ U₁) : rightTranslationCharacter A hU₀ h g = 1 :=
+  Units.ext <| by
+    rw [coe_rightTranslationCharacter_apply, ← rightTranslation_apply_apply (R := A),
+      rightTranslation_apply_of_mem hU₁ hg, normalized_apply_self, Units.val_one]
 
 /-- The character of right translation is smooth: it is trivial on the open subgroup `U₀`. -/
 theorem isSmoothCharacter_rightTranslationCharacter :
@@ -300,6 +317,25 @@ theorem coe_rightTranslationCharacter_apply_eq_relIndex (g : G) :
     simp [ConjAct.smul_def, mul_assoc]
   rw [coe_rightTranslationCharacter_apply, hcoset, apply_smul,
     normalized_apply_toCompactOpens]
+
+/-- The character of right translation is trivial on the commutator subgroup, also when `A` is not
+commutative. -/
+theorem rightTranslationCharacter_apply_of_mem_commutator {g : G} (hg : g ∈ commutator G) :
+    rightTranslationCharacter A hU₀ h g = 1 := by
+  refine MonoidHom.mem_ker.1 (Subgroup.commutator_le.2 (fun x _ y _ ↦ ?_) hg)
+  rw [MonoidHom.mem_ker, map_commutatorElement, commutatorElement_eq_one_iff_commute,
+    ← Commute.units_val_iff]
+  -- By the index formula the values are quotients of natural numbers, hence central.
+  rw [coe_rightTranslationCharacter_apply_eq_relIndex]
+  exact (Nat.cast_commute _ _).mul_left (Nat.commute_cast _ _).ringInverse_right.symm
+
+include hU₀ h in
+/-- **Products of commutators preserve the Haar measures** under right translation: `μ(K g) = μ(K)`
+for `g` in the commutator subgroup. -/
+theorem rightTranslation_apply_of_mem_commutator {g : G} (hg : g ∈ commutator G)
+    (μ : HaarMeasureWithValues A G) : rightTranslation A A G g μ = μ := by
+  rw [rightTranslation_apply_eq_smul hU₀ h,
+    rightTranslationCharacter_apply_of_mem_commutator hU₀ h hg, Units.val_one, one_smul]
 
 end Character
 
