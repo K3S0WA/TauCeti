@@ -5,7 +5,7 @@ Authors: The Tau Ceti contributors
 -/
 module
 
-public import TauCeti.AlgebraicTopology.Homotopy.PointedHomotopyCat.CWComplex
+public import TauCeti.AlgebraicTopology.Homotopy.PointedHomotopyCat.CW.Complex
 public import TauCeti.Topology.Category.BasedTopologicalSpace.Smash
 import TauCeti.Topology.Category.CompactlyGenerated.CWComplex.KelleyProd
 
