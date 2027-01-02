@@ -19,9 +19,11 @@ import TauCeti.Topology.CompactOpen
 
 For a compact source, forgetting differentiability maps diffeomorphisms continuously and
 injectively into the continuous maps with the compact-open topology, if the model of the source is
-locally compact. This file determines when
-that map is a topological embedding. For discrete targets, both the weak Whitney topology and the
-topology induced from compact-open maps are discrete, although for different reasons.
+locally compact. This file shows that the map is a topological embedding for discrete targets and
+for zero-dimensional source models, and that for self-diffeomorphisms of order `1 ≤ n ≤ ∞` of a
+nonempty compact Hausdorff real manifold the model has to be zero-dimensional. For discrete targets,
+both the weak Whitney topology and the topology induced from compact-open maps are discrete, so the
+map is an embedding.
 
 For self-diffeomorphisms of order `1 ≤ n ≤ ∞` of a nonempty compact Hausdorff real manifold, the map
 is an embedding only in dimension zero. In positive dimension take, for every `ε > 0`, a
@@ -77,9 +79,8 @@ from the weak Whitney topology on diffeomorphisms to the compact-open topology o
 -/
 theorem continuous_toContinuousMap [LocallyCompactSpace E] :
     Continuous (fun f : M ≃ₘ^n⟮I, J⟯ N ↦ f.toContMDiffMap.toContinuousMap) :=
-  ContinuousMap.continuous_of_continuous_uncurry _ <|
-    ContMDiffMap.continuous_eval_manifoldWeakWhitney.comp
-      (continuous_toContMDiffMap.prodMap continuous_id)
+  (ContMDiffMap.forgetManifoldWeakWhitney.continuous.comp continuous_toContMDiffMap).congr fun f ↦
+    ContinuousMap.ext (ContMDiffMap.forgetManifoldWeakWhitney_apply f.toContMDiffMap)
 
 variable [DiscreteTopology N]
 
@@ -183,7 +184,7 @@ private theorem tendsto_chartExtend_toContinuousMap [T2Space M] {n : ℕ∞ω} [
 then the derivative at `x` of its extension to `M`, read in the chart, has distance `1` from that of
 the identity. -/
 private theorem dist_iteratedFDerivWithin_chartExtend [Nontrivial E] [T2Space M] {n : ℕ∞ω}
-    [IsManifold I n M] {x : M} (hx : I.IsInteriorPoint x) {K : Set E} (hK : IsCompact K)
+    [IsManifold I n M] {x : M} {K : Set E} (hK : IsCompact K)
     (hKt : K ⊆ interior (extChartAt I x).target) (φ : E ≃ₘ^n⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ E)
     (hfix : ∀ z ∉ K, φ z = z)
     (hφ : φ =ᶠ[𝓝 (extChartAt I x x)] fun z ↦ (2 : ℝ) • z + -extChartAt I x x) :
@@ -210,8 +211,7 @@ private theorem dist_iteratedFDerivWithin_chartExtend [Nontrivial E] [T2Space M]
       (extChartAt I x).right_inv hw]
   have hd : fderivWithin ℝ (fun z ↦ (2 : ℝ) • z + -extChartAt I x x) (extChartAt I x).target
       (extChartAt I x x) = (2 : ℝ) • ContinuousLinearMap.id ℝ E := by
-    rw [fderivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.1 (I.isInteriorPoint_iff.1 hx)),
-      TauCeti.fderiv_smul_add_const]
+    rw [DifferentiableAt.fderivWithin (by fun_prop) hu, TauCeti.fderiv_smul_add_const]
   rw [hφ'.iteratedFDerivWithin_eq (hφ'.eq_of_nhdsWithin hy) 1,
     hid.iteratedFDerivWithin_eq (hid.eq_of_nhdsWithin hy) 1,
     dist_iteratedFDerivWithin_one _ _ hu hu, hd, fderivWithin_id hu, dist_eq_norm, two_smul,
@@ -254,7 +254,7 @@ theorem not_isEmbedding_toContinuousMap_of_nontrivial [Nontrivial E] [Nonempty M
     (mem_extChartAt_target x) hvis hn').comp
       (hG.prodMk (tendsto_const_nhdsWithin (mem_extChartAt_target x)))
   obtain ⟨k, hk⟩ := ((Metric.tendsto_nhds.1 hderiv) 1 one_pos).exists
-  exact hk.ne (dist_iteratedFDerivWithin_chartExtend hx hK hrt (φ k) (hfix' k) (hφ k))
+  exact hk.ne (dist_iteratedFDerivWithin_chartExtend hK hrt (φ k) (hfix' k) (hφ k))
 
 /-- For a nonempty compact Hausdorff real manifold and `1 ≤ n ≤ ∞`, the forgetful map from the `C^n`
 self-diffeomorphisms to the continuous maps with the compact-open topology is an embedding exactly
