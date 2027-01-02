@@ -6,8 +6,11 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
+public import Mathlib.CategoryTheory.MorphismProperty.Factorization
 public import Mathlib.CategoryTheory.MorphismProperty.IsSmall
+public import Mathlib.CategoryTheory.MorphismProperty.LiftingProperty
 public import Mathlib.CategoryTheory.Presentable.SolutionSetCondition
+import Mathlib.CategoryTheory.Comma.LocallySmall
 
 /-!
 # The solution-set condition for a class of morphisms
@@ -22,10 +25,16 @@ If the arrow category of `C` is accessible, then every accessible, accessibly em
 (the full subcategory of arrows in `W` is accessible, with accessible inclusion) satisfies this
 condition at every class `I`.
 
+If `W` contains `I.rlp` and satisfies the condition at a small class `I`, then the solution sets can
+be replaced by one small class `J` of maps which belong to `W` and to `I.rlp.llp`, and the maps of
+`W` with the right lifting property against `J` have it against `I`
+(`CategoryTheory.MorphismProperty.SolutionSetConditionAt.exists_isSmall_inf_rlp_le_rlp`). In Smith's
+theorem `J` generates the trivial cofibrations.
+
 ## References
 
-* T. Beke, *Sheafifiable homotopy model categories*, 2000, Definition 1.5, Theorem 1.7 and
-  Proposition 1.15.
+* T. Beke, *Sheafifiable homotopy model categories*, 2000, Definition 1.5, Theorem 1.7, Lemma 1.9
+  and Proposition 1.15.
 -/
 
 public section
@@ -71,6 +80,62 @@ theorem solutionSetConditionAt_of_isSmall (W I : MorphismProperty C) [W.IsSmall.
   -- the class itself is a solution set
   fun _ _ _ _ ↦ ⟨W, inferInstance, le_rfl, fun X Y f hf sq ↦
     ⟨X, Y, f, hf, sq, 𝟙 _, Category.comp_id _⟩⟩
+
+open Limits in
+/-- Let `I.rlp ≤ W`, let `i` be a map of `I` and let `f` be a map of `W`. Every commutative square
+from `i` to `f` extends to a factorization `f = j ≫ q` with `j` in `W` and in `I.rlp.llp`, and a map
+`l` from the target of `i` to the middle object: factor the map from the pushout of `i` to the
+target of `f`. -/
+private lemma exists_comp_eq_of_commSq (W I : MorphismProperty C) [I.HasPushouts]
+    [HasFactorization I.rlp.llp I.rlp] [W.HasOfPostcompProperty W] (hI : I.rlp ≤ W)
+    {A B X Y : C} {u : A ⟶ X} {i : A ⟶ B} {f : X ⟶ Y} {v : B ⟶ Y} (sq : CommSq u i f v)
+    (hi : I i) (hf : W f) :
+    ∃ (Z : C) (j : X ⟶ Z) (q : Z ⟶ Y) (l : B ⟶ Z),
+      (I.rlp.llp ⊓ W) j ∧ j ≫ q = f ∧ u ≫ j = i ≫ l ∧ l ≫ q = v := by
+  have : HasPushout i u := HasPushouts.hasPushout u hi
+  let d := factorizationData I.rlp.llp I.rlp (pushout.desc v f sq.w.symm)
+  have hj : (pushout.inr i u ≫ d.i) ≫ d.p = f := by
+    rw [Category.assoc, d.fac, pushout.inr_desc]
+  refine ⟨d.Z, pushout.inr i u ≫ d.i, d.p, pushout.inl i u ≫ d.i, ⟨?_, ?_⟩, hj, ?_, ?_⟩
+  · exact I.rlp.llp.comp_mem _ _
+      (IsStableUnderCobaseChange.of_isPushout (IsPushout.of_hasPushout i u).flip
+        (I.le_llp_rlp _ hi)) d.hi
+  · exact W.of_postcomp _ d.p (hI _ d.hp) (hj.symm ▸ hf)
+  · rw [← Category.assoc, ← pushout.condition, Category.assoc]
+  · rw [Category.assoc, d.fac, pushout.inl_desc]
+
+/-- **Beke's lemma.** Let `I` be a small class of maps with `I.rlp ≤ W`, such that every map factors
+as a map of `I.rlp.llp` followed by one of `I.rlp`, and suppose that `f` belongs to `W` whenever
+`f ≫ g` and `g` do. If `W` satisfies the solution-set condition at `I`, then there is a small class
+`J` of maps which belong to `W` and to `I.rlp.llp`, such that every map of `W` with the right
+lifting property against `J` has it against `I`. -/
+theorem SolutionSetConditionAt.exists_isSmall_inf_rlp_le_rlp {W I : MorphismProperty C}
+    [LocallySmall.{w} C] [I.IsSmall.{w}] [I.HasPushouts] [HasFactorization I.rlp.llp I.rlp]
+    [W.HasOfPostcompProperty W] (h : SolutionSetConditionAt.{w} W I) (hI : I.rlp ≤ W) :
+    ∃ J : MorphismProperty C, J.IsSmall.{w} ∧ J ≤ I.rlp.llp ⊓ W ∧ W ⊓ J.rlp ≤ I.rlp := by
+  -- `Arrow C` is by definition a comma category.
+  have : LocallySmall.{w} (Arrow C) := inferInstanceAs (LocallySmall.{w} (Comma (𝟭 C) (𝟭 C)))
+  choose W₀ hsmall hle hfac using fun i : I.toSet ↦ h i.val.hom i.property
+  -- One map of `J` for each square from a map of `I` to a map of its solution set.
+  let T := Σ (i : I.toSet) (f : (W₀ i).toSet), i.val ⟶ f.val
+  choose Z j q l hj hq hu hv using fun s : T ↦
+    exists_comp_eq_of_commSq W I hI ⟨s.2.2.w⟩ s.1.property (hle s.1 _ s.2.1.property)
+  refine ⟨ofHoms j, inferInstance, (ofHoms_le_iff _ _).2 hj, ?_⟩
+  rintro X Y p ⟨hpW, hpJ⟩ A B i hi
+  refine ⟨fun {f g} sq ↦ ?_⟩
+  obtain ⟨X', Y', f', hf', a, b, hab⟩ :=
+    hfac ⟨CategoryTheory.Arrow.mk i, hi⟩ p hpW (CategoryTheory.Arrow.homMk' f g sq.w)
+  let s : T := ⟨⟨CategoryTheory.Arrow.mk i, hi⟩, ⟨CategoryTheory.Arrow.mk f', hf'⟩, a⟩
+  have := hpJ (j s) (.mk s)
+  have sq' : CommSq b.left (j s) p (q s ≫ b.right) :=
+    ⟨b.w.trans ((congrArg (· ≫ b.right) (hq s)).symm.trans (Category.assoc _ _ _))⟩
+  refine ⟨⟨⟨l s ≫ sq'.lift, ?_, ?_⟩⟩⟩
+  · rw [← Category.assoc]
+    refine (congrArg (· ≫ sq'.lift) (hu s)).symm.trans ?_
+    rw [Category.assoc, sq'.fac_left]
+    exact congrArg CommaMorphism.left hab
+  · rw [Category.assoc, sq'.fac_right, ← Category.assoc, hv s]
+    exact congrArg CommaMorphism.right hab
 
 /-- Let `W` be a class of maps such that the arrow category of `C` and its full subcategory on the
 maps of `W` are accessible, and such that the inclusion of this subcategory is an accessible
