@@ -21,7 +21,8 @@ multiplication, so that they apply to bimodules as well.
 * `CategoryTheory.Functor.frobenius_right_map`, `CategoryTheory.Functor.frobenius_left_map`: `F`
   preserves the Frobenius equation of a right, respectively a left action.
 * `CategoryTheory.Functor.daggerFrobeniusObj_obj`: the image of a dagger Frobenius object is a
-  dagger Frobenius object.
+  dagger Frobenius object. `CategoryTheory.Functor.daggerFrobeniusObj_mapMon_obj` is the same for
+  the image of a bundled monoid object under `F.mapMon`.
 -/
 
 public section
@@ -69,5 +70,10 @@ theorem frobenius_left_map {P X : C} {l : P ⊗ X ⟶ X} {m : P ⊗ P ⟶ P}
 instance daggerFrobeniusObj_obj {Q : C} [MonObj Q] [DaggerFrobeniusObj Q] :
     DaggerFrobeniusObj (F.obj Q) where
   frobenius_right := F.frobenius_right_map (DaggerFrobeniusObj.frobenius_right Q)
+
+/-- The image under `F.mapMon` of a dagger Frobenius object is a dagger Frobenius object. -/
+instance daggerFrobeniusObj_mapMon_obj (P : Mon C) [DaggerFrobeniusObj P.X] :
+    DaggerFrobeniusObj (F.mapMon.obj P).X :=
+  F.daggerFrobeniusObj_obj (Q := P.X)
 
 end CategoryTheory.Functor

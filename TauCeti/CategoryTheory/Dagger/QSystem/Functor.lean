@@ -32,6 +32,9 @@ and the target need not be Q-systems then.
 * `CategoryTheory.Functor.isQSystem_obj`: the image of a Q-system is a Q-system.
 * `CategoryTheory.Functor.isQSystemHom_map`, `CategoryTheory.Functor.isQSystemEquiv_map`: `F`
   preserves the predicates `TauCeti.IsQSystemHom` and `TauCeti.IsQSystemEquiv` on arrows.
+* `CategoryTheory.Functor.isQSystem_mapMon_obj`, `CategoryTheory.Functor.isQSystemHom_mapMon_map`,
+  `CategoryTheory.Functor.isQSystemEquiv_mapMon_map`: the same for bundled monoid objects and their
+  images under `F.mapMon`.
 * `CategoryTheory.Functor.daggerFrobeniusBimod_mapBimod_obj`: the image of a dagger Frobenius
   bimodule is a dagger Frobenius bimodule.
 * `CategoryTheory.Functor.mapDaggerFrobeniusBimod`: the functor on dagger Frobenius bimodules, which
@@ -85,6 +88,34 @@ not be unitary; then the images of `P` and `Q` need not be Q-systems, also when 
 are. -/
 instance isQSystemEquiv_map (u : P ⟶ Q) [IsQSystemEquiv u] : IsQSystemEquiv (F.map u) where
   isUnitary := F.map_isUnitary (IsQSystemEquiv.isUnitary u)
+
+/-! ### Bundled monoid objects
+
+The bimodule functors take values in bimodules over `F.mapMon.obj P`. Instance search does not
+identify the object and the morphisms underlying `F.mapMon` with the values of `F`, so the results
+above are restated for them. -/
+
+section Mon
+
+variable {P Q : Mon C}
+
+/-- The image under `F.mapMon` of a Q-system is a Q-system. -/
+instance isQSystem_mapMon_obj [IsQSystem P.X] : IsQSystem (F.mapMon.obj P).X :=
+  F.isQSystem_obj (Q := P.X)
+
+omit [F.IsUnitaryMonoidal] in
+/-- If `f` satisfies `TauCeti.IsQSystemHom`, so does its image under `F.mapMon`. -/
+instance isQSystemHom_mapMon_map (f : P ⟶ Q) [IsQSystemHom f.hom] :
+    IsQSystemHom (F.mapMon.map f).hom :=
+  F.isQSystemHom_map f.hom
+
+omit [F.IsUnitaryMonoidal] in
+/-- If `u` satisfies `TauCeti.IsQSystemEquiv`, so does its image under `F.mapMon`. -/
+instance isQSystemEquiv_mapMon_map (u : P ⟶ Q) [IsQSystemEquiv u.hom] :
+    IsQSystemEquiv (F.mapMon.map u).hom :=
+  F.isQSystemEquiv_map u.hom
+
+end Mon
 
 /-! ### Bimodules between Q-systems -/
 
