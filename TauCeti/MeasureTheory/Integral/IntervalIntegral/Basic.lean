@@ -104,9 +104,8 @@ not belong to any particular application.
 * `TauCeti.tendsto_intervalIntegral_atTop_atBot`: the accumulated integral of a locally
   integrable function bounded below almost everywhere by a positive constant tends to `+∞` at
   `+∞` and to `-∞` at `-∞`.
-* `TauCeti.integral_integral_sub_mul_mul`: the double integral
-  `∫_u^v ∫_{u'}^{v'} (t - s) F(s) G(t) dt ds` over a product of two segments is the determinant
-  `(∫ F) (∫ t G) - (∫ s F) (∫ G)` of the first two moments of `F` and `G`.
+* `IntervalIntegrable.integral_integral_apply_sub_apply_mul_mul`: the double integral
+  `∫_u^v ∫_{u'}^{v'} (g(t) - f(s)) F(s) G(t) dt ds` is `(∫ F) (∫ g G) - (∫ f F) (∫ G)`.
 * `TauCeti.intervalIntegral.integral_mul_comp_mul_neg`: for an even `f : ℂ → ℂ`, the integral
   `∫ t in a..b, z f(tz)` is odd in `z`; `TauCeti.intervalIntegral.integral_mul_comp_mul_conj`:
   for `f` commuting with conjugation, it commutes with conjugation in `z`.
@@ -427,6 +426,42 @@ theorem _root_.Continuous.eq_zero_of_nonneg_of_tendsto_integral_zero {f : ℝ �
   refine hpos.not_ge (ge_of_tendsto h ((eventually_ge_atTop (|s| + 1)).mono fun R hR ↦ ?_))
   exact _root_.intervalIntegral.integral_mono_interval (by linarith) (by linarith) hR
     (ae_of_all _ hf₀) (hf.intervalIntegrable _ _)
+
+/-- A continuous multiple of the primitive of an a.e. nonnegative function that is
+not interval integrable vanishes throughout the interval. Indeed, the primitive is monotone
+up to every point where it is nonzero, but the undefined integral at `b` has value zero. -/
+theorem _root_.ContinuousOn.eq_zero_of_eq_mul_integral_of_not_intervalIntegrable
+    {f g : ℝ → ℝ} {a b c : ℝ} {μ : Measure ℝ} (hf : ContinuousOn f (Icc a b))
+    (hg : 0 ≤ᵐ[μ.restrict (Ioc a b)] g) (hpi : ¬ IntervalIntegrable g μ a b)
+    (hfc : ∀ x ∈ Icc a b, f x = c * ∫ t in a..x, g t ∂μ) {x : ℝ} (hx : x ∈ Icc a b) :
+    f x = 0 := by
+  by_contra hfx
+  have hsub : Icc x b ⊆ Icc a b := Icc_subset_Icc_left hx.1
+  have hfb : f b = 0 := by
+    rw [hfc b (right_mem_Icc.2 (hx.1.trans hx.2)), _root_.intervalIntegral.integral_undef hpi,
+      mul_zero]
+  -- `f` takes the value `f x / 2 ≠ 0` at some `y ∈ [x, b]`.
+  obtain ⟨y, hy, hfy⟩ : f x / 2 ∈ f '' uIcc x b :=
+    intermediate_value_uIcc ((uIcc_of_le hx.2).symm ▸ hf.mono hsub) (by
+      rw [hfb, mem_uIcc]
+      rcases le_total 0 (f x) with h | h
+      · exact .inr ⟨by linarith, by linarith⟩
+      · exact .inl ⟨by linarith, by linarith⟩)
+  rw [uIcc_of_le hx.2] at hy
+  rw [hfc y (hsub hy), hfc x hx, mul_div_assoc] at hfy
+  rw [hfc x hx] at hfx
+  have hPx := right_ne_zero_of_mul hfx
+  have hPy : ∫ t in a..y, g t ∂μ = (∫ t in a..x, g t ∂μ) / 2 :=
+    mul_left_cancel₀ (left_ne_zero_of_mul hfx) hfy
+  have hm := monotoneOn_primitive_of_nonneg
+    (ae_restrict_of_ae_restrict_of_subset (Ioc_subset_Ioc_right hy.2) hg)
+    (_root_.intervalIntegral.intervalIntegrable_of_integral_ne_zero
+      (hPy ▸ div_ne_zero hPx two_ne_zero))
+  have h0 := hm (left_mem_Icc.2 (hx.1.trans hy.1)) ⟨hx.1, hy.1⟩ hx.1
+  have h1 := hm ⟨hx.1, hy.1⟩ (right_mem_Icc.2 (hx.1.trans hy.1)) hy.1
+  simp only [intervalIntegral.integral_same] at h0
+  simp only [hPy] at h1
+  exact hPx (by linarith)
 
 /-- Let `f` take values in a preordered real normed space where translations preserve strict
 order. Suppose `f` is interval integrable from `a` to each point of `s`. Its primitive is strictly
@@ -951,25 +986,23 @@ theorem tendsto_intervalIntegral_atTop_atBot {w : ℝ → ℝ}
     simpa [sub_eq_add_neg, add_comm, ← neg_mul] using
       intervalIntegral.integral_mono_ae ht intervalIntegrable_const (hw t).symm hwm
 
-/-- The double integral `∫ᵤᵛ ∫ᵤ'ᵛ' (t - s) F(s) G(t) dt ds` is the determinant
-`(∫ᵤᵛ F) (∫ᵤ'ᵛ' t G) - (∫ᵤᵛ s F) (∫ᵤ'ᵛ' G)` of the first two moments of `F` on `[u, v]` and of `G`
-on `[u', v']`. -/
-theorem integral_integral_sub_mul_mul {𝕜 : Type*} [RCLike 𝕜] {μ ν : Measure ℝ}
-    {F G : ℝ → 𝕜} {u v u' v' : ℝ} (hF : IntervalIntegrable F μ u v)
-    (hG : IntervalIntegrable G ν u' v') :
-    ∫ s in u..v, ∫ t in u'..v', ((t : 𝕜) - s) * F s * G t ∂ν ∂μ =
-      (∫ s in u..v, F s ∂μ) * (∫ t in u'..v', (t : 𝕜) * G t ∂ν) -
-        (∫ s in u..v, (s : 𝕜) * F s ∂μ) * ∫ t in u'..v', G t ∂ν := by
-  -- The first moments are integrable: `t ↦ (t : 𝕜)` is continuous on each segment.
-  have hF₁ := hF.continuousOn_mul RCLike.continuous_ofReal.continuousOn
-  have hG₁ := hG.continuousOn_mul RCLike.continuous_ofReal.continuousOn
-  have hinner (s : ℝ) : ∫ t in u'..v', ((t : 𝕜) - s) * F s * G t ∂ν =
-      F s * (∫ t in u'..v', (t : 𝕜) * G t ∂ν) - (s : 𝕜) * F s * ∫ t in u'..v', G t ∂ν := by
+/-- The double integral `∫ᵤᵛ ∫ᵤ'ᵛ' (g(t) - f(s)) F(s) G(t) dt ds` is the determinant
+`(∫ᵤᵛ F) (∫ᵤ'ᵛ' g G) - (∫ᵤᵛ f F) (∫ᵤ'ᵛ' G)`, if these four integrands are interval integrable. -/
+theorem _root_.IntervalIntegrable.integral_integral_apply_sub_apply_mul_mul {𝕜 : Type*} [RCLike 𝕜]
+    {μ ν : Measure ℝ}
+    {f g F G : ℝ → 𝕜} {u v u' v' : ℝ} (hF : IntervalIntegrable F μ u v)
+    (hfF : IntervalIntegrable (fun s ↦ f s * F s) μ u v) (hG : IntervalIntegrable G ν u' v')
+    (hgG : IntervalIntegrable (fun t ↦ g t * G t) ν u' v') :
+    ∫ s in u..v, ∫ t in u'..v', (g t - f s) * F s * G t ∂ν ∂μ =
+      (∫ s in u..v, F s ∂μ) * (∫ t in u'..v', g t * G t ∂ν) -
+        (∫ s in u..v, f s * F s ∂μ) * ∫ t in u'..v', G t ∂ν := by
+  have hinner (s : ℝ) : ∫ t in u'..v', (g t - f s) * F s * G t ∂ν =
+      F s * (∫ t in u'..v', g t * G t ∂ν) - f s * F s * ∫ t in u'..v', G t ∂ν := by
     rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_const_mul,
-      ← intervalIntegral.integral_sub (hG₁.const_mul _) (hG.const_mul _)]
+      ← intervalIntegral.integral_sub (hgG.const_mul _) (hG.const_mul _)]
     exact intervalIntegral.integral_congr fun t _ ↦ by ring
   simp_rw [hinner]
-  rw [intervalIntegral.integral_sub (hF.mul_const _) (hF₁.mul_const _),
+  rw [intervalIntegral.integral_sub (hF.mul_const _) (hfF.mul_const _),
     intervalIntegral.integral_mul_const, intervalIntegral.integral_mul_const]
 
 end TauCeti

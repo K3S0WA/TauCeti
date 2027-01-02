@@ -5,13 +5,16 @@ Authors: The Tau Ceti contributors
 -/
 module
 
+public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.MatrixHom
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.MultiplicativeMatrix
 public import TauCeti.RepresentationTheory.Langlands.LGroup.GeneralLinear
 public import TauCeti.RepresentationTheory.Langlands.LHom.Admissible
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.Basic
+import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Character
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Commutative
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Conjugation.Semisimple
 import TauCeti.Algebra.BigOperators.ZPow
+import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.ContinuousDet
 
 /-!
 # L-homomorphisms between general linear groups
@@ -35,6 +38,7 @@ L-homomorphism `x ↦ diag(x ^ k₀, …, x ^ kₙ₋₁)` from `GL₁` to `GL_n
 ## Main definitions
 
 * `TauCeti.Langlands.LHom.generalLinearHom`: the matrix part `GL_n(E) × W → GL_m(E)`.
+* `TauCeti.Langlands.LHom.detCharacter`: the character `w ↦ det φ(1, w)` of `W`.
 * `TauCeti.Langlands.LHom.ofContinuousMonoidHom`: the L-homomorphism of `r : W → GL_m(E)`.
 * `TauCeti.Langlands.LHom.determinantZPow`: the L-homomorphism `det ^ k` from `GL_n` to `GL₁`.
 * `TauCeti.Langlands.LHom.diagonalZPow`: the L-homomorphism `x ↦ diag(x ^ k₀, …, x ^ kₙ₋₁)` from
@@ -44,8 +48,14 @@ L-homomorphism `x ↦ diag(x ^ k₀, …, x ^ kₙ₋₁)` from `GL₁` to `GL_n
 
 * `TauCeti.Langlands.LHom.generalLinearContinuousMulEquiv_pointHom_apply`: the point homomorphism is
   `(t, w) ↦ (φ(t, w), w)`.
+* `TauCeti.Langlands.LHom.generalLinearHom_apply_of_cocycle_eq_one`: the matrix part if the cocycle
+  is trivial.
 * `TauCeti.Langlands.LHom.generalLinearHom_comp_apply`: the matrix part of a composite.
 * `TauCeti.Langlands.LHom.generalLinearHom_smul_apply`: the matrix part of a conjugate.
+* `TauCeti.Langlands.LHom.IsAdmissible.isSemisimple_generalLinearHom`: the matrix part of an
+  admissible L-homomorphism preserves semisimple matrices.
+* `TauCeti.Langlands.LHom.generalLinearHom_congr_of_mul_inv_mem_ker`: the matrix part depends on
+  the element of `W` only modulo the kernel of the cocycle.
 * `TauCeti.Langlands.LHom.det_generalLinearHom_determinantZPow_apply`: `det ^ k` on points.
 * `TauCeti.Langlands.LHom.ofContinuousMonoidHom_comp`,
   `TauCeti.Langlands.LHom.comp_ofContinuousMonoidHom`,
@@ -58,6 +68,11 @@ L-homomorphism `x ↦ diag(x ^ k₀, …, x ^ kₙ₋₁)` from `GL₁` to `GL_n
   `TauCeti.Langlands.LHom.determinantZPow_comp_determinantZPow`,
   `TauCeti.Langlands.LHom.determinantZPow_comap`, `TauCeti.Langlands.LHom.smul_determinantZPow`:
   the identity, composition, pull-back and conjugation for `det ^ k`.
+* `TauCeti.Langlands.LHom.exists_hom_eq_hom_determinantZPow`: over a domain, every L-homomorphism
+  from the L-group of `GL_n` to that of `GL₁` is a power of the determinant on `GL_n`.
+* `TauCeti.Langlands.LHom.exists_det_generalLinearHom_eq`: over a domain, the determinant of every
+  L-homomorphism `φ` from the L-group of `GL_n` to that of `GL_m` is `(t, w) ↦ det(t) ^ k χ(w)`, for
+  an integer `k` and `χ = detCharacter φ`.
 * `TauCeti.Langlands.LHom.generalLinearHom_diagonalZPow_apply`: the map
   `x ↦ diag(x ^ k₀, …, x ^ kₙ₋₁)` on points.
 * `TauCeti.Langlands.LHom.determinantZPow_comp_diagonalZPow`,
@@ -104,6 +119,29 @@ theorem generalLinearHom_apply (x : GL (Fin n) E × W) :
         pointsMulEquiv m (φ.cocycle x.2) := by
   simp [generalLinearHom]
 
+/-- The matrix part on `GL_n(E)` is given by the homomorphism of affine groups. -/
+theorem generalLinearHom_mk_one (t : GL (Fin n) E) :
+    φ.generalLinearHom (t, 1) = GeneralLinear.matrixHom φ.hom.hom E t := by
+  rw [generalLinearHom_apply, φ.cocycle.apply_one, map_one, mul_one, GeneralLinear.matrixHom_apply]
+
+/-- **An L-homomorphism with trivial cocycle** has the matrix part `(t, w) ↦ f(t)`, where `f` is its
+homomorphism of affine groups on invertible matrices. -/
+theorem generalLinearHom_apply_of_cocycle_eq_one (h : φ.cocycle = 1) (x : GL (Fin n) E × W) :
+    φ.generalLinearHom x = GeneralLinear.matrixHom φ.hom.hom E x.1 := by
+  rw [generalLinearHom_apply, h, CrossedCocycle.one_apply, map_one, mul_one,
+    GeneralLinear.matrixHom_apply]
+
+variable {φ} in
+/-- L-homomorphisms between general linear groups are equal if their homomorphisms of affine groups
+and the values `φ(1, w)` of their matrix parts are equal. -/
+theorem ext_generalLinearHom
+    {ψ : LHom (1 : W →* Aut (GeneralLinear.coordinateHopfAlgebra E n))
+      (1 : W →* Aut (GeneralLinear.coordinateHopfAlgebra E m))}
+    (hom : φ.hom = ψ.hom) (h : ∀ w, φ.generalLinearHom (1, w) = ψ.generalLinearHom (1, w)) :
+    φ = ψ :=
+  LHom.ext hom <| CrossedCocycle.ext fun w ↦ (pointsMulEquiv m).injective <| by
+    simpa [generalLinearHom_apply, -BialgHom.mapDomain_apply] using h w
+
 /-- **The point homomorphism of an L-homomorphism between general linear groups** is
 `(t, w) ↦ (φ(t, w), w)`. -/
 theorem generalLinearContinuousMulEquiv_pointHom_apply
@@ -146,6 +184,44 @@ theorem generalLinearHom_comap_apply {W' : Type*} [Group W'] [TopologicalSpace W
   rw [generalLinearHom_apply, generalLinearHom_apply]
   exact congrArg₂ (· * ·) (by rw [comap_hom]) (congrArg _ (φ.comap_cocycle_apply ι x.2))
 
+/-- **The determinant of `φ(1, w)`**, as a continuous character of `W`. -/
+def detCharacter : W →ₜ* Eˣ :=
+  (GeneralLinearGroup.continuousDet (Fin m) E).comp <|
+    φ.generalLinearHom.comp (ContinuousMonoidHom.inr (GL (Fin n) E) W)
+
+@[simp]
+theorem detCharacter_apply (w : W) :
+    φ.detCharacter w = GeneralLinearGroup.det (φ.generalLinearHom (1, w)) := by
+  simp [detCharacter]
+
+/-- **Admissible L-homomorphisms between general linear groups preserve semisimple matrices**: if
+`t` is semisimple, then so is `φ(t, w)` for every `w`. -/
+theorem IsAdmissible.isSemisimple_generalLinearHom {E : Type u} [Field E] [CharZero E]
+    [TopologicalSpace E] [IsTopologicalRing E]
+    {φ : LHom (1 : W →* Aut (GeneralLinear.coordinateHopfAlgebra E n))
+      (1 : W →* Aut (GeneralLinear.coordinateHopfAlgebra E m))} (hφ : φ.IsAdmissible)
+    {x : GL (Fin n) E × W} (hx : Module.End.IsSemisimple x.1.val.mulVecLin) :
+    Module.End.IsSemisimple (φ.generalLinearHom x).val.mulVecLin := by
+  have key {k : ℕ} (y : LGroup (1 : W →* Aut (GeneralLinear.coordinateHopfAlgebra E k)) E) :
+      LGroup.IsSemisimple y ↔ Module.End.IsSemisimple
+        (LGroup.generalLinearContinuousMulEquiv rfl E y).1.val.mulVecLin := by
+    rw [LGroup.isSemisimple_iff_of_map_right_eq_one (one_apply _),
+      GeneralLinear.isSemisimplePoint_iff_isSemisimple_toLin']
+    simp [GeneralLinear.pointsMulEquiv_apply, toLin'_apply']
+  have h := (key _).1 <| hφ.isSemisimple_pointHom
+    (x := (LGroup.generalLinearContinuousMulEquiv rfl E).symm x) ((key _).2 (by simpa using hx))
+  rwa [generalLinearContinuousMulEquiv_pointHom_apply, ContinuousMulEquiv.apply_symm_apply] at h
+
+/-- **The matrix part and the kernel of the cocycle**: `φ(t, w)` depends on `w` only modulo the
+kernel of the cocycle of `φ`. For an L-homomorphism that is unramified at a place, this applies to
+two Frobenius elements that differ by inertia. -/
+theorem generalLinearHom_congr_of_mul_inv_mem_ker {w w' : W} (h : w * w'⁻¹ ∈ φ.cocycle.ker)
+    (t : GL (Fin n) E) : φ.generalLinearHom (t, w) = φ.generalLinearHom (t, w') := by
+  -- The quotient of the two sides is `φ(1, w * w'⁻¹) = 1`.
+  rw [← mul_inv_eq_one, ← map_inv, ← map_mul]
+  simp only [Prod.inv_mk, Prod.mk_mul_mk, mul_inv_cancel, generalLinearHom_apply,
+    CrossedCocycle.mem_ker.1 h, map_one, one_mul]
+
 /-! ### Homomorphisms from `W` -/
 
 /-- **The L-homomorphism of a continuous homomorphism `r : W → GL_m(E)`**, with trivial
@@ -170,6 +246,14 @@ theorem ofContinuousMonoidHom_hom (r : W →ₜ* GL (Fin m) E) :
 theorem ofContinuousMonoidHom_cocycle_apply (r : W →ₜ* GL (Fin m) E) (w : W) :
     (ofContinuousMonoidHom n r).cocycle w = (pointsMulEquiv m).symm (r w) := by
   simp [ofContinuousMonoidHom]
+
+/-- The kernel of the cocycle of the L-homomorphism of `r` is the kernel of `r`. -/
+@[simp]
+theorem ofContinuousMonoidHom_cocycle_ker (r : W →ₜ* GL (Fin m) E) :
+    (ofContinuousMonoidHom n r).cocycle.ker = r.ker := by
+  ext w
+  rw [CrossedCocycle.mem_ker, ofContinuousMonoidHom_cocycle_apply, EmbeddingLike.map_eq_one_iff]
+  exact MonoidHom.mem_ker.symm
 
 @[simp]
 theorem generalLinearHom_ofContinuousMonoidHom_apply (r : W →ₜ* GL (Fin m) E)
@@ -303,6 +387,38 @@ theorem smul_determinantZPow
     g • determinantZPow E W n k = determinantZPow E W n k :=
   LHom.ext (by rw [smul_hom, CommHopfAlgCat.smul_hom_of_isCocomm]) <|
     CrossedCocycle.ext fun w ↦ by simp [smul_cocycle]
+
+omit [IsTopologicalRing E] in
+/-- **Every L-homomorphism from `GL_n` to `GL₁` is a power of the determinant on `GL_n`**: over a
+domain its homomorphism of affine groups is that of `det ^ k`, for an integer `k`. -/
+theorem exists_hom_eq_hom_determinantZPow [IsDomain E]
+    (φ : LHom (1 : W →* Aut (GeneralLinear.coordinateHopfAlgebra E n))
+      (1 : W →* Aut (GeneralLinear.coordinateHopfAlgebra E 1))) :
+    ∃ k : ℤ, φ.hom = (determinantZPow E W n k).hom := by
+  obtain ⟨k, hk⟩ := GeneralLinear.exists_eq_determinantGroupLike_zpow
+    (φ.hom.hom.mapGroupLike (GeneralLinear.determinantGroupLike E 1))
+  refine ⟨k, _root_.CommHopfAlgCat.hom_ext ?_⟩
+  rw [determinantZPow_hom, ← hk, GeneralLinear.coordinateBialgHomOfGroupLike_mapGroupLike,
+    _root_.CommHopfAlgCat.hom_ofHom]
+
+/-- **The determinant of an L-homomorphism from the L-group of `GL_n` to that of `GL_m`**: over a
+domain it is `(t, w) ↦ det(t) ^ k χ(w)`, for an integer `k` and the character `χ(w) = det φ(1, w)`
+of `W`, which is `detCharacter φ`. For `m = 1` this describes all L-homomorphisms to the L-group of
+`GL₁` on points. -/
+theorem exists_det_generalLinearHom_eq [IsDomain E]
+    (φ : LHom (1 : W →* Aut (GeneralLinear.coordinateHopfAlgebra E n))
+      (1 : W →* Aut (GeneralLinear.coordinateHopfAlgebra E m))) :
+    ∃ k : ℤ, ∀ t w, GeneralLinearGroup.det (φ.generalLinearHom (t, w)) =
+      GeneralLinearGroup.det t ^ k * φ.detCharacter w := by
+  obtain ⟨k, hk⟩ := GeneralLinear.exists_eq_determinantGroupLike_zpow
+    (φ.hom.hom.mapGroupLike (GeneralLinear.determinantGroupLike E m))
+  refine ⟨k, fun t w ↦ ?_⟩
+  have h : GeneralLinearGroup.det (φ.generalLinearHom (t, 1)) = GeneralLinearGroup.det t ^ k := by
+    rw [generalLinearHom_mk_one, GeneralLinear.matrixHom_apply,
+      ← GeneralLinear.characterValue_determinantGroupLike, GroupLike.characterValue_mapDomain, hk,
+      GroupLike.characterValue_zpow, GeneralLinear.characterValue_determinantGroupLike,
+      MulEquiv.apply_symm_apply]
+  rw [detCharacter_apply, ← h, ← map_mul, ← map_mul, Prod.mk_mul_mk, mul_one, one_mul]
 
 /-! ### Powers of the determinant on the diagonal -/
 

@@ -22,7 +22,8 @@ model and maximal compact subgroups at infinity.
 The height is evaluated on the adelic group after reassembling its coordinates; it is
 also a `TauCeti.GroupHeight` (`TauCeti.AdelicPoints.AutomorphicData.groupHeight`).
 Changing the embedding changes the height by at most a polynomial in either
-direction and hence gives the same moderate growth condition.
+direction and hence gives the same moderate growth condition. The height is also a
+`TauCeti.GroupHeight` (`TauCeti.AdelicPoints.AutomorphicData.groupHeight`).
 -/
 
 public section
@@ -137,11 +138,15 @@ theorem height_mul_le : d.height (g * h) ≤ d.height g * d.height h := by
   rw [height, map_mul]
   exact AdelicPoints.height_mul_le d.embedding.coord _ _
 
-/-- A right translate of the height has moderate growth in the height. -/
-theorem hasModerateGrowth_height_mul_right :
-    HasModerateGrowth d.height fun x ↦ d.height (x * h) :=
-  have h₀ x := zero_le_one.trans (d.one_le_height x)
-  (HasModerateGrowth.height h₀).comp_mul_right h₀ d.height_mul_le h
+/-- The height of the infinite component of a point is at most the height of the point. -/
+theorem height_mk_one_le (x : ∀ w, InfiniteLocalPoints K H w) (u : FiniteAdelicPoints (𝓞 K) K H) :
+    d.height (x, 1) ≤ d.height (x, u) := by
+  refine AdelicPoints.height_le_of_finiteProjection_eq_one _
+    (WithConv.ofConv_injective (AlgHom.ext fun a ↦ funext fun w ↦ ?_)) (by simp)
+  have h (u) : ((infinitePlacesFiniteContinuousMulEquiv (𝓞 K) K H).symm (x, u) a).1 w = x w a := by
+    rw [← infinitePlaceProjection_apply_apply,
+      infinitePlaceProjection_infinitePlacesFiniteContinuousMulEquiv_symm]
+  rw [infiniteProjection_apply_apply, infiniteProjection_apply_apply, h, h]
 
 /-- The height of the data as a height on the topological group `∏_w G(K_w) × G(𝔸_{K,f})`. -/
 def groupHeight :
@@ -181,6 +186,40 @@ theorem hasModerateGrowth_comp_infinitePlacesFiniteContinuousMulEquiv_iff {V : T
   simpa only [Function.comp_def, height_infinitePlacesFiniteContinuousMulEquiv] using
     HasModerateGrowth.comp_surjective_iff (H := d.height) (f := f)
       (EquivLike.surjective (infinitePlacesFiniteContinuousMulEquiv (𝓞 K) K H))
+
+/-- The maximal compact subgroups `K_w` of the groups `G(K_w)` can be chosen to contain given
+compact subgroups `U_w`, with a given matrix embedding and a given integral model of `G`. For
+instance the `U_w` may be the images of maximal compact subgroups under a homomorphism `G' → G`. -/
+theorem exists_forall_le_compactSubgroup {U : ∀ w, Subgroup (InfiniteLocalPoints K H w)}
+    (hU : ∀ w, IsCompact (U w : Set (InfiniteLocalPoints K H w))) :
+    ∃ d₁ : AutomorphicData K H, d₁.embedding = d.embedding ∧ d₁.integralModel = d.integralModel ∧
+      ∀ w, U w ≤ d₁.compactSubgroup w := by
+  have := d.integralModel.finiteType
+  choose L hL hLmax using fun w ↦ exists_le_maximal_isCompact_infiniteLocalPoints w (hU w)
+  exact ⟨⟨d.embedding, d.integralModel, L, hLmax⟩, rfl, rfl, hL⟩
+
+/-! ### Homomorphisms of algebraic groups
+
+A homomorphism `G' → G` of affine groups is given by a homomorphism `φ : H → H'` of Hopf algebras.
+-/
+
+section Hom
+
+variable {H' : Type u} [CommRing H'] [HopfAlgebra K H']
+
+/-- **Heights under homomorphisms**: the height on `G(𝔸_K)`, pulled back along a homomorphism
+`G' → G`, is bounded by a polynomial in the height on `G'(𝔸_K)`. -/
+theorem hasModerateGrowth_height_mapDomain (d' : AutomorphicData K H') (φ : H →ₐc[K] H') :
+    HasModerateGrowth d'.height fun x ↦
+      d.height (fun w ↦ BialgHom.mapDomain φ (x.1 w), BialgHom.mapDomain φ x.2) := by
+  refine d'.hasModerateGrowth_comp_infinitePlacesFiniteContinuousMulEquiv_iff.1 ?_
+  simp only [← infinitePlacesFiniteContinuousMulEquiv_mapDomain,
+    height_infinitePlacesFiniteContinuousMulEquiv]
+  refine (AdelicPoints.hasModerateGrowth_height d'.embedding.surjective
+    (φ.comp d.embedding.coord)).of_norm_le fun x ↦ ?_
+  simp [AdelicPoints.height_def, BialgHom.mapDomain_comp]
+
+end Hom
 
 end AutomorphicData
 
