@@ -6,6 +6,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Localization.Homotopy.Colimits
+import TauCeti.CategoryTheory.Localization.Predicate
 
 /-!
 # Homotopy colimit cocones along an equivalence of index categories
@@ -13,9 +14,10 @@ public import TauCeti.CategoryTheory.Localization.Homotopy.Colimits
 Let `e : J' ≌ J` be an equivalence of categories. A cocone over a diagram `F : J ⥤ C` exhibits a
 homotopy colimit if and only if its restriction to `J'` does, and dually for cones.
 
-Restriction along `e` is an equivalence `(J ⥤ C) ⥤ (J' ⥤ C)` which preserves and reflects levelwise
-weak equivalences. So its composite with a localization of `J' ⥤ C` is a localization of `J ⥤ C`,
-and the statement follows from the independence of the choice of localization.
+Restriction along `e` is an equivalence `(J ⥤ C) ⥤ (J' ⥤ C)`, and both it and its quasi-inverse, the
+restriction along `e.inverse`, preserve levelwise weak equivalences. So its composite with a
+localization of `J' ⥤ C` is a localization of `J ⥤ C`, and the statement follows from the
+independence of the choice of localization.
 -/
 
 public section
@@ -34,15 +36,6 @@ variable (L : C ⥤ D) [L.IsLocalization W]
 variable (LJ : (J ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)]
 variable (LJ' : (J' ⥤ C) ⥤ DJ') [LJ'.IsLocalization (W.functorCategory J')]
 variable (e : J' ≌ J)
-
-/-- Restriction of diagrams along an equivalence of index categories, followed by a localization at
-the levelwise weak equivalences, is such a localization. -/
-instance isLocalization_whiskeringLeft_comp :
-    ((Functor.whiskeringLeft J' J C).obj e.functor ⋙ LJ').IsLocalization (W.functorCategory J) :=
-  Functor.IsLocalization.of_equivalence_source LJ' (W.functorCategory J') _ _ e.congrLeft
-    (fun _ _ _ hτ ↦ MorphismProperty.le_isoClosure _ _ fun j ↦ hτ (e.inverse.obj j))
-    (fun _ _ _ hτ ↦ Localization.inverts LJ' (W.functorCategory J') _ fun j ↦ hτ (e.functor.obj j))
-    (Functor.isoWhiskerRight e.congrLeft.unitIso.symm LJ')
 
 /-- The localized constant-diagram functors for a localization `LJ'` of `J' ⥤ C` and for its
 composite with restriction along `e` are isomorphic. -/

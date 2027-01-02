@@ -5,7 +5,7 @@ Authors: The Tau Ceti contributors
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Square
+public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Square
 public import TauCeti.CategoryTheory.Localization.Homotopy.Colimits
 import TauCeti.CategoryTheory.Localization.Homotopy.Reindex
 
@@ -19,7 +19,8 @@ cospan formed by the other three. The square is not assumed to be a pushout or a
 
 Both properties are independent of the localizations of `C` and of the categories of spans and
 cospans by which they are defined. They are invariant under isomorphisms and levelwise weak
-equivalences of squares, and under exchanging the two intermediate corners.
+equivalences of squares, more generally under maps of squares that the localizations invert, and
+under exchanging the two intermediate corners.
 
 ## Main definitions
 
@@ -69,19 +70,12 @@ theorem isHomotopyCocartesian_iff_of_isLocalization
 
 variable {S T : Square C}
 
-/-- The map of spans induced by a map of squares. -/
-private abbrev spanMap (φ : S ⟶ T) : span S.f₁₂ S.f₁₃ ⟶ span T.f₁₂ T.f₁₃ :=
-  spanHomMk φ.τ₁ φ.τ₂ φ.τ₃ φ.comm₁₂ φ.comm₁₃
-
-private lemma precompose_spanMap (φ : S ⟶ T) :
-    (Cocone.precompose (spanMap φ)).obj T.pushoutCocone = S.pushoutCocone.extend φ.τ₄ := by
-  refine congrArg (Cocone.mk T.X₄) (NatTrans.ext (funext ?_))
-  rintro (_ | _ | _) <;> simp
-
-private lemma isHomotopyCocartesian_iff_of_isIso (φ : S ⟶ T) [IsIso (LJ.map (spanMap φ))]
+/-- A map of squares `φ : S ⟶ T` reflects and preserves homotopy cocartesian squares if the
+localizations invert the induced map of spans and the map of terminal corners. -/
+theorem isHomotopyCocartesian_iff_of_isIso (φ : S ⟶ T) [IsIso (LJ.map (spanMap φ))]
     [IsIso (L.map φ.τ₄)] : S.IsHomotopyCocartesian W L LJ ↔ T.IsHomotopyCocartesian W L LJ := by
   have h := isHomotopyColimitCocone_precompose_iff_of_isIso W L LJ (spanMap φ) T.pushoutCocone
-  rw [precompose_spanMap] at h
+  rw [precompose_spanMap_pushoutCocone] at h
   exact (isHomotopyColimitCocone_extend_iff_of_isIso W L LJ S.pushoutCocone φ.τ₄).symm.trans h
 
 /-- The homotopy cocartesian squares are invariant under levelwise weak equivalences of squares. -/
@@ -89,34 +83,15 @@ theorem isHomotopyCocartesian_iff_of_weakEquivalence (φ : S ⟶ T) (h₁ : W φ
     (h₃ : W φ.τ₃) (h₄ : W φ.τ₄) :
     S.IsHomotopyCocartesian W L LJ ↔ T.IsHomotopyCocartesian W L LJ := by
   have := Localization.inverts LJ (W.functorCategory WalkingSpan) (spanMap φ)
-    (by rintro (_ | _ | _) <;> assumption)
+    (by rintro (_ | _ | _) <;> simpa)
   have := Localization.inverts L W _ h₄
   exact isHomotopyCocartesian_iff_of_isIso W L LJ φ
 
 /-- The homotopy cocartesian squares are invariant under isomorphisms of squares. -/
 theorem isHomotopyCocartesian_iff_of_iso (e : S ≅ T) :
     S.IsHomotopyCocartesian W L LJ ↔ T.IsHomotopyCocartesian W L LJ := by
-  have : IsIso (spanMap e.hom) := by
-    have (j : WalkingSpan) : IsIso ((spanMap e.hom).app j) := by
-      rcases j with (_ | _ | _)
-      exacts [inferInstanceAs (IsIso (evaluation₁.map e.hom)),
-        inferInstanceAs (IsIso (evaluation₂.map e.hom)),
-        inferInstanceAs (IsIso (evaluation₃.map e.hom))]
-    exact NatIso.isIso_of_isIso_app _
   have : IsIso e.hom.τ₄ := inferInstanceAs (IsIso (evaluation₄.map e.hom))
   exact isHomotopyCocartesian_iff_of_isIso W L LJ e.hom
-
-/-- The equivalence of the walking span which exchanges its two targets. -/
-private def walkingSpanSwap : WalkingSpan ≌ WalkingSpan :=
-  WidePushoutShape.equivalenceOfEquiv _ WalkingPair.swap
-
-private lemma precompose_whisker_walkingSpanSwap (sq : Square C) :
-    (Cocone.precompose (diagramIsoSpan _).inv).obj
-      (sq.pushoutCocone.whisker walkingSpanSwap.functor) = sq.flip.pushoutCocone := by
-  refine congrArg (Cocone.mk sq.X₄) (NatTrans.ext (funext ?_))
-  -- The components of `diagramIsoSpan` are identities by definition.
-  rintro (_ | _ | _)
-  exacts [(Category.id_comp _).trans sq.fac, Category.id_comp _, Category.id_comp _]
 
 /-- A square is homotopy cocartesian if and only if its transpose is. -/
 @[simp]
@@ -155,19 +130,12 @@ theorem isHomotopyCartesian_iff_of_isLocalization
 
 variable {S T : Square C}
 
-/-- The map of cospans induced by a map of squares. -/
-private abbrev cospanMap (φ : S ⟶ T) : cospan S.f₂₄ S.f₃₄ ⟶ cospan T.f₂₄ T.f₃₄ :=
-  cospanHomMk φ.τ₄ φ.τ₂ φ.τ₃ φ.comm₂₄ φ.comm₃₄
-
-private lemma postcompose_cospanMap (φ : S ⟶ T) :
-    (Cone.postcompose (cospanMap φ)).obj S.pullbackCone = T.pullbackCone.extend φ.τ₁ := by
-  refine congrArg (Cone.mk S.X₁) (NatTrans.ext (funext ?_))
-  rintro (_ | _ | _) <;> simp
-
-private lemma isHomotopyCartesian_iff_of_isIso (φ : S ⟶ T) [IsIso (LJ.map (cospanMap φ))]
+/-- A map of squares `φ : S ⟶ T` reflects and preserves homotopy cartesian squares if the
+localizations invert the induced map of cospans and the map of initial corners. -/
+theorem isHomotopyCartesian_iff_of_isIso (φ : S ⟶ T) [IsIso (LJ.map (cospanMap φ))]
     [IsIso (L.map φ.τ₁)] : S.IsHomotopyCartesian W L LJ ↔ T.IsHomotopyCartesian W L LJ := by
   have h := isHomotopyLimitCone_postcompose_iff_of_isIso W L LJ (cospanMap φ) S.pullbackCone
-  rw [postcompose_cospanMap] at h
+  rw [postcompose_cospanMap_pullbackCone] at h
   exact h.symm.trans (isHomotopyLimitCone_extend_iff_of_isIso W L LJ T.pullbackCone φ.τ₁)
 
 /-- The homotopy cartesian squares are invariant under levelwise weak equivalences of squares. -/
@@ -175,34 +143,15 @@ theorem isHomotopyCartesian_iff_of_weakEquivalence (φ : S ⟶ T) (h₁ : W φ.�
     (h₃ : W φ.τ₃) (h₄ : W φ.τ₄) :
     S.IsHomotopyCartesian W L LJ ↔ T.IsHomotopyCartesian W L LJ := by
   have := Localization.inverts LJ (W.functorCategory WalkingCospan) (cospanMap φ)
-    (by rintro (_ | _ | _) <;> assumption)
+    (by rintro (_ | _ | _) <;> simpa)
   have := Localization.inverts L W _ h₁
   exact isHomotopyCartesian_iff_of_isIso W L LJ φ
 
 /-- The homotopy cartesian squares are invariant under isomorphisms of squares. -/
 theorem isHomotopyCartesian_iff_of_iso (e : S ≅ T) :
     S.IsHomotopyCartesian W L LJ ↔ T.IsHomotopyCartesian W L LJ := by
-  have : IsIso (cospanMap e.hom) := by
-    have (j : WalkingCospan) : IsIso ((cospanMap e.hom).app j) := by
-      rcases j with (_ | _ | _)
-      exacts [inferInstanceAs (IsIso (evaluation₄.map e.hom)),
-        inferInstanceAs (IsIso (evaluation₂.map e.hom)),
-        inferInstanceAs (IsIso (evaluation₃.map e.hom))]
-    exact NatIso.isIso_of_isIso_app _
   have : IsIso e.hom.τ₁ := inferInstanceAs (IsIso (evaluation₁.map e.hom))
   exact isHomotopyCartesian_iff_of_isIso W L LJ e.hom
-
-/-- The equivalence of the walking cospan which exchanges its two sources. -/
-private def walkingCospanSwap : WalkingCospan ≌ WalkingCospan :=
-  WidePullbackShape.equivalenceOfEquiv _ WalkingPair.swap
-
-private lemma postcompose_whisker_walkingCospanSwap (sq : Square C) :
-    (Cone.postcompose (diagramIsoCospan _).hom).obj
-      (sq.pullbackCone.whisker walkingCospanSwap.functor) = sq.flip.pullbackCone := by
-  refine congrArg (Cone.mk sq.X₁) (NatTrans.ext (funext ?_))
-  -- The components of `diagramIsoCospan` are identities by definition.
-  rintro (_ | _ | _)
-  exacts [(Category.comp_id _).trans sq.fac, Category.comp_id _, Category.comp_id _]
 
 /-- A square is homotopy cartesian if and only if its transpose is. -/
 @[simp]

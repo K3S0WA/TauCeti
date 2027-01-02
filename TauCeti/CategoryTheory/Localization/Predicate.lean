@@ -54,6 +54,8 @@ adjoint is fully faithful. Mathlib's `CategoryTheory.Adjunction.isLocalization'`
 * `CategoryTheory.Functor.IsLocalization.of_le` and
   `CategoryTheory.Functor.IsLocalization.iff_of_le`: enlarging a class of morphisms by morphisms
   that its localization inverts does not change the localization functors.
+* `CategoryTheory.Functor.IsLocalization.whiskeringLeft_comp`: restriction of diagrams along an
+  equivalence of index categories, followed by a localization at the levelwise `W`, is one.
 * `CategoryTheory.Localization.isZero_obj`: a localization functor preserves zero objects.
 * `CategoryTheory.Adjunction.isIso_counit_of_isLocalization`: the counit of an adjunction whose left
   adjoint is a localization functor is an isomorphism.
@@ -123,6 +125,16 @@ theorem essentiallySmall [L.IsLocalization W] [EssentiallySmall.{w} C] :
           (Localization.inverts L W))
       (e.funInvIdAssoc L)
   exact .mk' (Localization.equivalenceFromModel (e.inverse ⋙ L) (W.map e.functor)).symm
+
+/-- Restriction of diagrams along an equivalence of index categories, followed by a localization at
+the levelwise `W`, is a localization at the levelwise `W`. -/
+instance whiskeringLeft_comp {J J' E : Type*} [Category* J] [Category* J'] [Category* E]
+    (LJ : (J' ⥤ C) ⥤ E) [LJ.IsLocalization (W.functorCategory J')] (e : J' ≌ J) :
+    ((Functor.whiskeringLeft J' J C).obj e.functor ⋙ LJ).IsLocalization (W.functorCategory J) :=
+  of_equivalence_source LJ (W.functorCategory J') _ _ e.congrLeft
+    (fun _ _ _ hτ ↦ MorphismProperty.le_isoClosure _ _ fun j ↦ hτ (e.inverse.obj j))
+    (fun _ _ _ hτ ↦ Localization.inverts LJ (W.functorCategory J') _ fun j ↦ hτ (e.functor.obj j))
+    (Functor.isoWhiskerRight e.congrLeft.unitIso.symm LJ)
 
 end CategoryTheory.Functor.IsLocalization
 
