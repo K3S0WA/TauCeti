@@ -6,7 +6,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Functor.OfSequence
-public import TauCeti.AlgebraicTopology.Homotopy.PointedHomotopyCat.CWApproximation
+public import TauCeti.AlgebraicTopology.Homotopy.PointedHomotopyCat.CW.Approximation
 public import TauCeti.Topology.Homotopy.ReducedTelescope
 
 /-!
