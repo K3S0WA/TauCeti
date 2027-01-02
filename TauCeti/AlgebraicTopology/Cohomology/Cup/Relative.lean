@@ -178,19 +178,7 @@ lemma d_comp_cupCochain_rightAlexanderWhitneyDiagonal (P : TopPair.{w}) (u : T �
         (((TopCat.toSSet.obj P.fst).chainComplex R).d (p + 1) p ≫ φ) ψ := by
   rw [TauCeti.ChainComplex.d_comp_cupCochain, hψ, map_zero, smul_zero, add_zero]
 
-end Cochain
-
-end TopPair
-
-variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C] [MonoidalCategory C]
-  [MonoidalPreadditive C] {R S T M N L : C}
-
-namespace TopPair
-
-section Cochain
-
-variable {k : Type*} [CommSemiring k] [Linear k C] [MonoidalLinear k C]
-  {R₁ R₂ T₁₂ T₂₃ M₁ M₂ M₃ M₁₂ M₂₃ : C}
+variable {R₁ R₂ T₁₂ T₂₃ M₁ M₂ M₃ M₁₂ M₂₃ : C}
 
 /-- **Associativity of the action of absolute cochains on relative cochains**:
 `(φ₁ ⌣ φ₂) ⌣ ψ = φ₁ ⌣ (φ₂ ⌣ ψ)` for absolute cochains `φ₁`, `φ₂` and a relative cochain `ψ`, under
@@ -236,6 +224,13 @@ lemma cupCochain_rightAlexanderWhitneyDiagonal_constCochain_left (P : TopPair.{w
   exact TopCat.cupCochain_constCochain_left P.fst hu hμ h _
 
 end Cochain
+
+end TopPair
+
+variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C] [MonoidalCategory C]
+  [MonoidalPreadditive C] {R S T M N L : C}
+
+namespace TopPair
 
 variable (k : Type*) [CommRing k] [Linear k C] [MonoidalLinear k C]
 

@@ -397,7 +397,7 @@ theorem singularCap_singularCohomologyδ (P : TopPair.{w}) (k : Type*) [Ring k] 
         ((AlgebraicTopology.singularHomologyFunctor C q).obj N).map P.map := by
   -- Represent `δβ` by a relative cocycle `ζ`, and `β` by a cocycle `z₃` of `A` which lifts to a
   -- cochain `x₂` of `X` with coboundary exactly the pull-back of `ζ`.
-  obtain ⟨x₂, z₃, ζ, rfl, hζ, hg, hd⟩ := P.exists_cochain_of_singularCohomologyδ p β
+  obtain ⟨x₂, z₃, ζ, rfl, hζ, hg, hd⟩ := P.exists_singularCohomologyδ_representatives p β
   rw [← hζ, ← cancel_epi ((P.singularChainComplex T).homologyπ (m + 1)), singularCap_homologyπ,
     SSetPair.homologyπ_homologyδ_assoc (toSSetPair.obj P) T m]
   -- The subspace of `toSSetPair.obj P` is `TopCat.toSSet.obj P.snd` only up to definitional

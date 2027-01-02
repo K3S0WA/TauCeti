@@ -64,7 +64,7 @@ A map of pairs `(X, A) ⟶ (Y, B)` induces maps from the relative cochains and c
   the three exactness statements `TopPair.singularCohomology_exact_relative`,
   `TopPair.singularCohomology_exact_space` and `TopPair.singularCohomology_exact_subspace`, and its
   naturality `TopPair.singularCohomologyδ_naturality`. On cochains, `δ b` is the coboundary of a
-  lift to `X` of a cocycle of `b` (`TopPair.exists_cochain_of_singularCohomologyδ`).
+  lift to `X` of a cocycle of `b` (`TopPair.exists_singularCohomologyδ_representatives`).
 * `TopPair.isIso_singularCohomologyMap_map_of_isZero`: if `Hⁿ(X, A)` and `Hⁿ⁺¹(X, A)` vanish,
   restriction `Hⁿ(X) ⟶ Hⁿ(A)` is an isomorphism.
 * `TopPair.shortExact_singularCohomology_of_injective` and
@@ -787,7 +787,7 @@ lemma singularCohomologyδ_naturality {P P' : TopPair.{w}} (f : P ⟶ P') (n m :
 /-- A class `b ∈ Hⁿ(A)` and its image `δ b ∈ Hⁿ⁺¹(X, A)` are represented by cocycles `β` and `ζ`
 such that `β` is the restriction to `A` of a cochain `x` on `X`, and `ζ`, read on `X`, is the
 coboundary of `x`. -/
-lemma exists_cochain_of_singularCohomologyδ (P : TopPair.{w}) (n : ℕ)
+lemma exists_singularCohomologyδ_representatives (P : TopPair.{w}) (n : ℕ)
     (b : P.snd.singularCohomology R k M n) :
     ∃ (x : ((TopCat.toSSet.obj P.fst).chainComplex R).X n ⟶ M)
       (β : (P.snd.singularCochainComplex R k M).cycles n)

@@ -79,7 +79,7 @@ theorem singularCohomologyδ_singularCup (P : TopPair.{w}) (u : T ⟶ R ⊗ S) (
   subst hq hm h
   -- Represent `a` by a cocycle `α` and `δ b` by the coboundary `ζ` of a cochain `x` on `X`.
   obtain ⟨α, rfl⟩ := HomologicalComplex.moduleCat_homologyπ_surjective _ p a
-  obtain ⟨x, β, ζ, rfl, hζ, hgx, hdx⟩ := P.exists_cochain_of_singularCohomologyδ q b
+  obtain ⟨x, β, ζ, rfl, hζ, hgx, hdx⟩ := P.exists_singularCohomologyδ_representatives q b
   rw [← hζ, TopCat.singularCohomologyMap,
     TauCeti.ChainComplex.homologyMap_linearYonedaFunctor_map_homologyπ_apply,
     TopCat.singularCup_homologyπ, singularCup_homologyπ, ← map_zsmul]
@@ -126,7 +126,7 @@ theorem singularCohomologyδ_singularCup_right (P : TopPair.{w}) (u : T ⟶ R �
   subst hp hm h
   -- Represent `a` by a cocycle `α` and `δ b` by the coboundary `ζ` of a cochain `x` on `X`.
   obtain ⟨α, rfl⟩ := HomologicalComplex.moduleCat_homologyπ_surjective _ q a
-  obtain ⟨x, β, ζ, rfl, hζ, hgx, hdx⟩ := P.exists_cochain_of_singularCohomologyδ p b
+  obtain ⟨x, β, ζ, rfl, hζ, hgx, hdx⟩ := P.exists_singularCohomologyδ_representatives p b
   rw [← hζ, TopCat.singularCohomologyMap,
     TauCeti.ChainComplex.homologyMap_linearYonedaFunctor_map_homologyπ_apply,
     TopCat.singularCup_homologyπ]
