@@ -16,7 +16,6 @@ import TauCeti.Analysis.CStarAlgebra.Trace.Density
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Isometric
 import TauCeti.MeasureTheory.Integral.Lebesgue.Semicontinuity
 import TauCeti.MeasureTheory.Measure.Support
-import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Star
 
 /-!
 # The trace on `C₀(X, ℂ)` given by a measure
@@ -56,7 +55,9 @@ the pointwise order, see `ZeroAtInftyContinuousMap.nonneg_iff`.
   `MeasureTheory.Measure.mem_powIntegrable_integralTrace_iff`,
   `MeasureTheory.Measure.mem_sqIntegrable_integralTrace_iff`,
   `MeasureTheory.Measure.mem_domain_integralTrace_iff`: its gauges and domains.
-* `MeasureTheory.Measure.linearMap_integralTrace`: its linear extension is the integral.
+* `MeasureTheory.Measure.toReal_integralTrace_of_nonneg`,
+  `MeasureTheory.Measure.linearMap_integralTrace`: on positive functions, and after linear extension
+  to the domain, it is the integral.
 * `MeasureTheory.Measure.isDenselyDefined_integralTrace_iff`,
   `MeasureTheory.Measure.isFaithful_integralTrace_iff`: when it is densely defined or faithful.
 
@@ -97,11 +98,23 @@ theorem lowerSemicontinuous_integralTrace : LowerSemicontinuous μ.integralTrace
 variable {μ} {f : C₀(X, ℂ)}
 
 /-- The trace of a measure is finite at `f` iff `f` is integrable. -/
+@[simp]
 theorem integralTrace_lt_top_iff : μ.integralTrace f < ∞ ↔ Integrable f μ := by
-  rw [integralTrace_apply]
+  rw [integralTrace_apply, ← hasFiniteIntegral_iff_eNorm]
   exact ⟨fun h ↦ ⟨(map_continuous f).aestronglyMeasurable, h⟩, fun h ↦ h.2⟩
 
 variable [PartialOrder C₀(X, ℂ)] [StarOrderedRing C₀(X, ℂ)]
+
+/-- On a positive function with finite trace, the trace of a measure is the integral. For a positive
+function that is not integrable the trace is `∞`, and both sides are `0`. -/
+theorem toReal_integralTrace_of_nonneg (hf : 0 ≤ f) :
+    ((μ.integralTrace f).toReal : ℂ) = ∫ x, f x ∂μ := by
+  have h (x : X) : f x = (‖f x‖ : ℝ) := (RCLike.norm_of_nonneg' (nonneg_iff.1 hf x)).symm
+  calc ((μ.integralTrace f).toReal : ℂ) = ((∫ x, ‖f x‖ ∂μ : ℝ) : ℂ) := by
+        rw [integral_norm_eq_lintegral_eNorm (map_continuous f).aestronglyMeasurable,
+          integralTrace_apply]
+    _ = ∫ x, ((‖f x‖ : ℝ) : ℂ) ∂μ := integral_ofReal.symm
+    _ = ∫ x, f x ∂μ := integral_congr_ae (.of_forall fun x ↦ (h x).symm)
 
 variable (μ) in
 /-- The trace of a measure is a trace. -/
@@ -124,6 +137,7 @@ theorem isTrace_integralTrace : IsTrace μ.integralTrace where
 
 /-- For `p > 0` the gauge `τ_μ(|f|^p)^(1/p)` of the trace of a measure is the extended `L^p` gauge
 `eLpNorm f p μ`, which satisfies the triangle inequality only for `p ≥ 1`. -/
+@[simp high]
 theorem traceGauge_integralTrace {p : ℝ≥0} (hp : 0 < p) (f : C₀(X, ℂ)) :
     traceGauge μ.integralTrace p f = eLpNorm f p μ := by
   rw [traceGauge_def, integralTrace_apply, eLpNorm_eq_lintegral_rpow_eNorm_toReal
@@ -180,30 +194,33 @@ theorem mem_domain_integralTrace_iff :
     refine Submodule.add_mem _ (mem_domain_of_isSelfAdjoint (ℜ f).property ?_)
       (Submodule.smul_mem _ _ (mem_domain_of_isSelfAdjoint (ℑ f).property ?_))
     · rw [realPart_apply_coe]
-      exact (h.add hs).smul (2⁻¹ : ℝ)
+      simpa using (h.add hs).smul (2⁻¹ : ℝ)
     · rw [imaginaryPart_apply_coe]
-      exact ((h.sub hs).smul (2⁻¹ : ℝ)).smul (-Complex.I)
+      simpa using ((h.sub hs).smul (2⁻¹ : ℝ)).smul (-Complex.I)
 
 /-- The integral as a linear functional on the domain of the trace of `μ`. -/
 private noncomputable def integralLinearMap (μ : Measure X) : domain μ.integralTrace →ₗ[ℂ] ℂ where
   toFun f := ∫ x, (f : C₀(X, ℂ)) x ∂μ
-  map_add' f g := integral_add (mem_domain_integralTrace_iff.1 f.property)
-    (mem_domain_integralTrace_iff.1 g.property)
-  map_smul' c _ := integral_smul c _
+  map_add' f g := by
+    simp only [Submodule.coe_add, _root_.add_apply]
+    exact integral_add (mem_domain_integralTrace_iff.1 f.property)
+      (mem_domain_integralTrace_iff.1 g.property)
+  map_smul' c f := by
+    simp only [Submodule.coe_smul, _root_.smul_apply, RingHom.id_apply]
+    exact integral_smul c _
+
+private theorem integralLinearMap_apply (f : domain μ.integralTrace) :
+    integralLinearMap μ f = ∫ x, (f : C₀(X, ℂ)) x ∂μ :=
+  rfl
 
 /-- The linear extension of the trace of a measure to its domain is the integral. -/
+@[simp]
 theorem linearMap_integralTrace (f : domain μ.integralTrace) :
     μ.isTrace_integralTrace.linearMap f = ∫ x, (f : C₀(X, ℂ)) x ∂μ := by
   rw [← μ.isTrace_integralTrace.eq_linearMap (f := integralLinearMap μ) fun g hg ↦ ?_]
-  · -- `integralLinearMap μ` is the integral by definition.
-    rfl
-  rw [mem_finitePart] at hg
-  have h (x : X) : g x = (‖g x‖ : ℝ) := (RCLike.norm_of_nonneg' (nonneg_iff.1 hg.1 x)).symm
-  calc ∫ x, g x ∂μ = ∫ x, ((‖g x‖ : ℝ) : ℂ) ∂μ := integral_congr_ae (.of_forall h)
-    _ = ((∫ x, ‖g x‖ ∂μ : ℝ) : ℂ) := integral_ofReal
-    _ = ((μ.integralTrace g).toReal : ℂ) := by
-      rw [integral_norm_eq_lintegral_eNorm (map_continuous g).aestronglyMeasurable,
-        integralTrace_apply]
+  · exact integralLinearMap_apply f
+  · rw [integralLinearMap_apply]
+    exact (toReal_integralTrace_of_nonneg (mem_finitePart.1 hg).1).symm
 
 /-- The trace of a measure that is finite on compact sets is densely defined. -/
 theorem isDenselyDefined_integralTrace [IsFiniteMeasureOnCompacts μ] :
@@ -217,7 +234,7 @@ finite on compact sets. -/
 theorem isDenselyDefined_integralTrace_iff [LocallyCompactSpace X] [RegularSpace X] :
     IsDenselyDefined μ.integralTrace ↔ IsFiniteMeasureOnCompacts μ := by
   refine ⟨fun h ↦ ⟨fun K hK ↦ ?_⟩, fun _ ↦ isDenselyDefined_integralTrace⟩
-  obtain ⟨u, -, huc, huK, -⟩ := exists_nonneg_eqOn hK isClosed_empty (Set.disjoint_empty K)
+  obtain ⟨u, -, -, huc, huK, -⟩ := exists_nonneg_eqOn ℂ hK isClosed_empty (Set.disjoint_empty K)
   have hle := pedersenIdeal_le_of_dense (I := μ.isTrace_integralTrace.domainIdeal) <| by
     simpa using h.dense_domain
   have hu := mem_domain_integralTrace_iff.1 <|
@@ -242,7 +259,7 @@ theorem isFaithful_integralTrace_iff [LocallyCompactSpace X] [RegularSpace X] :
     obtain ⟨U, hUx, hU⟩ : ∃ U ∈ 𝓝 x, μ U = 0 := by
       simpa [mem_support_iff_forall] using hx
     -- A positive function supported in `U` with value `1` at `x` has trace zero.
-    obtain ⟨u, hu₀, -, hu₁, hu⟩ := exists_nonneg_eqOn isCompact_singleton
+    obtain ⟨u, hu₀, -, -, hu₁, hu⟩ := exists_nonneg_eqOn ℂ isCompact_singleton
       isOpen_interior.isClosed_compl (Set.disjoint_compl_right_iff_subset.2 <|
         Set.singleton_subset_iff.2 (mem_interior_iff_mem_nhds.2 hUx))
     have hz : u = 0 := h.eq_zero hu₀ <| by

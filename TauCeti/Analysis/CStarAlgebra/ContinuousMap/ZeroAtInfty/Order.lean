@@ -29,7 +29,8 @@ powers of a positive function (`ZeroAtInftyContinuousMap.nnrpow_apply`) and, for
 of the absolute value (`ZeroAtInftyContinuousMap.abs_nnrpow_apply`).
 
 On a locally compact regular space a compact set and a closed set which are disjoint are separated
-by a positive function with compact support (`ZeroAtInftyContinuousMap.exists_nonneg_eqOn`).
+by a function with compact support and values between `0` and `1`, if `A` is unital
+(`ZeroAtInftyContinuousMap.exists_nonneg_eqOn`).
 -/
 
 public section
@@ -75,6 +76,7 @@ theorem abs_apply (f : C₀(X, A)) (x : X) : CFC.abs f x = CFC.abs (f x) := by
     CFC.map_sqrt (evalNonUnitalStarAlgHom ℂ A x) (star_mul_self_nonneg f)
 
 /-- The powers of a positive function in `C₀(X, A)` are computed pointwise. -/
+@[simp]
 theorem nnrpow_apply (hf : 0 ≤ f) (p : ℝ≥0) (x : X) : (f ^ p) x = f x ^ p := by
   rcases eq_zero_or_pos p with rfl | hp
   · rw [CFC.nnrpow_zero, CFC.nnrpow_zero, zero_apply]
@@ -87,6 +89,7 @@ section Complex
 variable [PartialOrder C₀(X, ℂ)] [StarOrderedRing C₀(X, ℂ)]
 
 /-- The powers `|f|^p` in `C₀(X, ℂ)` with positive exponents are computed pointwise. -/
+@[simp high]
 theorem abs_nnrpow_apply {p : ℝ≥0} (hp : 0 < p) (f : C₀(X, ℂ)) (x : X) :
     (CFC.abs f ^ p) x = ((‖f x‖ ^ (p : ℝ) : ℝ) : ℂ) := by
   have habs : CFC.abs (f x) = algebraMap ℝ≥0 ℂ ‖f x‖₊ := by
@@ -95,20 +98,26 @@ theorem abs_nnrpow_apply {p : ℝ≥0} (hp : 0 < p) (f : C₀(X, ℂ)) (x : X) :
     CFC.rpow_algebraMap]
   simp [IsScalarTower.algebraMap_apply ℝ≥0 ℝ ℂ]
 
-/-- **Urysohn functions as positive elements of `C₀(X, ℂ)`.** On a locally compact regular space, a
-compact set `K` and a closed set `t` which are disjoint are separated by a positive function with
-compact support which is `1` on `K` and `0` on `t`. -/
-theorem exists_nonneg_eqOn [LocallyCompactSpace X] [RegularSpace X] {K t : Set X}
-    (hK : IsCompact K) (ht : IsClosed t) (hd : Disjoint K t) :
-    ∃ u : C₀(X, ℂ), 0 ≤ u ∧ HasCompactSupport u ∧ Set.EqOn u 1 K ∧ Set.EqOn u 0 t := by
+end Complex
+
+/-- **Urysohn functions as positive elements of `C₀(X, A)`**, for a unital C⋆-algebra `A`. On a
+locally compact regular space, a compact set `K` and a closed set `t` which are disjoint are
+separated by a function with compact support and values between `0` and `1` which is `1` on `K` and
+`0` on `t`. -/
+theorem exists_nonneg_eqOn (A : Type*) [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
+    [PartialOrder C₀(X, A)] [StarOrderedRing C₀(X, A)] [LocallyCompactSpace X] [RegularSpace X]
+    {K t : Set X} (hK : IsCompact K) (ht : IsClosed t) (hd : Disjoint K t) :
+    ∃ u : C₀(X, A), 0 ≤ u ∧ (∀ x, u x ≤ 1) ∧ HasCompactSupport u ∧ Set.EqOn u 1 K ∧
+      Set.EqOn u 0 t := by
   obtain ⟨φ, hφK, hφt, hφc, hφ01⟩ := exists_continuous_one_zero_of_isCompact hK ht hd
   let ψ : C₀(X, ℝ) := ⟨⟨φ, φ.continuous⟩, hφc.is_zero_at_infty⟩
-  refine ⟨ψ.smulConst 1, nonneg_iff.2 fun x ↦ ?_, ?_, fun x hx ↦ ?_, fun x hx ↦ ?_⟩
-  · simpa [ψ] using (hφ01 x).1
-  · exact hφc.mono fun x hx ↦ by simpa [ψ] using hx
+  refine ⟨ψ.smulConst 1, nonneg_iff.2 fun x ↦ ?_, fun x ↦ ?_, ?_, fun x hx ↦ ?_, fun x hx ↦ ?_⟩
+  · simpa [ψ] using smul_nonneg (hφ01 x).1 (zero_le_one (α := A))
+  · simpa [ψ] using smul_le_of_le_one_left (zero_le_one (α := A)) (hφ01 x).2
+  · exact hφc.mono fun x hx ↦ by
+      by_contra h
+      exact hx (by simp [ψ, Function.notMem_support.1 h])
   · simp [ψ, hφK hx]
   · simp [ψ, hφt hx]
-
-end Complex
 
 end ZeroAtInftyContinuousMap

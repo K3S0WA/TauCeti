@@ -10,6 +10,7 @@ public import TauCeti.Analysis.CStarAlgebra.Trace.ZeroAtInfty
 public import TauCeti.Examples.Analysis.CStarAlgebra.PedersenIdeal.ZeroAtInfty
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Function.L2Space
+import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
 
 /-!
 # Checks: the domains of the Lebesgue trace on `C₀(ℝ, ℂ)`
@@ -69,15 +70,11 @@ theorem invSqrt_notMem_domain :
     invSqrt ∉ domain (volume : Measure ℝ).integralTrace := by
   rw [Measure.mem_domain_integralTrace_iff]
   intro h
-  -- On `(1, ∞)` the function is at least `t⁻¹ / 2`.
-  refine not_integrableOn_Ioi_inv (a := 1) ?_
-  refine (h.integrableOn.norm.const_mul 2).mono' (by fun_prop) ?_
-  filter_upwards [ae_restrict_mem measurableSet_Ioi] with t (ht : 1 < t)
-  have hsqrt : √(1 + t ^ 2) ≤ 2 * t := Real.sqrt_le_iff.2 ⟨by linarith, by nlinarith⟩
-  have ht₁ : ‖t⁻¹‖ = t⁻¹ := Real.norm_of_nonneg (by positivity)
-  have ht₂ : ‖invSqrt t‖ = (√(1 + t ^ 2))⁻¹ := by
-    rw [invSqrt_apply, Complex.norm_of_nonneg (by positivity)]
-  rw [ht₁, ht₂, le_mul_inv_iff₀ (by positivity), inv_mul_le_iff₀' (by positivity)]
-  exact hsqrt
+  have h' : Integrable (fun t : ℝ ↦ (1 + ‖t‖ ^ 2) ^ (-(1 : ℝ) / 2)) volume := by
+    refine h.norm.congr (.of_forall fun t ↦ ?_)
+    beta_reduce
+    rw [invSqrt_apply, Complex.norm_of_nonneg (by positivity), Real.sqrt_eq_rpow, Real.norm_eq_abs,
+      sq_abs, neg_div, Real.rpow_neg (by positivity)]
+  simpa using (integrable_rpow_neg_one_add_norm_sq_iff volume).1 h'
 
 end TauCeti.TraceExamples
