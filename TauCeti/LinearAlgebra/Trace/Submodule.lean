@@ -6,9 +6,11 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Trace.Exact
+import Mathlib.Algebra.DirectSum.Decomposition
 import Mathlib.Algebra.DirectSum.LinearMap
 import Mathlib.LinearAlgebra.Projection
 import TauCeti.LinearAlgebra.Submodule.InfSup
+import TauCeti.LinearAlgebra.Trace.Basic
 
 /-!
 # Traces on spanning and complementary invariant submodules
@@ -23,7 +25,11 @@ decomposition into finite free submodules has as its trace the sum of these scal
 ranks, and
 when two finite free invariant submodules are complementary, the ambient trace is the sum of the
 traces on the two summands; over an integral domain `R`, on a rank-one invariant line `R ∙ v`
-(`v ≠ 0`) in a torsion-free module, the trace is the eigenvalue on `v`.
+(`v ≠ 0`) in a torsion-free module, the trace is the eigenvalue on `v`. The same holds for an
+endomorphism of a finite free module that takes values in the line `R ∙ v` through an eigenvector.
+
+An endomorphism that maps each member of a direct sum decomposition into a different member has
+trace zero. This holds over any commutative semiring, and the summands need not be free.
 -/
 
 public section
@@ -110,6 +116,23 @@ theorem trace_eq_trace_restrict_add_trace_restrict
   rw [← trace_prodMap', ← Submodule.conj_symm_prodEquivOfIsCompl_eq_prodMap_restrict hAB hA hB,
     trace_conj']
 
+/-- **Trace of an endomorphism with values in a line.** Over an integral domain `R`, if an
+endomorphism `f` of a finite free module takes values in the line `R ∙ v` through an eigenvector
+`v ≠ 0` with eigenvalue `c`, then its trace is `c`. -/
+theorem trace_eq_of_range_le_span_singleton
+    {R M : Type*} [CommRing R] [IsDomain R] [AddCommGroup M] [Module R M] [Module.Free R M]
+    [Module.Finite R M] {f : M →ₗ[R] M} {v : M} {c : R} (hv : v ≠ 0) (hf : f v = c • v)
+    (hrange : range f ≤ Submodule.span R {v}) : trace R M f = c := by
+  -- Write `f` as `x ↦ φ x • v` for a linear functional `φ`; then the trace is `φ v = c`.
+  let φ : M →ₗ[R] R := (LinearEquiv.toSpanNonzeroSingleton R M v hv).symm.toLinearMap ∘ₗ
+    f.codRestrict _ fun x ↦ hrange (mem_range_self f x)
+  have hφ (x : M) : φ x • v = f x := by
+    rw [comp_apply, LinearEquiv.coe_toLinearMap,
+      LinearEquiv.toSpanNonzeroSingleton_symm_apply_smul, codRestrict_apply]
+  have h : f = φ.smulRight v := ext fun x ↦ by rw [smulRight_apply, hφ]
+  rw [h, trace_smulRight]
+  exact smul_left_injective R hv ((hφ v).trans hf)
+
 /-- **Trace on a spanned invariant line.** Over an integral domain `R`, if `v ≠ 0` in a torsion-free
 `R`-module `M` is an eigenvector of `f` with eigenvalue `c`, then the restriction of `f` to `R ∙ v`
 has trace `c`. -/
@@ -124,14 +147,45 @@ theorem trace_restrict_span_singleton
       exact (Submodule.span R {v}).smul_mem a
         ((Submodule.span R {v}).smul_mem c (Submodule.mem_span_singleton_self v))) :
     trace R (Submodule.span R ({v} : Set M)) (f.restrict hspan) = c := by
-  let e : R ≃ₗ[R] Submodule.span R ({v} : Set M) := LinearEquiv.toSpanNonzeroSingleton R M v hv
-  have hconj : f.restrict hspan = e.conj (c • LinearMap.id) := by
-    refine ext fun x ↦ Subtype.ext ?_
-    obtain ⟨a, rfl⟩ := e.surjective x
-    rw [coe_restrict_apply, LinearEquiv.conj_apply, comp_apply, comp_apply,
-      LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap, e.symm_apply_apply]
-    simp [e, hf, smul_smul, mul_comm]
-  rw [hconj, trace_conj', map_smul, trace_id, Module.finrank_self, Nat.cast_one,
-    smul_eq_mul, mul_one]
+  have : Module.Free R (Submodule.span R ({v} : Set M)) :=
+    .of_equiv (LinearEquiv.toSpanNonzeroSingleton R M v hv)
+  refine trace_eq_of_range_le_span_singleton (v := ⟨v, Submodule.mem_span_singleton_self v⟩)
+    (fun h ↦ hv (congrArg Subtype.val h)) (Subtype.ext (by simpa using hf)) fun x _ ↦ ?_
+  obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp x.property
+  exact Submodule.mem_span_singleton.mpr ⟨a, Subtype.ext (by simpa using ha)⟩
+
+/-- **An endomorphism without diagonal blocks has trace zero.** Let `M` be the internal direct sum
+of submodules `N i`, and let `f` map each `N i` into `N (σ i)` with `σ i ≠ i`. Then the trace of `f`
+is zero. Unlike Mathlib's `LinearMap.trace_eq_zero_of_mapsTo_ne`, this needs no Noetherian
+hypothesis, and the summands need not be free. -/
+theorem trace_eq_zero_of_isInternal_of_mapsTo_ne {R M ι : Type*} [CommSemiring R]
+    [AddCommMonoid M] [Module R M] [DecidableEq ι] {N : ι → Submodule R M}
+    (h : DirectSum.IsInternal N) {σ : ι → ι} (hσ : ∀ i, σ i ≠ i) {f : M →ₗ[R] M}
+    (hf : ∀ i, Set.MapsTo f (N i) (N (σ i))) : trace R M f = 0 := by
+  classical
+  by_cases hM : Module.Finite R M
+  swap
+  · rw [TauCeti.LinearMap.trace_eq_zero_of_not_finite hM, LinearMap.zero_apply]
+  let _ := h.chooseDecomposition
+  let p (i : ι) : M →ₗ[R] M :=
+    (N i).subtype ∘ₗ DirectSum.component R ι _ i ∘ₗ (DirectSum.decomposeLinearEquiv N).toLinearMap
+  have hp (i : ι) (x : M) : p i x = DirectSum.decompose N x i := by
+    simp [p, ← DirectSum.apply_eq_component, DirectSum.decomposeLinearEquiv_apply]
+  obtain ⟨s, hs⟩ := Module.Finite.fg_top (R := R) (M := M)
+  -- As `M` is finite, finitely many of the projections `p i` add up to the identity.
+  let T := s.biUnion fun x ↦ (DirectSum.decompose N x).support
+  have hT : ∑ i ∈ T, p i = LinearMap.id := ext_on hs fun x hx ↦ by
+    rw [LinearMap.sum_apply, LinearMap.id_apply,
+      ← Finset.sum_subset (Finset.subset_biUnion_of_mem _ hx)]
+    · exact DirectSum.sum_support_decompose N x
+    · exact fun i _ hi ↦ by rw [hp, DFinsupp.notMem_support_iff.mp hi, ZeroMemClass.coe_zero]
+  have hpf (i : ι) : p i * (f * p i) = 0 := ext fun x ↦ by
+    simpa [hp] using
+      DirectSum.decompose_of_mem_ne N (hf i (DirectSum.decompose N x i).property) (hσ i)
+  have hpp (i : ι) : p i * p i = p i := ext fun x ↦ by simp [hp]
+  calc trace R M f = ∑ i ∈ T, trace R M (f * p i) := by
+        rw [← map_sum, ← Finset.mul_sum, hT, ← Module.End.one_eq_id, mul_one]
+    _ = 0 := Finset.sum_eq_zero fun i _ ↦ by
+        rw [← hpp, ← mul_assoc, trace_mul_comm, hpf, map_zero]
 
 end LinearMap

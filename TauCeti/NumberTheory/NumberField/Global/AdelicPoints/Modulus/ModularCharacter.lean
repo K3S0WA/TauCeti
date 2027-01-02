@@ -10,11 +10,12 @@ public import TauCeti.Algebra.AlgebraicGroup.Reductive.Basic
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.LocallyCompact
 public import TauCeti.NumberTheory.NumberField.Global.AdelicPoints.Modulus.Basic
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+public import TauCeti.Topology.Algebra.PointTopology.HopfIdeal
 public import TauCeti.Topology.Algebra.PointTopology.Separation
 import TauCeti.Algebra.AlgebraicGroup.Reductive.Unimodular
 import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
-import TauCeti.MeasureTheory.Group.ModularCharacter
+import TauCeti.MeasureTheory.Group.ModularCharacter.Normal
 import TauCeti.MeasureTheory.Group.ModularCharacter.Prod
 import TauCeti.MeasureTheory.Measure.Haar.RestrictedProduct.Basic
 import TauCeti.NumberTheory.LocalField.AdjointModulus.ModularCharacter
@@ -66,10 +67,22 @@ Haar measure on any of them is right invariant.
   are products of the local ones.
 * `TauCeti.AdelicPoints.modularCharacter_eq_adjointModulus`: the modular character of `G(𝔸_K)` is
   the modulus of `G`.
+* `WithConv.modularCharacter_diagonal_eq_one`,
+  `TauCeti.AdelicPoints.modularCharacter_normOne_eq_one`: it is trivial on `G(K)`, and
+  `G(𝔸_K)^1` is unimodular.
+* `MeasureTheory.Measure.isMulRightInvariant_adelicPointsNormOne`,
+  `MeasureTheory.Measure.isMulLeftInvariant_adelicPointsNormOne`: an s-finite measure on
+  `G(𝔸_K)^1`, for instance a Haar measure, is left invariant if and only if it is right invariant.
+* `TauCeti.AdelicPoints.modularCharacter_quotientPointsSubgroup_eq_adjointModulus`: for a closed
+  subgroup `M` of `G`, the modular character of `M(𝔸_K) ⊆ G(𝔸_K)` is the modulus of `M`.
 * `TauCeti.AdelicPoints.modularCharacter_infinitePoints_eq_one`,
   `TauCeti.AdelicPoints.modularCharacter_finiteAdelicPoints_eq_one`,
   `TauCeti.AdelicPoints.modularCharacter_adelicPoints_eq_one`: for `G` connected reductive these
   groups are unimodular.
+* `TauCeti.AdelicPoints.modularCharacter_quotientPointsSubgroup_eq_one_of_reductive`,
+  `TauCeti.AdelicPoints.modularCharacter_quotientPointsSubgroup_eq_one_of_unipotent`: the group
+  `M(𝔸_K) ⊆ G(𝔸_K)` is unimodular for a closed subgroup `M` that is connected reductive or
+  unipotent.
 
 ## References
 
@@ -79,7 +92,7 @@ Haar measure on any of them is right invariant.
 
 public section
 
-open IsDedekindDomain MeasureTheory NumberField TauCeti.GlobalNumberFields
+open IsDedekindDomain MeasureTheory NumberField TauCeti.CommHopfAlgCat TauCeti.GlobalNumberFields
 open MeasureTheory.Measure (modularCharacter)
 open scoped NNReal NumberField.InfinitePlace.Completion TauCeti.PointTopology TensorProduct
 
@@ -174,6 +187,41 @@ theorem modularCharacter_eq_adjointModulus (x : AdelicPoints (𝓞 K) K H) :
       (finprod_congr fun v ↦ ?_)
     simp
 
+/-! ### Rational points and the norm-one subgroup -/
+
+/-- The modular character of `G(𝔸_K)` is trivial at rational points, by the product formula. -/
+@[simp]
+theorem _root_.WithConv.modularCharacter_diagonal_eq_one (γ : WithConv (H →ₐ[K] K)) :
+    modularCharacter (diagonal (𝓞 K) K H γ) = 1 := by
+  simp [modularCharacter_eq_adjointModulus]
+
+/-- The modular character of `G(𝔸_K)` is trivial on `G(K)`. -/
+theorem range_diagonal_le_ker_modularCharacter :
+    (diagonal (𝓞 K) K H).range ≤ (modularCharacter (G := AdelicPoints (𝓞 K) K H)).ker := by
+  rintro _ ⟨γ, rfl⟩
+  exact MonoidHom.mem_ker.2 γ.modularCharacter_diagonal_eq_one
+
+/-- **The norm-one group `G(𝔸_K)^1` is unimodular**, for every affine group `G` of finite type over
+a number field `K`. -/
+@[simp]
+theorem modularCharacter_normOne_eq_one (x : normOne K H) : modularCharacter x = 1 := by
+  rw [← Subgroup.modularCharacter_coe_of_normal, modularCharacter_eq_adjointModulus,
+    adjointModulus_eq_one_of_mem_normOne x.property, Units.val_one]
+
+/-- Every s-finite left invariant measure on `G(𝔸_K)^1` is right invariant, for every affine group
+`G` of finite type over a number field `K`. -/
+instance _root_.MeasureTheory.Measure.isMulRightInvariant_adelicPointsNormOne
+    [MeasurableSpace (normOne K H)] [BorelSpace (normOne K H)] (μ : Measure (normOne K H))
+    [SFinite μ] [μ.IsMulLeftInvariant] : μ.IsMulRightInvariant :=
+  μ.isMulRightInvariant_of_modularCharacter_eq_one_of_sFinite modularCharacter_normOne_eq_one
+
+/-- Every s-finite right invariant measure on `G(𝔸_K)^1` is left invariant, for every affine group
+`G` of finite type over a number field `K`. -/
+instance _root_.MeasureTheory.Measure.isMulLeftInvariant_adelicPointsNormOne
+    [MeasurableSpace (normOne K H)] [BorelSpace (normOne K H)] (μ : Measure (normOne K H))
+    [SFinite μ] [μ.IsMulRightInvariant] : μ.IsMulLeftInvariant :=
+  μ.isMulLeftInvariant_of_modularCharacter_eq_one_of_sFinite modularCharacter_normOne_eq_one
+
 /-! ### Reductive groups -/
 
 section Reductive
@@ -214,5 +262,42 @@ theorem modularCharacter_adelicPoints_eq_one
   simp
 
 end Reductive
+
+/-! ### Closed subgroups -/
+
+section ClosedSubgroup
+
+variable {P : _root_.CommHopfAlgCat.{u} K} [Algebra.FiniteType K P] {J : HopfIdeal K P}
+
+/-- The modular character of the adelic points of a closed subgroup `M` of an affine group of finite
+type is the modulus `x ↦ ‖det Ad(x)‖` of the affine group `M`. -/
+theorem modularCharacter_quotientPointsSubgroup_eq_adjointModulus
+    (x : quotientPointsSubgroup P J (.of K (AdeleRing (𝓞 K) K))) :
+    modularCharacter x = (adjointModulus K (CommHopfAlgCat.quotient P J)
+      ((PointTopology.quotientPointsSubgroupContinuousMulEquiv (AdeleRing (𝓞 K) K) P J).symm x) :
+        ℝ≥0) := by
+  rw [← modularCharacter_eq_adjointModulus, ContinuousMulEquiv.modularCharacter_apply]
+
+/-- The adelic points of a connected reductive closed subgroup form a unimodular group. The ring `R`
+is `𝓞 K` for the adeles of `K`. -/
+theorem modularCharacter_quotientPointsSubgroup_eq_one_of_reductive {R : Type*} [CommRing R]
+    [IsDedekindDomain R] [Algebra R K] [IsFractionRing R K]
+    [∀ v : HeightOneSpectrum R, Finite (R ⧸ v.asIdeal)]
+    (hJ : reductiveCommHopfAlgProperty K (.of K (P ⧸ J.toIdeal))) :
+    (modularCharacter : quotientPointsSubgroup P J (.of K (AdeleRing R K)) →* ℝ≥0) = 1 := by
+  ext1 x
+  rw [← (PointTopology.quotientPointsSubgroupContinuousMulEquiv
+    (AdeleRing R K) P J).symm.modularCharacter_apply]
+  exact DFunLike.congr_fun (modularCharacter_adelicPoints_eq_one hJ) _
+
+/-- The adelic points of a unipotent closed subgroup form a unimodular group. -/
+theorem modularCharacter_quotientPointsSubgroup_eq_one_of_unipotent
+    (hJ : unipotentCommHopfAlgProperty K (CommHopfAlgCat.quotient P J)) :
+    (modularCharacter : quotientPointsSubgroup P J (.of K (AdeleRing (𝓞 K) K)) →* ℝ≥0) = 1 := by
+  ext1 x
+  rw [modularCharacter_quotientPointsSubgroup_eq_adjointModulus,
+    adjointModulus_eq_one_of_unipotent hJ, one_apply, one_apply, Units.val_one]
+
+end ClosedSubgroup
 
 end TauCeti.AdelicPoints

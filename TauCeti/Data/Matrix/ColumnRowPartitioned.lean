@@ -32,6 +32,8 @@ products with a vector are read off with `Fin.append`, `Fin.castAdd` and `Fin.na
   products `A₁ v` and `A₂ v`.
 * `Matrix.reindex_fromCols_mulVec`: placing the columns of `B₁` before those of `B₂` sends `v` to
   `B₁ v₁ + B₂ v₂`, for the two parts `v₁` and `v₂` of `v`.
+* `Matrix.vecMul_of_append`: a row vector `v` times the matrix `[B₁ | B₂]`, whose columns are those
+  of `B₁` followed by those of `B₂`, is `v B₁` followed by `v B₂`.
 * `Matrix.reindex_fromBlocks_mulVec`: the product of a `2 × 2` block matrix with a vector.
 * `Matrix.reindex_fromBlocks_zero_zero_mulVec_append`: a block diagonal matrix acts blockwise on
   a concatenated vector.
@@ -49,10 +51,14 @@ and `Matrix.fromCols` is regrouped as a block matrix on `l ⊕ (m ⊕ n)` along 
 
 * `Matrix.fromBlocks_fromBlocks_submatrix_sumAssoc_symm`: the regrouped blocks.
 
-If a matrix `T` acts on the columns `V` and on dual rows `Ψ` by the same matrix `W`, it is block
-diagonal in the coordinates given by a complement of `V`.
+Let a matrix `T` act on the columns `V` and on dual rows `Ψ`, with `Ψ V = 1`, by the same matrix
+`W`, and let `U` and `Φ` satisfy `Ψ U = 0` and `Φ V = 0`. Then multiplying `T` by the rows `Ψ`, `Φ`
+on the left and by the columns `V`, `U` on the right gives a block diagonal matrix. If the matrix of
+these rows and the matrix of these columns are also inverse to each other, which is not assumed, the
+product is `T` in the coordinates they give.
 
-* `Matrix.fromRows_mul_mul_fromCols_eq_fromBlocks`: the block diagonal matrix.
+* `Matrix.fromRows_mul_mul_fromCols_eq_fromBlocks`: the product is block diagonal, with blocks `W`
+  and `Φ T U`.
 
 Taking blocks of rows or columns commutes with `Matrix.map` (`Matrix.toCols₁_map` and its
 variants), and partitioning by rows or columns gives equivalences `Matrix.fromRowsEquiv` and
@@ -97,6 +103,14 @@ theorem reindex_fromCols_mulVec [Semiring R] {m : Type*} {n₁ n₂ : ℕ}
     Function.comp_id, fromCols_mulVec]
   simp only [Function.comp_def, finSumFinEquiv_apply_left, finSumFinEquiv_apply_right]
 
+/-- Multiplying a row vector `v` by the matrix `[B₁ | B₂]`, whose columns are those of `B₁` followed
+by those of `B₂`, gives `v B₁` followed by `v B₂`. -/
+theorem vecMul_of_append [NonUnitalNonAssocSemiring R] {m : Type*} [Fintype m] {n₁ n₂ : ℕ}
+    (v : m → R) (B₁ : Matrix m (Fin n₁) R) (B₂ : Matrix m (Fin n₂) R) :
+    v ᵥ* (of fun i ↦ Fin.append (B₁ i) (B₂ i)) = Fin.append (v ᵥ* B₁) (v ᵥ* B₂) := by
+  ext j
+  refine Fin.addCases (fun j ↦ ?_) (fun j ↦ ?_) j <;> simp [vecMul, dotProduct]
+
 /-- The product of the `2 × 2` block matrix with blocks `A`, `B`, `C`, `D`, indexed by
 `Fin (m₁ + m₂)` and `Fin (n₁ + n₂)`, with a vector `v` whose first `n₁` and last `n₂` entries are
 `v₁` and `v₂` stacks `A v₁ + B v₂` above `C v₁ + D v₂`. -/
@@ -120,8 +134,10 @@ theorem reindex_fromBlocks_zero_zero_mulVec_append [NonUnitalNonAssocSemiring R]
   rw [reindex_fromBlocks_mulVec, zero_mulVec, zero_mulVec, add_zero, zero_add]
   simp only [Function.comp_def, Fin.append_left, Fin.append_right]
 
-/-- If `T` acts on the columns `V` and on the dual rows `Ψ` by the matrix `W`, then in the
-coordinates given by the columns `V`, `U` and the rows `Ψ`, `Φ` it is block diagonal. -/
+/-- Let `T` act on the columns `V` and on the dual rows `Ψ`, `Ψ V = 1`, by the matrix `W`. If
+`Ψ U = 0` and `Φ V = 0`, the product of the rows `Ψ`, `Φ`, the matrix `T` and the columns `V`, `U`
+is block diagonal with blocks `W` and `Φ T U`. When the matrix of the rows and the matrix of the
+columns are inverse to each other, this product is `T` in the coordinates they give. -/
 theorem fromRows_mul_mul_fromCols_eq_fromBlocks [Semiring R] {n l κ κ' : Type*} [Fintype n]
     [Fintype l] [DecidableEq l] {T : Matrix n n R} {V : Matrix n l R} {U : Matrix n κ R}
     {Ψ : Matrix l n R} {Φ : Matrix κ' n R} {W : Matrix l l R} (hΨV : Ψ * V = 1) (hΨU : Ψ * U = 0)

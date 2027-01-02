@@ -8,15 +8,14 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Algebra.Ring.Parity
 public import Mathlib.Combinatorics.Young.YoungDiagram
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.List.GetD
 public import Mathlib.Data.Multiset.Sort
 public import Mathlib.Order.Interval.Finset.Defs
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Order.Interval.Finset.Nat
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 
@@ -65,13 +64,17 @@ each of its rows is no longer than the corresponding row of the other
 (`YoungDiagram.finite_Iic`), so that Young diagrams form a locally finite order.  Columns are
 monotone in
 containment as well (`YoungDiagram.colLen_le_of_le`), so the skew diagram `μ / ν` has
-`∑ⱼ (μ'ⱼ - ν'ⱼ)` cells (`YoungDiagram.sum_range_colLen_tsub_colLen`).  Every column of a diagram has
-positive height (`YoungDiagram.card_filter_colLen_eq_zero`), its columns of height `m + 1`
+`∑ⱼ (μ'ⱼ - ν'ⱼ)` cells (`YoungDiagram.sum_range_colLen_tsub_colLen`).
+The cell `(i, j)` lies in `μ / ν`
+exactly when `ν.rowLen i ≤ j < μ.rowLen i` (`YoungDiagram.mem_cells_sdiff`).  Every column of a
+diagram has positive height (`YoungDiagram.card_filter_colLen_eq_zero`),
+its columns of height `m + 1`
 are the columns `j` with `μ.rowLen (m + 1) ≤ j < μ.rowLen m`
 (`YoungDiagram.card_filter_colLen_eq_rowLen_sub`), and a product over the columns groups by column
 height (`YoungDiagram.prod_colLen_eq_prod_pow`); in particular its columns all have even length
 exactly when its rows come in equal pairs, `μ_(2i+1) = μ_(2i)`
-(`YoungDiagram.forall_even_colLen_iff`).
+(`YoungDiagram.forall_even_colLen_iff`), and its number of columns of odd length is the alternating
+sum of its row lengths (`YoungDiagram.card_filter_odd_colLen_eq_sum`).
 
 Rows also describe prepending full columns.  If `μ` and `ν` have at most `N` rows and
 `ν.rowLen i = μ.rowLen i + d` for every `i < N`, then `ν` is `μ` with `d` columns of the full
@@ -477,6 +480,24 @@ theorem card_cells_sdiff {μ ν : YoungDiagram} (h : ν ≤ μ) :
     (μ.cells \ ν.cells).card = μ.card - ν.card :=
   Finset.card_sdiff_of_subset (cells_subset_iff.mpr h)
 
+/-- A cell `(i, j)` lies in the skew shape `μ / ν` exactly when its column `j` is at least the
+length of row `i` of `ν` and less than the length of row `i` of `μ`. No inclusion of `ν` in `μ`
+is needed. -/
+theorem mem_cells_sdiff {μ ν : YoungDiagram} {i j : ℕ} :
+    (i, j) ∈ μ.cells \ ν.cells ↔ ν.rowLen i ≤ j ∧ j < μ.rowLen i := by
+  simp only [Finset.mem_sdiff, mem_cells, mem_iff_lt_rowLen]
+  exact ⟨fun h => ⟨Nat.not_lt.mp h.2, h.1⟩, fun h => ⟨h.2, Nat.not_lt.mpr h.1⟩⟩
+
+/-- Two rows of skew shapes with the same number of cells correspond cell by cell, preserving the
+offset from the beginning of the row. -/
+theorem mem_cells_sdiff_of_rowLen_sub_eq {μ ν μ' ν' : YoungDiagram} {i j i' : ℕ}
+    (hrow : μ.rowLen i - ν.rowLen i = μ'.rowLen i' - ν'.rowLen i')
+    (hij : (i, j) ∈ μ.cells \ ν.cells) :
+    (i', ν'.rowLen i' + (j - ν.rowLen i)) ∈ μ'.cells \ ν'.cells := by
+  obtain ⟨hiν, hiμ⟩ := mem_cells_sdiff.mp hij
+  rw [mem_cells_sdiff]
+  constructor <;> omega
+
 /-- A sub-diagram with at least as many cells is the whole diagram. -/
 theorem eq_of_le_of_card_le {μ ν : YoungDiagram} (h : μ ≤ ν) (hc : ν.card ≤ μ.card) : μ = ν :=
   YoungDiagram.ext (Finset.eq_of_subset_of_card_le (cells_subset_iff.mpr h) hc)
@@ -577,6 +598,22 @@ theorem forall_even_colLen_iff {μ : YoungDiagram} :
     -- A column of positive height starts in the first row.
     have hj : j < μ.rowLen 0 := mem_iff_lt_rowLen.mp (mem_iff_lt_colLen.mpr (by omega))
     exact absurd hi ((hodd i).mp (h i) ⟨j, hj⟩)
+
+open Finset in
+/-- **The number of columns of odd length is the alternating sum of the row lengths**,
+`μ₀ - μ₁ + μ₂ - ⋯`. The ranges of columns and of rows are any ranges containing all of them. -/
+theorem card_filter_odd_colLen_eq_sum {R : Type*} [Ring R] (μ : YoungDiagram) {K N : ℕ}
+    (hK : μ.rowLen 0 ≤ K) (hN : μ.colLen 0 ≤ N) :
+    (#{j ∈ range K | Odd (μ.colLen j)} : R) =
+      ∑ i ∈ range N, (-1) ^ i * (μ.rowLen i : R) := by
+  -- Both sides are the sum of `(-1) ^ i` over the cells `(i, j)`, read by columns and by rows.
+  calc (#{j ∈ range K | Odd (μ.colLen j)} : R)
+      = ∑ c ∈ μ.transpose.cells, (-1) ^ c.2 := by
+        rw [μ.transpose.sum_cells_eq_sum_range (N := K) (by simpa using hK)]
+        simp [neg_one_geom_sum, card_filter, ← Nat.not_even_iff_odd, ite_not]
+    _ = ∑ i ∈ range N, (-1) ^ i * (μ.rowLen i : R) := by
+        rw [sum_cells_transpose, μ.sum_cells_eq_sum_range hN]
+        simp [Nat.cast_comm]
 
 /-- A Young diagram has finitely many sub-diagrams, each being determined by its set of cells. -/
 theorem finite_Iic (μ : YoungDiagram) : (Set.Iic μ).Finite := by
