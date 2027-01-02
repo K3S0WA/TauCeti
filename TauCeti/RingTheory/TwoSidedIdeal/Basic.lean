@@ -23,6 +23,7 @@ This file provides general-purpose utilities for `TwoSidedIdeal A` extending
 
 * `TwoSidedIdeal.instSubsingleton` and `TwoSidedIdeal.subsingleton_iff`: `TwoSidedIdeal A` is a
   subsingleton if and only if `A` is a subsingleton.
+* `TwoSidedIdeal.coe_nonneg_iff`: the order of the ideal is that of `A`, for nonnegative elements.
 * `TwoSidedIdeal.toSubmoduleOfSMulMem`: bundles an `R`-invariant two-sided ideal as an
   `R`-submodule of `A`, with coercion, membership, order, and injectivity lemmas
   `coe_toSubmoduleOfSMulMem`, `mem_toSubmoduleOfSMulMem`,
@@ -48,6 +49,13 @@ theorem subsingleton_iff : Subsingleton (TwoSidedIdeal A) ↔ Subsingleton A :=
   orderIsoRingCon.toEquiv.subsingleton_congr.trans RingCon.subsingleton_iff
 
 end Subsingleton
+
+/-- An element of a two-sided ideal is nonnegative, in the order restricted to the ideal, if and
+only if it is nonnegative in the ring. -/
+@[norm_cast]
+theorem coe_nonneg_iff {A : Type*} [NonUnitalNonAssocRing A] [Preorder A] {I : TwoSidedIdeal A}
+    {x : I} : 0 ≤ (x : A) ↔ 0 ≤ x := by
+  rw [← ZeroMemClass.coe_zero I, Subtype.coe_le_coe]
 
 section Submodule
 

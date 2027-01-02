@@ -30,11 +30,14 @@ locally constant (`UpperSemicontinuous.isLocallyConstant_of_isLocallyConstant_ad
 neither can increase, so neither can decrease. This is how constancy of a sum of fibre dimensions
 forces constancy of each summand.
 
-A function lower semicontinuous on a closed set `K` and redefined to be `⊤` off `K` is lower
-semicontinuous everywhere (`LowerSemicontinuousOn.lowerSemicontinuous_piecewise_top`), so results
-about globally lower semicontinuous functions apply to it. Likewise a function on `Y` is lower
-semicontinuous if and only if its extension by `⊤` along a closed embedding `Y → X` is
-(`Topology.IsClosedEmbedding.lowerSemicontinuousOn_extend_top_iff`).
+Similarly, finitely many lower semicontinuous functions with values in `ℕ` are locally constant on
+each level set of their sum (`LowerSemicontinuousAt.eventually_forall_eq_of_sum_eq`).
+
+A function on `Y` is lower semicontinuous if and only if its extension by `⊤` along a closed
+embedding `Y → X` is (`Topology.IsClosedEmbedding.lowerSemicontinuousOn_extend_top_iff`). In
+particular a function lower semicontinuous on a closed set `K` and redefined to be `⊤` off `K` is
+lower semicontinuous everywhere (`LowerSemicontinuousOn.lowerSemicontinuous_piecewise_top`), so
+results about globally lower semicontinuous functions apply to it.
 
 If `f` and `g` are lower semicontinuous on a compact set `K`, with `f ≥ 0` on `K` and `g > 0` at
 the zeros of `f` in `K`, then `t f + g` is positive on `K` for every sufficiently large `t`
@@ -93,25 +96,6 @@ theorem LowerSemicontinuous.separationQuotient_lift {X β : Type*} [TopologicalS
       rw [← Set.preimage_comp, SeparationQuotient.lift_comp_mk]
       exact hf.isOpen_preimage a
 
-/-- A function lower semicontinuous on a closed set becomes lower semicontinuous everywhere when
-it is redefined to be `⊤` off that set. -/
-theorem LowerSemicontinuousOn.lowerSemicontinuous_piecewise_top {X β : Type*}
-    [TopologicalSpace X] [Preorder β] [OrderTop β] {f : X → β} {K : Set X}
-    [DecidablePred (· ∈ K)] (hK : IsClosed K) (hf : LowerSemicontinuousOn f K) :
-    LowerSemicontinuous (K.piecewise f ⊤) := by
-  intro x y hy
-  by_cases hx : x ∈ K
-  · rw [Set.piecewise_eq_of_mem _ _ _ hx] at hy
-    filter_upwards [eventually_nhdsWithin_iff.1 (hf x hx y hy)] with z hz
-    by_cases hzK : z ∈ K
-    · rw [Set.piecewise_eq_of_mem _ _ _ hzK]
-      exact hz hzK
-    · rw [Set.piecewise_eq_of_notMem _ _ _ hzK, Pi.top_apply]
-      exact hy.trans_le le_top
-  · rw [Set.piecewise_eq_of_notMem _ _ _ hx, Pi.top_apply] at hy
-    filter_upwards [hK.isOpen_compl.mem_nhds hx] with z hz
-    rwa [Set.piecewise_eq_of_notMem _ _ _ hz, Pi.top_apply]
-
 /-- **Extension by `⊤` along a closed embedding.** Let `i : Y → X` be a closed embedding. The
 extension of `g` along `i`, with the value `⊤` off the range of `i`, is lower semicontinuous on `s`
 if and only if `g` is lower semicontinuous on the preimage of `s`. -/
@@ -141,6 +125,21 @@ theorem Topology.IsClosedEmbedding.lowerSemicontinuousOn_extend_top_iff {X Y β 
     filter_upwards [mem_nhdsWithin_of_mem_nhds
       (hi.isClosed_range.isOpen_compl.mem_nhds hxi)] with z hz
     rwa [Function.extend_apply' _ _ _ hz, Pi.top_apply]
+
+/-- A function lower semicontinuous on a closed set becomes lower semicontinuous everywhere when
+it is redefined to be `⊤` off that set. -/
+theorem LowerSemicontinuousOn.lowerSemicontinuous_piecewise_top {X β : Type*}
+    [TopologicalSpace X] [Preorder β] [OrderTop β] {f : X → β} {K : Set X}
+    [DecidablePred (· ∈ K)] (hK : IsClosed K) (hf : LowerSemicontinuousOn f K) :
+    LowerSemicontinuous (K.piecewise f ⊤) := by
+  have h : K.piecewise f ⊤ = Function.extend ((↑) : K → X) (f ∘ (↑)) ⊤ := by
+    ext x
+    by_cases hx : x ∈ K
+    · rw [Set.piecewise_eq_of_mem _ _ _ hx, Function.extend_val_apply hx, Function.comp_apply]
+    · rw [Set.piecewise_eq_of_notMem _ _ _ hx, Function.extend_val_apply' hx]
+  rw [← lowerSemicontinuousOn_univ_iff, h,
+    hK.isClosedEmbedding_subtypeVal.lowerSemicontinuousOn_extend_top_iff]
+  exact hf.comp continuous_subtypeVal.continuousOn fun x _ ↦ x.property
 
 namespace TauCeti
 
@@ -302,3 +301,17 @@ theorem tendsto_ciSup_of_tendsto_smallSets {f : X → β} {x : X} (hf : UpperSem
       not_lt.1 fun h ↦ hc ⟨f y, h, hi y y.property⟩).trans_lt hb
 
 end UpperSemicontinuousAt
+
+open Filter in
+/-- Let `f i` be finitely many functions with values in `ℕ` which are lower semicontinuous at `x`.
+Near `x`, they are all constant on the level set of their sum through `x`: none of them can
+decrease, so none can increase. -/
+theorem LowerSemicontinuousAt.eventually_forall_eq_of_sum_eq {X ι : Type*} [TopologicalSpace X]
+    [Fintype ι] {f : ι → X → ℕ} {x : X} (hf : ∀ i, LowerSemicontinuousAt (f i) x) :
+    ∀ᶠ y in 𝓝 x, ∑ i, f i y = ∑ i, f i x → ∀ i, f i y = f i x := by
+  have h : ∀ᶠ y in 𝓝 x, ∀ i, f i x ≤ f i y := eventually_all.2 fun i ↦ by
+    rcases h₀ : f i x with _ | t
+    · exact .of_forall fun y ↦ Nat.zero_le _
+    · exact hf i t (t.lt_succ_self.trans_eq h₀.symm)
+  filter_upwards [h] with y hy hsum i
+  exact ((Finset.sum_eq_sum_iff_of_le fun i _ ↦ hy i).1 hsum.symm i (Finset.mem_univ i)).symm

@@ -24,9 +24,9 @@ identifies the kernels of point evaluations with the evaluation-kernel subalgebr
 
 * `ContinuousMap.evalKerSubalgebraEquivKerEval`: for compact `X` and `x : X`,
   `evalKerSubalgebra ℂ A x ≃⋆ₐ[ℂ] TwoSidedIdeal.ker (evalNonUnitalStarAlgHom ℂ A x)`.
-* `ZeroAtInftyContinuousMap.vanishingIdeal A x`: the ideal of the functions in `C₀(X, A)` vanishing
-  at `x`, the kernel of the evaluation. It is closed, and it is a proper ideal if `X` is a locally
-  compact regular space and `A` is not zero.
+* `ZeroAtInftyContinuousMap.ker_evalNonUnitalStarAlgHom_ne_top`: the functions in `C₀(X, A)`
+  vanishing at `x` form a proper ideal if `X` is a locally compact regular space and `A` is not
+  zero.
 * `ZeroAtInftyContinuousMap.equivKerEvalOfRangeComplSingleton`: for an open embedding
   `e : X → Y` into an `R₁` space whose range omits only `y₀`, extension by zero gives
   `C₀(X, A) ≃⋆ₐ[ℂ] TwoSidedIdeal.ker (evalNonUnitalStarAlgHom ℂ A y₀)`.
@@ -71,39 +71,16 @@ end ContinuousMap
 
 namespace ZeroAtInftyContinuousMap
 
-section VanishingIdeal
-
-variable {X A : Type*} [TopologicalSpace X] [NonUnitalCStarAlgebra A]
-
-variable (A) in
-/-- The ideal of the functions in `C₀(X, A)` vanishing at `x`. -/
-def vanishingIdeal (x : X) : TwoSidedIdeal C₀(X, A) :=
-  TwoSidedIdeal.ker (evalNonUnitalStarAlgHom ℂ A x)
-
-variable (A) in
-/-- The ideal of the functions vanishing at `x` is the kernel of the evaluation at `x`. -/
-theorem vanishingIdeal_def (x : X) :
-    vanishingIdeal A x = TwoSidedIdeal.ker (evalNonUnitalStarAlgHom ℂ A x) := (rfl)
-
-@[simp]
-theorem mem_vanishingIdeal {x : X} {f : C₀(X, A)} : f ∈ vanishingIdeal A x ↔ f x = 0 := by
-  simp [vanishingIdeal, TwoSidedIdeal.mem_ker]
-
-/-- The ideal of the functions vanishing at `x` is closed. -/
-instance isClosed_vanishingIdeal (x : X) : IsClosed (vanishingIdeal A x : Set C₀(X, A)) :=
-  NonUnitalStarAlgHom.isClosed_ker (evalNonUnitalStarAlgHom ℂ A x)
-
-/-- On a locally compact regular space, some function in `C₀(X, A)` does not vanish at `x`, if `A`
-is not zero. -/
-theorem vanishingIdeal_ne_top [LocallyCompactSpace X] [RegularSpace X] [Nontrivial A] (x : X) :
-    vanishingIdeal A x ≠ ⊤ := by
+/-- On a locally compact regular space `X`, the functions in `C₀(X, A)` that vanish at a point `x`
+form a proper ideal, if `A` is not zero. -/
+theorem ker_evalNonUnitalStarAlgHom_ne_top {X : Type*} [TopologicalSpace X] [LocallyCompactSpace X]
+    [RegularSpace X] (A : Type*) [NonUnitalCStarAlgebra A] [Nontrivial A] (x : X) :
+    TwoSidedIdeal.ker (evalNonUnitalStarAlgHom ℂ A x) ≠ ⊤ := by
   obtain ⟨u, hu, -⟩ := exists_eventually_eq_one_norm_le_one (R := ℂ) x
   obtain ⟨a, ha⟩ := exists_ne (0 : A)
   intro h
-  have : u.smulConst a ∈ vanishingIdeal A x := h ▸ trivial
-  exact ha (by simpa [hu.self_of_nhds] using this)
-
-end VanishingIdeal
+  have : u.smulConst a ∈ TwoSidedIdeal.ker (evalNonUnitalStarAlgHom ℂ A x) := h ▸ trivial
+  exact ha (by simpa [TwoSidedIdeal.mem_ker, hu.self_of_nhds] using this)
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [R1Space Y]
   {e : X → Y} {y₀ : Y}

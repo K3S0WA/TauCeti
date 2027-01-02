@@ -56,6 +56,7 @@ private theorem extend_coe_top_of_notMem {x : B} (hx : x ∉ I) :
 variable [hI : IsClosed (I : Set B)]
 
 /-- The square-integrable elements of the extension by infinity of `σ` are those of `σ`. -/
+@[simp]
 theorem sqIntegrable_extend_coe_top :
     sqIntegrable (Function.extend ((↑) : I → B) σ ⊤) = (↑) '' sqIntegrable σ := by
   ext x
@@ -73,17 +74,19 @@ theorem sqIntegrable_extend_coe_top :
 variable [PartialOrder B]
 
 /-- The finite part of the extension by infinity of `σ` is that of `σ`. -/
+@[simp]
 theorem finitePart_extend_coe_top :
     finitePart (Function.extend ((↑) : I → B) σ ⊤) = (↑) '' finitePart σ := by
   ext x
   rw [mem_finitePart, Subtype.val_injective.extend_top_lt_top_iff]
   constructor
   · rintro ⟨h, y, hy, rfl⟩
-    exact ⟨y, mem_finitePart.2 ⟨h, hy⟩, rfl⟩
+    exact ⟨y, mem_finitePart.2 ⟨TwoSidedIdeal.coe_nonneg_iff.1 h, hy⟩, rfl⟩
   · rintro ⟨y, hy, rfl⟩
-    exact ⟨(mem_finitePart.1 hy).1, y, (mem_finitePart.1 hy).2, rfl⟩
+    exact ⟨TwoSidedIdeal.coe_nonneg_iff.2 (mem_finitePart.1 hy).1, y, (mem_finitePart.1 hy).2, rfl⟩
 
 /-- The domain of the extension by infinity of `σ` is that of `σ`. -/
+@[simp]
 theorem domain_extend_coe_top :
     domain (Function.extend ((↑) : I → B) σ ⊤) =
       (domain σ).map (I.starAlgHom : I →ₗ[ℂ] B) := by
@@ -95,10 +98,13 @@ theorem domain_extend_coe_top :
 theorem isFaithful_extend_coe_top_iff :
     IsFaithful (Function.extend ((↑) : I → B) σ ⊤) ↔ IsFaithful σ := by
   refine ⟨fun h ↦ isFaithful_iff.2 fun x hx h0 ↦ ?_, fun h ↦ isFaithful_iff.2 fun x hx h0 ↦ ?_⟩
-  · exact Subtype.ext (h.eq_zero (x := (x : B)) hx (by rwa [Subtype.val_injective.extend_apply]))
+  · refine Subtype.ext ((h.eq_zero (x := (x : B)) (TwoSidedIdeal.coe_nonneg_iff.2 hx) ?_).trans
+      (ZeroMemClass.coe_zero I).symm)
+    rwa [Subtype.val_injective.extend_apply]
   · by_cases hxI : x ∈ I
     · rw [Function.extend_val_apply hxI] at h0
-      exact congrArg Subtype.val (h.eq_zero hx h0)
+      lift x to I using hxI
+      rw [h.eq_zero (TwoSidedIdeal.coe_nonneg_iff.1 hx) h0, ZeroMemClass.coe_zero]
     · simp [extend_coe_top_of_notMem hxI] at h0
 
 /-- The extension by infinity of `σ` is semifinite iff `σ` is semifinite and, for every positive `x`
@@ -112,22 +118,25 @@ theorem isSemifinite_extend_coe_top_iff :
     refine le_antisymm (iSup₂_le fun y hy ↦ ?_) (iSup₂_le fun y hy ↦ ?_)
     · obtain ⟨z, hz, rfl⟩ := Subtype.val_injective.extend_top_lt_top_iff.1 hy.2.2
       rw [Subtype.val_injective.extend_apply]
-      exact le_iSup₂_of_le z ⟨hy.1, hy.2.1, hz⟩ le_rfl
+      exact le_iSup₂_of_le z ⟨TwoSidedIdeal.coe_nonneg_iff.1 hy.1, hy.2.1, hz⟩ le_rfl
     · have hσ : Function.extend ((↑) : I → B) σ ⊤ y = σ y := Function.extend_val_apply y.property
-      exact le_iSup₂_of_le (y : B) ⟨hy.1, hy.2.1, hσ.trans_lt hy.2.2⟩ hσ.ge
+      exact le_iSup₂_of_le (y : B)
+        ⟨TwoSidedIdeal.coe_nonneg_iff.2 hy.1, hy.2.1, hσ.trans_lt hy.2.2⟩ hσ.ge
   rw [isSemifinite_iff, isSemifinite_iff]
   simp only [key]
-  refine ⟨fun h ↦ ⟨fun x hx ↦ by simpa using h (x := (x : B)) hx, fun x hx hxI ↦ ?_⟩,
+  refine ⟨fun h ↦ ⟨fun x hx ↦ by
+    simpa using h (x := (x : B)) (TwoSidedIdeal.coe_nonneg_iff.2 hx), fun x hx hxI ↦ ?_⟩,
     fun h x hx ↦ ?_⟩
   · rw [← top_le_iff, ← extend_coe_top_of_notMem (σ := σ) hxI, h hx]
     exact iSup₂_le fun y hy ↦ le_iSup₂_of_le y ⟨hy.1, hy.2.1⟩ le_rfl
   · by_cases hxI : x ∈ I
     · rw [Function.extend_val_apply hxI]
-      exact h.1 (x := ⟨x, hxI⟩) hx
+      lift x to I using hxI
+      simpa only [Subtype.coe_le_coe] using h.1 (TwoSidedIdeal.coe_nonneg_iff.1 hx)
     · refine (extend_coe_top_of_notMem hxI).trans (top_le_iff.1 ?_).symm
       refine (h.2 x hx hxI).ge.trans <| iSup₂_le fun y hy ↦ (h.1 hy.1).trans_le <|
         iSup₂_le fun z hz ↦ ?_
-      have hzy : (z : B) ≤ y := hz.2.1
+      have hzy : (z : B) ≤ y := Subtype.coe_le_coe.2 hz.2.1
       exact le_iSup₂_of_le z ⟨hz.1, hzy.trans hy.2, hz.2.2⟩ le_rfl
 
 variable [StarOrderedRing B]
@@ -143,7 +152,8 @@ protected theorem IsTrace.extend_coe_top (hσ : IsTrace σ) :
       lift y to I using hyI
       rw [← I.starAlgHom_apply x, ← I.starAlgHom_apply y, ← map_add]
       simp only [I.starAlgHom_apply, Subtype.val_injective.extend_apply]
-      exact hσ.map_add_of_nonneg hx hy
+      exact hσ.map_add_of_nonneg (TwoSidedIdeal.coe_nonneg_iff.1 hx)
+        (TwoSidedIdeal.coe_nonneg_iff.1 hy)
     · rw [extend_coe_top_of_notMem h, eq_comm, ENNReal.add_eq_top]
       by_contra! hxy
       exact h (I.add_mem (by_contra fun hxI ↦ hxy.1 (extend_coe_top_of_notMem hxI))
@@ -156,7 +166,7 @@ protected theorem IsTrace.extend_coe_top (hσ : IsTrace σ) :
     · lift x to I using hxI
       rw [← Complex.coe_smul, ← I.coe_smul_complex, Complex.coe_smul,
         Subtype.val_injective.extend_apply, Subtype.val_injective.extend_apply]
-      exact hσ.map_nnreal_smul_of_nonneg c hx
+      exact hσ.map_nnreal_smul_of_nonneg c (TwoSidedIdeal.coe_nonneg_iff.1 hx)
     · rcases eq_or_ne c 0 with rfl | hc
       · have h0 : Function.extend ((↑) : I → B) σ ⊤ 0 = 0 :=
           (Function.extend_val_apply I.zero_mem).trans hσ.map_zero
@@ -176,19 +186,20 @@ protected theorem IsTrace.extend_coe_top (hσ : IsTrace σ) :
 
 /-- The extension by infinity of `σ` is densely defined iff the ideal is everything and `σ` is
 densely defined. -/
+@[simp]
 theorem isDenselyDefined_extend_coe_top_iff :
     IsDenselyDefined (Function.extend ((↑) : I → B) σ ⊤) ↔ I = ⊤ ∧ IsDenselyDefined σ := by
   rw [isDenselyDefined_iff, isDenselyDefined_iff, finitePart_extend_coe_top,
     IsInducing.subtypeVal.closure_eq_preimage_closure_image]
-  refine ⟨fun h ↦ ⟨eq_top_iff.2 fun b _ ↦ ?_, fun x hx ↦ h hx⟩, ?_⟩
+  refine ⟨fun h ↦ ⟨eq_top_iff.2 fun b _ ↦ ?_, fun x hx ↦ h (TwoSidedIdeal.coe_nonneg_iff.2 hx)⟩, ?_⟩
   · have hsub : ((↑) '' finitePart σ : Set B) ⊆ I := by
       rintro _ ⟨y, -, rfl⟩
       exact y.property
     have hb := closure_minimal hsub hI (h (star_mul_self_nonneg b))
     exact I.star_mul_self_mem_iff_of_isClosed.1 hb
   · rintro ⟨rfl, h⟩ x hx
-    -- The order of `⊤` is that of `B`, restricted to the subtype.
-    exact h (show (0 : (⊤ : TwoSidedIdeal B)) ≤ ⟨x, trivial⟩ from hx)
+    lift x to (⊤ : TwoSidedIdeal B) using trivial
+    exact h (TwoSidedIdeal.coe_nonneg_iff.1 hx)
 
 /-- The trace that is `0` on `I` and `∞` outside `I` is semifinite iff `I` is everything. -/
 @[simp]

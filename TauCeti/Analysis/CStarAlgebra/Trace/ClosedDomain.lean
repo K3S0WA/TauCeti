@@ -199,12 +199,15 @@ theorem eqOn_extend_comp_closedDomain (hτ : IsTrace τ) :
 the trace is. -/
 theorem lowerSemicontinuousOn_comp_closedDomain_iff (hτ : IsTrace τ) :
     LowerSemicontinuousOn (τ ∘ hτ.closedDomain.starAlgHom) {x | 0 ≤ x} ↔
-      LowerSemicontinuousOn τ {x | 0 ≤ x} :=
+      LowerSemicontinuousOn τ {x | 0 ≤ x} := by
   have hcl := hτ.isClosed_closedDomain.isClosedEmbedding_subtypeVal
-  ⟨fun h x hx ↦ LowerSemicontinuousWithinAt.congr_of_eventuallyEq
+  have hpos : {x : hτ.closedDomain | 0 ≤ x} = (↑) ⁻¹' {x : B | 0 ≤ x} :=
+    Set.ext fun _ ↦ TwoSidedIdeal.coe_nonneg_iff.symm
+  refine ⟨fun h x hx ↦ ?_, fun h ↦ h.comp_nonUnitalStarAlgHom _⟩
+  rw [hpos] at h
+  exact LowerSemicontinuousWithinAt.congr_of_eventuallyEq
     (hcl.lowerSemicontinuousOn_extend_top_iff.2 h x hx) hx
-    hτ.eqOn_extend_comp_closedDomain.eventuallyEq_nhdsWithin,
-    fun h ↦ h.comp_nonUnitalStarAlgHom _⟩
+    hτ.eqOn_extend_comp_closedDomain.eventuallyEq_nhdsWithin
 
 /-- **Uniqueness of the closed domain.** If a trace `τ` is, on the positive cone, the extension by
 infinity of a densely defined map `σ` on a closed two-sided ideal `I`, then `I` is the closed domain
