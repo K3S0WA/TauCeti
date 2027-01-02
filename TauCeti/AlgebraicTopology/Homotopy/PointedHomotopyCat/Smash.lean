@@ -89,7 +89,7 @@ theorem isPointedCW_smash (hX : isPointedCW X) (hY : isPointedCW Y) :
   let _ : CWComplex C := cwComplexKelleyProd.{u}
   let B : CWComplex.Subcomplex C := (singletonSubcomplex hx).kelleyProd.{u} ⊤ ⊔
     Subcomplex.kelleyProd.{u} ⊤ (singletonSubcomplex hy)
-  obtain ⟨_, A, hA⟩ := CWComplex.Subcomplex.exists_coe_eq_of_eq_univ
+  obtain ⟨_, A, hA, -⟩ := CWComplex.Subcomplex.exists_coe_eq_of_eq
     (eq_univ_of_forall fun _ ↦ mem_kelleyProd.2 ⟨mem_univ _, mem_univ _⟩ : C = univ) B
   have h : SetLike.coe A = wedgeLocus X Y := by
     refine hA.trans (Set.ext fun p ↦ ?_)

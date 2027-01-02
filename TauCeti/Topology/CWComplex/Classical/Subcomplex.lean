@@ -56,8 +56,8 @@ subcomplexes.
 * `Topology.RelCWComplex.coe_skeletonLT_subcomplex`: the skeleta of a subcomplex are the traces
   on it of the skeleta of `C`; in particular they lie in the skeleta of `C`
   (`Topology.RelCWComplex.skeletonLT_subcomplex_subset`).
-* `Topology.CWComplex.Subcomplex.exists_coe_eq_of_eq_univ`: a CW complex on a set equal to the whole
-  space, with a subcomplex, is one on `Set.univ`.
+* `Topology.CWComplex.Subcomplex.exists_coe_eq_of_eq`: in a Hausdorff space, a CW complex with a
+  subcomplex is carried along an equality of the underlying sets, and its skeleta are preserved.
 
 ## References
 
@@ -426,15 +426,14 @@ end
 
 end Topology.RelCWComplex.Subcomplex
 
-/-- A subcomplex of a CW complex on a set `C` which is the whole space is a subcomplex of a CW
-complex on `Set.univ`, with the same carrier. -/
-theorem Topology.CWComplex.Subcomplex.exists_coe_eq_of_eq_univ {X : Type*} [TopologicalSpace X]
-    {C : Set X} (hC : C = univ) [CWComplex C] (A : CWComplex.Subcomplex C) :
-    ∃ (_ : CWComplex (univ : Set X)) (B : CWComplex.Subcomplex (univ : Set X)),
-      (B : Set X) = A := by
-  subst hC
-  exact ⟨‹_›, A, rfl⟩
-
+/-- In a Hausdorff space, a subcomplex of a CW complex on a set `C` is, for every set `C'` equal to
+`C`, a subcomplex of a CW complex on `C'` with the same skeleta. -/
+theorem Topology.CWComplex.Subcomplex.exists_coe_eq_of_eq {X : Type*} [TopologicalSpace X]
+    [T2Space X] {C C' : Set X} (h : C = C') [CWComplex C] (A : CWComplex.Subcomplex C) :
+    ∃ (_ : CWComplex C') (B : CWComplex.Subcomplex C'), (B : Set X) = A ∧
+      ∀ n : ℕ∞, (RelCWComplex.skeletonLT C' n : Set X) = RelCWComplex.skeletonLT C n := by
+  subst h
+  exact ⟨‹_›, A, rfl, fun _ ↦ rfl⟩
 
 namespace Topology.RelCWComplex
 

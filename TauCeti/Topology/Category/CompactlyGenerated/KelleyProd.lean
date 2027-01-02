@@ -25,8 +25,9 @@ is not determined by `X` and `Y` and is given explicitly: `KelleyProd.{u} X Y`.
 
 * `TauCeti.KelleyProd`: the space `k(X × Y)`, with the point `TauCeti.KelleyProd.mk x y`.
 * `Continuous.kelleyProdMk`: continuity of maps into `k(X × Y)`.
-* `TauCeti.KelleyProd.homeomorphRight`, `TauCeti.KelleyProd.swapHomeomorph`: the product depends
-  only on the compactly generated topology of a factor, and the factors can be exchanged.
+* `TauCeti.KelleyProd.toCompactlyGeneratedRightHomeomorph`: the product depends only on the
+  compactly generated topology of a factor.
+* `TauCeti.KelleyProd.prodComm`: the exchange of the factors.
 * `Topology.IsQuotientMap.kelleyProdMap_left`, `Topology.IsQuotientMap.kelleyProdMap_right`:
   `q × id` and `id × q` are quotient maps if `q` is one and its source is compactly generated.
 
@@ -40,7 +41,7 @@ public section
 
 noncomputable section
 
-universe u w
+universe u v w
 
 open Topology
 
@@ -48,13 +49,13 @@ namespace TauCeti
 
 /-- The **compactly generated product** `k(X × Y)`: the product `X × Y` with the compactly
 generated topology, the carrier of the value of `TopCat.toCompactlyGenerated` on `X × Y`. -/
-abbrev KelleyProd (X Y : Type w) [TopologicalSpace X] [TopologicalSpace Y] : Type w :=
-  TopCat.toCompactlyGenerated.{u, w}.obj (TopCat.of (X × Y))
+abbrev KelleyProd (X : Type v) (Y : Type w) [TopologicalSpace X] [TopologicalSpace Y] :
+    Type (max v w) :=
+  TopCat.toCompactlyGenerated.{u, max v w}.obj (TopCat.of (X × Y))
 
 namespace KelleyProd
 
-variable {A B X Y : Type w} [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace X]
-  [TopologicalSpace Y]
+variable {X : Type v} {Y : Type w} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- The point `(x, y)` of `k(X × Y)`. -/
 def mk (x : X) (y : Y) : KelleyProd.{u} X Y := (x, y)
@@ -84,7 +85,8 @@ lemma _root_.Continuous.kelleyProdMk {A : Type*} [TopologicalSpace A]
     (Y := X × Y) (hf.prodMk hg)
 
 /-- The product `k(A × X)` depends only on the compactly generated topology of `X`. -/
-def homeomorphRight (A X : Type w) [TopologicalSpace A] [TopologicalSpace X] :
+def toCompactlyGeneratedRightHomeomorph (A : Type v) (X : Type w) [TopologicalSpace A]
+    [TopologicalSpace X] :
     KelleyProd.{u} A (TopCat.toCompactlyGenerated.{u, w}.obj (TopCat.of X)) ≃ₜ
       KelleyProd.{u} A X where
   toFun p := mk.{u} p.1 p.2
@@ -100,12 +102,38 @@ def homeomorphRight (A X : Type w) [TopologicalSpace A] [TopologicalSpace X] :
     (TopologicalSpace.continuous_to_compactlyGenerated_of_uCompactlyGeneratedSpace.{u} (Y := X)
       continuous_snd)
 
-@[simp] lemma homeomorphRight_apply
-    (p : KelleyProd.{u} A (TopCat.toCompactlyGenerated.{u, w}.obj (TopCat.of X))) :
-    homeomorphRight.{u} A X p = mk.{u} p.1 p.2 := (rfl)
+section
 
-@[simp] lemma homeomorphRight_symm_apply (p : KelleyProd.{u} A X) :
-    (homeomorphRight.{u} A X).symm p = mk.{u} p.1 p.2 := (rfl)
+variable {A : Type v} {X : Type w} [TopologicalSpace A] [TopologicalSpace X]
+
+@[simp] lemma toCompactlyGeneratedRightHomeomorph_apply
+    (p : KelleyProd.{u} A (TopCat.toCompactlyGenerated.{u, w}.obj (TopCat.of X))) :
+    toCompactlyGeneratedRightHomeomorph.{u} A X p = mk.{u} p.1 p.2 := (rfl)
+
+@[simp] lemma toCompactlyGeneratedRightHomeomorph_symm_apply (p : KelleyProd.{u} A X) :
+    (toCompactlyGeneratedRightHomeomorph.{u} A X).symm p = mk.{u} p.1 p.2 := (rfl)
+
+end
+
+/-- The exchange of the factors of the compactly generated product. -/
+def prodComm (X : Type v) (Y : Type w) [TopologicalSpace X] [TopologicalSpace Y] :
+    KelleyProd.{u} X Y ≃ₜ KelleyProd.{u} Y X where
+  toFun p := mk.{u} p.2 p.1
+  invFun p := mk.{u} p.2 p.1
+  left_inv _ := rfl
+  right_inv _ := rfl
+  continuous_toFun := continuous_snd.kelleyProdMk continuous_fst
+  continuous_invFun := continuous_snd.kelleyProdMk continuous_fst
+
+@[simp] lemma prodComm_apply (p : KelleyProd.{u} X Y) :
+    prodComm.{u} X Y p = mk.{u} p.2 p.1 := (rfl)
+
+@[simp] lemma prodComm_symm : (prodComm.{u} X Y).symm = prodComm Y X := (rfl)
+
+section IsQuotientMap
+
+-- One universe, since `IsQuotientMap.whiskerRight` is a statement in `CompactlyGenerated.{u, w}`.
+variable {A B X : Type w} [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace X]
 
 /-- The compactly generated product with a fixed space on the right preserves quotient maps out of
 a compactly generated space. -/
@@ -121,30 +149,18 @@ lemma _root_.Topology.IsQuotientMap.kelleyProdMap_left [UCompactlyGeneratedSpace
   have h : IsQuotientMap fun p : KelleyProd.{u} A X' ↦ mk.{u} (q p.1) p.2 :=
     IsQuotientMap.whiskerRight (X := .of A) (Y := .of B)
       (q := CompactlyGenerated.ofHom ⟨q, hq.continuous⟩) hq X'
-  exact (homeomorphRight B X).isQuotientMap.comp (h.comp (homeomorphRight A X).symm.isQuotientMap)
-
-/-- The exchange of the factors of the compactly generated product. -/
-def swapHomeomorph (X Y : Type w) [TopologicalSpace X] [TopologicalSpace Y] :
-    KelleyProd.{u} X Y ≃ₜ KelleyProd.{u} Y X where
-  toFun p := mk.{u} p.2 p.1
-  invFun p := mk.{u} p.2 p.1
-  left_inv _ := rfl
-  right_inv _ := rfl
-  continuous_toFun := continuous_snd.kelleyProdMk continuous_fst
-  continuous_invFun := continuous_snd.kelleyProdMk continuous_fst
-
-@[simp] lemma swapHomeomorph_apply (p : KelleyProd.{u} X Y) :
-    swapHomeomorph.{u} X Y p = mk.{u} p.2 p.1 := (rfl)
-
-@[simp] lemma swapHomeomorph_symm : (swapHomeomorph.{u} X Y).symm = swapHomeomorph Y X := (rfl)
+  exact (toCompactlyGeneratedRightHomeomorph B X).isQuotientMap.comp
+    (h.comp (toCompactlyGeneratedRightHomeomorph A X).symm.isQuotientMap)
 
 /-- The compactly generated product with a fixed space on the left preserves quotient maps out of
 a compactly generated space. -/
 lemma _root_.Topology.IsQuotientMap.kelleyProdMap_right [UCompactlyGeneratedSpace.{u} A] {q : A → B}
     (hq : IsQuotientMap q) :
     IsQuotientMap fun p : KelleyProd.{u} X A ↦ mk.{u} p.1 (q p.2) :=
-  (swapHomeomorph B X).isQuotientMap.comp
-    (hq.kelleyProdMap_left.comp (swapHomeomorph X A).isQuotientMap)
+  (prodComm B X).isQuotientMap.comp
+    (hq.kelleyProdMap_left.comp (prodComm X A).isQuotientMap)
+
+end IsQuotientMap
 
 end KelleyProd
 
