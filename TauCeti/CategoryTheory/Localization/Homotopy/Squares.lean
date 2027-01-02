@@ -5,7 +5,10 @@ Authors: The Tau Ceti contributors
 -/
 module
 
-public import TauCeti.CategoryTheory.Localization.Homotopy.Colimits
+public import TauCeti.CategoryTheory.Localization.Homotopy.Opposites
+public import TauCeti.CategoryTheory.Localization.Homotopy.Squares.Resolutions
+public import Mathlib.AlgebraicTopology.ModelCategory.Opposite
+public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Pullbacks
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Square
 
 /-!
@@ -20,15 +23,25 @@ The properties are independent of the choices of localization and are invariant 
 weak equivalences of squares. They are also invariant under flipping the square, proved by
 reindexing the span or cospan along the equivalence that exchanges its two outer objects.
 
+The cartesian forms are obtained from the cocartesian weak-equivalence and pasting laws by genuine
+opposite-category duality, with the cospan localization induced by the span-cospan equivalence.
+Fibrant pullbacks give the dual concrete models.
+
 ## References
 
 * D.-C. Cisinski, *Higher Categories and Homotopical Algebra*, Cambridge Studies in Advanced
-  Mathematics 180, Cambridge University Press, 2019, Definition 2.3.22.
+  Mathematics 180, Cambridge University Press, 2019, Definition 2.3.22, Examples 2.3.21 and
+  2.3.23, Remark 2.3.24, and Propositions 2.3.25 and 2.3.26.
 -/
 
 public section
 
 noncomputable section
+
+
+
+
+
 
 namespace CategoryTheory.Square
 
@@ -36,337 +49,328 @@ open CategoryTheory Category Limits Localization
 
 universe v u vD uD vDJ uDJ
 
-variable {C : Type u} [Category.{v} C] {D : Type uD} [Category.{vD} D]
-  {DJ : Type uDJ} [Category.{vDJ} DJ]
+variable {C : Type u} [Category.{v} C]
+  {D : Type uD} [Category.{vD} D] {DJ : Type uDJ} [Category.{vDJ} DJ]
 
-/-- A commutative square is homotopy cocartesian when its terminal corner is a homotopy colimit of
-its nonterminal span. -/
-def IsHomotopyCocartesian (W : MorphismProperty C) (L : C ⥤ D) [L.IsLocalization W]
-    (LJ : (WalkingSpan ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory WalkingSpan)]
-    (sq : Square C) : Prop :=
-  IsHomotopyColimitCocone W L LJ sq.pushoutCocone
+private lemma unop_op (S : Square C) : S.op.unop = S := by
+  cases S
+  -- The four object and four map fields are definitionally unchanged by `op` followed by `unop`.
+  rfl
 
-/-- A commutative square is homotopy cartesian when its initial corner is a homotopy limit of its
-nonterminal cospan. -/
-def IsHomotopyCartesian (W : MorphismProperty C) (L : C ⥤ D) [L.IsLocalization W]
-    (LJ : (WalkingCospan ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory WalkingCospan)]
-    (sq : Square C) : Prop :=
-  IsHomotopyLimitCone W L LJ sq.pullbackCone
+private lemma op_unop (S : Square Cᵒᵖ) : S.unop.op = S := by
+  cases S
+  -- The four object and four map fields are definitionally unchanged by `unop` followed by `op`.
+  rfl
 
-/-- Homotopy-cocartesianness is the homotopy-colimit Hom bijection at every target. -/
-theorem isHomotopyCocartesian_iff {W : MorphismProperty C} {L : C ⥤ D} [L.IsLocalization W]
-    {LJ : (WalkingSpan ⥤ C) ⥤ DJ} [LJ.IsLocalization (W.functorCategory WalkingSpan)]
-    {sq : Square C} : IsHomotopyCocartesian W L LJ sq ↔
-      ∀ Y : D, Function.Bijective (homotopyColimitMap W L LJ sq.pushoutCocone (Y := Y)) :=
-  Iff.rfl
+/-- The cone obtained by exchanging the two legs of the opposite pushout cocone and taking its
+left opposite. This is the cone whose homotopy limit is the opposite pushout's homotopy colimit. -/
+private def spanCone (S : Square C) : Cone (span S.op.flip.f₁₂ S.op.flip.f₁₃).leftOp :=
+  coneLeftOpOfCocone S.op.flip.pushoutCocone
 
-/-- Homotopy-cartesianness is the homotopy-limit Hom bijection at every source. -/
-theorem isHomotopyCartesian_iff {W : MorphismProperty C} {L : C ⥤ D} [L.IsLocalization W]
-    {LJ : (WalkingCospan ⥤ C) ⥤ DJ} [LJ.IsLocalization (W.functorCategory WalkingCospan)]
-    {sq : Square C} : IsHomotopyCartesian W L LJ sq ↔
-      ∀ Y : D, Function.Bijective (homotopyLimitMap W L LJ sq.pullbackCone (Y := Y)) :=
-  Iff.rfl
+@[simp]
+private lemma spanCone_π_app (S : Square C) (j : WalkingSpanᵒᵖ) :
+    (spanCone S).π.app j = (S.op.flip.pushoutCocone.ι.app j.unop).unop := (rfl)
 
-universe vD₁ uD₁ vD₂ uD₂ vDJ₁ uDJ₁ vDJ₂ uDJ₂
+/-- Reindexing `spanCone` by the span-cospan duality gives the square's pullback cone. -/
+private lemma spanCone_whisker_walkingSpanOpEquiv (S : Square C) :
+    (spanCone S).whisker walkingSpanOpEquiv.functor = S.pullbackCone := by
+  cases S
+  apply Cone.ext
+  -- Both cone points are the initial object of the original square.
+  · rfl
+  · intro j
+    -- The three cone components are computed by the span-cospan equivalence.
+    cases j <;> rfl
 
-/-- Homotopy-cocartesianness is independent of the choices of localization. -/
-theorem isHomotopyCocartesian_of_localization_iff {W : MorphismProperty C}
-    {D₁ : Type uD₁} [Category.{vD₁} D₁] {D₂ : Type uD₂} [Category.{vD₂} D₂]
-    {DJ₁ : Type uDJ₁} [Category.{vDJ₁} DJ₁] {DJ₂ : Type uDJ₂} [Category.{vDJ₂} DJ₂]
-    (L₁ : C ⥤ D₁) [L₁.IsLocalization W] (L₂ : C ⥤ D₂) [L₂.IsLocalization W]
-    (LJ₁ : (WalkingSpan ⥤ C) ⥤ DJ₁) [LJ₁.IsLocalization (W.functorCategory WalkingSpan)]
-    (LJ₂ : (WalkingSpan ⥤ C) ⥤ DJ₂) [LJ₂.IsLocalization (W.functorCategory WalkingSpan)]
-    (sq : Square C) : IsHomotopyCocartesian W L₁ LJ₁ sq ↔ IsHomotopyCocartesian W L₂ LJ₂ sq :=
-  isHomotopyColimitCocone_iff W L₁ L₂ LJ₁ LJ₂ sq.pushoutCocone
+/-- The localization of cospan diagrams induced by a localization of diagrams on the opposite
+walking span, through the span-cospan duality. -/
+def cospanDiagramLocalization (W : MorphismProperty C)
+    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory WalkingSpanᵒᵖ)] :
+    (WalkingCospan ⥤ C) ⥤ DJ :=
+  (reindexLocalizerMorphism W walkingSpanOpEquiv).functor ⋙ LJ
 
-/-- Homotopy-cartesianness is independent of the choices of localization. -/
-theorem isHomotopyCartesian_of_localization_iff {W : MorphismProperty C}
-    {D₁ : Type uD₁} [Category.{vD₁} D₁] {D₂ : Type uD₂} [Category.{vD₂} D₂]
-    {DJ₁ : Type uDJ₁} [Category.{vDJ₁} DJ₁] {DJ₂ : Type uDJ₂} [Category.{vDJ₂} DJ₂]
-    (L₁ : C ⥤ D₁) [L₁.IsLocalization W] (L₂ : C ⥤ D₂) [L₂.IsLocalization W]
-    (LJ₁ : (WalkingCospan ⥤ C) ⥤ DJ₁) [LJ₁.IsLocalization (W.functorCategory WalkingCospan)]
-    (LJ₂ : (WalkingCospan ⥤ C) ⥤ DJ₂) [LJ₂.IsLocalization (W.functorCategory WalkingCospan)]
-    (sq : Square C) : IsHomotopyCartesian W L₁ LJ₁ sq ↔ IsHomotopyCartesian W L₂ LJ₂ sq :=
-  isHomotopyLimitCone_iff W L₁ L₂ LJ₁ LJ₂ sq.pullbackCone
-
-/-- The map of nonterminal spans induced by a map of commutative squares. -/
-private abbrev spanMap {S T : Square C} (φ : S ⟶ T) : span S.f₁₂ S.f₁₃ ⟶ span T.f₁₂ T.f₁₃ :=
-  spanHomMk φ.τ₁ φ.τ₂ φ.τ₃ φ.comm₁₂ φ.comm₁₃
-
-/-- The map of nonterminal cospans induced by a map of commutative squares. -/
-private abbrev cospanMap {S T : Square C} (φ : S ⟶ T) : cospan S.f₂₄ S.f₃₄ ⟶ cospan T.f₂₄ T.f₃₄ :=
-  cospanHomMk φ.τ₄ φ.τ₂ φ.τ₃ φ.comm₂₄ φ.comm₃₄
-
-/-- Precomposing a target pushout cocone by the span map extends the source cocone by the map of
-terminal corners. -/
-private lemma precompose_spanMap {S T : Square C} (φ : S ⟶ T) :
-    (Cocone.precompose (spanMap φ)).obj T.pushoutCocone = S.pushoutCocone.extend φ.τ₄ := by
-  have h₂₄ := φ.comm₂₄
-  have h₃₄ := φ.comm₃₄
-  simp only [Square.pushoutCocone, spanMap, Cocone.precompose, Cocone.extend, Cocone.mk.injEq]
-  refine ⟨rfl, heq_of_eq ?_⟩
-  apply NatTrans.ext
-  funext j
-  rcases j with (_ | _ | _)
-  · simp [spanHomMk, Category.assoc, h₂₄]
-  · simp [spanHomMk]
-  · simpa [spanHomMk] using h₃₄
-
-/-- Postcomposing a target pullback cone by the cospan map extends the source cone by the map of
-initial corners. -/
-private lemma postcompose_cospanMap {S T : Square C} (φ : S ⟶ T) :
-    (Cone.postcompose (cospanMap φ)).obj T.pullbackCone = S.pullbackCone.extend φ.τ₁ := by
-  have h₂₄ := φ.comm₂₄
-  have h₃₄ := φ.comm₃₄
-  simp only [Square.pullbackCone, cospanMap, Cone.postcompose, Cone.extend, Cone.mk.injEq]
-  refine ⟨rfl, heq_of_eq ?_⟩
-  apply NatTrans.ext
-  funext j
-  rcases j with (_ | _ | _)
-  · simp [cospanHomMk, h₂₄]
-  · simp [cospanHomMk, h₃₄]
-  · simp [cospanHomMk]
-
-/-- Homotopy-cocartesianness is invariant under levelwise weak equivalences of squares. -/
-theorem isHomotopyCocartesian_iff_of_weakEquivalence {W : MorphismProperty C}
-    {L : C ⥤ D} [L.IsLocalization W]
-    {LJ : (WalkingSpan ⥤ C) ⥤ DJ} [LJ.IsLocalization (W.functorCategory WalkingSpan)]
-    {S T : Square C} (φ : S ⟶ T) (hφ₁ : W φ.τ₁) (hφ₂ : W φ.τ₂) (hφ₃ : W φ.τ₃)
-    (hφ₄ : W φ.τ₄) : IsHomotopyCocartesian W L LJ S ↔ IsHomotopyCocartesian W L LJ T := by
-  unfold IsHomotopyCocartesian
-  rw [← isHomotopyColimitCocone_extend_iff W L LJ S.pushoutCocone φ.τ₄ hφ₄,
-    ← precompose_spanMap φ]
-  exact isHomotopyColimitCocone_precompose_iff W L LJ (spanMap φ)
-    (fun j ↦ by rcases j with (_ | _ | _) <;> exacts [hφ₁, hφ₂, hφ₃]) T.pushoutCocone
-
-/-- Homotopy-cartesianness is invariant under levelwise weak equivalences of squares. -/
-theorem isHomotopyCartesian_iff_of_weakEquivalence {W : MorphismProperty C}
-    {L : C ⥤ D} [L.IsLocalization W]
-    {LJ : (WalkingCospan ⥤ C) ⥤ DJ} [LJ.IsLocalization (W.functorCategory WalkingCospan)]
-    {S T : Square C} (φ : S ⟶ T) (hφ₁ : W φ.τ₁) (hφ₂ : W φ.τ₂) (hφ₃ : W φ.τ₃)
-    (hφ₄ : W φ.τ₄) : IsHomotopyCartesian W L LJ S ↔ IsHomotopyCartesian W L LJ T := by
-  unfold IsHomotopyCartesian
-  rw [← isHomotopyLimitCone_extend_iff W L LJ S.pullbackCone φ.τ₁ hφ₁,
-    ← postcompose_cospanMap φ]
-  exact isHomotopyLimitCone_postcompose_iff W L LJ (cospanMap φ)
-    (fun j ↦ by rcases j with (_ | _ | _) <;> exacts [hφ₂, hφ₃, hφ₄]) T.pullbackCone
-
-
-/-! ### Reindexing along an equivalence of index categories -/
-
-universe vJ uJ vJ' uJ'
-
-variable {J : Type uJ} [Category.{vJ} J] {J' : Type uJ'} [Category.{vJ'} J']
-
-/-- Precomposition with an equivalence of index categories, as a morphism of localizers for
-objectwise weak equivalences. -/
-private def reindexLocalizerMorphism (W : MorphismProperty C) (e : J ≌ J') :
-    LocalizerMorphism (W.functorCategory J') (W.functorCategory J) where
-  functor := (Functor.whiskeringLeft J J' C).obj e.functor
-  map _ _ _ hτ := fun j ↦ hτ (e.functor.obj j)
-
-private instance reindex_functor_isEquivalence (W : MorphismProperty C) (e : J ≌ J') :
-    (reindexLocalizerMorphism W e).functor.IsEquivalence := by
-  dsimp [reindexLocalizerMorphism]
+private instance cospanDiagramLocalization_isLocalization (W : MorphismProperty C)
+    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory WalkingSpanᵒᵖ)] :
+    (cospanDiagramLocalization W LJ).IsLocalization (W.functorCategory WalkingCospan) := by
+  dsimp [cospanDiagramLocalization]
   infer_instance
 
-/-- Precomposition with an equivalence of index categories is a localized equivalence. -/
-private instance reindex_isLocalizedEquivalence (W : MorphismProperty C) (e : J ≌ J') :
-    (reindexLocalizerMorphism W e).IsLocalizedEquivalence := by
-  apply LocalizerMorphism.IsLocalizedEquivalence.of_equivalence
-  intro F G τ hτ
-  refine ⟨_, _, e.inverse.whiskerLeft τ, ?_, ⟨?_⟩⟩
-  · intro j
-    exact hτ (e.inverse.obj j)
-  · exact ((Functor.mapArrowFunctor _ _).mapIso e.unitIso.symm).app (Arrow.mk τ)
+/-- The homotopy-cartesian predicate in the left-opposite form used by the
+opposite-colimit theorem. -/
+private def IsHomotopyCartesianLeftOp (W : MorphismProperty C) (L : C ⥤ D) [L.IsLocalization W]
+    (LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory WalkingSpanᵒᵖ)]
+    (S : Square C) : Prop :=
+  IsHomotopyLimitCone W L LJ (spanCone S)
 
-/-- The constant-diagram localizer induced by precomposition, followed by the reindexed
-localization, lifts the same functor as the ordinary constant-diagram localizer. -/
-private noncomputable def reindexCompositeConstIso (W : MorphismProperty C)
-    (L : C ⥤ D) [L.IsLocalization W]
-    (LJ : (J ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)]
-    {DJ' : Type uDJ} [Category.{vDJ} DJ']
-    (LJ' : (J' ⥤ C) ⥤ DJ') [LJ'.IsLocalization (W.functorCategory J')]
-    (e : J ≌ J') :
-    L ⋙ (homotopyConst W L LJ' ⋙ (reindexLocalizerMorphism W e).localizedFunctor LJ' LJ) ≅
-      (((constLocalizerMorphism J' W).functor ⋙ (reindexLocalizerMorphism W e).functor) ⋙ LJ) := by
-  letI := LocalizerMorphism.liftingCompLocalizedFunctor
-    (constLocalizerMorphism J' W) (reindexLocalizerMorphism W e) L LJ' LJ
-  exact Localization.Lifting.iso L W _ _
+/-- The left-opposite and direct cospan forms of homotopy-cartesianness agree. -/
+private theorem isHomotopyCartesianLeftOp_iff {W : MorphismProperty C}
+    {L : C ⥤ D} [L.IsLocalization W]
+    {LJ : (WalkingSpanᵒᵖ ⥤ C) ⥤ DJ} [LJ.IsLocalization (W.functorCategory WalkingSpanᵒᵖ)]
+    (S : Square C) : IsHomotopyCartesianLeftOp W L LJ S ↔
+      IsHomotopyCartesian W L (cospanDiagramLocalization W LJ) S := by
+  -- Unfold only the two named homotopy-cartesian predicates, then apply reindexing.
+  unfold IsHomotopyCartesianLeftOp IsHomotopyCartesian
+  simpa only [spanCone_whisker_walkingSpanOpEquiv] using
+    (isHomotopyLimitCone_reindex_iff W L LJ (cospanDiagramLocalization W LJ)
+      walkingSpanOpEquiv (spanCone S))
 
-/-- Compatibility of the localized constant-diagram functors with reindexing. -/
-private noncomputable def reindexConstIso (W : MorphismProperty C)
-    (L : C ⥤ D) [L.IsLocalization W]
-    (LJ : (J ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)]
-    {DJ' : Type uDJ} [Category.{vDJ} DJ']
-    (LJ' : (J' ⥤ C) ⥤ DJ') [LJ'.IsLocalization (W.functorCategory J')]
-    (e : J ≌ J') :
-    homotopyConst W L LJ' ⋙ (reindexLocalizerMorphism W e).localizedFunctor LJ' LJ ≅
-      homotopyConst W L LJ :=
-  reindexCompositeConstIso W L LJ LJ' e ≪≫ (homotopyConstFac W L LJ).symm
+/-- Homotopy-cocartesianness of a square in the flipped-span convention used in the resolution
+arguments below. -/
+private abbrev IsHomotopyCocartesianFlipped (W : MorphismProperty C) (L : C ⥤ D)
+    [L.IsLocalization W]
+    (LJ : (WalkingSpan ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory WalkingSpan)]
+    (S : Square C) : Prop :=
+  IsHomotopyCocartesian W L LJ S.flip
 
-/-- The comparison between a reindexed localized diagram and its original. -/
-private noncomputable def reindexDiagramIso (W : MorphismProperty C)
-    (LJ : (J ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)]
-    {DJ' : Type uDJ} [Category.{vDJ} DJ']
-    (LJ' : (J' ⥤ C) ⥤ DJ') [LJ'.IsLocalization (W.functorCategory J')]
-    (e : J ≌ J') (F : J ⥤ C) :
-    ((reindexLocalizerMorphism W e).localizedFunctor LJ' LJ).obj (LJ'.obj (e.functor ⋙ F)) ≅
-      LJ.obj F :=
-  (Localization.Lifting.iso LJ' (W.functorCategory J')
-    ((reindexLocalizerMorphism W e).functor ⋙ LJ)
-    ((reindexLocalizerMorphism W e).localizedFunctor LJ' LJ)).app F
+/-- Homotopy-cocartesianness of a square is homotopy-cartesianness of its unopposite. -/
+private theorem isHomotopyCocartesianFlipped_unop_iff {W : MorphismProperty Cᵒᵖ}
+    {LJ : (WalkingSpan ⥤ Cᵒᵖ) ⥤ DJ} [LJ.IsLocalization (W.functorCategory WalkingSpan)]
+    (L : Cᵒᵖ ⥤ D) [L.IsLocalization W] (S : Square Cᵒᵖ) :
+    IsHomotopyCocartesianFlipped W L LJ S ↔
+      IsHomotopyCartesianLeftOp W.unop L.rightOp (diagramLocalizationLeftOp W LJ) S.unop := by
+  -- Unfold the three named predicates and the opposite cone before applying duality.
+  unfold IsHomotopyCocartesianFlipped IsHomotopyCocartesian IsHomotopyCartesianLeftOp spanCone
+  rw [unop_op]
+  exact isHomotopyColimitCocone_leftOp_iff W LJ L S.flip.pushoutCocone
 
-/-- At a point of `C`, the reindexed diagram comparison and the composite constant comparison
-leave only the constant factor of the new index category. -/
-private lemma reindex_cancel (W : MorphismProperty C)
-    (L : C ⥤ D) [L.IsLocalization W]
-    (LJ : (J ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)]
-    {DJ' : Type uDJ} [Category.{vDJ} DJ']
-    (LJ' : (J' ⥤ C) ⥤ DJ') [LJ'.IsLocalization (W.functorCategory J')]
-    (e : J ≌ J') (X : C) :
-    (reindexDiagramIso W LJ LJ' e).inv.app ((Functor.const J).obj X) ≫
-      (reindexCompositeConstIso W L LJ LJ' e).inv.app X =
-        (homotopyConstFac W L LJ').inv.app X := by
-  simp [reindexDiagramIso, reindexCompositeConstIso,
-    LocalizerMorphism.liftingCompLocalizedFunctor, Category.assoc]
+/-- Homotopy-cartesianness of a square is homotopy-cocartesianness of its opposite. -/
+private theorem isHomotopyCartesianLeftOp_op_iff {W : MorphismProperty Cᵒᵖ}
+    {LJ : (WalkingSpan ⥤ Cᵒᵖ) ⥤ DJ} [LJ.IsLocalization (W.functorCategory WalkingSpan)]
+    (L : Cᵒᵖ ⥤ D) [L.IsLocalization W] (S : Square C) :
+    IsHomotopyCartesianLeftOp W.unop L.rightOp (diagramLocalizationLeftOp W LJ) S ↔
+      IsHomotopyCocartesianFlipped W L LJ S.op := by
+  simpa only [op_unop] using
+    (isHomotopyCocartesianFlipped_unop_iff LJ L S.op).symm
 
-/-- Transport of the localized diagram Hom types used by a homotopy-colimit universal property. -/
-private def reindexColimitDiagramHomEquiv (W : MorphismProperty C)
-    (L : C ⥤ D) [L.IsLocalization W]
-    (LJ : (J ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)]
-    {DJ' : Type uDJ} [Category.{vDJ} DJ']
-    (LJ' : (J' ⥤ C) ⥤ DJ') [LJ'.IsLocalization (W.functorCategory J')]
-    (e : J ≌ J') (F : J ⥤ C) (Y : D) :
-    (LJ'.obj (e.functor ⋙ F) ⟶ (homotopyConst W L LJ').obj Y) ≃
-      (LJ.obj F ⟶ (homotopyConst W L LJ).obj Y) :=
-  (Functor.FullyFaithful.ofFullyFaithful
-    ((reindexLocalizerMorphism W e).localizedFunctor LJ' LJ)).homEquiv.trans
-    (Iso.homCongr (reindexDiagramIso W LJ LJ' e).app F
-      ((reindexConstIso W L LJ LJ' e).symm.app Y))
+/-- The direct cospan form of homotopy-cartesianness is homotopy-cocartesianness of the opposite
+square. -/
+theorem isHomotopyCartesian_op_iff {W : MorphismProperty Cᵒᵖ}
+    {LJ : (WalkingSpan ⥤ Cᵒᵖ) ⥤ DJ} [LJ.IsLocalization (W.functorCategory WalkingSpan)]
+    (L : Cᵒᵖ ⥤ D) [L.IsLocalization W] (S : Square C) :
+    IsHomotopyCartesian W.unop L.rightOp
+      (cospanDiagramLocalization W.unop (diagramLocalizationLeftOp W LJ)) S ↔
+        IsHomotopyCocartesian W L LJ S.op := by
+  rw [← isHomotopyCartesianLeftOp_iff, isHomotopyCartesianLeftOp_op_iff]
+  exact isHomotopyCocartesian_flip_iff
 
-/-- The Hom map of a reindexed cocone is the transported Hom map of the original cocone. -/
-private lemma reindexColimitMap (W : MorphismProperty C)
-    (L : C ⥤ D) [L.IsLocalization W]
-    (LJ : (J ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)]
-    {DJ' : Type uDJ} [Category.{vDJ} DJ']
-    (LJ' : (J' ⥤ C) ⥤ DJ') [LJ'.IsLocalization (W.functorCategory J')]
-    (e : J ≌ J') {F : J ⥤ C} (c : Cocone F) {Y : D} (f : L.obj c.pt ⟶ Y) :
-    homotopyColimitMap W L LJ' (c.whisker e.functor) f =
-      reindexColimitDiagramHomEquiv W L LJ LJ' e F Y (homotopyColimitMap W L LJ c f) := by
-  simp [reindexColimitDiagramHomEquiv, reindexConstIso, reindexCompositeConstIso,
-    reindexDiagramIso, reindexLocalizerMorphism, homotopyColimitMap,
-    homotopyColimitCoconeι, Category.assoc, reindex_cancel]
+end CategoryTheory.Square
 
-/-- Homotopy-colimit cocones are invariant under equivalences of index categories. -/
-theorem isHomotopyColimitCocone_reindex_iff (W : MorphismProperty C)
-    (L : C ⥤ D) [L.IsLocalization W]
-    (LJ : (J ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)]
-    {DJ' : Type uDJ} [Category.{vDJ} DJ']
-    (LJ' : (J' ⥤ C) ⥤ DJ') [LJ'.IsLocalization (W.functorCategory J')]
-    (e : J ≌ J') {F : J ⥤ C} (c : Cocone F) :
-    IsHomotopyColimitCocone W L LJ c ↔ IsHomotopyColimitCocone W L LJ' (c.whisker e.functor) := by
-  apply forall_congr' fun Y ↦ ?_
-  exact (Equiv.bijective_iff_of_intertwine (Equiv.refl _)
-    (reindexColimitDiagramHomEquiv W L LJ LJ' e F Y)
-    (reindexColimitMap W L LJ LJ' e c)).symm
 
-/-- Transport of the localized diagram Hom types used by a homotopy-limit universal property. -/
-private def reindexLimitDiagramHomEquiv (W : MorphismProperty C)
-    (L : C ⥤ D) [L.IsLocalization W]
-    (LJ : (J ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)]
-    {DJ' : Type uDJ} [Category.{vDJ} DJ']
-    (LJ' : (J' ⥤ C) ⥤ DJ') [LJ'.IsLocalization (W.functorCategory J')]
-    (e : J ≌ J') (F : J ⥤ C) (Y : D) :
-    ((homotopyConst W L LJ').obj Y ⟶ LJ'.obj (e.functor ⋙ F)) ≃
-      ((homotopyConst W L LJ).obj Y ⟶ LJ.obj F) :=
-  (Functor.FullyFaithful.ofFullyFaithful
-    ((reindexLocalizerMorphism W e).localizedFunctor LJ' LJ)).homEquiv.trans
-    (Iso.homCongr ((reindexConstIso W L LJ LJ' e).app Y)
-      (reindexDiagramIso W LJ LJ' e).app F)
+private lemma isCofibrant_op [ModelCategory C] {X : C} (hX : IsFibrant X) :
+    IsCofibrant (Opposite.op X) := by
+  rw [isCofibrant_iff_of_isInitial (terminal.from X).op
+    (initialOpOfTerminal terminalIsTerminal), cofibration_op_iff]
+  exact hX
 
-/-- The Hom map of a reindexed cone is the transported Hom map of the original cone. -/
-private lemma reindexLimitMap (W : MorphismProperty C)
-    (L : C ⥤ D) [L.IsLocalization W]
-    (LJ : (J ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)]
-    {DJ' : Type uDJ} [Category.{vDJ} DJ']
-    (LJ' : (J' ⥤ C) ⥤ DJ') [LJ'.IsLocalization (W.functorCategory J')]
-    (e : J ≌ J') {F : J ⥤ C} (c : Cone F) {Y : D} (f : Y ⟶ L.obj c.pt) :
-    homotopyLimitMap W L LJ' (c.whisker e.functor) f =
-      reindexLimitDiagramHomEquiv W L LJ LJ' e F Y (homotopyLimitMap W L LJ c f) := by
-  simp [reindexLimitDiagramHomEquiv, reindexConstIso, reindexCompositeConstIso,
-    reindexDiagramIso, reindexLocalizerMorphism, homotopyLimitMap,
-    homotopyLimitConeπ, Category.assoc, reindex_cancel]
+namespace CategoryTheory.Square
 
-/-- Homotopy-limit cones are invariant under equivalences of index categories. -/
-theorem isHomotopyLimitCone_reindex_iff (W : MorphismProperty C)
-    (L : C ⥤ D) [L.IsLocalization W]
-    (LJ : (J ⥤ C) ⥤ DJ) [LJ.IsLocalization (W.functorCategory J)]
-    {DJ' : Type uDJ} [Category.{vDJ} DJ']
-    (LJ' : (J' ⥤ C) ⥤ DJ') [LJ'.IsLocalization (W.functorCategory J')]
-    (e : J ≌ J') {F : J ⥤ C} (c : Cone F) :
-    IsHomotopyLimitCone W L LJ c ↔ IsHomotopyLimitCone W L LJ' (c.whisker e.functor) := by
-  apply forall_congr' fun Y ↦ ?_
-  exact (Equiv.bijective_iff_of_intertwine (Equiv.refl _)
-    (reindexLimitDiagramHomEquiv W L LJ LJ' e F Y)
-    (reindexLimitMap W L LJ LJ' e c)).symm
+variable {D : Type uD} [Category.{vD} D] {DJ : Type uDJ} [Category.{vDJ} DJ]
 
-/-! ### Flipping a square -/
+/-- A pullback square whose sides are fibrations between fibrant objects. -/
+structure IsFibrantPullback (S : Square C) [ModelCategory C] : Prop where
+  isPullback : IsPullback S.f₁₃ S.f₁₂ S.f₃₄ S.f₂₄
+  fibrant₁ : IsFibrant S.X₁
+  fibrant₂ : IsFibrant S.X₂
+  fibrant₃ : IsFibrant S.X₃
+  fibrant₄ : IsFibrant S.X₄
+  fibration₁₂ : Fibration S.f₁₂
+  fibration₁₃ : Fibration S.f₁₃
+  fibration₂₄ : Fibration S.f₂₄
+  fibration₃₄ : Fibration S.f₃₄
 
-/-- The involutive equivalence exchanging the two outer objects of a walking span. -/
-private def walkingSpanSwap : WalkingSpan ≌ WalkingSpan :=
-  WidePushoutShape.equivalenceOfEquiv WalkingPair WalkingPair.swap
+/-- The opposite of a fibrant pullback square is a cofibrant pushout square. -/
+lemma IsFibrantPullback.op [ModelCategory C] {S : Square C}
+    (h : IsFibrantPullback S) : IsCofibrantPushout (S.op) := by
+  exact
+    { isPushout := h.isPullback.op.flip
+      cofibrant₁ := isCofibrant_op h.fibrant₄
+      cofibrant₂ := isCofibrant_op h.fibrant₂
+      cofibrant₃ := isCofibrant_op h.fibrant₃
+      cofibrant₄ := isCofibrant_op h.fibrant₁
+      cofibration₁₂ := (cofibration_op_iff _).2 h.fibration₂₄
+      cofibration₁₃ := (cofibration_op_iff _).2 h.fibration₃₄
+      cofibration₂₄ := (cofibration_op_iff _).2 h.fibration₁₂
+      cofibration₃₄ := (cofibration_op_iff _).2 h.fibration₁₃ }
 
-/-- The involutive equivalence exchanging the two outer objects of a walking cospan. -/
-private def walkingCospanSwap : WalkingCospan ≌ WalkingCospan :=
-  WidePullbackShape.equivalenceOfEquiv WalkingPair WalkingPair.swap
+/-- A pullback square with fibration sides between fibrant objects is homotopy cartesian. -/
+theorem IsFibrantPullback.isHomotopyCartesian [ModelCategory C]
+    [HasLimitsOfShape WalkingCospan C]
+    (L : Cᵒᵖ ⥤ D) [L.IsLocalization (weakEquivalences Cᵒᵖ)]
+    (LJ : (WalkingSpan ⥤ Cᵒᵖ) ⥤ DJ)
+    [LJ.IsLocalization ((weakEquivalences Cᵒᵖ).functorCategory WalkingSpan)]
+    {S : Square C} (h : IsFibrantPullback S) :
+    IsHomotopyCartesian (weakEquivalences Cᵒᵖ).unop L.rightOp
+      (cospanDiagramLocalization (weakEquivalences Cᵒᵖ).unop
+        (diagramLocalizationLeftOp (weakEquivalences Cᵒᵖ) LJ)) S := by
+  apply (isHomotopyCartesian_op_iff (weakEquivalences Cᵒᵖ) LJ L S).2
+  exact h.op.isHomotopyCocartesian L LJ
 
-/-- Reindexing a span by `walkingSpanSwap` exchanges its two legs. -/
-private lemma walkingSpanSwap_span (sq : Square C) :
-    walkingSpanSwap.functor ⋙ span sq.f₁₂ sq.f₁₃ = span sq.f₁₃ sq.f₁₂ := by
-  apply Functor.ext
-  · intro j
-    cases j <;> rfl
-  · intro X Y f
-    cases f <;> rfl
+/-- A square whose horizontal maps are weak equivalences is homotopy cartesian. -/
+theorem isHomotopyCartesian_of_weakEquivalence_horizontal [ModelCategory C]
+    [HasLimitsOfShape WalkingCospan C]
+    (L : Cᵒᵖ ⥤ D) [L.IsLocalization (weakEquivalences Cᵒᵖ)]
+    (LJ : (WalkingSpan ⥤ Cᵒᵖ) ⥤ DJ)
+    [LJ.IsLocalization ((weakEquivalences Cᵒᵖ).functorCategory WalkingSpan)]
+    {S : Square C} (h₁₂ : WeakEquivalence S.f₁₂)
+    (h₃₄ : WeakEquivalence S.f₃₄) :
+    IsHomotopyCartesian (weakEquivalences Cᵒᵖ).unop L.rightOp
+      (cospanDiagramLocalization (weakEquivalences Cᵒᵖ).unop
+        (diagramLocalizationLeftOp (weakEquivalences Cᵒᵖ) LJ)) S := by
+  apply (isHomotopyCartesian_op_iff (weakEquivalences Cᵒᵖ) LJ L S).2
+  exact isHomotopyCocartesian_of_weakEquivalence_vertical L LJ
+    ((weakEquivalences_op_iff _).2 h₃₄) ((weakEquivalences_op_iff _).2 h₁₂)
 
-/-- Reindexing a cospan by `walkingCospanSwap` exchanges its two legs. -/
-private lemma walkingCospanSwap_cospan (sq : Square C) :
-    walkingCospanSwap.functor ⋙ cospan sq.f₂₄ sq.f₃₄ = cospan sq.f₃₄ sq.f₂₄ := by
-  apply Functor.ext
-  · intro j
-    cases j <;> rfl
-  · intro X Y f
-    cases f <;> rfl
+/-- A square whose vertical maps are weak equivalences is homotopy cartesian. -/
+theorem isHomotopyCartesian_of_weakEquivalence_vertical [ModelCategory C]
+    [HasLimitsOfShape WalkingCospan C]
+    (L : Cᵒᵖ ⥤ D) [L.IsLocalization (weakEquivalences Cᵒᵖ)]
+    (LJ : (WalkingSpan ⥤ Cᵒᵖ) ⥤ DJ)
+    [LJ.IsLocalization ((weakEquivalences Cᵒᵖ).functorCategory WalkingSpan)]
+    {S : Square C} (h₁₃ : WeakEquivalence S.f₁₃)
+    (h₂₄ : WeakEquivalence S.f₂₄) :
+    IsHomotopyCartesian (weakEquivalences Cᵒᵖ).unop L.rightOp
+      (cospanDiagramLocalization (weakEquivalences Cᵒᵖ).unop
+        (diagramLocalizationLeftOp (weakEquivalences Cᵒᵖ) LJ)) S := by
+  apply (isHomotopyCartesian_op_iff (weakEquivalences Cᵒᵖ) LJ L S).2
+  exact isHomotopyCocartesian_of_weakEquivalence_horizontal L LJ
+    ((weakEquivalences_op_iff _).2 h₂₄) ((weakEquivalences_op_iff _).2 h₁₃)
 
-/-- Reindexing a pushout cocone by `walkingSpanSwap` gives the cocone of the flipped square. -/
-private lemma walkingSpanSwap_pushoutCocone (sq : Square C) :
-    sq.pushoutCocone.whisker walkingSpanSwap = sq.flip.pushoutCocone := by
-  cases sq
+/-- In a homotopy-cartesian square, weakness of the right map implies weakness of the left. -/
+theorem weakEquivalence_left_of_isHomotopyCartesian [ModelCategory C]
+    [HasLimitsOfShape WalkingCospan C]
+    (L : Cᵒᵖ ⥤ D) [L.IsLocalization (weakEquivalences Cᵒᵖ)]
+    (LJ : (WalkingSpan ⥤ Cᵒᵖ) ⥤ DJ)
+    [LJ.IsLocalization ((weakEquivalences Cᵒᵖ).functorCategory WalkingSpan)]
+    {S : Square C}
+    (hS : IsHomotopyCartesian (weakEquivalences Cᵒᵖ).unop L.rightOp
+      (cospanDiagramLocalization (weakEquivalences Cᵒᵖ).unop
+        (diagramLocalizationLeftOp (weakEquivalences Cᵒᵖ) LJ)) S)
+    (h₂₄ : WeakEquivalence S.f₂₄) : WeakEquivalence S.f₁₃ := by
+  apply (weakEquivalences_op_iff S.f₁₃).1
+  exact weakEquivalence_bottom_of_isHomotopyCocartesian L LJ
+    ((isHomotopyCartesian_op_iff (weakEquivalences Cᵒᵖ) LJ L S).1 hS)
+    ((weakEquivalences_op_iff _).2 h₂₄)
+
+/-- In a homotopy-cartesian square, weakness of the bottom map implies weakness of the top. -/
+theorem weakEquivalence_top_of_isHomotopyCartesian [ModelCategory C]
+    [HasLimitsOfShape WalkingCospan C]
+    (L : Cᵒᵖ ⥤ D) [L.IsLocalization (weakEquivalences Cᵒᵖ)]
+    (LJ : (WalkingSpan ⥤ Cᵒᵖ) ⥤ DJ)
+    [LJ.IsLocalization ((weakEquivalences Cᵒᵖ).functorCategory WalkingSpan)]
+    {S : Square C}
+    (hS : IsHomotopyCartesian (weakEquivalences Cᵒᵖ).unop L.rightOp
+      (cospanDiagramLocalization (weakEquivalences Cᵒᵖ).unop
+        (diagramLocalizationLeftOp (weakEquivalences Cᵒᵖ) LJ)) S)
+    (h₃₄ : WeakEquivalence S.f₃₄) : WeakEquivalence S.f₁₂ := by
+  apply (weakEquivalences_op_iff S.f₁₂).1
+  exact weakEquivalence_right_of_isHomotopyCocartesian L LJ
+    ((isHomotopyCartesian_op_iff (weakEquivalences Cᵒᵖ) LJ L S).1 hS)
+    ((weakEquivalences_op_iff _).2 h₃₄)
+
+namespace HorizontalRectangle
+
+/-- The opposite of a horizontal rectangle. -/
+private def op (R : HorizontalRectangle C) : HorizontalRectangle Cᵒᵖ where
+  X₁ := Opposite.op R.X₆
+  X₂ := Opposite.op R.X₅
+  X₃ := Opposite.op R.X₄
+  X₄ := Opposite.op R.X₃
+  X₅ := Opposite.op R.X₂
+  X₆ := Opposite.op R.X₁
+  f₁₂ := R.f₅₆.op
+  f₂₃ := R.f₄₅.op
+  f₁₄ := R.f₃₆.op
+  f₂₅ := R.f₂₅.op
+  f₃₆ := R.f₁₄.op
+  f₄₅ := R.f₂₃.op
+  f₅₆ := R.f₁₂.op
+  leftFac := Quiver.Hom.unop_inj R.rightFac.symm
+  rightFac := Quiver.Hom.unop_inj R.leftFac.symm
+
+private lemma leftSquare_op (R : HorizontalRectangle C) :
+    leftSquare (op R) = flip ((rightSquare R).op) := by
+  cases R
+  -- All fields of the opposite rectangle and square are definitionally the displayed fields.
   rfl
 
-/-- Reindexing a pullback cone by `walkingCospanSwap` gives the cone of the flipped square. -/
-private lemma walkingCospanSwap_pullbackCone (sq : Square C) :
-    sq.pullbackCone.whisker walkingCospanSwap = sq.flip.pullbackCone := by
-  cases sq
+private lemma rightSquare_op (R : HorizontalRectangle C) :
+    rightSquare (op R) = flip ((leftSquare R).op) := by
+  cases R
+  -- All fields of the opposite rectangle and square are definitionally the displayed fields.
   rfl
 
-/-- Homotopy-cocartesianness is invariant under flipping the square. -/
-theorem isHomotopyCocartesian_flip_iff {W : MorphismProperty C}
-    {L : C ⥤ D} [L.IsLocalization W]
-    {LJ : (WalkingSpan ⥤ C) ⥤ DJ} [LJ.IsLocalization (W.functorCategory WalkingSpan)]
-    (sq : Square C) : IsHomotopyCocartesian W L LJ sq.flip ↔ IsHomotopyCocartesian W L LJ sq := by
-  unfold IsHomotopyCocartesian
-  simpa only [walkingSpanSwap_pushoutCocone] using
-    (isHomotopyColimitCocone_reindex_iff W L LJ LJ walkingSpanSwap sq.pushoutCocone).symm
+private lemma compositeSquare_op (R : HorizontalRectangle C) :
+    compositeSquare (op R) = flip ((compositeSquare R).op) := by
+  cases R
+  -- All fields of the opposite rectangle and square are definitionally the displayed fields.
+  rfl
 
-/-- Homotopy-cartesianness is invariant under flipping the square. -/
-theorem isHomotopyCartesian_flip_iff {W : MorphismProperty C}
-    {L : C ⥤ D} [L.IsLocalization W]
-    {LJ : (WalkingCospan ⥤ C) ⥤ DJ} [LJ.IsLocalization (W.functorCategory WalkingCospan)]
-    (sq : Square C) : IsHomotopyCartesian W L LJ sq.flip ↔ IsHomotopyCartesian W L LJ sq := by
-  unfold IsHomotopyCartesian
-  simpa only [walkingCospanSwap_pullbackCone] using
-    (isHomotopyLimitCone_reindex_iff W L LJ LJ walkingCospanSwap sq.pullbackCone).symm
+/-- With the right square, which contains the terminal corner, homotopy cartesian,
+the left square is homotopy cartesian exactly when the actual composite rectangle is. -/
+theorem isHomotopyCartesian_left_iff_composite [ModelCategory C]
+    [HasLimitsOfShape WalkingCospan C]
+    (L : Cᵒᵖ ⥤ D) [L.IsLocalization (weakEquivalences Cᵒᵖ)]
+    (LJ : (WalkingSpan ⥤ Cᵒᵖ) ⥤ DJ)
+    [LJ.IsLocalization ((weakEquivalences Cᵒᵖ).functorCategory WalkingSpan)]
+    (R : HorizontalRectangle C)
+    (hR : IsHomotopyCartesian (weakEquivalences Cᵒᵖ).unop L.rightOp
+      (cospanDiagramLocalization (weakEquivalences Cᵒᵖ).unop
+        (diagramLocalizationLeftOp (weakEquivalences Cᵒᵖ) LJ)) (rightSquare R)) :
+    IsHomotopyCartesian (weakEquivalences Cᵒᵖ).unop L.rightOp
+      (cospanDiagramLocalization (weakEquivalences Cᵒᵖ).unop
+        (diagramLocalizationLeftOp (weakEquivalences Cᵒᵖ) LJ)) (leftSquare R) ↔
+    IsHomotopyCartesian (weakEquivalences Cᵒᵖ).unop L.rightOp
+      (cospanDiagramLocalization (weakEquivalences Cᵒᵖ).unop
+        (diagramLocalizationLeftOp (weakEquivalences Cᵒᵖ) LJ)) (compositeSquare R) := by
+  have hR' : IsHomotopyCocartesian (weakEquivalences Cᵒᵖ) L LJ
+      (leftSquare (op R)) := by
+    rw [leftSquare_op]
+    exact (isHomotopyCocartesian_flip_iff L LJ _).2
+      ((isHomotopyCartesian_op_iff (weakEquivalences Cᵒᵖ) LJ L (rightSquare R)).1 hR)
+  have h := isHomotopyCocartesian_right_iff_composite L LJ (op R) hR'
+  rw [rightSquare_op, compositeSquare_op,
+    ← isHomotopyCocartesian_flip_iff L LJ ((leftSquare R).op),
+    ← isHomotopyCocartesian_flip_iff L LJ ((compositeSquare R).op)] at h
+  rw [isHomotopyCartesian_op_iff (weakEquivalences Cᵒᵖ) LJ L,
+    isHomotopyCartesian_op_iff (weakEquivalences Cᵒᵖ) LJ L]
+  exact h
+
+/-- Pasting homotopy-cartesian squares horizontally. -/
+theorem isHomotopyCartesian_composite_of_left [ModelCategory C]
+    [HasLimitsOfShape WalkingCospan C]
+    (L : Cᵒᵖ ⥤ D) [L.IsLocalization (weakEquivalences Cᵒᵖ)]
+    (LJ : (WalkingSpan ⥤ Cᵒᵖ) ⥤ DJ)
+    [LJ.IsLocalization ((weakEquivalences Cᵒᵖ).functorCategory WalkingSpan)]
+    (R : HorizontalRectangle C)
+    (hR : IsHomotopyCartesian (weakEquivalences Cᵒᵖ).unop L.rightOp
+      (cospanDiagramLocalization (weakEquivalences Cᵒᵖ).unop
+        (diagramLocalizationLeftOp (weakEquivalences Cᵒᵖ) LJ)) (rightSquare R))
+    (hL : IsHomotopyCartesian (weakEquivalences Cᵒᵖ).unop L.rightOp
+      (cospanDiagramLocalization (weakEquivalences Cᵒᵖ).unop
+        (diagramLocalizationLeftOp (weakEquivalences Cᵒᵖ) LJ)) (leftSquare R)) :
+    IsHomotopyCartesian (weakEquivalences Cᵒᵖ).unop L.rightOp
+      (cospanDiagramLocalization (weakEquivalences Cᵒᵖ).unop
+        (diagramLocalizationLeftOp (weakEquivalences Cᵒᵖ) LJ)) (compositeSquare R) :=
+  (isHomotopyCartesian_left_iff_composite L LJ R hR).1 hL
+
+/-- Cancelling the terminal-corner square in horizontal pasting. -/
+theorem isHomotopyCartesian_left_of_composite [ModelCategory C]
+    [HasLimitsOfShape WalkingCospan C]
+    (L : Cᵒᵖ ⥤ D) [L.IsLocalization (weakEquivalences Cᵒᵖ)]
+    (LJ : (WalkingSpan ⥤ Cᵒᵖ) ⥤ DJ)
+    [LJ.IsLocalization ((weakEquivalences Cᵒᵖ).functorCategory WalkingSpan)]
+    (R : HorizontalRectangle C)
+    (hR : IsHomotopyCartesian (weakEquivalences Cᵒᵖ).unop L.rightOp
+      (cospanDiagramLocalization (weakEquivalences Cᵒᵖ).unop
+        (diagramLocalizationLeftOp (weakEquivalences Cᵒᵖ) LJ)) (rightSquare R))
+    (hC : IsHomotopyCartesian (weakEquivalences Cᵒᵖ).unop L.rightOp
+      (cospanDiagramLocalization (weakEquivalences Cᵒᵖ).unop
+        (diagramLocalizationLeftOp (weakEquivalences Cᵒᵖ) LJ)) (compositeSquare R)) :
+    IsHomotopyCartesian (weakEquivalences Cᵒᵖ).unop L.rightOp
+      (cospanDiagramLocalization (weakEquivalences Cᵒᵖ).unop
+        (diagramLocalizationLeftOp (weakEquivalences Cᵒᵖ) LJ)) (leftSquare R) :=
+  (isHomotopyCartesian_left_iff_composite L LJ R hR).2 hC
+
+end HorizontalRectangle
 
 end CategoryTheory.Square
