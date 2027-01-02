@@ -12,7 +12,6 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 public import TauCeti.Geometry.Manifold.RegularValue
 import TauCeti.Geometry.Manifold.Boundary.Invariance.Embedding
 import TauCeti.Geometry.Manifold.Immersion.Basic
-import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 
 /-!

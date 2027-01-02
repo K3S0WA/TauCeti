@@ -13,8 +13,6 @@ public import TauCeti.Geometry.Manifold.Boundary.Interior
 public import TauCeti.Geometry.Manifold.Immersion.Basic
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-import TauCeti.Geometry.Manifold.Immersion.Differential
-import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 
 /-!
@@ -396,10 +394,10 @@ theorem _root_.Manifold.IsImmersion.isLocalDiffeomorph_comp_subtypeVal_interior
 
 /-- An immersion of a boundaryless manifold into a manifold modelled on a space of the same
 finite dimension is a local diffeomorphism. -/
-theorem _root_.Manifold.IsImmersion.isLocalDiffeomorph [IsManifold K n X]
-    [BoundarylessManifold K X] (hg : IsImmersion K K' n g)
-    (hd : Module.finrank 𝕂 F = Module.finrank 𝕂 F') (hn : 1 ≤ n) :
+theorem _root_.Manifold.IsImmersion.isLocalDiffeomorph [BoundarylessManifold K X]
+    (hg : IsImmersion K K' n g) (hd : Module.finrank 𝕂 F = Module.finrank 𝕂 F') (hn : 1 ≤ n) :
     IsLocalDiffeomorph K K' n g := fun y ↦
+  have := hg.isManifold
   (hg.isImmersionAt y).isLocalDiffeomorphAt_of_isInteriorPoint hn hd
     BoundarylessManifold.isInteriorPoint
 

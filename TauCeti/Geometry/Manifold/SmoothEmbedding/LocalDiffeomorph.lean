@@ -203,7 +203,7 @@ variable {𝕂 : Type*} [RCLike 𝕂] {F : Type*} [NormedAddCommGroup F] [Normed
   {K' : ModelWithCorners 𝕂 F' G}
   {X : Type*} [TopologicalSpace X] [ChartedSpace H X]
   {Y : Type*} [TopologicalSpace Y] [ChartedSpace G Y]
-  [IsManifold K n X] [IsManifold K' n Y] [BoundarylessManifold K X]
+  [IsManifold K' n Y] [BoundarylessManifold K X]
 
 /-- A smooth embedding of a boundaryless manifold into a manifold modelled on a space of the same
 finite dimension is a local diffeomorphism. -/
