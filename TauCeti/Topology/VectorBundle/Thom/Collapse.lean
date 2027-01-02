@@ -101,10 +101,9 @@ theorem _root_.Function.Injective.thomSpaceCollapse_eq_thomSpaceπ_iff (hj : Inj
 /-- Collapsing in a larger space restricts to the collapse in the smaller one. In particular the
 collapse from the one-point compactification of `X` restricts to the collapse from `X`. -/
 theorem _root_.Function.Injective.thomSpaceCollapse_comp_apply {Y : Type*} {g : X → Y}
-    (hg : Injective g) (hj : Injective j) (x : X) :
-    thomSpaceCollapse (g ∘ j) (g x) = thomSpaceCollapse j x := by
-  unfold thomSpaceCollapse
-  rw [hj.extend_comp hg, hg.extend_apply, comp_def]
+    (hg : Injective g) (x : X) : thomSpaceCollapse (g ∘ j) (g x) = thomSpaceCollapse j x := by
+  classical
+  simp only [thomSpaceCollapse, extend_def, comp_apply, hg.eq_iff]
 
 /-- The Thom collapse from the one-point compactification sends infinity to the basepoint. -/
 theorem thomSpaceCollapse_infty : thomSpaceCollapse (fun v ↦ (j v : OnePoint X)) ∞ =
